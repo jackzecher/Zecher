@@ -1,0 +1,41 @@
+{
+  "defaultChoice": "quiet-woodland",
+  "choices": [
+    {
+      "id": "quiet-woodland",
+      "label": "Quiet woodland",
+      "file": "quiet-woodland.mp3",
+      "description": "Evening birds in a German woodland."
+    },
+    {
+      "id": "morning-grove",
+      "label": "Morning grove",
+      "file": "morning-grove.mp3",
+      "description": "Spring birds in the woods of upstate New York."
+    },
+    {
+      "id": "distant-birds",
+      "label": "Distant birds",
+      "file": "distant-birds.mp3",
+      "description": "A quiet Patagonian forest with light wind."
+    },
+    {
+      "id": "leafy-shelter",
+      "label": "Leafy shelter",
+      "file": "leafy-shelter.mp3",
+      "description": "Birdsong in a Polish forest."
+    },
+    {
+      "id": "soft-forest",
+      "label": "Soft forest",
+      "file": "soft-forest.mp3",
+      "description": "Dawn birds in a small Washington forest."
+    },
+    {
+      "id": "soft-piano-birds",
+      "label": "Soft piano & birds",
+      "file": "soft-piano-birds.mp3",
+      "description": "Soft piano with recorded birds."
+    }
+  ]
+}

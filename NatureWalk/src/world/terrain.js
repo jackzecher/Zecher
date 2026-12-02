@@ -1,0 +1,257 @@
+// Streaming quadtree terrain. Nodes share one 32x32 grid topology with
+// skirts; finer nodes appear near the walker. Building is time-sliced and
+// the visible set only changes once its replacements are ready (no holes).
+import * as THREE from 'three';
+import {patch, U} from '../render/shared.js';
+import {smoothstep, clamp} from '../core/random.js';
+
+const N = 32;                 // segments per node
+const ROOT = 2048;
+const MIN = 32;
+const SPLIT_K = 1.75;
+
+function sharedIndex() {
+  const idx = [];
+  const V = N + 1;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const a = j * V + i, b = a + 1, c = a + V, d = c + 1;
+    idx.push(a, c, b, b, c, d);
+  }
+  // Skirts: four edges duplicated below the surface.
+  const base = V * V;
+  const edges = [];
+  for (let i = 0; i < V; i++) edges.push([i, base + i]);                         // z = 0 edge
+  for (let i = 0; i < V; i++) edges.push([N * V + i, base + V + i]);             // z = N edge
+  for (let j = 0; j < V; j++) edges.push([j * V, base + 2 * V + j]);             // x = 0 edge
+  for (let j = 0; j < V; j++) edges.push([j * V + N, base + 3 * V + j]);         // x = N edge
+  for (let e = 0; e < 4; e++) for (let k = 0; k < N; k++) {
+    const [a, as] = edges[e * V + k], [b, bs] = edges[e * V + k + 1];
+    idx.push(a, as, b, b, as, bs, a, b, as, b, bs, as);   // both windings
+  }
+  return new THREE.BufferAttribute(new Uint16Array(idx), 1);
+}
+
+export class Terrain {
+  constructor(world, textures, scene) {
+    this.world = world;
+    this.scene = scene;
+    this.index = sharedIndex();
+    this.cache = new Map();         // key -> mesh
+    this.visible = new Set();
+    this.queue = [];
+    this.material = this.createMaterial(textures);
+    this.group = new THREE.Group();
+    this.group.name = 'terrain';
+    scene.add(this.group);
+    this.lastX = 1e9; this.lastZ = 1e9;
+    this.desired = null;
+  }
+
+  createMaterial(t) {
+    const m = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.92, metalness: 0});
+    const uniforms = {
+      tGround: {value: t.ground}, tGroundN: {value: t.groundN}, tLitter: {value: t.litter},
+      tStone: {value: t.stone}, tStoneN: {value: t.stoneN}, uCanopyFar: U.uCanopyFar,
+      uGrassColor: U.uGrassColor, uGrassDry: U.uGrassDry,
+    };
+    patch(m, {
+      name: 'terrain', uniforms,
+      vertexHead: `attribute vec4 aSplat; attribute vec4 aExtra; varying vec4 vSplat; varying vec4 vExtra; varying vec3 vWorld; varying vec3 vWNormal;`,
+      vertex: [['#include <begin_vertex>', `#include <begin_vertex>
+        vSplat = aSplat; vExtra = aExtra; vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz; vWNormal = normal;`]],
+      fragmentHead: `uniform sampler2D tGround; uniform sampler2D tGroundN; uniform sampler2D tLitter; uniform sampler2D tStone; uniform sampler2D tStoneN;
+        uniform vec3 uCanopyFar; uniform vec3 uGrassColor; uniform vec3 uGrassDry;
+        varying vec4 vSplat; varying vec4 vExtra; varying vec3 vWorld; varying vec3 vWNormal;
+        vec3 nwDetailNormal; float nwRough;
+        vec4 nwTex2(sampler2D t, vec2 uv){
+          // Two rotated scales blended by a slow noise hide tiling.
+          float n = nwNoise(uv * 0.11);
+          vec2 uv2 = mat2(0.8, -0.6, 0.6, 0.8) * uv * 0.43 + 0.37;
+          return mix(texture2D(t, uv), texture2D(t, uv2), smoothstep(0.3, 0.7, n));
+        }`,
+      fragment: [
+        ['#include <map_fragment>', `
+        {
+          vec2 uvG = vWorld.xz / 2.3;
+          vec2 uvL = vWorld.xz / 2.9;
+          vec2 uvS = vec2(vWorld.x + vWorld.z * 0.4, vWorld.y) / 3.0;
+          vec3 nW = normalize(vWNormal);
+          if (abs(nW.y) > 0.75) uvS = vWorld.xz / 3.0;
+          else if (abs(nW.x) > abs(nW.z)) uvS = vec2(vWorld.z, vWorld.y) / 3.0;
+          else uvS = vec2(vWorld.x, vWorld.y) / 3.0;
+          float dist = length(vWorld - cameraPosition);
+          vec4 w = vSplat;
+          float macro = nwNoise(vWorld.xz * 0.021) * 0.6 + nwNoise(vWorld.xz * 0.083) * 0.4;
+          vec3 ground = nwTex2(tGround, uvG).rgb;
+          float gl = dot(ground, vec3(0.299, 0.587, 0.114));
+          vec3 grass = mix(uGrassColor, uGrassDry, clamp(vExtra.w * 0.9 + (macro - 0.5) * 0.55, 0.0, 1.0));
+          grass *= 0.55 + 1.1 * gl;
+          grass = mix(grass, ground * vec3(0.95, 1.0, 0.85), 0.25);
+          vec3 litter = nwTex2(tLitter, uvL).rgb;
+          litter = mix(litter, litter * vec3(1.15, 0.92, 0.7), uAutumn * 0.6);
+          vec3 stone = texture2D(tStone, uvS).rgb * (0.82 + 0.3 * macro);
+          vec3 mud = ground * vec3(0.55, 0.5, 0.42);
+          // Moss creeps over damp litter and the tops of stones.
+          vec3 moss = vec3(0.16, 0.24, 0.07) * (0.7 + 0.6 * gl);
+          float mossAmt = clamp(vExtra.x * (0.5 + 0.8 * nwNoise(vWorld.xz * 0.35)) , 0.0, 1.0);
+          vec3 col = grass * w.x + mix(litter, moss, mossAmt * 0.6) * w.y + mix(stone, moss, mossAmt * smoothstep(0.55, 0.9, nW.y) * 0.8) * w.z + mud * w.w;
+          col *= 0.9 + 0.2 * macro;
+          // Shade beneath distant canopy where shadows no longer reach.
+          col *= 1.0 - 0.35 * vExtra.y * smoothstep(55.0, 95.0, dist);
+          // Beyond the trees' range, forested ground reads as canopy.
+          float far = smoothstep(620.0, 860.0, dist) * vExtra.z;
+          vec3 canopy = uCanopyFar * (0.65 + 0.7 * nwNoise(vWorld.xz * 0.06) * nwNoise(vWorld.xz * 0.021 + 3.0));
+          col = mix(col, canopy, far);
+          // Snow lies on gentle slopes; wet ground darkens.
+          float snow = uSnow * smoothstep(0.55, 0.85, nW.y) * (1.0 - w.w * 0.7) * (0.85 + 0.3 * nwNoise(vWorld.xz * 0.5));
+          col = mix(col, vec3(0.93, 0.95, 1.0), clamp(snow, 0.0, 1.0));
+          float wet = clamp(uWet + w.w * 0.7, 0.0, 1.0);
+          col *= 1.0 - 0.32 * wet * (1.0 - snow);
+          diffuseColor.rgb *= col;
+          nwRough = mix(0.95, 0.45, wet * (1.0 - snow));
+          vec3 ng = nwTex2(tGroundN, uvG).xyz * 2.0 - 1.0;
+          vec3 ns = texture2D(tStoneN, uvS).xyz * 2.0 - 1.0;
+          nwDetailNormal = normalize(mix(ng * vec3(1.0, 1.0, 1.6), ns, w.z));
+          nwDetailNormal = normalize(mix(vec3(0.0, 0.0, 1.0), nwDetailNormal, (1.0 - snow * 0.8) * (1.0 - smoothstep(25.0, 70.0, dist))));
+        }`],
+        ['#include <roughnessmap_fragment>', `float roughnessFactor = nwRough;`],
+        ['#include <normal_fragment_maps>', `
+        {
+          vec3 tw = vec3(1.0, 0.0, 0.0);
+          vec3 Nw = normalize(vWNormal);
+          vec3 Tw = normalize(tw - Nw * dot(Nw, tw));
+          vec3 Bw = cross(Nw, Tw);
+          vec3 nw = normalize(Tw * nwDetailNormal.x + Bw * nwDetailNormal.y + Nw * nwDetailNormal.z);
+          normal = normalize((viewMatrix * vec4(nw, 0.0)).xyz);
+        }`],
+      ],
+    });
+    return m;
+  }
+
+  // Desired leaf nodes for a camera position.
+  computeDesired(cx, cz) {
+    const out = [];
+    const rx = Math.floor(cx / ROOT), rz = Math.floor(cz / ROOT);
+    const visit = (x0, z0, size) => {
+      const dx = Math.max(x0 - cx, 0, cx - (x0 + size)), dz = Math.max(z0 - cz, 0, cz - (z0 + size));
+      const d = Math.hypot(dx, dz);
+      if (size > MIN && d < size * SPLIT_K) {
+        const h = size / 2;
+        visit(x0, z0, h); visit(x0 + h, z0, h); visit(x0, z0 + h, h); visit(x0 + h, z0 + h, h);
+      } else out.push({x0, z0, size, d, key: x0 + ',' + z0 + ',' + size});
+    };
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) visit((rx + a) * ROOT, (rz + b) * ROOT, ROOT);
+    return out;
+  }
+
+  buildNode(n) {
+    const world = this.world, V = N + 1, size = n.size, step = size / N;
+    const far = step > 4;
+    const P = V + 2;                     // one-vertex border for normals
+    const heights = new Float32Array(P * P);
+    const s = {};
+    const pos = new Float32Array((V * V + 4 * V) * 3);
+    const nor = new Float32Array((V * V + 4 * V) * 3);
+    const splat = new Float32Array((V * V + 4 * V) * 4);
+    const extra = new Float32Array((V * V + 4 * V) * 4);
+    const info = [];
+    for (let j = 0; j < P; j++) for (let i = 0; i < P; i++) {
+      const x = n.x0 + (i - 1) * step, z = n.z0 + (j - 1) * step;
+      if (i >= 1 && i <= V && j >= 1 && j <= V) {
+        if (far) world.sampleFar(x, z, s); else world.sample(x, z, s);
+        heights[j * P + i] = s.h;
+        info[(j - 1) * V + (i - 1)] = {open: s.open, rock: s.rock, moist: s.moist, forest: s.forest, edge: s.waterEdge, inWater: s.water !== undefined, mature: s.mature, glade: s.glade};
+      } else heights[j * P + i] = far ? world.baseHeight(x, z) : world.heightAt(x, z);
+    }
+    let minY = 1e9, maxY = -1e9;
+    for (let j = 0; j < V; j++) for (let i = 0; i < V; i++) {
+      const v = j * V + i, hp = (j + 1) * P + (i + 1);
+      const y = heights[hp];
+      pos[v * 3] = n.x0 + i * step; pos[v * 3 + 1] = y; pos[v * 3 + 2] = n.z0 + j * step;
+      minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      const nx = heights[hp - 1] - heights[hp + 1], nz = heights[hp - P] - heights[hp + P], ny = 2 * step;
+      const l = Math.hypot(nx, ny, nz);
+      nor[v * 3] = nx / l; nor[v * 3 + 1] = ny / l; nor[v * 3 + 2] = nz / l;
+      const c = info[v];
+      const slope = 1 - ny / l;
+      const outcrop = c.rock * smoothstep(0.45, 0.75, 0.5 + 0.5 * world.nMisc.get(pos[v * 3] / 23, pos[v * 3 + 2] / 23));
+      let rock = clamp(smoothstep(0.17, 0.36, slope) + outcrop * 0.7, 0, 1);
+      let wet = c.inWater ? 0.85 : smoothstep(2.2, 0.0, c.edge) * 0.8;
+      if (c.inWater) rock = Math.max(rock, 0.55);
+      const forest = c.forest;
+      let grass = (1 - forest) * (1 - rock) * (1 - wet);
+      let litter = forest * (1 - rock) * (1 - wet);
+      const sum = grass + litter + rock + wet + 1e-5;
+      splat[v * 4] = grass / sum; splat[v * 4 + 1] = litter / sum; splat[v * 4 + 2] = rock / sum; splat[v * 4 + 3] = wet / sum;
+      const moss = clamp(c.moist * (0.4 + 0.6 * c.mature) * (forest * 0.8 + 0.2) + smoothstep(8, 0, c.edge) * 0.5, 0, 1);
+      extra[v * 4] = moss; extra[v * 4 + 1] = forest * (1 - c.glade); extra[v * 4 + 2] = forest; extra[v * 4 + 3] = clamp(1 - c.moist * 1.2, 0, 1);
+    }
+    // Skirts.
+    const drop = Math.max(0.6, step * 1.5);
+    const edgeIdx = [];
+    for (let i = 0; i < V; i++) edgeIdx.push(i);
+    for (let i = 0; i < V; i++) edgeIdx.push(N * V + i);
+    for (let j = 0; j < V; j++) edgeIdx.push(j * V);
+    for (let j = 0; j < V; j++) edgeIdx.push(j * V + N);
+    edgeIdx.forEach((src, k) => {
+      const v = V * V + k;
+      pos[v * 3] = pos[src * 3]; pos[v * 3 + 1] = pos[src * 3 + 1] - drop; pos[v * 3 + 2] = pos[src * 3 + 2];
+      for (let q = 0; q < 3; q++) nor[v * 3 + q] = nor[src * 3 + q];
+      for (let q = 0; q < 4; q++) { splat[v * 4 + q] = splat[src * 4 + q]; extra[v * 4 + q] = extra[src * 4 + q]; }
+    });
+    const g = new THREE.BufferGeometry();
+    g.setIndex(this.index);
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    g.setAttribute('aSplat', new THREE.BufferAttribute(splat, 4));
+    g.setAttribute('aExtra', new THREE.BufferAttribute(extra, 4));
+    g.boundingBox = new THREE.Box3(new THREE.Vector3(n.x0, minY - drop, n.z0), new THREE.Vector3(n.x0 + size, maxY, n.z0 + size));
+    g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
+    const mesh = new THREE.Mesh(g, this.material);
+    mesh.matrixAutoUpdate = false;
+    mesh.receiveShadow = true;
+    mesh.castShadow = size <= 256;
+    mesh.userData.size = size;
+    mesh.userData.lastUsed = performance.now();
+    return mesh;
+  }
+
+  // Returns true when the visible set matches the desired set.
+  update(cx, cz, budgetMs = 5, force = false) {
+    const moved = Math.hypot(cx - this.lastX, cz - this.lastZ);
+    if (force || moved > 6 || !this.desired) {
+      this.lastX = cx; this.lastZ = cz;
+      this.desired = this.computeDesired(cx, cz).sort((a, b) => a.d - b.d);
+      this.pending = this.desired.filter(n => !this.cache.has(n.key));
+    }
+    const t0 = performance.now();
+    while (this.pending.length && performance.now() - t0 < budgetMs) {
+      const n = this.pending.shift();
+      if (!this.cache.has(n.key)) this.cache.set(n.key, this.buildNode(n));
+    }
+    if (this.pending.length) return false;
+    this.applyDesired();
+    return true;
+  }
+
+  applyDesired() {
+    const want = new Set(this.desired.map(n => n.key));
+    let changed = false;
+    for (const key of this.visible) if (!want.has(key)) { this.group.remove(this.cache.get(key)); changed = true; }
+    for (const key of want) if (!this.visible.has(key)) { const m = this.cache.get(key); m.userData.lastUsed = performance.now(); this.group.add(m); changed = true; }
+    this.visible = want;
+    if (changed) this.evict();
+  }
+
+  evict() {
+    if (this.cache.size < 260) return;
+    const spare = [...this.cache.entries()].filter(([k]) => !this.visible.has(k)).sort((a, b) => a[1].userData.lastUsed - b[1].userData.lastUsed);
+    for (let i = 0; i < spare.length - 80; i++) { spare[i][1].geometry.dispose(); this.cache.delete(spare[i][0]); }
+  }
+
+  dispose() {
+    for (const m of this.cache.values()) m.geometry.dispose();
+    this.cache.clear(); this.scene.remove(this.group); this.material.dispose();
+  }
+}

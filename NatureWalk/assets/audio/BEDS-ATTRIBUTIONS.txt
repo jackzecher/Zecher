@@ -1,0 +1,125 @@
+FOREST MEADOW — AUDIO SOURCES
+Version 1.4.1
+
+SOFT PIANO & BIRDS — SIXTH CHOICE
+
+Runtime file: soft-piano-birds.mp3
+Original user reference: Forest_Soft_Piano_Real_Birds_Loop.flac
+Bundled original: development/audio_sources/Forest_Soft_Piano_Real_Birds_Loop.flac
+
+This is the exact reference selected by the user for the project. Its
+description is based on the supplied filename. No independent author or
+additional license metadata was supplied. The CC0 designation of the five
+bird recordings below does not extend to this composition or its component
+sounds; no new license or third-party endorsement is asserted here.
+
+The complete 108-second, stereo, 32 kHz, 16-bit FLAC is preserved in the
+editable sources. Runtime audio is a 160 kbit/s stereo MP3 at the original
+32 kHz. The arrangement, recorded pitch, playback speed, duration and level
+are retained. No extra bird/cricket layer, filtering, compression,
+normalization, or other audio effects were added. Numerical inspection
+found the original boundary already smooth, so no new seam edit was applied.
+
+The original FLAC SHA-256 is:
+21e275ed43d6b0c9197b8d74e08fc7b25c18cb837fabe68bb6fa5f961210fa3f
+
+development/prepare_piano.py reproduces the MP3 from the bundled reference
+without network access. Source/output checksums and processing are in
+manifest.json; signal measurements are in development/piano-signal-analysis.json.
+
+FIVE BIRD CHOICES — UNCHANGED FROM VERSION 1.4.0
+
+Each choice is a different real field recording from a different recordist.
+The old Magnesus bird recording is not used in these choices.
+
+The finished MP3s already include a very light cricket bed. No animal calls
+are synthesized; no music or water layers are added. The recording's bird
+pitches and phrase timing are retained. Choices are artistic soundscapes
+from several temperate woodland locations, not a simulation of one local
+bird population.
+
+Quiet woodland — quiet-woodland.mp3
+  Original title: birds singing in the evening forest
+  Recordist: titi2
+  Source: https://freesound.org/people/titi2/sounds/509937/
+  Source location: Uelzen, Lower Saxony, Germany.
+  Source excerpt: 5–73 seconds.
+  Original recording is mono; both channels retain that image rather than
+  inventing stereo separation for its birds.
+
+Morning grove — morning-grove.mp3
+  Original title: Fran_fresound_spring_morning_woods.wav
+  Recordist: Fran Freesound
+  Source: https://freesound.org/people/Fran%20Freesound/sounds/634528/
+  Source description places it in upstate New York woods in the early morning.
+  Source excerpt: 2–70 seconds.
+
+Distant birds — distant-birds.mp3
+  Original title: Forest quiet atmosphere with some birds
+  Recordist: felix.blume
+  Additional credit: Mastering by Adriana Santiago
+  Source: https://freesound.org/people/felix.blume/sounds/414098/
+  Source location: Rio Grande, Tierra del Fuego, Argentina.
+  Recorded in 2007 using an MS microphone pair, supplied as stereo left/right.
+  Source excerpt: 60–128 seconds.
+
+Leafy shelter — leafy-shelter.mp3
+  Original title: Beautiful birdsong 6
+  Recordist: AudioPapkin
+  Source: https://freesound.org/people/AudioPapkin/sounds/813298/
+  Source description identifies birds recorded in a Polish forest.
+  Source excerpt: 60–128 seconds.
+
+Soft forest — soft-forest.mp3
+  Original title: Forest birds singing. Dawn chorus
+  Recordist: SamsterBirdies
+  Source: https://freesound.org/people/SamsterBirdies/sounds/639985/
+  Source location: Davenport, Washington, United States.
+  Source description identifies a dawn chorus in a small forest.
+  Source excerpt: 90–158 seconds.
+
+Very light cricket bed — mixed into each choice
+  Original title: Cricket chirping
+  Recordist: Breviceps
+  Source: https://freesound.org/people/Breviceps/sounds/583074/
+  Source excerpt: 8–43 seconds, repeated with five-second overlaps.
+  The insect bed is about 28 dB below the birds by RMS level. The exact
+  per-choice level after seam blending is recorded in manifest.json.
+
+LICENSE FOR THE FIVE BIRD CHOICES
+Every source page above designates its recording Creative Commons CC0.
+Source-page licenses were verified directly on 18 October 2026 UTC
+(17 October 2026 in the user's Eastern time zone).
+
+CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+Legal text:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Credit is retained voluntarily. The recordists do not endorse this project.
+
+PROCESSING AND REPRODUCIBILITY FOR THE FIVE BIRD CHOICES
+Publicly linked HQ preview MP3s are the preparation sources. Their exact
+URLs and SHA-256 hashes are pinned in manifest.json and in the editable
+development/prepare_audio.py. Each bird excerpt remains one continuous
+68-second field recording. An eight-second blend at the file seam yields
+a 60-second loop without repeating a short bird phrase throughout the minute.
+
+Birds receive a 180 Hz high-pass and 11 kHz low-pass, gentle compression
+above -20 dBFS (2.2:1 ratio, 8 ms attack, 240 ms release), and a fixed gain
+cap where required. This reduces unusually prominent close calls without
+repitching or speeding/slowing them. Crickets receive a 600 Hz high-pass
+and 9.5 kHz low-pass. All five outputs are 48 kHz stereo MP3 at 128 kbit/s.
+
+All six finished files are bundled locally and embedded in the ready runtime;
+no downloads, transcoding, external streaming, or source retrieval happen
+on iPhone. The development preparation script is optional and never used
+by the launcher. Raw downloaded preview inputs are omitted to keep the ZIP
+compact. The five finished bird outputs and their source metadata are included;
+the sixth choice also includes its exact original user-provided FLAC.
+
+Verification is numerical signal and playback testing. A speaker audition
+of these choices was not available in the development environment. A
+specific bird may still be undesirable to a particular listener; the menu
+allows switching to a genuinely different recording.
+

@@ -1,0 +1,56 @@
+FOREST MEADOW — TEXTURE SOURCES
+
+The following material maps are redistributed under Creative Commons CC0 1.0
+Universal. Poly Haven permits modification and redistribution, including in
+commercial products. Attribution is appreciated but not required by CC0.
+
+License information: https://polyhaven.com/license
+CC0 legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Forest Ground 01 — Rob Tuytel / Poly Haven
+https://polyhaven.com/a/forrest_ground_01
+Files: textures/ground_color.jpg, ground_normal.jpg, ground_roughness.jpg
+Source: 1K diffuse, OpenGL normal, and roughness maps. Re-encoded for mobile;
+roughness reduced to 256px. Original scanned material covers about 2 x 2 meters.
+
+Bark Brown 02 — Rob Tuytel / Poly Haven
+https://polyhaven.com/a/bark_brown_02
+Files: textures/bark_color.jpg, bark_normal.jpg, bark_roughness.jpg
+Source: 1K diffuse, OpenGL normal, and roughness maps. Re-encoded for mobile;
+roughness reduced to 256px. Original material covers about 1 x 1 meter.
+
+Rock Face 03 — Dario Barresi (photography), Rico Cilliers (processing) / Poly Haven
+https://polyhaven.com/a/rock_face_03
+Files: textures/stone_color.jpg, stone_normal.jpg
+Source: 1K diffuse and OpenGL normal maps, reduced to 512px and re-encoded.
+Original material covers about 2.7 x 2.7 meters.
+
+The golf-only files course_moss_color.jpg and course_moss_normal.jpg are
+colour-graded and tangent-normal derivatives of the original moss_color.jpg
+photo listed below. They contain no new third-party images. Production script:
+development/prepare_course_moss.py (source). Creative Commons CC0 preserved.
+
+Forest Leaves 02 — Rob Tuytel / Poly Haven
+https://polyhaven.com/a/forest_leaves_02
+File: textures/moss_color.jpg
+Source: 1K diffuse map, reduced to 512px and re-encoded. Moss and woodland litter.
+Original material covers about 3 x 3 meters.
+
+Fern 02 — Rico Cilliers (modeling), Rob Tuytel (scanning) / Poly Haven
+https://polyhaven.com/a/fern_02
+File: textures/fern.png
+Source: 1K diffuse and alpha maps. One scanned frond was isolated, resampled,
+and packed into a 512px RGBA texture. The polygon model is not included or used.
+The two compact original source maps are included in development/texture_sources.
+
+Original procedural artwork created specifically for Forest Meadow:
+textures/leaf.png, leaf_oak.png, leaf_cluster.png, litter.png, grass.png,
+grass_clump.png, flower.png.
+These contain original mathematical shapes, hierarchical veins, pigment detail,
+and seeded variation. No third-party images were used in these seven textures.
+The editable generator is development/generate_textures.py.
+
+Exact source download URLs and hashes of the packaged output files are recorded
+in texture_manifest.json. The generated runtime requires no online downloads.
+
+Verified against the official Poly Haven asset and license pages on 2026-10-17.
