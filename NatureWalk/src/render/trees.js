@@ -368,12 +368,12 @@ export function createTreeMaterials(species, textures, lod) {
     const lu = {
       uLeafA: {value: new THREE.Color(...sc[0])}, uLeafB: {value: new THREE.Color(...sc[1])},
       uAutA: {value: new THREE.Color(...ac[0])}, uAutB: {value: new THREE.Color(...ac[1])},
-      uEvergreen: {value: spec.evergreen ? 1 : 0}, uMarcescent: {value: spec.marcescent || 0},
+      uEvergreen: {value: spec.evergreen ? 1 : 0}, uMarcescent: {value: spec.marcescent || 0}, uBlossom: {value: spec.blossom || 0},
     };
     patch(leaf, {
       key: 'leaf:' + species + ':' + lod, uniforms: Object.assign({}, common.uniforms, lu), defines: {NW_LEAF: 1},
       vertexHead: common.vertexHead + 'uniform float uEvergreen; uniform float uMarcescent; varying float vLeafRnd;',
-      fragmentHead: common.fragmentHead + `uniform vec3 uLeafA; uniform vec3 uLeafB; uniform vec3 uAutA; uniform vec3 uAutB; uniform float uEvergreen; uniform float uMarcescent; varying float vLeafRnd;`,
+      fragmentHead: common.fragmentHead + `uniform vec3 uLeafA; uniform vec3 uLeafB; uniform vec3 uAutA; uniform vec3 uAutB; uniform float uEvergreen; uniform float uMarcescent; uniform float uBlossom; varying float vLeafRnd;`,
       vertex: [['#include <begin_vertex>', `#include <begin_vertex>
         vLeafRnd = aWind.w;
         {
@@ -397,7 +397,7 @@ export function createTreeMaterials(species, textures, lod) {
         // Dry winter leaves.
         lc = mix(lc, vec3(0.55, 0.38, 0.2), uBare * (1.0 - uEvergreen));
         // Spring blossom on some trees.
-        float bl = uSpring * step(0.82, vTree.x) * (1.0 - uEvergreen) * step(tl.g, 0.55);
+        float bl = uSpring * uBlossom * step(0.7, vTree.x) * (1.0 - uEvergreen) * step(tl.g, 0.45) * step(0.5, fract(vLeafRnd * 7.3));
         lc = mix(lc, vec3(0.95, 0.86, 0.88), bl);
         lc *= (0.5 + 0.75 * tl.r) * (1.0 - 0.45 * clamp(tl.b * 1.6, 0.0, 1.0) * (1.0 - woody)) * (0.88 + 0.24 * vTree.x);
         lc = mix(lc, vec3(0.16, 0.11, 0.07), woody);
@@ -409,6 +409,7 @@ export function createTreeMaterials(species, textures, lod) {
         ['#include <lights_fragment_begin>', 'vec3 nwTrans = vec3(0.0);\n' + THREE.ShaderChunk.lights_fragment_begin.replaceAll('RE_Direct( directLight, geometryPosition',
           'nwTrans += directLight.color * (0.16 + 1.1 * pow(max(dot(-geometryViewDir, directLight.direction), 0.0), 3.0)); RE_Direct( directLight, geometryPosition')],
         ['#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.directDiffuse += nwTrans * diffuseColor.rgb * vec3(0.85, 1.0, 0.55) * 0.55 * (1.0 - uBake);'],
+        ['#include <dithering_fragment>', '#include <dithering_fragment>\n if (uBake > 0.5) gl_FragColor.a = 1.0;'],
       ],
     });
     // Leaves wave in the wind in the shadow map too.
@@ -516,31 +517,38 @@ export class TreeSystem {
     this.meshes = [];
   }
 
-  build(onProgress) {
-    let vi = 0;
+  // Grows every variant, yielding between species so a loading bar can move.
+  async buildAsync(onProgress) {
+    let vi = 0, n = 0;
     for (const name of SPECIES_NAMES) {
-      const spec = SPECIES[name];
-      this.materials[name] = [createTreeMaterials(name, this.textures, 0), createTreeMaterials(name, this.textures, 1)];
-      for (let k = 0; k < spec.variants; k++) {
-        const seed = 1000 + vi * 7919 + k * 31;
-        const near = growTree(spec, seed, 0);
-        const mid = growTree(spec, seed, 1);
-        const v = {index: vi, species: name, spec, height: near.height, crownRadius: near.crownRadius, trunkR: near.R0,
-          crownCenter: near.crownCenter.clone(), lods: []};
-        const lods = spec.shrub ? [[near, 0]] : [[near, 0], [mid, 1]];
-        for (const [tree, lod] of lods) {
-          const mats = this.materials[name][lod];
-          const entry = {bark: this.makeMesh(barkGeometry(tree, lod), mats.bark, 48), leaf: null};
-          if (mats.leaf && tree.leaves.length) entry.leaf = this.makeMesh(leafGeometry(tree, spec, lod), mats.leaf, 48);
-          entry.bark.name = name + v.index + ':bark' + lod;
-          v.lods[lod] = entry;
-        }
-        this.variants.push(v);
-        vi++;
-      }
-      onProgress && onProgress(vi);
+      vi = this.buildSpecies(name, vi);
+      n++;
+      if (onProgress) await onProgress(n);
     }
     this.buildImpostors();
+  }
+
+  buildSpecies(name, vi) {
+    const spec = SPECIES[name];
+    this.materials[name] = [createTreeMaterials(name, this.textures, 0), createTreeMaterials(name, this.textures, 1)];
+    for (let k = 0; k < spec.variants; k++) {
+      const seed = 1000 + vi * 7919 + k * 31;
+      const near = growTree(spec, seed, 0);
+      const mid = growTree(spec, seed, 1);
+      const v = {index: vi, species: name, spec, height: near.height, crownRadius: near.crownRadius, trunkR: near.R0,
+        crownCenter: near.crownCenter.clone(), lods: []};
+      const lods = spec.shrub ? [[near, 0]] : [[near, 0], [mid, 1]];
+      for (const [tree, lod] of lods) {
+        const mats = this.materials[name][lod];
+        const entry = {bark: this.makeMesh(barkGeometry(tree, lod), mats.bark, 48), leaf: null};
+        if (mats.leaf && tree.leaves.length) entry.leaf = this.makeMesh(leafGeometry(tree, spec, lod), mats.leaf, 48);
+        entry.bark.name = name + v.index + ':bark' + lod;
+        v.lods[lod] = entry;
+      }
+      this.variants.push(v);
+      vi++;
+    }
+    return vi;
   }
 
   makeMesh(geometry, material, capacity) {
@@ -571,7 +579,18 @@ export class TreeSystem {
   }
 
   // Bake side and top views of every large variant into an atlas.
+  // Re-render the impostor atlas, e.g. when a new walk changes the season.
+  rebakeImpostors() {
+    if (this.impostors) {
+      this.group.remove(this.impostors);
+      this.impostors.geometry.dispose(); this.impMaterial.dispose();
+      for (const rt of this.impostorTargets) rt.dispose();
+    }
+    this.buildImpostors();
+  }
+
   buildImpostors() {
+    this.bakedSeason = [U.uAutumn.value, U.uSpring.value, U.uBare.value, U.uSnow.value > 0.3 ? 1 : 0].join();
     const list = this.variants.filter(v => v.spec.impostor);
     this.impostorVariants = list;
     const cols = Math.ceil(list.length);
@@ -623,11 +642,13 @@ export class TreeSystem {
         cam.left = -sideW / 2; cam.right = sideW / 2; cam.bottom = y0; cam.top = y0 + sideH;
         cam.position.set(0, 0, 100); cam.up.set(0, 1, 0); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
         rt.viewport.set(sx, IMP_T, IMP_W, IMP_H); rt.scissor.set(sx, IMP_T, IMP_W, IMP_H); rt.scissorTest = true;
+        this.renderer.setRenderTarget(rt);   // binding applies the viewport
         this.renderer.render(scene, cam);
         // Top view (looking down).
         cam.left = -w / 2; cam.right = w / 2; cam.bottom = -w / 2; cam.top = w / 2;
         cam.position.set(0, 120, 0); cam.up.set(0, 0, -1); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
         rt.viewport.set(sx, 0, IMP_T, IMP_T); rt.scissor.set(sx, 0, IMP_T, IMP_T);
+        this.renderer.setRenderTarget(rt);
         this.renderer.render(scene, cam);
         rt.scissorTest = false; rt.viewport.set(0, 0, W, H); rt.scissor.set(0, 0, W, H);
       }
@@ -695,12 +716,12 @@ export class TreeSystem {
       const v = this.variants[t.variant];
       if (!v) continue;
       if (v.spec.shrub) {
-        if (d < LOD.shrubOut[1]) { write(v.lods[0].bark, t); write(v.lods[0].leaf, t); }
+        if (d < LOD.shrubOut[1] + 4) { write(v.lods[0].bark, t); write(v.lods[0].leaf, t); }
         continue;
       }
-      if (d < LOD.nearOut[1]) { write(v.lods[0].bark, t); write(v.lods[0].leaf, t); }
-      if (d > LOD.midIn[0] && d < LOD.midOut[1]) { write(v.lods[1].bark, t); write(v.lods[1].leaf, t); }
-      if (d > LOD.impIn[0] && v.spec.impostor) {
+      if (d < LOD.nearOut[1] + 4) { write(v.lods[0].bark, t); write(v.lods[0].leaf, t); }
+      if (d > LOD.midIn[0] - 4 && d < LOD.midOut[1] + 4) { write(v.lods[1].bark, t); write(v.lods[1].leaf, t); }
+      if (d > LOD.impIn[0] - 4 && v.spec.impostor) {
         if (imp >= this.impCapacity) {
           this.impCapacity *= 2;
           geo.setAttribute('iPos', new THREE.InstancedBufferAttribute(new Float32Array(this.impCapacity * 3), 3).setUsage(THREE.DynamicDrawUsage));

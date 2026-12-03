@@ -1,0 +1,444 @@
+// Nature Walk: an endless, quiet woodland to wander.
+import * as THREE from 'three';
+import TEXTURES from 'nw:textures';
+import {WorldGen, GENERATOR_REVISION} from './world/worldgen.js';
+import {Terrain} from './world/terrain.js';
+import {Scatter, CELL} from './world/scatter.js';
+import {U, loadTexture, canvasTexture} from './render/shared.js';
+import {createSky} from './render/sky.js';
+import {Environment} from './render/environment.js';
+import {Pipeline} from './render/pipeline.js';
+import {TreeSystem, SPECIES_NAMES} from './render/trees.js';
+import {createFoliageAtlas, createBirchBark, createLitterTexture} from './render/foliage-atlas.js';
+import {PropSystem, createFlowerAtlas} from './render/props.js';
+import {Grass} from './render/grass.js';
+import {Water} from './render/water.js';
+import {Controls} from './game/controls.js';
+import {Walker} from './game/walker.js';
+import {Store} from './core/store.js';
+import {UI} from './ui.js';
+
+const FULL_RADIUS = 5;     // cells with understory, rocks and plants
+const TREE_RADIUS = 20;    // cells with trees (impostors to ~650 m)
+const HOURS = {dawn: 5.9, morning: 8.5, midday: 12.5, afternoon: 15.5, dusk: 19.2, night: 22.5};
+
+const smoothDay = e => Math.max(0, Math.min(1, (e + 2) / 12));
+const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
+
+class App {
+  constructor() {
+    this.store = new Store();
+    this.ui = new UI(this);
+    this.clock = new THREE.Clock(false);
+    this.time = 0;
+    this.frameTimes = [];
+    this.debug = new URLSearchParams(location.search);
+  }
+
+  async start(options = {}) {
+    const prefs = this.store.prefs, journal = this.store.journal;
+    this.ui.loading(true, 'Finding a quiet place…', 0);
+    await nextFrame();
+    const qSeed = this.debug.get('seed');
+    const seed = options.seed ?? (qSeed !== null ? (Number(qSeed) >>> 0) : (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0));
+    this.seed = seed;
+    this.walkNumber = journal.walks + 1;
+    const season = options.season || this.debug.get('season') || (prefs.season !== 'random' ? prefs.season : null);
+    const qHour = this.debug.get('hour');
+    const hour = options.hour ?? (qHour !== null ? Number(qHour) : prefs.startTime !== 'random' ? HOURS[prefs.startTime] : undefined);
+
+    if (!this.renderer) this.initRenderer();
+    await this.loadTextures();
+
+    this.world = new WorldGen(seed);
+    this.env = new Environment({seed, season, hour, weather: options.weather || this.debug.get('weather') || undefined, timeFlow: prefs.timeFlows && !this.debug.has('still')});
+    this.ui.loading(true, this.ui.placeLine(this.env, this.walkNumber), 0.05);
+
+    if (!this.trees) {
+      this.trees = new TreeSystem(this.renderer, this.scene, {bark: this.tex.bark, barkN: this.tex.barkN, birch: this.tex.birch, foliage: this.tex.foliage, msaa: this.pipeline.samples > 0});
+      const total = SPECIES_NAMES.length;
+      await this.trees.buildAsync(async i => { this.ui.loading(true, null, 0.05 + 0.4 * i / total); await nextFrame(); });
+      this.props = new PropSystem(this.scene, {stone: this.tex.stone, stoneN: this.tex.stoneN, bark: this.tex.bark, barkN: this.tex.barkN, litter: this.tex.moss,
+        fern: this.tex.fern, foliage: this.tex.foliage, flowers: this.tex.flowers, msaa: this.pipeline.samples > 0});
+    }
+    else if (this.trees.bakedSeason !== [U.uAutumn.value, U.uSpring.value, U.uBare.value, U.uSnow.value > 0.3 ? 1 : 0].join()) this.trees.rebakeImpostors();
+    const tv = {};
+    for (const name of SPECIES_NAMES) tv[name] = this.trees.variantsOf(name);
+    this.scatter = new Scatter(this.world, tv, this.env.season);
+    this.terrain = new Terrain(this.world, {ground: this.tex.ground, groundN: this.tex.groundN, litter: this.tex.litter, moss: this.tex.moss, stone: this.tex.stone, stoneN: this.tex.stoneN}, this.scene);
+    this.grass = new Grass(this.world, this.scene);
+    this.water = new Water(this.world, this.scene);
+
+    // Where to begin: a saved place, or somewhere pleasant near the origin.
+    const start = options.place ? {x: options.place.x, z: options.place.z, yaw: options.place.yaw} : this.world.findStart(seed);
+    if (this.debug.has('x')) { start.x = Number(this.debug.get('x')); start.z = Number(this.debug.get('z')); }
+    if (this.debug.has('yaw')) start.yaw = Number(this.debug.get('yaw'));
+    this.walker = new Walker(this.world, this.scatter, this.camera);
+    this.walker.place(start.x, start.z, start.yaw);
+    this.applyPreferences();
+
+    // Generate the surroundings before the first frame.
+    this.cellsKey = '';
+    const cx = Math.floor(start.x / CELL), cz = Math.floor(start.z / CELL);
+    const order = [];
+    for (let j = -TREE_RADIUS; j <= TREE_RADIUS; j++) for (let i = -TREE_RADIUS; i <= TREE_RADIUS; i++) {
+      const d = Math.hypot(i, j);
+      if (d <= TREE_RADIUS + 0.5) order.push({i, j, d});
+    }
+    order.sort((a, b) => a.d - b.d);
+    let t0 = performance.now();
+    for (let k = 0; k < order.length; k++) {
+      const o = order[k];
+      this.scatter.get(cx + o.i, cz + o.j, o.d <= FULL_RADIUS + 0.5);
+      if (performance.now() - t0 > 30) { this.ui.loading(true, null, 0.45 + 0.3 * k / order.length); await nextFrame(); t0 = performance.now(); }
+    }
+    if (!options.place && !this.debug.has('x')) {
+      const spot = this.clearSpot(start.x, start.z);
+      this.walker.place(spot.x, spot.z, start.yaw);
+      start.x = spot.x; start.z = spot.z;
+    }
+    if (this.debug.has('pitch')) this.walker.pitch = Number(this.debug.get('pitch'));
+    while (!this.terrain.update(start.x, start.z, 30, false)) { this.ui.loading(true, null, 0.78); await nextFrame(); }
+    while (!this.water.update(start.x, start.z, 40)) await nextFrame();
+    this.ui.loading(true, null, 0.86);
+    await nextFrame();
+    this.walker.update(0, {x: 0, y: 0, running: false}, {dx: 0, dy: 0});
+    this.grass.update(this.camera, 1000);
+    this.streamCells(true);
+    this.env.fogBase = this.world.smoothHeight(start.x, start.z) - 4;
+    this.env.update(0);
+    this.updateLights();
+    this.refreshInstances(true);
+    this.ui.loading(true, null, 0.94);
+    await nextFrame();
+    try { this.renderer.compile(this.scene, this.camera); } catch (e) { /* compile is an optimisation only */ }
+    this.pipeline.render(this.env, 0);
+    this.ui.loading(true, null, 1);
+    await nextFrame();
+    this.startJournalWalk(start);
+    this.ui.loading(false);
+    this.ui.showPlace(this.env, this.walkNumber);
+    this.running = true;
+    this.clock.start();
+    if (!this.loopStarted) { this.loopStarted = true; this.renderer.setAnimationLoop(() => this.frame()); }
+    window.__nwReady = true;
+  }
+
+  // Step out from under low boughs: nearest spot with open space around it.
+  clearSpot(x0, z0) {
+    const s = {};
+    const ok = (x, z) => {
+      this.world.sample(x, z, s);
+      if (s.water !== undefined || s.waterEdge < 2) return false;
+      if (this.world.normalAt(x, z, 1)[1] < 0.9) return false;
+      const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+        if (!this.scatter.has(cx + i, cz + j, false)) continue;
+        const c = this.scatter.get(cx + i, cz + j, false);
+        for (const t of c.trees) {
+          const v = this.trees.variants[t.variant];
+          const r = v ? Math.max(1.5, v.crownRadius * t.scale * 0.75) : 3;
+          if (Math.hypot(t.x - x, t.z - z) < r + 0.8) return false;
+        }
+        for (const k of c.colliders) if (Math.hypot(k.x - x, k.z - z) < k.r + 1) return false;
+      }
+      return true;
+    };
+    for (let r = 0; r < 60; r += 1.5) {
+      const n = Math.max(1, Math.round(r * 2));
+      for (let k = 0; k < n; k++) {
+        const a = k / n * Math.PI * 2 + r;
+        const x = x0 + Math.cos(a) * r, z = z0 + Math.sin(a) * r;
+        if (ok(x, z)) return {x, z};
+      }
+    }
+    return {x: x0, z: z0};
+  }
+
+  initRenderer() {
+    const canvas = document.getElementById('view');
+    const renderer = new THREE.WebGLRenderer({canvas, antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false});
+    renderer.outputColorSpace = THREE.LinearSRGBColorSpace;   // the composite pass encodes
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = true;
+    this.renderer = renderer;
+    this.scene = new THREE.Scene();
+    this.scene.fog = new THREE.FogExp2(0x9aa8b8, 0.0004);
+    this.camera = new THREE.PerspectiveCamera(62, 1, 0.12, 4200);
+    this.sun = new THREE.DirectionalLight(0xffffff, Math.PI);
+    this.sun.castShadow = true;
+    const sc = this.sun.shadow;
+    sc.mapSize.set(2048, 2048);
+    sc.camera.left = -46; sc.camera.right = 46; sc.camera.top = 46; sc.camera.bottom = -46;
+    sc.camera.near = 1; sc.camera.far = 320;
+    sc.bias = -0.0004; sc.normalBias = 0.035;
+    this.scene.add(this.sun, this.sun.target);
+    this.hemi = new THREE.HemisphereLight(0xffffff, 0x444422, Math.PI);
+    this.scene.add(this.hemi);
+    this.sky = createSky();
+    this.scene.add(this.sky);
+    this.pipeline = new Pipeline(renderer, this.scene, this.camera, this.sun);
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+    window.addEventListener('orientationchange', () => setTimeout(() => this.resize(), 250));
+    this.controls = new Controls(canvas, {
+      onTap: () => this.ui.tap(),
+      onDoubleTap: () => this.toggleSit(),
+      onActivity: () => this.ui.activity(),
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { this.clock.stop(); this.saveProgress(); }
+      else this.clock.start();
+    });
+  }
+
+  async loadTextures() {
+    if (this.tex) return;
+    const t = {};
+    const load = (name, o) => loadTexture(TEXTURES[name], o);
+    t.bark = load('bark_color.jpg'); t.barkN = load('bark_normal.jpg', {srgb: false});
+    t.ground = load('ground_color.jpg'); t.groundN = load('ground_normal.jpg', {srgb: false});
+    t.stone = load('stone_color.jpg'); t.stoneN = load('stone_normal.jpg', {srgb: false});
+    t.moss = load('moss_color.jpg'); t.fern = load('fern.png', {repeat: false});
+    await Promise.all(Object.values(t).map(x => x.ready));
+    t.foliage = canvasTexture(createFoliageAtlas(256), {srgb: false});
+    t.birch = canvasTexture(createBirchBark(512), {repeat: true});
+    t.flowers = canvasTexture(createFlowerAtlas(128));
+    t.litter = canvasTexture(createLitterTexture(512), {repeat: true});
+    this.tex = t;
+  }
+
+  resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    this.portrait = h > w;
+    if (!this.ratio) this.ratio = this.initialRatio();
+    this.pipeline.setSize(w, h, this.ratio);
+    this.updateFov();
+  }
+
+  initialRatio() {
+    const dpr = window.devicePixelRatio || 1;
+    const q = this.store.prefs.quality;
+    const cap = q === 'low' ? 1.1 : q === 'medium' ? 1.5 : q === 'high' ? 2.2 : 1.7;
+    return Math.min(dpr, cap);
+  }
+
+  updateFov() {
+    const zoom = this.controls ? this.controls.zoom : 1;
+    const base = this.portrait ? 74 : 60;
+    const fov = base * zoom;
+    if (Math.abs(this.camera.fov - fov) > 0.01) { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
+  }
+
+  applyPreferences() {
+    const p = this.store.prefs;
+    if (this.walker) {
+      this.walker.walkSpeed = 1.35 * p.walkSpeed / 100;
+      this.walker.runSpeed = 2.6 * p.walkSpeed / 100;
+      this.walker.bobAmount = p.headBob ? 1 : 0;
+    }
+    if (this.controls) this.controls.sensitivity = p.lookSpeed / 100;
+    if (this.env) this.env.timeFlow = p.timeFlows && !this.debug.has('still');
+    const q = p.quality === 'low' ? 0 : p.quality === 'medium' ? 1 : 2;
+    if (this.grass) this.grass.setQuality(q);
+    if (this.pipeline) this.pipeline.volumetric = p.quality !== 'low';
+    if (this.audio) this.audio.applyPreferences(p);
+  }
+
+  toggleSit() {
+    if (!this.walker) return;
+    this.walker.sitTarget = this.walker.sitTarget > 0.5 ? 0 : 1;
+    this.ui.toast(this.walker.sitTarget > 0.5 ? 'Sitting quietly' : 'Walking on');
+  }
+
+  // Keep scatter cells generated around the walker, a few per frame.
+  streamCells(force = false) {
+    const cx = Math.floor(this.walker.x / CELL), cz = Math.floor(this.walker.z / CELL);
+    const key = cx + ',' + cz;
+    if (key !== this.cellCentre || force) {
+      this.cellCentre = key;
+      const want = [];
+      for (let j = -TREE_RADIUS; j <= TREE_RADIUS; j++) for (let i = -TREE_RADIUS; i <= TREE_RADIUS; i++) {
+        const d = Math.hypot(i, j);
+        if (d > TREE_RADIUS + 0.5) continue;
+        want.push({cx: cx + i, cz: cz + j, full: d <= FULL_RADIUS + 0.5, d});
+      }
+      want.sort((a, b) => a.d - b.d);
+      this.wantCells = want;
+      this.cellQueue = want.filter(c => !this.scatter.has(c.cx, c.cz, c.full));
+      this.scatter.prune(cx, cz, TREE_RADIUS + 4);
+      this.cellsDirty = true;
+    }
+    const t0 = performance.now();
+    while (this.cellQueue.length && performance.now() - t0 < (force ? 1e9 : 3)) {
+      const c = this.cellQueue.shift();
+      this.scatter.get(c.cx, c.cz, c.full);
+      this.cellsDirty = true;
+    }
+  }
+
+  refreshInstances(force = false) {
+    const w = this.walker;
+    const moved = this.lastRefresh ? Math.hypot(w.x - this.lastRefresh.x, w.z - this.lastRefresh.z) : 1e9;
+    if (!force && moved < 2.5 && !(this.cellsDirty && moved > 0.5) && !(this.cellsDirty && performance.now() - this.lastRefresh.t > 1000)) return;
+    this.lastRefresh = {x: w.x, z: w.z, t: performance.now()};
+    this.cellsDirty = false;
+    const trees = [], near = [];
+    for (const c of this.wantCells) {
+      if (!this.scatter.has(c.cx, c.cz, false)) continue;
+      const cell = this.scatter.get(c.cx, c.cz, false);
+      for (const t of cell.trees) trees.push(t);
+      if (cell.full) near.push(cell);
+    }
+    this.trees.update(trees, w.x, w.z);
+    this.props.update(near, w.x, w.z);
+    this.nearCells = near;
+  }
+
+  updateLights() {
+    const env = this.env, w = this.walker;
+    this.sun.color.copy(env.lightColor);
+    this.sun.intensity = Math.PI;
+    this.hemi.color.copy(env.ambientSky);
+    this.hemi.groundColor.copy(env.ambientGround);
+    this.hemi.intensity = Math.PI * env.ambientIntensity;
+    this.trees.setAmbient(this.hemi.color.clone().multiplyScalar(env.ambientIntensity), this.hemi.groundColor.clone().multiplyScalar(env.ambientIntensity));
+    this.scene.fog.color.copy(U.uFogColor.value);
+    // The shadow box follows the walker, snapped to texels to avoid shimmer.
+    const dir = env.lightDir;
+    const sc = this.sun.shadow.camera;
+    const texel = (sc.right - sc.left) / this.sun.shadow.mapSize.x;
+    const look = new THREE.Vector3(-Math.sin(w.yaw), 0, -Math.cos(w.yaw)).multiplyScalar(18);
+    const centre = new THREE.Vector3(w.x + look.x, w.y, w.z + look.z);
+    const m = new THREE.Matrix4().lookAt(new THREE.Vector3(), dir.clone().negate(), new THREE.Vector3(0, 1, 0));
+    const inv = m.clone().invert();
+    centre.applyMatrix4(inv);
+    centre.x = Math.round(centre.x / texel) * texel; centre.y = Math.round(centre.y / texel) * texel;
+    centre.applyMatrix4(m);
+    this.sun.target.position.copy(centre);
+    this.sun.position.copy(centre).addScaledVector(dir, 150);
+    this.sun.target.updateMatrixWorld(); this.sun.updateMatrixWorld();
+  }
+
+  frame() {
+    if (!this.running) return;
+    const dt = Math.min(this.clock.getDelta(), 0.1);
+    this.time += dt;
+    U.uTime.value = this.time;
+    this.measure(dt);
+    const look = this.controls.update(dt);
+    this.walker.snow = U.uSnow.value;
+    this.walker.update(dt, {x: this.controls.move.x, y: this.controls.move.y, running: this.controls.running}, look);
+    U.uPlayer.value.set(this.walker.x, this.walker.y, this.walker.z);
+    this.updateFov();
+    // Mist pools in low ground: the fog floor follows the broad landform.
+    const base = this.world.smoothHeight(this.walker.x, this.walker.z) - 4;
+    this.env.fogBase = this.env.fogBase === undefined ? base : this.env.fogBase + (base - this.env.fogBase) * Math.min(1, dt * 0.2);
+    this.env.update(dt);
+    this.updateLights();
+    this.terrain.update(this.walker.x, this.walker.z, 3);
+    this.streamCells();
+    this.refreshInstances();
+    this.grass.update(this.camera, 1.5);
+    this.water.update(this.walker.x, this.walker.z, 2);
+    this.water.setLighting(this.env);
+    this.sky.position.copy(this.camera.position);
+    this.adaptEyes(dt);
+    this.journalTick(dt);
+    this.ui.update(dt);
+    this.pipeline.render(this.env, this.time);
+  }
+
+  // Eyes adjust slowly between bright clearings and shaded woods.
+  adaptEyes(dt) {
+    const s = this.world.sample(this.walker.x, this.walker.z, this.eyeSample || (this.eyeSample = {}));
+    const lookUp = Math.max(0, Math.sin(this.walker.pitch));
+    const target = 1 + 0.55 * s.forest * (1 - 0.6 * lookUp) * smoothDay(this.env.elevation);
+    this.adapt = this.adapt === undefined ? target : this.adapt + (target - this.adapt) * (1 - Math.exp(-dt / 2.5));
+    this.env.exposure *= this.adapt;
+  }
+
+  // Adaptive resolution keeps the frame rate smooth on the phone.
+  measure(dt) {
+    if (this.store.prefs.quality !== 'auto' || this.debug.has('fixedres')) return;
+    this.frameTimes.push(dt);
+    if (this.frameTimes.length < 90) return;
+    const sorted = this.frameTimes.slice().sort((a, b) => a - b);
+    const p80 = sorted[Math.floor(sorted.length * 0.8)];
+    this.frameTimes.length = 0;
+    const dpr = window.devicePixelRatio || 1;
+    let r = this.ratio;
+    if (p80 > 1 / 45) r = Math.max(0.85, r - 0.15);
+    else if (p80 < 1 / 58 && r < Math.min(dpr, 2)) r = Math.min(Math.min(dpr, 2), r + 0.1);
+    if (Math.abs(r - this.ratio) > 0.01) { this.ratio = r; this.resize(); }
+  }
+
+  // ---------------------------------------------------------------- journal
+  startJournalWalk(start) {
+    const j = this.store.journal;
+    j.walks += 1;
+    j.last = {seed: this.seed, walk: j.walks};
+    this.walkNumber = j.walks;
+    this.walkStats = {metres: 0, seconds: 0, lastX: start.x, lastZ: start.z, saveTimer: 0};
+    this.store.saveJournal();
+  }
+
+  journalTick(dt) {
+    const s = this.walkStats;
+    if (!s) return;
+    const d = Math.hypot(this.walker.x - s.lastX, this.walker.z - s.lastZ);
+    s.lastX = this.walker.x; s.lastZ = this.walker.z;
+    if (d < 10) s.metres += d;
+    s.seconds += dt;
+    s.saveTimer += dt;
+    if (s.saveTimer > 60) { s.saveTimer = 0; this.saveProgress(); }
+  }
+
+  saveProgress() {
+    const s = this.walkStats;
+    if (!s) return;
+    const j = this.store.journal;
+    j.metres += Math.round(s.metres); j.seconds += Math.round(s.seconds);
+    s.metres = 0; s.seconds = 0;
+    this.store.saveJournal();
+  }
+
+  remember(id) {
+    // Records a sighting; returns {first, count} for captions.
+    const j = this.store.journal;
+    const e = j.seen[id];
+    if (!e) { j.seen[id] = [1, this.walkNumber, this.walkNumber]; this.store.saveJournal(); return {first: true, count: 1}; }
+    if (e[2] !== this.walkNumber) { e[0] += 1; e[2] = this.walkNumber; this.store.saveJournal(); }
+    return {first: false, count: e[0]};
+  }
+
+  savePlace() {
+    const w = this.walker, j = this.store.journal;
+    j.places.unshift({seed: this.seed, rev: GENERATOR_REVISION, x: w.x, z: w.z, yaw: w.yaw, hour: this.env.hour, season: this.env.season, walk: this.walkNumber, name: ''});
+    j.places = j.places.slice(0, 12);
+    this.store.saveJournal();
+    this.ui.toast('Place saved to your journal');
+  }
+
+  async newWalk(options = {}) {
+    this.running = false;
+    this.saveProgress();
+    this.ui.loading(true, 'Finding a quiet place…', 0);
+    await nextFrame();
+    this.terrain.dispose(); this.grass.dispose();
+    this.water.dispose();
+    this.lastRefresh = null; this.cellCentre = null;
+    await this.start(options);
+  }
+}
+
+const app = new App();
+window.__nw = app;
+app.start().catch(error => {
+  console.error(error);
+  const el = document.getElementById('loading-line');
+  if (el) el.textContent = 'Something went wrong: ' + (error && error.message ? error.message : String(error));
+  window.__nwError = String(error && error.stack || error);
+});

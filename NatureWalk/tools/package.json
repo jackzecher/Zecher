@@ -1,6 +1,6 @@
 {
   "name": "nature-walk-tools",
-  "version": "3.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Development build and test tools. The delivered runtime/index.html needs no installation.",

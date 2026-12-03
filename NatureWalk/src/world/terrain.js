@@ -51,7 +51,7 @@ export class Terrain {
     const m = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.92, metalness: 0});
     const uniforms = {
       tGround: {value: t.ground}, tGroundN: {value: t.groundN}, tLitter: {value: t.litter},
-      tStone: {value: t.stone}, tStoneN: {value: t.stoneN}, uCanopyFar: U.uCanopyFar,
+      tStone: {value: t.stone}, tStoneN: {value: t.stoneN}, tMoss: {value: t.moss}, uCanopyFar: U.uCanopyFar,
       uGrassColor: U.uGrassColor, uGrassDry: U.uGrassDry,
     };
     patch(m, {
@@ -59,7 +59,7 @@ export class Terrain {
       vertexHead: `attribute vec4 aSplat; attribute vec4 aExtra; varying vec4 vSplat; varying vec4 vExtra; varying vec3 vWorld; varying vec3 vWNormal;`,
       vertex: [['#include <begin_vertex>', `#include <begin_vertex>
         vSplat = aSplat; vExtra = aExtra; vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz; vWNormal = normal;`]],
-      fragmentHead: `uniform sampler2D tGround; uniform sampler2D tGroundN; uniform sampler2D tLitter; uniform sampler2D tStone; uniform sampler2D tStoneN;
+      fragmentHead: `uniform sampler2D tGround; uniform sampler2D tGroundN; uniform sampler2D tLitter; uniform sampler2D tStone; uniform sampler2D tStoneN; uniform sampler2D tMoss;
         uniform vec3 uCanopyFar; uniform vec3 uGrassColor; uniform vec3 uGrassDry;
         varying vec4 vSplat; varying vec4 vExtra; varying vec3 vWorld; varying vec3 vWNormal;
         vec3 nwDetailNormal; float nwRough;
@@ -85,14 +85,16 @@ export class Terrain {
           vec3 ground = nwTex2(tGround, uvG).rgb;
           float gl = dot(ground, vec3(0.299, 0.587, 0.114));
           vec3 grass = mix(uGrassColor, uGrassDry, clamp(vExtra.w * 0.9 + (macro - 0.5) * 0.55, 0.0, 1.0));
-          grass *= 0.55 + 1.1 * gl;
-          grass = mix(grass, ground * vec3(0.95, 1.0, 0.85), 0.25);
-          vec3 litter = nwTex2(tLitter, uvL).rgb;
-          litter = mix(litter, litter * vec3(1.15, 0.92, 0.7), uAutumn * 0.6);
+          grass *= 0.34 + 0.72 * gl;
+          grass = mix(grass, ground * vec3(0.7, 0.8, 0.6), 0.22);
+          vec3 litter = nwTex2(tLitter, uvL * 0.75).rgb;
+          float lmac = nwNoise(vWorld.xz * 0.05 + 11.0);
+          litter *= mix(vec3(0.85, 0.82, 0.8), vec3(1.12, 1.0, 0.86), lmac);
+          litter = mix(litter, litter * vec3(1.3, 1.0, 0.68), uAutumn * 0.65);
           vec3 stone = texture2D(tStone, uvS).rgb * (0.82 + 0.3 * macro);
           vec3 mud = ground * vec3(0.55, 0.5, 0.42);
           // Moss creeps over damp litter and the tops of stones.
-          vec3 moss = vec3(0.16, 0.24, 0.07) * (0.7 + 0.6 * gl);
+          vec3 moss = nwTex2(tMoss, vWorld.xz / 1.7).rgb * vec3(0.85, 1.0, 0.7);
           float mossAmt = clamp(vExtra.x * (0.5 + 0.8 * nwNoise(vWorld.xz * 0.35)) , 0.0, 1.0);
           vec3 col = grass * w.x + mix(litter, moss, mossAmt * 0.6) * w.y + mix(stone, moss, mossAmt * smoothstep(0.55, 0.9, nW.y) * 0.8) * w.z + mud * w.w;
           col *= 0.9 + 0.2 * macro;
@@ -161,7 +163,7 @@ export class Terrain {
       if (i >= 1 && i <= V && j >= 1 && j <= V) {
         if (far) world.sampleFar(x, z, s); else world.sample(x, z, s);
         heights[j * P + i] = s.h;
-        info[(j - 1) * V + (i - 1)] = {open: s.open, rock: s.rock, moist: s.moist, forest: s.forest, edge: s.waterEdge, inWater: s.water !== undefined, mature: s.mature, glade: s.glade};
+        info[(j - 1) * V + (i - 1)] = {open: s.open, rock: s.rock, moist: s.moist, forest: s.forest, edge: s.waterEdge, inWater: s.water !== undefined, mature: s.mature, glade: s.glade, conifer: s.conifer};
       } else heights[j * P + i] = far ? world.baseHeight(x, z) : world.heightAt(x, z);
     }
     let minY = 1e9, maxY = -1e9;
@@ -176,12 +178,14 @@ export class Terrain {
       const c = info[v];
       const slope = 1 - ny / l;
       const outcrop = c.rock * smoothstep(0.45, 0.75, 0.5 + 0.5 * world.nMisc.get(pos[v * 3] / 23, pos[v * 3 + 2] / 23));
-      let rock = clamp(smoothstep(0.17, 0.36, slope) + outcrop * 0.7, 0, 1);
+      let rock = clamp(smoothstep(0.17, 0.36, slope) + outcrop * 0.7 * smoothstep(0.04, 0.14, slope) + outcrop * 0.25, 0, 1);
       let wet = c.inWater ? 0.85 : smoothstep(2.2, 0.0, c.edge) * 0.8;
       if (c.inWater) rock = Math.max(rock, 0.55);
       const forest = c.forest;
-      let grass = (1 - forest) * (1 - rock) * (1 - wet);
-      let litter = forest * (1 - rock) * (1 - wet);
+      const gap = smoothstep(0.35, 0.75, 0.5 + 0.5 * world.nMisc.get(pos[v * 3] / 7.3 + 31, pos[v * 3 + 2] / 7.3 - 17));
+      const grassy = clamp(1 - forest * (0.95 - 0.55 * gap * (1 - c.conifer)), 0, 1);
+      let grass = grassy * (1 - rock) * (1 - wet);
+      let litter = (1 - grassy) * (1 - rock) * (1 - wet);
       const sum = grass + litter + rock + wet + 1e-5;
       splat[v * 4] = grass / sum; splat[v * 4 + 1] = litter / sum; splat[v * 4 + 2] = rock / sum; splat[v * 4 + 3] = wet / sum;
       const moss = clamp(c.moist * (0.4 + 0.6 * c.mature) * (forest * 0.8 + 0.2) + smoothstep(8, 0, c.edge) * 0.5, 0, 1);

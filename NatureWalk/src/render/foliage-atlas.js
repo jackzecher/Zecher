@@ -218,3 +218,74 @@ export function createBirchBark(size = 512) {
   }
   return canvas;
 }
+
+// Tileable leaf litter: humus, fallen leaves, twigs and needles.
+export function createLitterTexture(size = 512, seed = 7331) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  let st = seed;
+  const rnd = () => { st = (st * 16807) % 2147483647; return st / 2147483647; };
+  ctx.fillStyle = '#35281b';
+  ctx.fillRect(0, 0, size, size);
+  const wrap = (x, y, r, fn) => {
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const px = x + dx * size, py = y + dy * size;
+      if (px < -r || py < -r || px > size + r || py > size + r) continue;
+      fn(px, py);
+    }
+  };
+  // Humus blotches.
+  for (let i = 0; i < 260; i++) {
+    const x = rnd() * size, y = rnd() * size, r = 6 + rnd() * 30;
+    const l = rnd();
+    ctx.fillStyle = `rgba(${l < 0.5 ? '24,17,11' : '78,60,40'},${0.12 + rnd() * 0.2})`;
+    wrap(x, y, r, (px, py) => { ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); });
+  }
+  const palette = ['#5b3e22', '#6d4826', '#7e5a31', '#4a3320', '#8b6a3b', '#3d3023', '#6a5232', '#93703f', '#57432c', '#a07a45'];
+  const leaf = (x, y, len, wid, ang, col, dark) => {
+    wrap(x, y, len, (px, py) => {
+      ctx.save(); ctx.translate(px, py); ctx.rotate(ang);
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.moveTo(-len / 2, 0);
+      ctx.quadraticCurveTo(0, -wid, len / 2, 0); ctx.quadraticCurveTo(0, wid, -len / 2, 0); ctx.fill();
+      ctx.strokeStyle = dark; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(-len / 2, 0); ctx.lineTo(len / 2, 0); ctx.stroke();
+      // Curled leaves cast a small shadow along one edge.
+      ctx.strokeStyle = 'rgba(15,10,6,0.35)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(-len / 2, 0); ctx.quadraticCurveTo(0, wid, len / 2, 0); ctx.stroke();
+      ctx.restore();
+    });
+  };
+  for (let layer = 0; layer < 3; layer++) {
+    const n = [900, 700, 420][layer];
+    for (let i = 0; i < n; i++) {
+      const x = rnd() * size, y = rnd() * size;
+      const len = 7 + rnd() * 16, wid = len * (0.22 + rnd() * 0.25);
+      const c = palette[Math.floor(rnd() * palette.length)];
+      ctx.globalAlpha = 0.55 + layer * 0.15 + rnd() * 0.2;
+      leaf(x, y, len, wid, rnd() * Math.PI * 2, c, 'rgba(30,20,12,0.6)');
+    }
+    // Darken lower layers so the top layer reads as on top.
+    if (layer < 2) { ctx.globalAlpha = 0.18; ctx.fillStyle = '#1a130c'; ctx.fillRect(0, 0, size, size); }
+  }
+  ctx.globalAlpha = 1;
+  // Twigs and needles.
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 160; i++) {
+    const x = rnd() * size, y = rnd() * size, len = 10 + rnd() * 40, a = rnd() * Math.PI * 2, bend = (rnd() - 0.5) * 8;
+    const w = 0.8 + rnd() * 1.8;
+    wrap(x, y, len, (px, py) => {
+      ctx.strokeStyle = 'rgba(20,14,9,0.5)'; ctx.lineWidth = w + 1.2;
+      ctx.beginPath(); ctx.moveTo(px + 1, py + 1); ctx.quadraticCurveTo(px + Math.cos(a) * len / 2 + bend + 1, py + Math.sin(a) * len / 2 - bend + 1, px + Math.cos(a) * len + 1, py + Math.sin(a) * len + 1); ctx.stroke();
+      ctx.strokeStyle = rnd() < 0.5 ? '#6a5136' : '#4b3a28'; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + Math.cos(a) * len / 2 + bend, py + Math.sin(a) * len / 2 - bend, px + Math.cos(a) * len, py + Math.sin(a) * len); ctx.stroke();
+    });
+  }
+  for (let i = 0; i < 900; i++) {
+    const x = rnd() * size, y = rnd() * size, len = 4 + rnd() * 6, a = rnd() * Math.PI * 2;
+    ctx.strokeStyle = rnd() < 0.5 ? 'rgba(120,72,40,0.7)' : 'rgba(90,60,35,0.7)'; ctx.lineWidth = 0.8;
+    wrap(x, y, len, (px, py) => { ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(a) * len, py + Math.sin(a) * len); ctx.stroke(); });
+  }
+  return canvas;
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!-- NATURE_WALK_OFFLINE_V1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Nature Walk</title>
+<style>
+:root {
+  --ink: #f3efe4; --ink-soft: rgba(243, 239, 228, 0.72); --ink-faint: rgba(243, 239, 228, 0.45);
+  --glass: rgba(18, 22, 16, 0.58); --glass-strong: rgba(14, 18, 13, 0.86); --line: rgba(243, 239, 228, 0.16);
+  --accent: #c9d79a; --serif: "Iowan Old Style", "Palatino", "Georgia", serif;
+  --sans: -apple-system, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #0b0d0a; color: var(--ink); overflow: hidden; font-family: var(--sans);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+button { font: inherit; color: inherit; }
+
+/* Loading */
+#loading { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 60%, #1c2417 0%, #0b0d0a 70%); transition: opacity 1.6s ease; }
+#loading.hide { opacity: 0; pointer-events: none; }
+#loading h1 { font-family: var(--serif); font-weight: 400; font-size: 34px; letter-spacing: 0.04em; margin: 0 0 10px; }
+#loading-line { font-family: var(--serif); font-style: italic; color: var(--ink-soft); font-size: 16px; min-height: 22px; text-align: center; padding: 0 28px; }
+#loading-bar { width: 140px; height: 2px; background: var(--line); margin-top: 26px; border-radius: 1px; overflow: hidden; }
+#loading-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.4s ease; }
+
+/* Joystick */
+#stick { position: fixed; left: 0; top: 0; width: 120px; height: 120px; border-radius: 50%; z-index: 5; pointer-events: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.05); opacity: 0; transition: opacity 0.25s; }
+#stick.on { opacity: 1; }
+#stick-knob { position: absolute; left: 38px; top: 38px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); }
+
+/* HUD */
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 6; transition: opacity 1.2s ease; }
+#hud.idle { opacity: 0.25; }
+.round { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.round svg { width: 20px; height: 20px; stroke: var(--ink); fill: none; stroke-width: 1.6; stroke-linecap: round; }
+#menu-btn { position: absolute; top: calc(12px + var(--safe-t)); right: calc(14px + var(--safe-r)); }
+#sit-btn { position: absolute; top: calc(64px + var(--safe-t)); right: calc(14px + var(--safe-r)); }
+#sit-btn.active { background: rgba(201, 215, 154, 0.32); }
+#place { position: absolute; top: calc(18px + var(--safe-t)); left: calc(18px + var(--safe-l)); font-family: var(--serif); font-size: 15px;
+  color: var(--ink-soft); opacity: 0; transition: opacity 2.5s ease; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); max-width: 60vw; }
+#place.show { opacity: 1; }
+#hint { position: absolute; bottom: calc(34px + var(--safe-b)); width: 100%; text-align: center; font-size: 13px; color: var(--ink-soft);
+  opacity: 0; transition: opacity 2s ease; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
+#hint.show { opacity: 1; }
+#caption { position: absolute; left: 0; right: 0; bottom: calc(18% + var(--safe-b)); text-align: center; padding: 0 30px; opacity: 0;
+  transition: opacity 2.2s ease; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.4); }
+#caption.show { opacity: 1; }
+#caption .what { font-family: var(--serif); font-size: 22px; letter-spacing: 0.01em; }
+#caption .when { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+#caption .tier { display: inline-block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+#toast { position: absolute; top: calc(22px + var(--safe-t)); left: 50%; transform: translateX(-50%); font-size: 13px; padding: 7px 14px; border-radius: 16px;
+  background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.5s; white-space: nowrap; }
+#toast.show { opacity: 1; }
+
+/* Sheets */
+.sheet { position: fixed; z-index: 20; left: 50%; bottom: 0; transform: translate(-50%, 104%); width: min(560px, 100vw);
+  max-height: min(86vh, 760px); background: var(--glass-strong); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border-radius: 22px 22px 0 0; border: 1px solid var(--line); border-bottom: 0; transition: transform 0.38s cubic-bezier(.2, .8, .2, 1);
+  display: flex; flex-direction: column; padding-bottom: var(--safe-b); }
+.sheet.open { transform: translate(-50%, 0); }
+.sheet header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 10px; }
+.sheet h2 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 0; }
+.sheet .close { background: none; border: 0; color: var(--ink-soft); font-size: 15px; padding: 8px 4px; cursor: pointer; }
+.sheet .body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 20px 22px; }
+#scrim { position: fixed; inset: 0; z-index: 15; background: rgba(0, 0, 0, 0.28); opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+#scrim.open { opacity: 1; pointer-events: auto; }
+.menu-list { display: grid; gap: 10px; }
+.menu-item { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line);
+  border-radius: 14px; padding: 14px 16px; cursor: pointer; }
+.menu-item .t { font-size: 16px; }
+.menu-item .s { font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
+.menu-item svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; flex: none; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row label { font-size: 15px; }
+.row .sub { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
+.row select, .row input[type=range] { max-width: 52%; }
+select { background: rgba(255, 255, 255, 0.08); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 14px; -webkit-appearance: none; appearance: none; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 52%; height: 28px; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { height: 3px; background: var(--line); border-radius: 2px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); margin-top: -9.5px; }
+.toggle { position: relative; width: 50px; height: 30px; flex: none; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle span { position: absolute; inset: 0; border-radius: 15px; background: rgba(255, 255, 255, 0.14); transition: background 0.2s; }
+.toggle span::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); transition: transform 0.2s; }
+.toggle input:checked + span { background: #7d935a; }
+.toggle input:checked + span::after { transform: translateX(20px); }
+.section { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 18px 0 2px; }
+.danger { background: none; border: 1px solid rgba(255, 140, 120, 0.4); color: #f0b4a8; border-radius: 12px; padding: 10px 14px; font-size: 14px; cursor: pointer; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 8px; }
+.stat { background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 10px; text-align: center; }
+.stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; }
+.stat span { font-size: 11px; color: var(--ink-faint); }
+.entry { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.entry .n { font-family: var(--serif); font-size: 16px; }
+.entry .d { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
+.entry .c { font-size: 12px; color: var(--ink-soft); text-align: right; white-space: nowrap; }
+.entry.unseen .n { color: var(--ink-faint); font-style: italic; }
+.tier-tag { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-left: 6px; }
+.place { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.place button { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 13px; }
+.empty { color: var(--ink-faint); font-style: italic; font-family: var(--serif); padding: 12px 0; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="loading"><h1>Nature Walk</h1><div id="loading-line">Finding a quiet place…</div><div id="loading-bar"><div id="loading-fill"></div></div></div>
+<div id="stick"><div id="stick-knob"></div></div>
+<div id="hud">
+  <div id="place"></div>
+  <div id="toast"></div>
+  <div id="caption"><div class="tier"></div><div class="what"></div><div class="when"></div></div>
+  <div id="hint">Left thumb to walk · right thumb to look · double-tap to sit</div>
+  <button id="menu-btn" class="round" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
+  <button id="sit-btn" class="round" aria-label="Sit"><svg viewBox="0 0 24 24"><path d="M7 20v-5h10v5M6 11h12M9 11V6h6v5"/></svg></button>
+</div>
+<div id="scrim"></div>
+<section id="menu" class="sheet" aria-label="Menu">
+  <header><h2>Nature Walk</h2><button class="close" data-close>Close</button></header>
+  <div class="body"><div class="menu-list">
+    <button class="menu-item" data-act="resume"><svg viewBox="0 0 24 24"><path d="M8 5l10 7-10 7z"/></svg><div><div class="t">Keep walking</div><div class="s" id="menu-place"></div></div></button>
+    <button class="menu-item" data-act="wander"><svg viewBox="0 0 24 24"><path d="M4 18c4-1 3-7 8-8s5-5 8-6"/><circle cx="4" cy="18" r="1.4"/></svg><div><div class="t" id="wander-label">Wander</div><div class="s">Let your feet choose the way</div></div></button>
+    <button class="menu-item" data-act="journal"><svg viewBox="0 0 24 24"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z M6 18a2 2 0 0 1 2-2h10"/></svg><div><div class="t">Journal</div><div class="s" id="menu-journal">What you have found</div></div></button>
+    <button class="menu-item" data-act="save"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg><div><div class="t">Remember this place</div><div class="s">Return here on a later walk</div></div></button>
+    <button class="menu-item" data-act="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><div><div class="t">Settings</div><div class="s">Sound, time, season, comfort</div></div></button>
+    <button class="menu-item" data-act="new"><svg viewBox="0 0 24 24"><path d="M4 20l5-9 4 6 3-4 4 7z M15 6a2 2 0 1 0 0.1 0"/></svg><div><div class="t">A new walk</div><div class="s">Somewhere you have never been</div></div></button>
+  </div></div>
+</section>
+<section id="journal" class="sheet" aria-label="Journal">
+  <header><h2>Journal</h2><button class="close" data-close>Close</button></header>
+  <div class="body" id="journal-body"></div>
+</section>
+<section id="settings" class="sheet" aria-label="Settings">
+  <header><h2>Settings</h2><button class="close" data-close>Close</button></header>
+  <div class="body">
+    <div class="section">Sound</div>
+    <div class="row"><div><label for="s-sound">Sound</label></div><label class="toggle"><input id="s-sound" type="checkbox" data-pref="sound"><span></span></label></div>
+    <div class="row"><div><label for="s-bed">Background recording</label><div class="sub" id="s-bed-desc"></div></div><select id="s-bed" data-pref="audioChoice"></select></div>
+    <div class="row"><label for="s-bedvol">Recording volume</label><input id="s-bedvol" type="range" min="0" max="100" data-pref="bedVolume"></div>
+    <div class="row"><label for="s-natvol">Nature volume</label><input id="s-natvol" type="range" min="0" max="100" data-pref="natureVolume"></div>
+    <div class="section">Time and season</div>
+    <div class="row"><div><label for="s-time">Time passes</label><div class="sub">One hour every four minutes</div></div><label class="toggle"><input id="s-time" type="checkbox" data-pref="timeFlows"><span></span></label></div>
+    <div class="row"><label for="s-start">Start at</label><select id="s-start" data-pref="startTime">
+      <option value="random">Any time</option><option value="dawn">Dawn</option><option value="morning">Morning</option><option value="midday">Midday</option>
+      <option value="afternoon">Afternoon</option><option value="dusk">Dusk</option><option value="night">Night</option></select></div>
+    <div class="row"><div><label for="s-season">Season</label><div class="sub">Takes effect on the next walk</div></div><select id="s-season" data-pref="season">
+      <option value="random">Any season</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select></div>
+    <div class="section">Comfort</div>
+    <div class="row"><label for="s-speed">Walking pace</label><input id="s-speed" type="range" min="60" max="160" data-pref="walkSpeed"></div>
+    <div class="row"><label for="s-look">Look speed</label><input id="s-look" type="range" min="50" max="200" data-pref="lookSpeed"></div>
+    <div class="row"><label for="s-bob">Head bob</label><label class="toggle"><input id="s-bob" type="checkbox" data-pref="headBob"><span></span></label></div>
+    <div class="row"><div><label for="s-captions">Discovery captions</label><div class="sub">A quiet note when you find something</div></div><label class="toggle"><input id="s-captions" type="checkbox" data-pref="captions"><span></span></label></div>
+    <div class="row"><label for="s-quality">Detail</label><select id="s-quality" data-pref="quality">
+      <option value="auto">Automatic</option><option value="low">Light</option><option value="medium">Balanced</option><option value="high">Rich</option></select></div>
+    <div class="section">Journal</div>
+    <div class="row"><div><label>Forget everything</label><div class="sub">Clears sightings, walks and saved places</div></div><button class="danger" id="reset-journal">Reset</button></div>
+    <div class="row"><div class="sub" id="save-status"></div></div>
+  </div>
+</section>
+<script>
+/* NATURE_WALK_NATIVE_SETUP */
+</script>
+<script>
+/*__APP_BUNDLE__*/
+</script>
+</body>
+</html>
