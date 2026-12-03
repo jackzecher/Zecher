@@ -124,8 +124,9 @@ class App {
     }
     if (!options.place && !this.debug.has('x')) {
       const spot = this.clearSpot(start.x, start.z);
-      this.walker.place(spot.x, spot.z, start.yaw);
       start.x = spot.x; start.z = spot.z;
+      if (!this.debug.has('yaw')) start.yaw = this.openYaw(spot.x, spot.z, start.yaw);
+      this.walker.place(spot.x, spot.z, start.yaw);
     }
     if (this.debug.has('pitch')) this.walker.pitch = Number(this.debug.get('pitch'));
     this.seenThisWalk = new Set();
@@ -189,6 +190,38 @@ class App {
       }
     }
     return {x: x0, z: z0};
+  }
+
+  // Turn to face the most open view, staying close to the preferred heading.
+  openYaw(x, z, preferred) {
+    const near = [];
+    const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+      if (!this.scatter.has(cx + i, cz + j, false)) continue;
+      const c = this.scatter.get(cx + i, cz + j, false);
+      for (const t of c.trees) {
+        const v = this.trees.variants[t.variant];
+        if (!v || Math.hypot(t.x - x, t.z - z) > 26) continue;
+        // Conifer boughs reach the ground; broadleaf crowns sit above eye level.
+        near.push({x: t.x, z: t.z, r: v.spec.conifer || v.spec.shrub ? Math.max(1, v.crownRadius * t.scale * 0.75) : Math.max(0.5, v.trunkR * t.scale + 0.4)});
+      }
+      for (const k of c.colliders) near.push({x: k.x, z: k.z, r: k.r + 0.3});
+    }
+    let best = preferred, bestScore = -1e9;
+    for (let k = 0; k < 24; k++) {
+      const a = preferred + k / 24 * Math.PI * 2;
+      const dx = -Math.sin(a), dz = -Math.cos(a);
+      let free = 22;
+      for (const o of near) {
+        const along = (o.x - x) * dx + (o.z - z) * dz;
+        if (along < 0 || along > free) continue;
+        const across = Math.abs((o.x - x) * dz - (o.z - z) * dx);
+        if (across < o.r + 0.6) free = Math.max(0, along - o.r);
+      }
+      const score = Math.min(free, 18) + 3 * Math.cos(a - preferred);
+      if (score > bestScore) { bestScore = score; best = a; }
+    }
+    return best;
   }
 
   initRenderer() {

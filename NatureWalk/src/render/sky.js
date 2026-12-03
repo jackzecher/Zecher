@@ -82,7 +82,10 @@ void main(){
     n += 0.35 * fbm(uv * 5.0 + 3.0) - 0.15;
     float cover = smoothstep(1.0 - uCloudCover * 1.05, 1.18 - uCloudCover * 0.75, n);
     float thick = smoothstep(0.4, 1.0, n);
-    vec3 lit = mix(uHorizon * 1.15, vec3(1.0), 0.55) * (0.7 + 0.6 * pow(sd, 4.0));
+    // Cloud tops are only as bright as the sky around them (dim at night,
+    // with a little moonlight).
+    float skyL = clamp(dot(uHorizon, vec3(0.3, 0.5, 0.2)) * 1.4, 0.0, 1.0);
+    vec3 lit = mix(uHorizon * 1.15, vec3(skyL), 0.55) * (0.7 + 0.6 * pow(sd, 4.0)) + vec3(0.035, 0.04, 0.055) * uStars;
     lit += uSunFogColor * pow(sd, 2.0) * low * 0.8;
     vec3 shade = mix(uHorizon, uZenith, 0.4) * 0.62;
     vec3 cloud = mix(lit, shade, thick * (0.6 + 0.4 * uCloudDark));

@@ -311,8 +311,10 @@ export class Animals {
     for (const k in T) T[k] -= dt * (sitting ? 1.8 : 1);
 
     if (T.deer <= 0) {
-      T.deer = this.rng.range(50, 150) / (0.5 + twilight + (sitting ? 0.6 : 0));
-      if (this.count('roe') + this.count('stag') < 4 && !(night && this.rng.chance(0.7))) {
+      T.deer = this.rng.range(80, 220) / (0.35 + 1.2 * twilight + (sitting ? 0.6 : 0));
+      // Deer lie up through the middle of the day and are rarely abroad at night.
+      const resting = twilight < 0.1 && this.rng.chance(night ? 0.7 : 0.6);
+      if (this.count('roe') + this.count('stag') < 4 && !resting) {
         const near = sitting && this.sitTime > 20;
         const spot = this.findSpot(near ? 30 : 45, near ? 55 : 90, s => s.forest > 0.12 && s.forest < 0.75 || s.glade > 0.4, near ? 1.4 : 1.0);
         if (spot) {

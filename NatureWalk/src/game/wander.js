@@ -28,7 +28,7 @@ export class Wander {
       this.lookAround(dt, 1);
       return {move: {x: 0, y: 0, running: false}, look: this.turnToward(dt, this.heading + this.gaze, 0.6)};
     }
-    if (this.rng.chance(dt / 45)) { this.pause = this.rng.range(4, 12); this.gazeT = this.rng.range(-1.2, 1.2); }
+    if (this.rng.chance(dt / 70)) { this.pause = this.rng.range(4, 12); this.gazeT = this.rng.range(-1.2, 1.2); }
 
     // Steer: goal direction, plus a feeler fan that scores ground ahead.
     const goalDir = Math.atan2(-(this.goal.x - w.x), -(this.goal.z - w.z));
@@ -53,7 +53,7 @@ export class Wander {
     // Move straight along the facing direction.
     const facing = angle(this.heading - w.yaw);
     const go = smoothstep(0.9, 0.2, Math.abs(facing));
-    return {move: {x: 0, y: 0.75 * go, running: false}, look};
+    return {move: {x: 0, y: 0.85 * go, running: false}, look};
   }
 
   lookAround(dt, amount) {
