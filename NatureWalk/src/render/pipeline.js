@@ -2,6 +2,8 @@
 // light pass through the sun's shadow map (light shafts through the canopy
 // and mist), and a final composite with filmic tone mapping.
 import * as THREE from 'three';
+import {ShadowCache} from './shadow-cache.js';
+import {setRegionFrustum} from './frustum-region.js';
 
 const FULLSCREEN = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
@@ -66,12 +68,40 @@ vec4 volume(float depth){
   }
   return v / tot;
 }
+#ifdef NW_COMPATIBILITY
+float nwLuma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+vec3 nwSmoothEdges(vec2 uv) {
+  vec2 pixel = 1.0 / vec2(textureSize(tColor, 0));
+  vec3 mid = texture2D(tColor, uv).rgb;
+  float nw = nwLuma(texture2D(tColor, uv - pixel).rgb);
+  float ne = nwLuma(texture2D(tColor, uv + vec2(pixel.x, -pixel.y)).rgb);
+  float sw = nwLuma(texture2D(tColor, uv + vec2(-pixel.x, pixel.y)).rgb);
+  float se = nwLuma(texture2D(tColor, uv + pixel).rgb);
+  float low = min(nwLuma(mid), min(min(nw, ne), min(sw, se)));
+  float high = max(nwLuma(mid), max(max(nw, ne), max(sw, se)));
+  if (high - low < max(0.045, high * 0.17)) return mid;
+  vec2 tangent = vec2(-((nw + ne) - (sw + se)), (nw + sw) - (ne + se));
+  float gather = 0.011 + 0.085 * (nw + ne + sw + se);
+  tangent = clamp(tangent / (min(abs(tangent.x), abs(tangent.y)) + gather), vec2(-4.0), vec2(4.0)) * pixel;
+  vec3 a = 0.5 * (texture2D(tColor, uv - tangent * 0.18).rgb + texture2D(tColor, uv + tangent * 0.18).rgb);
+  vec3 b = a * 0.56 + 0.22 * (texture2D(tColor, uv - tangent * 0.44).rgb + texture2D(tColor, uv + tangent * 0.44).rgb);
+  return nwLuma(b) < low || nwLuma(b) > high ? a : b;
+}
+#endif
 vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
 vec3 toSRGB(vec3 c){ return mix(12.92 * c, 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c)); }
 void main(){
+  #ifdef NW_COMPATIBILITY
+  vec4 vol = vec4(0.0, 0.0, 0.0, 1.0);
+  #else
   float d = viewDepth(texture2D(tDepth, vUv).r);
   vec4 vol = volume(d);
+  #endif
+  #ifdef NW_COMPATIBILITY
+  vec3 c = nwSmoothEdges(vUv);
+  #else
   vec3 c = texture2D(tColor, vUv).rgb * vol.a + vol.rgb;
+  #endif
   c *= exposure * grade;
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
   c = max(mix(vec3(l), c, saturation), 0.0);
@@ -83,20 +113,31 @@ void main(){
 }`;
 
 export class Pipeline {
-  constructor(renderer, scene, camera, light) {
+  constructor(renderer, scene, camera, light, compatibility = false) {
     this.renderer = renderer; this.scene = scene; this.camera = camera; this.light = light;
+    this.compatibility = compatibility;
+    this.batchLists = [];
+    this.viewProjection = new THREE.Matrix4();
+    this.viewFrustum = new THREE.Frustum();
+    this.viewRegion = new THREE.Matrix4();
+    this.prepareReflectionView = (camera, target, region) => this.prepareView(camera, 'reflection', target, region);
+    this.shadows = new ShadowCache(renderer, light, (mode, frustum) => this.prepareShadow(mode, frustum), () => this.hideShadowBatches());
     const gl = renderer.getContext();
-    this.hdr = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float');
+    this.hdr = !compatibility && (!!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float'));
     const type = this.hdr ? THREE.HalfFloatType : THREE.UnsignedByteType;
     this.target = new THREE.WebGLRenderTarget(1, 1, {type, depthBuffer: true, stencilBuffer: false});
-    this.target.depthTexture = new THREE.DepthTexture(1, 1, THREE.UnsignedIntType);
-    this.target.depthTexture.format = THREE.DepthFormat;
+    if (!compatibility) {
+      this.target.depthTexture = new THREE.DepthTexture(1, 1, THREE.UnsignedIntType);
+      this.target.depthTexture.format = THREE.DepthFormat;
+    }
     let samples = 0;
-    try {
-      const cs = gl.getInternalformatParameter(gl.RENDERBUFFER, this.hdr ? gl.RGBA16F : gl.RGBA8, gl.SAMPLES);
-      const ds = gl.getInternalformatParameter(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, gl.SAMPLES);
-      samples = Math.max(0, ...[...cs].filter(n => n <= 4 && [...ds].includes(n)));
-    } catch (e) { samples = 0; }
+    if (!compatibility) {
+      try {
+        const cs = gl.getInternalformatParameter(gl.RENDERBUFFER, this.hdr ? gl.RGBA16F : gl.RGBA8, gl.SAMPLES);
+        const ds = gl.getInternalformatParameter(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, gl.SAMPLES);
+        samples = Math.max(0, ...[...cs].filter(n => n <= 4 && [...ds].includes(n)));
+      } catch (e) { samples = 0; }
+    }
     this.target.samples = samples;
     this.samples = samples;
     this.volumeTarget = new THREE.WebGLRenderTarget(1, 1, {type, depthBuffer: false});
@@ -112,12 +153,44 @@ export class Pipeline {
       density: {value: 0.005}, scatter: {value: 1.5}, time: {value: 0}, mistBase: {value: 0}, mist: {value: 0},
       stepCount: {value: 40}, maxDistance: {value: 70},
     }});
-    this.compositeMaterial = new THREE.ShaderMaterial({vertexShader: FULLSCREEN, fragmentShader: COMPOSITE, depthTest: false, depthWrite: false, uniforms: {
+    this.compositeMaterial = new THREE.ShaderMaterial({vertexShader: FULLSCREEN, fragmentShader: COMPOSITE, depthTest: false, depthWrite: false,
+      defines: compatibility ? {NW_COMPATIBILITY: 1} : {}, uniforms: {
       tColor: {value: this.target.texture}, tDepth: {value: this.target.depthTexture}, tVolume: {value: this.volumeTarget.texture},
       volumeSize: {value: new THREE.Vector2(1, 1)}, exposure: {value: 1}, nearPlane: {value: camera.near}, farPlane: {value: camera.far},
-      grade: {value: new THREE.Vector3(1, 1, 1)}, vignette: {value: 0.22}, saturation: {value: 1.05},
+      grade: {value: new THREE.Vector3(1, 1, 1)}, vignette: {value: 0.22}, saturation: {value: 0.96},
     }});
     this.ratio = 1; this.volumeScale = 0.33; this.volumetric = true; this.reflections = true;
+  }
+
+  setWorld(terrain, trees, props) {
+    this.terrain = terrain;
+    this.terrainRevision = -1;
+    this.batchLists = [trees.batches, props.pools];
+    this.shadows.invalidate();
+  }
+
+  prepareView(camera, pass = 'view', target = null, region = null) {
+    camera.updateMatrixWorld();
+    this.viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    if (region) setRegionFrustum(this.viewFrustum, this.viewProjection, target, region, this.viewRegion);
+    else this.viewFrustum.setFromProjectionMatrix(this.viewProjection);
+    const other = pass === 'view' ? 'reflection' : 'view';
+    for (const batches of this.batchLists) for (const batch of batches) {
+      batch.hide(other);
+      batch.prepare(this.viewFrustum, pass);
+    }
+  }
+
+  prepareShadow(mode, frustum) {
+    for (const batches of this.batchLists) for (const batch of batches) {
+      if (batch.castShadow && (mode === 'all' || (mode === 'moving') === !!batch.customDepthMaterial)) {
+        batch.prepare(frustum, 'shadow');
+      } else batch.hideShadow();
+    }
+  }
+
+  hideShadowBatches() {
+    for (const batches of this.batchLists) for (const batch of batches) batch.hideShadow();
   }
 
   setSize(w, h, ratio) {
@@ -126,7 +199,7 @@ export class Pipeline {
     this.renderer.setSize(w, h, false);
     const pw = Math.max(1, Math.round(w * ratio)), ph = Math.max(1, Math.round(h * ratio));
     this.target.setSize(pw, ph);
-    this.resizeVolume();
+    if (!this.compatibility) this.resizeVolume();
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
   }
@@ -140,10 +213,22 @@ export class Pipeline {
   render(env, time, water) {
     const r = this.renderer;
     const vu = this.volumeMaterial.uniforms, cu = this.compositeMaterial.uniforms;
-    water?.prepareReflection(r, this.camera, time, this.target, this.hdr, this.reflections);
+    if (this.terrainRevision !== this.terrain?.shadowRevision) {
+      this.terrainRevision = this.terrain?.shadowRevision;
+      for (const box of this.terrain?.shadowChanges || []) this.shadows.markDirty(box);
+      if (this.terrain) this.terrain.shadowChanges.length = 0;
+    }
+    water?.prepareReflection(r, this.camera, time, this.target, this.hdr, this.reflections, this.compatibility, this.prepareReflectionView);
+    this.prepareView(this.camera);
     r.setRenderTarget(this.target);
     r.clear();
-    r.render(this.scene, this.camera);
+    const drawShadow = r.shadowMap.render;
+    r.shadowMap.render = (lights, scene, camera) => this.shadows.render(drawShadow, lights, scene, camera);
+    try {
+      r.render(this.scene, this.camera);
+    } finally {
+      r.shadowMap.render = drawShadow;
+    }
     vu.tShadow.value = this.light.shadow.map ? this.light.shadow.map.texture : null;
     vu.lightDir.value.copy(env.lightDir); vu.lightColor.value.copy(env.lightColor);
     vu.ambientColor.value.copy(env.ambientSky).multiplyScalar(0.6);
@@ -152,6 +237,12 @@ export class Pipeline {
     vu.mistBase.value = env.fogBase ?? 0; vu.mist.value = env.mist;
     cu.exposure.value = env.exposure;
     cu.nearPlane.value = this.camera.near; cu.farPlane.value = this.camera.far;
+    if (this.compatibility) {
+      this.quad.material = this.compositeMaterial;
+      r.setRenderTarget(null);
+      r.render(this.post, this.ortho);
+      return;
+    }
     if (this.volumetric && vu.tShadow.value) {
       this.quad.material = this.volumeMaterial;
       r.setRenderTarget(this.volumeTarget); r.render(this.post, this.ortho);
@@ -163,7 +254,21 @@ export class Pipeline {
     r.render(this.post, this.ortho);
   }
 
+  hasVisibleFrame() {
+    const gl = this.renderer.getContext();
+    if (gl.isContextLost() || !gl.drawingBufferWidth || !gl.drawingBufferHeight) return false;
+    const pixel = new Uint8Array(4);
+    for (const [x, y] of [[0.5, 0.5], [0.15, 0.8], [0.8, 0.8], [0.5, 0.15]]) {
+      gl.readPixels(Math.floor(gl.drawingBufferWidth * x), Math.floor(gl.drawingBufferHeight * y),
+        1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      if (Math.max(pixel[0], pixel[1], pixel[2]) > 2) return true;
+    }
+    return false;
+  }
+
   dispose() {
+    this.shadows.dispose();
     this.target.dispose(); this.volumeTarget.dispose(); this.volumeMaterial.dispose(); this.compositeMaterial.dispose();
+    this.quad.geometry.dispose();
   }
 }

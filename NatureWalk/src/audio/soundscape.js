@@ -10,12 +10,16 @@ import {Rng, clamp, smoothstep, lerp} from '../core/random.js';
 
 const SURFACES = ['grass', 'litter', 'rock', 'water', 'mud', 'snow'];
 
-function base64ToBuffer(dataUrl) {
-  const b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
-  const bin = atob(b64);
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out.buffer;
+async function loadRecording(source) {
+  if (source.startsWith('data:')) {
+    const audio = atob(source.slice(source.indexOf(',') + 1));
+    const bytes = new Uint8Array(audio.length);
+    for (let i = 0; i < audio.length; i++) bytes[i] = audio.charCodeAt(i);
+    return bytes.buffer;
+  }
+  const response = await fetch(source);
+  if (!response.ok) throw new Error(`Could not load recording (${response.status}).`);
+  return response.arrayBuffer();
 }
 
 export class Soundscape {
@@ -74,7 +78,8 @@ export class Soundscape {
     for (const s of SURFACES) this.steps[s] = Array.from({length: 6}, (_, i) => this.stepBuffer(s, i));
     this.calls = new Map();
     for (const c of this.callInfo) {
-      ctx.decodeAudioData(base64ToBuffer(CALLS[c.file])).then(buf => this.calls.set(c.file, buf)).catch(() => {});
+      loadRecording(CALLS[c.file]).then(bytes => ctx.decodeAudioData(bytes))
+        .then(buf => this.calls.set(c.file, buf)).catch(() => {});
     }
     this.master.gain.setTargetAtTime(1, ctx.currentTime, 1.5);
     this.ready = true;
@@ -217,7 +222,7 @@ export class Soundscape {
     const data = BEDS[choice.file];
     if (!data) return;
     try {
-      const buf = await this.ctx.decodeAudioData(base64ToBuffer(data));
+      const buf = await this.ctx.decodeAudioData(await loadRecording(data));
       if (this.bedId !== choice.id) return;
       const t = this.ctx.currentTime;
       if (this.bedSource) { const old = this.bedSource, og = this.bedSourceGain; og.gain.setTargetAtTime(0, t, 0.8); setTimeout(() => { try { old.stop(); } catch (e) { /* stopped */ } }, 4000); }

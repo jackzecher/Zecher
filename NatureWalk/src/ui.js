@@ -71,6 +71,29 @@ export class UI {
     if (progress !== undefined) $('loading-fill').style.width = Math.round(progress * 100) + '%';
   }
 
+  loadingError(line, webGLUnavailable = false) {
+    this.loading(true, line, 0);
+    $('loading-bar').hidden = true;
+    const actions = $('loading-actions');
+    if (!actions) return;
+
+    const native = this.app.store.native;
+    const canOpenTab = webGLUnavailable && !native && window.self !== window.top && /^https?:$/.test(location.protocol);
+    const open = $('loading-open');
+    open.hidden = !canOpenTab;
+    if (canOpenTab) open.href = location.href;
+
+    const help = $('loading-help');
+    if (native) help.textContent = 'Close this view and run Nature Walk again in Scriptable.';
+    else if (canOpenTab) help.textContent = 'You can also use Open in browser in the preview toolbar.';
+    else if (webGLUnavailable) help.textContent = 'If your browser offers graphics acceleration, enable it and restart the browser.';
+    else help.textContent = '';
+    help.hidden = !help.textContent;
+
+    actions.hidden = native;
+    $('loading-retry').onclick = () => location.reload();
+  }
+
   placeLine(env, walk) {
     const season = env.season[0].toUpperCase() + env.season.slice(1);
     return `${season} · ${timeWord(env.hour)} · walk ${walk}`;

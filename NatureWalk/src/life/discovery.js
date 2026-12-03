@@ -97,10 +97,12 @@ export class Discovery {
     // Cliffs: near the face and looking at it.
     for (const c of world.cliffsNear(w.x, w.z, 70)) {
       const dx = w.x - c.cx, dz = w.z - c.cz;
-      const u = dx * c.ux + dz * c.uz, v = -dx * c.uz + dz * c.ux;
+      const u = dx * c.ux + dz * c.uz;
+      const face = world.cliffCross(c, u) - 2.2;
+      const v = -dx * c.uz + dz * c.ux - face;
       if (Math.abs(u) > c.half - 40 || v > 8 || v < -55) continue;
-      const fx0 = c.cx + c.ux * u, fz0 = c.cz + c.uz * u;
-      if (!this.inView(fx0, world.heightAt(fx0, fz0) + c.height * 0.5, fz0, 1)) continue;
+      const fx0 = c.cx + c.ux * u - c.uz * face, fz0 = c.cz + c.uz * u + c.ux * face;
+      if (!this.inView(fx0, world.heightAt(fx0, fz0) + c.height * 0.34, fz0, 1)) continue;
       see('cliff', {x: fx0, z: fz0});
       if (c.height > 21) see('great-cliff', {x: fx0, z: fz0});
     }

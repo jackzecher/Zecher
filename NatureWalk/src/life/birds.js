@@ -4,6 +4,8 @@
 import * as THREE from 'three';
 import {patch} from '../render/shared.js';
 import {Rng, clamp, smoothstep, lerp} from '../core/random.js';
+import {standingBird} from './animal-surface.js';
+import {birdGeometry} from './bird-geometry.js';
 
 // Species: size (m), wing span factor, palette index, flap rate (Hz), cruise speed.
 export const BIRD = {
@@ -16,79 +18,13 @@ export const BIRD = {
   duck: {size: 0.55, span: 1.7, color: 6, flap: 7, speed: 14, bound: false},
 };
 
-function birdGeometry() {
-  // Forward is +z, up +y. Attribute aPart: 0 body, 1 wing (x = span fraction).
-  const pos = [], part = [], shade = [];
-  const tri = (a, b, c, p, s) => { pos.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) { part.push(p[i]); shade.push(s[i]); } };
-  const nose = [0, 0.02, 0.5], tail = [0, 0.02, -0.42], L = [-0.12, 0, 0.02], R = [0.12, 0, 0.02], T = [0, 0.11, 0.08], B = [0, -0.1, 0.04];
-  // Body (shade: 1 back, 0 belly).
-  tri(nose, T, L, [0, 0, 0], [1, 1, 0.6]); tri(nose, R, T, [0, 0, 0], [1, 0.6, 1]);
-  tri(nose, L, B, [0, 0, 0], [0.4, 0.6, 0]); tri(nose, B, R, [0, 0, 0], [0.4, 0, 0.6]);
-  tri(tail, L, T, [0, 0, 0], [0.8, 0.6, 1]); tri(tail, T, R, [0, 0, 0], [0.8, 1, 0.6]);
-  tri(tail, B, L, [0, 0, 0], [0.5, 0, 0.6]); tri(tail, R, B, [0, 0, 0], [0.5, 0.6, 0]);
-  // Head bump.
-  const H = [0, 0.13, 0.33];
-  tri(nose, H, [-0.07, 0.04, 0.3], [0, 0, 0], [0.9, 1, 0.8]); tri(nose, [0.07, 0.04, 0.3], H, [0, 0, 0], [0.9, 0.8, 1]);
-  // Tail fan.
-  tri([0, 0.03, -0.36], [-0.1, 0.03, -0.66], [0.1, 0.03, -0.66], [0, 0, 0], [0.8, 0.7, 0.7]);
-  // Wings: root at x = 0.08, tip at x = 1 (scaled by span in the shader).
-  for (const sgn of [-1, 1]) {
-    const r0 = [sgn * 0.08, 0.05, 0.16], r1 = [sgn * 0.08, 0.05, -0.12];
-    const m0 = [sgn * 0.5, 0.05, 0.12], m1 = [sgn * 0.5, 0.05, -0.2];
-    const tip = [sgn * 1.0, 0.05, -0.18];
-    const wp = (p) => Math.abs(p[0]);
-    const w = (a, b, c) => sgn > 0 ? [a, b, c] : [a, c, b];
-    tri(...w(r0, m0, r1), [wp(r0), wp(m0), wp(r1)].map(v => 1 + v), [0.9, 0.9, 0.9]);
-    tri(...w(r1, m0, m1), [wp(r1), wp(m0), wp(m1)].map(v => 1 + v), [0.9, 0.9, 0.9]);
-    tri(...w(m0, tip, m1), [wp(m0), wp(tip), wp(m1)].map(v => 1 + v), [0.85, 0.7, 0.85]);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('aPart', new THREE.Float32BufferAttribute(part, 1));
-  g.setAttribute('aShade', new THREE.Float32BufferAttribute(shade, 1));
-  g.computeVertexNormals();
-  return g;
-}
-
-function heronGeometry() {
-  // A grey heron standing: long legs, S-neck, dagger bill. Flying pose
-  // tucks the neck and trails the legs (blended in the shader by aBird.z).
-  const parts = [];
-  const add = (geo, m, shade) => { geo.applyMatrix4(m); const n = geo.getAttribute('position').count; geo.setAttribute('aShade', new THREE.Float32BufferAttribute(new Array(n).fill(shade), 1)); parts.push(geo.toNonIndexed()); };
-  const M = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(sx, sy, sz));
-  add(new THREE.SphereGeometry(0.5, 8, 6), M(0, 0.82, 0, 0, 0, 0, 0.24, 0.26, 0.48), 0.75);           // body
-  add(new THREE.CylinderGeometry(0.035, 0.05, 0.5, 5), M(0, 1.1, 0.2, -0.5), 0.95);                    // neck
-  add(new THREE.SphereGeometry(0.06, 6, 4), M(0, 1.33, 0.32), 1.0);                                   // head
-  add(new THREE.ConeGeometry(0.02, 0.2, 4), M(0, 1.32, 0.46, Math.PI / 2), 0.4);                     // bill
-  for (const sx of [-0.06, 0.06]) add(new THREE.CylinderGeometry(0.01, 0.012, 0.62, 4), M(sx, 0.36, -0.02), 0.15); // legs
-  const merged = mergeGeos(parts);
-  merged.computeVertexNormals();
-  return merged;
-}
-
-function mergeGeos(list) {
-  let count = 0; for (const g of list) count += g.getAttribute('position').count;
-  const pos = new Float32Array(count * 3), shade = new Float32Array(count);
-  let o = 0;
-  for (const g of list) {
-    pos.set(g.getAttribute('position').array, o * 3);
-    shade.set(g.getAttribute('aShade').array, o);
-    o += g.getAttribute('position').count;
-  }
-  const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  out.setAttribute('aShade', new THREE.BufferAttribute(shade, 1));
-  out.setAttribute('aPart', new THREE.BufferAttribute(new Float32Array(count), 1));
-  return out;
-}
-
 const PALETTE = `
 vec3 nwBirdBack(float i){
   if (i < 0.5) return vec3(0.28, 0.18, 0.1);      // sparrow
   if (i < 1.5) return vec3(0.3, 0.24, 0.2);       // finch
   if (i < 2.5) return vec3(0.25, 0.3, 0.14);      // tit
   if (i < 3.5) return vec3(0.25, 0.17, 0.1);      // robin
-  if (i < 4.5) return vec3(0.025, 0.025, 0.03);   // crow
+  if (i < 4.5) return vec3(0.021, 0.027, 0.040);   // crow
   if (i < 5.5) return vec3(0.22, 0.15, 0.09);     // buzzard
   if (i < 6.5) return vec3(0.2, 0.16, 0.1);       // duck
   if (i < 7.5) return vec3(0.05, 0.05, 0.05);     // starling
@@ -107,27 +43,54 @@ vec3 nwBirdBelly(float i){
 }`;
 
 function birdMaterial(key) {
-  const m = new THREE.MeshLambertMaterial({side: THREE.DoubleSide});
+  const m = new THREE.MeshStandardMaterial({side: THREE.DoubleSide, roughness: 0.72});
   patch(m, {key: 'bird:' + key,
-    vertexHead: `attribute vec4 aBird; attribute float aPart; attribute float aShade; varying vec3 vBirdCol;` + PALETTE,
-    vertex: [['#include <begin_vertex>', `#include <begin_vertex>
-      {
-        // aBird: x flap phase, y flap amplitude, z wing fold (0 open, 1 folded), w species colour.
-        float w = aPart > 0.5 ? aPart - 1.0 : 0.0;
-        if (aPart > 0.5) {
-          float s = sign(transformed.x);
-          float span = mix(1.0, 0.18, aBird.z);
-          float ang = sin(aBird.x) * aBird.y + 0.12 * (1.0 - aBird.z);
-          float r = (abs(transformed.x) - 0.08) * span;
-          float outer = max(0.0, r - 0.4) * sin(aBird.x - 0.6) * aBird.y * 0.5;
-          transformed.x = s * (0.08 + r * cos(ang));
-          transformed.y += r * sin(ang) + outer;
-          transformed.z -= aBird.z * r * 0.9;
+    vertexHead: `attribute vec4 aBird; attribute float aBirdSpan; attribute float aWing; attribute vec3 aShade;
+      varying vec3 vBirdCol; varying vec3 vBirdPoint; varying vec3 vFeather;
+      ${PALETTE}
+      vec3 nwWingPose(vec3 vector, bool normalOnly) {
+        if (abs(aWing) < 0.5) return vector;
+        vec3 shoulder = vec3(aWing * 0.10, 0.033, 0.05);
+        vec3 rel = normalOnly ? vector : vector - shoulder;
+        rel.x *= aWing;
+        float outer = smoothstep(0.42, 1.06, abs(position.x));
+        float span = aBirdSpan * 0.58 * mix(1.0, 0.83, aBird.z);
+        rel.x = normalOnly ? rel.x / span : rel.x * span;
+        float sweep = aBird.z * 1.43 + outer * (0.17 + 0.16 * sin(aBird.x - 0.65)) * (1.0 - aBird.z);
+        float c = cos(sweep), s = sin(sweep);
+        rel.xz = vec2(c * rel.x + s * rel.z, c * rel.z - s * rel.x);
+        float shoulderBeat = sin(aBird.x) * aBird.y + 0.10 - aBird.z * 0.43;
+        float wristBeat = outer * sin(aBird.x - 0.74) * aBird.y * 0.46;
+        float angle = shoulderBeat + wristBeat;
+        c = cos(angle); s = sin(angle);
+        rel.xy = vec2(c * rel.x - s * rel.y, s * rel.x + c * rel.y);
+        rel.x *= aWing;
+        if (normalOnly) return normalize(rel);
+        return rel + shoulder;
+      }`,
+    vertex: [['#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+      objectNormal = nwWingPose(objectNormal, true);`],
+      ['#include <begin_vertex>', `#include <begin_vertex>
+        transformed = nwWingPose(transformed, false);
+        if (aShade.y > 0.5 && aShade.y < 1.5 && position.z > 0.39) {
+          float length = aBird.w < 3.5 ? 0.48 : aBird.w < 4.5 ? 1.0 : 0.82;
+          transformed.z = 0.39 + (transformed.z - 0.39) * length;
         }
-        vBirdCol = mix(nwBirdBelly(aBird.w), nwBirdBack(aBird.w), aShade);
-      }`]],
-    fragmentHead: 'varying vec3 vBirdCol;',
-    fragment: [['#include <color_fragment>', 'diffuseColor.rgb = vBirdCol;']]});
+        vBirdPoint = position;
+        vFeather = aShade;
+        vBirdCol = mix(nwBirdBelly(aBird.w), nwBirdBack(aBird.w), aShade.x);
+        if (aShade.y > 0.5 && aShade.y < 1.5) vBirdCol = aBird.w > 3.5 && aBird.w < 5.5
+          ? vec3(0.017, 0.019, 0.022) : vec3(0.20, 0.14, 0.095);
+        if (aShade.y > 1.5 && aShade.y < 2.5) vBirdCol = vec3(0.008, 0.005, 0.004);
+      `]],
+    fragmentHead: 'varying vec3 vBirdCol; varying vec3 vBirdPoint; varying vec3 vFeather;',
+    fragment: [['#include <color_fragment>', `
+      float shaft = step(2.5, vFeather.y) * vFeather.z;
+      float strands = nwNoise(vec2(vBirdPoint.x * 108.0 + vBirdPoint.y * 91.0, vBirdPoint.z * 32.0));
+      float plumage = 1.0 - step(0.5, vFeather.y) + step(2.5, vFeather.y);
+      diffuseColor.rgb = vBirdCol * (1.0 + ((strands - 0.44) * 0.44 + shaft * 0.19) * plumage);
+    `], ['#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      if (vFeather.y > 0.5 && vFeather.y < 2.5) roughnessFactor = vFeather.y < 1.5 ? 0.47 : 0.18;`]]});
   return m;
 }
 
@@ -140,13 +103,26 @@ export class Birds {
     this.capacity = 256;
     this.mesh = new THREE.InstancedMesh(birdGeometry(), birdMaterial('small'), this.capacity);
     this.mesh.geometry.setAttribute('aBird', new THREE.InstancedBufferAttribute(new Float32Array(this.capacity * 4), 4).setUsage(THREE.DynamicDrawUsage));
+    this.mesh.geometry.setAttribute('aBirdSpan', new THREE.InstancedBufferAttribute(new Float32Array(this.capacity), 1).setUsage(THREE.DynamicDrawUsage));
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.mesh.frustumCulled = false; this.mesh.castShadow = false; this.mesh.count = 0;
     this.group.add(this.mesh);
-    this.heronMesh = new THREE.InstancedMesh(heronGeometry(), birdMaterial('heron'), 4);
-    this.heronMesh.geometry.setAttribute('aBird', new THREE.InstancedBufferAttribute(new Float32Array(16), 4).setUsage(THREE.DynamicDrawUsage));
-    this.heronMesh.frustumCulled = false; this.heronMesh.count = 0; this.heronMesh.castShadow = true;
-    this.group.add(this.heronMesh);
+    const stationaryBird = (name, max, shadow) => {
+      const material = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.82});
+      patch(material, {key: 'resting-bird:' + name,
+        vertexHead: 'varying vec3 vFeathers;', fragmentHead: 'varying vec3 vFeathers;',
+        vertex: [['#include <begin_vertex>', '#include <begin_vertex>\n vFeathers = position;']],
+        fragment: [['#include <color_fragment>', `#include <color_fragment>
+          float fibres = nwNoise(vec2(vFeathers.z * 94.0 + vFeathers.y * 106.0, vFeathers.x * 210.0));
+          diffuseColor.rgb *= (0.84 + 0.29 * fibres) * (1.0 - uWet * 0.14);`]]});
+      const mesh = new THREE.InstancedMesh(standingBird(name), material, max);
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      mesh.frustumCulled = false; mesh.count = 0; mesh.castShadow = shadow; mesh.receiveShadow = true;
+      this.group.add(mesh);
+      return mesh;
+    };
+    this.heronMesh = stationaryBird('heron', 4, true);
+    this.duckMesh = stationaryBird('mallard', 20, false);
     this.flocks = [];
     this.fliers = [];       // crows, buzzards
     this.herons = [];
@@ -458,22 +434,33 @@ export class Birds {
   // ------------------------------------------------------------- drawing
   write() {
     let n = 0;
+    let ducks = 0;
+    const flight = this.mesh.geometry.getAttribute('aBird');
+    const span = this.mesh.geometry.getAttribute('aBirdSpan');
+    const pose = (mesh, index, p, yaw, pitch = 0, roll = 0) => {
+      this.e.set(pitch, yaw, roll, 'YXZ');
+      this.q.setFromEuler(this.e);
+      this.m.compose(p, this.q, this.s.setScalar(1));
+      this.m.toArray(mesh.instanceMatrix.array, index * 16);
+    };
     const put = (b, spec, flapAmp, fold, pitch = 0) => {
       if (n >= this.capacity) return;
       this.e.set(pitch, b.yaw, b.bank || 0, 'YXZ');
       this.q.setFromEuler(this.e);
-      this.s.set(spec.size * spec.span, spec.size, spec.size);
-      // Wing span is in x; body length uses the size directly.
-      this.m.compose(b.p, this.q, this.s.set(spec.size * (fold > 0.5 ? 1 : spec.span), spec.size, spec.size));
+      this.m.compose(b.p, this.q, this.s.setScalar(spec.size));
       this.m.toArray(this.mesh.instanceMatrix.array, n * 16);
-      const a = this.mesh.geometry.getAttribute('aBird').array;
-      a[n * 4] = b.phase; a[n * 4 + 1] = flapAmp; a[n * 4 + 2] = fold; a[n * 4 + 3] = spec.color;
+      flight.setXYZW(n, b.phase, flapAmp, fold, spec.color);
+      span.setX(n, spec.span);
       n++;
     };
     for (const f of this.flocks) {
       const spec = BIRD[f.species];
       for (const b of f.birds) {
-        if (b.state === 'flying') {
+        if (f.species === 'duck' && b.state !== 'flying' && ducks < this.duckMesh.instanceMatrix.count) {
+          this.v.copy(b.p);
+          this.v.y += 0.006 * Math.sin(b.phase);
+          pose(this.duckMesh, ducks++, this.v, b.yaw, 0.022 * Math.sin(b.phase + 0.5), b.bank || 0);
+        } else if (b.state === 'flying') {
           const flapping = !spec.bound || b.flapT > 0;
           put(b, spec, flapping ? 0.9 : 0.05, flapping ? 0 : 0.7, -b.vel.y / spec.speed * 0.4);
         } else {
@@ -487,33 +474,28 @@ export class Birds {
       const spec = BIRD[f.species];
       for (const b of f.birds) put(b, spec, b.flapT > 0 ? (f.species === 'crow' ? 0.7 : 0.45) : 0.03, 0);
     }
+    this.duckMesh.count = ducks;
+    this.duckMesh.instanceMatrix.needsUpdate = true;
+    let perched = 0;
+    for (const heron of this.herons) {
+      if (heron.state === 'fly') {
+        put({p: heron.p, yaw: heron.yaw, phase: heron.phase}, {size: 0.95, span: 1.9, color: 8}, 0.75, 0);
+      } else if (perched < this.heronMesh.instanceMatrix.count) {
+        pose(this.heronMesh, perched++, heron.p, heron.yaw);
+      }
+    }
+    this.heronMesh.count = perched;
+    this.heronMesh.instanceMatrix.needsUpdate = true;
     this.mesh.count = n;
     this.mesh.instanceMatrix.needsUpdate = true;
-    this.mesh.geometry.getAttribute('aBird').needsUpdate = true;
-    // Herons.
-    let h = 0;
-    for (const her of this.herons) {
-      this.e.set(her.state === 'fly' ? -0.1 : 0, her.yaw, 0, 'YXZ'); this.q.setFromEuler(this.e);
-      this.m.compose(her.p, this.q, this.s.set(1, 1, 1));
-      this.m.toArray(this.heronMesh.instanceMatrix.array, h * 16);
-      const a = this.heronMesh.geometry.getAttribute('aBird').array;
-      a[h * 4] = her.phase; a[h * 4 + 1] = 0; a[h * 4 + 2] = 0; a[h * 4 + 3] = 8;
-      h++;
-    }
-    this.heronMesh.count = h;
-    this.heronMesh.instanceMatrix.needsUpdate = true;
-    this.heronMesh.geometry.getAttribute('aBird').needsUpdate = true;
-    // A flying heron is drawn as a big grey bird with slow wingbeats.
-    for (const her of this.herons) if (her.state === 'fly' && n < this.capacity) {
-      this.heronMesh.count = 0;
-      put({p: her.p, yaw: her.yaw, phase: her.phase}, {size: 0.95, span: 1.9, color: 8}, 0.75, 0);
-      this.mesh.count = n;
-    }
+    flight.needsUpdate = true;
+    span.needsUpdate = true;
   }
 
   dispose() {
     this.app.scene.remove(this.group);
     this.mesh.geometry.dispose(); this.mesh.material.dispose();
     this.heronMesh.geometry.dispose(); this.heronMesh.material.dispose();
+    this.duckMesh.geometry.dispose(); this.duckMesh.material.dispose();
   }
 }

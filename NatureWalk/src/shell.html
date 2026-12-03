@@ -29,6 +29,11 @@ button { font: inherit; color: inherit; }
 #loading-line { font-family: var(--serif); font-style: italic; color: var(--ink-soft); font-size: 16px; min-height: 22px; text-align: center; padding: 0 28px; }
 #loading-bar { width: 140px; height: 2px; background: var(--line); margin-top: 26px; border-radius: 1px; overflow: hidden; }
 #loading-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.4s ease; }
+#loading-help { margin: 8px 24px 0; max-width: 40ch; color: var(--ink-soft); font-size: 14px; line-height: 1.5; text-align: center; }
+#loading-actions:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 24px 0; }
+.loading-action { padding: 10px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--glass);
+  color: var(--ink); font-size: 14px; text-decoration: none; cursor: pointer; }
+.loading-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Joystick */
 #stick { position: fixed; left: 0; top: 0; width: 120px; height: 120px; border-radius: 50%; z-index: 5; pointer-events: none;
@@ -113,7 +118,16 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px;
 </head>
 <body>
 <canvas id="view"></canvas>
-<div id="loading"><h1>Nature Walk</h1><div id="loading-line">Finding a quiet place…</div><div id="loading-bar"><div id="loading-fill"></div></div></div>
+<div id="loading">
+  <h1>Nature Walk</h1>
+  <div id="loading-line" role="status">Finding a quiet place…</div>
+  <div id="loading-bar"><div id="loading-fill"></div></div>
+  <p id="loading-help" hidden></p>
+  <div id="loading-actions" hidden>
+    <a id="loading-open" class="loading-action" target="_blank" rel="noopener" hidden>Open in browser tab</a>
+    <button id="loading-retry" class="loading-action" type="button">Reload</button>
+  </div>
+</div>
 <div id="stick"><div id="stick-knob"></div></div>
 <div id="hud">
   <div id="place"></div>

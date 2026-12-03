@@ -2,25 +2,47 @@
 // A pure function of the seed: heights, climate, water and rare landforms
 // for any (x, z) in metres. Everything visual is derived from these fields.
 import {Noise2D} from '../core/noise.js';
-import {rngFor, clamp, smoothstep, lerp} from '../core/random.js';
+import {hashUnit, rngFor, clamp, smoothstep, lerp} from '../core/random.js';
+import {channelLane, DRAINAGE_SECTION, mainChannel, STREAM_SAMPLE_STEP, tributary, valleyHeight} from './drainage.js';
 
-export const GENERATOR_REVISION = 6;
-const HYDRO = 512;          // brook region size (m)
+export const GENERATOR_REVISION = 10;
+const HYDRO = DRAINAGE_SECTION;
 const FEATURE = 1024;       // rare landform region size (m)
 const GRID = 32;            // water influence lookup cell (m)
-const STEP = 2.5;           // brook path sample spacing (m)
-const FLOW = 3;             // drainage grid spacing (m)
-const MAX_CELLS = 300;      // longest route (~900 m) stays within two regions
+const STEP = STREAM_SAMPLE_STEP;
 
 const POND_SLICES = 128;
 const TAU = Math.PI * 2;
 
+function jointOffset(s, seed) {
+  const block = Math.floor(s);
+  const edge = smoothstep(0.61, 0.94, s - block);
+  return lerp(hashUnit(block, seed), hashUnit(block + 1, seed), edge) * 2 - 1;
+}
+
 export function brookSurface(b, k, t) {
-  if (!b.falls[k]) return lerp(b.level[k], b.level[k + 1], t);
+  if (!b.falls[k]) {
+    // Runoff loses height in short riffles separated by quieter pools.
+    const runout = b.runout[k];
+    const grade = runout ? lerp(t, smoothstep(0.34, 0.81, t), runout * 0.84) : t;
+    return lerp(b.level[k], b.level[k + 1], grade);
+  }
   // A shallow run-up, a concentrated drop beyond the lip, and a short
   // run-out. This same profile drives the ground, water and wading depth.
   const falling = clamp((t - 0.23) / 0.60, 0, 1);
   return lerp(b.level[k], b.level[k + 1], 0.09 * t + 0.91 * falling * falling);
+}
+
+export function brookHalfWidth(b, k, t) {
+  const shoulder = b.runout[k] * 0.62 * smoothstep(0, 0.30, t) * (1 - smoothstep(0.45, 1, t));
+  return lerp(b.width[k], b.width[k + 1], t) * (1 + shoulder);
+}
+
+export function brookBankWidth(b, k, t, side) {
+  const skew = lerp(b.skew[k], b.skew[k + 1], t);
+  const s = (k + t) * STEP + (b.side ? 0 : b.section * HYDRO);
+  const wave = Math.sin(s * 0.83 + side * 1.9) * 0.073 + Math.sin(s * 1.74 + side * 3.8) * 0.035;
+  return brookHalfWidth(b, k, t) * (1 + skew * side + wave);
 }
 
 function pondShoreSample(p, angle, channel) {
@@ -44,8 +66,6 @@ export class WorldGen {
     this.nMisc = new Noise2D(s ^ 0xabcdef);
     this.featureRegions = new Map();
     this.hydroRegions = new Map();
-    this.rawRegions = new Map();
-    this.routeCells = new Map();
     this.hydroReady = new Set();
     this.waterGrid = new Map();
     this.brooks = [];
@@ -75,7 +95,7 @@ export class WorldGen {
 
   // ---------------------------------------------------------------- heights
   // Large-scale relief used for drainage (no small detail, no carving).
-  smoothHeight(x, z) {
+  smoothHeight(x, z, landform) {
     const wx = x + 90 * this.nWarp.get(x / 800, z / 800), wz = z + 90 * this.nWarp.get(x / 800 + 50, z / 800 - 30);
     const macro = this.nMacro.fbm(x / 2600, z / 2600, 3);
     const hills = this.nHills.fbm(wx / 560, wz / 560, 2);
@@ -83,12 +103,12 @@ export class WorldGen {
     const ridge = this.nRidge.ridged(wx / 380, wz / 380, 2);
     const open = smoothstep(0.12, 0.36, this.nOpen.fbm(x / 430, z / 430, 3) * 0.85);
     let h = macro * 58 + hills * (17 + 9 * rockField) * (1 - 0.35 * open) + ridge * 30 * Math.pow(rockField, 1.4);
-    h += this.cliffOffset(x, z);
-    return h;
+    h += this.cliffOffset(x, z, landform);
+    return valleyHeight(this.seed, x, z, h);
   }
 
-  baseHeight(x, z) {
-    let h = this.smoothHeight(x, z);
+  baseHeight(x, z, landform) {
+    let h = this.smoothHeight(x, z, landform);
     const d = this.nDetail;
     const open = smoothstep(0.12, 0.36, this.nOpen.fbm(x / 430, z / 430, 3) * 0.85);
     h += d.fbm(x / 150 + 7.7, z / 150 - 2.2, 2) * 4.2 * (1 - 0.4 * open);
@@ -105,7 +125,7 @@ export class WorldGen {
 
   // Ground height plus water and climate details in one evaluation.
   sample(x, z, o = {}) {
-    const base = this.baseHeight(x, z);
+    const base = this.baseHeight(x, z, o);
     o.h = this.applyWater(x, z, base, o);
     this.climate(x, z, o);
     o.carved = base - o.h;
@@ -113,6 +133,7 @@ export class WorldGen {
     o.moist = clamp(o.moist + wetBoost, 0, 1);
     // Forest density: thins in meadows, on bare rock, by water and in glades.
     let forest = (1 - o.open) * (1 - 0.65 * smoothstep(0.6, 0.95, o.rock)) * (1 - 0.8 * o.glade);
+    forest *= (1 - 0.72 * o.gorgeBank) * (1 - 0.84 * Math.max(o.cliffFace, o.cliffTalus * 0.72));
     if (o.waterEdge < 4) forest *= o.waterEdge / 4;
     o.forest = clamp(forest, 0, 1);
     return o;
@@ -120,10 +141,11 @@ export class WorldGen {
 
   // Distant terrain: no water carving (channels are sub-pixel that far away).
   sampleFar(x, z, o = {}) {
-    o.h = this.baseHeight(x, z);
+    o.h = this.baseHeight(x, z, o);
     this.climate(x, z, o);
     o.carved = 0; o.water = undefined; o.waterDepth = 0; o.waterEdge = 999; o.gorgeBank = 0;
-    o.forest = clamp((1 - o.open) * (1 - 0.65 * smoothstep(0.6, 0.95, o.rock)) * (1 - 0.8 * o.glade), 0, 1);
+    o.forest = clamp((1 - o.open) * (1 - 0.65 * smoothstep(0.6, 0.95, o.rock)) * (1 - 0.8 * o.glade)
+      * (1 - 0.84 * Math.max(o.cliffFace, o.cliffTalus * 0.72)), 0, 1);
     return o;
   }
 
@@ -163,24 +185,68 @@ export class WorldGen {
     return r;
   }
 
-  cliffOffset(x, z) {
+  cliffCross(c, u) {
+    const arc = (c.height > 21 ? -9 : -5) * (u / c.half) ** 2;
+    const shelf = 2.7 * jointOffset(u / 21.8 + c.jag, c.jag * 431);
+    const warp = this.nMisc.get(u / 37 + c.jag, 3.3) * 1.2;
+    const recess = 1.9 * smoothstep(0.05, 0.63, this.nMisc.get(u / 8.2 - c.jag, 4.4));
+    return arc + shelf + warp + recess;
+  }
+
+  cliffOffset(x, z, landform) {
     const fi = Math.floor(x / FEATURE), fj = Math.floor(z / FEATURE);
     let total = 0;
+    if (landform) { landform.cliffFace = 0; landform.cliffAlong = 0; landform.cliffTalus = 0; }
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
       const reg = this.featureRegion(fi + a, fj + b);
       for (const c of reg.cliffs) {
         const dx = x - c.cx, dz = z - c.cz;
         const u = dx * c.ux + dz * c.uz;
         if (Math.abs(u) > c.half + 10) continue;
-        let v = -dx * c.uz + dz * c.ux;
-        if (v < -30 || v > 300) continue;
+        const cross = -dx * c.uz + dz * c.ux;
+        if (cross < -42 || cross > 304) continue;
         const along = 1 - smoothstep(c.half - 70, c.half, Math.abs(u));
         if (along <= 0) continue;
-        v += 3.2 * this.nMisc.get(u / 14 + c.jag, 3.3) + 1.1 * this.nMisc.get(u / 4.5, c.jag);
-        const face = smoothstep(-1.4, 1.6, v);
+        const v = cross - this.cliffCross(c, u);
+        const great = c.height > 21;
+        // Joints in individual rock beds have independent offsets and
+        // widths. A recess in one bed does not repeat through the full face.
+        const fault = jointOffset(u / 9.1 + 0.39, c.jag * 519);
+        const bottom = -3.2 + 1.25 * fault;
+        const undercut = smoothstep(0.10, 0.67, this.nMisc.get(u / 5.4 + c.jag, -8.1));
+        const bottomEnd = bottom + lerp(0.84, 2.17, 0.5 + 0.5 * fault) + 0.65 * undercut;
+        const middleStart = Math.max(bottomEnd + 0.35, 0.3 + 2.25 * jointOffset(u / 12.6 + 0.72, c.jag * 269));
+        const middleEnd = middleStart + 1.29 + 0.46 * this.nMisc.get(u / 5.6, c.jag + 5);
+        const capStart = Math.max(middleEnd + 0.24, 3.65 + 2.25 * jointOffset(u / 7.3 - 0.31, c.jag * 181) + 0.93 * undercut);
+        const thick = this.nMisc.get(u / 11.3, c.jag + 7);
+        const baseHeight = (great ? 0.52 : 0.37) + 0.12 * thick;
+        const middleHeight = (great ? 0.21 : 0.31) - 0.052 * thick;
+        const apron = 0.13 * smoothstep(-23 + 3.4 * fault, bottom, v);
+        const base = baseHeight * smoothstep(bottom, bottomEnd, v);
+        const middle = middleHeight * smoothstep(middleStart, middleEnd, v);
+        const crest = (0.87 - baseHeight - middleHeight) * smoothstep(capStart, capStart + 1.38, v);
+        const face = apron + base + middle + crest;
         // Plateau tilts up away from the face, then falls away again behind.
         const plateau = (1 + 0.35 * smoothstep(0, 120, v)) * (1 - smoothstep(150, 290, v));
-        total += c.height * along * face * plateau;
+        const exposed = along * smoothstep(bottom - 2.7, bottom, v) * (1 - smoothstep(capStart + 1.45, capStart + 4.6, v));
+        // Blend fine relief out on the crest so sub-metre detail on a
+        // steep slope does not turn the skyline into a row of mesh spikes.
+        const wallRelief = exposed * (1 - smoothstep(capStart, capStart + 1.7, v));
+        const erosion = wallRelief ? this.nDetail.get(u * 0.71 + c.jag, v * 0.67) * 0.32
+          + this.nDetail.get(u * 1.8, v * 1.38 + c.jag) * 0.08 : 0;
+        total += c.height * along * face * plateau + erosion * wallRelief;
+        if (landform) {
+          if (exposed > landform.cliffFace) {
+            landform.cliffFace = exposed;
+            landform.cliffAlong = u + c.jag;
+          }
+          if (v > -22 && v < capStart + 4) {
+            const debris = this.nMisc.get(u / 5.4 + c.jag, v / 6.3) * 3.75;
+            const foot = smoothstep(-20 + debris, bottom - 3 + debris * 0.52, v);
+            const shoulder = (1 - smoothstep(bottom - 1.1, bottom + 1.3, v));
+            landform.cliffTalus = Math.max(landform.cliffTalus, along * foot * shoulder);
+          }
+        }
       }
     }
     return total;
@@ -257,240 +323,28 @@ export class WorldGen {
     }
   }
 
-  // ---------------------------------------------------------------- water
-  // Drainage uses a memoryless flow field on a 3 m grid: from any cell the
-  // next cell is a strictly lower neighbour chosen by slope plus a meander
-  // field. Routes that reach the same cell share their whole downstream path,
-  // so brooks join exactly. At every cell the route with the longest upstream
-  // length continues and the others end there as tributaries. This rule is
-  // independent of generation order, so the world is identical on every visit.
+  // A tile owns one section of the perennial channel and two tributaries.
+  // The shared channel functions give adjoining tiles the exact same position,
+  // elevation, and width at their join, regardless of streaming order.
   ensureHydro(x, z) {
-    const hi = Math.floor(x / HYDRO), hj = Math.floor(z / HYDRO);
-    const key = hi + ',' + hj;
+    const lane = channelLane(x), row = Math.floor(z / HYDRO);
+    const key = lane + ',' + row;
     if (this.hydroReady.has(key)) return;
-    for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) this.finalRegion(hi + a, hj + b);
     this.hydroReady.add(key);
+    for (let i = lane - 1; i <= lane + 1; i++) {
+      for (let j = row - 1; j <= row + 1; j++) this.finalRegion(i, j);
+    }
   }
 
-  rawRegion(i, j) {
-    const key = i + ',' + j;
-    let reg = this.rawRegions.get(key);
-    if (reg) return reg;
-    reg = {routes: []};
-    this.rawRegions.set(key, reg);
-    const rng = rngFor(this.seed, 'hydro', i, j);
-    const ox = i * HYDRO, oz = j * HYDRO;
-    const c = this.climate(ox + HYDRO / 2, oz + HYDRO / 2, {});
-    const springs = [];
-    const count = 1 + rng.weighted([0.3 - c.moist * 0.2, 0.4, 0.3 + c.moist * 0.2]);
-    for (let k = 0; k < count; k++) {
-      let best = null, bh = -1e9;
-      for (let t = 0; t < 6; t++) {
-        const x = ox + rng.range(20, HYDRO - 20), z = oz + rng.range(20, HYDRO - 20);
-        const h = this.smoothHeight(x, z) + rng.range(0, 8);
-        if (h > bh) { bh = h; best = {x, z}; }
-      }
-      springs.push(best);
-    }
-    // Springs behind escarpments make waterfalls over the face.
-    for (const cl of this.cliffsNear(ox + HYDRO / 2, oz + HYDRO / 2, HYDRO)) {
-      const along = rngFor(this.seed, 'cliffspring', Math.floor(cl.cx), Math.floor(cl.cz)).range(-0.35, 0.35) * cl.half;
-      const sx = cl.cx + cl.ux * along - cl.uz * 100, sz = cl.cz + cl.uz * along + cl.ux * 100;
-      if (Math.floor(sx / HYDRO) === i && Math.floor(sz / HYDRO) === j) springs.push({x: sx, z: sz, cliff: true});
-    }
-    springs.forEach((sp, k) => {
-      const route = this.traceRoute(sp, (Math.imul(i, 73856093) ^ Math.imul(j, 19349663) ^ Math.imul(k + 1, 83492791)) >>> 0);
-      route.gorge = rngFor(this.seed, 'gorge', i, j, k).chance(0.05);
-      route.cliff = !!sp.cliff;
-      reg.routes.push(route);
-      for (let n = 0; n < route.cells.length; n += 2) {
-        const ck = route.cells[n] * 1048576 + route.cells[n + 1];
-        let list = this.routeCells.get(ck);
-        if (!list) { list = []; this.routeCells.set(ck, list); }
-        list.push(route, n >> 1);
-      }
-    });
-    // Occasional still pool with no inflow, in a hollow.
-    if (rng.chance(0.22 + c.moist * 0.3)) {
-      const x = ox + rng.range(40, HYDRO - 40), z = oz + rng.range(40, HYDRO - 40);
-      reg.pool = {x, z, r: rng.range(4.5, 10)};
-    }
-    return reg;
-  }
-
-  traceRoute(spring, hash) {
-    const F = FLOW, cells = [];
-    let ix = Math.round(spring.x / F), iz = Math.round(spring.z / F);
-    let pit = false;
-    const nb = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
-    for (let k = 0; k < MAX_CELLS; k++) {
-      cells.push(ix, iz);
-      const x = ix * F, z = iz * F;
-      const h0 = this.smoothHeight(x, z);
-      const hE = this.smoothHeight(x + F, z), hW = this.smoothHeight(x - F, z), hN = this.smoothHeight(x, z + F), hS = this.smoothHeight(x, z - F);
-      let gx = hW - hE, gz = hS - hN;
-      const gl = Math.hypot(gx, gz) || 1;
-      gx = gx / gl + 0.95 * this.nMisc.get(x / 70 + 3.7, z / 70 - 1.3);
-      gz = gz / gl + 0.95 * this.nMisc.get(x / 70 - 8.1, z / 70 + 6.6);
-      let best = -1, bestScore = -1e9;
-      for (let n = 0; n < 8; n++) {
-        const dx = nb[n][0], dz = nb[n][1];
-        const align = (dx * gx + dz * gz) / (dx && dz ? 1.4142 : 1);
-        const h = dx === 1 && dz === 0 ? hE : dx === -1 && dz === 0 ? hW : dx === 0 && dz === 1 ? hN : dx === 0 && dz === -1 ? hS
-          : this.smoothHeight(x + dx * F, z + dz * F);
-        if (h0 - h <= 1e-3) continue;
-        if (align > bestScore) { bestScore = align; best = n; }
-      }
-      if (best < 0) { pit = true; break; }
-      ix += nb[best][0]; iz += nb[best][1];
-    }
-    return {cells, pit, hash, spring};
-  }
-
-  finalRegion(i, j) {
-    const key = i + ',' + j;
+  finalRegion(lane, row) {
+    const key = lane + ',' + row;
     if (this.hydroRegions.has(key)) return;
     this.hydroRegions.set(key, true);
-    for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) this.rawRegion(i + a, j + b);
-    const reg = this.rawRegion(i, j);
-    reg.routes.forEach((route, k) => this.finaliseRoute(route, rngFor(this.seed, 'brook', i, j, k)));
-    if (reg.pool) {
-      const rng = rngFor(this.seed, 'pool', i, j);
-      const low = this.descend(reg.pool.x, reg.pool.z, 160);
-      if (low) this.addPond(low.x, low.z, low.level - 0.15, reg.pool.r, rng, false);
+    for (const brook of [mainChannel(this.seed, lane, row), tributary(this, lane, row, -1), tributary(this, lane, row, 1)]) {
+      brook.index = this.brooks.length;
+      this.brooks.push(brook);
+      for (let k = 0; k < brook.x.length - 1; k++) this.registerSegment(brook, k);
     }
-  }
-
-  finaliseRoute(route, rng) {
-    const cells = route.cells, count = cells.length >> 1;
-    let end = count, joined = false;
-    for (let k = 1; k < count && !joined; k++) {
-      const list = this.routeCells.get(cells[2 * k] * 1048576 + cells[2 * k + 1]);
-      for (let n = 0; n < list.length; n += 2) {
-        const other = list[n], idx = list[n + 1];
-        if (other === route) continue;
-        if (idx > k || (idx === k && other.hash > route.hash)) { end = k + 1; joined = true; break; }
-      }
-    }
-    if (end < 10) return;
-    // Upstream accumulation (metres of upstream channel) at each cell.
-    const acc = new Float32Array(end);
-    for (let k = 0; k < end; k++) {
-      const list = this.routeCells.get(cells[2 * k] * 1048576 + cells[2 * k + 1]);
-      let a = 0;
-      for (let n = 0; n < list.length; n += 2) a += list[n + 1] * FLOW;
-      acc[k] = a;
-    }
-    // Smooth the grid path (Chaikin) and resample at STEP spacing.
-    let px = [], pz = [], pa = [];
-    for (let k = 0; k < end; k++) { px.push(cells[2 * k] * FLOW); pz.push(cells[2 * k + 1] * FLOW); pa.push(acc[k]); }
-    for (let it = 0; it < 2; it++) {
-      const nx = [px[0]], nz = [pz[0]], na = [pa[0]];
-      for (let k = 0; k < px.length - 1; k++) {
-        nx.push(px[k] * 0.75 + px[k + 1] * 0.25, px[k] * 0.25 + px[k + 1] * 0.75);
-        nz.push(pz[k] * 0.75 + pz[k + 1] * 0.25, pz[k] * 0.25 + pz[k + 1] * 0.75);
-        na.push(pa[k] * 0.75 + pa[k + 1] * 0.25, pa[k] * 0.25 + pa[k + 1] * 0.75);
-      }
-      nx.push(px[px.length - 1]); nz.push(pz[pz.length - 1]); na.push(pa[pa.length - 1]);
-      px = nx; pz = nz; pa = na;
-    }
-    const xs = [px[0]], zs = [pz[0]], as = [pa[0]];
-    let carry = 0;
-    for (let k = 1; k < px.length; k++) {
-      let ax = px[k - 1], az = pz[k - 1];
-      const seg = Math.hypot(px[k] - ax, pz[k] - az);
-      let pos = STEP - carry;
-      while (pos <= seg) {
-        const t = pos / seg;
-        xs.push(ax + (px[k] - ax) * t); zs.push(az + (pz[k] - az) * t); as.push(pa[k - 1] + (pa[k] - pa[k - 1]) * t);
-        pos += STEP;
-      }
-      carry = seg - (pos - STEP);
-    }
-    if (joined || Math.hypot(xs[xs.length - 1] - px[px.length - 1], zs[zs.length - 1] - pz[pz.length - 1]) > 0.5) {
-      xs.push(px[px.length - 1]); zs.push(pz[pz.length - 1]); as.push(pa[pa.length - 1]);
-    }
-    const n = xs.length;
-    if (n < 6) return;
-    const brook = {id: route.hash, x: new Float32Array(xs), z: new Float32Array(zs), level: new Float32Array(n), width: new Float32Array(n),
-      depth: new Float32Array(n), bank: new Float32Array(n), skew: new Float32Array(n), falls: new Float32Array(n - 1),
-      acc: new Float32Array(as), length: n * STEP,
-      gorge: route.gorge, cliff: route.cliff, joined, minX: 1e9, minZ: 1e9, maxX: -1e9, maxZ: -1e9};
-    const gStart = rng.range(0.15, 0.4) * n, gEnd = Math.min(n - 10, gStart + rng.range(0.25, 0.45) * n), gDepth = rng.range(6, 11);
-    // A brook that neither joins nor reaches a hollow sinks away into the ground.
-    const sinks = !joined && !route.pit;
-    const grade = new Float32Array(n), phase = (route.hash % 1009) / 1009 * Math.PI * 2;
-    for (let k = 0; k < n; k++) {
-      const dist = k * STEP;
-      const swing = dist / 2.9 + phase + 1.7 * this.nMisc.get(dist / 29 + 5.4, phase);
-      const pool = smoothstep(-0.43, 0.72, Math.sin(swing + 0.65));
-      let w = (0.42 + 0.36 * Math.sqrt(as[k] / 40)) * lerp(0.67, 1.39, pool);
-      w = Math.min(4.6, w + (route.cliff ? 0.3 : 0));
-      if (k < 8) w *= 0.55 + 0.45 * k / 8;
-      if (sinks && k > n - 16) w *= (n - k) / 16;
-      let carve = 0;
-      if (route.gorge) carve = gDepth * smoothstep(gStart, gStart + 30, k) * (1 - smoothstep(gEnd - 30, gEnd, k));
-      const confined = smoothstep(0.3, 2.5, carve);
-      w *= lerp(1, lerp(0.78, 1.29, pool), confined);
-      const lo = Math.max(0, k - 1), hi = Math.min(n - 1, k + 1);
-      const dx = xs[hi] - xs[lo], dz = zs[hi] - zs[lo], len = Math.hypot(dx, dz) || 1;
-      const ends = smoothstep(1, 8, k) * smoothstep(1, 8, n - 1 - k);
-      // Stay near the drainage route and keep its spring and outlet fixed.
-      const meander = (Math.sin(swing) * 0.83 + Math.sin(swing * 1.89 - 0.55) * 0.17)
-        * Math.min(1.45, w * 0.84) * ends * lerp(1, 0.57, confined);
-      brook.x[k] = xs[k] - dz / len * meander;
-      brook.z[k] = zs[k] + dx / len * meander;
-      brook.width[k] = Math.max(0.18, w);
-      brook.depth[k] = 0.09 + 0.095 * brook.width[k] + 0.20 * pool;
-      brook.skew[k] = Math.sin(swing - 0.70) * 0.32 * lerp(1, 0.5, confined);
-      brook.bank[k] = carve > 1 ? 3.2 : 0.5;
-      grade[k] = this.baseHeight(brook.x[k], brook.z[k]) - lerp(0.085, 0.20, confined) - carve;
-      brook.minX = Math.min(brook.minX, brook.x[k]); brook.maxX = Math.max(brook.maxX, brook.x[k]);
-      brook.minZ = Math.min(brook.minZ, brook.z[k]); brook.maxZ = Math.max(brook.maxZ, brook.z[k]);
-    }
-    let level = Infinity;
-    for (let k = 0; k < n; k++) {
-      const smoothed = (grade[Math.max(0, k - 1)] + 2 * grade[k] + grade[Math.min(n - 1, k + 1)]) * 0.25;
-      level = Math.min(level - 0.003, grade[k] + 0.065, smoothed);
-      brook.level[k] = level;
-    }
-    for (let k = 0; k < n - 1; k++) {
-      const drop = brook.level[k] - brook.level[k + 1];
-      const before = k > 0 ? brook.level[k - 1] - brook.level[k] : 0;
-      const after = k + 2 < n ? brook.level[k + 1] - brook.level[k + 2] : 0;
-      const confined = brook.bank[k] > 1 || route.cliff;
-      if (drop >= (confined ? 1.05 : 1.65) && (drop >= Math.max(before, after) || drop > 2.65)) brook.falls[k] = drop;
-    }
-    for (let k = 0; k < n - 1; k++) {
-      if (!brook.falls[k]) continue;
-      const impact = smoothstep(0.8, 3.5, brook.falls[k]);
-      brook.width[k + 1] *= 1 + impact * 0.64;
-      brook.depth[k + 1] += impact * 0.18;
-    }
-    brook.index = this.brooks.length;
-    this.brooks.push(brook);
-    for (let k = 0; k < n - 1; k++) this.registerSegment(brook, k);
-    if (route.pit && !joined) {
-      const a = as[n - 1];
-      const lake = a > 2200 && rng.chance(0.5);
-      const radius = lake ? clamp(18 + a / 160, 22, 52) : clamp(3.5 + Math.sqrt(a) * 0.32 + rng.range(0, 2), 4, 18);
-      this.addPond(brook.x[n - 1], brook.z[n - 1], brook.level[n - 1], radius, rng, lake, brook);
-    }
-  }
-
-  descend(x, z, maxSteps) {
-    let minH = this.smoothHeight(x, z), lx = x, lz = z;
-    for (let k = 0; k < maxSteps; k++) {
-      const e = 3;
-      const gx = (this.smoothHeight(x + e, z) - this.smoothHeight(x - e, z)) / (2 * e);
-      const gz = (this.smoothHeight(x, z + e) - this.smoothHeight(x, z - e)) / (2 * e);
-      const l = Math.hypot(gx, gz);
-      if (l < 1e-4) break;
-      x -= gx / l * 2.5; z -= gz / l * 2.5;
-      const h = this.smoothHeight(x, z);
-      if (h < minH) { minH = h; lx = x; lz = z; } else if (h > minH + 0.4) break;
-    }
-    return {x: lx, z: lz, level: this.baseHeight(lx, lz) - 0.3};
   }
 
   addPond(x, z, level, radius, rng, lake, brook = null) {
@@ -518,6 +372,7 @@ export class WorldGen {
     const reach = pond.maxRadius + 15;
     for (let gx = Math.floor((x - reach) / GRID); gx <= Math.floor((x + reach) / GRID); gx++)
       for (let gz = Math.floor((z - reach) / GRID); gz <= Math.floor((z + reach) / GRID); gz++) this.gridCell(gx, gz).ponds.push(pond);
+    return pond;
   }
 
   pondRadius(p, ang) { return pondShoreSample(p, ang, 0); }
@@ -572,7 +427,7 @@ export class WorldGen {
       } while (segs[s] === b);
       const d = Math.sqrt(best);
       const skew = lerp(b.skew[k], b.skew[k + 1], t);
-      const w = lerp(b.width[k], b.width[k + 1], t) * (1 + skew * sign);
+      const w = brookBankWidth(b, k, t, sign);
       const L = brookSurface(b, k, t);
       const gorge = lerp(b.bank[k], b.bank[k + 1], t) > 1;
       const reach = w + (gorge ? 14 : 9);
@@ -589,35 +444,48 @@ export class WorldGen {
         const across = sign * q;
         const fromBed = Math.abs(across - thalweg) / (across < thalweg ? 1 + thalweg : 1 - thalweg);
         const impact = (b.falls[k] ? smoothstep(0.68, 1, t) : b.falls[k - 1] ? 1 - t : 0) * 0.24;
-        const lip = b.falls[k] ? brookSurface(b, k, Math.min(1, t + 0.13 * Math.sin(Math.PI * t))) : L;
-        profile = lip - (lerp(b.depth[k], b.depth[k + 1], t) + impact) * (1 - smoothstep(0.04, 1.0, fromBed));
+        const pool = b.runout[k] * 0.37 * smoothstep(0.0, 0.30, t) * (1 - smoothstep(0.46, 0.68, t));
+        const lip = b.falls[k] ? brookSurface(b, k, Math.min(1, t + 0.055 * Math.sin(Math.PI * t))) : L;
+        const texture = this.nMisc.get(x * 0.46 + 8, z * 0.46 - 6) * 0.16 + this.nMisc.get(x * 1.15, z * 1.15) * 0.046;
+        const scour = smoothstep(0, 0.33, Math.abs(skew)) * 0.13;
+        const depth = Math.max(0.078, lerp(b.depth[k], b.depth[k + 1], t) + impact + pool + scour + texture);
+        profile = lip - depth * (1 - smoothstep(0.02, 1.0, fromBed));
         inWater = true;
         if (q < bestNorm) {
           bestNorm = q; waterLevel = L; const il = 1 / Math.sqrt(len2); fx = vx * il; fz = vz * il;
-          speed = clamp((b.level[k] - b.level[k + 1]) / STEP * 14 + 0.25, 0.2, 3); brookHit = b;
+          speed = clamp((b.level[k] - b.level[k + 1]) / Math.sqrt(len2) * 15 + 0.32, 0.23, 3); brookHit = b;
         }
       } else {
         const bankDistance = d - w;
         const side = skew * sign;
         const fault = gorge ? this.nMisc.get(x / 6.4, z / 6.4) : 0;
         const terrace = gorge ? smoothstep(0.2, 0.72, 0.5 + 0.5 * this.nMisc.get(x / 12.3 - 20, z / 12.3 + 4)) : 0;
-        const slope = gorge ? 1.88 - side * 2.7 + fault * 0.78 : 0.24 - side * 0.44;
-        const merge = gorge ? 12.2 + fault * 2.6 : 6 + side * 6;
-        let rise = slope * bankDistance;
+        const bankTexture = this.nMisc.get(x * 0.37 + 24, z * 0.37 - 8);
+        const floodplain = this.nMisc.get(x / 5.2 - 17, z / 5.2 + 5);
+        const bar = smoothstep(-0.2, 0.44, side + floodplain * 0.62);
+        const slope = gorge ? 1.54 - side * 1.56 + fault * 0.67 : lerp(0.31, 0.066, bar);
+        const merge = gorge ? 12.2 + fault * 2.6 : 4.4 + 2.2 * bar + bankTexture * 1.65;
+        let rise = slope * bankDistance + bankTexture * 0.21 * smoothstep(0.0, 1.3, bankDistance);
+        if (!gorge) {
+          const terrace = smoothstep(0.62 + floodplain * 0.42, 2.15 + floodplain * 1.05, bankDistance);
+          rise = Math.max(0, rise + bar * terrace * (0.14 + 0.18 * floodplain));
+        }
         if (gorge) {
           // Bedrock ribs constrict the channel. Where the rock is more
           // eroded, leave a bench between the stream and the upper wall.
-          rise -= terrace * 1.34 * smoothstep(0.38, 1.6, bankDistance);
+          rise -= terrace * 1.92 * smoothstep(0.38, 2.42, bankDistance);
           const bedding = x * 0.053 - z * 0.034 + fault * 0.34;
-          const strata = (L + rise + bedding) / 0.84;
-          const slab = (Math.floor(strata) + smoothstep(0.13, 0.86, strata - Math.floor(strata))) * 0.84;
+          const strata = (L + rise + bedding) / 1.12;
+          const slab = (Math.floor(strata) + smoothstep(0.25, 0.72, strata - Math.floor(strata))) * 1.12;
           const ledges = smoothstep(0.33, 0.97, bankDistance) * (1 - smoothstep(7, 12, bankDistance));
           rise = lerp(rise, slab - L - bedding + fault * 0.36, ledges * 0.88);
           if (o) o.gorgeBank = Math.max(o.gorgeBank, ledges * smoothstep(0.15, 0.95, h - L - rise));
         }
-        if (cascade > 0) {
+        if (cascade > 0 || b.runout[k]) {
           const fracture = this.nMisc.get(x / 1.6, z / 1.6);
-          const shoulder = cascade * smoothstep(0, 0.39, bankDistance) * (1 - smoothstep(0.70, 3.25, bankDistance + side * 1.05));
+          const runout = b.runout[k] * smoothstep(0.0, 0.24, t) * (1 - smoothstep(0.72, 1, t));
+          const shoulder = Math.max(cascade, runout) * smoothstep(0, 0.32, bankDistance)
+            * (1 - smoothstep(0.79, 3.48, bankDistance + side * 1.05));
           const bed = L + rise + 0.33 * fracture;
           const strata = bed / 0.57;
           const layer = (Math.floor(strata) + smoothstep(0.22, 0.72, strata - Math.floor(strata))) * 0.57;
@@ -645,9 +513,11 @@ export class WorldGen {
         const inland = R - d;
         const shallows = 0.22 * smoothstep(0, shelf, inland);
         const basin = (p.depth - 0.22) * smoothstep(shelf * 0.70, R, inland);
-        profile = p.level - shallows - basin;
+        // An inflow or spillway cuts a wet notch through the pond's rim.
+        const notch = brookHit === p.brook ? 0.10 * (1 - smoothstep(0.15, 0.83, bestNorm)) : 0;
+        profile = p.level - Math.max(shallows + basin, notch);
         inWater = true;
-        if (q < bestNorm) { bestNorm = q; waterLevel = p.level; fx = 0; fz = 0; speed = 0; pondHit = true; brookHit = null; }
+        if (!pondHit || q < bestNorm) { bestNorm = q; waterLevel = p.level; fx = 0; fz = 0; speed = 0; pondHit = true; brookHit = null; }
       } else {
         const bank = d - R;
         const approach = 1.6 + shelf * 1.4;

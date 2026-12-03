@@ -57,6 +57,10 @@ float nwNoise(vec2 p){
   vec2 u = f * f * (3.0 - 2.0 * f);
   return mix(mix(nwHash(i), nwHash(i + vec2(1,0)), u.x), mix(nwHash(i + vec2(0,1)), nwHash(i + vec2(1,1)), u.x), u.y);
 }
+float nwTurfGrowth(vec2 p, float dry) {
+  float patches = 0.68 * nwNoise(p * 0.32 + 2.7) + 0.32 * nwNoise(p * 1.25 - 7.1);
+  return smoothstep(0.24, 0.74, patches + 0.13 * (1.0 - dry));
+}
 // Travelling gusts: slow large waves of wind moving with the wind direction.
 float nwGust(vec2 xz){
   vec2 d = normalize(uWind.xz + 1e-4);

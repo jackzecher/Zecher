@@ -95,6 +95,7 @@ export class Walker {
     // Trunks, boulders, walls; small logs can be stepped over.
     for (const c of this.colliders(nx, nz)) {
       if (c.log && c.top !== undefined && c.top - this.ground < 0.55) continue;
+      if (c.log && c.bottom > this.ground + 1.90) continue;
       const ox = nx - c.x, oz = nz - c.z, d = Math.hypot(ox, oz), r = c.r + 0.28;
       if (d < r && d > 1e-4) { nx = c.x + ox / d * r; nz = c.z + oz / d * r; }
     }

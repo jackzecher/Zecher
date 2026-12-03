@@ -5,203 +5,17 @@
 import * as THREE from 'three';
 import {patch, patchedDepth} from '../render/shared.js';
 import {Rng, clamp, smoothstep, lerp} from '../core/random.js';
-
-// ------------------------------------------------------------------ geometry
-class Builder {
-  constructor() { this.parts = []; }
-  add(geo, color, rig) {
-    const g = geo;
-    const n = g.getAttribute('position').count;
-    const col = new Float32Array(n * 3), r = new Float32Array(n * 4);
-    for (let i = 0; i < n; i++) { col.set(color, i * 3); r.set(rig, i * 4); }
-    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    g.setAttribute('aRig', new THREE.BufferAttribute(r, 4));
-    this.parts.push(g);
-  }
-  blob(c, r, color, rig = BODY, rot = [0, 0, 0], seg = [10, 7]) {
-    const g = new THREE.SphereGeometry(1, seg[0], seg[1]);
-    g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...c), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)), new THREE.Vector3(...r)));
-    this.add(g, color, rig);
-  }
-  seg(a, b, r0, r1, color, rig = BODY, sides = 6) {
-    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), len = d.length();
-    const g = new THREE.CylinderGeometry(r1, r0, len, sides, 1);
-    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-    g.applyMatrix4(new THREE.Matrix4().compose(A.clone().add(B).multiplyScalar(0.5), q, new THREE.Vector3(1, 1, 1)));
-    this.add(g, color, rig);
-  }
-  cone(base, tip, r, color, rig, flat = 1) {
-    const A = new THREE.Vector3(...base), B = new THREE.Vector3(...tip), d = B.clone().sub(A), len = d.length();
-    const g = new THREE.ConeGeometry(r, len, 5, 1);
-    g.scale(1, 1, flat);
-    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-    g.applyMatrix4(new THREE.Matrix4().compose(A.clone().add(B).multiplyScalar(0.5), q, new THREE.Vector3(1, 1, 1)));
-    this.add(g, color, rig);
-  }
-  build() {
-    let vCount = 0, iCount = 0;
-    for (const g of this.parts) { vCount += g.getAttribute('position').count; iCount += g.index ? g.index.count : g.getAttribute('position').count; }
-    const pos = new Float32Array(vCount * 3), nor = new Float32Array(vCount * 3), col = new Float32Array(vCount * 3), rig = new Float32Array(vCount * 4);
-    const idx = new Uint32Array(iCount);
-    let vo = 0, io = 0;
-    for (const g of this.parts) {
-      const n = g.getAttribute('position').count;
-      pos.set(g.getAttribute('position').array, vo * 3); nor.set(g.getAttribute('normal').array, vo * 3);
-      col.set(g.getAttribute('color').array, vo * 3); rig.set(g.getAttribute('aRig').array, vo * 4);
-      if (g.index) { const a = g.index.array; for (let i = 0; i < a.length; i++) idx[io + i] = a[i] + vo; io += a.length; }
-      else { for (let i = 0; i < n; i++) idx[io + i] = vo + i; io += n; }
-      vo += n;
-      g.dispose();
-    }
-    const out = new THREE.BufferGeometry();
-    out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-    out.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    out.setAttribute('aRig', new THREE.BufferAttribute(rig, 4));
-    out.setIndex(new THREE.BufferAttribute(idx, 1));
-    out.computeBoundingSphere();
-    return out;
-  }
-}
-const BODY = [0, 0, 0, 0];
-const leg = (i, y, z) => [1, y, z, i];       // i: 0 left fore, 1 right fore, 2 left hind, 3 right hind
-const head = (y, z) => [2, y, z, 0];
-const tail = (y, z) => [3, y, z, 0];
-
-// Linear-space albedo.
-const C = {
-  roe: [0.16, 0.085, 0.045], roeDark: [0.085, 0.05, 0.03], roeBelly: [0.3, 0.22, 0.15], rump: [0.55, 0.52, 0.46], nose: [0.02, 0.018, 0.016], hoof: [0.03, 0.025, 0.02],
-  stag: [0.13, 0.068, 0.038], mane: [0.07, 0.045, 0.03], antler: [0.3, 0.25, 0.18], tine: [0.55, 0.52, 0.45],
-  fox: [0.3, 0.1, 0.03], foxDark: [0.035, 0.028, 0.024], white: [0.6, 0.58, 0.55],
-  hare: [0.17, 0.12, 0.07], hareDark: [0.09, 0.065, 0.04], hareBelly: [0.45, 0.4, 0.33], earTip: [0.03, 0.03, 0.03],
-  squirrel: [0.2, 0.072, 0.028], squirrelBelly: [0.5, 0.42, 0.32],
-};
-
-function deerGeometry(stag) {
-  const b = new Builder();
-  const coat = stag ? C.stag : C.roe;
-  // Body, chest and haunch.
-  b.blob([0, 0.8, 0.02], [0.16, 0.19, 0.46], coat);
-  b.blob([0, 0.82, 0.28], [0.15, 0.2, 0.2], coat);
-  b.blob([0, 0.8, -0.28], [0.15, 0.19, 0.2], coat);
-  b.blob([0, 0.71, 0.02], [0.12, 0.1, 0.36], C.roeBelly);
-  b.blob([0, 0.84, -0.47], [0.07, 0.1, 0.04], C.rump);
-  // Neck and head pivot at the shoulder.
-  const hp = head(0.9, 0.36);
-  b.seg([0, 0.86, 0.38], [0, 1.18, 0.62], 0.085, 0.06, stag ? C.mane : coat, hp);
-  if (stag) b.blob([0, 0.98, 0.48], [0.1, 0.16, 0.12], C.mane, hp);
-  b.blob([0, 1.23, 0.7], [0.065, 0.07, 0.12], coat, hp);
-  b.blob([0, 1.2, 0.81], [0.04, 0.045, 0.06], C.roeDark, hp);
-  b.blob([0, 1.2, 0.86], [0.022, 0.022, 0.018], C.nose, hp);
-  for (const s of [-1, 1]) {
-    b.cone([s * 0.05, 1.29, 0.66], [s * 0.13, 1.38, 0.6], 0.035, coat, hp, 0.35);
-    b.blob([s * 0.045, 1.25, 0.76], [0.012, 0.012, 0.012], C.nose, hp, undefined, [5, 4]);
-  }
-  if (stag) {
-    // Branching antlers.
-    for (const s of [-1, 1]) {
-      const base = [s * 0.04, 1.3, 0.67], m1 = [s * 0.17, 1.55, 0.55], m2 = [s * 0.25, 1.78, 0.5], top = [s * 0.27, 1.98, 0.55];
-      b.seg(base, m1, 0.022, 0.018, C.antler, hp, 5); b.seg(m1, m2, 0.018, 0.015, C.antler, hp, 5); b.seg(m2, top, 0.015, 0.008, C.tine, hp, 4);
-      b.seg([s * 0.08, 1.38, 0.64], [s * 0.1, 1.43, 0.82], 0.012, 0.005, C.tine, hp, 4);
-      b.seg(m1, [s * 0.2, 1.62, 0.72], 0.012, 0.005, C.tine, hp, 4);
-      b.seg(m2, [s * 0.36, 1.92, 0.42], 0.01, 0.004, C.tine, hp, 4);
-      b.seg(m2, [s * 0.2, 1.94, 0.44], 0.01, 0.004, C.tine, hp, 4);
-    }
-  }
-  // Legs: shoulder/hip to knee/hock to hoof.
-  for (const [i, x, z] of [[0, -0.075, 0.3], [1, 0.075, 0.3], [2, -0.08, -0.3], [3, 0.08, -0.3]]) {
-    const hind = i >= 2, rig = leg(i, 0.78, z);
-    const knee = hind ? [x, 0.42, z - 0.1] : [x, 0.38, z + 0.01];
-    b.seg([x, 0.8, z], knee, hind ? 0.065 : 0.05, 0.035, coat, rig);
-    b.seg(knee, [x, 0.04, z + (hind ? -0.04 : 0.02)], 0.026, 0.02, C.roeDark, rig, 5);
-    b.blob([x, 0.03, z + (hind ? -0.03 : 0.03)], [0.024, 0.03, 0.035], C.hoof, rig, undefined, [6, 4]);
-  }
-  b.cone([0, 0.88, -0.46], [0, 0.82, -0.56], 0.03, stag ? C.mane : C.rump, tail(0.88, -0.46));
-  const g = b.build();
-  if (stag) {
-    // A red deer stands half as tall again as a roe; pivots scale with it.
-    g.scale(1.45, 1.45, 1.45);
-    const rig = g.getAttribute('aRig').array;
-    for (let i = 0; i < rig.length; i += 4) { rig[i + 1] *= 1.45; rig[i + 2] *= 1.45; }
-  }
-  return g;
-}
-
-function foxGeometry() {
-  const b = new Builder();
-  b.blob([0, 0.42, 0], [0.1, 0.11, 0.3], C.fox);
-  b.blob([0, 0.4, 0.2], [0.09, 0.1, 0.12], C.fox);
-  b.blob([0, 0.36, 0.22], [0.06, 0.07, 0.08], C.white);
-  const hp = head(0.47, 0.22);
-  b.seg([0, 0.46, 0.24], [0, 0.55, 0.36], 0.06, 0.05, C.fox, hp);
-  b.blob([0, 0.57, 0.4], [0.07, 0.06, 0.07], C.fox, hp);
-  b.cone([0, 0.55, 0.44], [0, 0.535, 0.58], 0.035, C.fox, hp);
-  b.blob([0, 0.53, 0.47], [0.04, 0.025, 0.06], C.white, hp);
-  b.blob([0, 0.538, 0.585], [0.012, 0.012, 0.012], C.foxDark, hp, undefined, [5, 4]);
-  for (const s of [-1, 1]) b.cone([s * 0.04, 0.6, 0.39], [s * 0.055, 0.7, 0.37], 0.03, C.foxDark, hp, 0.4);
-  for (const [i, x, z] of [[0, -0.05, 0.19], [1, 0.05, 0.19], [2, -0.055, -0.19], [3, 0.055, -0.19]]) {
-    const hind = i >= 2, rig = leg(i, 0.4, z);
-    const knee = hind ? [x, 0.22, z - 0.06] : [x, 0.2, z];
-    b.seg([x, 0.42, z], knee, hind ? 0.045 : 0.035, 0.022, C.fox, rig, 5);
-    b.seg(knee, [x, 0.02, z + 0.01], 0.018, 0.016, C.foxDark, rig, 5);
-  }
-  // A thick brush with a white tip, held low.
-  const tp = tail(0.43, -0.28);
-  b.blob([0, 0.36, -0.5], [0.07, 0.07, 0.22], C.fox, tp, [0.45, 0, 0]);
-  b.blob([0, 0.26, -0.7], [0.045, 0.045, 0.06], C.white, tp, [0.45, 0, 0]);
-  return b.build();
-}
-
-function hareGeometry() {
-  const b = new Builder();
-  b.blob([0, 0.24, -0.04], [0.1, 0.12, 0.22], C.hare);
-  b.blob([0, 0.2, -0.1], [0.1, 0.1, 0.15], C.hare);
-  b.blob([0, 0.18, 0.02], [0.07, 0.06, 0.16], C.hareBelly);
-  const hp = head(0.3, 0.12);
-  b.blob([0, 0.34, 0.2], [0.055, 0.06, 0.08], C.hare, hp);
-  for (const s of [-1, 1]) {
-    b.blob([s * 0.025, 0.47, 0.13], [0.022, 0.12, 0.008], C.hareDark, hp, [-0.35, 0, s * 0.18]);
-    b.blob([s * 0.044, 0.58, 0.09], [0.012, 0.03, 0.006], C.earTip, hp, [-0.35, 0, s * 0.18]);
-    b.blob([s * 0.04, 0.36, 0.23], [0.01, 0.01, 0.01], C.earTip, hp, undefined, [5, 4]);
-  }
-  for (const [i, x, z] of [[0, -0.04, 0.1], [1, 0.04, 0.1], [2, -0.06, -0.12], [3, 0.06, -0.12]]) {
-    const hind = i >= 2, rig = leg(i, 0.2, z);
-    if (hind) { b.blob([x, 0.14, z], [0.035, 0.08, 0.07], C.hare, rig); b.seg([x, 0.07, z - 0.02], [x, 0.015, z + 0.1], 0.02, 0.016, C.hareDark, rig, 5); }
-    else b.seg([x, 0.18, z], [x, 0.01, z + 0.02], 0.016, 0.012, C.hare, rig, 5);
-  }
-  b.blob([0, 0.28, -0.26], [0.035, 0.035, 0.03], C.hareBelly, tail(0.26, -0.24));
-  return b.build();
-}
-
-function squirrelGeometry() {
-  const b = new Builder();
-  b.blob([0, 0.08, 0], [0.045, 0.05, 0.09], C.squirrel);
-  b.blob([0, 0.065, 0.02], [0.03, 0.035, 0.06], C.squirrelBelly);
-  const hp = head(0.1, 0.06);
-  b.blob([0, 0.12, 0.1], [0.032, 0.03, 0.04], C.squirrel, hp);
-  for (const s of [-1, 1]) {
-    b.cone([s * 0.016, 0.145, 0.095], [s * 0.02, 0.175, 0.09], 0.01, C.squirrel, hp, 0.5);
-    b.blob([s * 0.022, 0.13, 0.125], [0.006, 0.006, 0.006], C.nose, hp, undefined, [5, 4]);
-  }
-  for (const [i, x, z] of [[0, -0.022, 0.05], [1, 0.022, 0.05], [2, -0.03, -0.05], [3, 0.03, -0.05]]) {
-    const rig = leg(i, 0.07, z);
-    b.seg([x, 0.07, z], [x, 0.005, z + 0.015], i >= 2 ? 0.016 : 0.01, 0.007, C.squirrel, rig, 4);
-  }
-  // The great curling tail.
-  const tp = tail(0.08, -0.08);
-  b.blob([0, 0.13, -0.13], [0.04, 0.08, 0.04], C.squirrel, tp, [-0.5, 0, 0]);
-  b.blob([0, 0.22, -0.12], [0.04, 0.05, 0.04], C.squirrel, tp, [0.6, 0, 0]);
-  return b.build();
-}
+import {animalSurface} from './animal-surface.js';
 
 // ------------------------------------------------------------------ shading
 const RIG = `
 attribute vec4 aRig;
+attribute vec3 aSkin;    // blend into the body, knee height, knee depth
 attribute vec4 aAnim;    // x gait phase, y stride angle, z head down, w gait (0 walk, .5 trot, 1 bound)
 attribute vec4 aAnim2;   // x tail lift, y head turn, z unused, w coat brightness
 mat3 nwRotX(float a){ float c = cos(a), s = sin(a); return mat3(1.0, 0.0, 0.0, 0.0, c, s, 0.0, -s, c); }
-void nwRig(out mat3 R, out vec3 P){
-  R = mat3(1.0); P = vec3(0.0, aRig.y, aRig.z);
+void nwRig(out mat3 R, out vec3 P, out mat3 joint){
+  R = mat3(1.0); joint = mat3(1.0); P = vec3(0.0, aRig.y, aRig.z);
   if (aRig.x > 0.5 && aRig.x < 1.5) {
     int i = int(aRig.w + 0.5);
     float walkO = i == 0 ? 1.5708 : i == 1 ? 4.7124 : i == 2 ? 0.0 : 3.1416;
@@ -213,41 +27,68 @@ void nwRig(out mat3 R, out vec3 P){
     // Bounding legs fold under the body in the air.
     a += g > 0.5 && i >= 2 ? (g - 0.5) * 0.5 : 0.0;
     R = nwRotX(a);
+    float bend = max(0.0, cos(aAnim.x + o)) * min(0.76, aAnim.y * 0.74);
+    joint = nwRotX(bend * (i >= 2 ? -1.0 : 1.0));
   } else if (aRig.x > 1.5 && aRig.x < 2.5) {
     float t = aAnim2.y, ct = cos(t), st = sin(t);
     R = mat3(ct, 0.0, -st, 0.0, 1.0, 0.0, st, 0.0, ct) * nwRotX(aAnim.z * 1.9);
   } else if (aRig.x > 2.5) {
-    R = nwRotX(-aAnim2.x);
+    R = nwRotX(-aAnim2.x * 0.79);
   }
+}
+vec3 nwSkin(vec3 p, mat3 base, vec3 pivot, mat3 joint){
+  vec3 knee = vec3(0.0, aSkin.y, aSkin.z);
+  float distal = 1.0 - smoothstep(knee.y - 0.04, knee.y + 0.04, p.y);
+  p = mix(p, joint * (p - knee) + knee, distal * aSkin.x);
+  return mix(p, base * (p - pivot) + pivot, aSkin.x);
 }`;
 
 function animalMaterial(key) {
-  const m = new THREE.MeshLambertMaterial({vertexColors: true});
+  const m = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.84,
+    side: key === 'squirrel' ? THREE.DoubleSide : THREE.FrontSide});
   patch(m, {key: 'animal:' + key,
-    vertexHead: RIG,
+    vertexHead: RIG + 'varying vec3 vCoatPos;',
+    fragmentHead: 'varying vec3 vCoatPos;',
     vertex: [
       ['#include <beginnormal_vertex>', `#include <beginnormal_vertex>
-        mat3 nwR; vec3 nwPiv; nwRig(nwR, nwPiv); objectNormal = nwR * objectNormal;`],
+        mat3 nwR; mat3 nwJoint; vec3 nwPiv;
+        nwRig(nwR, nwPiv, nwJoint);
+        float flex = (1.0 - smoothstep(aSkin.y - 0.04, aSkin.y + 0.04, position.y)) * aSkin.x;
+        objectNormal = normalize(mix(objectNormal, nwR * mix(objectNormal, nwJoint * objectNormal, flex), aSkin.x));`],
       ['#include <begin_vertex>', `#include <begin_vertex>
-        transformed = nwR * (transformed - nwPiv) + nwPiv;`],
+        vCoatPos = position;
+        transformed = nwSkin(transformed, nwR, nwPiv, nwJoint);`],
       ['#include <color_vertex>', `#include <color_vertex>
         vColor.rgb *= aAnim2.w;`],
-    ]});
+    ],
+    fragment: [
+      ['#include <color_fragment>', `#include <color_fragment>
+        float back = nwNoise(vec2(vCoatPos.y * 13.0 + vCoatPos.x * 6.1, vCoatPos.z * 17.0));
+        float underfur = nwNoise(vec2(vCoatPos.x * 118.0 + vCoatPos.y * 83.0, vCoatPos.z * 48.0 + vCoatPos.y * 19.0));
+        float tips = nwNoise(vec2(vCoatPos.x * 236.0 - vCoatPos.y * 174.0, vCoatPos.z * 138.0));
+        float sable = 0.76 + 0.25 * back + 0.29 * underfur + 0.14 * tips;
+        diffuseColor.rgb *= mix(1.0, sable, smoothstep(0.016, 0.097, dot(diffuseColor.rgb, vec3(0.31,0.55,0.14))));
+        diffuseColor.rgb *= 1.0 - uWet * 0.20;`],
+      ['#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = mix(0.31, mix(0.88, 0.60, uWet), smoothstep(0.012, 0.047, dot(diffuseColor.rgb, vec3(0.3,0.55,0.15))));`],
+    ],
+  });
   return m;
 }
 function animalDepth(key) {
   return patchedDepth([['#include <begin_vertex>', `#include <begin_vertex>
-    { mat3 nwR; vec3 nwPiv; nwRig(nwR, nwPiv); transformed = nwR * (transformed - nwPiv) + nwPiv; }`]], {key: 'animal:' + key, vertexHead: RIG});
+    { mat3 base; mat3 joint; vec3 pivot; nwRig(base, pivot, joint); transformed = nwSkin(transformed, base, pivot, joint); }`]],
+    {key: 'animal:' + key, vertexHead: RIG});
 }
 
 // ------------------------------------------------------------------ species
 // cycle: metres travelled per full gait cycle at walk and at full gallop.
 const KIND = {
-  roe: {geo: () => deerGeometry(false), cap: 8, shadow: true, walk: 0.7, run: 9, cycle: [1.3, 3.6], stride: [0.32, 0.8], alert: 55, flee: 34, id: 'roe-deer', bodyLen: 1},
-  stag: {geo: () => deerGeometry(true), cap: 2, shadow: true, walk: 0.9, run: 10, cycle: [1.9, 5], stride: [0.3, 0.75], alert: 75, flee: 48, id: 'red-deer-stag', bodyLen: 1.45},
-  fox: {geo: foxGeometry, cap: 2, shadow: true, walk: 1.1, run: 7.5, cycle: [0.75, 1.8], stride: [0.4, 0.8], alert: 35, flee: 22, id: 'fox', bodyLen: 0.6},
-  hare: {geo: hareGeometry, cap: 4, shadow: false, walk: 0.5, run: 11, cycle: [0.45, 2.2], stride: [0.35, 1.0], alert: 30, flee: 18, id: 'hare', bodyLen: 0.4},
-  squirrel: {geo: squirrelGeometry, cap: 6, shadow: false, walk: 0.9, run: 4.5, cycle: [0.22, 0.45], stride: [0.5, 0.9], alert: 16, flee: 9, id: 'squirrel', bodyLen: 0.2},
+  roe: {cap: 8, shadow: true, walk: 0.7, run: 9, cycle: [1.3, 3.6], stride: [0.32, 0.8], alert: 55, flee: 34, id: 'roe-deer', bodyLen: 1},
+  stag: {cap: 2, shadow: true, walk: 0.9, run: 10, cycle: [1.9, 5], stride: [0.3, 0.75], alert: 75, flee: 48, id: 'red-deer-stag', bodyLen: 1.45},
+  fox: {cap: 2, shadow: true, walk: 1.1, run: 7.5, cycle: [0.75, 1.8], stride: [0.4, 0.8], alert: 35, flee: 22, id: 'fox', bodyLen: 0.6},
+  hare: {cap: 4, shadow: false, walk: 0.5, run: 11, cycle: [0.45, 2.2], stride: [0.35, 1.0], alert: 30, flee: 18, id: 'hare', bodyLen: 0.4},
+  squirrel: {cap: 6, shadow: false, walk: 0.9, run: 4.5, cycle: [0.22, 0.45], stride: [0.5, 0.9], alert: 16, flee: 9, id: 'squirrel', bodyLen: 0.2},
 };
 
 export class Animals {
@@ -258,13 +99,14 @@ export class Animals {
     app.scene.add(this.group);
     this.meshes = {};
     for (const [name, k] of Object.entries(KIND)) {
-      const geo = k.geo();
+      const geo = animalSurface(name);
       geo.setAttribute('aAnim', new THREE.InstancedBufferAttribute(new Float32Array(k.cap * 4), 4).setUsage(THREE.DynamicDrawUsage));
       geo.setAttribute('aAnim2', new THREE.InstancedBufferAttribute(new Float32Array(k.cap * 4), 4).setUsage(THREE.DynamicDrawUsage));
       const mesh = new THREE.InstancedMesh(geo, animalMaterial(name), k.cap);
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       mesh.frustumCulled = false; mesh.count = 0;
       mesh.castShadow = k.shadow;
+      mesh.receiveShadow = true;
       if (k.shadow) mesh.customDepthMaterial = animalDepth(name);
       this.group.add(mesh);
       this.meshes[name] = mesh;
