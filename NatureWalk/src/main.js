@@ -11,6 +11,7 @@ import {Pipeline} from './render/pipeline.js';
 import {TreeSystem, SPECIES_NAMES} from './render/trees.js';
 import {createFoliageAtlas, createBirchBark, createLitterTexture} from './render/foliage-atlas.js';
 import {PropSystem} from './render/props.js';
+import {Landmarks} from './render/landmarks.js';
 import {Grass} from './render/grass.js';
 import {Water} from './render/water.js';
 import {Controls} from './game/controls.js';
@@ -91,6 +92,7 @@ class App {
       this.props = new PropSystem(this.scene, {stone: this.tex.stone, stoneN: this.tex.stoneN, stoneHeight: this.tex.stoneHeight,
         bark: this.tex.bark, barkN: this.tex.barkN, litter: this.tex.moss,
         fern: this.tex.fern, foliage: this.tex.foliage, msaa: this.pipeline.samples > 0});
+      this.landmarks = new Landmarks(this.scene, {bark: this.tex.bark, barkN: this.tex.barkN, barkHeight: this.tex.barkHeight, moss: this.tex.moss}, this.props);
     }
     else if (this.trees.bakedSeason !== [U.uAutumn.value, U.uSpring.value, U.uBare.value, U.uSnow.value > 0.3 ? 1 : 0].join()) this.trees.rebakeImpostors();
     const tv = {};
@@ -372,6 +374,7 @@ class App {
     }
     this.trees.update(trees, w.x, w.z);
     this.props.update(near, w.x, w.z);
+    this.landmarks.update(near, force);
     this.nearCells = near;
   }
 
@@ -426,6 +429,7 @@ class App {
     this.streamCells();
     this.refreshInstances();
     this.grass.update(this.camera, 1.5);
+    this.landmarks.tick();
     this.water.update(this.walker.x, this.walker.z, 2);
     this.water.setLighting(this.env);
     this.sky.position.copy(this.camera.position);

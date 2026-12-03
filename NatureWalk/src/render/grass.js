@@ -447,6 +447,7 @@ export class Grass {
         }
         for (const l of cell.logs) paint(l.x, l.z, l.length * 0.5 + 0.16, l.radius + 0.13, -l.rot, true);
         for (const c of cell.colliders) if (c.tree) paint(c.x, c.z, c.r, c.r, 0);
+        for (const d of cell.landmarks || []) for (const f of d.cover || []) paint(f[0], f[1], f[2], f[3], f[4], f[5] === 1);
       }
     }
     this.coverTexture.needsUpdate = true;

@@ -236,7 +236,7 @@ export class PropSystem {
                 + textureGrad(tStone, uvZ, stoneDx.xy, stoneDy.xy).rgb * an.z;
         sc *= 0.75 + 0.5 * vProp.y;
         float top = smoothstep(0.15, 0.75, vWorldN.y + 0.3 * (nwNoise(vWorldP.xz * 1.7) - 0.5));
-        float moss = vProp.x * top * smoothstep(0.25, 0.6, nwNoise(vWorldP.xz * 0.9 + vProp.z * 9.0) + 0.25);
+        float moss = vProp.x * max(top, vProp.w) * smoothstep(0.25, 0.6, nwNoise(vWorldP.xz * 0.9 + vProp.z * 9.0) + 0.25);
         float mossGrain = texture2D(tMoss, vWorldP.xz * 0.72).g;
         vec3 mossC = mix(vec3(0.065, 0.115, 0.034), vec3(0.17, 0.24, 0.068), nwNoise(vWorldP.xz * 6.0)) * (0.57 + 1.1 * mossGrain);
         float mossCover = moss * smoothstep(0.19, 0.72, moss + 0.46 * nwNoise(vWorldP.xz * 16.0));
@@ -260,6 +260,7 @@ export class PropSystem {
             float detail = mix(0.95, 1.55, nearStone) * showGrain * (1.0 - mossCover * 0.65) * (1.0 - 0.8 * uSnow);
             normal = normalize(normal + mat3(viewMatrix) * grain * detail);
           }`]]});
+    this.rockMat = rockMat;           // shared with stone landmarks
     this.rocks = [];
     for (let v = 0; v < 12; v++) this.rocks.push(this.pool(rockGeometry(v), rockMat, 64));
 
