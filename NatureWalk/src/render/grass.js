@@ -27,7 +27,6 @@ const FORMS = [
   {shape: [0.49, 0.0076, 0.36, 0.48], tint: [0.76, 0.89, 0.88], seed: [0.20, 0.091, 1.51], seedColor: [0.38, 0.32, 0.14]}, // cocksfoot
   {shape: [0.38, 0.0031, 0.85, 0.72], tint: [0.71, 0.81, 0.71], seed: [0.16, 0.072, 1.76], seedColor: [0.39, 0.30, 0.16]}, // tufted hair-grass
   {shape: [0.46, 0.0084, 0.76, 0.92], tint: [0.72, 1.00, 0.85], seed: [0.05, 0.038, 1.28], seedColor: [0.31, 0.31, 0.16]}, // wood millet
-  {shape: [0.77, 0.0110, 0.45, 0.87], tint: [0.98, 1.02, 0.86], seed: [0.16, 0.065, 1.37], seedColor: [0.43, 0.36, 0.20]}, // reed canary grass
 ];
 
 function keepAt(d) {
@@ -258,15 +257,11 @@ export class Grass {
           // A patch has a dominant form, with enough variation at its edges
           // to mix naturally with the adjacent patch.
           float shade = smoothstep(0.28, 0.78, habitat.x);
-          float bank = habitat.y;
-          float damp = max(max(shade, bank), (1.0 - dry) * 0.36);
+          float damp = max(shade, (1.0 - dry) * 0.36);
           float poor = smoothstep(0.20, 0.72, dry) * (1.0 - damp);
           float group = nwNoise(root * 0.19 + vec2(4.3, 7.1)) * 0.65 + chance * 0.35;
           float form = habitat.z * 0.8 + chance * 0.2;
-          if (group < damp * 0.83) {
-            if (bank > mix(0.4, 0.77, form)) return 8;
-            return form + shade * 0.26 > 0.62 ? 7 : 6;
-          }
+          if (group < damp * 0.83) return form + shade * 0.26 > 0.62 ? 7 : 6;
           int variant = int(min(2.0, floor(form * 3.0)));
           return (group > 1.0 - poor * 0.84 ? 0 : 3) + variant;
         }
@@ -388,27 +383,18 @@ export class Grass {
     const d = this.data;
     d[o] = s.h;
     const dry = clamp(1 - s.moist * 1.2, 0, 1);
-    const bank = 1 - smoothstep(0.6, 5.5, s.waterEdge);
     const patch = clamp(0.5 + w.nMisc.get(x / 7.3 + 31, z / 7.3 - 17) * 0.78, 0, 1);
     this.habitat[o] = Math.round(s.forest * 255);
-    this.habitat[o + 1] = Math.round(bank * 255);
+    this.habitat[o + 1] = 0;
     this.habitat[o + 2] = Math.round(patch * 255);
-    let dens = 0, turf = 0, len = 1;
-    if (s.water === undefined) {
-      const outcrop = s.rock * smoothstep(0.45, 0.75, 0.5 + 0.5 * w.nMisc.get(x / 23, z / 23));
-      const wet = smoothstep(2.2, 0.0, s.waterEdge) * 0.8;
-      const gap = smoothstep(0.35, 0.75, patch);
-      const grassy = clamp(1 - s.forest * (0.95 - 0.55 * gap * (1 - s.conifer)), 0, 1);
-      dens = grassy * (1 - clamp(outcrop * 0.7, 0, 1)) * (1 - wet * 0.85);
-      dens = clamp(dens * (0.40 + 0.75 * smoothstep(0.19, 0.63, patch)), 0, 1);
-      // Short turf fills between the tall stands. In a meadow, variations
-      // in tall stems should read as cuts in height, not missing ground cover.
-      turf = Math.pow(grassy, 1.6) * (1 - outcrop * 0.97) * (1 - wet * 0.95) * (0.84 + 0.16 * patch);
-      if (s.waterEdge < 0.4) dens = turf = 0;
-      len = (0.55 + 0.85 * s.open * (0.45 + s.moist) * (0.5 + patch)) * (1 - 0.35 * s.rock) * (1 - 0.3 * s.forest);
-      len = clamp(len, 0.35, 1.7);
-      if (s.waterEdge < 4) len *= 1.15;
-    }
+    const outcrop = s.rock * smoothstep(0.45, 0.75, 0.5 + 0.5 * w.nMisc.get(x / 23, z / 23));
+    const gap = smoothstep(0.35, 0.75, patch);
+    const grassy = clamp(1 - s.forest * (0.95 - 0.55 * gap * (1 - s.conifer)), 0, 1);
+    const dens = clamp(grassy * (1 - clamp(outcrop * 0.7, 0, 1)) * (0.40 + 0.75 * smoothstep(0.19, 0.63, patch)), 0, 1);
+    // Short turf fills between the tall stands. In a meadow, variations
+    // in tall stems should read as cuts in height, not missing ground cover.
+    const turf = Math.pow(grassy, 1.6) * (1 - outcrop * 0.97) * (0.84 + 0.16 * patch);
+    const len = clamp((0.55 + 0.85 * s.open * (0.45 + s.moist) * (0.5 + patch)) * (1 - 0.35 * s.rock) * (1 - 0.3 * s.forest), 0.35, 1.7);
     this.habitat[o + 3] = Math.round(clamp(turf, 0, 1) * 255);
     d[o + 1] = dens; d[o + 2] = len; d[o + 3] = dry;
   }

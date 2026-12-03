@@ -117,7 +117,7 @@ export class Pipeline {
       volumeSize: {value: new THREE.Vector2(1, 1)}, exposure: {value: 1}, nearPlane: {value: camera.near}, farPlane: {value: camera.far},
       grade: {value: new THREE.Vector3(1, 1, 1)}, vignette: {value: 0.22}, saturation: {value: 1.05},
     }});
-    this.ratio = 1; this.volumeScale = 0.33; this.volumetric = true; this.reflections = true;
+    this.ratio = 1; this.volumeScale = 0.33; this.volumetric = true;
   }
 
   setSize(w, h, ratio) {
@@ -137,10 +137,9 @@ export class Pipeline {
     this.compositeMaterial.uniforms.volumeSize.value.set(vw, vh);
   }
 
-  render(env, time, water) {
+  render(env, time) {
     const r = this.renderer;
     const vu = this.volumeMaterial.uniforms, cu = this.compositeMaterial.uniforms;
-    water?.prepareReflection(r, this.camera, time, this.target, this.hdr, this.reflections);
     r.setRenderTarget(this.target);
     r.clear();
     r.render(this.scene, this.camera);

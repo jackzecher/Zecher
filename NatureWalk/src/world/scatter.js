@@ -22,7 +22,7 @@ export function cornerGap(world, st) {
   return gap;
 }
 
-export const PLANT = {fern: 0, bracken: 1, reed: 2, mushroom: 3, flower: 4, lily: 5, moss: 6};
+export const PLANT = {fern: 0, bracken: 1, mushroom: 3, flower: 4, moss: 6};
 export const FLOWER = {daisy: 0, buttercup: 1, bluebell: 2, poppy: 3, cornflower: 4, foxglove: 5, clover: 6, anemone: 7};
 
 export class Scatter {
@@ -98,7 +98,6 @@ export class Scatter {
       const x = x0 + i * 4 + rng.range(0.3, 3.7), z = z0 + j * 4 + rng.range(0.3, 3.7);
       const roll = rng.next(), r2 = rng.next(), r3 = rng.next(), r4 = rng.next(), r5 = rng.next();
       w.sample(x, z, s);
-      if (s.water !== undefined || s.waterEdge < 1.6) continue;
       let p = s.forest * 0.4;
       if (s.open > 0.6) p = Math.max(p, 0.0045);           // lone meadow trees
       if (roll > p || claimed(x, z, 0.9)) continue;
@@ -130,7 +129,6 @@ export class Scatter {
       const x = x0 + rng.range(0, CELL), z = z0 + rng.range(0, CELL);
       const roll = rng.next(), pick = rng.next(), vr = rng.next(), sc = rng.next();
       w.sample(x, z, s);
-      if (s.water !== undefined || s.waterEdge < 1) continue;
       const edge = s.forest * (1 - s.forest) * 4;
       const p = 0.1 * edge + 0.04 * s.forest + 0.06 * s.glade * s.forest;
       if (roll > p) continue;
@@ -148,18 +146,13 @@ export class Scatter {
       w.sample(x, z, s);
       const n = w.normalAt(x, z, 1);
       const slope = 1 - n[1];
-      let p = 0.04 + 0.3 * s.rock * s.rock + 0.6 * smoothstep(0.12, 0.35, slope) * (0.3 + s.rock);
-      if (s.waterEdge < 3 && s.water === undefined) p += 0.25;
-      if (s.water !== undefined) p = s.waterDepth < 0.5 ? 0.35 : 0;
+      const p = 0.04 + 0.3 * s.rock * s.rock + 0.6 * smoothstep(0.12, 0.35, slope) * (0.3 + s.rock);
       if (roll > p) continue;
-      let size = big < 0.7 ? 0.25 + big * 0.9 : 0.9 + Math.pow((big - 0.7) / 0.3, 2) * 2.6;
-      if (s.water !== undefined) size = 0.2 + big * 0.5;
+      const size = big < 0.7 ? 0.25 + big * 0.9 : 0.9 + Math.pow((big - 0.7) / 0.3, 2) * 2.6;
       if (claimed(x, z, size * 0.8)) continue;
       this.addRock(cell, x, z, size, vr, rng, s);
       rockCount++;
     }
-    this.addBrookStones(cell, x0, z0);
-    this.addPondBanks(cell, x0, z0);
     if (torSite) this.addStoneSite(cell, this.stonePlan(torSite, 'tor'));
     if (fieldSite) this.addStoneSite(cell, this.stonePlan(fieldSite, 'boulder-field'));
     if (ringSite) this.addStoneSite(cell, this.stonePlan(ringSite, 'standing-stones'));
@@ -170,13 +163,13 @@ export class Scatter {
       const x = x0 + rng.range(2, CELL - 2), z = z0 + rng.range(2, CELL - 2);
       const roll = rng.next(), vr = rng.next();
       w.sample(x, z, s);
-      if (s.water !== undefined || s.forest < 0.35 || roll > logP * s.forest) continue;
+      if (s.forest < 0.35 || roll > logP * s.forest) continue;
       if (this.blocked(cell, x, z, 2) || claimed(x, z, 2.5)) continue;
       this.addLog(cell, x, z, rng.range(0, Math.PI), rng.range(4, 11), rng.range(0.18, 0.42), Math.floor(vr * 4), rng, s);
     }
     const giant = near('giant-log', 10);
     if (giant && Math.floor(giant.x / CELL) === cx && Math.floor(giant.z / CELL) === cz) {
-      // A huge fallen trunk bridging a brook.
+      // A huge fallen trunk in old woodland.
       rng.range(-0.3, 0.3);                // keeps this cell's sequence as it was
       this.addGiantLog(cell, this.giantPlan(giant));
       cell.features.push({id: 'giant-log', x: giant.x, z: giant.z, y: w.heightAt(giant.x, giant.z) + 1});
@@ -191,15 +184,6 @@ export class Scatter {
       const roll = rng.next(), kind = rng.next(), sc = rng.next(), hue = rng.next();
       w.sample(x, z, s);
       const patch = 0.5 + 0.5 * this.nPatch.get(x / 9, z / 9);
-      if (s.water !== undefined) {
-        if (s.inPond && s.waterDepth < 1.6 && roll < 0.09 && season !== 'winter') cell.plants.push({type: PLANT.lily, x, y: s.water + 0.02, z, rot: hue * 6.28, scale: 0.6 + sc * 0.6, hue});
-        continue;
-      }
-      // Reeds hug the water's edge.
-      if (s.waterEdge < 2.5 && roll < 0.55 * (1 - s.waterEdge / 2.5)) {
-        cell.plants.push({type: PLANT.reed, x, y: s.h - 0.05, z, rot: hue * 6.28, scale: 0.6 + sc * 0.55, hue});
-        continue;
-      }
       if (this.blocked(cell, x, z, 0.5) || claimed(x, z, 0.3)) continue;
       const fernP = s.forest * s.moist * smoothstep(0.35, 0.75, patch) * 0.75;
       const brackenP = (s.forest * (1 - s.forest) * 2.4 + s.glade * 0.4) * smoothstep(0.45, 0.8, 1 - patch) * 0.5;
@@ -258,99 +242,6 @@ export class Scatter {
     cell.rocks.push(rock);
     if (size > 0.45) cell.colliders.push({x, z, r: size * 0.85});
     return rock;
-  }
-
-  addBrookStones(cell, x0, z0) {
-    const w = this.world;
-    const {brooks} = w.waterIn(x0 - 7, z0 - 7, x0 + CELL + 7, z0 + CELL + 7);
-    for (const b of brooks) for (let i = 0; i < b.x.length - 1; i++) {
-      const x = b.x[i], z = b.z[i];
-      if (x < x0 - 7 || x > x0 + CELL + 7 || z < z0 - 7 || z > z0 + CELL + 7) continue;
-      if (b.falls[i]) this.addCascadeLedges(cell, x0, z0, b, i);
-      if (i === 0) continue;
-      const rng = rngFor(this.seed, 'brook-stones', b.id, i);
-      const shallow = 1 - smoothstep(0.20, 0.55, b.depth[i]);
-      if (!rng.chance(0.18 + 0.42 * shallow)) continue;
-      const dx = b.x[i + 1] - b.x[i - 1], dz = b.z[i + 1] - b.z[i - 1], length = Math.hypot(dx, dz);
-      if (length < 0.001) continue;
-      const tx = dx / length, tz = dz / length;
-      const side = b.skew[i] >= 0 ? 1 : -1;
-      const width = b.width[i] * (1 + Math.abs(b.skew[i]));
-      const centre = width * rng.range(0.45, 0.95);
-      const count = rng.int(4, 11);
-      for (let j = 0; j < count; j++) {
-        const along = rng.range(-1.05, 1.05);
-        const across = side * (centre + rng.range(-0.5, 0.57));
-        const px = x + tx * along - tz * across, pz = z + tz * along + tx * across;
-        if (px < x0 || px >= x0 + CELL || pz < z0 || pz >= z0 + CELL) continue;
-        const s = w.sample(px, pz, this.s);
-        if (s.waterEdge > 0.75 || s.waterDepth > 0.48) continue;
-        const stone = rngFor(this.seed, 'brook-pebble', b.id, i, j);
-        const size = j < 2 ? stone.range(0.25, 0.47) : stone.range(0.055, 0.20);
-        this.addRock(cell, px, pz, size, stone.next(), stone, s, size * 0.08);
-      }
-    }
-  }
-
-  addCascadeLedges(cell, x0, z0, b, k) {
-    const x = b.x[k], z = b.z[k], dx = b.x[k + 1] - x, dz = b.z[k + 1] - z;
-    const length = Math.hypot(dx, dz);
-    if (length < 0.001) return;
-    const heading = Math.atan2(-dz, dx);
-    for (const side of [-1, 1]) {
-      for (let j = 0; j < 3; j++) {
-        const rng = rngFor(this.seed, 'cascade-ledge', b.id, k, side, j);
-        const t = (j + rng.range(0.13, 0.90)) / 3;
-        const width = b.width[k] + (b.width[k + 1] - b.width[k]) * t;
-        const skew = b.skew[k] + (b.skew[k + 1] - b.skew[k]) * t;
-        const size = rng.range(0.54, 0.94) * (0.73 + 0.31 * Math.min(2.1, b.falls[k]));
-        const across = side * (width * (1 + side * skew) + size * rng.range(0.39, 0.82));
-        const px = x + dx * t - dz / length * across, pz = z + dz * t + dx / length * across;
-        if (px < x0 || px >= x0 + CELL || pz < z0 || pz >= z0 + CELL) continue;
-        const s = this.world.sample(px, pz, this.s);
-        if (s.waterDepth > 0.12) continue;
-        // Bury a thick root in the slope. A thin slab centred at ground
-        // height can hang entirely over the downhill side of a steep chute.
-        const rock = this.addRock(cell, px, pz, size, j === 1 ? 0.45 : 0.55, rng, s, -size * 0.21);
-        rock.rot = heading + rng.range(-0.42, 0.42);
-        rock.sy = size * rng.range(0.96, 1.36);
-        rock.moss *= rng.range(0.22, 0.63);
-      }
-    }
-  }
-
-  addPondBanks(cell, x0, z0) {
-    const w = this.world;
-    const {ponds} = w.waterIn(x0 - 5, z0 - 5, x0 + CELL + 5, z0 + CELL + 5);
-    for (const p of ponds) {
-      if (p.x + p.maxRadius + 3 < x0 || p.x - p.maxRadius - 3 > x0 + CELL ||
-          p.z + p.maxRadius + 3 < z0 || p.z - p.maxRadius - 3 > z0 + CELL) continue;
-      const sectors = Math.max(8, Math.ceil(p.radius * 1.16));
-      for (let i = 0; i < sectors; i++) {
-        const rng = rngFor(this.seed, 'pond-shore', p.id, i);
-        const angle = (i + rng.range(0.0, 0.84)) / sectors * Math.PI * 2;
-        const shelf = w.pondShelf(p, angle);
-        const plants = rng.chance((p.lake ? 0.34 : 0.61) * smoothstep(0.42, 2.15, shelf));
-        const count = plants ? rng.int(3, 7) : rng.int(2, 6);
-        for (let j = 0; j < count; j++) {
-          const detail = rngFor(this.seed, 'pond-shore-prop', p.id, i, j);
-          const a = angle + detail.range(-1.7, 1.7) / Math.max(4, p.radius);
-          const edge = w.pondRadius(p, a);
-          const d = edge + detail.range(-Math.min(1.8, shelf * 0.61), 0.82);
-          const x = p.x + Math.cos(a) * d, z = p.z + Math.sin(a) * d;
-          if (x < x0 || x >= x0 + CELL || z < z0 || z >= z0 + CELL) continue;
-          const s = w.sample(x, z, this.s);
-          if (s.waterDepth > 0.24 || Math.abs(s.h - p.level) > 0.67) continue;
-          if (plants) {
-            const hue = detail.next();
-            cell.plants.push({type: PLANT.reed, x, y: s.h - 0.018, z, rot: hue * 6.28, scale: detail.range(0.50, 0.98), hue});
-          } else {
-            const size = j === 0 ? detail.range(0.25, p.lake ? 0.61 : 0.40) : detail.range(0.06, 0.21);
-            this.addRock(cell, x, z, size, detail.next(), detail, s, size * 0.08);
-          }
-        }
-      }
-    }
   }
 
   addLog(cell, x, z, ang, length, radius, variant, rng, s, giant = false) {
@@ -442,9 +333,9 @@ export class Scatter {
     return {desc, colliders, blocks};
   }
 
-  // A fallen giant: an old trunk lying across a brook, its root end torn from
-  // one bank and its snapped crown end on the other. The trunk is rigid, so it
-  // rests on the highest ground under it: the upper hull of the bank profile.
+  // A fallen giant: an old trunk lying across the slope, its root end torn
+  // from the ground and its crown end snapped off. The trunk is rigid, so it
+  // rests on the highest ground under it: the upper hull of the ground profile.
   addGiantLog(cell, plan) {
     cell.landmarks.push(plan.desc);
     for (const c of plan.colliders) cell.colliders.push(c);
@@ -548,7 +439,6 @@ export class Scatter {
       const d = 7 + Math.abs(rng.gauss(0, 1)) * 7;
       const size = Math.min(2.1, 0.3 * Math.pow(1 - rng.next() * 0.97, -1 / 1.5));
       const x = cx + Math.cos(a) * d, z = cz + Math.sin(a) * d;
-      if (w.sample(x, z, {}).water !== undefined) continue;
       st.push(this.restOn(x, z, {hx: size * rng.range(0.6, 1), hy: size * rng.range(0.5, 0.85), hz: size * rng.range(0.5, 0.85), kind: 'clitter',
         round: rng.range(0.25, 0.55), roundTop: rng.range(0.45, 0.8), step: size > 0.5 ? 0.35 : 0, tilt: 0.1, bulge: 0.06, rough: 0.07, tint: granite(),
         pitch: rng.range(-0.15, 0.15), roll: rng.range(-0.15, 0.15)}, rng.range(0.2, 0.5), rng));
@@ -574,7 +464,6 @@ export class Scatter {
       {round: 0.5, roundTop: 0.75, tilt: 0.1, bulge: 0.06, flat: [0.6, 0.95]},       // tall, weathered
     ];
     const boulder = (x, z, size, extra = {}) => {
-      if (w.sample(x, z, {}).water !== undefined) return null;
       const sh = shapes[rng.weighted([3, 3, 1.5, 1])];
       const hx = size * rng.range(0.75, 1.15), hz = size * rng.range(0.6, 1), hy = size * rng.range(sh.flat[0], sh.flat[1]);
       const sink = rng.range(0.18, 0.4) + Math.min(0.15, size * 0.05);
@@ -616,7 +505,6 @@ export class Scatter {
     for (let k = 0, m = rng.int(70, 110); k < m; k++) {
       const o = rng.pick(big), a = rng.range(0, Math.PI * 2), d = Math.max(o.hx, o.hz) + Math.abs(rng.gauss(0, 1)) * 1.4;
       const x = o.x + Math.cos(a) * d, z = o.z + Math.sin(a) * d, size = rng.range(0.05, 0.2);
-      if (w.sample(x, z, {}).water !== undefined) continue;
       st.push(this.restOn(x, z, {hx: size, hy: size * rng.range(0.45, 0.8), hz: size * rng.range(0.6, 0.95), kind: 'pebble', round: 0.5, step: 0, tilt: 0.12, rough: 0.07}, rng.range(0.2, 0.5), rng));
     }
   }
@@ -666,11 +554,9 @@ export class Scatter {
     // An outlier, taller than any in the ring.
     {
       const b = tall + rng.range(-0.4, 0.4), d = R * rng.range(1.7, 2.2), x = cx + Math.cos(b) * d, z = cz + Math.sin(b) * d;
-      if (w.sample(x, z, {}).water === undefined) {
-        const g = w.heightAt(x, z), height = rng.range(2.4, 2.9), bury = 0.65, hy = (height + bury) / 2;
-        st.push({kind: 'standing', round: 0.45, roundTop: 0.9, step: 0.2, tilt: 0.06, bulge: 0.08, rough: 0.07, tint, profile: 'point', taper: 0.3, topAmt: 0.35, mirror: 1,
-          x, y: g - bury + hy, z, yaw: rng.range(0, Math.PI), pitch: rng.range(-0.05, 0.05), roll: rng.range(-0.05, 0.05), hx: 0.55, hy, hz: 0.3, gy: g, gx: 0, gz: 0, seed: rng.int(1, 2147483646)});
-      }
+      const g = w.heightAt(x, z), height = rng.range(2.4, 2.9), bury = 0.65, hy = (height + bury) / 2;
+      st.push({kind: 'standing', round: 0.45, roundTop: 0.9, step: 0.2, tilt: 0.06, bulge: 0.08, rough: 0.07, tint, profile: 'point', taper: 0.3, topAmt: 0.35, mirror: 1,
+        x, y: g - bury + hy, z, yaw: rng.range(0, Math.PI), pitch: rng.range(-0.05, 0.05), roll: rng.range(-0.05, 0.05), hx: 0.55, hy, hz: 0.3, gy: g, gx: 0, gz: 0, seed: rng.int(1, 2147483646)});
     }
     plan.feature = {id: 'standing-stones', x: cx, z: cz, y: w.heightAt(cx, cz) + 1.5};
   }
@@ -725,7 +611,7 @@ export class Scatter {
   }
 
   makeWallPath(site) {
-    const w = this.world, q = {};
+    const w = this.world;
     const key = 'stone-wall:' + Math.round(site.x) + ',' + Math.round(site.z);
     const seed = hash(this.seed + ':' + key);
     const rng = rngFor(this.seed, 'stone-wall', Math.round(site.x * 10), Math.round(site.z * 10));
@@ -739,8 +625,7 @@ export class Scatter {
     for (let t = -40; t <= 40.001; t += 0.25) {
       const x = site.x + ux * t + Math.sin(t * 0.05) * 2, z = site.z + uz * t + Math.cos(t * 0.04) * 2;
       if (P.length) len += Math.hypot(x - P[P.length - 1].x, z - P[P.length - 1].z);
-      w.sample(x, z, q);
-      P.push({x, z, s: len, g: q.h, wet: q.water !== undefined || q.waterEdge < 0.8});
+      P.push({x, z, s: len, g: w.heightAt(x, z)});
     }
     const S = len;
     const at = sv => {
@@ -749,7 +634,7 @@ export class Scatter {
       while (hi - lo > 1) { const m = (lo + hi) >> 1; if (P[m].s <= sv) lo = m; else hi = m; }
       const a = P[lo], b = P[hi], f = clamp((sv - a.s) / Math.max(1e-6, b.s - a.s), 0, 1);
       const tx = b.x - a.x, tz = b.z - a.z, tl = Math.hypot(tx, tz) || 1;
-      return {x: a.x + tx * f, z: a.z + tz * f, g: a.g + (b.g - a.g) * f, tx: tx / tl, tz: tz / tl, wet: a.wet || b.wet};
+      return {x: a.x + tx * f, z: a.z + tz * f, g: a.g + (b.g - a.g) * f, tx: tx / tl, tz: tz / tl};
     };
     // Condition along the wall: 1 is as built, 0 is down to the footings.
     const breaches = [];
@@ -757,7 +642,6 @@ export class Scatter {
     const cond = sv => {
       let c = 0.68 + 0.3 * n1(sv / 11, 1) + 0.16 * n1(sv / 3.7, 2);
       for (const b of breaches) c = Math.min(c, 0.95 * smoothstep(b.w, b.w + 2.4, Math.abs(sv - b.s)));
-      if (at(sv).wet || at(sv - 0.8).wet || at(sv + 0.8).wet) c = 0;
       return clamp(c, 0, 1) * smoothstep(0, 7, sv) * smoothstep(S, S - 7, sv);
     };
     const minX = Math.min(...P.map(p => p.x)) - 3, maxX = Math.max(...P.map(p => p.x)) + 3;
@@ -852,7 +736,7 @@ export class Scatter {
       joints[side] = [];
       for (const [a, b] of course([0.5, 0.92], [])) {
         const sm = (a + b) / 2, c = cond(sm), f = at(sm);
-        if (f.wet || (c < 0.12 && rng.chance(0.45))) continue;
+        if (c < 0.12 && rng.chance(0.45)) continue;
         const gFace = w.heightAt(f.x - f.tz * side * 0.36, f.z + f.tx * side * 0.36);
         const y0 = Math.min(0, gFace - (f.g - 0.1) - 0.06) - (1 - c) * 0.12;
         const hgt = rng.range(0.3, 0.42) - y0;
@@ -896,7 +780,7 @@ export class Scatter {
     // Hearting shows where the wall has come down: small packed stones.
     for (let p = 0.3; p < S - 0.3; p += 0.2) {
       const h = stand(p);
-      if (h > 0.86 || h < 0.08 || at(p).wet) continue;
+      if (h > 0.86 || h < 0.08) continue;
       for (let k = rng.int(1, 2); k > 0; k--) {
         const f = at(p + rng.range(-0.1, 0.1)), y = h - 0.03, lat = rng.range(-1, 1) * Math.max(0, hw(y) - 0.12), sz = rng.range(0.035, 0.08);
         put({x: f.x - f.tz * lat, y: f.g - 0.1 + y, z: f.z + f.tx * lat, yaw: rng.range(0, 6.28), pitch: rng.range(-0.3, 0.3), roll: rng.range(-0.3, 0.3),
@@ -907,7 +791,7 @@ export class Scatter {
     const core = [];
     for (let p = 0; p <= S + 0.01; p += 0.5) {
       const f = at(p), h = stand(p);
-      core.push({x: f.x, z: f.z, tx: f.tx, tz: f.tz, base: f.g - 0.12, top: f.g - 0.1 + Math.max(0.12, h - 0.05), s: p, wet: f.wet});
+      core.push({x: f.x, z: f.z, tx: f.tx, tz: f.tz, base: f.g - 0.12, top: f.g - 0.1 + Math.max(0.12, h - 0.05), s: p});
     }
     for (const st of stones) if (st.ground) {
       st.gy = w.heightAt(st.x, st.z);

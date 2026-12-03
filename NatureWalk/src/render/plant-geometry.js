@@ -1,4 +1,4 @@
-// Meshes for the ground flowers and reeds. Each stalk, leaf and bloom has
+// Meshes for the ground flowers. Each stalk, leaf and bloom has
 // its own silhouette so it can be viewed from above or from the side.
 import * as THREE from 'three';
 import {Rng} from '../core/random.js';
@@ -133,20 +133,6 @@ export function flowerGeometry(kind) {
         tube(mesh, at(0.49 + 0.50 * k / bells), axis, r * 3.0, [r * 0.22, r * 0.61, r * 0.72, r], base, tip, 7);
       }
     }
-  }
-  return mesh.finish();
-}
-
-export function reedGeometry() {
-  const mesh = meshWriter(), rng = new Rng(7212);
-  const spike = new THREE.Color('#54462a');
-  for (let i = 0; i < 9; i++) {
-    const angle = i * 2.39996;
-    const at = stalk(mesh, rng.range(-0.15, 0.15), rng.range(-0.15, 0.15), rng.range(0.40, 1.09), rng.range(0.025, 0.13), angle, 0.0033);
-    leaf(mesh, at(0.30), angle + 0.6, rng.range(0.13, 0.29), 0.010, 0.94, 0.62);
-    leaf(mesh, at(0.52), angle - 1.4, rng.range(0.13, 0.26), 0.012, 0.72, 0.62);
-    if (i % 3 !== 0) tube(mesh, at(1), new THREE.Vector3(Math.cos(angle) * 0.17, 0.98, Math.sin(angle) * 0.17),
-      rng.range(0.10, 0.15), [0.003, 0.007, 0.005, 0.0004], STEM, spike, 6);
   }
   return mesh.finish();
 }

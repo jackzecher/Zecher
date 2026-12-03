@@ -1,9 +1,9 @@
 // Birds: songbird flocks that sit in the crowns or forage in the grass and
 // lift away when the walker comes near; crows crossing the sky; a buzzard
-// circling over open ground; ducks on ponds; now and then a heron.
+// circling over open ground.
 import * as THREE from 'three';
 import {patch} from '../render/shared.js';
-import {Rng, clamp, smoothstep, lerp} from '../core/random.js';
+import {Rng} from '../core/random.js';
 
 // Species: size (m), wing span factor, palette index, flap rate (Hz), cruise speed.
 export const BIRD = {
@@ -13,7 +13,6 @@ export const BIRD = {
   starling: {size: 0.2, span: 1.7, color: 7, flap: 10, speed: 11, bound: false},
   crow: {size: 0.46, span: 2.1, color: 4, flap: 3.2, speed: 9, bound: false},
   buzzard: {size: 0.55, span: 2.4, color: 5, flap: 2.6, speed: 8, bound: false},
-  duck: {size: 0.55, span: 1.7, color: 6, flap: 7, speed: 14, bound: false},
 };
 
 function birdGeometry() {
@@ -50,38 +49,6 @@ function birdGeometry() {
   return g;
 }
 
-function heronGeometry() {
-  // A grey heron standing: long legs, S-neck, dagger bill. Flying pose
-  // tucks the neck and trails the legs (blended in the shader by aBird.z).
-  const parts = [];
-  const add = (geo, m, shade) => { geo.applyMatrix4(m); const n = geo.getAttribute('position').count; geo.setAttribute('aShade', new THREE.Float32BufferAttribute(new Array(n).fill(shade), 1)); parts.push(geo.toNonIndexed()); };
-  const M = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(sx, sy, sz));
-  add(new THREE.SphereGeometry(0.5, 8, 6), M(0, 0.82, 0, 0, 0, 0, 0.24, 0.26, 0.48), 0.75);           // body
-  add(new THREE.CylinderGeometry(0.035, 0.05, 0.5, 5), M(0, 1.1, 0.2, -0.5), 0.95);                    // neck
-  add(new THREE.SphereGeometry(0.06, 6, 4), M(0, 1.33, 0.32), 1.0);                                   // head
-  add(new THREE.ConeGeometry(0.02, 0.2, 4), M(0, 1.32, 0.46, Math.PI / 2), 0.4);                     // bill
-  for (const sx of [-0.06, 0.06]) add(new THREE.CylinderGeometry(0.01, 0.012, 0.62, 4), M(sx, 0.36, -0.02), 0.15); // legs
-  const merged = mergeGeos(parts);
-  merged.computeVertexNormals();
-  return merged;
-}
-
-function mergeGeos(list) {
-  let count = 0; for (const g of list) count += g.getAttribute('position').count;
-  const pos = new Float32Array(count * 3), shade = new Float32Array(count);
-  let o = 0;
-  for (const g of list) {
-    pos.set(g.getAttribute('position').array, o * 3);
-    shade.set(g.getAttribute('aShade').array, o);
-    o += g.getAttribute('position').count;
-  }
-  const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  out.setAttribute('aShade', new THREE.BufferAttribute(shade, 1));
-  out.setAttribute('aPart', new THREE.BufferAttribute(new Float32Array(count), 1));
-  return out;
-}
-
 const PALETTE = `
 vec3 nwBirdBack(float i){
   if (i < 0.5) return vec3(0.28, 0.18, 0.1);      // sparrow
@@ -90,9 +57,7 @@ vec3 nwBirdBack(float i){
   if (i < 3.5) return vec3(0.25, 0.17, 0.1);      // robin
   if (i < 4.5) return vec3(0.025, 0.025, 0.03);   // crow
   if (i < 5.5) return vec3(0.22, 0.15, 0.09);     // buzzard
-  if (i < 6.5) return vec3(0.2, 0.16, 0.1);       // duck
-  if (i < 7.5) return vec3(0.05, 0.05, 0.05);     // starling
-  return vec3(0.36, 0.38, 0.4);                   // heron
+  return vec3(0.05, 0.05, 0.05);                  // starling
 }
 vec3 nwBirdBelly(float i){
   if (i < 0.5) return vec3(0.5, 0.45, 0.38);
@@ -101,9 +66,7 @@ vec3 nwBirdBelly(float i){
   if (i < 3.5) return vec3(0.75, 0.35, 0.12);
   if (i < 4.5) return vec3(0.03, 0.03, 0.035);
   if (i < 5.5) return vec3(0.5, 0.42, 0.32);
-  if (i < 6.5) return vec3(0.35, 0.3, 0.22);
-  if (i < 7.5) return vec3(0.07, 0.07, 0.08);
-  return vec3(0.75, 0.76, 0.78);
+  return vec3(0.07, 0.07, 0.08);
 }`;
 
 function birdMaterial(key) {
@@ -143,15 +106,10 @@ export class Birds {
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.mesh.frustumCulled = false; this.mesh.castShadow = false; this.mesh.count = 0;
     this.group.add(this.mesh);
-    this.heronMesh = new THREE.InstancedMesh(heronGeometry(), birdMaterial('heron'), 4);
-    this.heronMesh.geometry.setAttribute('aBird', new THREE.InstancedBufferAttribute(new Float32Array(16), 4).setUsage(THREE.DynamicDrawUsage));
-    this.heronMesh.frustumCulled = false; this.heronMesh.count = 0; this.heronMesh.castShadow = true;
-    this.group.add(this.heronMesh);
     this.flocks = [];
     this.fliers = [];       // crows, buzzards
-    this.herons = [];
     this.m = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.e = new THREE.Euler(0, 0, 0, 'YXZ'); this.v = new THREE.Vector3(); this.s = new THREE.Vector3();
-    this.timers = {flock: 1, ground: 6, crow: this.rng.range(20, 90), buzzard: this.rng.range(60, 300), heron: 5, ducks: 2};
+    this.timers = {flock: 1, ground: 6, crow: this.rng.range(20, 90), buzzard: this.rng.range(60, 300)};
   }
 
   // ------------------------------------------------------------- spawning
@@ -190,7 +148,7 @@ export class Birds {
       const a = w.yaw + Math.PI + this.rng.range(-0.9, 0.9), d = this.rng.range(25, 55);
       const x = w.x - Math.sin(a + Math.PI) * d, z = w.z - Math.cos(a + Math.PI) * d;
       const s = app.world.sample(x, z, {});
-      if (s.water !== undefined || s.forest > 0.35 || s.open < 0.4) continue;
+      if (s.forest > 0.35 || s.open < 0.4) continue;
       const species = this.rng.pick(['sparrow', 'finch', 'starling', 'starling']);
       const n = this.rng.int(5, species === 'starling' ? 22 : 12);
       const flock = {kind: 'ground', species, state: 'ground', x, y: s.h, z, birds: [], timer: 0, wary: this.rng.range(0.9, 1.4)};
@@ -223,41 +181,6 @@ export class Birds {
     if (species === 'buzzard') app.audio && (f.callTimer = this.rng.range(5, 20));
   }
 
-  spawnDucks() {
-    const p = this.app.nearPond && this.app.nearPond.pond;
-    if (!p || this.flocks.some(f => f.kind === 'ducks' && f.pond === p) || this.app.env.season === 'winter') return;
-    if (this.app.nearPond.dist > 90 || this.app.nearPond.dist < 25) return;
-    const n = this.rng.int(2, 5);
-    const flock = {kind: 'ducks', species: 'duck', state: 'swim', pond: p, x: p.x, y: p.level, z: p.z, birds: [], timer: 0, wary: 1};
-    for (let i = 0; i < n; i++) {
-      const a = this.rng.range(0, 6.28), r = this.rng.range(0, 0.6) * p.radius;
-      const pos = new THREE.Vector3(p.x + Math.cos(a) * r, p.level, p.z + Math.sin(a) * r);
-      flock.birds.push({species: 'duck', p: pos, vel: new THREE.Vector3(), perch: pos.clone(), yaw: this.rng.range(0, 6.28), phase: 0, state: 'swim', hop: this.rng.range(2, 8), delay: 0, flapT: 0});
-    }
-    this.flocks.push(flock);
-  }
-
-  spawnHeron() {
-    const app = this.app, w = app.walker;
-    if (this.herons.length) return;
-    // Stand at the shallow margin of a pond or a wide brook, ahead of the walker.
-    let spot = null;
-    if (app.nearPond && app.nearPond.dist > 40 && app.nearPond.dist < 110) {
-      const p = app.nearPond.pond, a = Math.atan2(w.z - p.z, w.x - p.x) + this.rng.range(-1.2, 1.2);
-      const R = app.world.pondRadius(p, a) * 0.92;
-      spot = {x: p.x + Math.cos(a) * R, z: p.z + Math.sin(a) * R, y: p.level - 0.12, face: a + Math.PI};
-    } else {
-      const nb = app.world.nearestBrook(w.x, w.z, 120);
-      if (nb && nb.dist > 45 && nb.brook.width[nb.index] > 0.7) {
-        const b = nb.brook, k = nb.index;
-        spot = {x: b.x[k], z: b.z[k], y: b.level[k] - 0.1, face: this.rng.range(0, 6.28)};
-      }
-    }
-    if (!spot) return;
-    this.herons.push({p: new THREE.Vector3(spot.x, spot.y, spot.z), vel: new THREE.Vector3(), yaw: spot.face, state: 'stand', phase: 0, t: 0, fold: 1, lift: 0});
-    return true;
-  }
-
   // ------------------------------------------------------------- update
   update(dt) {
     const app = this.app, env = app.env, w = app.walker;
@@ -276,16 +199,12 @@ export class Birds {
       const s = app.world.sample(w.x, w.z, {});
       if (s.open > 0.35 && env.rain < 0.2 && env.elevation > 12 && !this.fliers.some(f => f.species === 'buzzard')) this.spawnFlier('buzzard');
     }
-    if (T.ducks <= 0) { T.ducks = 6; if (day) this.spawnDucks(); }
-    if (T.heron <= 0) { T.heron = 30; if (day && this.rng.chance(0.008)) this.spawnHeron(); }
 
     const threat = this.threat();
     for (const f of this.flocks) this.updateFlock(f, dt, threat);
     this.flocks = this.flocks.filter(f => f.state !== 'gone' && Math.hypot(f.x - w.x, f.z - w.z) < 260);
     for (const f of this.fliers) this.updateFlier(f, dt);
     this.fliers = this.fliers.filter(f => f.life > 0);
-    for (const h of this.herons) this.updateHeron(h, dt, threat);
-    this.herons = this.herons.filter(h => h.state !== 'gone');
     this.write();
   }
 
@@ -300,8 +219,8 @@ export class Birds {
     const app = this.app, w = app.walker;
     const d = Math.hypot(f.x - w.x, f.z - w.z);
     const spec = BIRD[f.species];
-    if (f.state === 'perched' || f.state === 'ground' || f.state === 'swim') {
-      const flushAt = (f.kind === 'ducks' ? 16 : f.kind === 'ground' ? 15 : 11) * threat * f.wary;
+    if (f.state === 'perched' || f.state === 'ground') {
+      const flushAt = (f.kind === 'ground' ? 15 : 11) * threat * f.wary;
       if (d < flushAt && w.speed > 0.1) this.flush(f);
       else if (f.kind === 'ground' && w.sitTarget > 0.5 && d < 30) { /* stay and feed */ }
       for (const b of f.birds) {
@@ -320,17 +239,6 @@ export class Birds {
           }
           b.p.lerp(b.perch, Math.min(1, dt * 12));
           b.peck = Math.max(0, Math.sin(app.time * 3 + b.phase)) > 0.7 ? 1 : 0;
-        } else if (f.state === 'swim') {
-          if (b.hop <= 0) {
-            b.hop = this.rng.range(3, 9);
-            const p = f.pond, away = Math.atan2(b.p.z - w.z, b.p.x - w.x);
-            const a = d < 40 ? away : this.rng.range(0, 6.28);
-            const R = app.world.pondRadius(p, Math.atan2(b.p.z - p.z, b.p.x - p.x)) * 0.75;
-            b.perch.set(clamp(b.p.x + Math.cos(a) * 3, p.x - R, p.x + R), p.level, clamp(b.p.z + Math.sin(a) * 3, p.z - R, p.z + R));
-          }
-          const dx = b.perch.x - b.p.x, dz = b.perch.z - b.p.z, dl = Math.hypot(dx, dz);
-          if (dl > 0.05) { b.p.x += dx / dl * Math.min(dl, dt * 0.45); b.p.z += dz / dl * Math.min(dl, dt * 0.45); b.yaw = Math.atan2(dx, dz); }
-          b.p.y = f.pond.level - 0.05 + Math.sin(app.time * 1.3 + b.phase) * 0.012;
         } else {
           if (b.hop <= 0) { b.hop = this.rng.range(2, 9); b.yaw += this.rng.range(-1.5, 1.5); b.flapT = this.rng.chance(0.2) ? 0.25 : 0; }
           b.p.y = b.perch.y + (b.flapT > 0 ? 0.06 : 0);
@@ -360,7 +268,7 @@ export class Birds {
       const head = f.heading;
       b.vel.x += (toC.x + head.x * spec.speed - b.vel.x) * dt * 1.2;
       b.vel.z += (toC.z + head.z * spec.speed - b.vel.z) * dt * 1.2;
-      const wantAlt = f.kind === 'ducks' ? 18 : 9 + 4 * Math.sin(b.phase);
+      const wantAlt = 9 + 4 * Math.sin(b.phase);
       b.vel.y += ((ground + wantAlt - b.p.y) * 0.5 - b.vel.y) * dt * 1.5;
       if (spec.bound) {
         // Finch-like bounding: bursts of wingbeats, then closed-wing swoops.
@@ -382,10 +290,9 @@ export class Birds {
     f.state = 'flying'; f.timer = 0;
     const away = Math.atan2(f.z - w.z, f.x - w.x) + this.rng.range(-0.6, 0.6);
     f.heading = new THREE.Vector3(Math.cos(away), 0, Math.sin(away));
-    for (const b of f.birds) { b.delay = this.rng.range(0, f.kind === 'ducks' ? 0.4 : 0.7); b.state = 'waiting'; }
+    for (const b of f.birds) { b.delay = this.rng.range(0, 0.7); b.state = 'waiting'; }
     if (app.audio) app.audio.flush(f.x, f.y + 1, f.z, f.birds.length, Math.hypot(f.x - w.x, f.z - w.z));
-    if (f.kind === 'ducks' && app.audio && app.audio.quack) app.audio.quack(f.x, f.y, f.z, Math.hypot(f.x - w.x, f.z - w.z));
-    const id = f.kind === 'ducks' ? 'ducks' : f.species === 'starling' ? 'starlings' : 'flock-flush';
+    const id = f.species === 'starling' ? 'starlings' : 'flock-flush';
     app.sighted && app.sighted(id, {x: f.x, y: f.y, z: f.z});
   }
 
@@ -425,36 +332,6 @@ export class Birds {
     }
   }
 
-  updateHeron(h, dt, threat) {
-    const app = this.app, w = app.walker;
-    const d = Math.hypot(h.p.x - w.x, h.p.z - w.z);
-    h.t += dt;
-    if (h.state === 'stand') {
-      if (d < 70 && d > 30) app.sighted && app.sighted('heron', h.p);
-      if (d < 32 * threat) {
-        h.state = 'fly'; h.t = 0;
-        const away = Math.atan2(h.p.z - w.z, h.p.x - w.x) + this.rng.range(-0.5, 0.5);
-        h.vel.set(Math.cos(away) * 3, 1.5, Math.sin(away) * 3);
-        app.audio && app.audio.croak && app.audio.croak(h.p.x, h.p.y + 1, h.p.z, d);
-        app.sighted && app.sighted('heron', h.p);
-      }
-      // A slow head-turn now and then.
-      if (Math.sin(h.t * 0.3) > 0.98) h.yaw += dt * 0.5;
-      if (d > 220) h.state = 'gone';
-      return;
-    }
-    // Heavy, slow wingbeats; the neck draws in and the legs trail.
-    h.fold = Math.max(0, h.fold - dt * 1.5);
-    const spd = Math.min(10, 3 + h.t * 2.5);
-    const dir = new THREE.Vector3(h.vel.x, 0, h.vel.z).normalize();
-    h.vel.set(dir.x * spd, Math.max(0, 2.2 - h.t * 0.4), dir.z * spd);
-    h.p.addScaledVector(h.vel, dt);
-    h.yaw = Math.atan2(h.vel.x, h.vel.z);
-    h.phase += dt * 2.1 * 6.283;
-    h.lift = Math.min(1, h.t);
-    if (h.t > 25) h.state = 'gone';
-  }
-
   // ------------------------------------------------------------- drawing
   write() {
     let n = 0;
@@ -490,30 +367,10 @@ export class Birds {
     this.mesh.count = n;
     this.mesh.instanceMatrix.needsUpdate = true;
     this.mesh.geometry.getAttribute('aBird').needsUpdate = true;
-    // Herons.
-    let h = 0;
-    for (const her of this.herons) {
-      this.e.set(her.state === 'fly' ? -0.1 : 0, her.yaw, 0, 'YXZ'); this.q.setFromEuler(this.e);
-      this.m.compose(her.p, this.q, this.s.set(1, 1, 1));
-      this.m.toArray(this.heronMesh.instanceMatrix.array, h * 16);
-      const a = this.heronMesh.geometry.getAttribute('aBird').array;
-      a[h * 4] = her.phase; a[h * 4 + 1] = 0; a[h * 4 + 2] = 0; a[h * 4 + 3] = 8;
-      h++;
-    }
-    this.heronMesh.count = h;
-    this.heronMesh.instanceMatrix.needsUpdate = true;
-    this.heronMesh.geometry.getAttribute('aBird').needsUpdate = true;
-    // A flying heron is drawn as a big grey bird with slow wingbeats.
-    for (const her of this.herons) if (her.state === 'fly' && n < this.capacity) {
-      this.heronMesh.count = 0;
-      put({p: her.p, yaw: her.yaw, phase: her.phase}, {size: 0.95, span: 1.9, color: 8}, 0.75, 0);
-      this.mesh.count = n;
-    }
   }
 
   dispose() {
     this.app.scene.remove(this.group);
     this.mesh.geometry.dispose(); this.mesh.material.dispose();
-    this.heronMesh.geometry.dispose(); this.heronMesh.material.dispose();
   }
 }

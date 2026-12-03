@@ -6,10 +6,10 @@ import {Noise2D} from '../core/noise.js';
 import {GLSL_SURFACE_RELIEF, patch} from './shared.js';
 import {ATLAS_COLS, ATLAS_ROWS, CELL as ACELL} from './foliage-atlas.js';
 import {FLOWER, PLANT} from '../world/scatter.js';
-import {flowerGeometry, reedGeometry} from './plant-geometry.js';
+import {flowerGeometry} from './plant-geometry.js';
 
 const V3 = THREE.Vector3;
-export const RANGES = {rock: [150, 175], log: [120, 140], plant: [48, 60], reed: [70, 85], lily: [80, 95], flower: [40, 50], mushroom: [30, 38]};
+export const RANGES = {rock: [150, 175], log: [120, 140], plant: [48, 60], flower: [40, 50], mushroom: [30, 38]};
 
 const FADE_OUT = `if (uBake < 0.5) {
   float d = length(vInstPos - cameraPosition);
@@ -169,14 +169,6 @@ function mushroomGeometry() {
   return g;
 }
 
-function lilyGeometry() {
-  const g = new THREE.CircleGeometry(0.22, 16, 0.25, Math.PI * 2 - 0.5);
-  g.rotateX(-Math.PI / 2);
-  const h = new Float32Array(g.getAttribute('position').count);
-  g.setAttribute('aH', new THREE.BufferAttribute(h, 1));
-  return g;
-}
-
 // ------------------------------------------------------------------ system
 export class PropSystem {
   constructor(scene, textures) {
@@ -326,8 +318,6 @@ export class PropSystem {
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5, 0.33, 0.14) * dot(diffuseColor.rgb, vec3(1.2)), uAutumn * 0.45 * step(0.5, vProp.x) + uBare * 0.6);`), 256, {shadow: false});
     this.plants[PLANT.bracken] = this.pool(frondGeometry({fronds: 3, length: 1.0, width: 0.75, rise: 1.1, arch: 0.9, droop: 0.1, cell: ACELL.bracken, atlas: true}),
       plantMat(t.foliage, 'bracken', RANGES.plant, atlasColor('0.18, 0.32, 0.07', '0.3, 0.42, 0.1', '0.62, 0.36, 0.12')), 256, {shadow: false});
-    this.plants[PLANT.reed] = this.pool(reedGeometry(),
-      plantMat(null, 'reed', RANGES.reed, `diffuseColor.rgb *= mix(1.0, 0.72, uBare * 0.65);`), 128, {shadow: false});
     const flowerMat = plantMat(null, 'flower', RANGES.flower, `diffuseColor.rgb *= 0.89 + 0.21 * vProp.x;`);
     this.flowers = Object.values(FLOWER).map(kind => this.pool(flowerGeometry(kind), flowerMat, 48, {shadow: false}));
     const mushMat = new THREE.MeshStandardMaterial({roughness: 0.7});
@@ -341,15 +331,6 @@ export class PropSystem {
         if (vProp.y > 1.5 && vH > 0.5) capC = mix(capC, vec3(0.95), step(0.78, nwNoise(vLocal.xz * 90.0 + vLocal.y * 40.0)));
         diffuseColor.rgb = mix(stemC, capC, vH);`]]});
     this.plants[PLANT.mushroom] = this.pool(mushroomGeometry(), mushMat, 128, {shadow: false});
-    const lilyMat = new THREE.MeshStandardMaterial({color: 0x3f6a22, roughness: 0.45, side: THREE.DoubleSide});
-    patch(lilyMat, {key: 'lily', uniforms: fadeU(RANGES.lily), vertexHead: vertexHead + 'attribute float aH;', fragmentHead,
-      vertex: [['#include <begin_vertex>', baseVertex + '\n transformed.y += sin(uTime * 0.9 + aProp.w * 9.0) * 0.006;']],
-      fragment: [['#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + FADE_OUT],
-        ['#include <map_fragment>', `#include <map_fragment>
-         float r = length(vLocal.xz); float a = atan(vLocal.z, vLocal.x);
-         diffuseColor.rgb *= (0.8 + 0.25 * vProp.x) * (0.85 + 0.15 * smoothstep(0.02, 0.0, abs(sin(a * 7.0)) * r));
-         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.45, 0.35, 0.15), uAutumn * 0.5);`]]});
-    this.plants[PLANT.lily] = this.pool(lilyGeometry(), lilyMat, 128, {shadow: false});
   }
 
   update(cells, cx, cz) {
@@ -376,11 +357,11 @@ export class PropSystem {
         if (Math.hypot(l.x - cx, l.z - cz) > RANGES.log[1] + 4) continue;
         put(this.logs[l.variant], l.x, l.y, l.z, 0, -l.rot, l.pitch, l.length, l.radius, l.radius, l.moss, 0, 0, 0);
       }
-      if (cd < RANGES.lily[1] + 24) for (const p of cell.plants) {
+      if (cd < RANGES.plant[1] + 24) for (const p of cell.plants) {
         const pool = p.type === PLANT.flower ? this.flowers[p.kind] : this.plants[p.type];
         if (!pool) continue;
         const d = Math.hypot(p.x - cx, p.z - cz);
-        const range = p.type === PLANT.reed ? RANGES.reed : p.type === PLANT.lily ? RANGES.lily : p.type === PLANT.flower ? RANGES.flower : p.type === PLANT.mushroom ? RANGES.mushroom : RANGES.plant;
+        const range = p.type === PLANT.flower ? RANGES.flower : p.type === PLANT.mushroom ? RANGES.mushroom : RANGES.plant;
         if (d > range[1] + 4) continue;
         put(pool, p.x, p.y, p.z, 0, p.rot, 0, p.scale, p.scale, p.scale, p.hue, p.kind || 0, 0, p.hue);
       }

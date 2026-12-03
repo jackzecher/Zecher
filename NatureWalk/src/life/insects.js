@@ -1,8 +1,7 @@
-// Butterflies over sunny meadows and flowers, dragonflies patrolling the
-// water, and rings where a fish rises on a still pond.
+// Butterflies over sunny meadows and flowers.
 import * as THREE from 'three';
 import {patch} from '../render/shared.js';
-import {Rng, clamp, lerp, smoothstep} from '../core/random.js';
+import {Rng, smoothstep} from '../core/random.js';
 
 // id, wing pattern index, seasons, weight, rarity id
 const BUTTERFLIES = [
@@ -40,18 +39,9 @@ function wingGeometry() {
 }
 
 const WING_PATTERN = /* glsl */`
-vec4 nwWing(vec2 uv, float kind, float pattern){
+vec4 nwWing(vec2 uv, float pattern){
   // uv.x: out from the body, uv.y: front (1) to back (0).
   vec2 q = vec2(uv.x, uv.y * 2.0 - 1.0);
-  if (kind > 0.5) {
-    // Dragonfly: long narrow clear wings with a dark spot near the tip.
-    float fore = abs(q.y - 0.45) < 0.16 * (1.0 - q.x * 0.5) ? 1.0 : 0.0;
-    float hind = abs(q.y + 0.25) < 0.18 * (1.0 - q.x * 0.45) ? 1.0 : 0.0;
-    float m = max(fore, hind);
-    if (m < 0.5 || q.x > 0.97) return vec4(0.0);
-    float spot = step(0.86, q.x) * step(q.x, 0.93);
-    return vec4(mix(vec3(0.75, 0.8, 0.82), vec3(0.05), spot), 0.28 + 0.6 * spot);
-  }
   float fore = length((q - vec2(0.48, 0.32)) * vec2(1.0, 1.35)) < 0.55 ? 1.0 : 0.0;
   float hind = length((q - vec2(0.34, -0.42)) * vec2(1.1, 1.3)) < 0.45 ? 1.0 : 0.0;
   if (max(fore, hind) < 0.5) return vec4(0.0);
@@ -86,43 +76,27 @@ vec4 nwWing(vec2 uv, float kind, float pattern){
 function wingMaterial() {
   const m = new THREE.MeshLambertMaterial({side: THREE.DoubleSide, transparent: true, depthWrite: true, alphaTest: 0.05});
   patch(m, {key: 'insect-wings',
-    vertexHead: 'attribute float aSide; attribute vec4 aFly; varying vec2 vWingUv; varying vec2 vKind;',
+    vertexHead: 'attribute float aSide; attribute vec4 aFly; varying vec2 vWingUv; varying float vPattern;',
     vertex: [['#include <begin_vertex>', `#include <begin_vertex>
       {
-        // aFly: x flap phase, y amplitude, z kind (0 butterfly, 1 dragonfly), w pattern.
+        // aFly: x flap phase, y amplitude, w pattern.
         if (aSide != 0.0) {
-          float a = aFly.z > 0.5 ? sin(aFly.x) * aFly.y * 0.35 : (sin(aFly.x) * 0.5 + 0.5) * aFly.y * 1.35 + 0.08;
+          float a = (sin(aFly.x) * 0.5 + 0.5) * aFly.y * 1.35 + 0.08;
           float r = abs(transformed.x);
           transformed.x = aSide * r * cos(a);
           transformed.y = r * sin(a);
-          if (aFly.z > 0.5) { transformed.x *= 1.0; transformed.z *= 0.42; }
-        } else if (aFly.z > 0.5) { transformed.z *= 1.9; transformed.x *= 0.6; }
-        vWingUv = uv; vKind = vec2(aFly.z, aFly.w);
+        }
+        vWingUv = uv; vPattern = aFly.w;
       }`]],
-    fragmentHead: 'varying vec2 vWingUv; varying vec2 vKind;' + WING_PATTERN,
+    fragmentHead: 'varying vec2 vWingUv; varying float vPattern;' + WING_PATTERN,
     fragment: [['#include <color_fragment>', `#include <color_fragment>
       {
-        vec4 wing = vWingUv == vec2(0.0) ? vec4(vKind.x > 0.5 ? vec3(0.04, 0.25, 0.35) : vec3(0.05, 0.04, 0.03), 1.0) : nwWing(vWingUv, vKind.x, vKind.y);
+        vec4 wing = vWingUv == vec2(0.0) ? vec4(0.05, 0.04, 0.03, 1.0) : nwWing(vWingUv, vPattern);
         if (wing.a < 0.05) discard;
         diffuseColor.rgb = wing.rgb; diffuseColor.a = wing.a;
       }`]],
   });
   return m;
-}
-
-function ringMaterial() {
-  return new THREE.ShaderMaterial({transparent: true, depthWrite: false,
-    uniforms: {uSky: {value: new THREE.Color()}},
-    vertexShader: `attribute vec2 aRing; varying vec2 vUv; varying vec2 vRing;
-      void main(){ vUv = uv; vRing = aRing; vec3 p = position * aRing.x; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(p, 1.0); }`,
-    fragmentShader: `uniform vec3 uSky; varying vec2 vUv; varying vec2 vRing;
-      void main(){
-        float r = length(vUv - 0.5) * 2.0;
-        float ring = smoothstep(0.1, 0.0, abs(r - 0.9)) + 0.6 * smoothstep(0.08, 0.0, abs(r - 0.62)) * step(0.3, vRing.y);
-        float a = ring * vRing.y * 0.55;
-        if (a < 0.01) discard;
-        gl_FragColor = vec4(uSky, a);
-      }`});
 }
 
 export class Insects {
@@ -136,14 +110,8 @@ export class Insects {
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.mesh.frustumCulled = false; this.mesh.count = 0;
     app.scene.add(this.mesh);
-    const rg = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
-    rg.setAttribute('aRing', new THREE.InstancedBufferAttribute(new Float32Array(8 * 2), 2).setUsage(THREE.DynamicDrawUsage));
-    this.rings = new THREE.InstancedMesh(rg, ringMaterial(), 8);
-    this.rings.frustumCulled = false; this.rings.count = 0; this.rings.renderOrder = 4;
-    app.scene.add(this.rings);
     this.flies = [];
-    this.ripples = [];
-    this.timers = {butterfly: 2, dragonfly: 3, fish: 8};
+    this.timers = {butterfly: 2};
     this.m = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.e = new THREE.Euler(0, 0, 0, 'YXZ'); this.v = new THREE.Vector3(); this.sc = new THREE.Vector3();
     this.s = {};
   }
@@ -158,25 +126,12 @@ export class Insects {
     if (T.butterfly <= 0) {
       T.butterfly = this.rng.range(3, 9);
       const max = Math.round(5 * warm * sunny * (0.3 + 0.7 * q.open));
-      if (this.count(0) < max) this.spawnButterfly();
+      if (this.flies.length < max) this.spawnButterfly();
     }
-    if (T.dragonfly <= 0) {
-      T.dragonfly = this.rng.range(4, 10);
-      const water = q.waterEdge < 25;
-      if (water && env.season === 'summer' && sunny > 0.3 && this.count(1) < 3) this.spawnDragonfly();
-    }
-    if (T.fish <= 0) {
-      T.fish = this.rng.range(5, 18);
-      this.fishRise(env);
-    }
-    for (const f of this.flies) (f.kind ? this.dragonfly : this.butterfly).call(this, f, dt);
+    for (const f of this.flies) this.butterfly(f, dt);
     this.flies = this.flies.filter(f => !f.gone);
-    for (const r of this.ripples) r.t += dt;
-    this.ripples = this.ripples.filter(r => r.t < 3.2);
-    this.write(env);
+    this.write();
   }
-
-  count(kind) { let n = 0; for (const f of this.flies) if (f.kind === kind) n++; return n; }
 
   spawnButterfly() {
     const app = this.app, w = app.walker, env = app.env;
@@ -187,26 +142,11 @@ export class Insects {
       const a = w.yaw + this.rng.range(-1.4, 1.4), d = this.rng.range(8, 22);
       const x = w.x - Math.sin(a) * d, z = w.z - Math.cos(a) * d;
       const s = app.world.sample(x, z, {});
-      if (s.water !== undefined || s.forest > 0.6) continue;
-      const g = app.world.heightAt(x, z);
-      this.flies.push({kind: 0, type, p: new THREE.Vector3(x, g + this.rng.range(0.4, 1.4), z), vel: new THREE.Vector3(), target: null, phase: this.rng.range(0, 6),
+      if (s.forest > 0.6) continue;
+      this.flies.push({type, p: new THREE.Vector3(x, s.h + this.rng.range(0.4, 1.4), z), vel: new THREE.Vector3(), target: null, phase: this.rng.range(0, 6),
         rest: 0, life: this.rng.range(30, 80), yaw: this.rng.range(0, 6.28), seen: false, flap: 1});
       return;
     }
-  }
-
-  spawnDragonfly() {
-    const app = this.app, w = app.walker;
-    // Over the nearest open water.
-    let spot = null;
-    const nb = app.world.nearestBrook(w.x, w.z, 30);
-    if (app.nearPond && app.nearPond.dist < 25) {
-      const p = app.nearPond.pond, a = this.rng.range(0, 6.28), R = app.world.pondRadius(p, a) * this.rng.range(0.3, 0.85);
-      spot = {x: p.x + Math.cos(a) * R, z: p.z + Math.sin(a) * R, y: p.level};
-    } else if (nb) spot = {x: nb.brook.x[nb.index], z: nb.brook.z[nb.index], y: nb.brook.level[nb.index]};
-    if (!spot) return;
-    this.flies.push({kind: 1, type: {id: 'dragonfly', pattern: 0}, p: new THREE.Vector3(spot.x, spot.y + this.rng.range(0.5, 1.4), spot.z), home: spot, vel: new THREE.Vector3(),
-      target: null, phase: 0, rest: this.rng.range(0.5, 2), life: this.rng.range(40, 90), yaw: this.rng.range(0, 6.28), seen: false});
   }
 
   butterfly(f, dt) {
@@ -249,37 +189,8 @@ export class Insects {
     this.seen(f, d);
   }
 
-  dragonfly(f, dt) {
-    const app = this.app, w = app.walker;
-    f.life -= dt;
-    const d = Math.hypot(f.p.x - w.x, f.p.z - w.z);
-    if (f.life < 0 || d > 50) { f.gone = true; return; }
-    f.phase += dt * 2 * Math.PI * 30;
-    if (f.rest > 0) {
-      // Hovering: tiny corrections, then a sudden dart.
-      f.rest -= dt;
-      f.p.y += Math.sin(app.time * 3 + f.life) * 0.002;
-      if (f.rest <= 0) {
-        const a = this.rng.range(0, 6.28), r = this.rng.range(1.5, 6);
-        const h = f.home;
-        let tx = f.p.x + Math.cos(a) * r, tz = f.p.z + Math.sin(a) * r;
-        if (Math.hypot(tx - h.x, tz - h.z) > 9) { tx = h.x + (tx - h.x) * 0.3; tz = h.z + (tz - h.z) * 0.3; }
-        f.target = new THREE.Vector3(tx, h.y + this.rng.range(0.3, 1.5), tz);
-      }
-    } else if (f.target) {
-      const to = this.v.copy(f.target).sub(f.p), dist = to.length();
-      if (dist < 0.1) { f.target = null; f.rest = this.rng.range(0.6, 3); }
-      else {
-        const step = Math.min(dist, dt * 7);
-        f.p.addScaledVector(to.normalize(), step);
-        f.yaw = Math.atan2(to.x, to.z);
-      }
-    }
-    this.seen(f, d);
-  }
-
   seen(f, d) {
-    if (f.seen || d > (f.kind ? 18 : 12)) return;
+    if (f.seen || d > 12) return;
     this.v.copy(f.p).project(this.app.camera);
     if (this.v.z < 1 && Math.abs(this.v.x) < 0.8 && Math.abs(this.v.y) < 0.8) {
       f.seen = true;
@@ -287,57 +198,24 @@ export class Insects {
     }
   }
 
-  fishRise(env) {
-    const app = this.app, w = app.walker;
-    if (env.rain > 0.3 || env.season === 'winter' && env.snowCover > 0.3) return;
-    let spot = null;
-    if (app.nearPond && app.nearPond.dist < 45) {
-      const p = app.nearPond.pond, a = this.rng.range(0, 6.28), R = app.world.pondRadius(p, a) * this.rng.range(0.15, 0.8);
-      spot = {x: p.x + Math.cos(a) * R, z: p.z + Math.sin(a) * R, y: p.level};
-    } else {
-      const nb = app.world.nearestBrook(w.x, w.z, 35);
-      if (nb && nb.brook.width[nb.index] > 1.1) spot = {x: nb.brook.x[nb.index], z: nb.brook.z[nb.index], y: nb.brook.level[nb.index]};
-    }
-    if (!spot) return;
-    const d = Math.hypot(spot.x - w.x, spot.z - w.z);
-    // Evening rises are the busiest.
-    if (!(env.hour > 17 || env.hour < 9 || this.rng.chance(0.4))) return;
-    this.ripples.push({x: spot.x, y: spot.y + 0.015, z: spot.z, t: 0, size: this.rng.range(0.6, 1.4)});
-    app.audio && app.audio.plop(spot.x, spot.y, spot.z, d, this.rng.range(0.3, 0.8));
-    if (d < 40) app.sighted && app.sighted('fish-rise', spot);
-  }
-
-  write(env) {
+  write() {
     let n = 0;
     const A = this.mesh.geometry.getAttribute('aFly').array;
     for (const f of this.flies) {
       if (n >= this.cap) break;
-      const size = f.kind ? 0.045 : f.type.pattern === 6 ? 0.045 : 0.03;
-      this.e.set(f.kind ? 0 : -0.25, f.yaw, 0, 'YXZ'); this.q.setFromEuler(this.e);
-      this.m.compose(f.p, this.q, this.sc.set(size, size, size * (f.kind ? 2.4 : 1)));
+      const size = f.type.pattern === 6 ? 0.045 : 0.03;
+      this.e.set(-0.25, f.yaw, 0, 'YXZ'); this.q.setFromEuler(this.e);
+      this.m.compose(f.p, this.q, this.sc.set(size, size, size));
       this.m.toArray(this.mesh.instanceMatrix.array, n * 16);
-      A[n * 4] = f.phase; A[n * 4 + 1] = f.kind ? 1 : f.flap; A[n * 4 + 2] = f.kind; A[n * 4 + 3] = f.type.pattern;
+      A[n * 4] = f.phase; A[n * 4 + 1] = f.flap; A[n * 4 + 2] = 0; A[n * 4 + 3] = f.type.pattern;
       n++;
     }
     this.mesh.count = n;
     this.mesh.instanceMatrix.needsUpdate = true;
     this.mesh.geometry.getAttribute('aFly').needsUpdate = true;
-    let r = 0;
-    const R = this.rings.geometry.getAttribute('aRing').array;
-    for (const rp of this.ripples) {
-      const k = rp.t / 3.2;
-      this.m.makeTranslation(rp.x, rp.y, rp.z);
-      this.m.toArray(this.rings.instanceMatrix.array, r * 16);
-      R[r * 2] = rp.size * (0.15 + 2.2 * Math.sqrt(k)); R[r * 2 + 1] = (1 - k) * smoothstep(0, 0.05, k);
-      if (++r >= 8) break;
-    }
-    this.rings.count = r;
-    this.rings.instanceMatrix.needsUpdate = true;
-    this.rings.geometry.getAttribute('aRing').needsUpdate = true;
-    this.rings.material.uniforms.uSky.value.copy(env.ambientSky).multiplyScalar(env.ambientIntensity * 1.3);
   }
 
   dispose() {
-    for (const m of [this.mesh, this.rings]) { this.app.scene.remove(m); m.geometry.dispose(); m.material.dispose(); }
+    this.app.scene.remove(this.mesh); this.mesh.geometry.dispose(); this.mesh.material.dispose();
   }
 }

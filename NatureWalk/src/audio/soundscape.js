@@ -1,14 +1,13 @@
 // The soundscape. A recorded woodland bed sits underneath; everything near
-// is live: wind and leaves that follow the gusts, brooks that babble from
-// where they really are, rain, footsteps on each surface, and birds that
-// sing from particular trees. Nothing here plays until a touch unlocks it.
+// is live: wind and leaves that follow the gusts, rain, footsteps on each
+// surface, and birds that sing from particular trees. Nothing here plays until a touch unlocks it.
 import BEDS from 'nw:beds';
 import BED_CHOICES from 'nw:bed-choices';
 import CALLS from 'nw:calls';
 import CALL_INDEX from 'nw:call-index';
-import {Rng, clamp, smoothstep, lerp} from '../core/random.js';
+import {Rng, smoothstep} from '../core/random.js';
 
-const SURFACES = ['grass', 'litter', 'rock', 'water', 'mud', 'snow'];
+const SURFACES = ['grass', 'litter', 'rock', 'snow'];
 
 function base64ToBuffer(dataUrl) {
   const b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
@@ -29,7 +28,6 @@ export class Soundscape {
     this.singers = [];
     this.singerTimer = 2;
     this.events = [];
-    this.brookTimer = 0;
     this.bedId = null;
     this.prefs = null;
   }
@@ -67,7 +65,6 @@ export class Soundscape {
     this.reverb.connect(this.reverbOut).connect(this.nature);
     this.noise = this.noiseBuffer(4);
     this.buildWind();
-    this.buildBrooks();
     this.buildRain();
     this.buildNight();
     this.steps = {};
@@ -153,34 +150,6 @@ export class Soundscape {
     this.flutter = 0;
   }
 
-  // ------------------------------------------------------------- water
-  buildBrooks() {
-    this.brookVoices = [0, 1].map(i => {
-      const out = this.gain(0);
-      const pan = this.panner('equalpower', 3, 300, 1.1);
-      out.connect(pan).connect(this.nature);
-      // Body of the water.
-      const body = this.noiseSource(0.5 + i);
-      const bodyF = this.filter('bandpass', 520, 0.6);
-      const bodyG = this.gain(0.5);
-      body.connect(bodyF).connect(bodyG).connect(out);
-      // Babble: narrow resonances that hop about, like bubbles and riffles.
-      const bubbles = [];
-      const src = this.noiseSource(2.2 + i);
-      for (let k = 0; k < 7; k++) {
-        const f = this.filter('bandpass', 600 + k * 200, 18 + k * 3);
-        const g = this.gain(0);
-        src.connect(f).connect(g).connect(out);
-        bubbles.push({f, g, next: 0});
-      }
-      // Fine spray in fast water.
-      const hiss = this.noiseSource(3.1 + i);
-      const hissG = this.gain(0);
-      hiss.connect(this.filter('highpass', 2800, 0.5)).connect(hissG).connect(out);
-      return {out, pan, bodyG, bodyF, bubbles, hissG, speed: 0.5, level: 0, target: 0};
-    });
-  }
-
   // ------------------------------------------------------------- rain
   buildRain() {
     const n = this.noiseSource(0.9);
@@ -195,7 +164,6 @@ export class Soundscape {
   // ------------------------------------------------------------- night
   buildNight() {
     this.cricketTimer = 0;
-    this.frogTimer = 3;
     this.owlTimer = 20 + Math.random() * 40;
     this.peckTimer = 30 + Math.random() * 60;
   }
@@ -276,58 +244,10 @@ export class Soundscape {
       while (this.dripTimer < 0) { this.dripTimer += this.rng.range(0.3, 1.7) / rate; this.drip(s); }
     }
 
-    // Brooks: voices sit on the nearest water and babble by its pace.
-    this.brookTimer -= dt;
-    if (this.brookTimer <= 0) { this.brookTimer = 0.25; this.placeBrooks(s); }
-    for (const v of this.brookVoices) {
-      v.level += (v.target - v.level) * Math.min(1, dt * 1.5);
-      v.out.gain.setTargetAtTime(v.level, t, 0.2);
-      v.bodyG.gain.setTargetAtTime(0.35 + 0.25 * v.speed, t, 0.3);
-      v.hissG.gain.setTargetAtTime(0.06 * smoothstep(0.8, 2.6, v.speed), t, 0.3);
-      for (const b of v.bubbles) {
-        if (t < b.next) continue;
-        const fast = v.speed;
-        b.next = t + this.rng.range(0.03, 0.16) / (0.6 + fast * 0.5);
-        const f = this.rng.range(380, 1500 + 600 * fast);
-        b.f.frequency.setTargetAtTime(f, t, 0.012);
-        b.g.gain.setTargetAtTime(this.rng.chance(0.55) ? this.rng.range(0.4, 1.4) * (0.6 + 0.3 * fast) : 0, t, 0.02);
-      }
-    }
-
     // Birds.
     this.updateSingers(dt, s);
     this.updateNight(dt, s, night);
     for (let i = this.events.length - 1; i >= 0; i--) if (this.events[i].end < t) this.events.splice(i, 1);
-  }
-
-  placeBrooks(s) {
-    const w = this.app.world;
-    const near = w.nearestBrook(s.x, s.z, 140);
-    const voices = this.brookVoices;
-    if (!near) { for (const v of voices) v.target = 0; return; }
-    const b = near.brook;
-    // Find the closest point along the brook, then a second point nearby
-    // along it where the water is fastest (riffles carry further).
-    let best = near.index, bd = 1e9;
-    for (let k = Math.max(0, near.index - 6); k < Math.min(b.x.length, near.index + 6); k++) {
-      const d = Math.hypot(b.x[k] - s.x, b.z[k] - s.z);
-      if (d < bd) { bd = d; best = k; }
-    }
-    const speedAt = k => { const kk = Math.min(b.x.length - 2, Math.max(0, k)); return clamp((b.level[kk] - b.level[kk + 1]) / 2.5 * 14 + 0.25, 0.2, 3); };
-    let riffle = best, rs = 0;
-    for (let k = Math.max(0, best - 12); k < Math.min(b.x.length - 1, best + 12); k++) {
-      const sc = speedAt(k) / (1 + Math.hypot(b.x[k] - s.x, b.z[k] - s.z) / 15);
-      if (sc > rs) { rs = sc; riffle = k; }
-    }
-    const width = b.width[best];
-    const loud = clamp(0.25 + width * 0.35, 0.25, 1.4);
-    const set = (v, k, amt) => {
-      this.setPos(v.pan, b.x[k], b.level[k] + 0.2, b.z[k]);
-      v.speed = speedAt(k);
-      v.target = amt * loud * (0.55 + 0.45 * smoothstep(0.2, 2.2, v.speed)) * (1 - 0.85 * s.snowCover * 0.5);
-    };
-    set(voices[0], best, 0.9);
-    if (riffle !== best && Math.abs(riffle - best) > 2) set(voices[1], riffle, 0.8); else voices[1].target = 0;
   }
 
   drip(s) {
@@ -347,9 +267,9 @@ export class Soundscape {
     const ctx = this.ctx, sr = ctx.sampleRate, len = Math.floor(sr * 0.32);
     const buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
     const r = new Rng(surface.length * 977 + variant * 31);
-    let lp = 0, lp2 = 0, bp = 0, bp2 = 0;
+    let lp = 0, lp2 = 0;
     const crackles = [];
-    const nCrack = {grass: 3, litter: 14, rock: 2, water: 0, mud: 1, snow: 22}[surface];
+    const nCrack = {grass: 3, litter: 14, rock: 2, snow: 22}[surface];
     for (let k = 0; k < nCrack; k++) crackles.push({t: r.range(0.01, surface === 'snow' ? 0.2 : 0.14), a: r.range(0.3, 1)});
     for (let i = 0; i < len; i++) {
       const t = i / sr, n = r.next() * 2 - 1;
@@ -360,15 +280,7 @@ export class Soundscape {
       if (surface === 'grass') v = hi * 0.35 * env(0.03, 0.06) + lp2 * 1.4 * env(0.005, 0.03);
       else if (surface === 'litter') v = hi * 0.25 * env(0.02, 0.07) + lp2 * 1.2 * env(0.004, 0.025);
       else if (surface === 'rock') v = Math.sin(t * 2 * Math.PI * (95 + variant * 6)) * env(0.002, 0.03) * 0.6 + hi * 0.25 * env(0.001, 0.012) + hi * 0.05 * env(0.03, 0.05);
-      else if (surface === 'water') {
-        const f = 2400 * Math.exp(-t * 9) + 300;
-        bp += (n - bp) * Math.min(1, f / sr * 6.28); bp2 += (bp - bp2) * Math.min(1, f / sr * 6.28);
-        v = bp2 * 1.8 * env(0.015, 0.11) + Math.sin(t * 2 * Math.PI * (700 + 400 * Math.sin(t * 40))) * 0.08 * env(0.06, 0.05) * (t > 0.06 ? 1 : 0);
-      } else if (surface === 'mud') {
-        const f = 900 * Math.exp(-t * 14) + 180;
-        bp += (n - bp) * Math.min(1, f / sr * 6.28);
-        v = bp * 1.6 * env(0.01, 0.07) + lp2 * env(0.004, 0.03);
-      } else if (surface === 'snow') v = hi * 0.12 * env(0.04, 0.08) + lp2 * 0.6 * env(0.01, 0.05);
+      else if (surface === 'snow') v = hi * 0.12 * env(0.04, 0.08) + lp2 * 0.6 * env(0.01, 0.05);
       for (const c of crackles) {
         const dt = t - c.t;
         if (dt >= 0 && dt < 0.006) v += hi * c.a * (1 - dt / 0.006) * (surface === 'snow' ? 0.45 : 0.6);
@@ -381,9 +293,9 @@ export class Soundscape {
     return buf;
   }
 
-  step(surface, pace, inWater) {
+  step(surface, pace) {
     if (!this.ctx || !this.ready || this.ctx.state !== 'running') return;
-    const list = this.steps[inWater > 0.2 ? 'water' : surface] || this.steps.grass;
+    const list = this.steps[surface] || this.steps.grass;
     const src = this.ctx.createBufferSource();
     src.buffer = list[(Math.random() * list.length) | 0];
     src.playbackRate.value = this.rng.range(0.88, 1.1) * (0.95 + 0.1 * Math.min(pace, 2));
@@ -549,15 +461,6 @@ export class Soundscape {
         this.cricket(s.x + Math.cos(a) * r, s.y - 1, s.z + Math.sin(a) * r, r, (1 - s.forest * 0.6) * night);
       }
     }
-    // Frogs near ponds on spring and summer evenings.
-    if ((env.season === 'spring' || env.season === 'summer') && (night > 0.2 || env.isDusk) && s.pond && s.pond.dist < 70) {
-      this.frogTimer -= dt;
-      if (this.frogTimer <= 0) {
-        this.frogTimer = this.rng.range(0.6, 3);
-        const p = s.pond.pond, a = this.rng.range(0, Math.PI * 2), R = this.app.world.pondRadius(p, a) * 0.95;
-        this.frog(p.x + Math.cos(a) * R, p.level, p.z + Math.sin(a) * R, s.pond.dist);
-      }
-    }
     // A tawny owl now and then after dark.
     if (night > 0.6) {
       this.owlTimer -= dt;
@@ -588,17 +491,6 @@ export class Soundscape {
       g.gain.setValueAtTime(0, tk); g.gain.linearRampToValueAtTime(0.03 * amount, tk + 0.004); g.gain.setTargetAtTime(0, tk + 0.014, 0.004);
       o.connect(g).connect(out); o.start(tk); o.stop(tk + 0.05);
     }
-  }
-
-  frog(x, y, z, dist) {
-    const ctx = this.ctx, t = ctx.currentTime + 0.01;
-    const out = this.voiceAt(x, y + 0.1, z, dist, {hrtf: false, wet: 0.3});
-    const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = this.rng.range(22, 38);
-    const f1 = this.filter('bandpass', this.rng.range(480, 700), 6), f2 = this.filter('bandpass', this.rng.range(1100, 1500), 8);
-    const g = this.gain(0), dur = this.rng.range(0.18, 0.4);
-    o.connect(f1).connect(g); o.connect(f2).connect(g); g.connect(out);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t + 0.03); g.gain.setTargetAtTime(0, t + dur * 0.7, dur * 0.2);
-    o.start(t); o.stop(t + dur + 0.2);
   }
 
   owl(p, dist) {
@@ -635,24 +527,6 @@ export class Soundscape {
 
   // ------------------------------------------------------------- creatures
   live() { return this.ctx && this.ready && this.ctx.state === 'running'; }
-
-  // Mallard: a run of descending quacks.
-  quack(x, y, z, dist) {
-    if (!this.live()) return;
-    const ctx = this.ctx, t0 = ctx.currentTime + 0.02;
-    const out = this.voiceAt(x, y, z, dist, {wet: 0.3});
-    const n = this.rng.int(3, 6);
-    for (let k = 0; k < n; k++) {
-      const t = t0 + k * this.rng.range(0.2, 0.28), dur = 0.13 + 0.03 * (k === 0);
-      const o = ctx.createOscillator(); o.type = 'sawtooth';
-      o.frequency.setValueAtTime(this.rng.range(270, 320) * (1 - k * 0.03), t); o.frequency.linearRampToValueAtTime(210, t + dur);
-      const f = this.filter('bandpass', 1100, 3), f2 = this.filter('bandpass', 2300, 5), g = this.gain(0);
-      o.connect(f).connect(g); o.connect(f2).connect(g); g.connect(out);
-      const a = 0.32 * (1 - k * 0.12);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 0.015); g.gain.setTargetAtTime(0, t + dur * 0.6, 0.03);
-      o.start(t); o.stop(t + dur + 0.15);
-    }
-  }
 
   // Buzzard: a long, falling, plaintive mew from high above.
   mew(x, y, z, dist) {
@@ -691,21 +565,6 @@ export class Soundscape {
     }
   }
 
-  // Grey heron: one rough, deep "fraank" as it lifts off.
-  croak(x, y, z, dist) {
-    if (!this.live()) return;
-    const ctx = this.ctx, t = ctx.currentTime + 0.05;
-    const out = this.voiceAt(x, y, z, dist, {wet: 0.45});
-    const o = ctx.createOscillator(); o.type = 'sawtooth';
-    o.frequency.setValueAtTime(240, t); o.frequency.linearRampToValueAtTime(170, t + 0.45);
-    const am = ctx.createOscillator(), amg = this.gain(0.5); am.frequency.value = 38; am.connect(amg);
-    const f = this.filter('bandpass', 800, 1.6), g = this.gain(0), mod = this.gain(0.5);
-    amg.connect(mod.gain);
-    o.connect(f).connect(mod).connect(g).connect(out);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.4, t + 0.04); g.gain.setTargetAtTime(0, t + 0.35, 0.06);
-    o.start(t); am.start(t); o.stop(t + 0.7); am.stop(t + 0.7);
-  }
-
   // Roe deer: a gruff single bark of alarm.
   bark(x, y, z, dist) {
     if (!this.live()) return;
@@ -736,21 +595,6 @@ export class Soundscape {
       g.gain.setValueAtTime(a, t); g.gain.setTargetAtTime(0, t + 0.03, 0.04);
     }
     src.start(t0, Math.random() * 3); src.stop(t0 + n * 0.4 + 0.3);
-  }
-
-  // A fish rising, or a duck landing: a small wet plop.
-  plop(x, y, z, dist, size = 0.5) {
-    if (!this.live()) return;
-    const ctx = this.ctx, t = ctx.currentTime + 0.01;
-    const out = this.voiceAt(x, y, z, dist, {hrtf: false, wet: 0.35});
-    const o = ctx.createOscillator(), g = this.gain(0);
-    o.frequency.setValueAtTime(900 - size * 400, t); o.frequency.exponentialRampToValueAtTime(1800 - size * 600, t + 0.06);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.18 * (0.5 + size), t + 0.004); g.gain.setTargetAtTime(0, t + 0.02, 0.025);
-    o.connect(g).connect(out); o.start(t); o.stop(t + 0.2);
-    const nz = ctx.createBufferSource(); nz.buffer = this.noise;
-    const nf = this.filter('highpass', 2500, 0.7), ng = this.gain(0);
-    ng.gain.setValueAtTime(0.12 * size, t); ng.gain.setTargetAtTime(0, t + 0.02, 0.06);
-    nz.connect(nf).connect(ng).connect(out); nz.start(t, Math.random() * 3); nz.stop(t + 0.4);
   }
 
   // Distant thunder: a low rumble that rolls around the hills.
