@@ -1,0 +1,86 @@
+{
+ "note": "Cut from the CC0 bird recordings listed in ../BEDS-ATTRIBUTIONS.txt by tools/audio/slice_calls.py.",
+ "calls": [
+  {
+   "file": "morning-grove-1.mp3",
+   "source": "morning-grove",
+   "start": 7.38,
+   "duration": 0.74,
+   "freq": 6375,
+   "snr": 5.1,
+   "kind": "call"
+  },
+  {
+   "file": "morning-grove-3.mp3",
+   "source": "morning-grove",
+   "start": 15.97,
+   "duration": 0.76,
+   "freq": 6750,
+   "snr": 6.4,
+   "kind": "call"
+  },
+  {
+   "file": "morning-grove-7.mp3",
+   "source": "morning-grove",
+   "start": 48.27,
+   "duration": 0.77,
+   "freq": 6516,
+   "snr": 5.4,
+   "kind": "call"
+  },
+  {
+   "file": "distant-birds-1.mp3",
+   "source": "distant-birds",
+   "start": 14.19,
+   "duration": 0.85,
+   "freq": 4172,
+   "snr": 3.0,
+   "kind": "call"
+  },
+  {
+   "file": "leafy-shelter-1.mp3",
+   "source": "leafy-shelter",
+   "start": 5.09,
+   "duration": 0.43,
+   "freq": 3141,
+   "snr": 4.0,
+   "kind": "call"
+  },
+  {
+   "file": "leafy-shelter-2.mp3",
+   "source": "leafy-shelter",
+   "start": 11.69,
+   "duration": 0.53,
+   "freq": 3938,
+   "snr": 4.1,
+   "kind": "call"
+  },
+  {
+   "file": "leafy-shelter-3.mp3",
+   "source": "leafy-shelter",
+   "start": 14.54,
+   "duration": 0.43,
+   "freq": 2812,
+   "snr": 4.0,
+   "kind": "call"
+  },
+  {
+   "file": "leafy-shelter-6.mp3",
+   "source": "leafy-shelter",
+   "start": 44.37,
+   "duration": 0.67,
+   "freq": 2812,
+   "snr": 6.5,
+   "kind": "call"
+  },
+  {
+   "file": "soft-forest-1.mp3",
+   "source": "soft-forest",
+   "start": 23.82,
+   "duration": 0.41,
+   "freq": 4172,
+   "snr": 3.3,
+   "kind": "call"
+  }
+ ]
+}

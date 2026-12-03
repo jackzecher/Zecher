@@ -16,18 +16,38 @@ import {Water} from './render/water.js';
 import {Controls} from './game/controls.js';
 import {Walker} from './game/walker.js';
 import {Store} from './core/store.js';
+import {Soundscape} from './audio/soundscape.js';
 import {UI} from './ui.js';
 
 const FULL_RADIUS = 5;     // cells with understory, rocks and plants
 const TREE_RADIUS = 20;    // cells with trees (impostors to ~650 m)
 const HOURS = {dawn: 5.9, morning: 8.5, midday: 12.5, afternoon: 15.5, dusk: 19.2, night: 22.5};
 
+const fract = v => v - Math.floor(v);
+function gHash(x, y) { x = fract(x * 123.34); y = fract(y * 456.21); const d = x * (x + 45.32) + y * (y + 45.32); x += d; y += d; return fract(x * y); }
+function gNoise(x, y) {
+  const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+  const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+  const a = gHash(ix, iy), b = gHash(ix + 1, iy), c = gHash(ix, iy + 1), d = gHash(ix + 1, iy + 1);
+  return (a + (b - a) * ux) * (1 - uy) + (c + (d - c) * ux) * uy;
+}
+// Same travelling gusts the grass and trees use, so the sound matches the sway.
+function gustAt(x, z, time) {
+  const w = U.uWind.value, l = Math.hypot(w.x, w.z) || 1, dx = w.x / l, dz = w.z / l;
+  const along = x * dx + z * dz - time * (3 + 4 * w.y);
+  let g = gNoise(along * 0.045, (x * -dz + z * dx) * 0.03);
+  g = g * 0.7 + 0.3 * gNoise(along * 0.13, time * 0.05);
+  const t = Math.max(0, Math.min(1, (g - 0.2) / 0.65));
+  return t * t * (3 - 2 * t);
+}
 const smoothDay = e => Math.max(0, Math.min(1, (e + 2) / 12));
 const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
 
 class App {
   constructor() {
     this.store = new Store();
+    this.audio = new Soundscape(this);
+    this.bedChoices = this.audio.choices;
     this.ui = new UI(this);
     this.clock = new THREE.Clock(false);
     this.time = 0;
@@ -74,6 +94,7 @@ class App {
     if (this.debug.has('x')) { start.x = Number(this.debug.get('x')); start.z = Number(this.debug.get('z')); }
     if (this.debug.has('yaw')) start.yaw = Number(this.debug.get('yaw'));
     this.walker = new Walker(this.world, this.scatter, this.camera);
+    this.walker.onStep = (surface, pace, inWater) => this.audio.step(surface, pace, inWater);
     this.walker.place(start.x, start.z, start.yaw);
     this.applyPreferences();
 
@@ -189,8 +210,8 @@ class App {
       onActivity: () => this.ui.activity(),
     });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { this.clock.stop(); this.saveProgress(); }
-      else this.clock.start();
+      if (document.hidden) { this.clock.stop(); this.saveProgress(); this.audio.suspend(); }
+      else { this.clock.start(); this.audio.resume(); }
     });
   }
 
@@ -346,9 +367,45 @@ class App {
     this.water.setLighting(this.env);
     this.sky.position.copy(this.camera.position);
     this.adaptEyes(dt);
+    this.updateSound(dt);
     this.journalTick(dt);
     this.ui.update(dt);
     this.pipeline.render(this.env, this.time);
+  }
+
+  updateSound(dt) {
+    const w = this.walker, env = this.env;
+    const q = this.world.sample(w.x, w.z, this.soundSample || (this.soundSample = {}));
+    this.pondTimer = (this.pondTimer || 0) - dt;
+    if (this.pondTimer <= 0) {
+      this.pondTimer = 1;
+      let best = null;
+      for (const p of this.world.ponds) {
+        const d = Math.hypot(p.x - w.x, p.z - w.z) - p.radius;
+        if (d < 120 && (!best || d < best.dist)) best = {pond: p, dist: Math.max(0, d)};
+      }
+      this.nearPond = best;
+    }
+    const elev01 = Math.max(0, Math.min(1, (q.h - this.world.smoothHeight(w.x, w.z)) / 25 + 0.3));
+    this.audio.update(dt, {x: w.x, y: w.eyeY, z: w.z, yaw: w.yaw, pitch: w.pitch, env, gust: gustAt(w.x, w.z, this.time),
+      forest: q.forest, conifer: q.conifer, mature: q.mature, bare: U.uBare.value, wetness: env.wetness, snowCover: env.snowCover,
+      elevation01: elev01, sitting: w.sitTarget > 0.5, pond: this.nearPond});
+  }
+
+  // A random perch in a tree some distance from the walker (for voices).
+  randomPerch(minR, maxR) {
+    const w = this.walker, cells = this.nearCells || [];
+    for (let tries = 0; tries < 12; tries++) {
+      const cell = cells[(Math.random() * cells.length) | 0];
+      if (!cell || !cell.trees.length) continue;
+      const t = cell.trees[(Math.random() * cell.trees.length) | 0];
+      const d = Math.hypot(t.x - w.x, t.z - w.z);
+      if (d < minR || d > maxR) continue;
+      const v = this.trees.variants[t.variant];
+      const h = v ? v.height * t.scale : 8;
+      return {x: t.x + (Math.random() - 0.5) * 2, y: t.y + h * (0.55 + Math.random() * 0.35), z: t.z + (Math.random() - 0.5) * 2, tree: t};
+    }
+    return null;
   }
 
   // Eyes adjust slowly between bright clearings and shaded woods.
