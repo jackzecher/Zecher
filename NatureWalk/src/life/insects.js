@@ -12,7 +12,7 @@ const BUTTERFLIES = [
   {id: 'butterfly-orange-tip', pattern: 3, seasons: ['spring'], w: 2},
   {id: 'butterfly-blue', pattern: 4, seasons: ['summer'], w: 1.5},
   {id: 'butterfly-red-admiral', pattern: 5, seasons: ['summer', 'autumn'], w: 1.2},
-  {id: 'butterfly-swallowtail', pattern: 6, seasons: ['summer'], w: 0.12},
+  {id: 'butterfly-swallowtail', pattern: 6, seasons: ['summer'], w: 0.015},
 ];
 
 function wingGeometry() {

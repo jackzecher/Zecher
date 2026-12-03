@@ -277,7 +277,7 @@ export class Birds {
       if (s.open > 0.35 && env.rain < 0.2 && env.elevation > 12 && !this.fliers.some(f => f.species === 'buzzard')) this.spawnFlier('buzzard');
     }
     if (T.ducks <= 0) { T.ducks = 6; if (day) this.spawnDucks(); }
-    if (T.heron <= 0) { T.heron = 20; if (day && this.rng.chance(0.12)) this.spawnHeron(); }
+    if (T.heron <= 0) { T.heron = 30; if (day && this.rng.chance(0.008)) this.spawnHeron(); }
 
     const threat = this.threat();
     for (const f of this.flocks) this.updateFlock(f, dt, threat);

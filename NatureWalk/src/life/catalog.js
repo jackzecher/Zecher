@@ -14,7 +14,7 @@ export const CATALOG = [
   {id: 'heron', kind: 'animal', tier: 'rare', name: 'Grey heron', note: 'Still as a post at the water’s edge.', hint: 'Patient, by still water'},
   {id: 'buzzard', kind: 'animal', tier: 'uncommon', name: 'Buzzard circling', note: 'Riding the warm air, mewing.', hint: 'High over open ground'},
   {id: 'woodpecker', kind: 'animal', tier: 'common', name: 'Woodpecker drumming', note: 'Heard, not seen.', hint: 'A sound in old woods'},
-  {id: 'cuckoo', kind: 'animal', tier: 'rare', name: 'Cuckoo', note: 'Heard calling across the valley.', hint: 'A spring voice'},
+  {id: 'cuckoo', kind: 'animal', tier: 'uncommon', name: 'Cuckoo', note: 'Heard calling across the valley.', hint: 'A spring voice'},
   {id: 'owl-call', kind: 'animal', tier: 'uncommon', name: 'Tawny owl', note: 'A hoot in the dark.', hint: 'After nightfall'},
   {id: 'fish-rise', kind: 'animal', tier: 'common', name: 'A fish rising', note: 'Rings spreading on the water.', hint: 'Watch still water'},
   {id: 'dragonfly', kind: 'animal', tier: 'uncommon', name: 'Dragonfly', note: 'Hovering, then gone in a blink.', hint: 'Over water in summer'},

@@ -439,6 +439,7 @@ class App {
     if (!entry) return;
     this.seenThisWalk.add(id);
     const r = this.remember(id);
+    if (r.first) this.walkTotals.finds += 1;
     const rare = entry.tier === 'rare' || entry.tier === 'legendary';
     if (!r.first && !rare) return;
     // On the first walks everything is new: keep the captions to a trickle.
@@ -513,6 +514,7 @@ class App {
     j.last = {seed: this.seed, walk: j.walks};
     this.walkNumber = j.walks;
     this.walkStats = {metres: 0, seconds: 0, lastX: start.x, lastZ: start.z, saveTimer: 0};
+    this.walkTotals = {metres: 0, finds: 0};
     this.store.saveJournal();
   }
 
@@ -521,7 +523,7 @@ class App {
     if (!s) return;
     const d = Math.hypot(this.walker.x - s.lastX, this.walker.z - s.lastZ);
     s.lastX = this.walker.x; s.lastZ = this.walker.z;
-    if (d < 10) s.metres += d;
+    if (d < 10) { s.metres += d; this.walkTotals.metres += d; }
     s.seconds += dt;
     s.saveTimer += dt;
     if (s.saveTimer > 60) { s.saveTimer = 0; this.saveProgress(); }

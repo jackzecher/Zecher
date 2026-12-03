@@ -434,7 +434,7 @@ export class Soundscape {
     const options = [];
     if (this.calls.size) options.push(['recorded', 5]);
     options.push(['chiffchaff', env.season === 'winter' ? 0 : 1.5], ['tit', 2], ['wren', 1.2], ['pigeon', 1]);
-    if (env.season === 'spring' && env.hour > 6 && env.hour < 19) options.push(['cuckoo', 0.18]);
+    if (env.season === 'spring' && env.hour > 6 && env.hour < 19) options.push(['cuckoo', 0.06]);
     const pick = options[this.rng.weighted(options.map(o => o[1]))][0];
     const call = pick === 'recorded' ? this.rng.pick([...this.calls.keys()]) : null;
     const gap = {recorded: 4.5, chiffchaff: 7, tit: 6, wren: 9, pigeon: 11, cuckoo: 3.2}[pick];

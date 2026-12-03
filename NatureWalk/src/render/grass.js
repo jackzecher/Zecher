@@ -128,7 +128,7 @@ export class Grass {
           vec4 data = mix(mix(a, b, f.x), mix(cc, dd, f.x), f.y);
           float dhx = mix(b.r - a.r, dd.r - cc.r, f.y) / uGrassParams.x, dhz = mix(cc.r - a.r, dd.r - b.r, f.x) / uGrassParams.x;
           float slope = length(vec2(dhx, dhz));
-          float dens = data.g * (1.0 - smoothstep(0.42, 0.85, slope));
+          float dens = data.g * (1.0 - smoothstep(0.42, 0.85, slope)) * (1.0 - 0.65 * uSnow);
           float thr = keep * dens;
           float vis = inside ? clamp((thr - aBlade.w) / max(0.1 * thr, 0.012), 0.0, 1.0) : 0.0;
           float H = (0.16 + 0.34 * rnd * rnd + 0.12 * rnd2) * data.b * sqrt(vis) * (1.0 - 0.8 * uSnow);
@@ -162,7 +162,10 @@ export class Grass {
           vGTip = t;
         }
         `], ['#include <begin_vertex>', 'vec3 transformed = nwBladePos;']],
-      fragment: [['#include <color_fragment>', 'diffuseColor.rgb = vGColor;'],
+      fragment: [
+        // Blades carry a ground-like normal; never flip it for the back face.
+        ['#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal); nonPerturbedNormal = normal;'],
+        ['#include <color_fragment>', 'diffuseColor.rgb = vGColor;'],
         ['#include <lights_fragment_end>', `#include <lights_fragment_end>
           { vec3 L = (viewMatrix * vec4(uLightDir, 0.0)).xyz;
             float back = pow(max(dot(normalize(vViewPosition), L), 0.0), 3.0);

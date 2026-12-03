@@ -61,12 +61,16 @@ void main(){
   col += vec3(0.25, 0.3, 0.45) * pow(max(md, 0.0), 200.0) * 0.5 * uStars;
   // Stars.
   if (uStars > 0.01 && h > 0.0) {
-    vec3 sdir = d * 280.0;
-    vec2 cell = floor(sdir.xz / (h + 0.35));
-    float star = h21(cell + floor(sdir.y));
-    float tw = 0.65 + 0.35 * sin(uTime * (2.0 + star * 5.0) + star * 40.0);
-    float s = step(0.9965, star) * tw * smoothstep(0.0, 0.25, h);
-    col += vec3(0.85, 0.9, 1.0) * s * uStars * (1.0 - uCloudCover);
+    // One possible star per cell of a 3D grid, drawn as a tiny round point.
+    vec3 p = d * 150.0, c = floor(p);
+    float star = h21(c.xz * 1.37 + c.y * 3.17);
+    vec3 r = vec3(h21(c.xy + c.z * 17.0), h21(c.yz + c.x * 31.0), h21(c.zx + c.y * 7.0));
+    vec3 sp = normalize(c + 0.3 + 0.4 * r);
+    float dist = length(d - sp);
+    float mag = pow(h21(c.zy * 2.3 + 5.1), 3.0);
+    float tw = 0.7 + 0.3 * sin(uTime * (1.5 + star * 4.0) + star * 40.0);
+    float s = step(0.965, star) * smoothstep(0.0021 + 0.0012 * mag, 0.0004, dist) * (0.25 + 1.6 * mag) * tw * smoothstep(0.0, 0.2, h);
+    col += mix(vec3(1.0, 0.85, 0.7), vec3(0.8, 0.88, 1.0), r.x) * s * uStars * (1.0 - uCloudCover);
     // The faint band of the galaxy.
     float band = exp(-pow(dot(d, normalize(vec3(0.3, 0.55, 0.78))) * 3.2, 2.0));
     col += vec3(0.05, 0.055, 0.08) * band * fbm(d.xz * 9.0) * uStars * (1.0 - uCloudCover);

@@ -14,7 +14,7 @@ const KEYS = [-18, -10, -5, -1, 3, 9, 18, 32, 60];
 const ZENITH = [[0.003,0.005,0.014],[0.008,0.013,0.034],[0.035,0.05,0.12],[0.11,0.15,0.3],[0.16,0.24,0.48],[0.17,0.3,0.62],[0.17,0.33,0.7],[0.16,0.34,0.74],[0.15,0.33,0.76]];
 const HORIZON = [[0.006,0.009,0.018],[0.028,0.032,0.06],[0.17,0.13,0.2],[0.72,0.38,0.24],[0.92,0.6,0.4],[0.86,0.74,0.62],[0.74,0.8,0.88],[0.68,0.78,0.91],[0.66,0.77,0.93]];
 const GLOW = [[0,0,0],[0.05,0.03,0.04],[0.35,0.16,0.1],[1.0,0.42,0.18],[1.0,0.55,0.28],[1.0,0.72,0.45],[1.0,0.85,0.66],[1.0,0.9,0.76],[1.0,0.93,0.82]];
-const EXPOSURE = [2.0, 1.7, 1.25, 0.85, 0.66, 0.56, 0.5, 0.48, 0.46];
+const EXPOSURE = [4.4, 3.0, 1.6, 0.9, 0.66, 0.56, 0.5, 0.48, 0.46];
 
 function keyed(table, e, out) {
   let i = 0;
@@ -80,7 +80,7 @@ export class Environment {
     U.uSpring.value = s === 'spring' ? 1 : 0;
     U.uBare.value = s === 'winter' ? 1 : 0;
     const grass = {spring: [0.19, 0.33, 0.075], summer: [0.18, 0.28, 0.075], autumn: [0.26, 0.27, 0.1], winter: [0.3, 0.27, 0.16]}[s];
-    const dry = {spring: [0.32, 0.36, 0.14], summer: [0.44, 0.4, 0.18], autumn: [0.48, 0.38, 0.19], winter: [0.42, 0.36, 0.24]}[s];
+    const dry = {spring: [0.32, 0.36, 0.14], summer: [0.44, 0.4, 0.18], autumn: [0.48, 0.38, 0.19], winter: [0.3, 0.28, 0.21]}[s];
     U.uGrassColor.value.setRGB(...grass);
     U.uGrassDry.value.setRGB(...dry);
     const canopy = {spring: [0.13, 0.2, 0.07], summer: [0.08, 0.14, 0.05], autumn: [0.2, 0.13, 0.05], winter: [0.11, 0.1, 0.08]}[s];
@@ -159,9 +159,10 @@ export class Environment {
 
     const day = smoothstep(-6, 12, e);
     this.ambientSky.copy(zen).lerp(hor, 0.35).multiplyScalar(1.9);
-    this.ambientSky.r = Math.max(this.ambientSky.r, 0.018 + 0.03 * moonBright);
-    this.ambientSky.g = Math.max(this.ambientSky.g, 0.024 + 0.04 * moonBright);
-    this.ambientSky.b = Math.max(this.ambientSky.b, 0.045 + 0.07 * moonBright);
+    // Even a moonless night keeps a little skylight: enough to see shapes.
+    this.ambientSky.r = Math.max(this.ambientSky.r, 0.022 + 0.035 * moonBright);
+    this.ambientSky.g = Math.max(this.ambientSky.g, 0.03 + 0.045 * moonBright);
+    this.ambientSky.b = Math.max(this.ambientSky.b, 0.055 + 0.08 * moonBright);
     this.ambientGround.setRGB(0.16, 0.14, 0.09).multiplyScalar(0.25 + 0.75 * day);
     this.ambientIntensity = 0.75 + 0.5 * ov;
 

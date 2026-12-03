@@ -165,7 +165,9 @@ export class UI {
 
   fillMenu() {
     const app = this.app;
-    $('menu-place').textContent = app.env ? this.placeLine(app.env, app.walkNumber) : '';
+    const t = app.walkTotals;
+    const today = t ? ` · ${formatDistance(t.metres)} so far${t.finds ? `, ${t.finds} new ${t.finds === 1 ? 'find' : 'finds'}` : ''}` : '';
+    $('menu-place').textContent = app.env ? this.placeLine(app.env, app.walkNumber) + today : '';
     const seen = Object.keys(app.store.journal.seen).length;
     $('menu-journal').textContent = seen ? `${seen} things found` : 'What you have found';
     $('wander-label').textContent = app.wandering ? 'Stop wandering' : 'Wander';

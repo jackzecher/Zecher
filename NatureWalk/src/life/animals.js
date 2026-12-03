@@ -316,7 +316,7 @@ export class Animals {
         const near = sitting && this.sitTime > 20;
         const spot = this.findSpot(near ? 30 : 45, near ? 55 : 90, s => s.forest > 0.12 && s.forest < 0.75 || s.glade > 0.4, near ? 1.4 : 1.0);
         if (spot) {
-          if (this.rng.chance(env.season === 'autumn' ? 0.1 : 0.05) && !this.count('stag')) this.spawn('stag', spot.x, spot.z);
+          if (this.rng.chance(env.season === 'autumn' ? 0.012 : 0.004) && !this.count('stag')) this.spawn('stag', spot.x, spot.z);
           else {
             const n = this.rng.weighted([0.4, 0.4, 0.2]) + 1;
             for (let i = 0; i < n; i++) {
@@ -329,7 +329,7 @@ export class Animals {
     }
     if (T.fox <= 0) {
       T.fox = this.rng.range(150, 400);
-      if (!this.count('fox') && (twilight > 0.3 || night) && this.rng.chance(0.45)) {
+      if (!this.count('fox') && (twilight > 0.3 || night) && this.rng.chance(0.15)) {
         const spot = this.findSpot(35, 70, s => s.forest < 0.8);
         if (spot) { const f = this.spawn('fox', spot.x, spot.z, {state: 'trot', t: this.rng.range(6, 14)}); f.heading = f.yaw = w.yaw + Math.PI / 2 * this.rng.sign(); }
       }

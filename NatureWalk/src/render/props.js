@@ -270,8 +270,10 @@ export class PropSystem {
         float moss = vProp.x * top * smoothstep(0.25, 0.6, nwNoise(vWorldP.xz * 0.9 + vProp.z * 9.0) + 0.25);
         vec3 mossC = mix(vec3(0.12, 0.2, 0.05), vec3(0.24, 0.3, 0.08), nwNoise(vWorldP.xz * 6.0)) * (0.7 + 0.6 * texture2D(tMoss, vWorldP.xz).g);
         sc = mix(sc, mossC, moss);
-        float lichen = step(0.82, nwNoise(vWorldP.xy * 4.0 + vWorldP.z)) * (1.0 - moss);
-        sc = mix(sc, vec3(0.62, 0.64, 0.52), lichen * 0.45);
+        // Crusty lichen: many small soft-edged flecks, not big spots.
+        float ln = nwNoise(vWorldP.xy * 11.0 + vWorldP.z * 3.0) * 0.6 + nwNoise(vWorldP.zy * 27.0 + 5.0) * 0.4;
+        float lichen = smoothstep(0.64, 0.74, ln) * (1.0 - moss);
+        sc = mix(sc, vec3(0.5, 0.52, 0.4), lichen * 0.3);
         sc = mix(sc, vec3(0.92, 0.94, 1.0), uSnow * smoothstep(0.5, 0.8, vWorldN.y));
         sc *= 1.0 - 0.35 * uWet;
         diffuseColor.rgb = sc;`],
