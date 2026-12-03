@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {SKY} from '../render/sky.js';
 import {PLANT} from '../world/scatter.js';
+import {brookSurface} from '../world/worldgen.js';
 import {Rng, smoothstep} from '../core/random.js';
 
 const FEATURE_RANGE = {'ancient-tree': 40, tor: 45, 'standing-stones': 40, 'giant-log': 22, 'fairy-ring': 9, 'stone-wall': 24};
@@ -84,8 +85,13 @@ export class Discovery {
     const nb = world.nearestBrook(w.x, w.z, 26);
     if (nb) {
       const b = nb.brook, k = nb.index, n = b.x.length;
-      const a = Math.max(0, k - 3), c = Math.min(n - 1, k + 3);
-      if (b.level[a] - b.level[c] > 2.2 && nb.dist < 20 && this.inView(b.x[k], b.level[k] + 0.3, b.z[k], 1)) see('cascade', {x: b.x[k], z: b.z[k]});
+      for (let i = Math.max(0, k - 4); i <= Math.min(n - 2, k + 4); i++) {
+        if (!b.falls[i]) continue;
+        const t = 0.64;
+        const x = b.x[i] + (b.x[i + 1] - b.x[i]) * t, z = b.z[i] + (b.z[i + 1] - b.z[i]) * t;
+        const y = brookSurface(b, i, t);
+        if (Math.hypot(x - w.x, z - w.z) < 22 && this.inView(x, y, z, 1)) { see('cascade', {x, z}); break; }
+      }
       if (b.gorge && b.bank[k] > 1 && nb.dist < 20) see('gorge', {x: b.x[k], z: b.z[k]});
     }
     // Cliffs: near the face and looking at it.

@@ -10,7 +10,7 @@ import {Environment} from './render/environment.js';
 import {Pipeline} from './render/pipeline.js';
 import {TreeSystem, SPECIES_NAMES} from './render/trees.js';
 import {createFoliageAtlas, createBirchBark, createLitterTexture} from './render/foliage-atlas.js';
-import {PropSystem, createFlowerAtlas} from './render/props.js';
+import {PropSystem} from './render/props.js';
 import {Grass} from './render/grass.js';
 import {Water} from './render/water.js';
 import {Controls} from './game/controls.js';
@@ -84,19 +84,21 @@ class App {
     this.ui.loading(true, this.ui.placeLine(this.env, this.walkNumber), 0.05);
 
     if (!this.trees) {
-      this.trees = new TreeSystem(this.renderer, this.scene, {bark: this.tex.bark, barkN: this.tex.barkN, birch: this.tex.birch, foliage: this.tex.foliage, msaa: this.pipeline.samples > 0});
+      this.trees = new TreeSystem(this.renderer, this.scene, {bark: this.tex.bark, barkN: this.tex.barkN, barkHeight: this.tex.barkHeight,
+        birch: this.tex.birch, foliage: this.tex.foliage, msaa: this.pipeline.samples > 0});
       const total = SPECIES_NAMES.length;
       await this.trees.buildAsync(async i => { this.ui.loading(true, null, 0.05 + 0.4 * i / total); await nextFrame(); });
-      this.props = new PropSystem(this.scene, {stone: this.tex.stone, stoneN: this.tex.stoneN, bark: this.tex.bark, barkN: this.tex.barkN, litter: this.tex.moss,
-        fern: this.tex.fern, foliage: this.tex.foliage, flowers: this.tex.flowers, msaa: this.pipeline.samples > 0});
+      this.props = new PropSystem(this.scene, {stone: this.tex.stone, stoneN: this.tex.stoneN, stoneHeight: this.tex.stoneHeight,
+        bark: this.tex.bark, barkN: this.tex.barkN, litter: this.tex.moss,
+        fern: this.tex.fern, foliage: this.tex.foliage, msaa: this.pipeline.samples > 0});
     }
     else if (this.trees.bakedSeason !== [U.uAutumn.value, U.uSpring.value, U.uBare.value, U.uSnow.value > 0.3 ? 1 : 0].join()) this.trees.rebakeImpostors();
     const tv = {};
     for (const name of SPECIES_NAMES) tv[name] = this.trees.variantsOf(name);
     this.scatter = new Scatter(this.world, tv, this.env.season);
     this.terrain = new Terrain(this.world, {ground: this.tex.ground, groundN: this.tex.groundN, litter: this.tex.litter, moss: this.tex.moss, stone: this.tex.stone, stoneN: this.tex.stoneN}, this.scene);
-    this.grass = new Grass(this.world, this.scene);
-    this.water = new Water(this.world, this.scene);
+    this.grass = new Grass(this.world, this.scene, this.scatter);
+    this.water = new Water(this.world, this.scene, this.sun.shadow);
 
     // Where to begin: a saved place, or somewhere pleasant near the origin.
     const start = options.place ? {x: options.place.x, z: options.place.z, yaw: options.place.yaw} : this.world.findStart(seed);
@@ -149,7 +151,8 @@ class App {
     this.ui.loading(true, null, 0.94);
     await nextFrame();
     try { this.renderer.compile(this.scene, this.camera); } catch (e) { /* compile is an optimisation only */ }
-    this.pipeline.render(this.env, 0);
+    this.water.setLighting(this.env);
+    this.pipeline.render(this.env, 0, this.water);
     this.ui.loading(true, null, 1);
     await nextFrame();
     this.startJournalWalk(start);
@@ -269,13 +272,14 @@ class App {
     const t = {};
     const load = (name, o) => loadTexture(TEXTURES[name], o);
     t.bark = load('bark_color.jpg'); t.barkN = load('bark_normal.jpg', {srgb: false});
+    t.barkHeight = load('bark_height.jpg', {srgb: false});
     t.ground = load('ground_color.jpg'); t.groundN = load('ground_normal.jpg', {srgb: false});
     t.stone = load('stone_color.jpg'); t.stoneN = load('stone_normal.jpg', {srgb: false});
+    t.stoneHeight = load('stone_height.jpg', {srgb: false});
     t.moss = load('moss_color.jpg'); t.fern = load('fern.png', {repeat: false});
     await Promise.all(Object.values(t).map(x => x.ready));
     t.foliage = canvasTexture(createFoliageAtlas(256), {srgb: false});
     t.birch = canvasTexture(createBirchBark(512), {repeat: true});
-    t.flowers = canvasTexture(createFlowerAtlas(128));
     t.litter = canvasTexture(createLitterTexture(512), {repeat: true});
     this.tex = t;
   }
@@ -313,7 +317,10 @@ class App {
     if (this.env) this.env.timeFlow = p.timeFlows && !this.debug.has('still');
     const q = p.quality === 'low' ? 0 : p.quality === 'medium' ? 1 : 2;
     if (this.grass) this.grass.setQuality(q);
-    if (this.pipeline) this.pipeline.volumetric = p.quality !== 'low';
+    if (this.pipeline) {
+      this.pipeline.volumetric = p.quality !== 'low';
+      this.pipeline.reflections = p.quality !== 'low';
+    }
     if (this.audio) this.audio.applyPreferences(p);
   }
 
@@ -377,12 +384,12 @@ class App {
     this.hemi.intensity = Math.PI * env.ambientIntensity;
     this.trees.setAmbient(this.hemi.color.clone().multiplyScalar(env.ambientIntensity), this.hemi.groundColor.clone().multiplyScalar(env.ambientIntensity));
     this.scene.fog.color.copy(U.uFogColor.value);
-    // The shadow box follows the walker, snapped to texels to avoid shimmer.
+    // Follow the walker in world space. Turning the camera must not move
+    // the shadow coverage off terrain that was already in frame.
     const dir = env.lightDir;
     const sc = this.sun.shadow.camera;
     const texel = (sc.right - sc.left) / this.sun.shadow.mapSize.x;
-    const look = new THREE.Vector3(-Math.sin(w.yaw), 0, -Math.cos(w.yaw)).multiplyScalar(18);
-    const centre = new THREE.Vector3(w.x + look.x, w.y, w.z + look.z);
+    const centre = new THREE.Vector3(w.x, w.ground, w.z);
     const m = new THREE.Matrix4().lookAt(new THREE.Vector3(), dir.clone().negate(), new THREE.Vector3(0, 1, 0));
     const inv = m.clone().invert();
     centre.applyMatrix4(inv);
@@ -428,7 +435,7 @@ class App {
     this.updateSound(dt);
     this.journalTick(dt);
     this.ui.update(dt);
-    this.pipeline.render(this.env, this.time);
+    this.pipeline.render(this.env, this.time, this.water);
   }
 
   updateSound(dt) {

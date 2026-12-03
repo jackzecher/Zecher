@@ -1,13 +1,12 @@
-// Procedural trees: species skeletons grown with tropism and phyllotaxis,
-// bark tubes, leaf-cluster cards with bent normals, three levels of detail
-// (full, simplified, baked impostor) crossfaded by screen-door dithering.
+// Procedural trees with one branching skeleton per variant. Nearby trees
+// use folded leaves and curved sprays, with simplified crowns farther away.
 import * as THREE from 'three';
 import {Rng} from '../core/random.js';
-import {patch, U} from './shared.js';
+import {GLSL_SURFACE_RELIEF, patch, U} from './shared.js';
 import {ATLAS_COLS, ATLAS_ROWS, CELL} from './foliage-atlas.js';
 
 const V3 = THREE.Vector3;
-export const LOD = {nearOut: [36, 43], midIn: [36, 43], midOut: [118, 130], impIn: [118, 130], shrubOut: [62, 74]};
+const LOD = {near: [22, 30], far: [112, 130], shrub: [62, 74]};
 
 // ------------------------------------------------------------------ species
 export const SPECIES = {
@@ -77,13 +76,12 @@ function perpendicular(d, out) {
 
 function rotateAround(v, axis, ang) { return v.applyAxisAngle(axis, ang); }
 
-export function growTree(spec, seed, lod) {
+export function growTree(spec, seed) {
   const rng = new Rng(seed);
   const H = rng.range(spec.height[0], spec.height[1]);
   const R0 = rng.range(spec.trunkR[0], spec.trunkR[1]);
   const branches = [], leaves = [];
-  const segLen = lod === 0 ? 0.55 : 1.4;
-  const maxLevel = lod === 0 ? spec.levels : Math.min(spec.levels, spec.conifer ? 1 : 1);
+  const segLen = 0.55;
   const crownCenter = new V3(0, H * (spec.conifer ? 0.5 : 0.68), 0);
   let crownRadius = H * 0.32;
 
@@ -108,39 +106,43 @@ export function growTree(spec, seed, lod) {
     const index = branches.length;
     branches.push({pts, radii, level, phase, length, parent: parentIdx});
     // Children.
-    if (level < maxLevel) {
+    if (level < spec.levels) {
       const at = (t) => {
         const f = t * (pts.length - 1), k = Math.min(pts.length - 2, Math.floor(f)), u = f - k;
         return {p: pts[k].clone().lerp(pts[k + 1], u), r: radii[k] + (radii[k + 1] - radii[k]) * u,
           d: pts[Math.min(pts.length - 1, k + 1)].clone().sub(pts[k]).normalize()};
       };
       if (level === 0 && spec.conifer) {
-        // Whorls of near-horizontal branches up the stem.
-        const spacing = spec.whorl * (lod === 0 ? 1 : 1.8);
+        // Branch tiers are irregular, with gaps and unequal limbs within
+        // each tier. Spruce retains a skirt and pine a raised umbrella.
+        const spacing = spec.whorl * (spec.shrub || spec.crown === 'umbrella' ? 1 : 1.42);
         const startY = Math.max(spec.bole * H, 0.6);
-        for (let y = startY; y < length * 0.97; y += spacing * rng.range(0.8, 1.2)) {
-          const t = y / length, base = at(t);
-          const count = lod === 0 ? rng.int(4, 6) : rng.int(3, 4);
-          const env = crownEnvelope(spec.crown, (t - spec.bole) / (1 - spec.bole));
+        let whorlAngle = rng.range(0, Math.PI * 2);
+        for (let y = startY; y < length * 0.97; y += spacing * rng.range(0.72, 1.58)) {
+          const count = rng.int(spec.shrub ? 2 : 3, 5);
+          whorlAngle += rng.range(0.55, 1.9);
           for (let k = 0; k < count; k++) {
-            const az = (k / count) * Math.PI * 2 + rng.range(0, 1.2) + y * 2.3;
-            const incl = (spec.angle[0] + rng.range(-10, 10)) * Math.PI / 180;
+            const t = THREE.MathUtils.clamp((y + spacing * rng.range(-0.42, 0.42)) / length, 0.02, 0.99);
+            const base = at(t);
+            const env = crownEnvelope(spec.crown, Math.max(0, (t - spec.bole) / (1 - spec.bole)));
+            const az = (k / count) * Math.PI * 2 + rng.range(-0.46, 0.46) + whorlAngle;
+            const incl = (spec.angle[0] + rng.range(-14, 13) - t * 12) * Math.PI / 180;
             const cd = new V3(Math.cos(az) * Math.sin(incl), Math.cos(incl), Math.sin(az) * Math.sin(incl));
-            const L = H * spec.len[0] * env * rng.range(0.8, 1.1);
+            const L = H * spec.len[0] * env * rng.range(0.63, 1.16);
             if (L < 0.25) continue;
             grow(base.p, cd, L, Math.max(base.r * spec.rad[0], 0.02), 1, rng.next() * 6.28, index);
           }
         }
       } else {
-        const count = spec.children[level];
+        const count = Math.max(1, spec.children[level] + rng.int(-1, 1));
         const startT = level === 0 ? spec.bole / (spec.trunkTop || 1) : 0.2;
         const perp = new V3();
         let az = rng.range(0, Math.PI * 2);
         for (let k = 0; k < count; k++) {
-          const t = startT + (1 - startT) * ((k + rng.range(0.1, 0.9)) / count) * 0.96;
+          const t = Math.min(0.985, startT + (1 - startT) * ((k + rng.range(0.0, 1.35)) / count) * 0.96);
           const base = at(t);
           az += 2.4 + rng.range(-0.3, 0.3);
-          const incl = (spec.angle[level] + rng.range(-12, 12)) * Math.PI / 180;
+          const incl = (spec.angle[level] + rng.range(-17, 16) - (level === 0 ? t * 11 : 0)) * Math.PI / 180;
           perpendicular(base.d, perp);
           const cd = base.d.clone();
           rotateAround(perp, base.d, az);
@@ -156,16 +158,16 @@ export function growTree(spec, seed, lod) {
       }
     }
     // Foliage on outer branches.
-    if (spec.leafDensity > 0 && level >= Math.min(spec.leafLevel, maxLevel)) {
-      const density = spec.leafDensity * (lod === 0 ? 1 : 0.3);
-      const count = Math.max(1, Math.round(length * density * (level < spec.leafLevel ? 0.5 : 1)));
-      const from = spec.conifer ? 0.12 : 0.3;
+    if (spec.leafDensity > 0 && level >= spec.leafLevel) {
+      const density = spec.leafDensity * (spec.conifer && level === 1 ? 0.76 : 1);
+      const count = Math.max(1, Math.round(length * density));
+      const from = spec.conifer ? 0.14 : 0.22;
       for (let k = 0; k < count; k++) {
         const t = from + (1 - from) * (k + rng.next()) / count;
         const f = t * (pts.length - 1), i0 = Math.min(pts.length - 2, Math.floor(f)), u = f - i0;
         const pos = pts[i0].clone().lerp(pts[i0 + 1], u);
         const bd = pts[i0 + 1].clone().sub(pts[i0]).normalize();
-        leaves.push({pos, dir: bd, size: rng.range(spec.leafSize[0], spec.leafSize[1]) * (lod === 0 ? 1 : 1.75),
+        leaves.push({pos, dir: bd, size: rng.range(spec.leafSize[0], spec.leafSize[1]),
           spin: rng.range(0, Math.PI * 2), rnd: rng.next(), phase: phase + rng.range(-0.3, 0.3)});
       }
     }
@@ -198,15 +200,32 @@ export function growTree(spec, seed, lod) {
   return {H, R0, branches, leaves, crownCenter, crownRadius, height: maxY};
 }
 
+function simplifyTree(tree, spec) {
+  // Retain the original branch attachments and tips when dropping rings.
+  const branches = tree.branches.filter(b => b.level < 2 || b.level === 2 && b.radii[0] >= 0.042)
+    .map(b => {
+      const keep = (_, i) => i % 3 === 0 || i === b.pts.length - 1;
+      return {...b, pts: b.pts.filter(keep), radii: b.radii.filter(keep)};
+    });
+  const step = spec.conifer && spec.crown === 'cone' ? 5 : 3;
+  const leaves = tree.leaves.filter((_, i) => i % step === 0).map(l => ({...l, size: l.size * (spec.conifer ? 1.43 : 1.27)}));
+  return {...tree, branches, leaves};
+}
+
 // ------------------------------------------------------------------ geometry
 function barkGeometry(tree, lod) {
   const pos = [], nor = [], uv = [], wind = [], idx = [];
   const H = tree.height;
   for (const b of tree.branches) {
-    const sides = lod === 0 ? [10, 6, 4, 3][Math.min(b.level, 3)] : [6, 4, 3, 3][Math.min(b.level, 3)];
+    const sides = lod === 0 ? [20, 8, 5, 3][Math.min(b.level, 3)] : [8, 4, 3, 3][Math.min(b.level, 3)];
     if (lod === 1 && b.radii[0] < 0.03) continue;
     const pts = b.pts, radii = b.radii;
     const base = pos.length / 3;
+    // Use whole repeats around the seam and nearly the same texel density
+    // along the stem. Bark Brown covers roughly one metre in both axes.
+    const circumference = 2 * Math.PI * radii[Math.min(2, radii.length - 1)];
+    const repeats = Math.max(1, Math.round(circumference));
+    const repeatsPerMetre = Math.min(4, repeats / circumference);
     let vAcc = 0;
     const frameN = new V3(), frameB = new V3();
     let prevT = null;
@@ -218,17 +237,28 @@ function barkGeometry(tree, lod) {
       prevT = t;
       if (i > 0) vAcc += pts[i].distanceTo(pts[i - 1]);
       const r = radii[i];
-      const circ = Math.max(1, Math.round(2 * Math.PI * radii[0] / 0.5));
       const heightW = Math.pow(Math.max(0, pts[i].y) / Math.max(H, 1), 1.5);
       const lateral = b.level > 0 ? Math.min(1, Math.hypot(pts[i].x, pts[i].z) / 6) : 0;
+      const flare = b.level === 0 ? 0.15 * Math.exp(-vAcc / Math.max(0.2, radii[0] * 2.3)) : 0;
+      const phase = b.phase + vAcc * 0.09;
+      const lo = Math.max(0, i - 1), hi = Math.min(pts.length - 1, i + 1);
+      const taper = (radii[hi] - radii[lo]) / Math.max(0.001, pts[hi].distanceTo(pts[lo]));
       for (let k = 0; k <= sides; k++) {
         const a = (k / sides) * Math.PI * 2;
-        const nx = frameN.x * Math.cos(a) + frameB.x * Math.sin(a);
-        const ny = frameN.y * Math.cos(a) + frameB.y * Math.sin(a);
-        const nz = frameN.z * Math.cos(a) + frameB.z * Math.sin(a);
-        pos.push(pts[i].x + nx * r, pts[i].y + ny * r, pts[i].z + nz * r);
-        nor.push(nx, ny, nz);
-        uv.push(k / sides * circ, vAcc / 1.3);
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const nx = frameN.x * ca + frameB.x * sa;
+        const ny = frameN.y * ca + frameB.y * sa;
+        const nz = frameN.z * ca + frameB.z * sa;
+        const lobe = 4 * a - phase, oval = 2 * a + phase;
+        const ringScale = 1 + flare * (1 + Math.cos(lobe)) + 0.065 * Math.sin(oval);
+        const slope = (-4 * flare * Math.sin(lobe) + 0.13 * Math.cos(oval)) / ringScale;
+        const radius = r * ringScale;
+        pos.push(pts[i].x + nx * radius, pts[i].y + ny * radius, pts[i].z + nz * radius);
+        const invLength = 1 / Math.hypot(1, slope, taper);
+        nor.push((nx + slope * (frameN.x * sa - frameB.x * ca) - taper * t.x) * invLength,
+          (ny + slope * (frameN.y * sa - frameB.y * ca) - taper * t.y) * invLength,
+          (nz + slope * (frameN.z * sa - frameB.z * ca) - taper * t.z) * invLength);
+        uv.push(k / sides * repeats + b.phase * 0.29, vAcc * repeatsPerMetre + b.phase * 0.57);
         wind.push(heightW + lateral * 0.5, b.phase, 0, Math.min(1, b.level / 3));
       }
     }
@@ -253,34 +283,37 @@ function leafGeometry(tree, spec, lod) {
   const cell = spec.cell;
   const cu = (cell % ATLAS_COLS) / ATLAS_COLS, cv = 1 - (Math.floor(cell / ATLAS_COLS) + 1) / ATLAS_ROWS;
   const du = 1 / ATLAS_COLS, dv = 1 / ATLAS_ROWS, inset = 0.004;
-  const H = tree.height, cc = tree.crownCenter, cr = tree.crownRadius;
+  const H = tree.height, cc = tree.crownCenter;
   const side = new V3(), along = new V3(), n = new V3(), bent = new V3(), tmp = new V3();
   for (const l of tree.leaves) {
     along.copy(l.dir);
-    if (spec.conifer) { along.y *= 0.3; along.normalize(); }
+    if (spec.conifer) { along.y *= 0.72; along.normalize(); }
     else { along.lerp(new V3(0, 1, 0), 0.35).normalize(); }
     perpendicular(along, side);
     side.applyAxisAngle(along, l.spin);
-    if (spec.conifer) { side.y *= 0.25; side.normalize(); }
+    if (spec.conifer) { side.y *= 0.65; side.normalize(); }
     n.crossVectors(side, along).normalize();
     if (n.y < 0) n.negate();
     // Bent normal: mostly outward from the crown centre, slightly up.
     tmp.copy(l.pos).sub(cc); tmp.y *= spec.conifer ? 0.5 : 1;
-    const outer = Math.min(1, tmp.length() / (cr * 0.95));
     bent.copy(tmp).normalize().multiplyScalar(0.75).addScaledVector(n, 0.25).add(new V3(0, 0.3, 0)).normalize();
     const s = l.size, base = pos.length / 3;
     const hw = s * 0.5;
     const o = l.pos.clone().addScaledVector(along, -s * 0.12);
-    const corners = [[-hw, 0], [hw, 0], [-hw, s], [hw, s]];
+    const rows = lod === 0 ? [0, 0.50, 1] : [0, 1];
     const heightW = Math.pow(Math.max(0, l.pos.y) / Math.max(H, 1), 1.5) + Math.min(1, Math.hypot(l.pos.x, l.pos.z) / 6) * 0.5;
-    for (const [a, b] of corners) {
-      pos.push(o.x + side.x * a + along.x * b, o.y + side.y * a + along.y * b, o.z + side.z * a + along.z * b);
+    for (const t of rows) for (const a of [-hw, hw]) {
+      const b = s * t, arch = s * 0.14 * Math.sin(t * Math.PI);
+      pos.push(o.x + side.x * a + along.x * b + n.x * arch,
+        o.y + side.y * a + along.y * b + n.y * arch, o.z + side.z * a + along.z * b + n.z * arch);
       nor.push(bent.x, bent.y, bent.z);
       uv.push(cu + inset + (a / s + 0.5) * (du - 2 * inset), cv + inset + (b / s) * (dv - 2 * inset));
       wind.push(heightW, l.phase, 0.5 + 0.5 * (b / s), l.rnd);
     }
-    idx.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
-    l.outer = outer;
+    for (let row = 1; row < rows.length; row++) {
+      const i = base + (row - 1) * 2;
+      idx.push(i, i + 1, i + 2, i + 1, i + 3, i + 2);
+    }
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -292,10 +325,67 @@ function leafGeometry(tree, spec, lod) {
   return g;
 }
 
+function broadleafGeometry(tree, species) {
+  const pos = [], normals = [], tone = [], wind = [], idx = [];
+  const rng = new Rng(Math.floor(tree.H * 9837 + tree.R0 * 733));
+  const width = species === 'maple' ? 0.44 : species === 'birch' ? 0.26 : 0.32;
+  const stride = species === 'ancient' ? 4 : 3;
+  for (let i = 0; i < tree.leaves.length; i += stride) {
+    const l = tree.leaves[i];
+    const axis = l.dir.clone().add(new V3(0, 0.19, 0)).normalize();
+    const radial = perpendicular(axis, new V3()).applyAxisAngle(axis, l.spin);
+    const outward = l.pos.clone().sub(tree.crownCenter).normalize();
+    const reach = l.size;
+    const heightW = Math.pow(Math.max(0, l.pos.y) / tree.height, 1.5) + Math.min(1, Math.hypot(l.pos.x, l.pos.z) / 6) * 0.5;
+    const twigAt = t => l.pos.clone().addScaledVector(axis, reach * t).addScaledVector(radial, 0.09 * reach * t * t);
+    const twig = pos.length / 3;
+    for (const t of [-0.20, 0.44, 1.02]) for (let k = 0; k < 3; k++) {
+      const offset = radial.clone().applyAxisAngle(axis, k * Math.PI * 2 / 3);
+      const p = twigAt(t).addScaledVector(offset, reach * (0.009 - 0.005 * t));
+      pos.push(p.x, p.y, p.z); normals.push(offset.x, offset.y, offset.z);
+      tone.push(0.7, 0.5, 1); wind.push(heightW, l.phase, 0.2, 1);
+    }
+    for (let row = 0; row < 2; row++) for (let k = 0; k < 3; k++) {
+      const a = twig + row * 3 + k, b = twig + row * 3 + (k + 1) % 3;
+      idx.push(a, b, a + 3, b, b + 3, a + 3);
+    }
+    // Individual folded leaves occupy space around the twig instead of
+    // putting the entire spray in one viewing plane.
+    for (let j = 0; j < 11; j++) {
+      const t = j / 11, az = j * 2.39996 + rng.range(-0.34, 0.34);
+      const side = radial.clone().applyAxisAngle(axis, az);
+      const origin = twigAt(t * 1.20 - 0.18);
+      const dir = axis.clone().multiplyScalar(rng.range(0.22, 0.71)).add(side).add(new V3(0, rng.range(-0.33, 0.35), 0)).normalize();
+      const edge = perpendicular(dir, new V3()).applyAxisAngle(dir, rng.range(-0.7, 0.7));
+      const n = new V3().crossVectors(dir, edge).normalize();
+      if (n.dot(outward) < 0) n.negate();
+      const length = reach * rng.range(0.16, 0.30), w = length * width * rng.range(0.78, 1.17);
+      const pigment = rng.next(), fall = rng.next();
+      const base = pos.length / 3;
+      for (const [along, across, lift] of [[0, 0, 0], [0.54, -1, 0], [0.48, 0, 0.35], [0.59, 1, 0], [1, 0.10, -0.30]]) {
+        const p = origin.clone().addScaledVector(dir, along * length).addScaledVector(edge, across * w).addScaledVector(n, lift * w);
+        const facing = n.clone().multiplyScalar(0.64).addScaledVector(outward, 0.34).addScaledVector(edge, across * 0.25).normalize();
+        pos.push(p.x, p.y, p.z); normals.push(facing.x, facing.y, facing.z);
+        tone.push(0.60 + 0.27 * pigment + 0.08 * along, pigment, across === 0 ? 0.15 : 0.02);
+        wind.push(heightW, l.phase, 0.48 + 0.28 * along, fall);
+      }
+      idx.push(base, base + 1, base + 2, base, base + 2, base + 3,
+        base + 1, base + 4, base + 2, base + 2, base + 4, base + 3);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  g.setAttribute('aFoliageTone', new THREE.Float32BufferAttribute(tone, 3));
+  g.setAttribute('aWind', new THREE.Float32BufferAttribute(wind, 4));
+  g.setIndex(idx);
+  g.computeBoundingSphere();
+  return g;
+}
+
 // ------------------------------------------------------------------ materials
 const WIND_VERTEX = /* glsl */`
   vec3 nwInst = instanceMatrix[3].xyz;
-  vInstPos = nwInst;
   vTree = aTree;
   {
     float strength = uWind.y * (0.35 + 0.95 * nwGust(nwInst.xz)) * uMovement * (1.0 - uBake);
@@ -313,39 +403,49 @@ const WIND_VERTEX = /* glsl */`
     #endif
   }`;
 
-// Screen-door crossfade between levels of detail. uFade = (in0, in1, out0, out1).
-// Fading in uses the inverted threshold so adjacent levels partition pixels.
-function fadeFragment() {
-  return `if (uBake < 0.5) {
-    float d = length(vInstPos - cameraPosition);
-    float b = nwBayer(gl_FragCoord.xy);
-    if (uFade.y > 0.0 && b <= 1.0 - smoothstep(uFade.x, uFade.y, d)) discard;
-    if (b >= 1.0 - smoothstep(uFade.z, uFade.w, d)) discard;
-  }`;
-}
+const LEAF_FALL = `
+  float gone = (1.0 - uEvergreen) * (uAutumn * aTree.z * 0.45 + uBare * (1.0 - step(aTree.z, uMarcescent) * 0.55));
+  if (aWind.w < gone) transformed = vec3(0.0);
+`;
 
 export function createTreeMaterials(species, textures, lod) {
   const spec = SPECIES[species];
-  const fade = lod === 0 ? (spec.shrub ? [0, 0, LOD.shrubOut[0], LOD.shrubOut[1]] : [0, 0, LOD.nearOut[0], LOD.nearOut[1]])
-    : (spec.shrub ? [LOD.midIn[0], LOD.midIn[1], LOD.shrubOut[0] + 20, LOD.shrubOut[1] + 22] : [LOD.midIn[0], LOD.midIn[1], LOD.midOut[0], LOD.midOut[1]]);
-  // Shrubs have only a near level that lasts out to their fade distance.
-  if (spec.shrub && lod === 0) fade[2] = LOD.shrubOut[0], fade[3] = LOD.shrubOut[1];
-  const uFade = {value: new THREE.Vector4(...fade)};
   const barkTint = {rough: [1, 0.95, 0.9], smooth: [0.78, 0.78, 0.76], birch: [1, 1, 1], conifer: [0.72, 0.6, 0.52], pine: [1.1, 0.72, 0.5], dead: [0.75, 0.72, 0.68]}[spec.bark];
   const barkMap = spec.bark === 'birch' ? textures.birch : textures.bark;
   const bark = new THREE.MeshStandardMaterial({map: barkMap, normalMap: textures.barkN, roughness: 0.9, metalness: 0,
     normalScale: new THREE.Vector2(spec.bark === 'smooth' || spec.bark === 'birch' ? 0.35 : 1, spec.bark === 'smooth' || spec.bark === 'birch' ? 0.35 : 1)});
   const common = {
-    uniforms: {uFade, uBarkTint: {value: new THREE.Vector3(...barkTint)}, uSmooth: {value: spec.bark === 'smooth' ? 1 : 0}, uPineBark: {value: spec.bark === 'pine' ? 1 : 0}},
-    vertexHead: `attribute vec4 aWind; attribute vec4 aTree; varying vec3 vInstPos; varying vec4 vTree; varying vec3 vWN; varying float vLocalY;`,
-    fragmentHead: `uniform vec4 uFade; uniform vec3 uBarkTint; uniform float uSmooth; uniform float uPineBark; varying vec3 vInstPos; varying vec4 vTree; varying vec3 vWN; varying float vLocalY;`,
+    uniforms: {uBarkTint: {value: new THREE.Vector3(...barkTint)}, uSmooth: {value: spec.bark === 'smooth' ? 1 : 0}, uPineBark: {value: spec.bark === 'pine' ? 1 : 0}},
+    vertexHead: `attribute vec4 aWind; attribute vec4 aTree; varying vec4 vTree; varying vec3 vWN; varying float vLocalY;`,
+    fragmentHead: `uniform vec3 uBarkTint; uniform float uSmooth; uniform float uPineBark; varying vec4 vTree; varying vec3 vWN; varying float vLocalY;`,
   };
+  const roughBark = lod === 0 && spec.bark !== 'smooth' && spec.bark !== 'birch';
   patch(bark, {
     key: 'bark:' + species + ':' + lod, ...common,
-    vertex: [['#include <begin_vertex>', '#include <begin_vertex>\n vLocalY = position.y; vWN = normalize(mat3(instanceMatrix) * objectNormal);' + WIND_VERTEX]],
+    uniforms: {...common.uniforms, tBarkHeight: {value: textures.barkHeight}},
+    vertexHead: common.vertexHead + 'varying vec3 vBarkLocal;',
+    fragmentHead: common.fragmentHead + 'varying vec3 vBarkLocal; uniform sampler2D tBarkHeight;' + (roughBark ? GLSL_SURFACE_RELIEF : ''),
+    vertex: [['#include <begin_vertex>', '#include <begin_vertex>\n vBarkLocal = position; vLocalY = position.y; vWN = normalize(mat3(instanceMatrix) * objectNormal);' + WIND_VERTEX]],
     fragment: [
-      ['#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + fadeFragment()],
-      ['#include <map_fragment>', `#include <map_fragment>
+      ['#include <map_fragment>', `
+        // The same blend drives color and normals. Keep the circumferential
+        // scale integral so the two sides of the trunk seam still match.
+        vec2 barkUV = vMapUv + vec2(vTree.x * 1.71, vTree.z * 2.43);
+        vec2 barkDx = dFdx(vMapUv), barkDy = dFdy(vMapUv);
+        float relief = 0.0;
+        ${roughBark ? `
+          float nearBark = 1.0 - smoothstep(5.5, 9.0, length(vViewPosition));
+          mat3 frame = getTangentFrame(-vViewPosition, normalize(vNormal), vMapUv);
+          vec3 eye = normalize(transpose(frame) * vViewPosition);
+          relief = nearBark * (1.0 - uBake);
+          barkUV = nwReliefUv(tBarkHeight, barkUV, barkDx, barkDy, eye, vec2(0.059, 0.036) * relief);` : ''}
+        vec2 barkScale2 = vec2(1.0, 0.84);
+        vec2 barkUV2 = barkUV * barkScale2 + vec2(0.37, 0.53);
+        float barkNoise = nwNoise(vBarkLocal.xz * 2.6 + vec2(0.63, 0.91) * vLocalY + 5.0 * vTree.x);
+        float barkMix = smoothstep(0.26, 0.74, barkNoise) * mix(1.0, 0.28, relief);
+        vec3 barkColor = mix(textureGrad(map, barkUV, barkDx, barkDy).rgb,
+          textureGrad(map, barkUV2, barkDx * barkScale2, barkDy * barkScale2).rgb, barkMix);
+        diffuseColor.rgb *= barkColor * mix(0.81, 1.12, barkNoise);
         {
           vec3 t = uBarkTint;
           if (uSmooth > 0.5) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.33))), 0.75) * 1.15;
@@ -353,17 +453,30 @@ export function createTreeMaterials(species, textures, lod) {
           diffuseColor.rgb *= t * (0.9 + 0.2 * vTree.x);
           // Moss on the upper, damp side of trunks and limbs.
           float moss = vTree.y * smoothstep(-0.1, 0.6, vWN.y + 0.25 * vWN.z) * (1.0 - smoothstep(1.5, 6.0, vLocalY) * 0.6);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.13, 0.2, 0.05) * (0.8 + 0.4 * nwNoise(vInstPos.xz + vLocalY * 3.0)), clamp(moss, 0.0, 0.85));
+          float flecks = nwNoise(vBarkLocal.xz * 19.5 + vec2(7.1, 12.7) * vLocalY);
+          float cover = moss * smoothstep(0.23, 0.79, barkNoise * 0.54 + flecks * 0.46 + moss * 0.25);
+          vec3 mossTint = mix(vec3(0.60, 0.81, 0.39), vec3(0.85, 1.12, 0.54), flecks);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * mossTint, cover);
           float snow = uSnow * smoothstep(0.45, 0.85, vWN.y);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.94, 1.0), snow);
           diffuseColor.rgb *= 1.0 - 0.3 * uWet;
         }`],
+      ['#include <roughnessmap_fragment>', `
+        float grain = dot(barkColor, vec3(0.2126, 0.7152, 0.0722));
+        float roughnessFactor = clamp(roughness + 0.12 * (0.38 - grain) - uWet * 0.24, 0.32, 1.0);`],
+      ['#include <normal_fragment_maps>', `
+        vec3 mapN = mix(textureGrad(normalMap, barkUV, barkDx, barkDy).xyz,
+          textureGrad(normalMap, barkUV2, barkDx * barkScale2, barkDy * barkScale2).xyz, barkMix) * 2.0 - 1.0;
+        mapN.xy *= normalScale;
+        normal = normalize(tbn * mapN);`],
     ],
   });
   let leaf = null;
   if (spec.leafDensity > 0) {
-    leaf = new THREE.MeshStandardMaterial({map: textures.foliage, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.75, metalness: 0});
-    leaf.alphaToCoverage = !!textures.msaa;
+    const solidLeaves = lod === 0 && !spec.conifer;
+    const leafMap = solidLeaves ? null : textures.foliage;
+    leaf = new THREE.MeshStandardMaterial({map: leafMap, alphaTest: leafMap ? 0.42 : 0, side: THREE.DoubleSide, roughness: 0.75, metalness: 0});
+    leaf.alphaToCoverage = !!leafMap && !!textures.msaa;
     const sc = spec.summer, ac = spec.autumn;
     const lu = {
       uLeafA: {value: new THREE.Color(...sc[0])}, uLeafB: {value: new THREE.Color(...sc[1])},
@@ -372,20 +485,16 @@ export function createTreeMaterials(species, textures, lod) {
     };
     patch(leaf, {
       key: 'leaf:' + species + ':' + lod, uniforms: Object.assign({}, common.uniforms, lu), defines: {NW_LEAF: 1},
-      vertexHead: common.vertexHead + 'uniform float uEvergreen; uniform float uMarcescent; varying float vLeafRnd;',
-      fragmentHead: common.fragmentHead + `uniform vec3 uLeafA; uniform vec3 uLeafB; uniform vec3 uAutA; uniform vec3 uAutB; uniform float uEvergreen; uniform float uMarcescent; uniform float uBlossom; varying float vLeafRnd;`,
+      vertexHead: common.vertexHead + 'uniform float uEvergreen; uniform float uMarcescent; varying float vLeafRnd;'
+        + (solidLeaves ? 'attribute vec3 aFoliageTone; varying vec3 vFoliageTone;' : ''),
+      fragmentHead: common.fragmentHead + `uniform vec3 uLeafA; uniform vec3 uLeafB; uniform vec3 uAutA; uniform vec3 uAutB; uniform float uEvergreen; uniform float uMarcescent; uniform float uBlossom; varying float vLeafRnd;` + (solidLeaves ? 'varying vec3 vFoliageTone;' : ''),
       vertex: [['#include <begin_vertex>', `#include <begin_vertex>
         vLeafRnd = aWind.w;
-        {
-          // Leaf fall: autumn thins crowns; winter strips deciduous trees,
-          // except young oaks and beeches that keep dry leaves.
-          float keep = (1.0 - uEvergreen) * (uAutumn * aTree.z * 0.45 + uBare * (1.0 - step(aTree.z, uMarcescent) * 0.55));
-          if (aWind.w < keep) transformed = vec3(0.0);
-        }` + WIND_VERTEX]],
+        ${solidLeaves ? 'vFoliageTone = aFoliageTone;' : ''}
+        ${LEAF_FALL}` + WIND_VERTEX]],
       fragment: [
-        ['#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + fadeFragment()],
         ['#include <map_fragment>', `
-        vec4 tl = texture2D(map, vMapUv);
+        vec4 tl = ${solidLeaves ? 'vec4(vFoliageTone, 1.0)' : 'texture2D(map, vMapUv)'};
         float woody = smoothstep(0.8, 0.9, tl.b);
         vec3 lc = mix(uLeafA, uLeafB, tl.g);
         lc = mix(lc, lc * vec3(1.15, 1.18, 0.75), uSpring * 0.7);
@@ -413,23 +522,25 @@ export function createTreeMaterials(species, textures, lod) {
       ],
     });
     // Leaves wave in the wind in the shadow map too.
-    leaf.customDepthMaterial = depthMaterial(textures.foliage, 'leaf:' + species + ':' + lod, true, uFade, lod);
+    leaf.customDepthMaterial = depthMaterial(leafMap, 'leaf:' + species + ':' + lod, lu);
   }
-  bark.customDepthMaterial = depthMaterial(null, 'bark:' + species + ':' + lod, false, uFade, lod);
-  return {bark, leaf, uFade};
+  bark.customDepthMaterial = depthMaterial(null, 'bark:' + species + ':' + lod);
+  return {bark, leaf};
 }
 
-function depthMaterial(map, key, isLeaf, uFade, lod) {
-  const m = new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, map: map || null, alphaTest: map ? 0.42 : 0});
+function depthMaterial(map, key, leafUniforms) {
+  const m = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking, map, alphaTest: map ? 0.42 : 0,
+    side: leafUniforms ? THREE.DoubleSide : THREE.FrontSide,
+  });
   return patch(m, {
-    key: 'depth:' + key, uniforms: {uFade}, defines: isLeaf ? {NW_LEAF: 1} : {},
-    vertexHead: `attribute vec4 aWind; attribute vec4 aTree; varying vec3 vInstPos; varying vec4 vTree; uniform vec4 uFade;`,
-    fragmentHead: `uniform vec4 uFade; varying vec3 vInstPos;`,
+    key: 'depth:' + key, uniforms: leafUniforms, defines: leafUniforms ? {NW_LEAF: 1} : {},
+    vertexHead: `attribute vec4 aWind; attribute vec4 aTree; varying vec4 vTree;
+      uniform float uEvergreen; uniform float uMarcescent;`,
     vertex: [['#include <begin_vertex>', `#include <begin_vertex>
       vec3 objectNormal = normal;
-      ${isLeaf ? 'if (aWind.w < (uAutumn * aTree.z * 0.45 + uBare * (1.0 - step(aTree.z, 0.4) * 0.55)) * 0.999) transformed = vec3(0.0);' : ''}
+      ${leafUniforms ? LEAF_FALL : ''}
       ` + WIND_VERTEX]],
-    fragment: [['#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>']],
   });
 }
 
@@ -439,7 +550,7 @@ const IMP_W = 160, IMP_H = 320, IMP_T = 160;
 const IMPOSTOR_VERT = /* glsl */`
 attribute vec3 iPos; attribute vec4 iParams; attribute float aCorner;
 uniform vec4 uSide[32]; uniform vec4 uTop[32]; uniform vec4 uDims[32];
-varying vec2 vUv; varying vec3 vRight; varying vec3 vToCam; varying float vTop; varying float vHue; varying vec3 vInstPos; varying float vY;
+varying vec2 vUv; varying vec3 vRight; varying vec3 vToCam; varying float vTop; varying float vHue; varying float vY;
 #include <fog_pars_vertex>
 void main(){
   int v = int(iParams.y + 0.5);
@@ -451,7 +562,7 @@ void main(){
   float hl = max(length(h), 1e-3); h /= hl;
   vec3 right = vec3(h.z, 0.0, -h.x);
   float elev = toCam.y / max(dist, 1e-3);
-  float topBlend = smoothstep(0.42, 0.8, elev);
+  bool overhead = elev >= 0.63;
   vec3 p; vec2 uv;
   float flip = iParams.w > 0.5 ? -1.0 : 1.0;
   if (aCorner < 3.5) {
@@ -461,39 +572,28 @@ void main(){
     p += h * cy * dims.y * s * elev * 0.35;
     uv = uSide[v].xy + vec2(0.5 + cx * flip, cy) * uSide[v].zw;
     vTop = 0.0;
+    if (overhead) p = iPos;
   } else {
     float c = aCorner - 4.0;
     float cx = mod(c, 2.0) - 0.5, cz = floor(c / 2.0) - 0.5;
     p = iPos + vec3(cx * dims.w * s, (dims.z + dims.y * 0.62) * s, cz * dims.w * s);
     uv = uTop[v].xy + vec2(cx + 0.5, 0.5 - cz) * uTop[v].zw;
     vTop = 1.0;
-    if (topBlend < 0.01) p = iPos;   // collapse when unused
+    if (!overhead) p = iPos;
   }
-  vUv = uv; vRight = right; vToCam = h; vHue = iParams.z; vInstPos = iPos; vY = p.y - iPos.y;
+  vUv = uv; vRight = right; vToCam = h; vHue = iParams.z; vY = p.y - iPos.y;
   vec4 mvPosition = viewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mvPosition;
   #include <fog_vertex>
 }`;
 
 const IMPOSTOR_FRAG = /* glsl */`
-uniform sampler2D tColor; uniform sampler2D tNormal; uniform vec3 uLightDir; uniform vec3 uLightColor; uniform vec3 uAmbSky; uniform vec3 uAmbGround;
-uniform vec2 uFadeIn; uniform float uTime; uniform vec3 uSunDir;
-varying vec2 vUv; varying vec3 vRight; varying vec3 vToCam; varying float vTop; varying float vHue; varying vec3 vInstPos; varying float vY;
+uniform sampler2D tColor; uniform sampler2D tNormal; uniform vec3 uSunDir; uniform vec3 uLightDir; uniform vec3 uLightColor; uniform vec3 uAmbSky; uniform vec3 uAmbGround;
+varying vec2 vUv; varying vec3 vRight; varying vec3 vToCam; varying float vTop; varying float vHue; varying float vY;
 #include <fog_pars_fragment>
-float bayer(vec2 p){ ivec2 i = ivec2(mod(p, 4.0)); int k = i.x + i.y * 4;
-  float m[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0); return (m[k] + 0.5) / 16.0; }
 void main(){
   vec4 c = texture2D(tColor, vUv);
   if (c.a < 0.5) discard;
-  vec3 toCamFull = cameraPosition - vInstPos;
-  float d = length(toCamFull);
-  float elev = toCamFull.y / max(d, 1e-3);
-  float topBlend = smoothstep(0.42, 0.8, elev);
-  float b = bayer(gl_FragCoord.xy);
-  float vis = vTop > 0.5 ? topBlend : 1.0 - topBlend * 0.85;
-  if (b >= vis) discard;
-  float fin = smoothstep(uFadeIn.x, uFadeIn.y, d);
-  if (b <= 1.0 - fin) discard;
   vec3 n = texture2D(tNormal, vUv).xyz * 2.0 - 1.0;
   vec3 N = vTop > 0.5 ? normalize(vec3(n.x, n.z, -n.y)) : normalize(vRight * n.x + vec3(0.0, n.y, 0.0) + vToCam * n.z);
   float ndl = max(dot(N, uLightDir), 0.0);
@@ -515,6 +615,7 @@ export class TreeSystem {
     this.variants = [];
     this.materials = {};
     this.meshes = [];
+    this.detail = new WeakMap();
   }
 
   // Grows every variant, yielding between species so a loading bar can move.
@@ -533,15 +634,17 @@ export class TreeSystem {
     this.materials[name] = [createTreeMaterials(name, this.textures, 0), createTreeMaterials(name, this.textures, 1)];
     for (let k = 0; k < spec.variants; k++) {
       const seed = 1000 + vi * 7919 + k * 31;
-      const near = growTree(spec, seed, 0);
-      const mid = growTree(spec, seed, 1);
+      const near = growTree(spec, seed);
       const v = {index: vi, species: name, spec, height: near.height, crownRadius: near.crownRadius, trunkR: near.R0,
         crownCenter: near.crownCenter.clone(), lods: []};
-      const lods = spec.shrub ? [[near, 0]] : [[near, 0], [mid, 1]];
+      const lods = [[near, 0], [simplifyTree(near, spec), 1]];
       for (const [tree, lod] of lods) {
         const mats = this.materials[name][lod];
         const entry = {bark: this.makeMesh(barkGeometry(tree, lod), mats.bark, 48), leaf: null};
-        if (mats.leaf && tree.leaves.length) entry.leaf = this.makeMesh(leafGeometry(tree, spec, lod), mats.leaf, 48);
+        if (mats.leaf && tree.leaves.length) {
+          const g = lod === 0 && !spec.conifer ? broadleafGeometry(tree, name) : leafGeometry(tree, spec, lod);
+          entry.leaf = this.makeMesh(g, mats.leaf, 48);
+        }
         entry.bark.name = name + v.index + ':bark' + lod;
         v.lods[lod] = entry;
       }
@@ -618,7 +721,7 @@ export class TreeSystem {
     for (const rt of [colorRT, normalRT]) { this.renderer.setRenderTarget(rt); this.renderer.clear(); }
     const prevAuto = this.renderer.autoClear; this.renderer.autoClear = false;
     list.forEach((v, i) => {
-      const e = v.lods[0];
+      const e = v.lods[1];
       const bark = new THREE.InstancedMesh(e.bark.geometry, e.bark.material, 1);
       bark.setMatrixAt(0, new THREE.Matrix4()); bark.frustumCulled = false;
       const leaf = e.leaf ? new THREE.InstancedMesh(e.leaf.geometry, e.leaf.material, 1) : null;
@@ -679,7 +782,7 @@ export class TreeSystem {
       uniforms: Object.assign({}, THREE.UniformsLib.fog, U, {
         tColor: {value: colorRT.texture}, tNormal: {value: normalRT.texture},
         uSide: {value: pad(sideRects)}, uTop: {value: pad(topRects)}, uDims: {value: pad(dims)},
-        uAmbSky: {value: new THREE.Color()}, uAmbGround: {value: new THREE.Color()}, uFadeIn: {value: new THREE.Vector2(...LOD.impIn)},
+        uAmbSky: {value: new THREE.Color()}, uAmbGround: {value: new THREE.Color()},
       }),
     });
     this.impMaterial.alphaToCoverage = false;
@@ -694,10 +797,9 @@ export class TreeSystem {
 
   // Assign instances to levels of detail. `trees` is an array of placements.
   update(trees, cx, cz) {
-    const counts = new Map();
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new V3(), p = new V3(), e = new THREE.Euler();
     for (const mesh of this.meshes) mesh.count = 0;
-    let imp = 0;
+    let imp = 0, near = 0, mid = 0;
     const geo = this.impostors.geometry;
     let iPos = geo.getAttribute('iPos'), iPar = geo.getAttribute('iParams');
     const write = (mesh, t) => {
@@ -715,13 +817,18 @@ export class TreeSystem {
       const d = Math.hypot(t.x - cx, t.z - cz);
       const v = this.variants[t.variant];
       if (!v) continue;
-      if (v.spec.shrub) {
-        if (d < LOD.shrubOut[1] + 4) { write(v.lods[0].bark, t); write(v.lods[0].leaf, t); }
-        continue;
-      }
-      if (d < LOD.nearOut[1] + 4) { write(v.lods[0].bark, t); write(v.lods[0].leaf, t); }
-      if (d > LOD.midIn[0] - 4 && d < LOD.midOut[1] + 4) { write(v.lods[1].bark, t); write(v.lods[1].leaf, t); }
-      if (d > LOD.impIn[0] - 4 && v.spec.impostor) {
+      const previous = this.detail.get(t);
+      // Stagger whole-tree switches and give each a small dead band.
+      // Adjacent representations never compete for the same screen pixels.
+      const limit = (range, level) => THREE.MathUtils.lerp(range[0], range[1], t.phase)
+        + (previous === undefined ? 0 : previous <= level ? 1.6 : -1.6);
+      const level = d < limit(LOD.near, 0) ? 0 : d < limit(v.spec.shrub ? LOD.shrub : LOD.far, 1) ? 1 : 2;
+      this.detail.set(t, level);
+      if (level < 2) {
+        const lod = v.lods[level];
+        write(lod.bark, t); write(lod.leaf, t);
+        if (level === 0) near++; else mid++;
+      } else if (v.spec.impostor) {
         if (imp >= this.impCapacity) {
           this.impCapacity *= 2;
           geo.setAttribute('iPos', new THREE.InstancedBufferAttribute(new Float32Array(this.impCapacity * 3), 3).setUsage(THREE.DynamicDrawUsage));
@@ -745,7 +852,7 @@ export class TreeSystem {
     iPos.needsUpdate = true; iPar.needsUpdate = true;
     iPos.clearUpdateRanges(); iPos.addUpdateRange(0, Math.max(1, imp) * 3);
     iPar.clearUpdateRanges(); iPar.addUpdateRange(0, Math.max(1, imp) * 4);
-    this.stats = {impostors: imp};
+    this.stats = {near, mid, impostors: imp};
   }
 
   variantsOf(species) { return this.variants.filter(v => v.species === species).map(v => v.index); }

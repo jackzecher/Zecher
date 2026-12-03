@@ -67,6 +67,31 @@ float nwGust(vec2 xz){
 }
 `;
 
+// Trace through a scanned height field in the surface's texture space.
+// Explicit gradients keep the mip level stable as the ray crosses grooves.
+export const GLSL_SURFACE_RELIEF = /* glsl */`
+vec2 nwReliefUv(sampler2D heights, vec2 uv, vec2 dx, vec2 dy, vec3 eye, vec2 depthScale) {
+  if (depthScale.x < 0.0001 || eye.z < 0.08) return uv;
+  float grazingFade = smoothstep(0.08, 0.30, eye.z);
+  vec2 ray = clamp(eye.xy / max(eye.z, 0.22), vec2(-2.6), vec2(2.6)) * depthScale * grazingFade;
+  int steps = int(mix(15.0, 7.0, smoothstep(0.25, 0.95, eye.z)));
+  float layer = 1.0 / float(steps);
+  vec2 prev = uv;
+  float prevGap = 1.0 - textureGrad(heights, uv, dx, dy).r;
+  for (int i = 1; i <= 15; i++) {
+    float t = float(i) * layer;
+    vec2 at = uv - t * ray;
+    float gap = 1.0 - textureGrad(heights, at, dx, dy).r - t;
+    if (gap <= 0.0 || i == steps) {
+      return mix(prev, at, clamp(prevGap / max(prevGap - gap, 1e-5), 0.0, 1.0));
+    }
+    prev = at;
+    prevGap = gap;
+  }
+  return uv - ray;
+}
+`;
+
 // Aerial perspective + exponential height fog, evaluated per fragment.
 const FOG_PARS_VERTEX = `#ifdef USE_FOG
 varying vec3 vFogWorld;

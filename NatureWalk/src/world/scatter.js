@@ -132,6 +132,8 @@ export class Scatter {
       this.addRock(cell, x, z, size, vr, rng, s);
       rockCount++;
     }
+    this.addBrookStones(cell, x0, z0);
+    this.addPondBanks(cell, x0, z0);
     if (tor && Math.floor(tor.x / CELL) === cx && Math.floor(tor.z / CELL) === cz) {
       // A tor: a stack of large weathered boulders on high ground.
       const count = rng.int(5, 9);
@@ -245,9 +247,104 @@ export class Scatter {
     const y = this.world.heightAt(x, z);
     const variant = Math.floor(vr * 10) % 10;
     const flat = rng.range(0.55, 0.9);
-    cell.rocks.push({variant, x, y: y - size * 0.25 + lift, z, rot: rng.range(0, Math.PI * 2), sx: size * rng.range(0.85, 1.2), sy: size * flat, sz: size * rng.range(0.85, 1.2),
-      moss: clamp(s.moist * 0.9 + s.forest * 0.3, 0, 1), tilt: rng.range(-0.15, 0.15)});
+    const rock = {variant, x, y: y - size * 0.25 + lift, z, rot: rng.range(0, Math.PI * 2), sx: size * rng.range(0.85, 1.2), sy: size * flat, sz: size * rng.range(0.85, 1.2),
+      moss: clamp(s.moist * 0.9 + s.forest * 0.3, 0, 1), tilt: rng.range(-0.15, 0.15)};
+    cell.rocks.push(rock);
     if (size > 0.45) cell.colliders.push({x, z, r: size * 0.85});
+    return rock;
+  }
+
+  addBrookStones(cell, x0, z0) {
+    const w = this.world;
+    const {brooks} = w.waterIn(x0 - 7, z0 - 7, x0 + CELL + 7, z0 + CELL + 7);
+    for (const b of brooks) for (let i = 0; i < b.x.length - 1; i++) {
+      const x = b.x[i], z = b.z[i];
+      if (x < x0 - 7 || x > x0 + CELL + 7 || z < z0 - 7 || z > z0 + CELL + 7) continue;
+      if (b.falls[i]) this.addCascadeLedges(cell, x0, z0, b, i);
+      if (i === 0) continue;
+      const rng = rngFor(this.seed, 'brook-stones', b.id, i);
+      const shallow = 1 - smoothstep(0.20, 0.55, b.depth[i]);
+      if (!rng.chance(0.18 + 0.42 * shallow)) continue;
+      const dx = b.x[i + 1] - b.x[i - 1], dz = b.z[i + 1] - b.z[i - 1], length = Math.hypot(dx, dz);
+      if (length < 0.001) continue;
+      const tx = dx / length, tz = dz / length;
+      const side = b.skew[i] >= 0 ? 1 : -1;
+      const width = b.width[i] * (1 + Math.abs(b.skew[i]));
+      const centre = width * rng.range(0.45, 0.95);
+      const count = rng.int(4, 11);
+      for (let j = 0; j < count; j++) {
+        const along = rng.range(-1.05, 1.05);
+        const across = side * (centre + rng.range(-0.5, 0.57));
+        const px = x + tx * along - tz * across, pz = z + tz * along + tx * across;
+        if (px < x0 || px >= x0 + CELL || pz < z0 || pz >= z0 + CELL) continue;
+        const s = w.sample(px, pz, this.s);
+        if (s.waterEdge > 0.75 || s.waterDepth > 0.48) continue;
+        const stone = rngFor(this.seed, 'brook-pebble', b.id, i, j);
+        const size = j < 2 ? stone.range(0.25, 0.47) : stone.range(0.055, 0.20);
+        this.addRock(cell, px, pz, size, stone.next(), stone, s, size * 0.08);
+      }
+    }
+  }
+
+  addCascadeLedges(cell, x0, z0, b, k) {
+    const x = b.x[k], z = b.z[k], dx = b.x[k + 1] - x, dz = b.z[k + 1] - z;
+    const length = Math.hypot(dx, dz);
+    if (length < 0.001) return;
+    const heading = Math.atan2(-dz, dx);
+    for (const side of [-1, 1]) {
+      for (let j = 0; j < 3; j++) {
+        const rng = rngFor(this.seed, 'cascade-ledge', b.id, k, side, j);
+        const t = (j + rng.range(0.13, 0.90)) / 3;
+        const width = b.width[k] + (b.width[k + 1] - b.width[k]) * t;
+        const skew = b.skew[k] + (b.skew[k + 1] - b.skew[k]) * t;
+        const size = rng.range(0.54, 0.94) * (0.73 + 0.31 * Math.min(2.1, b.falls[k]));
+        const across = side * (width * (1 + side * skew) + size * rng.range(0.39, 0.82));
+        const px = x + dx * t - dz / length * across, pz = z + dz * t + dx / length * across;
+        if (px < x0 || px >= x0 + CELL || pz < z0 || pz >= z0 + CELL) continue;
+        const s = this.world.sample(px, pz, this.s);
+        if (s.waterDepth > 0.12) continue;
+        // Bury a thick root in the slope. A thin slab centred at ground
+        // height can hang entirely over the downhill side of a steep chute.
+        const rock = this.addRock(cell, px, pz, size, j === 1 ? 0.45 : 0.55, rng, s, -size * 0.21);
+        rock.rot = heading + rng.range(-0.42, 0.42);
+        rock.sy = size * rng.range(0.96, 1.36);
+        rock.moss *= rng.range(0.22, 0.63);
+      }
+    }
+  }
+
+  addPondBanks(cell, x0, z0) {
+    const w = this.world;
+    const {ponds} = w.waterIn(x0 - 5, z0 - 5, x0 + CELL + 5, z0 + CELL + 5);
+    for (const p of ponds) {
+      if (p.x + p.maxRadius + 3 < x0 || p.x - p.maxRadius - 3 > x0 + CELL ||
+          p.z + p.maxRadius + 3 < z0 || p.z - p.maxRadius - 3 > z0 + CELL) continue;
+      const sectors = Math.max(8, Math.ceil(p.radius * 1.16));
+      for (let i = 0; i < sectors; i++) {
+        const rng = rngFor(this.seed, 'pond-shore', p.id, i);
+        const angle = (i + rng.range(0.0, 0.84)) / sectors * Math.PI * 2;
+        const shelf = w.pondShelf(p, angle);
+        const plants = rng.chance((p.lake ? 0.34 : 0.61) * smoothstep(0.42, 2.15, shelf));
+        const count = plants ? rng.int(3, 7) : rng.int(2, 6);
+        for (let j = 0; j < count; j++) {
+          const detail = rngFor(this.seed, 'pond-shore-prop', p.id, i, j);
+          const a = angle + detail.range(-1.7, 1.7) / Math.max(4, p.radius);
+          const edge = w.pondRadius(p, a);
+          const d = edge + detail.range(-Math.min(1.8, shelf * 0.61), 0.82);
+          const x = p.x + Math.cos(a) * d, z = p.z + Math.sin(a) * d;
+          if (x < x0 || x >= x0 + CELL || z < z0 || z >= z0 + CELL) continue;
+          const s = w.sample(x, z, this.s);
+          if (s.waterDepth > 0.24 || Math.abs(s.h - p.level) > 0.67) continue;
+          if (plants) {
+            const hue = detail.next();
+            cell.plants.push({type: PLANT.reed, x, y: s.h - 0.018, z, rot: hue * 6.28, scale: detail.range(0.50, 0.98), hue});
+          } else {
+            const size = j === 0 ? detail.range(0.25, p.lake ? 0.61 : 0.40) : detail.range(0.06, 0.21);
+            this.addRock(cell, x, z, size, detail.next(), detail, s, size * 0.08);
+          }
+        }
+      }
+    }
   }
 
   addLog(cell, x, z, ang, length, radius, variant, rng, s, giant = false) {

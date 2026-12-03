@@ -18,12 +18,14 @@ https://polyhaven.com/a/bark_brown_02
 Files: textures/bark_color.jpg, bark_normal.jpg, bark_roughness.jpg
 Source: 1K diffuse, OpenGL normal, and roughness maps. Re-encoded for mobile;
 roughness reduced to 256px. Original material covers about 1 x 1 meter.
+The matching 1K displacement scan is packaged as bark_height.jpg.
 
 Rock Face 03 — Dario Barresi (photography), Rico Cilliers (processing) / Poly Haven
 https://polyhaven.com/a/rock_face_03
 Files: textures/stone_color.jpg, stone_normal.jpg
 Source: 1K diffuse and OpenGL normal maps, reduced to 512px and re-encoded.
 Original material covers about 2.7 x 2.7 meters.
+The matching 1K displacement scan is packaged as stone_height.jpg.
 
 The golf-only files course_moss_color.jpg and course_moss_normal.jpg are
 colour-graded and tangent-normal derivatives of the original moss_color.jpg
