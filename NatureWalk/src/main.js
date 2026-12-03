@@ -273,7 +273,7 @@ class App {
     t.stone = load('stone_color.jpg'); t.stoneN = load('stone_normal.jpg', {srgb: false});
     t.moss = load('moss_color.jpg'); t.fern = load('fern.png', {repeat: false});
     await Promise.all(Object.values(t).map(x => x.ready));
-    t.foliage = canvasTexture(createFoliageAtlas(256), {srgb: false});
+    t.foliage = canvasTexture(createFoliageAtlas(512), {srgb: false});
     t.birch = canvasTexture(createBirchBark(512), {repeat: true});
     t.flowers = canvasTexture(createFlowerAtlas(128));
     t.litter = canvasTexture(createLitterTexture(512), {repeat: true});

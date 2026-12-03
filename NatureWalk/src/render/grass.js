@@ -8,14 +8,17 @@ import {clamp, smoothstep} from '../core/random.js';
 const N = 160;            // texels per side of the ground-data window
 const TEXEL = 0.7;        // metres per texel
 const TILE = 4;           // metres per grass patch
-const BLADES = 1024;      // blades per patch at full density
+const BLADES = 2048;      // blades per patch at full density (only the nearest metres reach it)
 const RADIUS = 42;        // grass draw radius
 const SEG = 3;            // segments per blade
 
+// Fraction of blades kept at distance d: all of them within about 4 m,
+// thinning with distance (must match the vertex shader).
 function keepAt(d) {
-  let k = d < 7 ? 1 : Math.pow(7 / d, 1.35);
+  const k = Math.min(1, 0.5 * Math.pow(7 / Math.max(d, 0.1), 1.35));
   return k * (1 - smoothstep(RADIUS - 9, RADIUS, d));
 }
+const RING_FRACTIONS = [[0.6, 0.3, 0.12, 0.06], [0.8, 0.4, 0.18, 0.09], [1, 0.5, 0.22, 0.11]];
 
 function patchGeometry() {
   // One 4 m patch; blades are sorted by rank so a draw range thins evenly.
@@ -74,7 +77,7 @@ export class Grass {
     this.material = this.createMaterial();
     const g = patchGeometry();
     this.indicesPerBlade = g.indicesPerBlade;
-    this.rings = [1, 0.5, 0.22].map((fraction, r) => {
+    this.rings = RING_FRACTIONS[2].map((fraction, r) => {
       const geo = new THREE.InstancedBufferGeometry();
       geo.setAttribute('position', g.position);
       geo.setAttribute('aBlade', g.aBlade);
@@ -119,7 +122,7 @@ export class Grass {
           float rnd = nwHash(root * 1.731 + aBlade.z);
           float rnd2 = nwHash(root.yx * 2.317 + 7.0);
           float d = distance(root, cameraPosition.xz);
-          float keep = d < 7.0 ? 1.0 : pow(7.0 / d, 1.35);
+          float keep = min(1.0, 0.5 * pow(7.0 / max(d, 0.1), 1.35));
           keep *= 1.0 - smoothstep(uGrassParams.z - 9.0, uGrassParams.z, d);
           bool inside = root.x > uGrassValid.x && root.y > uGrassValid.y && root.x < uGrassValid.z && root.y < uGrassValid.w;
           vec2 g = root / uGrassParams.x;
@@ -129,10 +132,19 @@ export class Grass {
           float dhx = mix(b.r - a.r, dd.r - cc.r, f.y) / uGrassParams.x, dhz = mix(cc.r - a.r, dd.r - b.r, f.x) / uGrassParams.x;
           float slope = length(vec2(dhx, dhz));
           float dens = data.g * (1.0 - smoothstep(0.42, 0.85, slope)) * (1.0 - 0.65 * uSnow);
+          // Sparse grass (woodland, rocky ground) grows in tufts: gather the
+          // same cover into clumps rather than scattering single blades.
+          float clumpy = 1.0 - smoothstep(0.3, 0.75, dens);
+          float tn = nwNoise(root * 2.7 + 17.0) * 0.6 + nwNoise(root * 6.9 - 3.0) * 0.4;
+          float cover = clamp(dens * 1.2, 0.01, 0.9);           // share of ground in tufts
+          float thr = 0.73 - 0.46 * cover + 0.5 * max(0.0, 0.12 - cover);
+          float tuft = smoothstep(thr - 0.025, thr + 0.025, tn);
+          dens = mix(dens, tuft * min(1.0, dens / cover), clumpy);
           float thr = keep * dens;
           float vis = inside ? clamp((thr - aBlade.w) / max(0.1 * thr, 0.012), 0.0, 1.0) : 0.0;
-          float H = (0.16 + 0.34 * rnd * rnd + 0.12 * rnd2) * data.b * sqrt(vis) * (1.0 - 0.8 * uSnow);
-          float W = 0.027 * (0.75 + 0.5 * rnd2) * clamp(inversesqrt(max(keep, 0.05)), 1.0, 3.2) * step(0.001, vis);
+          float H = (0.16 + 0.34 * rnd * rnd + 0.12 * rnd2) * data.b * sqrt(vis) * (1.0 - 0.8 * uSnow) * (1.0 + 0.45 * clumpy * tuft);
+          // Narrow blades up close, widening with distance to keep the cover.
+          float W = 0.0125 * (0.7 + 0.6 * rnd2) * clamp(inversesqrt(max(keep, 0.02)), 1.0, 7.0) * (1.0 + 0.6 * smoothstep(4.0, 20.0, d)) * step(0.001, vis);
           float ang = rnd2 * 6.2831;
           vec2 dir = vec2(cos(ang), sin(ang));
           vec2 sideV = vec2(-dir.y, dir.x);
@@ -141,7 +153,7 @@ export class Grass {
           vec2 wdir = normalize(uWind.xz + 1e-4);
           float wind = uWind.y * (0.2 + 0.9 * gust) * uMovement;
           float flutter = sin(uTime * (2.3 + rnd * 2.4) + root.x * 1.3 + root.y * 0.7) * (0.06 + 0.16 * wind);
-          vec2 bend = dir * (0.12 + 0.4 * rnd) + wdir * (wind * 0.55 + flutter);
+          vec2 bend = dir * (0.12 + 0.4 * rnd + 0.35 * clumpy) + wdir * (wind * 0.55 + flutter);
           vec2 away = root - uPlayer.xz; float pd = length(away);
           float push = (1.0 - smoothstep(0.2, 0.85, pd)) * step(abs(uPlayer.y - data.r), 2.5);
           bend += away / max(pd, 1e-3) * push * 1.6;
@@ -154,7 +166,7 @@ export class Grass {
           // Colour matches the terrain's grass layer so the far fade is seamless.
           float macro = nwNoise(root * 0.021) * 0.6 + nwNoise(root * 0.083) * 0.4;
           vec3 col = mix(uGrassColor, uGrassDry, clamp(data.a * 0.9 + (macro - 0.5) * 0.55 + (rnd - 0.5) * 0.3, 0.0, 1.0));
-          col *= 0.74 + 0.36 * rnd2;
+          col *= (0.74 + 0.36 * rnd2) * (1.0 - 0.28 * clumpy);
           col = mix(col, col * vec3(0.7, 0.9, 1.05), smoothstep(0.6, 1.0, fract(rnd * 5.3)) * 0.6);
           col = mix(col, col * vec3(1.12, 1.08, 0.8), t * t * 0.4);
           col = mix(col, vec3(0.88, 0.9, 0.95), uSnow * t * 0.6);
@@ -280,7 +292,7 @@ export class Grass {
       this.box.min.set(x0, h - 4, z0); this.box.max.set(x0 + TILE, h + 3, z0 + TILE);
       if (!this.frustum.intersectsBox(this.box)) continue;
       const k = keepAt(dmin) * this.density;
-      const ring = k > 0.5 ? 0 : k > 0.22 ? 1 : 2;
+      const ring = k > 0.5 ? 0 : k > 0.22 ? 1 : k > 0.11 ? 2 : 3;
       const hsh = Math.imul(tx * 73856093 ^ tz * 19349663, 0x9e3779b1) >>> 29;   // 0..7 patch symmetry
       list.push({ring, x0, z0, o: hsh, d: dmin});
     }
@@ -308,7 +320,7 @@ export class Grass {
   setQuality(q) {
     // q: 0 low, 1 medium, 2 high
     this.density = [0.55, 0.8, 1][q] ?? 1;
-    const fractions = [[0.6, 0.3, 0.12], [0.8, 0.4, 0.18], [1, 0.5, 0.22]][q] || [1, 0.5, 0.22];
+    const fractions = RING_FRACTIONS[q] || RING_FRACTIONS[2];
     this.rings.forEach((r, i) => { r.fraction = fractions[i]; r.geo.setDrawRange(0, Math.ceil(BLADES * r.fraction) * this.indicesPerBlade); });
   }
 

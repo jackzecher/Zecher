@@ -8,7 +8,7 @@ import {Rng} from '../core/random.js';
 export const ATLAS_COLS = 4, ATLAS_ROWS = 3;
 export const CELL = {oak: 0, beech: 1, birch: 2, maple: 3, spruce: 4, pine: 5, hazel: 6, blossom: 7, fir: 8, holly: 9, reed: 10, bracken: 11};
 
-function leafPath(ctx, kind, len, wid) {
+export function leafPath(ctx, kind, len, wid) {
   ctx.beginPath();
   if (kind === 'oak') {
     // Lobed oak leaf.
@@ -48,79 +48,180 @@ function leafPath(ctx, kind, len, wid) {
   }
 }
 
+// A leafy shoot: a branched twig carrying many true-to-size leaves, drawn
+// back to front (far leaves darker), so a card reads as depth, not a cut-out.
 function drawBroadleafCluster(ctx, size, kind, rng, opts = {}) {
-  const cx = size / 2, base = size * 0.96;
   ctx.lineCap = 'round';
-  // Twig skeleton.
   const twigs = [];
-  const main = {x0: cx + rng.range(-8, 8), y0: base, x1: cx + rng.range(-25, 25), y1: size * 0.1};
-  twigs.push(main);
-  for (let i = 0; i < 5; i++) {
-    const t = 0.25 + i * 0.14, x0 = main.x0 + (main.x1 - main.x0) * t, y0 = main.y0 + (main.y1 - main.y0) * t, side = i % 2 ? 1 : -1;
-    twigs.push({x0, y0, x1: x0 + side * size * rng.range(0.22, 0.38), y1: y0 - size * rng.range(0.08, 0.22)});
+  const main = polyline(size * (0.5 + rng.range(-0.03, 0.03)), size * 0.97, -Math.PI / 2 + rng.range(-0.15, 0.15), size * 0.86, rng.range(-0.4, 0.4), 6);
+  twigs.push({pts: main, w: size * 0.01, from: 0.35});
+  const sides = opts.sides || 7;
+  for (let i = 0; i < sides; i++) {
+    const t = 0.12 + 0.78 * (i + rng.range(0.2, 0.8)) / sides, side = i % 2 ? 1 : -1;
+    const p = pointOn(main, t);
+    const len = size * rng.range(0.26, 0.42) * (1 - 0.45 * t);
+    const sp = polyline(p.x, p.y, Math.atan2(p.ty, p.tx) + side * rng.range(0.55, 1.0), len, -side * rng.range(0.15, 0.5), 5);
+    twigs.push({pts: sp, w: size * 0.006, from: 0.2});
+    if (len > size * 0.2) for (let k = 0; k < 2; k++) {
+      const q = pointOn(sp, 0.35 + 0.3 * k);
+      twigs.push({pts: polyline(q.x, q.y, Math.atan2(q.ty, q.tx) + (k ? 1 : -1) * rng.range(0.5, 0.9), len * rng.range(0.35, 0.5), 0, 3), w: size * 0.0042, from: 0.15});
+    }
   }
-  ctx.strokeStyle = 'rgba(70,40,255,1)';
-  for (const t of twigs) { ctx.lineWidth = t === main ? size * 0.012 : size * 0.007; ctx.beginPath(); ctx.moveTo(t.x0, t.y0); ctx.lineTo(t.x1, t.y1); ctx.stroke(); }
-  const count = opts.count || 22;
   const leaves = [];
-  for (let i = 0; i < count; i++) {
-    const tw = twigs[rng.int(0, twigs.length - 1)], t = rng.range(0.25, 1.0);
-    leaves.push({x: tw.x0 + (tw.x1 - tw.x0) * t + rng.range(-6, 6), y: tw.y0 + (tw.y1 - tw.y0) * t + rng.range(-6, 6),
-      a: Math.atan2(tw.y1 - tw.y0, tw.x1 - tw.x0) + Math.PI / 2 + rng.range(-1.1, 1.1) + (rng.chance(0.5) ? 0.6 : -0.6)});
+  for (const tw of twigs) {
+    const n = Math.round(polyLength(tw.pts) / size * (opts.perLen || 30));
+    for (let j = 0; j < n; j++) {
+      const t = tw.from + (1 - tw.from) * Math.min(1, (j + rng.range(0.2, 1)) / n);
+      const p = pointOn(tw.pts, t), side = j % 2 ? 1 : -1;
+      const tip = j === n - 1;
+      leaves.push({x: p.x, y: p.y, a: Math.atan2(p.ty, p.tx) + Math.PI / 2 + (tip ? rng.range(-0.2, 0.2) : side * rng.range(0.55, 1.15)),
+        z: rng.next(), s: rng.range(0.75, 1.15) * (tip ? 1.1 : 1), fs: rng.range(0.5, 1.0)});
+    }
   }
-  leaves.sort((a, b) => a.y - b.y);
-  const len = size * (opts.len || 0.2), wid = size * (opts.wid || 0.08);
-  for (const L of leaves) {
+  const len = size * (opts.len || 0.09), wid = size * (opts.wid || 0.038);
+  const drawLeaf = L => {
     ctx.save(); ctx.translate(L.x, L.y); ctx.rotate(L.a);
-    const sc = rng.range(0.75, 1.15); ctx.scale(sc, sc * rng.range(0.85, 1.05));
-    const light = Math.round(rng.range(150, 235)), vary = Math.round(rng.range(0, 255));
+    ctx.scale(L.s * L.fs, L.s);
+    // Petiole, then the blade a little way out.
+    ctx.strokeStyle = 'rgba(70,40,240,1)'; ctx.lineWidth = len * 0.05;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -len * 0.12); ctx.stroke();
+    ctx.translate(0, -len * 0.1);
+    const far = L.z < 0.45;
+    const light = Math.round(far ? rng.range(95, 170) : rng.range(150, 240)), vary = Math.round(rng.range(0, 255));
     leafPath(ctx, kind, len, wid);
-    ctx.fillStyle = `rgb(${light},${vary},40)`; ctx.fill();
-    // Edge and vein darkening in B.
+    ctx.fillStyle = `rgb(${light},${vary},${far ? 70 : 30})`; ctx.fill();
     ctx.globalCompositeOperation = 'source-atop';
-    ctx.strokeStyle = 'rgba(0,0,200,0.6)'; ctx.lineWidth = size * 0.006;
+    ctx.strokeStyle = 'rgba(0,0,200,0.6)'; ctx.lineWidth = len * 0.045;
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -len * 0.95); ctx.stroke();
-    ctx.lineWidth = size * 0.003;
-    for (let v = 1; v < 5; v++) { const y = -len * v / 5.2; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(wid * 0.8, y - len * 0.12); ctx.moveTo(0, y); ctx.lineTo(-wid * 0.8, y - len * 0.12); ctx.stroke(); }
+    ctx.lineWidth = len * 0.022;
+    for (let v = 1; v < 6; v++) { const y = -len * v / 6.2; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(wid * 0.85, y - len * 0.13); ctx.moveTo(0, y); ctx.lineTo(-wid * 0.85, y - len * 0.13); ctx.stroke(); }
     const grd = ctx.createLinearGradient(-wid, 0, wid, 0);
     grd.addColorStop(0, 'rgba(0,0,0,0.25)'); grd.addColorStop(0.5, 'rgba(255,255,255,0.08)'); grd.addColorStop(1, 'rgba(0,0,0,0.3)');
     ctx.fillStyle = grd; ctx.fillRect(-wid * 1.3, -len * 1.1, wid * 2.6, len * 1.2);
     ctx.globalCompositeOperation = 'source-over';
     ctx.restore();
+  };
+  for (const L of leaves) if (L.z < 0.45) drawLeaf(L);
+  ctx.strokeStyle = 'rgba(70,40,240,1)';
+  for (const tw of twigs) { ctx.lineWidth = tw.w; ctx.beginPath(); ctx.moveTo(...tw.pts[0]); for (const q of tw.pts) ctx.lineTo(...q); ctx.stroke(); }
+  for (const L of leaves) if (L.z >= 0.45) drawLeaf(L);
+}
+
+// Conifer foliage seen from the side: shoots clothed all round in needles.
+// Each needle is projected from 3D (angle off its shoot, azimuth around it),
+// so needles pointing at the eye are short and those to the side full length.
+// The far side is drawn first and darker, then the twigs, then the near side.
+function polyline(x0, y0, ang, len, bend, n = 8) {
+  const pts = [[x0, y0]];
+  let a = ang, x = x0, y = y0;
+  for (let i = 1; i <= n; i++) { a += bend / n; x += Math.cos(a) * len / n; y += Math.sin(a) * len / n; pts.push([x, y]); }
+  return pts;
+}
+
+function pointOn(pts, t) {
+  const f = t * (pts.length - 1), k = Math.min(pts.length - 2, Math.floor(f)), u = f - k;
+  const [ax, ay] = pts[k], [bx, by] = pts[k + 1];
+  const dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy) || 1;
+  return {x: ax + dx * u, y: ay + dy * u, tx: dx / l, ty: dy / l};
+}
+
+function polyLength(pts) {
+  let L = 0;
+  for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  return L;
+}
+
+function needleShoot(rng, pts, o, back, front) {
+  const n = Math.round(polyLength(pts) * o.perPx);
+  for (let i = 0; i < n; i++) {
+    const r = rng.next();
+    const t = o.tuft ? 1 - (1 - o.from) * Math.pow(r, 1.7) : o.from + (1 - o.from) * r;
+    const p = pointOn(pts, t);
+    const phi = o.flat ? (rng.chance(0.5) ? 0 : Math.PI) + rng.range(-0.45, 0.45) + (rng.chance(0.2) ? Math.PI / 2 : 0) : rng.range(0, Math.PI * 2);
+    const pairs = o.pair ? 2 : 1;
+    for (let k = 0; k < pairs; k++) {
+      const th = rng.range(o.th[0], o.th[1]) + k * 0.12;
+      const sx = -p.ty, sy = p.tx;
+      const c = Math.cos(phi + k * 0.3) * Math.sin(th), z = Math.sin(phi + k * 0.3) * Math.sin(th), a = Math.cos(th);
+      const len = o.nl * rng.range(0.72, 1.15) * (1 - (o.taper ?? 0.3) * t);
+      (z < 0 ? back : front).push({x: p.x, y: p.y, dx: p.tx * a + sx * c, dy: p.ty * a + sy * c, len, z, t,
+        w: o.w, curve: o.curve ? rng.range(-o.curve, o.curve) : 0});
+    }
   }
 }
 
-function drawNeedleSpray(ctx, size, rng, {long = false, droop = 0.1} = {}) {
+function drawNeedles(ctx, rng, list, far) {
+  for (const n of list) {
+    const lit = 0.5 + 0.5 * n.z;
+    const R = Math.round(Math.min(255, Math.max(30, (far ? 70 : 120) + 105 * lit + rng.range(-28, 28) + (n.t > 0.85 ? 25 : 0))));
+    const G = Math.round(n.t > 0.86 ? rng.range(170, 255) : rng.range(0, 175));
+    const B = Math.round(far ? rng.range(45, 105) : rng.range(0, 28));
+    ctx.strokeStyle = `rgb(${R},${G},${B})`;
+    ctx.lineWidth = n.w;
+    const ex = n.x + n.dx * n.len, ey = n.y + n.dy * n.len;
+    ctx.beginPath(); ctx.moveTo(n.x, n.y);
+    if (n.curve) ctx.quadraticCurveTo((n.x + ex) / 2 - n.dy * n.len * n.curve, (n.y + ey) / 2 + n.dx * n.len * n.curve, ex, ey);
+    else ctx.lineTo(ex, ey);
+    ctx.stroke();
+  }
+}
+
+function drawTwigs(ctx, twigs) {
+  ctx.strokeStyle = 'rgba(70,40,240,1)';
+  for (const tw of twigs) {
+    ctx.lineWidth = tw.w;
+    ctx.beginPath(); ctx.moveTo(...tw.pts[0]);
+    for (const q of tw.pts) ctx.lineTo(...q);
+    ctx.stroke();
+  }
+}
+
+// Spruce and fir: a branchlet with alternate side shoots and short stiff
+// needles (spruce all round the shoot, fir in two flat ranks).
+function drawConiferSpray(ctx, S, rng, {flat = false, nl = 0.05, th = [0.5, 1.25], sides = 11, reach = 0.52, perPx = 1.05} = {}) {
   ctx.lineCap = 'round';
-  const shoots = long ? 5 : 7;
-  for (let s = 0; s < shoots; s++) {
-    const x0 = size * 0.5 + rng.range(-size * 0.12, size * 0.12), y0 = size * 0.97;
-    const ang = -Math.PI / 2 + (s - (shoots - 1) / 2) * 0.32 + rng.range(-0.1, 0.1);
-    const L = size * rng.range(0.6, 0.9);
-    const pts = [];
-    for (let i = 0; i <= 10; i++) {
-      const t = i / 10, a = ang + droop * t * t * (ang < -Math.PI / 2 ? -1 : 1);
-      pts.push([x0 + Math.cos(a) * L * t, y0 + Math.sin(a) * L * t]);
-    }
-    ctx.strokeStyle = 'rgba(70,40,255,1)'; ctx.lineWidth = size * 0.008;
-    ctx.beginPath(); ctx.moveTo(...pts[0]); for (const p of pts) ctx.lineTo(...p); ctx.stroke();
-    const needles = long ? 34 : 60;
-    for (let i = 0; i < needles; i++) {
-      const t = 0.08 + 0.92 * i / needles, k = Math.min(9, Math.floor(t * 10)), f = t * 10 - k;
-      const px = pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, py = pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f;
-      const nl = size * (long ? rng.range(0.11, 0.16) : rng.range(0.045, 0.07)) * (1 - 0.35 * t);
-      for (const side of [-1, 1]) {
-        const a = ang + side * (long ? rng.range(0.35, 0.7) : rng.range(0.7, 1.2)) - 0.25;
-        const light = Math.round(rng.range(140, 220)), vary = Math.round(rng.range(0, 255));
-        ctx.strokeStyle = `rgb(${light},${vary},30)`; ctx.lineWidth = size * (long ? 0.006 : 0.007);
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(a) * nl, py + Math.sin(a) * nl); ctx.stroke();
-      }
+  const back = [], front = [], twigs = [], shoots = [];
+  const main = polyline(S * (0.5 + rng.range(-0.03, 0.03)), S * 0.985, -Math.PI / 2 + rng.range(-0.08, 0.08), S * 0.9, rng.range(-0.3, 0.3));
+  twigs.push({pts: main, w: S * 0.0065}); shoots.push(main);
+  for (let i = 0; i < sides; i++) {
+    const t = 0.06 + 0.82 * (i + rng.range(0.15, 0.85)) / sides;
+    const p = pointOn(main, t), side = i % 2 ? 1 : -1;
+    const ang = Math.atan2(p.ty, p.tx) + side * rng.range(0.7, 1.05);
+    const len = S * reach * (1 - 0.72 * t) * rng.range(0.8, 1.1);
+    const sp = polyline(p.x, p.y, ang, len, -side * rng.range(0.1, 0.35), 6);
+    twigs.push({pts: sp, w: S * 0.0045}); shoots.push(sp);
+    const subs = len > S * 0.24 ? 3 : len > S * 0.13 ? 2 : 0;
+    for (let k = 0; k < subs; k++) {
+      const q = pointOn(sp, 0.22 + 0.5 * k / subs), qa = Math.atan2(q.ty, q.tx) + (k % 2 ? 1 : -1) * rng.range(0.6, 0.95);
+      const tp = polyline(q.x, q.y, qa, len * rng.range(0.28, 0.42), 0, 4);
+      twigs.push({pts: tp, w: S * 0.003}); shoots.push(tp);
     }
   }
+  const o = {nl: S * nl, perPx, th, from: 0.02, flat, w: S * 0.0038, taper: 0.35};
+  for (const sp of shoots) needleShoot(rng, sp, o, back, front);
+  drawNeedles(ctx, rng, back, true);
+  drawTwigs(ctx, twigs);
+  drawNeedles(ctx, rng, front, false);
+}
+
+// Pine: a fan of shoots, bare below, ending in brushes of long paired needles.
+function drawPineTufts(ctx, S, rng) {
+  ctx.lineCap = 'round';
+  const back = [], front = [], twigs = [];
+  const shoots = 5;
+  for (let s = 0; s < shoots; s++) {
+    const ang = -Math.PI / 2 + (s - (shoots - 1) / 2) * 0.36 + rng.range(-0.12, 0.12);
+    const sp = polyline(S * (0.5 + rng.range(-0.05, 0.05)), S * 0.985, ang, S * rng.range(0.55, 0.8), rng.range(-0.35, 0.35), 8);
+    twigs.push({pts: sp, w: S * 0.008});
+    needleShoot(rng, sp, {nl: S * 0.11, perPx: 0.55, th: [0.25, 0.95], from: 0.3, tuft: true, pair: true, w: S * 0.0036, taper: 0.15, curve: 0.18}, back, front);
+  }
+  drawNeedles(ctx, rng, back, true);
+  drawTwigs(ctx, twigs);
+  drawNeedles(ctx, rng, front, false);
 }
 
 function drawBlossom(ctx, size, rng) {
-  drawBroadleafCluster(ctx, size, 'beech', rng, {count: 10, len: 0.13, wid: 0.06});
+  drawBroadleafCluster(ctx, size, 'beech', rng, {perLen: 18, len: 0.07, wid: 0.032});
   for (let i = 0; i < 26; i++) {
     const x = size * rng.range(0.15, 0.85), y = size * rng.range(0.1, 0.8), r = size * rng.range(0.025, 0.04);
     for (let p = 0; p < 5; p++) {
@@ -176,16 +277,16 @@ export function createFoliageAtlas(cell = 256) {
     fn(ctx, cell, new Rng(9137 + index * 101));
     ctx.restore();
   };
-  draw(CELL.oak, (c, s, r) => drawBroadleafCluster(c, s, 'oak', r, {count: 18, len: 0.24, wid: 0.1}));
-  draw(CELL.beech, (c, s, r) => drawBroadleafCluster(c, s, 'beech', r, {count: 24, len: 0.19, wid: 0.085}));
-  draw(CELL.birch, (c, s, r) => drawBroadleafCluster(c, s, 'birch', r, {count: 30, len: 0.13, wid: 0.075}));
-  draw(CELL.maple, (c, s, r) => drawBroadleafCluster(c, s, 'maple', r, {count: 15, len: 0.27, wid: 0.12}));
-  draw(CELL.spruce, (c, s, r) => drawNeedleSpray(c, s, r, {long: false, droop: 0.25}));
-  draw(CELL.pine, (c, s, r) => drawNeedleSpray(c, s, r, {long: true, droop: 0.1}));
-  draw(CELL.hazel, (c, s, r) => drawBroadleafCluster(c, s, 'hazel', r, {count: 16, len: 0.23, wid: 0.12}));
+  draw(CELL.oak, (c, s, r) => drawBroadleafCluster(c, s, 'oak', r, {perLen: 28, len: 0.088, wid: 0.038}));
+  draw(CELL.beech, (c, s, r) => drawBroadleafCluster(c, s, 'beech', r, {perLen: 42, len: 0.072, wid: 0.032}));
+  draw(CELL.birch, (c, s, r) => drawBroadleafCluster(c, s, 'birch', r, {perLen: 40, len: 0.066, wid: 0.04}));
+  draw(CELL.maple, (c, s, r) => drawBroadleafCluster(c, s, 'maple', r, {perLen: 20, len: 0.1, wid: 0.05}));
+  draw(CELL.spruce, (c, s, r) => drawConiferSpray(c, s, r));
+  draw(CELL.pine, (c, s, r) => drawPineTufts(c, s, r));
+  draw(CELL.hazel, (c, s, r) => drawBroadleafCluster(c, s, 'hazel', r, {perLen: 15, len: 0.13, wid: 0.065, sides: 6}));
   draw(CELL.blossom, (c, s, r) => drawBlossom(c, s, r));
-  draw(CELL.fir, (c, s, r) => drawNeedleSpray(c, s, r, {long: false, droop: 0.05}));
-  draw(CELL.holly, (c, s, r) => drawBroadleafCluster(c, s, 'beech', r, {count: 14, len: 0.2, wid: 0.1}));
+  draw(CELL.fir, (c, s, r) => drawConiferSpray(c, s, r, {flat: true, nl: 0.05, th: [1.15, 1.4], sides: 9, reach: 0.46, perPx: 0.75}));
+  draw(CELL.holly, (c, s, r) => drawBroadleafCluster(c, s, 'beech', r, {perLen: 26, len: 0.1, wid: 0.045}));
   draw(CELL.reed, drawReeds);
   draw(CELL.bracken, drawBracken);
   // Alpha must be crisp for alpha testing: premultiplied canvas edges are

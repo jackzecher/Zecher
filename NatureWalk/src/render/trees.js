@@ -7,33 +7,36 @@ import {patch, U} from './shared.js';
 import {ATLAS_COLS, ATLAS_ROWS, CELL} from './foliage-atlas.js';
 
 const V3 = THREE.Vector3;
+const UP = new V3(0, 1, 0);
 export const LOD = {nearOut: [36, 43], midIn: [36, 43], midOut: [118, 130], impIn: [118, 130], shrubOut: [62, 74]};
 
 // ------------------------------------------------------------------ species
 export const SPECIES = {
   oak: {cell: CELL.oak, bark: 'rough', height: [15, 22], trunkR: [0.38, 0.62], bole: 0.28, trunkTop: 0.72, crown: 'spread',
     levels: 3, children: [7, 5, 4], angle: [62, 48, 42], len: [0.62, 0.55, 0.5], rad: [0.62, 0.55, 0.6], up: [0.02, 0.05, 0.08],
-    droop: [0.04, 0.12, 0.12], wiggle: [0.06, 0.2, 0.25], leafSize: [1.05, 1.5], leafDensity: 3.4, leafLevel: 2, variants: 4,
+    droop: [0.04, 0.12, 0.12], wiggle: [0.06, 0.2, 0.25], leafSize: [1.05, 1.5], leafDensity: 4.2, leafLevel: 2, variants: 4,
     summer: [[0.16, 0.27, 0.07], [0.27, 0.36, 0.1]], autumn: [[0.55, 0.32, 0.08], [0.42, 0.24, 0.07]], marcescent: 0.35, impostor: true},
   beech: {cell: CELL.beech, bark: 'smooth', height: [19, 27], trunkR: [0.3, 0.48], bole: 0.32, trunkTop: 0.85, crown: 'ellipse',
     levels: 3, children: [9, 5, 4], angle: [48, 45, 40], len: [0.5, 0.55, 0.5], rad: [0.55, 0.55, 0.6], up: [0.06, 0.05, 0.05],
-    droop: [0.02, 0.1, 0.12], wiggle: [0.04, 0.15, 0.2], leafSize: [0.95, 1.35], leafDensity: 4.2, leafLevel: 2, variants: 3,
+    droop: [0.02, 0.1, 0.12], wiggle: [0.04, 0.15, 0.2], leafSize: [0.95, 1.35], leafDensity: 5.2, leafLevel: 2, variants: 3,
     summer: [[0.17, 0.3, 0.06], [0.3, 0.42, 0.1]], autumn: [[0.72, 0.36, 0.08], [0.58, 0.28, 0.06]], marcescent: 0.5, impostor: true},
   birch: {cell: CELL.birch, bark: 'birch', height: [13, 19], trunkR: [0.13, 0.22], bole: 0.3, trunkTop: 0.92, crown: 'narrow',
     levels: 3, children: [10, 4, 3], angle: [38, 40, 30], len: [0.36, 0.6, 0.55], rad: [0.45, 0.5, 0.6], up: [0.07, 0.02, -0.04],
-    droop: [0.08, 0.3, 0.45], wiggle: [0.05, 0.15, 0.2], leafSize: [0.7, 1.0], leafDensity: 4.4, leafLevel: 2, variants: 4,
+    droop: [0.08, 0.3, 0.45], wiggle: [0.05, 0.15, 0.2], leafSize: [0.7, 1.0], leafDensity: 5.4, leafLevel: 2, variants: 4,
     summer: [[0.24, 0.36, 0.08], [0.38, 0.46, 0.12]], autumn: [[0.86, 0.68, 0.12], [0.75, 0.55, 0.1]], marcescent: 0, impostor: true},
   maple: {cell: CELL.maple, bark: 'rough', height: [13, 19], trunkR: [0.26, 0.4], bole: 0.26, trunkTop: 0.75, crown: 'ellipse',
     levels: 3, children: [8, 5, 4], angle: [50, 45, 40], len: [0.56, 0.55, 0.5], rad: [0.55, 0.55, 0.6], up: [0.07, 0.06, 0.06],
-    droop: [0.02, 0.08, 0.1], wiggle: [0.06, 0.18, 0.22], leafSize: [1.0, 1.4], leafDensity: 3.8, leafLevel: 2, variants: 3,
+    droop: [0.02, 0.08, 0.1], wiggle: [0.06, 0.18, 0.22], leafSize: [1.0, 1.4], leafDensity: 4.7, leafLevel: 2, variants: 3,
     summer: [[0.15, 0.28, 0.06], [0.26, 0.38, 0.08]], autumn: [[0.75, 0.13, 0.04], [0.92, 0.42, 0.05]], marcescent: 0, impostor: true},
-  spruce: {cell: CELL.spruce, bark: 'conifer', height: [18, 29], trunkR: [0.26, 0.45], bole: 0.08, crown: 'cone', conifer: true, evergreen: true,
-    levels: 2, children: [0, 4], angle: [92, 50], len: [0.38, 0.45], rad: [0.35, 0.5], up: [0, 0.0], droop: [0.18, 0.25], wiggle: [0.02, 0.1],
-    leafSize: [0.9, 1.25], leafDensity: 3.4, leafLevel: 1, variants: 4, whorl: 0.5,
+  spruce: {cell: CELL.spruce, bark: 'conifer', height: [18, 29], trunkR: [0.26, 0.45], bole: 0.08, boleRange: [0.04, 0.3], crown: 'cone', conifer: true, evergreen: true,
+    levels: 2, children: [0, 6], angle: [97, 62], len: [0.21, 0.34], rad: [0.3, 0.45], up: [0, 0.01], droop: [0.075, 0.05], wiggle: [0.04, 0.12],
+    tipUp: 0.1, hang: 0.55, bare: 0.32, limbR: 1,
+    leafSize: [0.5, 0.78], leafDensity: 5.2, leafLevel: 1, variants: 4, whorl: 0.45,
     summer: [[0.05, 0.12, 0.05], [0.1, 0.18, 0.07]], autumn: [[0.05, 0.12, 0.05], [0.1, 0.18, 0.07]], impostor: true},
   pine: {cell: CELL.pine, bark: 'pine', height: [17, 25], trunkR: [0.26, 0.42], bole: 0.58, crown: 'umbrella', conifer: true, evergreen: true,
     levels: 2, children: [0, 5], angle: [62, 45], len: [0.3, 0.5], rad: [0.38, 0.5], up: [0.12, 0.1], droop: [0.02, 0.05], wiggle: [0.1, 0.2],
-    leafSize: [1.1, 1.5], leafDensity: 2.4, leafLevel: 1, variants: 3, whorl: 0.85,
+    tipUp: 0.05, bare: 0.42, limbR: 1.5, tuft: true,
+    leafSize: [0.7, 1.0], leafDensity: 4.2, leafLevel: 1, variants: 3, whorl: 0.85,
     summer: [[0.1, 0.17, 0.06], [0.17, 0.24, 0.08]], autumn: [[0.1, 0.17, 0.06], [0.17, 0.24, 0.08]], impostor: true},
   snag: {cell: CELL.oak, bark: 'dead', height: [9, 16], trunkR: [0.26, 0.44], bole: 0.35, trunkTop: 0.9, crown: 'spread',
     levels: 2, children: [5, 3], angle: [55, 45], len: [0.4, 0.45], rad: [0.5, 0.5], up: [0.03, 0.05], droop: [0.05, 0.1],
@@ -41,7 +44,7 @@ export const SPECIES = {
     summer: [[0.2, 0.2, 0.2], [0.2, 0.2, 0.2]], autumn: [[0.2, 0.2, 0.2], [0.2, 0.2, 0.2]], impostor: true},
   ancient: {cell: CELL.oak, bark: 'rough', height: [20, 23], trunkR: [1.25, 1.45], bole: 0.16, trunkTop: 0.55, crown: 'spread',
     levels: 3, children: [9, 6, 5], angle: [70, 50, 42], len: [0.95, 0.5, 0.5], rad: [0.55, 0.55, 0.6], up: [0.03, 0.06, 0.08],
-    droop: [0.05, 0.12, 0.12], wiggle: [0.12, 0.25, 0.3], leafSize: [1.2, 1.7], leafDensity: 3.2, leafLevel: 2, variants: 1,
+    droop: [0.05, 0.12, 0.12], wiggle: [0.12, 0.25, 0.3], leafSize: [1.2, 1.7], leafDensity: 4.0, leafLevel: 2, variants: 1,
     summer: [[0.15, 0.26, 0.07], [0.26, 0.35, 0.1]], autumn: [[0.58, 0.34, 0.08], [0.45, 0.26, 0.07]], marcescent: 0.3, impostor: true},
   hazel: {cell: CELL.hazel, bark: 'smooth', height: [3, 5.5], trunkR: [0.04, 0.07], bole: 0.15, trunkTop: 0.95, crown: 'shrub', shrub: true,
     levels: 2, children: [5, 4], angle: [40, 45], len: [0.55, 0.5], rad: [0.6, 0.6], up: [0.05, 0.03], droop: [0.15, 0.2],
@@ -53,7 +56,8 @@ export const SPECIES = {
     summer: [[0.22, 0.36, 0.08], [0.34, 0.46, 0.12]], autumn: [[0.7, 0.4, 0.1], [0.6, 0.3, 0.08]], marcescent: 0.6, impostor: false},
   fir: {cell: CELL.fir, bark: 'conifer', height: [2.2, 4.5], trunkR: [0.05, 0.08], bole: 0.05, crown: 'cone', conifer: true, evergreen: true, shrub: true,
     levels: 2, children: [0, 3], angle: [85, 50], len: [0.45, 0.45], rad: [0.4, 0.5], up: [0.02, 0], droop: [0.08, 0.1], wiggle: [0.03, 0.1],
-    leafSize: [0.45, 0.62], leafDensity: 6, leafLevel: 1, variants: 2, whorl: 0.3,
+    tipUp: 0.04, hang: 0.12, bare: 0.12, limbR: 0.7,
+    leafSize: [0.36, 0.52], leafDensity: 7.5, leafLevel: 1, variants: 2, whorl: 0.3,
     summer: [[0.06, 0.15, 0.06], [0.12, 0.22, 0.08]], autumn: [[0.06, 0.15, 0.06], [0.12, 0.22, 0.08]], impostor: false},
 };
 export const SPECIES_NAMES = Object.keys(SPECIES);
@@ -77,31 +81,41 @@ function perpendicular(d, out) {
 
 function rotateAround(v, axis, ang) { return v.applyAxisAngle(axis, ang); }
 
+function ss(a, b, x) { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+
 export function growTree(spec, seed, lod) {
   const rng = new Rng(seed);
   const H = rng.range(spec.height[0], spec.height[1]);
   const R0 = rng.range(spec.trunkR[0], spec.trunkR[1]);
+  // Forest-grown conifers lose their lower limbs; open-grown ones keep them.
+  const bole = spec.boleRange ? rng.range(spec.boleRange[0], spec.boleRange[1]) : spec.bole;
   const branches = [], leaves = [];
   const segLen = lod === 0 ? 0.55 : 1.4;
   const maxLevel = lod === 0 ? spec.levels : Math.min(spec.levels, spec.conifer ? 1 : 1);
   const crownCenter = new V3(0, H * (spec.conifer ? 0.5 : 0.68), 0);
   let crownRadius = H * 0.32;
 
-  const grow = (start, dir, length, radius, level, phase, parentIdx) => {
+  const grow = (start, dir, length, radius, level, phase, parentIdx, vigor = 1) => {
     const segs = Math.max(2, Math.ceil(length / (segLen * (level === 0 ? 1.4 : 1))));
     const pts = [], radii = [];
     const p = start.clone(), d = dir.clone().normalize();
     const wig = spec.wiggle[Math.min(level, spec.wiggle.length - 1)];
     const up = spec.up[Math.min(level, spec.up.length - 1)], droop = spec.droop[Math.min(level, spec.droop.length - 1)];
     const step = length / segs;
+    const limb = spec.conifer && level > 0;
     for (let i = 0; i <= segs; i++) {
       const t = i / segs;
       let r = radius * (1 - t * (level === 0 ? (spec.conifer ? 0.92 : 0.7) : 0.8));
       if (level === 0) r *= 1 + 0.55 * Math.exp(-((p.y + 0.3) / (R0 * 1.4)) * 2.2);
-      pts.push(p.clone()); radii.push(Math.max(r, 0.008));
+      pts.push(p.clone()); radii.push(Math.max(r, limb ? 0.005 : 0.008));
       if (i === segs) break;
       d.x += rng.range(-wig, wig) * 0.6; d.z += rng.range(-wig, wig) * 0.6; d.y += rng.range(-wig, wig) * 0.3;
-      d.y += up - droop * t * (level ? 1 : 0);
+      if (limb) {
+        // Conifer limbs sag from the stem and turn up again at the tip.
+        const k = step / 0.55;
+        d.y += (up - droop * (1 - t) * 1.5 + (spec.tipUp || 0) * t * t * 2.2) * k;
+        if (d.y < 0 && p.y + d.y * step < 0.45) d.y *= 0.1;
+      } else d.y += up - droop * t * (level ? 1 : 0);
       d.normalize();
       p.addScaledVector(d, step);
     }
@@ -117,56 +131,64 @@ export function growTree(spec, seed, lod) {
       if (level === 0 && spec.conifer) {
         // Whorls of near-horizontal branches up the stem.
         const spacing = spec.whorl * (lod === 0 ? 1 : 1.8);
-        const startY = Math.max(spec.bole * H, 0.6);
+        const startY = Math.max(bole * H, 0.6);
         for (let y = startY; y < length * 0.97; y += spacing * rng.range(0.8, 1.2)) {
           const t = y / length, base = at(t);
           const count = lod === 0 ? rng.int(4, 6) : rng.int(3, 4);
-          const env = crownEnvelope(spec.crown, (t - spec.bole) / (1 - spec.bole));
+          const env = crownEnvelope(spec.crown, (t - bole) / (1 - bole));
           for (let k = 0; k < count; k++) {
             const az = (k / count) * Math.PI * 2 + rng.range(0, 1.2) + y * 2.3;
             const incl = (spec.angle[0] + rng.range(-10, 10)) * Math.PI / 180;
             const cd = new V3(Math.cos(az) * Math.sin(incl), Math.cos(incl), Math.sin(az) * Math.sin(incl));
             const L = H * spec.len[0] * env * rng.range(0.8, 1.1);
             if (L < 0.25) continue;
-            grow(base.p, cd, L, Math.max(base.r * spec.rad[0], 0.02), 1, rng.next() * 6.28, index);
+            // Limbs are slender whatever the stem: a few centimetres at the collar.
+            grow(base.p, cd, L, Math.min(base.r * spec.rad[0], 0.01 + 0.0065 * L * (spec.limbR || 1)), 1, rng.next() * 6.28, index);
           }
         }
       } else {
         const count = spec.children[level];
-        const startT = level === 0 ? spec.bole / (spec.trunkTop || 1) : 0.2;
+        const startT = level === 0 ? bole / (spec.trunkTop || 1) : 0.2;
         const perp = new V3();
         let az = rng.range(0, Math.PI * 2);
         for (let k = 0; k < count; k++) {
           const t = startT + (1 - startT) * ((k + rng.range(0.1, 0.9)) / count) * 0.96;
           const base = at(t);
-          az += 2.4 + rng.range(-0.3, 0.3);
+          // Conifer twigs leave their limb sideways, like the teeth of a comb.
+          if (spec.conifer) az = (k % 2 ? 1 : -1) * Math.PI / 2 + rng.range(-0.35, 0.35);
+          else az += 2.4 + rng.range(-0.3, 0.3);
           const incl = (spec.angle[level] + rng.range(-12, 12)) * Math.PI / 180;
           perpendicular(base.d, perp);
           const cd = base.d.clone();
           rotateAround(perp, base.d, az);
           rotateAround(cd, perp, incl);
+          if (spec.conifer && spec.hang) { cd.y -= spec.hang * rng.range(0.4, 1.2); cd.normalize(); }
           let L;
           if (level === 0) {
-            const tc = (t * length / H - spec.bole) / Math.max(0.1, 1 - spec.bole);
+            const tc = (t * length / H - bole) / Math.max(0.1, 1 - bole);
             L = H * spec.len[0] * crownEnvelope(spec.crown, Math.min(1, Math.max(0, tc))) * rng.range(0.82, 1.12);
           } else L = length * spec.len[level] * (1 - 0.45 * t) * rng.range(0.8, 1.15);
           if (L < 0.2) continue;
-          grow(base.p, cd, L, Math.max(base.r * spec.rad[level], 0.01), level + 1, level === 0 ? rng.next() * 6.28 : phase + rng.range(-0.5, 0.5), index);
+          // Shaded inner twigs of conifers are bare.
+          const vig = spec.conifer && level > 0 ? ss(spec.bare * 0.45, spec.bare * 1.1, t) : 1;
+          grow(base.p, cd, L, Math.max(base.r * spec.rad[level], spec.conifer ? 0.006 : 0.01), level + 1, level === 0 ? rng.next() * 6.28 : phase + rng.range(-0.5, 0.5), index, vig);
         }
       }
     }
     // Foliage on outer branches.
     if (spec.leafDensity > 0 && level >= Math.min(spec.leafLevel, maxLevel)) {
       const density = spec.leafDensity * (lod === 0 ? 1 : 0.3);
-      const count = Math.max(1, Math.round(length * density * (level < spec.leafLevel ? 0.5 : 1)));
-      const from = spec.conifer ? 0.12 : 0.3;
+      const from = spec.conifer ? (level === 1 ? spec.bare : 0.1) : 0.3;
+      const count = Math.round(length * (spec.conifer ? (1 - from) / 0.88 : 1) * density * (level < spec.leafLevel ? 0.5 : 1) * vigor + (vigor > 0.3 ? 0.5 : 0));
       for (let k = 0; k < count; k++) {
         const t = from + (1 - from) * (k + rng.next()) / count;
         const f = t * (pts.length - 1), i0 = Math.min(pts.length - 2, Math.floor(f)), u = f - i0;
         const pos = pts[i0].clone().lerp(pts[i0 + 1], u);
         const bd = pts[i0 + 1].clone().sub(pts[i0]).normalize();
+        // Conifer sprays lie along the limb, hang from it in curtains, or (pines) brush outwards.
+        const mode = spec.tuft ? 2 : spec.conifer && rng.chance(spec.hang || 0) ? 1 : 0;
         leaves.push({pos, dir: bd, size: rng.range(spec.leafSize[0], spec.leafSize[1]) * (lod === 0 ? 1 : 1.75),
-          spin: rng.range(0, Math.PI * 2), rnd: rng.next(), phase: phase + rng.range(-0.3, 0.3)});
+          spin: rng.range(0, Math.PI * 2), rnd: rng.next(), phase: phase + rng.range(-0.3, 0.3), mode});
       }
     }
   };
@@ -179,6 +201,31 @@ export function growTree(spec, seed, lod) {
     const trunkLen = H * (spec.conifer ? 1 : spec.trunkTop) * (spec.stems ? rng.range(0.7, 1) : 1);
     const r = spec.stems ? R0 * rng.range(0.7, 1) : R0;
     grow(start, dir, trunkLen, r, 0, rng.next() * 6.28, -1);
+  }
+  // Below the live crown of a tall conifer, the stem keeps thin dead twigs.
+  if (spec.conifer && !spec.shrub && lod === 0) {
+    const trunk = branches[0], top = Math.max(bole * H, 0.6) - 0.15;
+    for (let y = 0.8; y < top; y += rng.range(0.22, 0.45)) {
+      if (spec.tuft && rng.chance(0.65)) continue;
+      const f = y / (trunk.length || H) * (trunk.pts.length - 1), k = Math.min(trunk.pts.length - 2, Math.floor(f)), u = f - k;
+      const at = trunk.pts[k].clone().lerp(trunk.pts[k + 1], u), r = trunk.radii[k] + (trunk.radii[k + 1] - trunk.radii[k]) * u;
+      const n = rng.int(1, 3);
+      for (let j = 0; j < n; j++) {
+        const az = rng.range(0, Math.PI * 2), incl = rng.range(88, 118) * Math.PI / 180;
+        const d = new V3(Math.cos(az) * Math.sin(incl), Math.cos(incl), Math.sin(az) * Math.sin(incl));
+        const L = rng.range(0.25, 1.0) * (spec.tuft ? 0.6 : 1) * Math.min(1, 0.5 + y / 4);
+        const p0 = at.clone().addScaledVector(d, r * 0.9), p1 = p0.clone().addScaledVector(d, L * 0.5), p2 = p0.clone().addScaledVector(d, L);
+        p1.y -= L * 0.04; p2.y -= L * 0.12;
+        const rr = rng.range(0.008, 0.016);
+        branches.push({pts: [p0, p1, p2], radii: [rr, rr * 0.7, 0.005], level: 2, phase: rng.next() * 6.28, length: L, parent: 0});
+        // A dead stub sometimes keeps a side twig or two.
+        if (L > 0.5 && rng.chance(0.6)) {
+          const q = p0.clone().lerp(p1, rng.range(0.6, 1.4)), side = d.clone().applyAxisAngle(new V3(0, 1, 0), rng.chance(0.5) ? 0.9 : -0.9);
+          const q2 = q.clone().addScaledVector(side, L * 0.35); q2.y -= L * 0.05;
+          branches.push({pts: [q, q2], radii: [rr * 0.5, 0.004], level: 3, phase: rng.next() * 6.28, length: L * 0.35, parent: 0});
+        }
+      }
+    }
   }
   // Dead trees: snap the top off.
   if (spec.dead) {
@@ -195,7 +242,7 @@ export function growTree(spec, seed, lod) {
     const c = new V3(); for (const l of leaves) c.add(l.pos); c.multiplyScalar(1 / leaves.length);
     crownCenter.copy(c);
   }
-  return {H, R0, branches, leaves, crownCenter, crownRadius, height: maxY};
+  return {H, R0, branches, leaves, crownCenter, crownRadius, height: maxY, shrub: !!spec.shrub};
 }
 
 // ------------------------------------------------------------------ geometry
@@ -203,7 +250,8 @@ function barkGeometry(tree, lod) {
   const pos = [], nor = [], uv = [], wind = [], idx = [];
   const H = tree.height;
   for (const b of tree.branches) {
-    const sides = lod === 0 ? [10, 6, 4, 3][Math.min(b.level, 3)] : [6, 4, 3, 3][Math.min(b.level, 3)];
+    const sides = lod === 0 ? [16, 7, 4, 3][Math.min(b.level, 3)] : [8, 4, 3, 3][Math.min(b.level, 3)];
+    const lobes = 4 + (Math.floor(b.phase * 10) % 3);
     if (lod === 1 && b.radii[0] < 0.03) continue;
     const pts = b.pts, radii = b.radii;
     const base = pos.length / 3;
@@ -226,7 +274,10 @@ function barkGeometry(tree, lod) {
         const nx = frameN.x * Math.cos(a) + frameB.x * Math.sin(a);
         const ny = frameN.y * Math.cos(a) + frameB.y * Math.sin(a);
         const nz = frameN.z * Math.cos(a) + frameB.z * Math.sin(a);
-        pos.push(pts[i].x + nx * r, pts[i].y + ny * r, pts[i].z + nz * r);
+        // Root buttresses flare the foot of the stem.
+        let rk = r;
+        if (b.level === 0 && !tree.shrub) rk *= 1 + 0.42 * Math.exp(-Math.max(0, pts[i].y + 0.35) / 0.55) * Math.pow(0.5 + 0.5 * Math.cos(a * lobes + b.phase), 2);
+        pos.push(pts[i].x + nx * rk, pts[i].y + ny * rk, pts[i].z + nz * rk);
         nor.push(nx, ny, nz);
         uv.push(k / sides * circ, vAcc / 1.3);
         wind.push(heightW + lateral * 0.5, b.phase, 0, Math.min(1, b.level / 3));
@@ -256,12 +307,27 @@ function leafGeometry(tree, spec, lod) {
   const H = tree.height, cc = tree.crownCenter, cr = tree.crownRadius;
   const side = new V3(), along = new V3(), n = new V3(), bent = new V3(), tmp = new V3();
   for (const l of tree.leaves) {
-    along.copy(l.dir);
-    if (spec.conifer) { along.y *= 0.3; along.normalize(); }
-    else { along.lerp(new V3(0, 1, 0), 0.35).normalize(); }
-    perpendicular(along, side);
-    side.applyAxisAngle(along, l.spin);
-    if (spec.conifer) { side.y *= 0.25; side.normalize(); }
+    if (spec.conifer && l.mode === 1) {
+      // Hanging curtain: rooted on the limb, falling down and a little outwards,
+      // its face turned broadside to the limb.
+      along.set(l.dir.x * 0.4, -1, l.dir.z * 0.4).normalize();
+      side.set(l.dir.x, 0, l.dir.z);
+      if (side.lengthSq() < 1e-4) perpendicular(along, side);
+      side.addScaledVector(along, -side.dot(along)).normalize();
+      side.applyAxisAngle(along, Math.sin(l.spin) * 0.7);
+    } else if (spec.conifer && l.mode === 2) {
+      // Pine brushes reach out and up from the shoot.
+      along.copy(l.dir).lerp(UP, 0.45).normalize();
+      perpendicular(along, side);
+      side.applyAxisAngle(along, l.spin);
+    } else {
+      along.copy(l.dir);
+      if (spec.conifer) { along.y = along.y * 0.3 + 0.12; along.normalize(); }
+      else { along.lerp(UP, 0.35).normalize(); }
+      perpendicular(along, side);
+      side.applyAxisAngle(along, l.spin);
+      if (spec.conifer) { side.y *= 0.25; side.normalize(); }
+    }
     n.crossVectors(side, along).normalize();
     if (n.y < 0) n.negate();
     // Bent normal: mostly outward from the crown centre, slightly up.
@@ -331,7 +397,7 @@ export function createTreeMaterials(species, textures, lod) {
   // Shrubs have only a near level that lasts out to their fade distance.
   if (spec.shrub && lod === 0) fade[2] = LOD.shrubOut[0], fade[3] = LOD.shrubOut[1];
   const uFade = {value: new THREE.Vector4(...fade)};
-  const barkTint = {rough: [1, 0.95, 0.9], smooth: [0.78, 0.78, 0.76], birch: [1, 1, 1], conifer: [0.72, 0.6, 0.52], pine: [1.1, 0.72, 0.5], dead: [0.75, 0.72, 0.68]}[spec.bark];
+  const barkTint = {rough: [1, 0.95, 0.9], smooth: [1, 1, 1], birch: [1, 1, 1], conifer: [0.72, 0.6, 0.52], pine: [1.1, 0.72, 0.5], dead: [0.75, 0.72, 0.68]}[spec.bark];
   const barkMap = spec.bark === 'birch' ? textures.birch : textures.bark;
   const bark = new THREE.MeshStandardMaterial({map: barkMap, normalMap: textures.barkN, roughness: 0.9, metalness: 0,
     normalScale: new THREE.Vector2(spec.bark === 'smooth' || spec.bark === 'birch' ? 0.35 : 1, spec.bark === 'smooth' || spec.bark === 'birch' ? 0.35 : 1)});
@@ -348,7 +414,8 @@ export function createTreeMaterials(species, textures, lod) {
       ['#include <map_fragment>', `#include <map_fragment>
         {
           vec3 t = uBarkTint;
-          if (uSmooth > 0.5) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.33))), 0.75) * 1.15;
+          // Smooth bark (beech, hazel): pale silver-grey with soft mottling.
+          if (uSmooth > 0.5) diffuseColor.rgb = vec3(mix(dot(diffuseColor.rgb, vec3(0.33)), 0.2, 0.55)) * vec3(1.0, 1.0, 0.94) * (1.45 + 0.3 * nwNoise(vec2(vInstPos.x * 3.0 + vLocalY * 0.7, vLocalY * 1.3)));
           if (uPineBark > 0.5) t = mix(vec3(0.62, 0.52, 0.46), vec3(1.25, 0.68, 0.42), smoothstep(5.0, 12.0, vLocalY));
           diffuseColor.rgb *= t * (0.9 + 0.2 * vTree.x);
           // Moss on the upper, damp side of trunks and limbs.
@@ -372,8 +439,8 @@ export function createTreeMaterials(species, textures, lod) {
     };
     patch(leaf, {
       key: 'leaf:' + species + ':' + lod, uniforms: Object.assign({}, common.uniforms, lu), defines: {NW_LEAF: 1},
-      vertexHead: common.vertexHead + 'uniform float uEvergreen; uniform float uMarcescent; varying float vLeafRnd;',
-      fragmentHead: common.fragmentHead + `uniform vec3 uLeafA; uniform vec3 uLeafB; uniform vec3 uAutA; uniform vec3 uAutB; uniform float uEvergreen; uniform float uMarcescent; uniform float uBlossom; varying float vLeafRnd;`,
+      vertexHead: common.vertexHead + 'uniform float uEvergreen; uniform float uMarcescent; varying float vLeafRnd; varying vec3 vLeafW;',
+      fragmentHead: common.fragmentHead + `uniform vec3 uLeafA; uniform vec3 uLeafB; uniform vec3 uAutA; uniform vec3 uAutB; uniform float uEvergreen; uniform float uMarcescent; uniform float uBlossom; varying float vLeafRnd; varying vec3 vLeafW;`,
       vertex: [['#include <begin_vertex>', `#include <begin_vertex>
         vLeafRnd = aWind.w;
         {
@@ -381,11 +448,20 @@ export function createTreeMaterials(species, textures, lod) {
           // except young oaks and beeches that keep dry leaves.
           float keep = (1.0 - uEvergreen) * (uAutumn * aTree.z * 0.45 + uBare * (1.0 - step(aTree.z, uMarcescent) * 0.55));
           if (aWind.w < keep) transformed = vec3(0.0);
-        }` + WIND_VERTEX]],
+        }` + WIND_VERTEX + `
+        vLeafW = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;`]],
       fragment: [
-        ['#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + fadeFragment()],
+        ['#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + fadeFragment() + `
+        // A spray brushing the eye thins away instead of filling the view.
+        if (uBake < 0.5 && nwBayer(gl_FragCoord.yx + 1.0) > smoothstep(0.22, 0.85, length(vLeafW - cameraPosition))) discard;`],
         ['#include <map_fragment>', `
         vec4 tl = texture2D(map, vMapUv);
+        {
+          // Keep needles and leaf tips from dissolving as the atlas shrinks.
+          vec2 mts = vMapUv * vec2(textureSize(map, 0));
+          vec2 mdx = dFdx(mts), mdy = dFdy(mts);
+          tl.a *= 1.0 + 0.2 * max(0.0, 0.5 * log2(max(dot(mdx, mdx), dot(mdy, mdy))));
+        }
         float woody = smoothstep(0.8, 0.9, tl.b);
         vec3 lc = mix(uLeafA, uLeafB, tl.g);
         lc = mix(lc, lc * vec3(1.15, 1.18, 0.75), uSpring * 0.7);
@@ -429,7 +505,10 @@ function depthMaterial(map, key, isLeaf, uFade, lod) {
       vec3 objectNormal = normal;
       ${isLeaf ? 'if (aWind.w < (uAutumn * aTree.z * 0.45 + uBare * (1.0 - step(aTree.z, 0.4) * 0.55)) * 0.999) transformed = vec3(0.0);' : ''}
       ` + WIND_VERTEX]],
-    fragment: [['#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>']],
+    fragment: [['#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>'],
+      ...(isLeaf ? [['#include <map_fragment>', `#include <map_fragment>
+      { vec2 mts = vMapUv * vec2(textureSize(map, 0)); vec2 mdx = dFdx(mts), mdy = dFdy(mts);
+        diffuseColor.a *= 1.0 + 0.2 * max(0.0, 0.5 * log2(max(dot(mdx, mdx), dot(mdy, mdy)))); }`]] : [])],
   });
 }
 
