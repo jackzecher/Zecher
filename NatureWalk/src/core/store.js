@@ -86,6 +86,8 @@ export class Store {
 
   savePreferences() { this.enqueue('preferences', this.prefs); }
 
+  resetJournal() { this.journal = emptyJournal(); this.saveJournal(); }
+
   saveJournal() {
     let text = JSON.stringify(this.journal);
     // Keep the journal small: drop the oldest saved places first.

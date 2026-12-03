@@ -18,6 +18,13 @@ import {Walker} from './game/walker.js';
 import {Store} from './core/store.js';
 import {Soundscape} from './audio/soundscape.js';
 import {UI} from './ui.js';
+import {Birds} from './life/birds.js';
+import {Animals} from './life/animals.js';
+import {Insects} from './life/insects.js';
+import {Discovery} from './life/discovery.js';
+import {CATALOG, CATALOG_BY_ID} from './life/catalog.js';
+import {Particles} from './render/particles.js';
+import {Wander} from './game/wander.js';
 
 const FULL_RADIUS = 5;     // cells with understory, rocks and plants
 const TREE_RADIUS = 20;    // cells with trees (impostors to ~650 m)
@@ -53,6 +60,8 @@ class App {
     this.time = 0;
     this.frameTimes = [];
     this.debug = new URLSearchParams(location.search);
+    this.catalog = CATALOG;
+    this.wandering = false;
   }
 
   async start(options = {}) {
@@ -119,6 +128,12 @@ class App {
       start.x = spot.x; start.z = spot.z;
     }
     if (this.debug.has('pitch')) this.walker.pitch = Number(this.debug.get('pitch'));
+    this.seenThisWalk = new Set();
+    this.birds = new Birds(this);
+    this.animals = new Animals(this);
+    this.insects = new Insects(this);
+    this.discovery = new Discovery(this);
+    this.wander = null; this.wandering = false;
     while (!this.terrain.update(start.x, start.z, 30, false)) { this.ui.loading(true, null, 0.78); await nextFrame(); }
     while (!this.water.update(start.x, start.z, 40)) await nextFrame();
     this.ui.loading(true, null, 0.86);
@@ -201,6 +216,7 @@ class App {
     this.sky = createSky();
     this.scene.add(this.sky);
     this.pipeline = new Pipeline(renderer, this.scene, this.camera, this.sun);
+    this.particles = new Particles(this.scene);
     this.resize();
     window.addEventListener('resize', () => this.resize());
     window.addEventListener('orientationchange', () => setTimeout(() => this.resize(), 250));
@@ -270,6 +286,7 @@ class App {
 
   toggleSit() {
     if (!this.walker) return;
+    if (this.wandering) this.toggleWander(false);
     this.walker.sitTarget = this.walker.sitTarget > 0.5 ? 0 : 1;
     this.ui.toast(this.walker.sitTarget > 0.5 ? 'Sitting quietly' : 'Walking on');
   }
@@ -349,9 +366,15 @@ class App {
     this.time += dt;
     U.uTime.value = this.time;
     this.measure(dt);
-    const look = this.controls.update(dt);
+    let look = this.controls.update(dt);
+    let move = {x: this.controls.move.x, y: this.controls.move.y, running: this.controls.running};
+    if (this.wandering) {
+      // Any touch on the stick takes the walk back.
+      if (Math.hypot(move.x, move.y) > 0.05) this.toggleWander(false);
+      else { const auto = this.wander.update(dt); move = auto.move; look = {dx: look.dx + auto.look.dx, dy: look.dy + auto.look.dy}; }
+    }
     this.walker.snow = U.uSnow.value;
-    this.walker.update(dt, {x: this.controls.move.x, y: this.controls.move.y, running: this.controls.running}, look);
+    this.walker.update(dt, move, look);
     U.uPlayer.value.set(this.walker.x, this.walker.y, this.walker.z);
     this.updateFov();
     // Mist pools in low ground: the fog floor follows the broad landform.
@@ -366,7 +389,9 @@ class App {
     this.water.update(this.walker.x, this.walker.z, 2);
     this.water.setLighting(this.env);
     this.sky.position.copy(this.camera.position);
+    this.updateLife(dt);
     this.adaptEyes(dt);
+    if (this.discovery.flash > 0) this.env.exposure *= 1 + this.discovery.flash;
     this.updateSound(dt);
     this.journalTick(dt);
     this.ui.update(dt);
@@ -390,6 +415,55 @@ class App {
     this.audio.update(dt, {x: w.x, y: w.eyeY, z: w.z, yaw: w.yaw, pitch: w.pitch, env, gust: gustAt(w.x, w.z, this.time),
       forest: q.forest, conifer: q.conifer, mature: q.mature, bare: U.uBare.value, wetness: env.wetness, snowCover: env.snowCover,
       elevation01: elev01, sitting: w.sitTarget > 0.5, pond: this.nearPond});
+  }
+
+  updateLife(dt) {
+    const w = this.walker;
+    this.birds.update(dt);
+    this.animals.update(dt);
+    this.insects.update(dt);
+    const q = this.lifeSample || (this.lifeSample = {});
+    this.world.sample(w.x, w.z, q);
+    // Woodland edges are where fireflies gather.
+    const edge = 1 - Math.abs(q.forest - 0.45) * 2;
+    this.particles.update(dt, this.camera, this.env, {ground: w.ground, forest: q.forest, conifer: q.conifer, edge: Math.max(0, edge)});
+    if (this.particles.fireflyLevel > 0.25) this.sighted('fireflies');
+    this.discovery.update(dt);
+  }
+
+  // Something seen. Logged once per walk; a caption for a first sighting,
+  // and for rare things every time.
+  sighted(id, pos, heard = false) {
+    if (!this.seenThisWalk || this.seenThisWalk.has(id)) return;
+    const entry = CATALOG_BY_ID[id];
+    if (!entry) return;
+    this.seenThisWalk.add(id);
+    const r = this.remember(id);
+    const rare = entry.tier === 'rare' || entry.tier === 'legendary';
+    if (!r.first && !rare) return;
+    // On the first walks everything is new: keep the captions to a trickle.
+    if (r.first && entry.tier === 'common' && this.ui.captions.length >= 2) return;
+    const note = r.first ? (heard ? `first heard · walk ${this.walkNumber}` : null) : `${heard ? 'heard' : 'seen'} on ${r.count} walks`;
+    this.ui.caption({name: entry.name, tier: entry.tier, first: r.first && !heard, walk: this.walkNumber, note});
+  }
+
+  heard(id) { this.sighted(id, null, true); }
+
+  toggleWander(on = !this.wandering) {
+    this.wandering = on;
+    if (on) {
+      this.wander = new Wander(this);
+      if (this.walker.sitTarget > 0.5) this.walker.sitTarget = 0;
+    }
+    this.ui.toast(on ? 'Wandering. Touch the path to walk again.' : 'Walking on your own');
+  }
+
+  resetJournal() {
+    this.store.resetJournal();
+    this.seenThisWalk = new Set();
+    this.startJournalWalk({x: this.walker.x, z: this.walker.z});
+    this.ui.toast('Journal cleared');
+    if (this.ui.fillJournal) this.ui.fillJournal();
   }
 
   // A random perch in a tree some distance from the walker (for voices).
@@ -486,6 +560,7 @@ class App {
     await nextFrame();
     this.terrain.dispose(); this.grass.dispose();
     this.water.dispose();
+    for (const k of ['birds', 'animals', 'insects', 'discovery']) if (this[k]) { this[k].dispose(); this[k] = null; }
     this.lastRefresh = null; this.cellCentre = null;
     await this.start(options);
   }

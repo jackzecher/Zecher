@@ -206,8 +206,8 @@ export class Soundscape {
     if (!this.ctx || !this.ready) return;
     const t = this.ctx.currentTime;
     this.master.gain.setTargetAtTime(p.sound ? 1 : 0, t, 0.4);
-    this.natureLevel = Math.pow(p.natureVolume / 100, 1.6) * 2.4;
-    this.bedLevel = Math.pow(p.bedVolume / 100, 1.6) * 2.0;
+    this.natureLevel = Math.pow(p.natureVolume / 100, 1.6) * 3.2;
+    this.bedLevel = Math.pow(p.bedVolume / 100, 1.2) * 2.2;
     if (p.audioChoice !== this.bedId) this.loadBed(p.audioChoice);
   }
 
@@ -631,5 +631,141 @@ export class Soundscape {
       hg.gain.setValueAtTime(a, tk); hg.gain.setTargetAtTime(0, tk + 0.002, 0.006);
       src.connect(hg).connect(res); src.start(tk, Math.random() * 3); src.stop(tk + 0.05);
     }
+  }
+
+  // ------------------------------------------------------------- creatures
+  live() { return this.ctx && this.ready && this.ctx.state === 'running'; }
+
+  // Mallard: a run of descending quacks.
+  quack(x, y, z, dist) {
+    if (!this.live()) return;
+    const ctx = this.ctx, t0 = ctx.currentTime + 0.02;
+    const out = this.voiceAt(x, y, z, dist, {wet: 0.3});
+    const n = this.rng.int(3, 6);
+    for (let k = 0; k < n; k++) {
+      const t = t0 + k * this.rng.range(0.2, 0.28), dur = 0.13 + 0.03 * (k === 0);
+      const o = ctx.createOscillator(); o.type = 'sawtooth';
+      o.frequency.setValueAtTime(this.rng.range(270, 320) * (1 - k * 0.03), t); o.frequency.linearRampToValueAtTime(210, t + dur);
+      const f = this.filter('bandpass', 1100, 3), f2 = this.filter('bandpass', 2300, 5), g = this.gain(0);
+      o.connect(f).connect(g); o.connect(f2).connect(g); g.connect(out);
+      const a = 0.32 * (1 - k * 0.12);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 0.015); g.gain.setTargetAtTime(0, t + dur * 0.6, 0.03);
+      o.start(t); o.stop(t + dur + 0.15);
+    }
+  }
+
+  // Buzzard: a long, falling, plaintive mew from high above.
+  mew(x, y, z, dist) {
+    if (!this.live()) return;
+    const ctx = this.ctx, t = ctx.currentTime + 0.02;
+    const out = this.voiceAt(x, y, z, dist, {wet: 0.55});
+    for (const [o0, amp] of [[0, 1], [1.6, 0.7]]) {
+      if (o0 && this.rng.chance(0.4)) continue;
+      const o = ctx.createOscillator(), h = ctx.createOscillator(), g = this.gain(0), hg = this.gain(0.25);
+      const ts = t + o0, dur = this.rng.range(0.9, 1.25);
+      o.frequency.setValueAtTime(2700, ts); o.frequency.exponentialRampToValueAtTime(1500, ts + dur);
+      h.frequency.setValueAtTime(5400, ts); h.frequency.exponentialRampToValueAtTime(3000, ts + dur);
+      o.connect(g); h.connect(hg).connect(g); g.connect(out);
+      g.gain.setValueAtTime(0, ts); g.gain.linearRampToValueAtTime(0.09 * amp, ts + 0.12); g.gain.setTargetAtTime(0, ts + dur * 0.7, dur * 0.15);
+      o.start(ts); h.start(ts); o.stop(ts + dur + 0.3); h.stop(ts + dur + 0.3);
+    }
+  }
+
+  // Carrion crow: two or three harsh caws.
+  caw(x, y, z, dist) {
+    if (!this.live()) return;
+    const ctx = this.ctx, t0 = ctx.currentTime + 0.02;
+    const out = this.voiceAt(x, y, z, dist, {wet: 0.5});
+    const n = this.rng.int(2, 4), base = this.rng.range(560, 680);
+    for (let k = 0; k < n; k++) {
+      const t = t0 + k * this.rng.range(0.55, 0.75), dur = this.rng.range(0.28, 0.38);
+      const o = ctx.createOscillator(); o.type = 'sawtooth';
+      o.frequency.setValueAtTime(base * 1.08, t); o.frequency.linearRampToValueAtTime(base * 0.9, t + dur);
+      const nz = ctx.createBufferSource(); nz.buffer = this.noise;
+      const nf = this.filter('bandpass', 1400, 1.5), ng = this.gain(0.5);
+      const f = this.filter('bandpass', 1250, 2.2), f2 = this.filter('peaking', 2600, 2), g = this.gain(0);
+      f2.gain.value = 8;
+      o.connect(f).connect(f2).connect(g); nz.connect(nf).connect(ng).connect(g); g.connect(out);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2, t + 0.03); g.gain.setTargetAtTime(0, t + dur * 0.75, 0.04);
+      o.start(t); o.stop(t + dur + 0.2); nz.start(t, Math.random() * 3); nz.stop(t + dur + 0.2);
+    }
+  }
+
+  // Grey heron: one rough, deep "fraank" as it lifts off.
+  croak(x, y, z, dist) {
+    if (!this.live()) return;
+    const ctx = this.ctx, t = ctx.currentTime + 0.05;
+    const out = this.voiceAt(x, y, z, dist, {wet: 0.45});
+    const o = ctx.createOscillator(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(240, t); o.frequency.linearRampToValueAtTime(170, t + 0.45);
+    const am = ctx.createOscillator(), amg = this.gain(0.5); am.frequency.value = 38; am.connect(amg);
+    const f = this.filter('bandpass', 800, 1.6), g = this.gain(0), mod = this.gain(0.5);
+    amg.connect(mod.gain);
+    o.connect(f).connect(mod).connect(g).connect(out);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.4, t + 0.04); g.gain.setTargetAtTime(0, t + 0.35, 0.06);
+    o.start(t); am.start(t); o.stop(t + 0.7); am.stop(t + 0.7);
+  }
+
+  // Roe deer: a gruff single bark of alarm.
+  bark(x, y, z, dist) {
+    if (!this.live()) return;
+    const ctx = this.ctx, t0 = ctx.currentTime + 0.05;
+    const out = this.voiceAt(x, y, z, dist, {wet: 0.6});
+    for (let k = 0; k < this.rng.int(1, 3); k++) {
+      const t = t0 + k * this.rng.range(1.2, 2.4);
+      const nz = ctx.createBufferSource(); nz.buffer = this.noise;
+      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(190, t + 0.2);
+      const f = this.filter('bandpass', 900, 1.2), g = this.gain(0), ng = this.gain(0.7);
+      nz.connect(ng).connect(f); o.connect(f); f.connect(g).connect(out);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.35, t + 0.015); g.gain.setTargetAtTime(0, t + 0.08, 0.05);
+      o.start(t); o.stop(t + 0.4); nz.start(t, Math.random() * 3); nz.stop(t + 0.4);
+    }
+  }
+
+  // Something bounding away through undergrowth.
+  rustleAway(x, y, z, dist, heavy = 0.5) {
+    if (!this.live()) return;
+    const ctx = this.ctx, t0 = ctx.currentTime;
+    const out = this.voiceAt(x, y, z, dist, {hrtf: true, wet: 0.25});
+    const src = ctx.createBufferSource(); src.buffer = this.noise;
+    const f = this.filter('bandpass', 1800 - heavy * 900, 0.9), g = this.gain(0);
+    src.connect(f).connect(g).connect(out);
+    const n = 6 + Math.round(heavy * 6);
+    for (let k = 0; k < n; k++) {
+      const t = t0 + k * (0.2 + heavy * 0.12) + Math.random() * 0.05, a = (0.25 + heavy * 0.2) * (1 - k / n);
+      g.gain.setValueAtTime(a, t); g.gain.setTargetAtTime(0, t + 0.03, 0.04);
+    }
+    src.start(t0, Math.random() * 3); src.stop(t0 + n * 0.4 + 0.3);
+  }
+
+  // A fish rising, or a duck landing: a small wet plop.
+  plop(x, y, z, dist, size = 0.5) {
+    if (!this.live()) return;
+    const ctx = this.ctx, t = ctx.currentTime + 0.01;
+    const out = this.voiceAt(x, y, z, dist, {hrtf: false, wet: 0.35});
+    const o = ctx.createOscillator(), g = this.gain(0);
+    o.frequency.setValueAtTime(900 - size * 400, t); o.frequency.exponentialRampToValueAtTime(1800 - size * 600, t + 0.06);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.18 * (0.5 + size), t + 0.004); g.gain.setTargetAtTime(0, t + 0.02, 0.025);
+    o.connect(g).connect(out); o.start(t); o.stop(t + 0.2);
+    const nz = ctx.createBufferSource(); nz.buffer = this.noise;
+    const nf = this.filter('highpass', 2500, 0.7), ng = this.gain(0);
+    ng.gain.setValueAtTime(0.12 * size, t); ng.gain.setTargetAtTime(0, t + 0.02, 0.06);
+    nz.connect(nf).connect(ng).connect(out); nz.start(t, Math.random() * 3); nz.stop(t + 0.4);
+  }
+
+  // Distant thunder: a low rumble that rolls around the hills.
+  thunder(dist) {
+    if (!this.live()) return;
+    const ctx = this.ctx, t = ctx.currentTime + dist / 340;
+    const src = ctx.createBufferSource(); src.buffer = this.noise;
+    const f = this.filter('lowpass', 140 + 600 * Math.exp(-dist / 900), 0.8), g = this.gain(0);
+    src.connect(f).connect(g).connect(this.nature);
+    const send = this.gain(0.6); g.connect(send).connect(this.reverb);
+    const dur = this.rng.range(3.5, 7), amp = 0.9 * Math.exp(-dist / 3000);
+    g.gain.setValueAtTime(0, t);
+    let tt = t;
+    for (let k = 0; k < 6; k++) { tt += this.rng.range(0.15, dur / 5); g.gain.setTargetAtTime(amp * this.rng.range(0.3, 1) * (1 - k / 7), tt, 0.15); }
+    g.gain.setTargetAtTime(0, tt + 0.3, dur / 5);
+    src.loop = true; src.start(t, Math.random() * 3); src.stop(tt + dur);
   }
 }

@@ -139,7 +139,7 @@ export class Walker {
 
   surfaceAt(q) {
     if (q.water !== undefined) return 'water';
-    if (q.snowCover > 0.3) return 'snow';
+    if (this.snow > 0.3) return 'snow';
     if (q.waterEdge < 1.2) return 'mud';
     const n = this.world.normalAt(this.x, this.z, 0.8);
     if (q.rock > 0.6 || n[1] < 0.75) return 'rock';
