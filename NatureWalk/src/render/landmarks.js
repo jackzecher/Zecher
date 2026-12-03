@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import {Rng, clamp, smoothstep} from '../core/random.js';
 import {Noise2D} from '../core/noise.js';
-import {patch} from './shared.js';
+import {patch, GLSL_SURFACE_RELIEF} from './shared.js';
 
 const V3 = THREE.Vector3;
 const UP = new V3(0, 1, 0);
@@ -133,7 +133,8 @@ function giantLogGeometry(d) {
   thetas.sort((a, b) => a - b);
   thetas.push(thetas[0] + Math.PI * 2);
   const ring = thetas.length;
-  const uWrap = Math.max(4, Math.round(Math.PI * 2 * d.r0 / 0.6));
+  // Bark texture at the trees' density, about one repeat per metre each way.
+  const uWrap = Math.max(3, Math.round(Math.PI * 2 * d.r0)), vPerM = uWrap / (Math.PI * 2 * d.r0);
   const ts = [];
   for (let t = 0; t < 1.6; t += 0.12) ts.push(t);
   for (let t = 1.6; t < Lb; t += 0.24) ts.push(t);
@@ -145,7 +146,7 @@ function giantLogGeometry(d) {
       const r = radius(t, a);
       const p = axis(t).addScaledVector(dirAt(a), r);
       const sp = splitAt(t, a);
-      B.vert(p, a / (Math.PI * 2) * uWrap, t / 1.1, [bareAt(t, a) * (1 - sp), sp, 0, 0], ground(p));
+      B.vert(p, a / (Math.PI * 2) * uWrap, t * vPerM, [bareAt(t, a) * (1 - sp), sp, 0, 0], ground(p));
     }
     seams.push([B.count - ring, B.count - 1]);
   }
@@ -169,14 +170,14 @@ function giantLogGeometry(d) {
       const a = thetas[k];
       const t = Lb + (rho === 1 ? rim(a) : height(rho, a));
       const p = axis(t).addScaledVector(dirAt(a), radius(Lb, a) * rf * (1 + (rho < 1 ? 0.05 * pn(a, 5, rho * 7) : 0)));
-      B.vert(p, a / (Math.PI * 2) * uWrap, t / 1.1, rho === 1 ? [bareAt(Lb, a), 0, 0, 0] : [0, 1, 0, 0], ground(p));
+      B.vert(p, a / (Math.PI * 2) * uWrap, t * vPerM, rho === 1 ? [bareAt(Lb, a), 0, 0, 0] : [0, 1, 0, 0], ground(p));
     }
     seams.push([start, start + ring - 1]);
     for (let k = 0; k < ring - 1; k++) B.quad(prev + k, prev + k + 1, start + k, start + k + 1);
     prev = start;
   }
   {
-    const tip = axis(Lb + height(0, 0)), c = B.vert(tip, 0, (Lb + height(0, 0)) / 1.1, [0, 1, 0, 0], ground(tip));
+    const tip = axis(Lb + height(0, 0)), c = B.vert(tip, 0, (Lb + height(0, 0)) * vPerM, [0, 1, 0, 0], ground(tip));
     for (let k = 0; k < ring - 1; k++) B.tri(prev + k, prev + k + 1, c);
   }
   // The root plate, torn up when the tree went over: a broad, rough disc of
@@ -317,7 +318,8 @@ function logMaterial(t) {
   const m = new THREE.MeshStandardMaterial({map: t.bark, normalMap: t.barkN, roughness: 0.92, metalness: 0});
   return patch(m, {key: 'landmark-log', uniforms: {tBarkH: {value: t.barkHeight || t.bark}, tMoss: {value: t.moss}, uMoss: {value: 0.8}, uFade: {value: new THREE.Vector2(FADE[0], FADE[1])}},
     vertexHead: 'attribute vec4 aMat; attribute float aGround; varying vec4 vMat; varying float vGround; varying vec3 vWPos; varying vec3 vWNorm;',
-    fragmentHead: `uniform sampler2D tBarkH; uniform sampler2D tMoss; uniform float uMoss; uniform vec2 uFade; varying vec4 vMat; varying float vGround; varying vec3 vWPos; varying vec3 vWNorm; float nwBarkW; float nwGrainH;
+    fragmentHead: `uniform sampler2D tBarkH; uniform sampler2D tMoss; uniform float uMoss; uniform vec2 uFade; varying vec4 vMat; varying float vGround; varying vec3 vWPos; varying vec3 vWNorm; float nwBarkW; float nwGrainH; vec2 nwBarkUV; vec2 nwBarkUV2; float nwBarkMix; vec2 nwBarkDx; vec2 nwBarkDy;
+      ${GLSL_SURFACE_RELIEF}
       vec3 nwBump(vec3 p, vec3 n, float h) {
         vec3 sx = dFdx(p), sy = dFdy(p), r1 = cross(sy, n), r2 = cross(n, sx);
         float det = dot(sx, r1);
@@ -330,23 +332,41 @@ function logMaterial(t) {
       ['#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
         if (nwBayer(gl_FragCoord.xy) >= 1.0 - smoothstep(uFade.x, uFade.y, length(vWPos - cameraPosition))) discard;`],
       ['#include <map_fragment>', `
-        vec3 barkC = texture2D(map, vMapUv).rgb * vec3(0.82, 0.77, 0.72);
-        float bh = texture2D(tBarkH, vMapUv).r;
-        barkC *= 0.62 + 0.62 * bh;
+        // Bark as on the trees: relief-mapped up close and blended between two
+        // scales so the long trunk does not show the texture repeating.
+        nwBarkDx = dFdx(vMapUv); nwBarkDy = dFdy(vMapUv);
+        nwBarkUV = vMapUv;
+        {
+          float nearBark = (1.0 - smoothstep(5.5, 9.0, length(vViewPosition))) * (1.0 - uBake);
+          mat3 frame = getTangentFrame(-vViewPosition, normalize(vNormal), vMapUv);
+          vec3 eye = normalize(transpose(frame) * vViewPosition);
+          nwBarkUV = nwReliefUv(tBarkH, vMapUv, nwBarkDx, nwBarkDy, eye, vec2(0.059, 0.036) * nearBark * max(0.0, 1.0 - vMat.x - vMat.y));
+        }
+        nwBarkUV2 = nwBarkUV * vec2(1.0, 0.84) + vec2(0.37, 0.53);
+        nwBarkMix = smoothstep(0.26, 0.74, nwNoise(vWPos.xz * 0.9 + vWPos.y * 0.6));
+        vec3 barkC = mix(textureGrad(map, nwBarkUV, nwBarkDx, nwBarkDy).rgb,
+          textureGrad(map, nwBarkUV2, nwBarkDx * vec2(1.0, 0.84), nwBarkDy * vec2(1.0, 0.84)).rgb, nwBarkMix) * vec3(0.82, 0.77, 0.72);
+        float bh = textureGrad(tBarkH, nwBarkUV, nwBarkDx, nwBarkDy).r;
+        barkC *= 0.7 + 0.5 * bh;
+        // The procedural wood was tuned for 0.6 m round and 1.1 m along per unit of uv.
+        vec2 wuv = vMapUv * vec2(1.667, 0.909);
         // Weathered heartwood where the bark has gone: silver-grey, grained along the trunk.
         // uv.x wraps the trunk about every 0.6 m; uv.y runs along it in 1.1 m steps.
-        float grain = nwNoise(vec2(vMapUv.x * 7.0, vMapUv.y * 0.45)) * 0.55 + nwNoise(vec2(vMapUv.x * 23.0, vMapUv.y * 1.3)) * 0.45;
-        float checks = smoothstep(0.8, 0.9, nwNoise(vec2(vMapUv.x * 13.0, vMapUv.y * 0.35)));
+        float grain = nwNoise(vec2(wuv.x * 7.0, wuv.y * 0.45)) * 0.55 + nwNoise(vec2(wuv.x * 23.0, wuv.y * 1.3)) * 0.45;
+        float checks = smoothstep(0.8, 0.9, nwNoise(vec2(wuv.x * 13.0, wuv.y * 0.35)));
         nwGrainH = vMat.x * (0.004 * grain - 0.012 * checks);
         vec3 bareC = mix(vec3(0.11, 0.1, 0.088), vec3(0.23, 0.21, 0.18), grain);
         bareC *= 1.0 - 0.6 * checks;
         // Torn wood: fibres along the trunk with dark splits between them.
-        float fibre = nwNoise(vec2(vMapUv.x * 19.0, vMapUv.y * 0.9)) * 0.6 + nwNoise(vec2(vMapUv.x * 47.0, vMapUv.y * 2.3)) * 0.4;
-        float split = smoothstep(0.72, 0.86, nwNoise(vec2(vMapUv.x * 31.0, vMapUv.y * 0.6)));
+        float fibre = nwNoise(vec2(wuv.x * 19.0, wuv.y * 0.9)) * 0.6 + nwNoise(vec2(wuv.x * 47.0, wuv.y * 2.3)) * 0.4;
+        float split = smoothstep(0.72, 0.86, nwNoise(vec2(wuv.x * 31.0, wuv.y * 0.6)));
         vec3 woodC = mix(mix(vec3(0.075, 0.05, 0.03), vec3(0.19, 0.135, 0.08), fibre), bareC, 0.3) * (1.0 - 0.65 * split);
         nwGrainH += vMat.y * (0.003 * fibre - 0.008 * split);
-        float fb = fract(length(vMapUv - vec2(0.0, 0.5)) * 6.0 + nwNoise(vWPos.xz * 30.0) * 0.3);
-        vec3 fungusC = mix(vec3(0.16, 0.095, 0.045), vec3(0.45, 0.38, 0.26), smoothstep(0.3, 0.7, fb)) * mix(1.0, 1.25, step(0.9, vMapUv.x));
+        // Bracket fungus: brown growth zones darkening toward the log, pale at the growing rim.
+        float fr = vMapUv.x;
+        float zone = 0.5 + 0.5 * sin(fr * 20.0 + nwNoise(vWPos.xz * 8.0 + vWPos.y * 5.0) * 3.0);
+        vec3 fungusC = mix(vec3(0.07, 0.045, 0.028), vec3(0.17, 0.12, 0.075), zone * 0.55 + 0.25 * fr);
+        fungusC = mix(fungusC, vec3(0.3, 0.27, 0.22), smoothstep(0.82, 0.97, fr));
         // Torn soil: dark humus and paler subsoil in clods, laced with root hairs,
         // with a few small stones and damp hollows. Noise is triplanar so the
         // upright face of the root plate is not smeared, and only soil pays for it.
@@ -384,7 +404,8 @@ function logMaterial(t) {
         nwBarkW *= 1.0 - moss;`],
       ['#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.92, 0.55, uWet);'],
       ['#include <normal_fragment_maps>', `
-        vec3 mapN = texture2D(normalMap, vNormalMapUv).xyz * 2.0 - 1.0;
+        vec3 mapN = mix(textureGrad(normalMap, nwBarkUV, nwBarkDx, nwBarkDy).xyz,
+          textureGrad(normalMap, nwBarkUV2, nwBarkDx * vec2(1.0, 0.84), nwBarkDy * vec2(1.0, 0.84)).xyz, nwBarkMix) * 2.0 - 1.0;
         mapN.xy *= normalScale * nwBarkW;
         normal = normalize(tbn * mapN);
         // Checks and grain in the weathered wood, as a derivative bump.

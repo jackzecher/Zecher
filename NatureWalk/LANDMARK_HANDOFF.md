@@ -35,7 +35,7 @@ All five landmarks are now built from real mesh geometry. Each site is planned o
 The bulk of the work is in two places: a new renderer and the landmark placement in `scatter.js`. The edits to existing shared files are deliberately small so they merge easily alongside the Codex branch.
 
 - **`src/render/landmarks.js` (new).**
-  - Builds the giant log mesh with its own bark, wood, soil and fungus shading. It reuses `bark_color`, `bark_normal`, `bark_height` and `moss_color`.
+  - Builds the giant log mesh with its own bark, wood, soil and fungus shading. It reuses `bark_color`, `bark_normal`, `bark_height` and `moss_color`. The bark matches the trees' texture density (about one repeat per metre), uses the same relief mapping (`nwReliefUv`) within 9 m and the same two-scale blend against repetition.
   - Builds the stone meshes with the prop system's scanned rock material (`props.rockMat`).
   - Meshes are built in a queue of about 6 ms per frame, so cells stream in without hitching.
 - **`src/world/scatter.js`.** Site plans, placement, colliders, grass cover, journal points and the `claimed()` keep-out test, which stops trees, shrubs, rocks, logs and plants growing through a landmark. The old tor, standing-stones and wall blocks and the field's rock boost are removed.
