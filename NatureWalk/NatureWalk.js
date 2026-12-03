@@ -122,7 +122,7 @@ async function readJson(files, path) {
 
 function safeJson(value) {
   // Escape characters that could close the script element or break a line.
-  return JSON.stringify(value === undefined ? null : value).replace(/</g, "\\u003c").replace(/ /g, "\\u2028").replace(/ /g, "\\u2029");
+  return JSON.stringify(value === undefined ? null : value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 }
 
 async function report(view, kind, error) {
