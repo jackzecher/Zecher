@@ -2,7 +2,7 @@
 // light pass through the sun's shadow map (light shafts through the canopy
 // and mist), and a final composite with filmic tone mapping.
 import * as THREE from 'three';
-import {ShadowCache} from './shadow-cache.js';
+import {ShadowCache, SHADOW_FADE} from './shadow-cache.js';
 
 const FULLSCREEN = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
@@ -12,16 +12,22 @@ precision highp float;
 varying vec2 vUv;
 uniform sampler2D tDepth; uniform sampler2D tShadow;
 uniform mat4 inverseProjection; uniform mat4 cameraWorld; uniform mat4 sunMatrix;
+// The sun's map can hold two windows; see shadow-cache.js.
+uniform mat4 shadowFade; uniform vec3 shadowRows;
 uniform vec3 lightDir; uniform vec3 lightColor; uniform vec3 ambientColor; uniform vec3 eye;
 uniform float density; uniform float scatter; uniform float time; uniform float mistBase; uniform float mist;
 uniform int stepCount; uniform float maxDistance;
 vec3 unproject(vec2 uv, float z){ vec4 v = inverseProjection * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); return (cameraWorld * vec4(v.xyz / v.w, 1.0)).xyz; }
-float lit(vec3 p){
-  vec4 v = sunMatrix * vec4(p, 1.0); vec3 s = v.xyz / v.w;
+float sunWindow(vec3 s, float row){
   if (s.z <= 0.0 || s.z >= 1.0 || s.x <= 0.0 || s.x >= 1.0 || s.y <= 0.0 || s.y >= 1.0) return 1.0;
-  float d = unpackRGBAToDepth(texture2D(tShadow, s.xy));
+  float d = unpackRGBAToDepth(texture2D(tShadow, vec2(s.x, (s.y * shadowRows.x + row) / shadowRows.y)));
   float edge = min(min(s.x, s.y), min(1.0 - s.x, 1.0 - s.y));
   return mix(1.0, step(s.z - 0.0004, d), smoothstep(0.0, 0.08, edge));
+}
+float lit(vec3 p){
+  vec4 v = sunMatrix * vec4(p, 1.0); vec3 s = v.xyz / v.w;
+  float now = sunWindow(s, 0.0), fade = shadowFade[0][3];
+  return fade > 0.0 ? mix(now, sunWindow((shadowFade * vec4(s, 1.0)).xyz, shadowRows.z), fade) : now;
 }
 void main(){
   float depth = texture2D(tDepth, vUv).r;
@@ -146,6 +152,7 @@ export class Pipeline {
     this.volumeMaterial = new THREE.ShaderMaterial({vertexShader: FULLSCREEN, fragmentShader: VOLUME, depthTest: false, depthWrite: false, uniforms: {
       tDepth: {value: this.target.depthTexture}, tShadow: {value: null}, inverseProjection: {value: camera.projectionMatrixInverse},
       cameraWorld: {value: camera.matrixWorld}, sunMatrix: {value: light.shadow.matrix}, lightDir: {value: new THREE.Vector3()},
+      shadowFade: {value: SHADOW_FADE}, shadowRows: {value: this.shadows.rows},
       lightColor: {value: new THREE.Color()}, ambientColor: {value: new THREE.Color()}, eye: {value: camera.position},
       density: {value: 0.005}, scatter: {value: 1.5}, time: {value: 0}, mistBase: {value: 0}, mist: {value: 0},
       stepCount: {value: 40}, maxDistance: {value: 70},
