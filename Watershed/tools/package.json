@@ -1,0 +1,13 @@
+{
+  "name": "watershed-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Development build and test tools. The delivered runtime/index.html needs no installation.",
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
