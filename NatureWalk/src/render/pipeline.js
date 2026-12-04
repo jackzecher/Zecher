@@ -118,7 +118,7 @@ export class Pipeline {
     this.batchLists = [];
     this.viewProjection = new THREE.Matrix4();
     this.viewFrustum = new THREE.Frustum();
-    this.shadows = new ShadowCache(renderer, light, (mode, frustum) => this.prepareShadow(mode, frustum), () => this.hideShadowBatches());
+    this.shadows = new ShadowCache(renderer, light, (mode, frustum, part) => this.prepareShadow(mode, frustum, part), () => this.hideShadowBatches());
     const gl = renderer.getContext();
     this.hdr = !compatibility && (!!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float'));
     const type = this.hdr ? THREE.HalfFloatType : THREE.UnsignedByteType;
@@ -173,10 +173,10 @@ export class Pipeline {
     for (const batches of this.batchLists) for (const batch of batches) batch.prepare(this.viewFrustum, 'view');
   }
 
-  prepareShadow(mode, frustum) {
+  prepareShadow(mode, frustum, part) {
     for (const batches of this.batchLists) for (const batch of batches) {
       if (batch.castShadow && (mode === 'all' || (mode === 'moving') === !!batch.customDepthMaterial)) {
-        batch.prepare(frustum, 'shadow');
+        batch.prepare(frustum, 'shadow', part);
       } else batch.hideShadow();
     }
   }

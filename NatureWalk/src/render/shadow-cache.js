@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import {setRegionFrustum} from './frustum-region.js';
 
 const BORDER_METRES = 8;
 // The light camera's depth range has well over 100 m of slack either side,
@@ -8,9 +7,10 @@ const MAX_DEPTH_SHIFT = 8;
 // Casters and the ground they shade lie within this depth of the walker, so
 // the sun's movement is measured there, not at the ends of the depth range.
 const REACH_METRES = 100;
-// A replacement map is drawn a slice per frame. Walking, the moving sun and
-// changing casters never redraw the whole map in one frame.
-const SLICES = 8;
+// A replacement map is drawn over several frames, a share of the casters at
+// a time, and depth-tested together. Walking, the moving sun and changing
+// casters never redraw the whole map in one frame.
+const PARTS = 8;
 // A replacement starts at half the walking and depth limits and at the
 // usual sun-angle limit. While it is drawn, the current map may run on to
 // this many times that angle before it is redrawn at once.
@@ -18,6 +18,7 @@ const ROTATION_SLACK = 3;
 const ORIGIN = new THREE.Vector3();
 const staticCaster = object => object.userData.staticShadow === true;
 const movingCaster = object => object.userData.staticShadow !== true;
+const keep = () => {};
 
 // One cached map and the light frame it was drawn in.
 class Layer {
@@ -30,7 +31,6 @@ class Layer {
     this.anchor = new THREE.Vector3();
     this.distance = 0;
     this.signature = '';
-    this.rows = 0;
   }
 
   aim(direction, distance, up, signature) {
@@ -62,7 +62,7 @@ export class ShadowCache {
     this.valid = false;
     this.live = new Layer();
     this.next = new Layer();
-    this.slice = -1;
+    this.part = {index: -1, count: PARTS};
     this.again = false;
     this.currentBasis = new THREE.Matrix4();
     this.currentDirection = new THREE.Vector3();
@@ -71,17 +71,13 @@ export class ShadowCache {
     this.centre = new THREE.Vector3();
     this.frame = new THREE.Vector3();
     this.dirty = [];
-    this.region = new THREE.Vector4();
-    this.regionFrustum = new THREE.Frustum();
-    this.regionTransform = new THREE.Matrix4();
-    this.viewProjection = new THREE.Matrix4();
     this.localBounds = new THREE.Box3();
     this.rotationDelta = new THREE.Matrix4();
     this.corner = new THREE.Vector3();
     this.rotated = new THREE.Vector3();
     this.lead = new THREE.Vector3();
     this.staticPasses = 0;
-    this.slicePasses = 0;
+    this.partPasses = 0;
     this.swaps = 0;
     this.movingPasses = 0;
     this.cacheHits = 0;
@@ -89,7 +85,7 @@ export class ShadowCache {
     this.markDirty = box => { if (this.valid) this.dirty.push(box); };
   }
 
-  invalidate() { this.valid = false; this.dirty.length = 0; this.slice = -1; this.again = false; }
+  invalidate() { this.valid = false; this.dirty.length = 0; this.part.index = -1; this.again = false; }
 
   // The light target in a layer's frame, in texels across and metres deep.
   locate(layer, texelX, texelY) {
@@ -108,17 +104,11 @@ export class ShadowCache {
     light.updateMatrixWorld();
   }
 
-  draw(native, lights, scene, camera, mode, options, map = null, region = null) {
+  draw(native, lights, scene, camera, mode, options, part = null) {
     const shadowMap = this.renderer.shadowMap;
     const shadow = this.light.shadow;
     shadow.updateMatrices(this.light);
-    let frustum = lights.length === 1 ? shadow.getFrustum() : null;
-    if (region) {
-      const view = shadow.camera;
-      this.viewProjection.multiplyMatrices(view.projectionMatrix, view.matrixWorldInverse);
-      frustum = setRegionFrustum(this.regionFrustum, this.viewProjection, map, region, this.regionTransform);
-    }
-    this.prepareBatches(mode, frustum);
+    this.prepareBatches(mode, lights.length === 1 ? shadow.getFrustum() : null, part);
     try {
       native.call(shadowMap, lights, scene, camera, options);
     } finally {
@@ -139,22 +129,20 @@ export class ShadowCache {
     return most;
   }
 
-  // The texel rectangle of a layer's map that a world box covers, if any.
-  cover(layer, box, bounds, padX, padY, texelX, texelY) {
+  // Whether a world box falls on a layer's map.
+  covers(layer, box, bounds, padX, padY, texelX, texelY) {
     const {width, height} = layer.map;
     const x0 = layer.anchor.x + bounds.left / texelX - padX;
     const y0 = layer.anchor.y + bounds.bottom / texelY - padY;
     const z0 = layer.anchor.z + layer.distance - bounds.far, z1 = layer.anchor.z + layer.distance - bounds.near;
     const {min, max} = this.localBounds.copy(box).applyMatrix4(layer.inverse);
-    if (max.z < z0 || min.z > z1) return null;
-    const x = Math.max(0, Math.floor(min.x / texelX - x0) - 2);
-    const y = Math.max(0, Math.floor(min.y / texelY - y0) - 2);
-    const right = Math.min(width, Math.ceil(max.x / texelX - x0) + 2);
-    const top = Math.min(height, Math.ceil(max.y / texelY - y0) + 2);
-    return x < right && y < top ? this.region.set(x, y, right - x, top - y) : null;
+    if (max.z < z0 || min.z > z1) return false;
+    return Math.floor(min.x / texelX - x0) - 2 < width && Math.ceil(max.x / texelX - x0) + 2 > 0 &&
+      Math.floor(min.y / texelY - y0) - 2 < height && Math.ceil(max.y / texelY - y0) + 2 > 0;
   }
 
-  drawStatic(native, lights, scene, camera, layer, bounds, padX, padY, texelX, texelY, region) {
+  // Draw a layer's casters, or one part of them over what earlier parts drew.
+  drawStatic(native, lights, scene, camera, layer, bounds, padX, padY, texelX, texelY, part) {
     const shadow = this.light.shadow, view = shadow.camera;
     const {left, right, bottom, top, width, height} = bounds;
     const target = shadow.map;
@@ -164,15 +152,16 @@ export class ShadowCache {
     view.left = left - padX * texelX; view.right = right + padX * texelX;
     view.bottom = bottom - padY * texelY; view.top = top + padY * texelY;
     view.updateProjectionMatrix();
-    if (region) atlas.scissor.copy(region);
-    atlas.scissorTest = !!region;
-    const include = region ? object => staticCaster(object) &&
-      (!object.frustumCulled || this.regionFrustum.intersectsObject(object)) : staticCaster;
+    const options = {include: staticCaster};
+    if (part) {
+      // Batched models split by instance, other meshes whole.
+      options.include = object => staticCaster(object) && (object.userData.batched || object.id % part.count === part.index);
+      if (part.index > 0) options.initialize = keep;
+    }
     try {
       this.place(layer, layer.anchor.x, layer.anchor.y, layer.anchor.z, texelX, texelY);
-      this.draw(native, lights, scene, camera, 'static', {include}, atlas, region);
+      this.draw(native, lights, scene, camera, 'static', options, part);
     } finally {
-      atlas.scissorTest = false;
       shadow.map = target;
       shadow.mapSize.set(width, height);
       view.left = left; view.right = right; view.bottom = bottom; view.top = top;
@@ -239,34 +228,27 @@ export class ShadowCache {
         this.drawStatic(native, lights, scene, camera, live, bounds, padX, padY, texelX, texelY, null);
         this.staticPasses++;
         this.valid = true;
-        this.slice = -1;
+        this.part.index = -1;
         this.again = false;
         this.dirty.length = 0;
       } else {
         // A change the current map shows starts a replacement. One that
-        // lands on slices already drawn needs another after it.
+        // comes after a replacement has started drawing needs another.
+        const part = this.part;
         let touched = false;
         for (const box of this.dirty) {
-          if (this.slice < 0) {
-            if (this.cover(live, box, bounds, padX, padY, texelX, texelY)) { touched = true; break; }
-          } else if (!this.again) {
-            const rect = this.cover(next, box, bounds, padX, padY, texelX, texelY);
-            if (rect && rect.y < next.rows) this.again = true;
-          }
+          if (part.index < 0) touched ||= this.covers(live, box, bounds, padX, padY, texelX, texelY);
+          else if (part.index > 0) this.again ||= this.covers(next, box, bounds, padX, padY, texelX, texelY);
         }
         this.dirty.length = 0;
-        if (this.slice < 0 && (touched || this.again || now.move > 0.5 || now.turn > 1)) {
+        if (part.index < 0 && (touched || this.again || now.move > 0.5 || now.turn > 1)) {
           this.begin(now, distance, view.up, signature, texelX, texelY, padX, padY, width2, height2);
         }
-        if (this.slice >= 0) {
-          const k = this.slice, rows = next.map.height;
-          const y = Math.floor(k * rows / SLICES), y1 = Math.floor((k + 1) * rows / SLICES);
-          this.drawStatic(native, lights, scene, camera, next, bounds, padX, padY, texelX, texelY,
-            this.region.set(0, y, next.map.width, y1 - y));
-          this.slicePasses++;
-          next.rows = y1;
-          if (++this.slice === SLICES) {
-            this.slice = -1;
+        if (part.index >= 0) {
+          this.drawStatic(native, lights, scene, camera, next, bounds, padX, padY, texelX, texelY, part);
+          this.partPasses++;
+          if (++part.index === PARTS) {
+            part.index = -1;
             const ready = strain(next);
             if (ready.move <= 1 && ready.turn <= ROTATION_SLACK) {
               this.live = next; this.next = live;
@@ -310,8 +292,7 @@ export class ShadowCache {
     this.lead.x = Math.round(this.lead.x); this.lead.y = Math.round(this.lead.y);
     next.anchor.copy(this.locate(next, texelX, texelY)).add(this.lead);
     next.fit(width, height);
-    next.rows = 0;
-    this.slice = 0;
+    this.part.index = 0;
     this.again = false;
   }
 

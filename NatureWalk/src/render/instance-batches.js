@@ -34,6 +34,8 @@ function holds(list, from, i) {
   return false;
 }
 
+let batches = 0;
+
 // Tiles keep their own bounds. After culling, the surviving instances share
 // one draw per model and material group in each render pass.
 export class InstanceBatches {
@@ -56,6 +58,9 @@ export class InstanceBatches {
     this.edgePlanes = [];
     this.shadowTiles = new Map();
     this.corner = new THREE.Vector3();
+    // Where this model's instances start when a pass is split into parts,
+    // so models with few instances do not all land in the same part.
+    this.stagger = batches++;
     if (!geometry.boundingSphere) geometry.computeBoundingSphere();
     if (!geometry.boundingBox) geometry.computeBoundingBox();
     this.localCentre = geometry.boundingBox.getCenter(new THREE.Vector3());
@@ -206,6 +211,7 @@ export class InstanceBatches {
       mesh.receiveShadow = this.receiveShadow;
       mesh.customDepthMaterial = this.customDepthMaterial;
       mesh.userData.staticShadow = !this.customDepthMaterial;
+      mesh.userData.batched = true;
       mesh.frustumCulled = false;
       mesh.boundingSphere = new THREE.Sphere();
       drawable = this.drawables[pass] = {mesh, revision: -1, ranges: []};
@@ -214,14 +220,18 @@ export class InstanceBatches {
     return drawable;
   }
 
-  prepare(frustum, pass) {
+  // With a part, only every part.count-th instance is drawn, the rest in
+  // the other parts of the same pass.
+  prepare(frustum, pass, part = null) {
     if (this.warming) { this.warm(pass); return; }
     const selected = this.selection;
     selected.length = 0;
     const planes = this.edgePlanes;
-    let count = 0;
+    let count = 0, first = this.stagger;
     for (let i = 0; i < this.used; i++) {
       const tile = this.chunks[i];
+      const base = first;
+      first += tile.count;
       planes.length = 0;
       if (frustum) {
         if (!frustum.intersectsSphere(tile.bounds)) continue;
@@ -229,7 +239,7 @@ export class InstanceBatches {
           if (plane.distanceToPoint(tile.bounds.center) < tile.bounds.radius) planes.push(plane);
         }
       }
-      if (planes.length === 0) {
+      if (planes.length === 0 && !part) {
         selected.push(i, 0, tile.count);
         count += tile.count;
         continue;
@@ -237,7 +247,8 @@ export class InstanceBatches {
       // Merge consecutive visible instances so the upload is still a bulk copy.
       let start = -1;
       for (let j = 0; j < tile.count; j++) {
-        if (intersectsInstance(tile.matrices, j * 16, this.localCentre, this.localHalf, planes, tile.padding + 0.01)) {
+        if ((!part || (base + j) % part.count === part.index) && (planes.length === 0 ||
+            intersectsInstance(tile.matrices, j * 16, this.localCentre, this.localHalf, planes, tile.padding + 0.01))) {
           if (start < 0) start = j;
         } else if (start >= 0) {
           selected.push(i, start, j - start);
