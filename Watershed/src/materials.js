@@ -12,13 +12,19 @@
 // plane meets the drawn ground.
 import * as THREE from 'three';
 import {SKY_GLSL, shared} from './sky.js';
-import {range, MORPH_START, TOP} from './world.js';
+import {range, MORPH_START, TOP, QUADS, chunkSize} from './world.js';
 
 const MORPH_GLSL = /* glsl */`
 uniform vec2 uMorph;
+uniform float uSpacing;
 float morphFactor(vec3 wp) {
   float d = distance(wp.xz, cameraPosition.xz);
   return clamp((d - uMorph.x) / (uMorph.y - uMorph.x), 0.0, 1.0);
+}
+// Slide odd grid vertices onto their even neighbour as k goes to 1.
+vec2 morphXZ(vec2 xz, float k) {
+  vec2 odd = mod(floor(xz / uSpacing + 0.5), 2.0);
+  return xz - odd * uSpacing * k;
 }`;
 
 const GROUND_VERT = /* glsl */`
@@ -27,14 +33,19 @@ attribute float aMorph;
 attribute vec4 aNrm;
 attribute float aWater;
 attribute vec4 aShade;
-varying vec3 vWorld;
-varying vec3 vNormal;
-varying float vWater;
-varying vec4 vShade;
+centroid varying vec3 vWorld;
+centroid varying vec3 vNormal;
+centroid varying float vWater;
+centroid varying vec4 vShade;
 void main() {
-  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vec4 wp = vec4(position, 1.0);
   float k = morphFactor(wp.xyz);
+  wp.xz = morphXZ(wp.xz, k);
   wp.y = mix(position.y, aMorph, k);
+  if (aWater < -1000.0) {
+    float d = distance(wp.xz, cameraPosition.xz);
+    wp.y -= 0.03 + d * d * 6e-7;
+  }
   vec2 n2 = mix(aNrm.xy, aNrm.zw, k);
   vNormal = normalize(vec3(n2.x, sqrt(max(0.0, 1.0 - dot(n2, n2))), n2.y));
   vWorld = wp.xyz;
@@ -48,10 +59,10 @@ precision highp sampler2DArray;
 ${SKY_GLSL}
 uniform sampler2DArray uColor;
 uniform sampler2DArray uNormal;
-varying vec3 vWorld;
-varying vec3 vNormal;
-varying float vWater;
-varying vec4 vShade;
+centroid varying vec3 vWorld;
+centroid varying vec3 vNormal;
+centroid varying float vWater;
+centroid varying vec4 vShade;
 
 // Layers: 0 grass, 1 mud, 2 rock, 3 sand, 4 shore.
 vec4 colorAt(vec2 uv, float layer) { return texture(uColor, vec3(uv, layer)); }
@@ -104,11 +115,14 @@ void main() {
     vec4 g1 = colorAt(uvTop / 2.6, 0.0), g2 = colorAt(uvTop / 9.7 + 0.37, 0.0);
     vec4 gn = normalAt(uvTop / 2.6, 0.0);
     vec3 gcol = mix(g1.rgb, g2.rgb, 0.45);
-    gcol = mix(vec3(dot(gcol, vec3(0.3, 0.55, 0.15))), gcol, 0.72);
+    // Real turf is darker and less saturated than a lawn photo.
+    gcol = mix(vec3(dot(gcol, vec3(0.3, 0.55, 0.15))), gcol, 0.6) * 0.78;
     // Drier and yellower on high, exposed ground; lusher low down.
     float dry = smoothstep(0.3, 0.85, n3 * 0.8 + vnoise(vWorld.xz / 61.0) * 0.4 + (vWorld.y - 60.0) / 300.0 - 0.1);
     float lush = smoothstep(0.55, 0.9, vnoise(vWorld.xz / 43.0 + 11.0)) * (1.0 - dry);
-    gcol *= mix(vec3(0.9, 1.0, 0.82), vec3(1.22, 1.06, 0.66), dry) * mix(1.0, 0.78, lush) * (0.82 + 0.36 * n1);
+    float hue = vnoise(vWorld.xz / 23.0 - 5.0);
+    gcol *= mix(vec3(0.9, 1.0, 0.82), vec3(1.25, 1.05, 0.62), dry) * mix(vec3(1.0), vec3(0.78, 0.86, 0.8), lush)
+          * mix(vec3(1.02, 1.0, 0.92), vec3(0.92, 1.0, 1.04), hue) * (0.78 + 0.4 * n1);
     float hw = wGrass + gn.b * 0.55, e = max(hw - (best - 0.28), 0.0);
     if (hw > best) best = hw;
     albedo += gcol * e; bump += (gn.rg * 2.0 - 1.0) * e; total += e;
@@ -133,6 +147,9 @@ void main() {
   // Wet ground just above the waterline.
   float damp = max(smoothstep(0.55, 0.95, vShade.z) * (1.0 - smoothstep(0.1, 0.5, above)), (1.0 - smoothstep(0.0, 0.25, above)) * seaSide * 0.6);
   albedo *= 1.0 - 0.38 * damp;
+  // Anything under water is wet through: darker and a little richer.
+  float soaked = smoothstep(0.0, 0.04, -above);
+  albedo = mix(albedo, albedo * albedo * 1.6, soaked * 0.5) * (1.0 - 0.25 * soaked);
 
   float sun = vShade.x, ao = vShade.y;
   float ndl = max(dot(n, uSun), 0.0);
@@ -147,9 +164,9 @@ void main() {
   if (above < 0.0) {
     float depth = -above;
     float path = depth / max(V.y, 0.12) + depth / max(uSun.y, 0.2);
-    vec3 sigma = mix(vec3(0.42, 0.13, 0.085), vec3(0.34, 0.12, 0.13), lakeK) * mix(1.0, 0.7, streamK);
+    vec3 sigma = mix(mix(vec3(0.42, 0.13, 0.085), vec3(0.34, 0.12, 0.13), lakeK), vec3(0.9, 0.42, 0.5), streamK);
     vec3 trans = exp(-sigma * path);
-    vec3 scatter = mix(vec3(0.020, 0.060, 0.075), vec3(0.030, 0.055, 0.040), lakeK) * (uSunColor.g * 0.35 + 0.25);
+    vec3 scatter = mix(mix(vec3(0.020, 0.060, 0.075), vec3(0.030, 0.055, 0.040), lakeK), vec3(0.035, 0.05, 0.03), streamK) * (uSunColor.g * 0.35 + 0.25);
     // Caustics: bright, slowly crawling light on shallow beds.
     vec2 cp = vWorld.xz * 0.9;
     float ca = vnoise(cp + uTime * 0.35) + vnoise(cp * 1.7 - uTime * 0.27);
@@ -167,12 +184,13 @@ const WATER_VERT = /* glsl */`
 ${MORPH_GLSL}
 attribute vec2 aTerrain;
 attribute vec4 aFlow;
-varying vec3 vWorld;
+centroid varying vec3 vWorld;
 varying float vDepth;
 varying vec4 vFlow;
 void main() {
-  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vec4 wp = vec4(position, 1.0);
   float k = morphFactor(wp.xyz);
+  wp.xz = morphXZ(wp.xz, k);
   vDepth = position.y - mix(aTerrain.x, aTerrain.y, k);
   vWorld = wp.xyz;
   vFlow = aFlow;
@@ -182,7 +200,7 @@ void main() {
 const WATER_FRAG = /* glsl */`
 ${SKY_GLSL}
 uniform sampler2D uRipples;
-varying vec3 vWorld;
+centroid varying vec3 vWorld;
 varying float vDepth;
 varying vec4 vFlow;
 
@@ -251,13 +269,16 @@ void main() {
 export function makeMaterials(ground, ripples) {
   const terrain = [], water = [];
   for (let level = 0; level <= TOP; level++) {
-    const morph = {value: new THREE.Vector2(MORPH_START * range(level), range(level))};
+    // The blend completes 2% inside the range, so rounding can never leave a
+    // boundary vertex part-way and open a hairline gap.
+    const morph = {value: new THREE.Vector2(MORPH_START * range(level), 0.98 * range(level))};
+    const spacing = {value: chunkSize(level) / QUADS};
     terrain.push(new THREE.ShaderMaterial({
-      uniforms: {...shared, uMorph: morph, uColor: {value: ground.color}, uNormal: {value: ground.normal}},
+      uniforms: {...shared, uMorph: morph, uSpacing: spacing, uColor: {value: ground.color}, uNormal: {value: ground.normal}},
       vertexShader: GROUND_VERT, fragmentShader: GROUND_FRAG,
     }));
     water.push(new THREE.ShaderMaterial({
-      uniforms: {...shared, uMorph: morph, uRipples: {value: ripples}},
+      uniforms: {...shared, uMorph: morph, uSpacing: spacing, uRipples: {value: ripples}},
       vertexShader: WATER_VERT, fragmentShader: WATER_FRAG,
       transparent: true, depthWrite: false,
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,

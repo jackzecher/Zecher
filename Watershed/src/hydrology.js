@@ -181,7 +181,11 @@ export function buildTile(tx, tz) {
   // each channel is traced downhill until it meets water or another channel.
   const isLakeCell = i => lake[i] > -1e3 && lake[i] > h[i];
   const chan = new Uint8Array(COUNT);
-  for (let i = 0; i < COUNT; i++) if (acc[i] > STREAM_START && h[i] > 0 && !isLakeCell(i)) chan[i] = 1;
+  // Hollows: filled ground deeper than a lake needs to be. A stream ends where
+  // it runs into one and a new one starts at its lip, rather than cutting
+  // a trench through the rim.
+  const hollow = i => F[i] - h[i] > LAKE_DEPTH;
+  for (let i = 0; i < COUNT; i++) if (acc[i] > STREAM_START && h[i] > 0 && !isLakeCell(i) && !hollow(i)) chan[i] = 1;
   const hasDonor = new Uint8Array(COUNT);
   for (let i = 0; i < COUNT; i++) if (chan[i] && to[i] >= 0) hasDonor[to[i]] = 1;
   const visited = new Int32Array(COUNT).fill(-1);
@@ -195,6 +199,7 @@ export function buildTile(tx, tz) {
       if (visited[c] >= 0) { end = 'join'; pts.push(c); break; }
       if (h[c] <= 0) { end = 'sea'; pts.push(c); break; }
       if (isLakeCell(c)) { end = 'lake'; pts.push(c); break; }
+      if (hollow(c)) { end = 'hollow'; break; }
       visited[c] = lines.length; pts.push(c);
       const r = to[c];
       if (r < 0) break;

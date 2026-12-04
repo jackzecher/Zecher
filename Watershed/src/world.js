@@ -12,7 +12,7 @@ export const chunkSize = level => BASE * (1 << level);
 export const range = level => 3 * chunkSize(level);
 export const MORPH_START = 0.76;   // must leave room for a chunk diagonal (see chunks.js)
 
-export const CARVE_LEVEL = 3;               // streams carved and drawn up to 8 m cells
+export const CARVE_LEVEL = 3;               // stream water drawn up to 8 m cells
 export const LAKE_LEVEL = 5;                // lakes drawn on chunks up to 1 km
 
 // The sun: low enough in the afternoon for hills to cast long shadows.

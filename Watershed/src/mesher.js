@@ -122,7 +122,9 @@ export function buildChunk(level, ix, iz) {
   const size = chunkSize(level), s = size / QUADS, x0 = ix * size, z0 = iz * size;
   const tx = Math.floor(x0 / TILE), tz = Math.floor(z0 / TILE);
   const t = level <= LAKE_LEVEL ? tileFor(tx, tz) : null;
-  const carving = t && level <= CARVE_LEVEL;
+  // Channels are cut at every level that has water data, so detail levels
+  // agree where they meet; stream water itself is only drawn close up.
+  const carving = !!t, streams = level <= CARVE_LEVEL;
 
   // Heights on a grid padded by two cells for normals and coarse normals.
   const H = new Float64Array(P * P), slope = new Float32Array(P * P);
@@ -140,8 +142,8 @@ export function buildChunk(level, ix, iz) {
         carve(t, x, z, h, 2 * s + 1);
         h = C.h;
         if (inside) {
-          bank[v] = C.bank;
-          if (C.w > -1e3) { W[v] = C.w; FX[v] = C.fx; FZ[v] = C.fz; kind[v] = 2; }
+          bank[v] = streams ? C.bank : 0;
+          if (streams && C.w > -1e3) { W[v] = C.w; FX[v] = C.fx; FZ[v] = C.fz; kind[v] = 2; }
         }
       }
       H[j * P + i] = h;
@@ -160,46 +162,37 @@ export function buildChunk(level, ix, iz) {
   }
 
   // Vertex attributes for the ground, plus a skirt hanging from the border.
-  const skirt = 4 * QUADS, V = N * N + skirt;
+  const skirt = 4 * QUADS, V = N * N + 2 * skirt;
   const pos = new Float32Array(V * 3), morph = new Float32Array(V), nrm = new Int8Array(V * 4);
   const water = new Float32Array(V), shade = new Uint8Array(V * 4);
   const at = (i, j) => H[(j + 2) * P + i + 2];
-  const coarse = (i, j) => {
-    const oi = i & 1, oj = j & 1;
-    if (!oi && !oj) return at(i, j);
-    if (oi && !oj) return 0.5 * (at(i - 1, j) + at(i + 1, j));
-    if (!oi && oj) return 0.5 * (at(i, j - 1) + at(i, j + 1));
-    return 0.5 * (at(i - 1, j - 1) + at(i + 1, j + 1));
-  };
+  // The coarser level, as seen from this vertex: odd vertices slide onto
+  // the even vertex below them (the shader moves them there with distance),
+  // so a fully blended chunk is exactly the next level's mesh, corner for
+  // corner, with no T-junctions along its edges.
+  const coarse = (i, j) => at(i - (i & 1), j - (j & 1));
   const normal = (i, j, r) => {
     const nx = -(at(i + r, j) - at(i - r, j)) / (2 * r * s), nz = -(at(i, j + r) - at(i, j - r)) / (2 * r * s);
     const l = Math.hypot(nx, 1, nz);
     return [nx / l, nz / l];
   };
   const fine = [], coarseN = [];
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) fine.push(normal(i, j, 1));
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    const even = (a, b) => normal(a, b, 2);
-    const oi = i & 1, oj = j & 1;
-    let n;
-    if (!oi && !oj) n = even(i, j);
-    else {
-      const [a, b] = oi && !oj ? [even(i - 1, j), even(i + 1, j)] : !oi && oj ? [even(i, j - 1), even(i, j + 1)] : [even(i - 1, j - 1), even(i + 1, j + 1)];
-      n = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    }
-    coarseN.push(n);
+    fine.push(normal(i, j, 1));
+    coarseN.push(normal(i - (i & 1), j - (j & 1), 2));
   }
   const q8 = v => Math.max(-127, Math.min(127, Math.round(v * 127)));
   const write = (v, i, j, drop) => {
-    const g = j * N + i, h = at(i, j);
+    // drop < 0 marks a ground vertex; drop >= 0 a skirt vertex that far down.
+    const g = j * N + i, h = at(i, j) - Math.max(0, drop), hc = coarse(i, j) - Math.max(0, drop);
     // World coordinates, so a vertex shared by two chunks is bit-identical in
     // both and their edges rasterise without hairline gaps.
-    pos[v * 3] = x0 + i * s; pos[v * 3 + 1] = h - drop; pos[v * 3 + 2] = z0 + j * s;
-    morph[v] = coarse(i, j) - drop;
+    pos[v * 3] = x0 + i * s; pos[v * 3 + 1] = h; pos[v * 3 + 2] = z0 + j * s;
+    morph[v] = hc;
     nrm[v * 4] = q8(fine[g][0]); nrm[v * 4 + 1] = q8(fine[g][1]); nrm[v * 4 + 2] = q8(coarseN[g][0]); nrm[v * 4 + 3] = q8(coarseN[g][1]);
-    water[v] = drop ? -1e4 : W[g];
+    water[v] = drop >= 0 ? -1e4 : W[g];
   };
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) write(j * N + i, i, j, 0);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) write(j * N + i, i, j, -1);
 
   // Light: sunlight by horizon search, and a broad hollow-darkening term.
   const sun = new Float32Array(N * N);
@@ -225,9 +218,11 @@ export function buildChunk(level, ix, iz) {
   for (let j = 0; j < QUADS; j++) border.push([QUADS, j]);
   for (let i = QUADS; i > 0; i--) border.push([i, QUADS]);
   for (let j = QUADS; j > 0; j--) border.push([0, j]);
+  // Skirt: a top row (pushed just under the surface by the shader, so it
+  // never competes with the ground for the same pixels) and a bottom row.
   const drop = 2 * s + 1;
-  for (const [i, j] of border) {
-    write(v, i, j, drop);
+  for (const d of [0, drop]) for (const [i, j] of border) {
+    write(v, i, j, d);
     const g = j * N + i;
     shade.set(shade.subarray(g * 4, g * 4 + 4), v * 4);
     v++;
@@ -278,7 +273,7 @@ export function chunkIndex() {
   const base = N * N, R = ring.length;
   for (let k = 0; k < R; k++) {
     const [ia, ja] = ring[k], [ib, jb] = ring[(k + 1) % R];
-    const a = ja * N + ia, b = jb * N + ib, sa = base + k, sb = base + (k + 1) % R;
+    const a = base + k, b = base + (k + 1) % R, sa = base + R + k, sb = base + R + (k + 1) % R;
     quarters[q((ia + ib) / 2, (ja + jb) / 2)].push(a, b, sb, a, sb, sa);
   }
   return {index: new Uint16Array(quarters.flat()), quarter: quarters[0].length};

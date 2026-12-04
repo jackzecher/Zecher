@@ -13,7 +13,7 @@ const logs = [];
 page.on('console', m => logs.push(m.type() + ': ' + m.text()));
 page.on('pageerror', e => logs.push('pageerror: ' + e.message));
 const t0 = Date.now();
-await page.goto('file://' + path.join(root, 'runtime/index.html') + (query ? '?' + query : ''));
+await page.goto('file://' + (process.env.HTML || path.join(root, 'runtime/index.html')) + (query ? '?' + query : ''));
 await page.waitForFunction(() => window.__ws && window.__ws.ready, null, {timeout: 240000, polling: 500}).catch(e => logs.push('wait: ' + e.message));
 await page.waitForFunction(() => window.__ws.chunks.missing === 0, null, {timeout: +(process.env.WAIT || 90000), polling: 500}).catch(() => logs.push('still missing chunks'));
 await page.waitForTimeout(1500);
