@@ -1,4 +1,4 @@
-// Meshes for the ground flowers and reeds. Each stalk, leaf and bloom has
+// Meshes for the ground flowers. Each stalk, leaf and bloom has
 // its own silhouette so it can be viewed from above or from the side.
 import * as THREE from 'three';
 import {Rng} from '../core/random.js';
@@ -135,20 +135,6 @@ export function flowerGeometry(kind) {
         tube(mesh, at(0.49 + 0.50 * k / bells), axis, r * 3.0, [r * 0.22, r * 0.61, r * 0.72, r], base, tip, 7);
       }
     }
-  }
-  return mesh.finish();
-}
-
-export function reedGeometry() {
-  const mesh = meshWriter(), rng = new Rng(7212);
-  const spike = new THREE.Color('#54462a');
-  for (let i = 0; i < 9; i++) {
-    const angle = i * 2.39996;
-    const at = stalk(mesh, rng.range(-0.15, 0.15), rng.range(-0.15, 0.15), rng.range(0.40, 1.09), rng.range(0.025, 0.13), angle, 0.0033);
-    leaf(mesh, at(0.30), angle + 0.6, rng.range(0.13, 0.29), 0.010, 0.94, 0.62);
-    leaf(mesh, at(0.52), angle - 1.4, rng.range(0.13, 0.26), 0.012, 0.72, 0.62);
-    if (i % 3 !== 0) tube(mesh, at(1), new THREE.Vector3(Math.cos(angle) * 0.17, 0.98, Math.sin(angle) * 0.17),
-      rng.range(0.10, 0.15), [0.003, 0.007, 0.005, 0.0004], STEM, spike, 6);
   }
   return mesh.finish();
 }
@@ -510,38 +496,6 @@ export function fungusGeometry(kind) {
     });
     if (kind === 2) tube(mesh, new THREE.Vector3(x + height * lean * 0.68, height * 0.68, z),
       new THREE.Vector3(0, 1, 0), 0.006 * size, [stalkWidth * 1.62, stalkWidth * 1.06], gills, stipe, 14);
-  }
-  return mesh.finish();
-}
-
-export function lilyPadGeometry(variant, blossom = false, distant = false) {
-  const mesh = meshWriter(), rng = new Rng(3921 + variant * 613);
-  const lo = new THREE.Color('#344f26'), hi = new THREE.Color('#627742'), rib = new THREE.Color('#84925b');
-  const turn = rng.range(-0.28, 0.21), radius = rng.range(0.18, 0.258);
-  const notch = rng.range(0.17, 0.42);
-  mesh.surface(distant ? 4 : 9, distant ? 23 : 50, (r, u) => {
-    const angle = notch + u * (TAU - 2 * notch);
-    const waviness = Math.sin(angle * 3 + turn) * 0.08 + Math.sin(angle * 11 - turn) * 0.027;
-    const reach = radius * r * (1 + waviness);
-    const angleFold = (1 - Math.cos(angle - turn * 3)) * 0.015;
-    const lip = (angleFold + 0.009 * Math.sin(angle * 7)) * r ** 4;
-    const edge = Math.max(0.0, 1 - r * 1.02);
-    const vein = Math.pow(1 - Math.abs(Math.sin(angle * 10.65 + r * 0.41)), 9) * Math.sin(r * Math.PI);
-    const leaf = lo.clone().lerp(hi, 0.45 + 0.25 * Math.cos(angle * 2 + r * 5))
-      .lerp(rib, Math.min(0.40, 0.26 * vein + edge * 0.24));
-    return {x: Math.cos(angle) * reach, y: lip - 0.007 * Math.sin(r * Math.PI) + vein * 0.0019,
-      z: Math.sin(angle) * reach * (0.86 + variant * 0.027), color: leaf};
-  });
-  if (blossom) {
-    const at = new THREE.Vector3(-radius * 0.52, 0.061, radius * 0.41);
-    tube(mesh, new THREE.Vector3(at.x, -0.035, at.z), new THREE.Vector3(0, 1, 0), 0.10,
-      [0.0084, 0.0065], lo, hi, 8);
-    for (const [i, rad] of [0.084, 0.062, 0.041].entries()) {
-      openBloom(mesh, at.clone().setY(at.y + i * 0.009),
-        {count: 8 - i, radius: rad, width: rad * 0.235, cup: 0.016 + i * 0.005,
-          color: i === 0 ? '#e7d9d8' : '#fff1d9', base: '#ddc3a1', centre: '#bc8f3d'},
-        i * 0.36, 1, rng);
-    }
   }
   return mesh.finish();
 }

@@ -7,11 +7,11 @@ import {GLSL_SURFACE_RELIEF, patch} from './shared.js';
 import {scanGeometry} from './tree-scan.js';
 import {InstanceBatches} from './instance-batches.js';
 import {FLOWER, PLANT} from '../world/scatter.js';
-import {brackenGeometry, fernCanopyGeometry, flowerGeometry, fungusGeometry, ivyGeometry, ivyVineGeometry, IVY_SEGMENT_LENGTH, lilyPadGeometry,
-  reedGeometry, woodlandGrassGeometry, woodSedgeGeometry, woodSorrelGeometry} from './plant-geometry.js';
+import {brackenGeometry, fernCanopyGeometry, flowerGeometry, fungusGeometry, ivyGeometry, ivyVineGeometry, IVY_SEGMENT_LENGTH,
+  woodlandGrassGeometry, woodSedgeGeometry, woodSorrelGeometry} from './plant-geometry.js';
 
 const V3 = THREE.Vector3;
-export const RANGES = {rock: [150, 175], log: [120, 140], plant: [48, 60], reed: [70, 85], lily: [80, 95], flower: [40, 50], mushroom: [30, 38]};
+export const RANGES = {rock: [150, 175], log: [120, 140], plant: [48, 60], flower: [40, 50], mushroom: [30, 38]};
 
 const FADE_OUT = `if (uBake < 0.5) {
   float d = length(vInstPos - cameraPosition);
@@ -369,8 +369,6 @@ export class PropSystem {
       near: this.pool(brackenGeometry(variant), brackenMaterial, 24, {shadow: false}),
       far: this.pool(brackenGeometry(variant, false), brackenMaterial, 48, {shadow: false}),
     }));
-    this.plants[PLANT.reed] = this.pool(reedGeometry(),
-      plantMat(null, 'reed', RANGES.reed, `diffuseColor.rgb *= mix(1.0, 0.72, uBare * 0.65);`), 128, {shadow: false});
     this.plants[PLANT.ivy] = this.pool(ivyGeometry(),
       plantMat(null, 'ivy', RANGES.plant, `diffuseColor.rgb *= (0.84 + 0.30 * vProp.x) * (1.0 - 0.23 * uWet);`), 16, {shadow: false});
     this.plants[PLANT.vine] = this.pool(ivyVineGeometry(),
@@ -404,19 +402,6 @@ export class PropSystem {
           diffuseColor.rgb *= (0.83 + 0.21 * vProp.x + stripe * 0.13) * (1.0 - 0.19 * uWet);`],
         ['#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor -= uWet * 0.34;']]});
     this.mushrooms = [0, 1, 2].map(kind => this.pool(fungusGeometry(kind), mushMat, 32, {shadow: true}));
-    const lilyMat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.49, side: THREE.DoubleSide});
-    patch(lilyMat, {key: 'lily-pad', uniforms: fadeU(RANGES.lily), vertexHead, fragmentHead,
-      vertex: [['#include <begin_vertex>', baseVertex + '\n transformed.y += sin(uTime * 0.95 + aProp.w * 9.0) * 0.005;']],
-      fragment: [['#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + FADE_OUT],
-        ['#include <color_fragment>', `#include <color_fragment>
-          float spots = nwNoise(vLocal.xz * 59.0 + vProp.x * 5.3);
-          float age = smoothstep(0.76, 0.96, spots + length(vLocal.xz) * 0.6 + uAutumn * 0.40);
-          float leaf = 1.0 - smoothstep(0.025, 0.068, vLocal.y);
-          diffuseColor.rgb *= (0.88 + 0.21 * vProp.x) * (1.0 - 0.13 * leaf * spots);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.145, 0.112, 0.048), age * leaf * 0.55);`]]});
-    this.lilies = [0, 1, 2, 3].map(kind => this.pool(lilyPadGeometry(kind), lilyMat, 64, {shadow: false}));
-    this.liliesFar = [0, 1, 2, 3].map(kind => this.pool(lilyPadGeometry(kind, false, true), lilyMat, 96, {shadow: false}));
-    this.lilyBloom = this.pool(lilyPadGeometry(2, true), lilyMat, 24, {shadow: false});
   }
 
   update(cells, cx, cz) {
@@ -452,7 +437,7 @@ export class PropSystem {
         const pool = r.wall ? this.wallStones[r.variant] : r.pebble ? this.gravel[r.variant % this.gravel.length]
           : (d < 18 + r.sx * 1.8 ? this.rocks : this.rockFar)[r.variant];
         put(pool, r.x, r.y, r.z, r.tilt, r.rot, r.tilt * 0.7, r.sx, r.sy, r.sz, r.moss,
-          0.5 + 0.5 * Math.sin(r.x * 3.1 + r.z), (r.x * 0.37 + r.z * 0.11) % 1, r.wet || 0);
+          0.5 + 0.5 * Math.sin(r.x * 3.1 + r.z), (r.x * 0.37 + r.z * 0.11) % 1, 0);
       }
       if (cd < RANGES.log[1] + 24) for (const l of cell.logs) {
         const d = Math.hypot(l.x - cx, l.z - cz);
@@ -461,19 +446,15 @@ export class PropSystem {
         const wear = l.variant >= 4 && l.variant < 7 ? 1 : l.giant ? 0.41 : 0.09;
         put(pool, l.x, l.y, l.z, 0, -l.rot, l.pitch, l.length, l.radius, l.radius, l.moss, 0, l.variant * 0.23, wear);
       }
-      if (cd < RANGES.lily[1] + 24) for (const p of cell.plants) {
+      if (cd < RANGES.plant[1] + 24) for (const p of cell.plants) {
         const d = Math.hypot(p.x - cx, p.z - cz);
         const model = this.plants[p.type];
         let pool = model;
         if (Array.isArray(model)) pool = model[Math.floor(p.hue * model.length)][d < 13 ? 'near' : 'far'];
         if (p.type === PLANT.flower) pool = this.flowers[p.kind];
         if (p.type === PLANT.mushroom) pool = this.mushrooms[p.kind || 0];
-        if (p.type === PLANT.lily) {
-          const pads = d < 12 ? this.lilies : this.liliesFar;
-          pool = p.kind && d < 17 ? this.lilyBloom : pads[Math.floor(p.hue * pads.length)];
-        }
         if (!pool) continue;
-        const range = p.type === PLANT.reed ? RANGES.reed : p.type === PLANT.lily ? RANGES.lily : p.type === PLANT.flower ? RANGES.flower : p.type === PLANT.mushroom ? RANGES.mushroom : RANGES.plant;
+        const range = p.type === PLANT.flower ? RANGES.flower : p.type === PLANT.mushroom ? RANGES.mushroom : RANGES.plant;
         if (d > range[1] + 4) continue;
         const heightScale = p.type === PLANT.vine ? p.length / IVY_SEGMENT_LENGTH : p.scale;
         put(pool, p.x, p.y, p.z, 0, p.rot, 0, p.scale, heightScale, p.scale, p.hue, p.kind || 0, 0, p.hue, p.direction);

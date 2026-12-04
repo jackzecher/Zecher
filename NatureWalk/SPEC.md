@@ -97,24 +97,18 @@ textures, golf controls (aim/power/orbit), and all golf tests/verification files
   - bright birch / aspen grove
   - conifer stand on higher, cooler ground
   - rocky hills and outcrops with sparse wind-bent trees
-  - wetland edges: ponds, reeds, cattails, lily pads
 - **Plausible ecology:** ferns and moss where damp, rocks on ridges and
   slopes, forest thinning into meadow edges, saplings in light gaps, deadfall
   in old forest.
 - **Level of detail:** dense detail near the walker (grass, ferns, litter,
   pebbles), simplified mid-distance, impostors/silhouettes far away, with
   distance haze so the horizon reads as layered ridges fading blue.
-- **Walkable everywhere sensible:** steep rock faces and deep water block
-  movement; shallow water can be waded.
+- **Walkable everywhere sensible:** steep rock faces block movement.
 
 ### Water
 
-- **Brooks begin in high ground and flow downhill**, carved into the terrain,
-  merging into streams, pooling into ponds, occasionally a small lake.
-- Moving-water shader: flow direction, ripples over stones, foam at drops,
-  reflections and transparency at the edges.
-- Features: stepping stones, small waterfalls/cascades on steep drops,
-  fallen-log crossings, mossy banks.
+- **None.** Brooks, ponds, lakes, cascades and gorges were removed in
+  December 2026 at the owner's request; the world is dry land throughout.
 
 ---
 
@@ -125,13 +119,12 @@ Every creature is an individual with simple behaviour, not an animation loop.
 - **Songbirds:** perch in trees in small flocks, hop, sing, fly between trees.
   They notice the walker by distance and speed: walk slowly and they stay;
   hurry and the flock bursts out and scatters.
-- **Other birds:** woodpecker on a trunk, crows over meadows, ducks on ponds,
-  heron fishing in shallows (rare), owl at dusk (rare), hawk circling high.
+- **Other birds:** woodpecker on a trunk, crows over meadows, owl at dusk
+  (rare), hawk circling high.
 - **Mammals:** deer that watch, then bound away; rabbits/squirrels; fox (rare).
-- **Small life:** butterflies by day, dragonflies over water, fireflies at
-  dusk, fish shadows and rises in pools, frogs at dusk.
+- **Small life:** butterflies by day, fireflies at dusk.
 - **Plant motion:** wind gusts travelling visibly across grass and canopy,
-  falling leaves, swaying reeds, drifting seeds and pollen in sunbeams.
+  falling leaves, drifting seeds and pollen in sunbeams.
 
 ---
 
@@ -151,11 +144,9 @@ Every creature is an individual with simple behaviour, not an animation loop.
 
 ## 7. Sound
 
-- **Positional sound** from real sources in the world: brook volume and stereo
-  position follow the water; birdsong comes from visible birds; wind rises on
-  hilltops and in the canopy; rain on leaves vs. on water.
-- **Footsteps** change with surface: grass, leaf litter, gravel/rock, mud,
-  shallow water splashes, snow.
+- **Positional sound** from real sources in the world: birdsong comes from
+  visible birds; wind rises on hilltops and in the canopy; rain on leaves.
+- **Footsteps** change with surface: grass, leaf litter, gravel/rock, snow.
 - **Ambient bed:** the six existing recordings remain selectable as a
   background layer (plus an "environment only" option).
 - **Sourcing:** new CC0 recordings for water, wind, footsteps and individual
@@ -172,7 +163,7 @@ Every creature is an individual with simple behaviour, not an animation loop.
 - **Look:** drag anywhere else to look around, with smooth inertia.
 - **Feel:** subtle head bob and footstep sway (toggleable), smooth camera,
   natural step-up over small rocks and roots.
-- **Wander mode:** one tap; the walker follows trails, brooks and meadow edges
+- **Wander mode:** one tap; the walker follows trails and meadow edges
   automatically while you just look around. Any touch to take over.
 - **Sit and rest:** stop at a view; the camera drifts slowly; sounds settle.
 - **Minimal UI:** a single tap shows a small fading menu: Wander, Sit, Journal,
@@ -187,13 +178,13 @@ Rarity is deliberate and tuned, in tiers:
 
 | Tier | Roughly | Examples |
 |---|---|---|
-| Common | most walks | songbirds, butterflies, ferny brooks, mossy logs |
-| Uncommon | every few walks | deer, waterfall, morning mist, a pond with ducks |
-| Rare | tens of walks | fox, owl at dusk, heron fishing, rainbow after rain |
-| Very rare | many tens of walks | a sheer cliff with falls, a gorge, a giant fallen tree bridging a stream, a ring of standing stones, a lone ancient tree in a meadow |
+| Common | most walks | songbirds, butterflies, mossy logs |
+| Uncommon | every few walks | deer, morning mist, a granite tor |
+| Rare | tens of walks | fox, owl at dusk, rainbow after rain |
+| Very rare | many tens of walks | a sheer cliff, a giant fallen tree in old woods, a ring of standing stones, a lone ancient tree in a meadow |
 
 - The seed decides what exists in a world, so rare things are genuinely rare,
-  and combinations (e.g. fog-filled gorge at dawn in autumn) are rarer still.
+  and combinations (e.g. mist under a cliff at dawn in autumn) are rarer still.
 - **Landmarks** with distant silhouettes or sounds draw you onward.
 - Rarity rates are verified by simulating many walks offline (statistics, not
   guesses), then tuned so that something new keeps appearing for a long time.

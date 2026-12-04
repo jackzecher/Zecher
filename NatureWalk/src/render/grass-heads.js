@@ -33,17 +33,13 @@ export const FORMS = [
   {name: 'wood millet', shape: [0.43, 0.0084, 0.96, 1.13], tint: [0.98, 1.12, 0.62],
     chance: 0.39, culm: 0.50, head: 0.17, spread: 0.082, kernel: [0.008, 0.00192],
     color: '#9aaa52', layout: 'droop', tiers: [[0.08, 0.80, 3, 3], [0.27, 1, 3, 4], [0.49, 0.73, 3, 3], [0.69, 0.48, 2, 3], [0.87, 0.25, 2, 2]]},
-  {name: 'reed canary grass', shape: [0.74, 0.0105, 0.56, 0.90], tint: [0.87, 1.10, 0.91],
-    chance: 0.65, culm: 0.75, head: 0.165, spread: 0.023, kernel: [0.010, 0.0024],
-    color: '#a79b63', layout: 'spike', tiers: [[0.05, 0.68, 4, 4], [0.19, 0.96, 4, 5], [0.34, 1, 4, 5], [0.49, 0.93, 4, 5], [0.64, 0.77, 4, 5], [0.78, 0.50, 4, 4], [0.91, 0.25, 3, 3]]},
 ];
 
-export function grassForm(forest, bank, patch, dry, grouping) {
+export function grassForm(forest, patch, dry, grouping) {
   const shade = smoothstep(0.28, 0.78, forest);
-  const damp = Math.max(shade, bank, (1 - dry) * 0.36);
+  const damp = Math.max(shade, (1 - dry) * 0.36);
   const poor = smoothstep(0.20, 0.72, dry) * (1 - damp);
   if (grouping < damp * 0.83) {
-    if (bank > 0.40 + patch * 0.37) return 8;
     return patch + shade * 0.26 > 0.62 ? 7 : 6;
   }
   return (grouping > 1 - poor * 0.84 ? 0 : 3) + Math.min(2, Math.floor(patch * 3));

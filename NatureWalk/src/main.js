@@ -14,7 +14,6 @@ import {TreeSystem, SPECIES_NAMES} from './render/trees.js';
 import {createFoliageAtlas, createBirchBark, createLitterTexture} from './render/foliage-atlas.js';
 import {PropSystem} from './render/props.js';
 import {Grass} from './render/grass.js';
-import {Water} from './render/water.js';
 import {Controls} from './game/controls.js';
 import {Walker} from './game/walker.js';
 import {Store} from './core/store.js';
@@ -130,7 +129,6 @@ class App {
       turf: this.tex.turf, turfRelief: this.tex.turfRelief,
       woodland: this.tex.woodland, woodlandN: this.tex.woodlandN,
       contactTexture: this.grass.coverTexture, contactOrigin: this.grass.coverOrigin}, this.scene, this.worldStream);
-    this.water = new Water(this.world, this.scene, this.sun.shadow);
     this.pipeline.setWorld(this.terrain, this.trees, this.props);
 
     // Where to begin: a saved place, or somewhere pleasant near the origin.
@@ -138,7 +136,7 @@ class App {
     if (this.debug.has('x')) { start.x = Number(this.debug.get('x')); start.z = Number(this.debug.get('z')); }
     if (this.debug.has('yaw')) start.yaw = Number(this.debug.get('yaw'));
     this.walker = new Walker(this.world, this.scatter, this.camera);
-    this.walker.onStep = (surface, pace, inWater) => this.audio.step(surface, pace, inWater);
+    this.walker.onStep = (surface, pace) => this.audio.step(surface, pace);
     this.walker.place(start.x, start.z, start.yaw);
     this.applyPreferences();
 
@@ -172,7 +170,6 @@ class App {
       this.ui.loading(true, null, 0.78);
       await nextFrame();
     }
-    while (!this.water.update(start.x, start.z, 40)) await nextFrame();
     this.ui.loading(true, null, 0.86);
     await nextFrame();
     this.walker.update(0, {x: 0, y: 0, running: false}, {dx: 0, dy: 0});
@@ -184,8 +181,7 @@ class App {
     this.ui.loading(true, null, 0.94);
     await nextFrame();
     try { this.renderer.compile(this.scene, this.camera); } catch (e) { /* compile is an optimisation only */ }
-    this.water.setLighting(this.env);
-    this.pipeline.render(this.env, 0, this.water);
+    this.pipeline.render(this.env, 0);
     if (!this.pipeline.hasVisibleFrame()) {
       if (!this.compatibility && !this.renderer.getContext().isContextLost()) {
         this.pipeline.dispose();
@@ -195,7 +191,7 @@ class App {
         this.pipeline.setWorld(this.terrain, this.trees, this.props);
         this.resize();
         this.applyPreferences();
-        this.pipeline.render(this.env, 0, this.water);
+        this.pipeline.render(this.env, 0);
       }
       if (!this.pipeline.hasVisibleFrame()) throw new Error('The browser could not draw the 3D scene.');
     }
@@ -215,7 +211,6 @@ class App {
     const s = {};
     const ok = (x, z) => {
       this.world.sample(x, z, s);
-      if (s.water !== undefined || s.waterEdge < 2) return false;
       if (this.world.normalAt(x, z, 1)[1] < 0.9) return false;
       const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
       for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
@@ -411,7 +406,6 @@ class App {
     if (this.grass) this.grass.setQuality(this.compatibility ? Math.min(q, 1) : q);
     if (this.pipeline) {
       this.pipeline.volumetric = p.quality !== 'low';
-      this.pipeline.reflections = p.quality !== 'low';
     }
     if (this.audio) this.audio.applyPreferences(p);
   }
@@ -536,8 +530,6 @@ class App {
     this.streamCells();
     this.refreshInstances();
     this.grass.update(this.camera, 1.5);
-    this.water.update(this.walker.x, this.walker.z, 2);
-    this.water.setLighting(this.env);
     this.sky.position.copy(this.camera.position);
     this.updateLife(dt);
     this.adaptEyes(dt);
@@ -545,26 +537,16 @@ class App {
     this.updateSound(dt);
     this.journalTick(dt);
     this.ui.update(dt);
-    this.pipeline.render(this.env, this.time, this.water);
+    this.pipeline.render(this.env, this.time);
   }
 
   updateSound(dt) {
     const w = this.walker, env = this.env;
     const q = this.world.sample(w.x, w.z, this.soundSample || (this.soundSample = {}));
-    this.pondTimer = (this.pondTimer || 0) - dt;
-    if (this.pondTimer <= 0) {
-      this.pondTimer = 1;
-      let best = null;
-      for (const p of this.world.ponds) {
-        const d = Math.hypot(p.x - w.x, p.z - w.z) - p.radius;
-        if (d < 120 && (!best || d < best.dist)) best = {pond: p, dist: Math.max(0, d)};
-      }
-      this.nearPond = best;
-    }
     const elev01 = Math.max(0, Math.min(1, (q.h - this.world.smoothHeight(w.x, w.z)) / 25 + 0.3));
     this.audio.update(dt, {x: w.x, y: w.eyeY, z: w.z, yaw: w.yaw, pitch: w.pitch, env, gust: gustAt(w.x, w.z, this.time),
       forest: q.forest, conifer: q.conifer, mature: q.mature, bare: U.uBare.value, wetness: env.wetness, snowCover: env.snowCover,
-      elevation01: elev01, sitting: w.sitTarget > 0.5, pond: this.nearPond});
+      elevation01: elev01, sitting: w.sitTarget > 0.5});
   }
 
   updateLife(dt) {
@@ -715,7 +697,6 @@ class App {
     await nextFrame();
     this.worldStream.dispose();
     this.terrain.dispose(); this.grass.dispose();
-    this.water.dispose();
     for (const k of ['birds', 'animals', 'insects', 'discovery']) if (this[k]) { this[k].dispose(); this[k] = null; }
     this.lastRefresh = null; this.cellCentre = null;
     await this.start(options);

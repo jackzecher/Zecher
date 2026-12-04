@@ -3,7 +3,6 @@
 // and mist), and a final composite with filmic tone mapping.
 import * as THREE from 'three';
 import {ShadowCache} from './shadow-cache.js';
-import {setRegionFrustum} from './frustum-region.js';
 
 const FULLSCREEN = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
@@ -119,8 +118,6 @@ export class Pipeline {
     this.batchLists = [];
     this.viewProjection = new THREE.Matrix4();
     this.viewFrustum = new THREE.Frustum();
-    this.viewRegion = new THREE.Matrix4();
-    this.prepareReflectionView = (camera, target, region) => this.prepareView(camera, 'reflection', target, region);
     this.shadows = new ShadowCache(renderer, light, (mode, frustum) => this.prepareShadow(mode, frustum), () => this.hideShadowBatches());
     const gl = renderer.getContext();
     this.hdr = !compatibility && (!!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float'));
@@ -159,7 +156,7 @@ export class Pipeline {
       volumeSize: {value: new THREE.Vector2(1, 1)}, exposure: {value: 1}, nearPlane: {value: camera.near}, farPlane: {value: camera.far},
       grade: {value: new THREE.Vector3(1, 1, 1)}, vignette: {value: 0.22}, saturation: {value: 0.96},
     }});
-    this.ratio = 1; this.volumeScale = 0.33; this.volumetric = true; this.reflections = true;
+    this.ratio = 1; this.volumeScale = 0.33; this.volumetric = true;
   }
 
   setWorld(terrain, trees, props) {
@@ -169,16 +166,11 @@ export class Pipeline {
     this.shadows.invalidate();
   }
 
-  prepareView(camera, pass = 'view', target = null, region = null) {
+  prepareView(camera) {
     camera.updateMatrixWorld();
     this.viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-    if (region) setRegionFrustum(this.viewFrustum, this.viewProjection, target, region, this.viewRegion);
-    else this.viewFrustum.setFromProjectionMatrix(this.viewProjection);
-    const other = pass === 'view' ? 'reflection' : 'view';
-    for (const batches of this.batchLists) for (const batch of batches) {
-      batch.hide(other);
-      batch.prepare(this.viewFrustum, pass);
-    }
+    this.viewFrustum.setFromProjectionMatrix(this.viewProjection);
+    for (const batches of this.batchLists) for (const batch of batches) batch.prepare(this.viewFrustum, 'view');
   }
 
   prepareShadow(mode, frustum) {
@@ -210,7 +202,7 @@ export class Pipeline {
     this.compositeMaterial.uniforms.volumeSize.value.set(vw, vh);
   }
 
-  render(env, time, water) {
+  render(env, time) {
     const r = this.renderer;
     const vu = this.volumeMaterial.uniforms, cu = this.compositeMaterial.uniforms;
     if (this.terrainRevision !== this.terrain?.shadowRevision) {
@@ -218,7 +210,6 @@ export class Pipeline {
       for (const box of this.terrain?.shadowChanges || []) this.shadows.markDirty(box);
       if (this.terrain) this.terrain.shadowChanges.length = 0;
     }
-    water?.prepareReflection(r, this.camera, time, this.target, this.hdr, this.reflections, this.compatibility, this.prepareReflectionView);
     this.prepareView(this.camera);
     r.setRenderTarget(this.target);
     r.clear();

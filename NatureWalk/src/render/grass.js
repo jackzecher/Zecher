@@ -356,36 +356,32 @@ export class Grass {
     const d = this.data;
     d[o] = s.h;
     const dry = clamp(1 - s.moist * 1.2, 0, 1);
-    const bank = 1 - smoothstep(0.6, 5.5, s.waterEdge);
     const patch = clamp(0.5 + w.nMisc.get(x / 7.3 + 31, z / 7.3 - 17) * 0.78, 0, 1);
-    const slope = s.forest >= 0.37 && (s.rock >= 0.24 || s.gorgeBank > 0.10) ? 1 - w.normalAt(x, z, 1)[1] : 0;
+    const slope = s.forest >= 0.37 && s.rock >= 0.24 ? 1 - w.normalAt(x, z, 1)[1] : 0;
     const woodland = woodlandFloor(w, x, z, s, slope, this.woodlandSample);
     this.woodlandWeights[o] = woodland.needles * 255;
     this.woodlandWeights[o + 1] = woodland.leaves * 255;
     this.woodlandWeights[o + 2] = woodland.carpet * 255;
     this.woodlandWeights[o + 3] = woodland.earth * 255;
     this.habitat[o] = Math.round(s.forest * 255);
-    this.habitat[o + 1] = Math.round(bank * 255);
+    this.habitat[o + 1] = 0;
     const grouping = clamp(0.52 + w.nMisc.get(x * 0.12 + 4.3, z * 0.12 + 7.1) * 0.62, 0, 1);
-    this.habitat[o + 2] = grassForm(s.forest, bank, patch, dry, grouping);
+    this.habitat[o + 2] = grassForm(s.forest, patch, dry, grouping);
     let dens = 0, turf = 0, len = 1;
-    if (s.water === undefined) {
+    {
       const outcrop = s.rock * smoothstep(0.45, 0.75, 0.5 + 0.5 * w.nMisc.get(x / 23, z / 23));
-      const wet = smoothstep(2.2, 0.0, s.waterEdge) * 0.8;
       const gap = smoothstep(0.35, 0.75, patch);
       const grassy = clamp(1 - s.forest * (0.95 - 0.55 * gap * (1 - s.conifer)), 0, 1) * woodlandGrassRetention(woodland);
-      dens = grassy * (1 - clamp(outcrop * 0.7, 0, 1)) * (1 - wet * 0.85);
+      dens = grassy * (1 - clamp(outcrop * 0.7, 0, 1));
       dens = clamp(dens * (0.48 + 0.68 * smoothstep(0.16, 0.62, patch)), 0, 1);
       // Short turf fills between the tall stands. In a meadow, variations
       // in tall stems should read as cuts in height, not missing ground cover.
-      turf = Math.pow(grassy, 1.10) * (1 - outcrop * 0.94) * (1 - wet * 0.94) * (0.90 + 0.24 * patch);
+      turf = Math.pow(grassy, 1.10) * (1 - outcrop * 0.94) * (0.90 + 0.24 * patch);
       const scree = Math.max(s.cliffTalus * 0.9, s.cliffFace * 0.98);
       dens *= 1 - scree;
       turf *= 1 - scree;
-      if (s.waterEdge < 0.4) dens = turf = 0;
       len = (0.55 + 0.85 * s.open * (0.45 + s.moist) * (0.5 + patch)) * (1 - 0.35 * s.rock) * (1 - 0.3 * s.forest);
       len = clamp(len, 0.35, 1.7);
-      if (s.waterEdge < 4) len *= 1.15;
       const needles = spruceFloorWeight(w.seed, x, z);
       dens *= 1 - needles * 0.92;
       turf *= 1 - needles * 0.91;

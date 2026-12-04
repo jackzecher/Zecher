@@ -9,8 +9,8 @@ import {GLSL_SURFACE_RELIEF, patch, U} from '../render/shared.js';
 const ROOT = 2048;
 const MIN = 32;
 const SPLIT_K = 1.75;
-const CHANNEL_MIN = 8;
-const CHANNEL_DETAIL_RADIUS = 30;
+const DETAIL_MIN = 8;
+const DETAIL_RADIUS = 30;
 
 function sharedIndex() {
   const idx = [];
@@ -68,11 +68,11 @@ export class Terrain {
     };
     patch(m, {
       name: 'terrain', uniforms,
-      vertexHead: `attribute vec4 aSplat; attribute vec4 aExtra; attribute vec2 aGorge; attribute vec3 aCliff; attribute vec4 aWoodland;
-        varying vec4 vSplat; varying vec4 vExtra; varying vec2 vGorge; varying vec3 vCliff; varying vec3 vWorld; varying vec3 vWNormal;
+      vertexHead: `attribute vec3 aSplat; attribute vec4 aExtra; attribute vec3 aCliff; attribute vec4 aWoodland;
+        varying vec3 vSplat; varying vec4 vExtra; varying vec3 vCliff; varying vec3 vWorld; varying vec3 vWNormal;
         varying vec4 vWoodland;`,
       vertex: [['#include <begin_vertex>', `#include <begin_vertex>
-        vSplat = aSplat; vExtra = aExtra; vGorge = aGorge; vCliff = aCliff; vWoodland = aWoodland;
+        vSplat = aSplat; vExtra = aExtra; vCliff = aCliff; vWoodland = aWoodland;
         vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz; vWNormal = normal;`]],
       fragmentHead: `uniform sampler2D tGround; uniform sampler2D tGroundN; uniform sampler2D tLitter; uniform sampler2D tStone; uniform sampler2D tStoneN; uniform sampler2D tMoss;
         uniform sampler2D tCliff; uniform sampler2D tCliffN; uniform sampler2D tCliffRelief; uniform sampler2D tCliffTalus;
@@ -80,7 +80,7 @@ export class Terrain {
         uniform sampler2D tWoodland; uniform sampler2D tWoodlandN; uniform vec3 uSpruceFloor;
         uniform sampler2D tContact; uniform vec2 uContactOrigin;
         uniform vec3 uCanopyFar; uniform vec3 uGrassColor; uniform vec3 uGrassDry;
-        varying vec4 vSplat; varying vec4 vExtra; varying vec2 vGorge; varying vec3 vCliff; varying vec3 vWorld; varying vec3 vWNormal;
+        varying vec3 vSplat; varying vec4 vExtra; varying vec3 vCliff; varying vec3 vWorld; varying vec3 vWNormal;
         varying vec4 vWoodland;
         vec3 nwDetailNormal; vec3 nwCliffNormal; float nwRough;
         ${GLSL_SURFACE_RELIEF}
@@ -112,7 +112,7 @@ export class Terrain {
           else if (abs(nW.x) > abs(nW.z)) uvS = vec2(vWorld.z, vWorld.y) / 3.0;
           else uvS = vec2(vWorld.x, vWorld.y) / 3.0;
           float dist = length(vWorld - cameraPosition);
-          vec4 w = vSplat;
+          vec3 w = vSplat;
           float macro = nwNoise(vWorld.xz * 0.021) * 0.6 + nwNoise(vWorld.xz * 0.083) * 0.4;
           vec3 ground = nwTex2(tGround, uvG).rgb;
           float gl = dot(ground, vec3(0.299, 0.587, 0.114));
@@ -190,35 +190,11 @@ export class Terrain {
             weathered = mix(weathered, mix(scan, vec3(luma), 0.67) * vec3(2.08, 2.04, 1.99), cleanBreak);
             stone = mix(stone, mix(weathered, stone * vec3(0.91, 0.87, 0.81), exposed * exposed * 0.35), vCliff.x);
           }
-          float gorgeDamp = 0.0;
-          if (vGorge.x > 0.01) {
-            // Mineral seams persist along the wall, while runoff cuts across them.
-            float broken = nwNoise(vWorld.xz * 0.54);
-            float strata = (vWorld.y + dot(vWorld.xz, vec2(0.053, -0.034)) + 0.30 * broken) / 1.12;
-            float course = fract(strata);
-            float seam = 1.0 - smoothstep(0.03, 0.15 + 0.04 * broken, min(course, 1.0 - course));
-            float mineral = nwNoise(vec2(strata * 0.55, (vWorld.x + vWorld.z) * 0.11));
-            vec3 beds = mix(vec3(0.68, 0.70, 0.69), vec3(1.19, 1.12, 1.015), mineral);
-            stone *= mix(vec3(1.0), beds * (1.0 - 0.36 * seam), vGorge.x);
-            float runoff = nwNoise(vWorld.xz * 0.82 + vec2(0.0, vWorld.y * 0.062));
-            gorgeDamp = vGorge.y * (0.39 + 0.47 * smoothstep(0.28, 0.71, runoff));
-          }
-          vec3 mud = ground * vec3(0.49, 0.42, 0.33);
-          vec3 streamN = vec3(0.0, 0.0, 1.0);
-          float bed = smoothstep(0.14, 0.68, w.w);
-          if (bed > 0.002) {
-            const vec2 tile = vec2(0.5, 0.5);
-            vec2 gravelUv = vWorld.xz / 2.33;
-            vec3 gravel = nwFloorTex(tWoodland, gravelUv, tile) * vec3(0.80, 0.82, 0.77);
-            float sorted = (0.37 + 0.63 * smoothstep(0.22, 0.70, gaps + 0.22 * macro)) * bed;
-            mud = mix(mud, gravel, sorted);
-            streamN = nwFloorTex(tWoodlandN, gravelUv, tile) * 2.0 - 1.0;
-          }
           // Moss creeps over damp litter and the tops of stones.
           vec3 moss = nwTex2(tMoss, vWorld.xz / 1.7).rgb * vec3(0.85, 1.0, 0.7);
           float mossAmt = clamp(vExtra.x * (0.5 + 0.8 * nwNoise(vWorld.xz * 0.35)) , 0.0, 1.0);
-          vec3 col = grass * w.x + mix(litter, moss, mossAmt * 0.6) * w.y + mix(stone, moss, mossAmt * smoothstep(0.55, 0.9, nW.y) * 0.8) * w.z + mud * w.w;
-          vec4 woodland = vWoodland * (1.0 - w.w) * (1.0 - vCliff.x);
+          vec3 col = grass * w.x + mix(litter, moss, mossAmt * 0.6) * w.y + mix(stone, moss, mossAmt * smoothstep(0.55, 0.9, nW.y) * 0.8) * w.z;
+          vec4 woodland = vWoodland * (1.0 - vCliff.x);
           float woodlandAmount = dot(woodland, vec4(1.0));
           vec3 woodlandN = vec3(0.0);
           if (woodlandAmount > 0.005) {
@@ -279,7 +255,7 @@ export class Terrain {
           float spruceEdge = 0.35 * sin(spruceLocal.x * 2.4 + spruceLocal.y * 1.2)
             + 0.21 * sin(spruceLocal.y * 3.4 - spruceLocal.x * 1.9);
           float spruceFloor = uSpruceFloor.z * (1.0 - smoothstep(2.45, 5.05,
-            length(spruceLocal * vec2(1.06, 0.89)) + spruceEdge)) * (1.0 - w.w);
+            length(spruceLocal * vec2(1.06, 0.89)) + spruceEdge));
           vec2 spruceUV = vWorld.xz / 2.4;
           if (spruceFloor > 0.002) {
             vec3 needles = nwFloorTex(tWoodland, spruceUV, vec2(0.0));
@@ -297,7 +273,7 @@ export class Terrain {
           vec2 contactUv = (vWorld.xz - uContactOrigin) / ${COVER_METRES.toFixed(1)};
           if (dist < 24.0 && all(greaterThan(contactUv, vec2(0.0))) && all(lessThan(contactUv, vec2(1.0)))) {
             float contact = 1.0 - texture2D(tContact, contactUv).r;
-            col *= 1.0 - 0.27 * contact * (1.0 - smoothstep(13.0, 24.0, dist)) * (1.0 - 0.44 * w.w);
+            col *= 1.0 - 0.27 * contact * (1.0 - smoothstep(13.0, 24.0, dist));
           }
           // Shade beneath distant canopy where shadows no longer reach.
           col *= 1.0 - 0.35 * vExtra.y * smoothstep(55.0, 95.0, dist);
@@ -306,9 +282,9 @@ export class Terrain {
           vec3 canopy = uCanopyFar * (0.65 + 0.7 * nwNoise(vWorld.xz * 0.06) * nwNoise(vWorld.xz * 0.021 + 3.0));
           col = mix(col, canopy, far);
           // Snow lies on gentle slopes; wet ground darkens.
-          float snow = uSnow * smoothstep(0.55, 0.85, nW.y) * (1.0 - w.w * 0.7) * (0.85 + 0.3 * nwNoise(vWorld.xz * 0.5));
+          float snow = uSnow * smoothstep(0.55, 0.85, nW.y) * (0.85 + 0.3 * nwNoise(vWorld.xz * 0.5));
           col = mix(col, vec3(0.93, 0.95, 1.0), clamp(snow, 0.0, 1.0));
-          float wet = clamp(uWet + w.w * 0.7 + gorgeDamp, 0.0, 1.0);
+          float wet = clamp(uWet, 0.0, 1.0);
           col *= 1.0 - 0.32 * wet * (1.0 - snow);
           diffuseColor.rgb *= col;
           nwRough = mix(0.95, 0.45, wet * (1.0 - snow));
@@ -318,7 +294,6 @@ export class Terrain {
           if (spruceFloor > 0.002) ng = mix(ng, nwFloorTex(tWoodlandN, spruceUV, vec2(0.0)) * 2.0 - 1.0, spruceFloor);
           vec3 ns = texture2D(tStoneN, uvS).xyz * 2.0 - 1.0;
           vec3 splatNormal = mix(ng * vec3(1.0, 1.0, 1.6), ns, w.z);
-          splatNormal = mix(splatNormal, streamN, bed * 0.92);
           nwDetailNormal = normalize(mix(splatNormal, woodlandN, woodlandAmount * (1.0 - spruceFloor)));
           nwDetailNormal = normalize(mix(vec3(0.0, 0.0, 1.0), nwDetailNormal, (1.0 - snow * 0.8) * (1.0 - smoothstep(25.0, 70.0, dist))));
         }`],
@@ -338,34 +313,17 @@ export class Terrain {
   }
 
   surfaceDetail(cx, cz) {
-    // Refine nearby waterfalls, channels and cliff faces to a quarter-metre grid.
-    const r = CHANNEL_DETAIL_RADIUS;
-    const {brooks, ponds} = this.world.waterIn(cx - r, cz - r, cx + r, cz + r);
+    // Refine nearby cliff faces to an eighth of the base grid.
+    const r = DETAIL_RADIUS;
     const split = new Set();
     const mark = (x0, x1, z0, z1) => {
       if (x0 > cx + r || x1 < cx - r || z0 > cz + r || z1 < cz - r) return;
-      for (let size = MIN; size > CHANNEL_MIN; size /= 2) {
+      for (let size = MIN; size > DETAIL_MIN; size /= 2) {
         for (let z = Math.floor(z0 / size) * size; z <= z1; z += size) {
           for (let x = Math.floor(x0 / size) * size; x <= x1; x += size) split.add(x + ',' + z + ',' + size);
         }
       }
     };
-    for (const b of brooks) for (let i = 1; i < b.x.length; i++) {
-      const wall = b.bank[i - 1] > 1 || b.bank[i] > 1;
-      const drop = b.falls[i - 1] || b.runout[i - 1];
-      const reach = 1.32 * Math.max(b.width[i - 1], b.width[i]) + (wall ? 6 : drop ? 3.4 : 0.85);
-      mark(Math.min(b.x[i - 1], b.x[i]) - reach, Math.max(b.x[i - 1], b.x[i]) + reach,
-        Math.min(b.z[i - 1], b.z[i]) - reach, Math.max(b.z[i - 1], b.z[i]) + reach);
-    }
-    for (const pond of ponds) {
-      if (Math.hypot(pond.x - cx, pond.z - cz) > pond.maxRadius + r * 1.42 + 6) continue;
-      for (let i = 0; i < 64; i++) {
-        const a = i * Math.PI / 32, edge = this.world.pondRadius(pond, a);
-        const x = pond.x + Math.cos(a) * edge, z = pond.z + Math.sin(a) * edge;
-        const reach = Math.max(1.10, this.world.pondShelf(pond, a) * 0.64, pond.radius * 0.063);
-        mark(x - reach, x + reach, z - reach, z + reach);
-      }
-    }
     for (const cliff of this.world.cliffsNear(cx, cz, r)) {
       const along = (cx - cliff.cx) * cliff.ux + (cz - cliff.cz) * cliff.uz;
       const from = Math.max(-cliff.half, along - r - 6);
@@ -399,16 +357,15 @@ export class Terrain {
   }
 
   buildNode(n, data = generateTerrainMesh(this.world, n)) {
-    const {pos, nor, splat, extra, woodland, gorge, cliff, minY, maxY} = data;
+    const {pos, nor, splat, extra, woodland, cliff, minY, maxY} = data;
     const {size} = n;
     const g = new THREE.BufferGeometry();
     g.setIndex(this.index);
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-    g.setAttribute('aSplat', new THREE.BufferAttribute(splat, 4));
+    g.setAttribute('aSplat', new THREE.BufferAttribute(splat, 3));
     g.setAttribute('aExtra', new THREE.BufferAttribute(extra, 4));
     g.setAttribute('aWoodland', new THREE.BufferAttribute(woodland, 4));
-    g.setAttribute('aGorge', new THREE.BufferAttribute(gorge, 2));
     g.setAttribute('aCliff', new THREE.BufferAttribute(cliff, 3));
     g.boundingBox = new THREE.Box3(new THREE.Vector3(n.x0, minY, n.z0), new THREE.Vector3(n.x0 + size, maxY, n.z0 + size));
     g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());

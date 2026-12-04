@@ -127,7 +127,6 @@ export class Animals {
       const a = w.yaw + this.rng.range(-spread, spread), d = this.rng.range(minD, maxD);
       const x = w.x - Math.sin(a) * d, z = w.z - Math.cos(a) * d;
       this.app.world.sample(x, z, s);
-      if (s.water !== undefined || s.waterEdge < 1.5) continue;
       if (this.app.world.normalAt(x, z, 1)[1] < 0.8) continue;
       if (test(s, x, z)) return {x, z, s: {...s}};
     }
@@ -165,7 +164,7 @@ export class Animals {
             const n = this.rng.weighted([0.4, 0.4, 0.2]) + 1;
             for (let i = 0; i < n; i++) {
               const x = spot.x + this.rng.range(-4, 4), z = spot.z + this.rng.range(-4, 4);
-              if (app.world.sample(x, z, this.s).water === undefined) this.spawn('roe', x, z, {tint: this.rng.range(0.85, 1.1) * (env.season === 'winter' ? 0.75 : 1)});
+              this.spawn('roe', x, z, {tint: this.rng.range(0.85, 1.1) * (env.season === 'winter' ? 0.75 : 1)});
             }
           }
         }
@@ -295,16 +294,15 @@ export class Animals {
       }
     }
 
-    // Turn toward the heading, move, follow the ground and keep out of water.
+    // Turn toward the heading, move and follow the ground.
     const turnRate = a.state === 'flee' ? 4 : 1.6;
     a.yaw += clamp(angleDiff(a.heading, a.yaw), -turnRate * dt, turnRate * dt);
     a.speed = lerp(a.speed, speed, 1 - Math.exp(-dt * (speed > a.speed ? 3 : 2.5)));
     a.gait = lerp(a.gait, gait, 1 - Math.exp(-dt * 3));
     if (a.speed > 0.02) {
       const nx = a.x + Math.sin(a.yaw) * a.speed * dt, nz = a.z + Math.cos(a.yaw) * a.speed * dt;
-      const q = app.world.sample(nx + Math.sin(a.yaw) * 1.5, nz + Math.cos(a.yaw) * 1.5, this.s);
       const steep = app.world.normalAt(nx, nz, 0.8)[1] < 0.72;
-      if ((q.water !== undefined && q.waterDepth > 0.25) || steep) { a.heading = a.yaw + (this.rng.chance(0.5) ? 1.6 : -1.6); a.speed *= 0.6; }
+      if (steep) { a.heading = a.yaw + (this.rng.chance(0.5) ? 1.6 : -1.6); a.speed *= 0.6; }
       else { a.x = nx; a.z = nz; }
       const cyc = lerp(K.cycle[0], K.cycle[1], a.gait);
       a.phase += a.speed / cyc * Math.PI * 2 * dt;

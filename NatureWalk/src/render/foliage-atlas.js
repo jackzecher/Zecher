@@ -6,7 +6,7 @@
 import {Rng} from '../core/random.js';
 
 export const ATLAS_COLS = 4, ATLAS_ROWS = 3;
-export const CELL = {oak: 0, beech: 1, birch: 2, maple: 3, spruce: 4, pine: 5, hazel: 6, blossom: 7, fir: 8, holly: 9, reed: 10, bracken: 11};
+export const CELL = {oak: 0, beech: 1, birch: 2, maple: 3, spruce: 4, pine: 5, hazel: 6, blossom: 7, fir: 8, holly: 9, bracken: 11};
 
 function leafPath(ctx, kind, len, wid) {
   ctx.beginPath();
@@ -132,17 +132,6 @@ function drawBlossom(ctx, size, rng) {
   }
 }
 
-function drawReeds(ctx, size, rng) {
-  for (let i = 0; i < 28; i++) {
-    const x0 = size * rng.range(0.2, 0.8), lean = rng.range(-0.25, 0.25), h = size * rng.range(0.55, 0.97);
-    const w = size * rng.range(0.008, 0.016);
-    const light = Math.round(rng.range(140, 220)), vary = Math.round(rng.range(0, 255));
-    ctx.fillStyle = `rgb(${light},${vary},30)`;
-    ctx.beginPath(); ctx.moveTo(x0 - w, size); ctx.quadraticCurveTo(x0 + lean * h * 0.4, size - h * 0.5, x0 + lean * h, size - h);
-    ctx.quadraticCurveTo(x0 + lean * h * 0.4 + w, size - h * 0.5, x0 + w, size); ctx.fill();
-  }
-}
-
 function drawBracken(ctx, size, rng) {
   ctx.lineCap = 'round';
   const fronds = 3;
@@ -186,7 +175,6 @@ export function createFoliageAtlas(cell = 256) {
   draw(CELL.blossom, (c, s, r) => drawBlossom(c, s, r));
   draw(CELL.fir, (c, s, r) => drawNeedleSpray(c, s, r, {long: false, droop: 0.05}));
   draw(CELL.holly, (c, s, r) => drawBroadleafCluster(c, s, 'beech', r, {count: 14, len: 0.2, wid: 0.1}));
-  draw(CELL.reed, drawReeds);
   draw(CELL.bracken, drawBracken);
   // Alpha must be crisp for alpha testing: premultiplied canvas edges are
   // already anti-aliased, which alpha-to-coverage turns into soft edges.

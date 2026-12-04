@@ -1,5 +1,7 @@
 # Nature Walk handoff
 
+> **Update:** all water (brooks, ponds, falls, gorges, water birds, water sounds) was removed afterwards at the owner's request. The water items below no longer apply; the views listed are now dry ground.
+
 This checkpoint contains the source for `NatureWalk-performance-pass.zip`, the offline build delivered for Scriptable. Start with the user's latest landscape iPhone screenshots and their report that walking still feels very laggy. The seed, camera coordinates, and actual frame rate of that run are unrecorded.
 
 ## What the user saw

@@ -3,8 +3,7 @@ import {clamp, smoothstep} from '../core/random.js';
 // The same continuous habitat weights drive ground shading and what grows
 // or accumulates on top. Uncovered ground keeps the ordinary meadow splat.
 export function woodlandFloor(world, x, z, sample, slope, out) {
-  const forest = sample.inWater || sample.water !== undefined ? 0 : sample.forest;
-  const canopy = smoothstep(0.37, 0.81, forest);
+  const canopy = smoothstep(0.37, 0.81, sample.forest);
   if (canopy < 0.001) {
     out.needles = out.leaves = out.carpet = out.earth = 0;
     return out;
@@ -14,7 +13,7 @@ export function woodlandFloor(world, x, z, sample, slope, out) {
   const pockets = noise.get(x * 0.27 - 7.3, z * 0.27 + 5.8);
   const cliff = Math.max(sample.cliffFace, sample.cliffTalus);
   const bank = smoothstep(0.062, 0.225, slope)
-    * smoothstep(0.24, 0.61, sample.rock + sample.gorgeBank * 0.66 + 0.16 * patch)
+    * smoothstep(0.24, 0.61, sample.rock + 0.16 * patch)
     * (1 - smoothstep(0.12, 0.78, cliff));
   out.earth = canopy * bank;
   const unbroken = canopy - out.earth;
