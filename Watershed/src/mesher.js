@@ -1,0 +1,285 @@
+// Builds one chunk of ground and the water lying on it. Runs in workers.
+//
+// Every vertex carries its own height and the height the next coarser level
+// would give at the same spot, so the GPU can slide between the two with
+// distance and neighbouring chunks of different detail always meet.
+// Streams are cut into the ground here, using the tile's stream lines, and
+// each vertex records the water surface above it (the sea, a lake or a
+// stream) so shorelines fall exactly where water meets the drawn ground.
+import {macroHeight, microHeight, G} from './terrain.js';
+import {buildTile, TILE, CELL, APRON} from './hydrology.js';
+import {QUADS, chunkSize, CARVE_LEVEL, LAKE_LEVEL, SUN} from './world.js';
+
+const N = QUADS + 1, P = N + 4;            // vertices per side, padded side
+const tiles = new Map();
+
+function tileFor(tx, tz) {
+  const key = tx + ',' + tz;
+  let t = tiles.get(key);
+  if (t) { tiles.delete(key); tiles.set(key, t); return t; }
+  t = prepare(buildTile(tx, tz));
+  tiles.set(key, t);
+  if (tiles.size > 10) tiles.delete(tiles.keys().next().value);
+  return t;
+}
+export const hasTile = (tx, tz) => tiles.has(tx + ',' + tz);
+export const warmTile = (tx, tz) => { tileFor(tx, tz); };
+
+// A coarse spatial index of stream segments over the tile's square.
+const HC = 16, PAD = 64, HN = (TILE + 2 * PAD) / HC;
+function prepare(T) {
+  const cells = Array.from({length: HN * HN}, () => []);
+  const segs = [];
+  const x0 = T.tx * TILE - PAD, z0 = T.tz * TILE - PAD;
+  for (const L of T.lines) {
+    for (let k = 0; k + 5 < L.length; k += 5) {
+      const reach = Math.max(L[k + 3], L[k + 8]) * 0.5 + 16;
+      const ax = L[k], az = L[k + 1], bx = L[k + 5], bz = L[k + 6];
+      const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - reach - x0) / HC)), i1 = Math.min(HN - 1, Math.floor((Math.max(ax, bx) + reach - x0) / HC));
+      const j0 = Math.max(0, Math.floor((Math.min(az, bz) - reach - z0) / HC)), j1 = Math.min(HN - 1, Math.floor((Math.max(az, bz) + reach - z0) / HC));
+      if (i0 > i1 || j0 > j1) continue;
+      const id = segs.length / 2;
+      segs.push(L, k);
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) cells[j * HN + i].push(id);
+    }
+  }
+  return {T, cells, segs, x0, z0};
+}
+
+const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
+
+// Cut the channel into ground height h at (x, z). Fills C with the carved
+// height and, near water, the stream surface and its flow.
+const C = {h: 0, w: -1e4, fx: 0, fz: 0, bank: 0};
+function carve(t, x, z, h, near) {
+  C.h = h; C.w = -1e4; C.fx = 0; C.fz = 0; C.bank = 0;
+  const i = Math.floor((x - t.x0) / HC), j = Math.floor((z - t.z0) / HC);
+  if (i < 0 || j < 0 || i >= HN || j >= HN) return;
+  const list = t.cells[j * HN + i];
+  let best = Infinity, bd = 0, ba = 0, bl = 0, bdx = 0, bdz = 0, bs = 0;
+  for (let n = 0; n < list.length; n++) {
+    const L = t.segs[list[n] * 2], k = t.segs[list[n] * 2 + 1];
+    const ax = L[k], az = L[k + 1], ex = L[k + 5] - ax, ez = L[k + 6] - az;
+    const len2 = ex * ex + ez * ez || 1e-6;
+    const u = Math.min(1, Math.max(0, ((x - ax) * ex + (z - az) * ez) / len2));
+    const d = Math.hypot(x - ax - ex * u, z - az - ez * u);
+    const lvl = L[k + 2] + (L[k + 7] - L[k + 2]) * u;
+    const a = 0.5 * (L[k + 3] + (L[k + 8] - L[k + 3]) * u), D = L[k + 4] + (L[k + 9] - L[k + 4]) * u;
+    if (d > a + 16) continue;
+    const q = d / a, prof = q < 1 ? lvl - D * (1 - q * q) : lvl + (d - a) * 0.55;
+    if (prof < best) {
+      best = prof; bd = d; ba = a; bl = lvl;
+      const len = Math.sqrt(len2); bdx = ex / len; bdz = ez / len;
+      bs = Math.max(0, L[k + 2] - L[k + 7]) / len;
+    }
+  }
+  if (best === Infinity) return;
+  C.h = smin(h, best, 0.9);
+  C.bank = bd < ba ? 1 : Math.max(0, 1 - (bd - ba) / (1.2 + ba * 0.6));
+  if (bd < ba + near) {
+    C.w = bd < ba ? bl : Math.min(bl, C.h - 0.03);
+    const speed = Math.min(2.4, 0.35 + bs * 40);
+    C.fx = bdx * speed; C.fz = bdz * speed;
+  }
+}
+
+// The lake near (x, z). L.level: the surface of the nearest lake within
+// reach (so shore triangles see it); L.member: whether one of the four
+// cells around the point lies in that lake's basin. Water may only stand
+// where both hold, which keeps a lake from spilling down its own outlet.
+const L = {level: -1e4, member: false};
+function lakeAt(t, x, z, reach) {
+  const T = t.T, n = (TILE + 2 * APRON) / CELL + 1;
+  const fx = (x - T.ox) / CELL, fz = (z - T.oz) / CELL;
+  const ci = Math.floor(fx), cj = Math.floor(fz);
+  L.level = -1e4; L.member = false;
+  if (ci < 0 || cj < 0 || ci >= n - 1 || cj >= n - 1) return L;
+  for (let j = cj; j <= cj + 1; j++) for (let i = ci; i <= ci + 1; i++) {
+    const v = T.lake[j * n + i];
+    if (v > L.level) { L.level = v; L.member = true; }
+  }
+  if (L.member) return L;
+  for (let j = Math.max(0, cj - reach); j <= Math.min(n - 1, cj + 1 + reach); j++)
+    for (let i = Math.max(0, ci - reach); i <= Math.min(n - 1, ci + 1 + reach); i++) L.level = Math.max(L.level, T.lake[j * n + i]);
+  return L;
+}
+
+// Fraction of sunlight reaching (x, z, h): walk toward the sun and find how
+// high the land rises against it. Soft edges stand in for the sun's width.
+const tanSun = SUN[1] / Math.hypot(SUN[0], SUN[2]);
+const sdx = SUN[0] / Math.hypot(SUN[0], SUN[2]), sdz = SUN[2] / Math.hypot(SUN[0], SUN[2]);
+function sunlight(x, z, h, spacing) {
+  let horizon = -1;
+  for (let d = 2.5; d < 1400; d *= 1.55) {
+    const t = (macroHeight(x + sdx * d, z + sdz * d) - h) / d;
+    if (t > horizon) { horizon = t; if (horizon > tanSun + 0.08) break; }
+  }
+  const s = Math.min(1, Math.max(0, (tanSun + 0.06 - horizon) / 0.12));
+  return s * s * (3 - 2 * s);
+}
+
+export function buildChunk(level, ix, iz) {
+  const size = chunkSize(level), s = size / QUADS, x0 = ix * size, z0 = iz * size;
+  const tx = Math.floor(x0 / TILE), tz = Math.floor(z0 / TILE);
+  const t = level <= LAKE_LEVEL ? tileFor(tx, tz) : null;
+  const carving = t && level <= CARVE_LEVEL;
+
+  // Heights on a grid padded by two cells for normals and coarse normals.
+  const H = new Float64Array(P * P), slope = new Float32Array(P * P);
+  const W = new Float32Array(N * N), FX = new Float32Array(N * N), FZ = new Float32Array(N * N), kind = new Uint8Array(N * N);
+  const bank = new Float32Array(N * N);
+  for (let j = 0; j < P; j++) {
+    for (let i = 0; i < P; i++) {
+      const x = x0 + (i - 2) * s, z = z0 + (j - 2) * s;
+      const m = macroHeight(x, z);
+      const sl = Math.hypot(G.x, G.z);
+      let h = m + microHeight(x, z, sl);
+      slope[j * P + i] = sl;
+      const inside = i >= 2 && j >= 2 && i < N + 2 && j < N + 2, v = (j - 2) * N + (i - 2);
+      if (carving) {
+        carve(t, x, z, h, 2 * s + 1);
+        h = C.h;
+        if (inside) {
+          bank[v] = C.bank;
+          if (C.w > -1e3) { W[v] = C.w; FX[v] = C.fx; FZ[v] = C.fz; kind[v] = 2; }
+        }
+      }
+      H[j * P + i] = h;
+      if (inside && kind[v] !== 2) {
+        // Lakes and the sea cover only ground whose broad shape lies below
+        // their surface; small bumps and dips outside never flood.
+        const near = t ? lakeAt(t, x, z, Math.ceil(s / CELL) + 1) : null;
+        const lake = near && near.level > 0;
+        const level = lake ? near.level : 0;
+        const allowed = lake ? near.member : true;
+        kind[v] = lake ? 1 : 0;
+        W[v] = (allowed && m < level) || h >= level ? level : h - 0.02;
+        if (lake && near.member) bank[v] = Math.max(bank[v], Math.min(1, Math.max(0, 1 - (m - level) / 0.9)));
+      }
+    }
+  }
+
+  // Vertex attributes for the ground, plus a skirt hanging from the border.
+  const skirt = 4 * QUADS, V = N * N + skirt;
+  const pos = new Float32Array(V * 3), morph = new Float32Array(V), nrm = new Int8Array(V * 4);
+  const water = new Float32Array(V), shade = new Uint8Array(V * 4);
+  const at = (i, j) => H[(j + 2) * P + i + 2];
+  const coarse = (i, j) => {
+    const oi = i & 1, oj = j & 1;
+    if (!oi && !oj) return at(i, j);
+    if (oi && !oj) return 0.5 * (at(i - 1, j) + at(i + 1, j));
+    if (!oi && oj) return 0.5 * (at(i, j - 1) + at(i, j + 1));
+    return 0.5 * (at(i - 1, j - 1) + at(i + 1, j + 1));
+  };
+  const normal = (i, j, r) => {
+    const nx = -(at(i + r, j) - at(i - r, j)) / (2 * r * s), nz = -(at(i, j + r) - at(i, j - r)) / (2 * r * s);
+    const l = Math.hypot(nx, 1, nz);
+    return [nx / l, nz / l];
+  };
+  const fine = [], coarseN = [];
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) fine.push(normal(i, j, 1));
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const even = (a, b) => normal(a, b, 2);
+    const oi = i & 1, oj = j & 1;
+    let n;
+    if (!oi && !oj) n = even(i, j);
+    else {
+      const [a, b] = oi && !oj ? [even(i - 1, j), even(i + 1, j)] : !oi && oj ? [even(i, j - 1), even(i, j + 1)] : [even(i - 1, j - 1), even(i + 1, j + 1)];
+      n = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    }
+    coarseN.push(n);
+  }
+  const q8 = v => Math.max(-127, Math.min(127, Math.round(v * 127)));
+  const write = (v, i, j, drop) => {
+    const g = j * N + i, h = at(i, j);
+    // World coordinates, so a vertex shared by two chunks is bit-identical in
+    // both and their edges rasterise without hairline gaps.
+    pos[v * 3] = x0 + i * s; pos[v * 3 + 1] = h - drop; pos[v * 3 + 2] = z0 + j * s;
+    morph[v] = coarse(i, j) - drop;
+    nrm[v * 4] = q8(fine[g][0]); nrm[v * 4 + 1] = q8(fine[g][1]); nrm[v * 4 + 2] = q8(coarseN[g][0]); nrm[v * 4 + 3] = q8(coarseN[g][1]);
+    water[v] = drop ? -1e4 : W[g];
+  };
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) write(j * N + i, i, j, 0);
+
+  // Light: sunlight by horizon search, and a broad hollow-darkening term.
+  const sun = new Float32Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const g = j * N + i, x = x0 + i * s, z = z0 + j * s, h = at(i, j);
+    sun[g] = sunlight(x, z, h + 0.3, s);
+    // Broad hollows only, measured the same way at every level of detail so
+    // neighbouring chunks agree along their shared edges.
+    let hollow = 0;
+    for (const r of [7, 26]) {
+      const around = (macroHeight(x + r, z) + macroHeight(x - r, z) + macroHeight(x, z + r) + macroHeight(x, z - r)) * 0.25;
+      hollow += Math.max(0, around - macroHeight(x, z)) / r * 1.4;
+    }
+    shade[g * 4] = Math.round(sun[g] * 255);
+    shade[g * 4 + 1] = Math.round(255 * Math.max(0.35, 1 - hollow));
+    shade[g * 4 + 2] = Math.round(bank[g] * 255);
+    shade[g * 4 + 3] = kind[g] * 120;
+  }
+
+  let v = N * N;
+  const border = [];
+  for (let i = 0; i < QUADS; i++) border.push([i, 0]);
+  for (let j = 0; j < QUADS; j++) border.push([QUADS, j]);
+  for (let i = QUADS; i > 0; i--) border.push([i, QUADS]);
+  for (let j = QUADS; j > 0; j--) border.push([0, j]);
+  const drop = 2 * s + 1;
+  for (const [i, j] of border) {
+    write(v, i, j, drop);
+    const g = j * N + i;
+    shade.set(shade.subarray(g * 4, g * 4 + 4), v * 4);
+    v++;
+  }
+
+  // Water: the same grid, keeping only triangles with a wet corner.
+  const parts = [[], [], [], []];
+  const wet = g => W[g] > at(g % N, (g / N) | 0) + 0.002;
+  for (let j = 0; j < QUADS; j++) for (let i = 0; i < QUADS; i++) {
+    const a = j * N + i, b = a + 1, c = a + N, d = c + 1, list = parts[(i < HALF ? 0 : 1) + (j < HALF ? 0 : 2)];
+    if (wet(a) || wet(c) || wet(d)) list.push(a, c, d);
+    if (wet(a) || wet(d) || wet(b)) list.push(a, d, b);
+  }
+  const wetIdx = parts.flat();
+  let waterMesh = null;
+  if (wetIdx.length) {
+    const wpos = new Float32Array(N * N * 3), wter = new Float32Array(N * N * 2), wflow = new Int8Array(N * N * 4);
+    for (let g = 0; g < N * N; g++) {
+      const i = g % N, j = (g / N) | 0;
+      wpos[g * 3] = x0 + i * s; wpos[g * 3 + 1] = W[g]; wpos[g * 3 + 2] = z0 + j * s;
+      wter[g * 2] = at(i, j); wter[g * 2 + 1] = coarse(i, j);
+      wflow[g * 4] = q8(FX[g] / 2.5); wflow[g * 4 + 1] = q8(FZ[g] / 2.5); wflow[g * 4 + 2] = kind[g] * 60; wflow[g * 4 + 3] = q8(sun[g]);
+    }
+    waterMesh = {pos: wpos, terrain: wter, flow: wflow, index: new Uint16Array(wetIdx), parts: parts.map(p => p.length)};
+  }
+
+  let minY = Infinity, maxY = -Infinity;
+  for (let g = 0; g < N * N; g++) { const h = pos[g * 3 + 1]; if (h < minY) minY = h; if (h > maxY) maxY = h; }
+  return {level, ix, iz, x0, z0, size, minY, maxY, ground: {pos, morph, nrm, water, shade}, water: waterMesh};
+}
+
+// The triangle list shared by every chunk: grid, then skirt.
+// The triangle list shared by every chunk, ordered by quarter (each quarter's
+// grid, then its stretch of skirt) so a chunk can draw just some quarters.
+export const HALF = QUADS / 2;
+export function chunkIndex() {
+  const quarters = [[], [], [], []];
+  const q = (i, j) => (i < HALF ? 0 : 1) + (j < HALF ? 0 : 2);
+  for (let j = 0; j < QUADS; j++) for (let i = 0; i < QUADS; i++) {
+    const a = j * N + i, b = a + 1, c = a + N, d = c + 1;
+    quarters[q(i, j)].push(a, c, d, a, d, b);
+  }
+  const ring = [];
+  for (let i = 0; i < QUADS; i++) ring.push([i, 0]);
+  for (let j = 0; j < QUADS; j++) ring.push([QUADS, j]);
+  for (let i = QUADS; i > 0; i--) ring.push([i, QUADS]);
+  for (let j = QUADS; j > 0; j--) ring.push([0, j]);
+  const base = N * N, R = ring.length;
+  for (let k = 0; k < R; k++) {
+    const [ia, ja] = ring[k], [ib, jb] = ring[(k + 1) % R];
+    const a = ja * N + ia, b = jb * N + ib, sa = base + k, sb = base + (k + 1) % R;
+    quarters[q((ia + ib) / 2, (ja + jb) / 2)].push(a, b, sb, a, sb, sa);
+  }
+  return {index: new Uint16Array(quarters.flat()), quarter: quarters[0].length};
+}

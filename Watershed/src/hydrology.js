@@ -149,14 +149,16 @@ export function buildTile(tx, tz) {
     // its surface balances what flows in.
     const depths = cells.map(c => h[c]).sort((a, b) => a - b);
     const maxArea = Math.max(1, inflow / (EVAPORATION * CELL * CELL));
-    let level = spill;
-    if (depths.length > maxArea) level = Math.min(spill, depths[Math.max(0, Math.floor(maxArea) - 1)] + 0.05);
+    // Settle a hand's breadth below the lip so flat ground just outside
+    // the basin never floods between the 8 m samples.
+    let level = spill - 0.12;
+    if (depths.length > maxArea) level = Math.min(level, depths[Math.max(0, Math.floor(maxArea) - 1)] + 0.05);
     if (level - depths[0] < LAKE_DEPTH) level = -Infinity;
     let wetCells = 0;
     for (const v of depths) if (v < level) wetCells++;
     if (wetCells < 3) level = -Infinity;
     levels.push(rim ? -Infinity : level);
-    closed.push(level < spill - 0.05);
+    closed.push(level < spill - 0.2);
   }
 
   // A lake that never fills to its lip has no outflow: gather the flow again,
@@ -171,27 +173,9 @@ export function buildTile(tx, tz) {
     acc[r] += acc[i] * fade[(r - i === 1 || i - r === 1 || r - i === CELLS || i - r === CELLS) ? 0 : 1];
   }
 
-  // Lake level per cell, spread one cell past the shore so shorelines are
-  // resolved exactly against the drawn ground.
+  // Lake surface per cell (only cells inside a lake's basin).
   const lake = new Float32Array(COUNT).fill(-1e4);
   for (let i = 0; i < COUNT; i++) if (lakeId[i] >= 0 && levels[lakeId[i]] > -1e3) lake[i] = levels[lakeId[i]];
-  const wet = lake.slice();
-  for (let i = 0; i < COUNT; i++) {
-    if (lake[i] > -1e3) continue;
-    const k = i % CELLS, j = (i / CELLS) | 0;
-    let best = -1e4;
-    for (let d = 0; d < 8; d++) {
-      const kk = k + NX[d], jj = j + NZ[d];
-      if (kk < 0 || jj < 0 || kk >= CELLS || jj >= CELLS) continue;
-      best = Math.max(best, lake[jj * CELLS + kk]);
-    }
-    for (let d = 0; d < 4; d++) {
-      const kk = k + 2 * NX[d], jj = j + 2 * NZ[d];
-      if (kk < 0 || jj < 0 || kk >= CELLS || jj >= CELLS) continue;
-      best = Math.max(best, lake[jj * CELLS + kk]);
-    }
-    if (best > h[i] - 6) wet[i] = best;
-  }
 
   // 4. Streams. A cell is a channel once its catchment passes the threshold;
   // each channel is traced downhill until it meets water or another channel.
@@ -219,7 +203,7 @@ export function buildTile(tx, tz) {
     if (pts.length >= 3) lines.push(pts);
   }
 
-  return {tx, tz, ox, oz, h, acc, wet, lines: lines.map(p => shapeLine(p, h, acc, ox, oz))};
+  return {tx, tz, ox, oz, h, acc, lake, lines: lines.map(p => shapeLine(p, h, acc, ox, oz))};
 }
 
 // Turn a chain of grid cells into a smooth, meandering polyline carrying a
@@ -242,7 +226,7 @@ function shapeLine(cells, h, acc, ox, oz) {
     let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
     const drop = Math.abs(b[3] - a[3]) / Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]));
     const ends = Math.min(1, i / 6, (n - 1 - i) / 6);
-    const m = ends * 3.2 * Math.max(0, 1 - drop * 9) * noise(p[0] / 37, p[1] / 37, SEED);
+    const m = ends * 5.5 * Math.max(0, 1 - drop * 7) * (noise(p[0] / 41, p[1] / 41, SEED) + 0.7 * noise(p[0] / 97, p[1] / 97, SEED + 1));
     xs[i] = p[0] - tz * m; zs[i] = p[1] + tx * m;
   }
   // Water surface: the ground below, never rising downstream.
@@ -251,7 +235,7 @@ function shapeLine(cells, h, acc, ox, oz) {
   for (let i = 0; i < n; i++) {
     const q = pts[i][2];
     const r = Math.max(0, Math.sqrt(q) - Math.sqrt(STREAM_START));
-    const width = Math.min(16, 0.8 + 0.012 * r);
+    const width = Math.min(16, 0.8 + 0.012 * r) * (1 + 0.45 * noise(xs[i] / 19, zs[i] / 19, SEED + 2));
     const depth = Math.min(1.7, 0.16 + 0.0028 * r);
     const ground = macroHeight(xs[i], zs[i]);
     level = Math.min(level, ground - depth * 0.35);
