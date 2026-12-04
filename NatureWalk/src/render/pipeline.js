@@ -181,6 +181,24 @@ export class Pipeline {
     }
   }
 
+  // Batch meshes are created on first use, so a model first seen mid-walk
+  // would compile its view and shadow shaders then. One frame with a hidden
+  // instance of every model in every pass compiles them all while loading.
+  warmUp(env) {
+    const batches = this.batchLists.flat();
+    for (const batch of batches) batch.warming = true;
+    this.shadows.invalidate();
+    try {
+      this.render(env, 0);
+    } finally {
+      for (const batch of batches) {
+        batch.warming = false;
+        for (const drawable of Object.values(batch.drawables)) { drawable.mesh.visible = false; drawable.revision = -1; }
+      }
+      this.shadows.invalidate();
+    }
+  }
+
   hideShadowBatches() {
     for (const batches of this.batchLists) for (const batch of batches) batch.hideShadow();
   }

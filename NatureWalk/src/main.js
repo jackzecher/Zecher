@@ -181,6 +181,7 @@ class App {
     this.ui.loading(true, null, 0.94);
     await nextFrame();
     try { this.renderer.compile(this.scene, this.camera); } catch (e) { /* compile is an optimisation only */ }
+    this.pipeline.warmUp(this.env);
     this.pipeline.render(this.env, 0);
     if (!this.pipeline.hasVisibleFrame()) {
       if (!this.compatibility && !this.renderer.getContext().isContextLost()) {
@@ -461,22 +462,37 @@ class App {
   }
 
   refreshInstances(force = false) {
+    // A walking refresh is split over two frames: trees, then the ground
+    // props and the shadow regions both changed.
+    if (this.pendingProps && !force) {
+      const {cells, x, z} = this.pendingProps;
+      this.pendingProps = null;
+      this.props.update(cells, x, z);
+      this.trackShadowTiles();
+      return;
+    }
+    this.pendingProps = null;
     const w = this.walker;
     const moved = this.lastRefresh ? Math.hypot(w.x - this.lastRefresh.x, w.z - this.lastRefresh.z) : 1e9;
     if (!force && moved < 2.5 && !(this.cellsDirty && moved > 0.5) && !(this.cellsDirty && performance.now() - this.lastRefresh.t > 1000)) return;
     this.lastRefresh = {x: w.x, z: w.z, t: performance.now()};
     this.cellsDirty = false;
-    const trees = [], near = [];
+    const cells = [], near = [];
     for (const c of this.wantCells) {
       if (!this.scatter.has(c.cx, c.cz, false)) continue;
       const cell = this.scatter.get(c.cx, c.cz, false);
-      for (const t of cell.trees) trees.push(t);
+      cells.push(cell);
       if (cell.full) near.push(cell);
     }
-    this.trees.update(trees, w.x, w.z);
-    this.props.update(near, w.x, w.z);
-    for (const batches of this.pipeline.batchLists) for (const batch of batches) batch.trackShadowTiles(this.pipeline.shadows.markDirty);
+    this.trees.update(cells, w.x, w.z);
     this.nearCells = near;
+    if (!force) { this.pendingProps = {cells: near, x: w.x, z: w.z}; return; }
+    this.props.update(near, w.x, w.z);
+    this.trackShadowTiles();
+  }
+
+  trackShadowTiles() {
+    for (const batches of this.pipeline.batchLists) for (const batch of batches) batch.trackShadowTiles(this.pipeline.shadows.markDirty);
   }
 
   updateLights() {
@@ -698,7 +714,7 @@ class App {
     this.worldStream.dispose();
     this.terrain.dispose(); this.grass.dispose();
     for (const k of ['birds', 'animals', 'insects', 'discovery']) if (this[k]) { this[k].dispose(); this[k] = null; }
-    this.lastRefresh = null; this.cellCentre = null;
+    this.lastRefresh = null; this.cellCentre = null; this.pendingProps = null;
     await this.start(options);
   }
 }

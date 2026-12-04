@@ -4,8 +4,6 @@ function instanceAttribute(count, size) {
   return new THREE.InstancedBufferAttribute(new Float32Array(count * size), size).setUsage(THREE.DynamicDrawUsage);
 }
 
-const instanceMatrix = new THREE.Matrix4();
-const instanceBounds = new THREE.Sphere();
 
 function intersectsInstance(m, i, centre, half, planes, padding) {
   const x = m[i + 12] + m[i] * centre.x + m[i + 4] * centre.y + m[i + 8] * centre.z;
@@ -17,6 +15,12 @@ function intersectsInstance(m, i, centre, half, planes, padding) {
       Math.abs(n.x * m[i + 8] + n.y * m[i + 9] + n.z * m[i + 10]) * half.z;
     if (n.x * x + n.y * y + n.z * z + constant < -radius - padding) return false;
   }
+  return true;
+}
+
+function sameValues(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
   return true;
 }
 
@@ -53,7 +57,8 @@ export class InstanceBatches {
   }
 
   acquire(x, z, padding) {
-    const key = `${Math.floor(x / this.tileSize)},${Math.floor(z / this.tileSize)}`;
+    // A numeric key: a string per instance per refresh fed the collector.
+    const key = Math.floor(x / this.tileSize) * 1048576 + Math.floor(z / this.tileSize);
     let tile = this.tiles.get(key);
     if (!tile) {
       if (this.used === this.chunks.length) {
@@ -99,15 +104,28 @@ export class InstanceBatches {
 
   finish() {
     this.revision++;
+    const {center: c, radius: r} = this.geometry.boundingSphere;
     for (let i = 0; i < this.used; i++) {
-      const tile = this.chunks[i];
-      tile.bounds.makeEmpty();
-      for (let j = 0; j < tile.count; j++) {
-        instanceMatrix.fromArray(tile.matrices, j * 16);
-        tile.bounds.union(instanceBounds.copy(this.geometry.boundingSphere).applyMatrix4(instanceMatrix));
+      const tile = this.chunks[i], m = tile.matrices;
+      // Box around each instance's bounding sphere, then a sphere around the
+      // box: slightly looser than an exact union and far cheaper.
+      let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+      for (let o = 0, end = tile.count * 16; o < end; o += 16) {
+        const x = m[o + 12] + m[o] * c.x + m[o + 4] * c.y + m[o + 8] * c.z;
+        const y = m[o + 13] + m[o + 1] * c.x + m[o + 5] * c.y + m[o + 9] * c.z;
+        const z = m[o + 14] + m[o + 2] * c.x + m[o + 6] * c.y + m[o + 10] * c.z;
+        const scale = Math.sqrt(Math.max(m[o] * m[o] + m[o + 1] * m[o + 1] + m[o + 2] * m[o + 2],
+          m[o + 4] * m[o + 4] + m[o + 5] * m[o + 5] + m[o + 6] * m[o + 6],
+          m[o + 8] * m[o + 8] + m[o + 9] * m[o + 9] + m[o + 10] * m[o + 10]));
+        const e = r * scale;
+        if (x - e < x0) x0 = x - e; if (x + e > x1) x1 = x + e;
+        if (y - e < y0) y0 = y - e; if (y + e > y1) y1 = y + e;
+        if (z - e < z0) z0 = z - e; if (z + e > z1) z1 = z + e;
       }
+      if (tile.count === 0) { tile.bounds.makeEmpty(); continue; }
+      tile.bounds.center.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
       // Shader deformation extends past the rest-pose geometry bounds.
-      tile.bounds.radius += tile.padding;
+      tile.bounds.radius = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 + tile.padding;
     }
   }
 
@@ -120,7 +138,7 @@ export class InstanceBatches {
     for (const [key, tile] of this.tiles) {
       const old = previous.get(key);
       const matrices = tile.matrices.subarray(0, tile.count * 16);
-      if (old && old.matrices.length === matrices.length && matrices.every((value, i) => value === old.matrices[i])) {
+      if (old && sameValues(old.matrices, matrices)) {
         next.set(key, old);
       } else {
         const bounds = tile.bounds.getBoundingBox(new THREE.Box3());
@@ -132,7 +150,38 @@ export class InstanceBatches {
     for (const [key, old] of previous) if (!next.has(key)) dirty(old.bounds);
   }
 
+  // Draw one off-screen instance in this pass so its shader is compiled
+  // while loading instead of the first time this model comes into view.
+  warm(pass) {
+    const drawable = this.drawable(pass, 1);
+    const {mesh} = drawable;
+    mesh.visible = true;
+    mesh.count = 1;
+    mesh.instanceMatrix.array.set([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -1e5, 0, 1]);
+    mesh.instanceMatrix.clearUpdateRanges();
+    mesh.instanceMatrix.needsUpdate = true;
+    drawable.revision = -1;
+  }
+
+  drawable(pass, count) {
+    let drawable = this.drawables[pass];
+    if (!drawable) {
+      const mesh = this.createMesh(count);
+      mesh.name = this.name;
+      mesh.castShadow = pass === 'shadow';
+      mesh.receiveShadow = this.receiveShadow;
+      mesh.customDepthMaterial = this.customDepthMaterial;
+      mesh.userData.staticShadow = !this.customDepthMaterial;
+      mesh.frustumCulled = false;
+      mesh.boundingSphere = new THREE.Sphere();
+      drawable = this.drawables[pass] = {mesh, revision: -1, ranges: []};
+      this.group.add(mesh);
+    }
+    return drawable;
+  }
+
   prepare(frustum, pass) {
+    if (this.warming) { this.warm(pass); return; }
     const selected = this.selection;
     selected.length = 0;
     const planes = this.edgePlanes;
@@ -168,23 +217,11 @@ export class InstanceBatches {
       }
     }
 
-    let drawable = this.drawables[pass];
     if (count === 0) {
-      if (drawable) drawable.mesh.visible = false;
+      if (this.drawables[pass]) this.drawables[pass].mesh.visible = false;
       return;
     }
-    if (!drawable) {
-      const mesh = this.createMesh(count);
-      mesh.name = this.name;
-      mesh.castShadow = pass === 'shadow';
-      mesh.receiveShadow = this.receiveShadow;
-      mesh.customDepthMaterial = this.customDepthMaterial;
-      mesh.userData.staticShadow = !this.customDepthMaterial;
-      mesh.frustumCulled = false;
-      mesh.boundingSphere = new THREE.Sphere();
-      drawable = this.drawables[pass] = {mesh, revision: -1, ranges: []};
-      this.group.add(mesh);
-    }
+    const drawable = this.drawable(pass, count);
     const {mesh} = drawable;
     mesh.visible = true;
     if (drawable.revision === this.revision && drawable.ranges.length === selected.length &&

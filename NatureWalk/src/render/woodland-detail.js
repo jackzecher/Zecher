@@ -205,6 +205,28 @@ export class WoodlandDetail {
     this.direction = new THREE.Vector3();
     this.sphere = new THREE.Sphere();
     this.last = null;
+    // Ground samples, colony noise and rest poses depend only on where a
+    // point lies, so each tile keeps them while it stays near the walker.
+    this.cache = new Map();
+    this.generation = -1;
+    this.stamp = 0;
+  }
+
+  // The view-independent part of one point, or null where the floor is bare.
+  measure(ground, rx, rz, chance) {
+    const s = this.sample;
+    if (!ground.sampleWoodland(rx, rz, s)) return null;
+    const colony = 0.5 + 0.5 * ground.world.nMisc.get(rx * 0.68 + 5.8, rz * 0.68 - 1.7);
+    const pose = this.pose;
+    this.normal.set(-s.slopeX, 1, -s.slopeZ).normalize();
+    pose.quaternion.setFromUnitVectors(this.up, this.normal)
+      .multiply(this.spin.setFromAxisAngle(this.up, TAU * chance));
+    pose.position.set(rx, s.height + 0.006, rz);
+    const scale = (0.69 + chance * 0.62) * (0.89 + 0.19 * colony);
+    pose.scale.set(scale, scale * (0.82 + 0.40 * colony), scale);
+    pose.updateMatrix();
+    return {height: s.height, needles: s.needles, leaves: s.leaves, carpet: s.carpet, earth: s.earth, colony,
+      matrix: pose.matrix.toArray(new Float32Array(16))};
   }
 
   update(ground, camera) {
@@ -218,19 +240,36 @@ export class WoodlandDetail {
     this.last = {x, z, direction: this.direction.clone(), window: ground.window, density};
     for (const mesh of this.meshes) mesh.count = 0;
     if (density < 0.12) return;
-    const tile = this.tileSize;
+    if (this.generation !== ground.generation) { this.cache.clear(); this.generation = ground.generation; }
+    const stamp = ++this.stamp;
+    const tile = this.tileSize, points = this.points;
     for (let j = Math.floor((z - RADIUS) / tile); j <= Math.floor((z + RADIUS) / tile); j++) {
       for (let i = Math.floor((x - RADIUS) / tile); i <= Math.floor((x + RADIUS) / tile); i++) {
+        // Points are stored in rising rank, and none in this tile can be
+        // nearer than its closest edge: stop at the first rank out of reach.
+        const tx = i * tile, tz = j * tile;
+        const gx = Math.max(tx - x, 0, x - tx - tile), gz = Math.max(tz - z, 0, z - tz - tile);
+        const reach = 1.14 * (1 - smoothstep(9.5, RADIUS, Math.sqrt(gx * gx + gz * gz)));
+        if (reach < points[0][3]) continue;
         const pattern = Math.imul(i * 73856093 ^ j * 19349663, 0x9e3779b1) >>> 29;
-        for (const [px, pz, chance, rank] of this.points) {
+        const key = i * 1048576 + j;
+        let entry = this.cache.get(key);
+        if (!entry) this.cache.set(key, entry = {points: new Array(points.length), stamp});
+        entry.stamp = stamp;
+        for (let k = 0; k < points.length; k++) {
+          const point = points[k], rank = point[3];
+          if (rank > reach) break;
+          const px = point[0], pz = point[1], chance = point[2];
           const u = pattern & 1 ? pz : px, v = pattern & 1 ? px : pz;
           const rx = i * tile + (pattern & 2 ? tile - u : u);
           const rz = j * tile + (pattern & 4 ? tile - v : v);
           const distance = Math.hypot(rx - x, rz - z);
           const falloff = 1 - smoothstep(9.5, RADIUS, distance);
-          if (falloff * 1.14 < rank || !ground.sampleWoodland(rx, rz, this.sample)) continue;
-          const s = this.sample;
-          const colony = 0.5 + 0.5 * ground.world.nMisc.get(rx * 0.68 + 5.8, rz * 0.68 - 1.7);
+          if (falloff * 1.14 < rank || !ground.groundOpen(rx, rz)) continue;
+          let s = entry.points[k];
+          if (s === undefined) s = entry.points[k] = this.measure(ground, rx, rz, chance);
+          if (s === null) continue;
+          const colony = s.colony;
           const needles = s.needles * 0.61 * (1 - smoothstep(10.0, 15.3, distance));
           const leaves = s.leaves * (0.71 + 0.57 * colony) + s.earth * 0.26 + s.carpet * 0.12;
           const carpet = s.carpet * (1 - U.uBare.value * 0.94) * (0.43 + 0.72 * smoothstep(0.2, 0.7, colony));
@@ -246,18 +285,11 @@ export class WoodlandDetail {
           this.sphere.center.set(rx, s.height, rz);
           this.sphere.radius = 0.62 + 0.11 * distance;
           if (!ground.frustum.intersectsSphere(this.sphere)) continue;
-          const pose = this.pose;
-          this.normal.set(-s.slopeX, 1, -s.slopeZ).normalize();
-          pose.quaternion.setFromUnitVectors(this.up, this.normal)
-            .multiply(this.spin.setFromAxisAngle(this.up, TAU * chance));
-          pose.position.set(rx, s.height + 0.006, rz);
-          const scale = (0.69 + chance * 0.62) * (0.89 + 0.19 * colony);
-          pose.scale.set(scale, scale * (0.82 + 0.40 * colony), scale);
-          pose.updateMatrix();
-          mesh.setMatrixAt(mesh.count++, pose.matrix);
+          mesh.instanceMatrix.array.set(s.matrix, mesh.count++ * 16);
         }
       }
     }
+    for (const [key, entry] of this.cache) if (entry.stamp !== stamp) this.cache.delete(key);
     for (const mesh of this.meshes) {
       if (mesh.count === 0) continue;
       mesh.instanceMatrix.clearUpdateRanges();

@@ -160,6 +160,7 @@ export class Grass {
     this.coverTexture.magFilter = this.coverTexture.minFilter = THREE.LinearFilter;
     this.coverOrigin = new THREE.Vector2();
     this.window = null;            // {i0, j0}: integer texel coordinate of the window's min corner
+    this.generation = 0;           // bumped when the window is refilled from scratch
     this.valid = new THREE.Vector4(1e9, 1e9, -1e9, -1e9);
     this.pending = null;
     this.s = {};
@@ -443,6 +444,7 @@ export class Grass {
       if (Math.max(Math.abs(cx - c0x), Math.abs(cz - c0z)) > N * TEXEL * 0.4) this.window = null;
     }
     if (!this.window) {
+      this.generation++;
       this.window = this.windowFor(cx, cz);
       const {i0, j0} = this.window;
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) this.sampleTexel(i0 + i, j0 + j);
@@ -490,14 +492,18 @@ export class Grass {
     return ((((j % N) + N) % N) * N + (((i % N) + N) % N)) * 4;
   }
 
-  sampleGround(x, z, sample) {
+  // Inside the loaded window and not under a trunk, log or stone.
+  groundOpen(x, z) {
     const v = this.valid;
     if (x < v.x || x > v.z || z < v.y || z > v.w) return false;
     const cover = COVER_METRES / COVER_N;
     const coverX = Math.floor((x - this.coverOrigin.x) / cover);
     const coverZ = Math.floor((z - this.coverOrigin.y) / cover);
-    if (this.cover[coverZ * COVER_N + coverX] < 224) return false;
+    return this.cover[coverZ * COVER_N + coverX] >= 224;
+  }
 
+  sampleGround(x, z, sample) {
+    if (!this.groundOpen(x, z)) return false;
     const gX = x / TEXEL, gZ = z / TEXEL;
     const i = Math.floor(gX), j = Math.floor(gZ);
     const u = gX - i, v0 = gZ - j;

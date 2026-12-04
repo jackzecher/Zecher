@@ -8,6 +8,7 @@ import {createScannedTreeMaterials, createSpruceMaterials, scanGeometry, trunkFo
 import {createVeteranBaseSampler, veteranBaseVertices} from '../world/veteran-base.js';
 import {buildSpruceDetail, buildSpruceWood, shapeSpruce, spruceDetailMaterial} from './spruce-detail.js';
 import {InstanceBatches} from './instance-batches.js';
+import {CELL as SCATTER_CELL} from '../world/scatter.js';
 
 const V3 = THREE.Vector3;
 const LOD = {near: [22, 30], far: [112, 130], shrub: [62, 74]};
@@ -739,7 +740,6 @@ export class TreeSystem {
     this.variants = [];
     this.materials = {};
     this.batches = [];
-    this.detail = new WeakMap();
   }
 
   // Grows every variant, yielding between species so a loading bar can move.
@@ -992,8 +992,20 @@ export class TreeSystem {
 
   setAmbient(sky, ground) { this.impMaterial.uniforms.uAmbSky.value.copy(sky); this.impMaterial.uniforms.uAmbGround.value.copy(ground); }
 
-  // Assign instances to levels of detail. `trees` is an array of placements.
-  update(trees, cx, cz) {
+  // Every impostor in a scatter cell, packed once for bulk copies.
+  packImpostors(cell) {
+    if (cell.impostors?.owner === this) return cell.impostors;
+    const list = cell.trees.filter(t => this.variants[t.variant]?.spec.impostor);
+    const pos = new Float32Array(list.length * 3), par = new Float32Array(list.length * 4);
+    list.forEach((t, k) => {
+      pos[k * 3] = t.x; pos[k * 3 + 1] = t.y; pos[k * 3 + 2] = t.z;
+      par[k * 4] = t.scale; par[k * 4 + 1] = this.impIndex.get(t.variant); par[k * 4 + 2] = t.hue; par[k * 4 + 3] = t.flip;
+    });
+    return (cell.impostors = {owner: this, count: list.length, pos, par});
+  }
+
+  // Assign instances to levels of detail. `cells` are scatter cells.
+  update(cells, cx, cz) {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new V3(), p = new V3(), e = new THREE.Euler();
     for (const batch of this.batches) batch.begin();
     let imp = 0, near = 0, mid = 0;
@@ -1003,41 +1015,66 @@ export class TreeSystem {
       if (!batch) return;
       const tile = batch.acquire(t.x, t.z, 1.8);
       const n = tile.count++;
-      p.set(t.x, t.y, t.z); e.set(t.tiltX, t.rot, t.tiltZ); q.setFromEuler(e); s.setScalar(t.scale);
-      m.compose(p, q, s);
-      m.toArray(tile.matrices, n * 16);
+      // Placements never move, so their transform is composed only once.
+      if (!t.matrix) {
+        p.set(t.x, t.y, t.z); e.set(t.tiltX, t.rot, t.tiltZ); q.setFromEuler(e); s.setScalar(t.scale);
+        t.matrix = m.compose(p, q, s).toArray(new Float32Array(16));
+      }
+      tile.matrices.set(t.matrix, n * 16);
       const a = tile.data;
       a[n * 4] = t.hue; a[n * 4 + 1] = t.moss; a[n * 4 + 2] = t.lag; a[n * 4 + 3] = t.phase;
     };
-    for (const t of trees) {
-      const d = Math.hypot(t.x - cx, t.z - cz);
-      const v = this.variants[t.variant];
-      if (!v) continue;
-      const previous = this.detail.get(t);
-      // Stagger whole-tree switches and give each a small dead band.
-      // Adjacent representations never compete for the same screen pixels.
-      const limit = (range, level) => THREE.MathUtils.lerp(range[0], range[1], t.phase)
-        + (previous === undefined ? 0 : previous <= level ? 1.6 : -1.6);
-      const level = d < limit(LOD.near, 0) ? 0 : d < limit(v.spec.shrub ? LOD.shrub : LOD.far, 1) ? 1 : 2;
-      this.detail.set(t, level);
-      if (level < 2) {
-        const lod = level === 0 && t.spruceStudy && d < 12 ? (this.spruceStudy ?? this.buildSpruceStudy(v.lods[0])) : v.lods[level];
-        write(lod.bark, t);
-        if (!v.scanned || U.uBare.value < 0.98) write(lod.leaf, t);
-        if (lod.detail && (t.spruceStudy || d < 10)) write(lod.detail, t);
-        if (level === 0) near++; else mid++;
-      } else if (v.spec.impostor) {
-        if (imp >= this.impCapacity) {
-          this.impCapacity *= 2;
+    // Past the farthest switch every tree in a cell is an impostor, so most
+    // cells copy a packed run instead of visiting each tree.
+    const allFar = LOD.far[1] + 1.6;
+    for (const cell of cells) {
+      const x0 = cell.cx * SCATTER_CELL, z0 = cell.cz * SCATTER_CELL;
+      const gx = Math.max(x0 - cx, 0, cx - x0 - SCATTER_CELL), gz = Math.max(z0 - cz, 0, cz - z0 - SCATTER_CELL);
+      if (gx * gx + gz * gz > allFar * allFar) {
+        const packed = this.packImpostors(cell);
+        if (imp + packed.count > this.impCapacity) {
+          while (imp + packed.count > this.impCapacity) this.impCapacity *= 2;
           geo.setAttribute('iPos', new THREE.InstancedBufferAttribute(new Float32Array(this.impCapacity * 3), 3).setUsage(THREE.DynamicDrawUsage));
           geo.setAttribute('iParams', new THREE.InstancedBufferAttribute(new Float32Array(this.impCapacity * 4), 4).setUsage(THREE.DynamicDrawUsage));
-          iPos = geo.getAttribute('iPos'); iPar = geo.getAttribute('iParams');
-          imp = 0; // restart fill into the larger buffers
-          return this.update(trees, cx, cz);
+          return this.update(cells, cx, cz);
         }
-        iPos.array[imp * 3] = t.x; iPos.array[imp * 3 + 1] = t.y; iPos.array[imp * 3 + 2] = t.z;
-        iPar.array[imp * 4] = t.scale; iPar.array[imp * 4 + 1] = this.impIndex.get(t.variant); iPar.array[imp * 4 + 2] = t.hue; iPar.array[imp * 4 + 3] = t.flip;
-        imp++;
+        if (cell.lodOwner !== this) { for (const t of cell.trees) t.lod = 2; cell.lodOwner = this; }
+        iPos.array.set(packed.pos, imp * 3);
+        iPar.array.set(packed.par, imp * 4);
+        imp += packed.count;
+        continue;
+      }
+      cell.lodOwner = null;
+      for (const t of cell.trees) {
+        const v = this.variants[t.variant];
+        if (!v) continue;
+        const dx = t.x - cx, dz = t.z - cz, d = Math.sqrt(dx * dx + dz * dz);
+        // Stagger whole-tree switches and give each a small dead band.
+        // Adjacent representations never compete for the same screen pixels.
+        // The level is kept on the placement: a map lookup per tree per
+        // refresh cost more than the rest of this loop.
+        const previous = t.lod, w = t.phase, far = v.spec.shrub ? LOD.shrub : LOD.far;
+        const nearLimit = (1 - w) * LOD.near[0] + w * LOD.near[1] + (previous === undefined ? 0 : previous <= 0 ? 1.6 : -1.6);
+        const farLimit = (1 - w) * far[0] + w * far[1] + (previous === undefined ? 0 : previous <= 1 ? 1.6 : -1.6);
+        const level = d < nearLimit ? 0 : d < farLimit ? 1 : 2;
+        t.lod = level;
+        if (level < 2) {
+          const lod = level === 0 && t.spruceStudy && d < 12 ? (this.spruceStudy ?? this.buildSpruceStudy(v.lods[0])) : v.lods[level];
+          write(lod.bark, t);
+          if (!v.scanned || U.uBare.value < 0.98) write(lod.leaf, t);
+          if (lod.detail && (t.spruceStudy || d < 10)) write(lod.detail, t);
+          if (level === 0) near++; else mid++;
+        } else if (v.spec.impostor) {
+          if (imp >= this.impCapacity) {
+            this.impCapacity *= 2;
+            geo.setAttribute('iPos', new THREE.InstancedBufferAttribute(new Float32Array(this.impCapacity * 3), 3).setUsage(THREE.DynamicDrawUsage));
+            geo.setAttribute('iParams', new THREE.InstancedBufferAttribute(new Float32Array(this.impCapacity * 4), 4).setUsage(THREE.DynamicDrawUsage));
+            return this.update(cells, cx, cz); // restart fill into the larger buffers
+          }
+          iPos.array[imp * 3] = t.x; iPos.array[imp * 3 + 1] = t.y; iPos.array[imp * 3 + 2] = t.z;
+          iPar.array[imp * 4] = t.scale; iPar.array[imp * 4 + 1] = this.impIndex.get(t.variant); iPar.array[imp * 4 + 2] = t.hue; iPar.array[imp * 4 + 3] = t.flip;
+          imp++;
+        }
       }
     }
     for (const batch of this.batches) batch.finish();

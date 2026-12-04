@@ -408,56 +408,62 @@ export class PropSystem {
     for (const p of this.pools) p.begin();
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new V3(), pv = new V3();
     const basis = new THREE.Matrix4(), up = new V3(), right = new V3(), outward = new V3();
-    const put = (pool, x, y, z, rx, ry, rz, sx, sy, sz, a, b, c, d, axis) => {
+    const put = (owner, pool, x, y, z, rx, ry, rz, sx, sy, sz, a, b, c, d, axis) => {
       // The plant shader applies wind and player push through the instance
       // transform twice. Vines can have a different scale along their stem.
       const padding = pool.sways ? 0.58 * Math.max(sx * sx, sy * sy, sz * sz) / Math.max(1e-4, sx * sx) : 0.01;
       const tile = pool.acquire(x, z, padding);
       const n = tile.count++;
-      if (axis) {
-        up.fromArray(axis).normalize();
-        outward.set(Math.sin(ry), 0, Math.cos(ry));
-        right.crossVectors(up, outward).normalize();
-        outward.crossVectors(right, up);
-        q.setFromRotationMatrix(basis.makeBasis(right, up, outward));
-      } else {
-        q.setFromEuler(e.set(rx, ry, rz));
+      // Placements never move, so their transform is composed only once.
+      if (!owner.matrix) {
+        if (axis) {
+          up.fromArray(axis).normalize();
+          outward.set(Math.sin(ry), 0, Math.cos(ry));
+          right.crossVectors(up, outward).normalize();
+          outward.crossVectors(right, up);
+          q.setFromRotationMatrix(basis.makeBasis(right, up, outward));
+        } else {
+          q.setFromEuler(e.set(rx, ry, rz));
+        }
+        pv.set(x, y, z); s.set(sx, sy, sz);
+        owner.matrix = m.compose(pv, q, s).toArray(new Float32Array(16));
       }
-      pv.set(x, y, z); s.set(sx, sy, sz);
-      m.compose(pv, q, s); m.toArray(tile.matrices, n * 16);
+      tile.matrices.set(owner.matrix, n * 16);
       const at = tile.data, o = n * 4;
       at[o] = a; at[o + 1] = b; at[o + 2] = c; at[o + 3] = d;
     };
     for (const cell of cells) {
-      const ccx = (cell.cx + 0.5) * 32, ccz = (cell.cz + 0.5) * 32;
-      const cd = Math.hypot(ccx - cx, ccz - cz);
-      if (cd < RANGES.rock[1] + 24) for (const r of cell.rocks) {
-        const d = Math.hypot(r.x - cx, r.z - cz);
+      // Nearest point of the cell: a cell wholly out of range is skipped.
+      const x0 = cell.cx * 32, z0 = cell.cz * 32;
+      const gx = Math.max(x0 - cx, 0, cx - x0 - 32), gz = Math.max(z0 - cz, 0, cz - z0 - 32);
+      const cd = Math.sqrt(gx * gx + gz * gz);
+      if (cd < RANGES.rock[1] + 4) for (const r of cell.rocks) {
+        const dx = r.x - cx, dz = r.z - cz, d = Math.sqrt(dx * dx + dz * dz);
         if (d > (r.pebble ? 25 : RANGES.rock[1] + 4)) continue;
         const pool = r.wall ? this.wallStones[r.variant] : r.pebble ? this.gravel[r.variant % this.gravel.length]
           : (d < 18 + r.sx * 1.8 ? this.rocks : this.rockFar)[r.variant];
-        put(pool, r.x, r.y, r.z, r.tilt, r.rot, r.tilt * 0.7, r.sx, r.sy, r.sz, r.moss,
+        put(r, pool, r.x, r.y, r.z, r.tilt, r.rot, r.tilt * 0.7, r.sx, r.sy, r.sz, r.moss,
           0.5 + 0.5 * Math.sin(r.x * 3.1 + r.z), (r.x * 0.37 + r.z * 0.11) % 1, 0);
       }
-      if (cd < RANGES.log[1] + 24) for (const l of cell.logs) {
-        const d = Math.hypot(l.x - cx, l.z - cz);
+      if (cd < RANGES.log[1] + 4) for (const l of cell.logs) {
+        const dx = l.x - cx, dz = l.z - cz, d = Math.sqrt(dx * dx + dz * dz);
         if (d > (l.variant < 4 ? RANGES.log[1] + 4 : 32)) continue;
         const pool = (d < 16 + l.length * 0.44 ? this.logs : this.logFar)[l.variant];
         const wear = l.variant >= 4 && l.variant < 7 ? 1 : l.giant ? 0.41 : 0.09;
-        put(pool, l.x, l.y, l.z, 0, -l.rot, l.pitch, l.length, l.radius, l.radius, l.moss, 0, l.variant * 0.23, wear);
+        put(l, pool, l.x, l.y, l.z, 0, -l.rot, l.pitch, l.length, l.radius, l.radius, l.moss, 0, l.variant * 0.23, wear);
       }
-      if (cd < RANGES.plant[1] + 24) for (const p of cell.plants) {
-        const d = Math.hypot(p.x - cx, p.z - cz);
+      if (cd < RANGES.plant[1] + 4) for (const p of cell.plants) {
+        const dx = p.x - cx, dz = p.z - cz, d = Math.sqrt(dx * dx + dz * dz);
+        const range = p.type === PLANT.flower ? RANGES.flower : p.type === PLANT.mushroom ? RANGES.mushroom : RANGES.plant;
+        if (d > range[1] + 4) continue;
         const model = this.plants[p.type];
         let pool = model;
         if (Array.isArray(model)) pool = model[Math.floor(p.hue * model.length)][d < 13 ? 'near' : 'far'];
         if (p.type === PLANT.flower) pool = this.flowers[p.kind];
         if (p.type === PLANT.mushroom) pool = this.mushrooms[p.kind || 0];
         if (!pool) continue;
-        const range = p.type === PLANT.flower ? RANGES.flower : p.type === PLANT.mushroom ? RANGES.mushroom : RANGES.plant;
-        if (d > range[1] + 4) continue;
         const heightScale = p.type === PLANT.vine ? p.length / IVY_SEGMENT_LENGTH : p.scale;
-        put(pool, p.x, p.y, p.z, 0, p.rot, 0, p.scale, heightScale, p.scale, p.hue, p.kind || 0, 0, p.hue, p.direction);
+        put(p, pool, p.x, p.y, p.z, 0, p.rot, 0, p.scale, heightScale, p.scale, p.hue, p.kind || 0, 0, p.hue, p.direction);
       }
     }
     for (const p of this.pools) p.finish();
