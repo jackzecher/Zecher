@@ -79,8 +79,8 @@ export class Environment {
     U.uAutumn.value = s === 'autumn' ? 1 : 0;
     U.uSpring.value = s === 'spring' ? 1 : 0;
     U.uBare.value = s === 'winter' ? 1 : 0;
-    const grass = {spring: [0.19, 0.33, 0.075], summer: [0.18, 0.28, 0.075], autumn: [0.26, 0.27, 0.1], winter: [0.3, 0.27, 0.16]}[s];
-    const dry = {spring: [0.32, 0.36, 0.14], summer: [0.44, 0.4, 0.18], autumn: [0.48, 0.38, 0.19], winter: [0.3, 0.28, 0.21]}[s];
+    const grass = {spring: [0.117, 0.24, 0.068], summer: [0.107, 0.202, 0.065], autumn: [0.184, 0.21, 0.087], winter: [0.216, 0.198, 0.134]}[s];
+    const dry = {spring: [0.235, 0.268, 0.12], summer: [0.312, 0.290, 0.143], autumn: [0.37, 0.29, 0.15], winter: [0.255, 0.223, 0.161]}[s];
     U.uGrassColor.value.setRGB(...grass);
     U.uGrassDry.value.setRGB(...dry);
     const canopy = {spring: [0.13, 0.2, 0.07], summer: [0.08, 0.14, 0.05], autumn: [0.2, 0.13, 0.05], winter: [0.11, 0.1, 0.08]}[s];
@@ -144,8 +144,8 @@ export class Environment {
     U.uNight.value = smoothstep(-3, -12, e);
 
     // Main light: the sun, or the moon once the sun has set.
-    const sunI = smoothstep(-1.5, 7, e) * (1.15 + 2.7 * smoothstep(4, 45, e)) * w.sun;
-    const sunCol = this.c.setRGB(1, 0.46, 0.2).lerp(new THREE.Color(1, 0.94, 0.86), smoothstep(1, 28, e));
+    const sunI = smoothstep(-1.5, 7, e) * (1.10 + 2.28 * smoothstep(4, 45, e)) * w.sun;
+    const sunCol = this.c.setRGB(1, 0.46, 0.2).lerp(new THREE.Color(1, 0.96, 0.90), smoothstep(1, 28, e));
     U.uSunColor.value.copy(sunCol).multiplyScalar(Math.max(sunI, 0.0001) / Math.max(w.sun, 0.05));
     if (e > -3) {
       this.lightDir.copy(sun); if (this.lightDir.y < 0.06) { this.lightDir.y = 0.06; this.lightDir.normalize(); }

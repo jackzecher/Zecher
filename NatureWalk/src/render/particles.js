@@ -222,7 +222,7 @@ export class Particles {
     this.leafLevel += (leaf - this.leafLevel) * Math.min(1, dt * 0.3);
     this.leaves.material.uniforms.uPetals.value = season === 'spring' ? 1 : 0;
     set(this.leaves, this.leafLevel);
-    // Motes glitter in shafts of sun under the trees.
+    // Motes glitter in shafts of sun under the trees and over still water.
     const sunny = env.state.sun * Math.max(0, Math.min(1, (env.elevation - 2) / 10));
     this.motes.material.uniforms.uShafts.value = sunny * (0.35 + 0.65 * s.forest) * (1 - env.rain);
     set(this.motes, sunny > 0.05 ? 0.7 : 0);

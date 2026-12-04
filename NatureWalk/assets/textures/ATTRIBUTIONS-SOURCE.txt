@@ -13,6 +13,13 @@ Files: textures/ground_color.jpg, ground_normal.jpg, ground_roughness.jpg
 Source: 1K diffuse, OpenGL normal, and roughness maps. Re-encoded for mobile;
 roughness reduced to 256px. Original scanned material covers about 2 x 2 meters.
 
+Ground 037 — ambientCG, CC0
+https://ambientcg.com/view?id=Ground037
+Files: textures/turf_color.jpg, textures/turf_relief.jpg
+Source: 1K surface photogrammetry of mossy woodland ground. The relief
+map packs displacement in red and OpenGL normal X and Y in green and blue.
+Original scanned material covers about 2.1 x 2.1 meters.
+
 Bark Brown 02 — Rob Tuytel / Poly Haven
 https://polyhaven.com/a/bark_brown_02
 Files: textures/bark_color.jpg, bark_normal.jpg, bark_roughness.jpg
@@ -27,6 +34,26 @@ Source: 1K diffuse and OpenGL normal maps, reduced to 512px and re-encoded.
 Original material covers about 2.7 x 2.7 meters.
 The matching 1K displacement scan is packaged as stone_height.jpg.
 
+Rock Face 04 — Dimitrios Savva / Poly Haven, CC0
+https://polyhaven.com/a/rock_face_04
+Files: textures/cliff_color.jpg, textures/cliff_normal.jpg, textures/cliff_relief.jpg
+Source: 1K diffuse and OpenGL normal maps. The relief map packs displacement
+in red and ambient occlusion in green.
+
+Aerial Rocks 04 — Rob Tuytel / Poly Haven, CC0
+https://polyhaven.com/a/aerial_rocks_04
+File: textures/cliff_talus.jpg
+Source: 1K diffuse map used on the debris slopes below cliffs.
+
+Island Tree 01 — Rob Tuytel (scanning and processing), Rico Cilliers
+(cleanup and processing) / Poly Haven, CC0
+https://polyhaven.com/a/island_tree_01
+Files: textures/veteran-trunk-*.jpg, textures/veteran-bough-*.jpg,
+textures/veteran-leaves.png, and assets/meshes/veteran-*.bin
+Source: 1K glTF. Adapted for the ancient tree landmark. The trunk and
+branches are decimated and rescaled, and the crown uses a reduced set of
+curved leaves from the source with an opacity mask derived from its atlas.
+
 The golf-only files course_moss_color.jpg and course_moss_normal.jpg are
 colour-graded and tangent-normal derivatives of the original moss_color.jpg
 photo listed below. They contain no new third-party images. Production script:
@@ -40,10 +67,11 @@ Original material covers about 3 x 3 meters.
 
 Fern 02 — Rico Cilliers (modeling), Rob Tuytel (scanning) / Poly Haven
 https://polyhaven.com/a/fern_02
-File: textures/fern.png
-Source: 1K diffuse and alpha maps. One scanned frond was isolated, resampled,
-and packed into a 512px RGBA texture. The polygon model is not included or used.
-The two compact original source maps are included in development/texture_sources.
+Files: meshes/fern-a.bin through meshes/fern-d.bin and their -far variants,
+textures/fern-clumps.webp, textures/fern-clumps-normal.jpg.
+All four original clump meshes are packed with quantized coordinates and UVs.
+The 1K diffuse, alpha and OpenGL normal maps retain the photographed leaf detail.
+The older textures/fern.png is a single-frond crop of the same source.
 
 Original procedural artwork created specifically for Forest Meadow:
 textures/leaf.png, leaf_oak.png, leaf_cluster.png, litter.png, grass.png,
@@ -56,3 +84,52 @@ Exact source download URLs and hashes of the packaged output files are recorded
 in texture_manifest.json. The generated runtime requires no online downloads.
 
 Verified against the official Poly Haven asset and license pages on 2026-10-17.
+
+Norway Spruce v1 by tevy, CC0 1.0 Universal.
+https://tevy.dev/models/norway-spruce
+The spruce meshes and bark and needle maps were converted from the v1
+LOD0 and LOD1 GLBs for the offline runtime. The lowest live boughs were
+trimmed for a woodland silhouette, retaining the dead branch stubs.
+
+Forest Ground 03 — Poly Haven, CC0 1.0 Universal.
+https://polyhaven.com/a/forrest_ground_03
+The 1K diffuse and OpenGL normal maps provide the needle litter in the
+single spruce study. They are packaged as spruce-litter-color.jpg and
+spruce-litter-normal.jpg.
+
+Bark 014 — ambientCG, CC0 1.0 Universal.
+https://ambientcg.com/view?id=Bark014
+The 1K diffuse and OpenGL normal maps provide the photographed conifer
+bark on the study tree, packaged as spruce-study-bark*.jpg. The relief
+texture packs displacement, ambient occlusion and roughness in RGB order.
+
+Forest Leaves 03 and Roots — Poly Haven, CC0 1.0 Universal.
+https://polyhaven.com/a/forest_leaves_03
+https://polyhaven.com/a/roots
+The diffuse and OpenGL normal maps are packed with Forest Ground 03 into
+woodland-floor-color.jpg and woodland-floor-normal.jpg. The loose leaves,
+twigs and exposed roots are modeled geometry.
+Four individually traced leaves from the 4K Forest Leaves 03 diffuse scan
+provide the diffuse atlas woodland-loose-leaves.jpg.
+
+Rock Moss Set 01 — Kless Gyzen / Poly Haven, CC0 1.0 Universal.
+https://polyhaven.com/a/rock_moss_set_01
+The six rock scans supply boulders, cobbles and gravel at three mesh resolutions.
+The original diffuse, tangent-space normal and roughness maps are packaged as
+stone-scan-{color,normal,roughness}.jpg.
+
+Dead Tree Trunk — Rob Tuytel / Poly Haven, CC0 1.0 Universal.
+https://polyhaven.com/a/dead_tree_trunk
+Dead Tree Trunk 02 — Jenelle van Heerden and Rico Cilliers / Poly Haven, CC0 1.0 Universal.
+https://polyhaven.com/a/dead_tree_trunk_02
+Reduced-resolution wood scans and diffuse, normal, and ARM maps supply the
+fallen trees. Packaged as meshes/deadwood-*.bin and textures/deadwood-*.jpg.
+
+Root Cluster 02 — Poly Haven, CC0 1.0 Universal.
+https://polyhaven.com/a/root_cluster_02
+Three scanned root fragments and their surface maps. Packaged as
+meshes/root-scan-*.bin and textures/root-scan-*.jpg.
+
+River Small Rocks — Rob Tuytel and Rico Cilliers / Poly Haven, CC0 1.0 Universal.
+https://polyhaven.com/a/river_small_rocks
+The diffuse and normal maps supply creek gravel in the woodland terrain atlas.

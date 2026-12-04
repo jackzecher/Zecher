@@ -1,5 +1,5 @@
-// Wander: the walk takes itself. A slow amble that drifts toward clearings
-// and landmarks, keeps off steep ground, steps around trunks,
+// Wander: the walk takes itself. A slow amble that drifts toward water,
+// clearings and landmarks, keeps off steep ground, steps around trunks,
 // pauses now and then, and lets the gaze wander a little.
 import {Rng, clamp, smoothstep} from '../core/random.js';
 
@@ -22,7 +22,7 @@ export class Wander {
     this.goalTimer -= dt;
     if (!this.goal || this.goalTimer <= 0 || Math.hypot(this.goal.x - w.x, this.goal.z - w.z) < 8) this.pickGoal();
 
-    // Pauses now and then to look around.
+    // Pauses to look around, longer near water and landmarks.
     if (this.pause > 0) {
       this.pause -= dt;
       this.lookAround(dt, 1);
@@ -39,6 +39,7 @@ export class Wander {
       for (const d of [2.5, 6, 11]) {
         const x = w.x - Math.sin(a) * d, z = w.z - Math.cos(a) * d;
         const q = world.sample(x, z, this.s);
+        if (q.water !== undefined && q.water - q.h > 0.35) score -= 6 / d;
         const n = world.normalAt(x, z, 1);
         if (n[1] < 0.78) score -= (0.78 - n[1]) * 30 / d;
         for (const c of w.colliders(x, z)) if (Math.hypot(c.x - x, c.z - z) < c.r + 0.7) score -= 4 / d;
@@ -77,6 +78,9 @@ export class Wander {
     this.goalTimer = this.rng.range(60, 150);
     // Something interesting within reach, else a far point roughly ahead.
     const options = [];
+    if (app.nearPond && app.nearPond.dist > 12 && app.nearPond.dist < 120) options.push({x: app.nearPond.pond.x, z: app.nearPond.pond.z, w: 2});
+    const nb = world.nearestBrook(w.x, w.z, 100);
+    if (nb && nb.dist > 15) options.push({x: nb.brook.x[nb.index], z: nb.brook.z[nb.index], w: 1.5});
     for (const s of world.sitesNear(w.x, w.z, 260)) if (Math.hypot(s.x - w.x, s.z - w.z) > 30) options.push({x: s.x, z: s.z, w: 1});
     if (options.length && this.rng.chance(0.55)) {
       const o = options[this.rng.weighted(options.map(o => o.w))];

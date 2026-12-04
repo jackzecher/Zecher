@@ -1,5 +1,5 @@
 // The walker: an unhurried first-person body that follows the ground,
-// slows on slopes, steps around trunks and over small logs,
+// slows on slopes and in water, steps around trunks and over small logs,
 // and reports footsteps by surface.
 import * as THREE from 'three';
 import {clamp, lerp, smoothstep} from '../core/random.js';
@@ -18,6 +18,7 @@ export class Walker {
     this.sitting = 0; this.sitTarget = 0;
     this.s = {};
     this.surface = 'grass';
+    this.inWater = 0;
     this.onStep = null;
     this.eyeY = 0;
     this.lean = 0;
@@ -32,7 +33,10 @@ export class Walker {
   }
 
   groundAt(x, z) {
-    return this.world.heightAt(x, z);
+    const s = this.world.sample(x, z, this.s);
+    let g = s.h;
+    if (s.water !== undefined) g = Math.max(s.h, Math.min(s.water - 0.25, s.h + 0.0));
+    return g;
   }
 
   colliders(x, z) {
@@ -60,23 +64,28 @@ export class Walker {
     let dx = (fwdX * input.y + rightX * input.x) * target;
     let dz = (fwdZ * input.y + rightZ * input.x) * target;
 
-    // Slopes slow the stride.
+    // Slopes and water slow the stride.
+    const s = this.world.sample(this.x, this.z, this.s);
     const n = this.world.normalAt(this.x, this.z, 0.8);
     const sp = Math.hypot(dx, dz);
     if (sp > 1e-3) {
       const ux = dx / sp, uz = dz / sp;
       const along = -(n[0] * ux + n[2] * uz) / Math.max(n[1], 0.2);   // rise per metre along travel
-      const k = along > 0 ? clamp(1 - along * 1.4, 0.3, 1) : clamp(1 + along * 0.35, 0.75, 1);
+      let k = along > 0 ? clamp(1 - along * 1.4, 0.3, 1) : clamp(1 + along * 0.35, 0.75, 1);
+      const depth = s.water !== undefined ? s.water - s.h : 0;
+      if (depth > 0) k *= clamp(1 - depth * 1.1, 0.35, 1);
       dx *= k; dz *= k;
     }
     const acc = 1 - Math.exp(-dt * (sp > 1e-3 ? 4.5 : 6));
     this.vx = lerp(this.vx, dx, acc); this.vz = lerp(this.vz, dz, acc);
 
     let nx = this.x + this.vx * dt, nz = this.z + this.vz * dt;
-    // Too steep: slide back along the contour.
+    // Too steep or too deep: slide back along the contour.
     const blocked = (x, z) => {
+      const q = this.world.sample(x, z, {});
+      if (q.water !== undefined && q.water - q.h > 0.75) return true;
       const qn = this.world.normalAt(x, z, 0.6);
-      return qn[1] < 0.6 && this.world.heightAt(x, z) > this.ground + 0.05;
+      return qn[1] < 0.6 && q.h > this.ground + 0.05;
     };
     if (blocked(nx, nz)) {
       if (!blocked(nx, this.z)) nz = this.z;
@@ -86,6 +95,7 @@ export class Walker {
     // Trunks, boulders, walls; small logs can be stepped over.
     for (const c of this.colliders(nx, nz)) {
       if (c.log && c.top !== undefined && c.top - this.ground < 0.55) continue;
+      if (c.log && c.bottom > this.ground + 1.90) continue;
       const ox = nx - c.x, oz = nz - c.z, d = Math.hypot(ox, oz), r = c.r + 0.28;
       if (d < r && d > 1e-4) { nx = c.x + ox / d * r; nz = c.z + oz / d * r; }
     }
@@ -102,6 +112,7 @@ export class Walker {
     this.ground = g + step;
     this.y = lerp(this.y, this.ground, 1 - Math.exp(-dt * (this.ground > this.y ? 14 : 9)));
     const q = this.world.sample(this.x, this.z, this.s);
+    this.inWater = q.water !== undefined ? clamp((q.water - q.h) / 0.5, 0, 1) : 0;
     this.surface = this.surfaceAt(q);
 
     // Head bob and footsteps.
@@ -109,7 +120,7 @@ export class Walker {
     if (this.speed > 0.15) {
       const prev = this.stepPhase;
       this.stepPhase += dt * (1.75 + 0.45 * Math.min(pace, 2)) * Math.PI;
-      if (Math.floor(prev / Math.PI) !== Math.floor(this.stepPhase / Math.PI) && this.onStep) this.onStep(this.surface, Math.min(pace, 2));
+      if (Math.floor(prev / Math.PI) !== Math.floor(this.stepPhase / Math.PI) && this.onStep) this.onStep(this.surface, Math.min(pace, 2), this.inWater);
     }
     const amp = smoothstep(0.1, 1.2, this.speed) * this.bobAmount;
     const bobY = Math.abs(Math.sin(this.stepPhase)) * 0.035 * amp - 0.017 * amp;
@@ -128,7 +139,9 @@ export class Walker {
   }
 
   surfaceAt(q) {
+    if (q.water !== undefined) return 'water';
     if (this.snow > 0.3) return 'snow';
+    if (q.waterEdge < 1.2) return 'mud';
     const n = this.world.normalAt(this.x, this.z, 0.8);
     if (q.rock > 0.6 || n[1] < 0.75) return 'rock';
     return q.forest > 0.5 ? 'litter' : 'grass';

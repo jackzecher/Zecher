@@ -3,32 +3,22 @@
 // Blades thin out continuously with distance and part around the walker.
 import * as THREE from 'three';
 import {patch, U} from './shared.js';
-import {clamp, smoothstep} from '../core/random.js';
+import {Rng, clamp, smoothstep} from '../core/random.js';
 import {CELL} from '../world/scatter.js';
+import {spruceFloorWeight} from '../world/spruce-study.js';
+import {FORMS, GrassHeads, grassForm} from './grass-heads.js';
+import {woodlandFloor, woodlandGrassRetention} from '../world/woodland-floor.js';
+import {WoodlandDetail} from './woodland-detail.js';
 
 const N = 160;            // texels per side of the ground-data window
 const TEXEL = 0.7;        // metres per texel
 const TILE = 4;           // metres per grass patch
 const BLADES = 1024;      // blades per patch at full density
 const RADIUS = 42;        // grass draw radius
-const TURF_ROOTS = 32 ** 2;
-const TURF_LEAVES = 8;    // short leaves per root
+const TURF_ROOTS = 48 ** 2;
+const TURF_LEAVES = 4;    // short leaves per root
 const COVER_N = 384;      // finer mask for the footprints of rocks and logs
-const COVER_METRES = N * TEXEL;
-// Dry ground, meadow and damp/shaded ground, in that order. Shape values are
-// blade height (m), half width (m), lean and taper. Seed values are spawn
-// probability, plume width and height multiplier.
-const FORMS = [
-  {shape: [0.21, 0.0020, 0.39, 0.47], tint: [0.88, 0.95, 1.12], seed: [0.04, 0.032, 1.54], seedColor: [0.30, 0.24, 0.12]}, // fine fescue
-  {shape: [0.29, 0.0026, 0.54, 0.83], tint: [0.83, 1.02, 0.89], seed: [0.12, 0.068, 1.39], seedColor: [0.37, 0.25, 0.13]}, // common bent
-  {shape: [0.23, 0.0037, 0.28, 0.61], tint: [0.98, 0.94, 0.76], seed: [0.08, 0.037, 1.64], seedColor: [0.31, 0.23, 0.10]}, // dog's-tail
-  {shape: [0.36, 0.0045, 0.45, 1.04], tint: [0.96, 0.96, 0.70], seed: [0.12, 0.038, 1.38], seedColor: [0.44, 0.33, 0.13]}, // sweet vernal grass
-  {shape: [0.41, 0.0064, 0.62, 0.81], tint: [1.10, 1.04, 0.93], seed: [0.18, 0.075, 1.47], seedColor: [0.53, 0.30, 0.27]}, // Yorkshire fog
-  {shape: [0.49, 0.0076, 0.36, 0.48], tint: [0.76, 0.89, 0.88], seed: [0.20, 0.091, 1.51], seedColor: [0.38, 0.32, 0.14]}, // cocksfoot
-  {shape: [0.38, 0.0031, 0.85, 0.72], tint: [0.71, 0.81, 0.71], seed: [0.16, 0.072, 1.76], seedColor: [0.39, 0.30, 0.16]}, // tufted hair-grass
-  {shape: [0.46, 0.0084, 0.76, 0.92], tint: [0.72, 1.00, 0.85], seed: [0.05, 0.038, 1.28], seedColor: [0.31, 0.31, 0.16]}, // wood millet
-];
-
+export const COVER_METRES = N * TEXEL;
 function keepAt(d) {
   let k = d < 7 ? 1 : Math.pow(7 / d, 1.35);
   return k * (1 - smoothstep(RADIUS - 9, RADIUS, d));
@@ -61,7 +51,17 @@ function patchGeometry(detailed) {
   const pos = new Float32Array(BLADES * vertsPer * 3);
   const blade = new Float32Array(BLADES * vertsPer * 4);
   const idx = [];
-  for (const [b, root] of patchRoots(BLADES, 9871).entries()) {
+  const roots = patchRoots(BLADES, 9871);
+  const tufts = patchRoots(BLADES / 4, 78189);
+  const rng = new Rng(9314);
+  for (let b = 0; b < BLADES; b++) {
+    const root = roots[b];
+    if (b % 4 !== 0) {
+      const center = tufts[b % tufts.length];
+      const angle = rng.next() * Math.PI * 2, offset = rng.range(0.018, 0.10);
+      root[0] = clamp(center[0] + Math.cos(angle) * offset, 0.003, TILE - 0.003);
+      root[1] = clamp(center[1] + Math.sin(angle) * offset, 0.003, TILE - 0.003);
+    }
     let vertex = b * vertsPer;
     const write = (across, t, kind) => {
       pos.set([across, t, kind], vertex * 3);
@@ -89,10 +89,11 @@ function patchGeometry(detailed) {
 }
 
 function turfGeometry() {
-  const leaf = [[-1, 0], [1, 0], [-0.72, 0.49], [0.72, 0.49], [0, 1]];
+  // Two sections keep the thin leaf curved from the crown to its tip.
+  const leaf = [[0, 0], [-1, 0.32], [0.93, 0.32], [-0.60, 0.68], [0.59, 0.68], [0, 1]];
   const pos = new Float32Array(TURF_ROOTS * TURF_LEAVES * leaf.length * 3);
   const roots = new Float32Array(TURF_ROOTS * TURF_LEAVES * leaf.length * 4);
-  const indices = new Uint16Array(TURF_ROOTS * TURF_LEAVES * 9);
+  const indices = new Uint16Array(TURF_ROOTS * TURF_LEAVES * 12);
   let vertex = 0, index = 0;
   for (const root of patchRoots(TURF_ROOTS, 39019)) {
     for (let i = 0; i < TURF_LEAVES; i++) {
@@ -102,12 +103,12 @@ function turfGeometry() {
         roots.set(root, vertex * 4);
         vertex++;
       }
-      indices.set([b, b + 1, b + 2, b + 1, b + 3, b + 2, b + 2, b + 3, b + 4], index);
-      index += 9;
+      indices.set([b, b + 1, b + 2, b + 1, b + 3, b + 2, b + 2, b + 3, b + 4, b + 3, b + 5, b + 4], index);
+      index += 12;
     }
   }
   return {position: new THREE.BufferAttribute(pos, 3), aBlade: new THREE.BufferAttribute(roots, 4),
-    index: new THREE.BufferAttribute(indices, 1), indicesPerBlade: TURF_LEAVES * 9};
+    index: new THREE.BufferAttribute(indices, 1), indicesPerBlade: TURF_LEAVES * 12};
 }
 
 const GRASS_GROUND = /* glsl */`
@@ -139,7 +140,7 @@ const GRASS_GROUND = /* glsl */`
 `;
 
 export class Grass {
-  constructor(world, scene, scatter) {
+  constructor(world, scene, scatter, leafScan) {
     this.world = world;
     this.scene = scene;
     this.scatter = scatter;
@@ -149,6 +150,8 @@ export class Grass {
     this.texture.generateMipmaps = false;
     this.texture.needsUpdate = true;
     this.habitat = new Uint8Array(N * N * 4);
+    this.woodlandWeights = new Uint8Array(N * N * 4);
+    this.woodlandSample = {};
     this.habitatTexture = new THREE.DataTexture(this.habitat, N, N);
     this.habitatTexture.wrapS = this.habitatTexture.wrapT = THREE.RepeatWrapping;
     this.habitatTexture.magFilter = this.habitatTexture.minFilter = THREE.LinearFilter;
@@ -170,8 +173,6 @@ export class Grass {
       uGrassColor: U.uGrassColor, uGrassDry: U.uGrassDry,
       uGrassShape: {value: FORMS.map(f => new THREE.Vector4(...f.shape))},
       uGrassTint: {value: FORMS.map(f => new THREE.Vector3(...f.tint))},
-      uGrassSeed: {value: FORMS.map(f => new THREE.Vector3(...f.seed))},
-      uGrassSeedColor: {value: FORMS.map(f => new THREE.Vector3(...f.seedColor))},
     };
     this.material = this.createMaterial();
     const near = patchGeometry(true);
@@ -194,6 +195,8 @@ export class Grass {
     this.turfRange = {value: 13};
     this.turf = makeBatch(turfGeometry(), this.createTurfMaterial(), 'grassTurf', 1);
     this.batches = [...this.rings, this.turf];
+    this.heads = new GrassHeads(scene, patchRoots(81, 60873), TILE);
+    this.floorDetail = new WoodlandDetail(scene, patchRoots(400, 86131), TILE, leafScan);
     this.frustum = new THREE.Frustum();
     this.box = new THREE.Box3();
     this.mat4 = new THREE.Matrix4();
@@ -213,10 +216,11 @@ export class Grass {
         vec4 data = nwGrassGround(root, slope, clearance);
         float d = distance(root, cameraPosition.xz);
         vec2 habitatUv = (root / uGrassParams.x + 0.5) / uGrassParams.y;
-        float cover = texture2D(uGrassHabitat, habitatUv).a * clearance;
+        float growth = nwTurfGrowth(root, data.a);
+        float cover = min(1.0, texture2D(uGrassHabitat, habitatUv).a * mix(0.86, 1.19, growth)) * clearance;
         cover *= (1.0 - smoothstep(0.38, 0.78, length(slope))) * (1.0 - uSnow * 0.91);
         float appear = smoothstep(0.0, 0.12, cover - aBlade.w);
-        float fade = appear * (1.0 - smoothstep(uTurfRange * 0.58, uTurfRange, d));
+        float fade = appear * (1.0 - smoothstep(uTurfRange * 0.72, uTurfRange, d));
 
         // Each short leaf grows out from a slightly different point on the
         // crown. Vary its pitch and length so tufts overlap at ground level.
@@ -225,18 +229,18 @@ export class Grass {
         float phase = nwHash(root * 2.81) * 6.283185 + leaf * 2.39996;
         vec2 dir = vec2(cos(phase), sin(phase)), side = vec2(-dir.y, dir.x);
         float t = position.y;
-        float height = mix(0.115, 0.245, ran) * clamp(data.b, 0.60, 1.35) * fade;
-        float spread = mix(0.059, 0.133, fract(ran * 5.51)) * fade;
-        float width = mix(0.0043, 0.0076, ran) * fade;
+        float height = mix(0.049, 0.136, ran) * clamp(data.b, 0.73, 1.47) * mix(0.73, 1.13, growth) * fade;
+        float spread = mix(0.024, 0.086, fract(ran * 5.51)) * fade;
+        float width = mix(0.0016, 0.0043, ran) * fade;
         vec2 wind = normalize(uWind.xz + 0.0001) * uWind.y * 0.016 * uMovement;
         wind *= sin(uTime * 1.9 + dot(root, vec2(0.43, 0.31))) * fade;
-        vec2 offset = dir * (0.016 * ran * fade + spread * t * t) + wind * t * t;
+        vec2 offset = dir * (0.021 * ran * fade + spread * pow(t, 1.47)) + wind * t * t;
         offset += side * position.x * width;
-        nwTurfPos = vec3(root.x + offset.x, data.r - 0.018 + dot(slope, offset) + height * t * (1.0 - 0.21 * t), root.y + offset.y);
+        nwTurfPos = vec3(root.x + offset.x, data.r - 0.008 + dot(slope, offset) + height * t * (1.0 - 0.19 * t), root.y + offset.y);
         vec3 objectNormal = normalize(vec3(-slope.x + dir.x * 0.39 * t, 1.0, -slope.y + dir.y * 0.39 * t));
-        vec3 leafColor = mix(uGrassColor * vec3(0.81, 0.91, 0.82), uGrassDry * vec3(0.71, 0.66, 0.47),
-          clamp(data.a * 0.52 + ran * 0.24, 0.0, 1.0));
-        vTurfColor = leafColor * mix(0.31, 0.94, smoothstep(0.0, 1.0, t)) * mix(0.79, 1.08, aBlade.z);
+        vec3 leafColor = mix(uGrassColor * vec3(0.78, 0.94, 0.72), uGrassDry * vec3(0.69, 0.68, 0.46),
+          clamp(data.a * 0.56 + ran * 0.21 - growth * 0.14, 0.0, 1.0));
+        vTurfColor = leafColor * mix(0.27, 1.02, smoothstep(0.0, 0.9, t)) * mix(0.73, 1.14, aBlade.z);
       `], ['#include <begin_vertex>', 'vec3 transformed = nwTurfPos;']],
       fragment: [['#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal); nonPerturbedNormal = normal;'],
         ['#include <color_fragment>', 'diffuseColor.rgb = vTurfColor;']],
@@ -250,23 +254,14 @@ export class Grass {
       vertexHead: GRASS_GROUND + `uniform sampler2D uGrassHabitat;
         uniform vec4 uGrassShape[${FORMS.length}];
         uniform vec3 uGrassTint[${FORMS.length}];
-        uniform vec3 uGrassSeed[${FORMS.length}];
-        uniform vec3 uGrassSeedColor[${FORMS.length}];
-        varying vec3 vGColor; varying vec2 vBladeUV; varying vec3 vSeedHead;
-        int nwGrassForm(vec3 habitat, float dry, vec2 root, float chance) {
-          // A patch has a dominant form, with enough variation at its edges
-          // to mix naturally with the adjacent patch.
-          float shade = smoothstep(0.28, 0.78, habitat.x);
-          float damp = max(shade, (1.0 - dry) * 0.36);
-          float poor = smoothstep(0.20, 0.72, dry) * (1.0 - damp);
-          float group = nwNoise(root * 0.19 + vec2(4.3, 7.1)) * 0.65 + chance * 0.35;
-          float form = habitat.z * 0.8 + chance * 0.2;
-          if (group < damp * 0.83) return form + shade * 0.26 > 0.62 ? 7 : 6;
-          int variant = int(min(2.0, floor(form * 3.0)));
-          return (group > 1.0 - poor * 0.84 ? 0 : 3) + variant;
+        varying vec3 vGColor; varying vec2 vBladeUV;
+        int nwGrassForm(vec2 g) {
+          vec2 blend = vec2(aBlade.z, fract(aBlade.z * 17.271)) - 0.5;
+          ivec2 cell = ivec2(mod(floor(g + 0.5 + blend * 0.86), uGrassParams.y));
+          return int(round(texelFetch(uGrassHabitat, cell, 0).b * 255.0));
         }
         vec3 nwBladePos;`,
-      fragmentHead: `varying vec3 vGColor; varying vec2 vBladeUV; varying vec3 vSeedHead;`,
+      fragmentHead: `varying vec3 vGColor; varying vec2 vBladeUV;`,
       vertex: [['#include <beginnormal_vertex>', `
         vec3 objectNormal = vec3(0.0, 1.0, 0.0);
         {
@@ -280,46 +275,41 @@ export class Grass {
           vec2 grad;
           float clearance;
           vec4 data = nwGrassGround(root, grad, clearance);
-          vec3 habitat = texture2D(uGrassHabitat, (g + 0.5) / uGrassParams.y).rgb;
           float slope = length(grad);
           float dens = data.g * (1.0 - smoothstep(0.42, 0.85, slope)) * (1.0 - 0.65 * uSnow);
           float thr = keep * dens * clearance;
           float vis = clamp((thr - aBlade.w) / max(0.1 * thr, 0.012), 0.0, 1.0);
-          int form = nwGrassForm(habitat, data.a, root, rnd);
+          int form = nwGrassForm(g);
           vec4 shape = uGrassShape[form];
-          vec3 seed = uGrassSeed[form];
           float t = position.y;
           float basal = step(1.5, position.z);
           float folded = step(0.5, position.z) * (1.0 - basal);
-          float seedChance = seed.x * mix(1.0, 0.67, uSpring);
-          float stalk = step(1.0 - seedChance, aBlade.z) * folded * (1.0 - smoothstep(7.0, 10.0, d));
-          stalk *= 1.0 - max(uSnow, uBare);
-          float head = smoothstep(0.66, 0.85, t) * (1.0 - smoothstep(0.91, 1.0, t));
-          float H = shape.x * mix(0.52, 1.34, rnd) * data.b * sqrt(vis) * (1.0 - 0.8 * uSnow);
-          H *= mix(1.0, seed.z, stalk);
+          float H = shape.x * mix(0.45, 1.41, rnd * rnd) * data.b * sqrt(vis) * (1.0 - 0.8 * uSnow);
           float shortLeaf = 1.0 - smoothstep(6.0, 9.0, d);
           H *= mix(1.0, mix(0.38, 0.69, rnd2) * shortLeaf, basal);
-          float width = shape.y * pow(max(0.0, 1.0 - t), shape.w);
-          float stemWidth = mix(0.0012, seed.y * 0.24, head);
-          float W = mix(width, stemWidth, stalk) * mix(0.76, 1.26, rnd2) * step(0.001, vis);
+          float grassyBase = form == 0 || form == 6 ? 0.61 : 0.82;
+          float bladeProfile = mix(grassyBase, 1.0, smoothstep(0.0, 0.27, t));
+          float width = shape.y * bladeProfile * pow(max(0.0, 1.0 - t), shape.w);
+          float W = width * mix(0.76, 1.26, rnd2) * step(0.001, vis);
           W *= mix(1.0, shortLeaf, basal);
           float ang = rnd2 * 6.2831 + basal * 2.40;
           vec2 dir = vec2(cos(ang), sin(ang));
-          float turn = ang + folded * (1.0 - stalk) * (rnd - 0.5) * t * 2.0;
+          float turn = ang + folded * (rnd - 0.5) * t * 2.0;
           vec2 sideV = vec2(-sin(turn), cos(turn));
           float gust = nwGust(root);
           vec2 wdir = normalize(uWind.xz + 1e-4);
           float wind = uWind.y * (0.2 + 0.9 * gust) * uMovement;
           float flutter = sin(uTime * (2.3 + rnd * 2.4) + root.x * 1.3 + root.y * 0.7) * (0.06 + 0.16 * wind);
-          vec2 bend = dir * shape.z * mix(0.45, 1.15, rnd) * mix(1.0, 0.38, stalk) + wdir * (wind * 0.55 + flutter);
+          vec2 bend = dir * shape.z * mix(0.45, 1.15, rnd) + wdir * (wind * 0.55 + flutter);
           bend += basal * dir * 0.77;
           vec2 away = root - uPlayer.xz; float pd = length(away);
           float push = (1.0 - smoothstep(0.2, 0.85, pd)) * step(abs(uPlayer.y - data.r), 2.5);
           bend += away / max(pd, 1e-3) * push * 1.6;
           float bl = min(length(bend), 1.6);
-          vec3 p = vec3(root.x, data.r - 0.04, root.y);
-          float crease = (1.0 - abs(position.x)) * folded * (1.0 - stalk) * W * 0.64;
-          p.xz += dir * (basal * shortLeaf * 0.022 - crease) + bend * t * t * H + sideV * position.x * W;
+          vec3 p = vec3(root.x, data.r - 0.018, root.y);
+          float crease = (1.0 - abs(position.x)) * folded * W * mix(0.48, 0.94, rnd2);
+          float arc = pow(t, form == 7 || form == 8 ? 1.28 : mix(1.6, 2.9, rnd2));
+          p.xz += dir * (basal * shortLeaf * 0.018 - crease) + bend * arc * H + sideV * position.x * W;
           p.y += t * H * (1.0 - 0.46 * bl * t);
           nwBladePos = p;
           vec2 n = -grad + dir * (0.26 + 0.46 * t) + sideV * position.x * 0.19;
@@ -330,11 +320,11 @@ export class Grass {
           col *= uGrassTint[form] * mix(0.66, 0.99, rnd2);
           col = mix(col, uGrassDry * vec3(0.62, 0.55, 0.43), basal * step(0.82, rnd2) * 0.68);
           col = mix(col, col * vec3(1.12, 1.08, 0.85), t * t * 0.36);
-          col = mix(col, uGrassSeedColor[form], stalk * smoothstep(0.61, 0.85, t));
           col = mix(col, vec3(0.88, 0.9, 0.95), uSnow * t * 0.6);
-          vGColor = col * mix(0.38, 1.0, smoothstep(0.0, 0.62, t)) * (1.0 - 0.3 * uWet);
+          float aging = smoothstep(0.67, 0.97, t) * smoothstep(0.70, 1.0, rnd2 + data.a * 0.21);
+          col = mix(col, uGrassDry * vec3(0.87, 0.76, 0.51), aging * 0.54);
+          vGColor = col * mix(0.39, 1.0, smoothstep(0.0, 0.58, t)) * (1.0 - 0.27 * uWet);
           vBladeUV = vec2(position.x, t);
-          vSeedHead = vec3(stalk, clamp((seed.y - 0.031) * 16.0, 0.0, 1.0), rnd);
         }
         `], ['#include <begin_vertex>', 'vec3 transformed = nwBladePos;']],
       fragment: [
@@ -343,25 +333,8 @@ export class Grass {
         ['#include <color_fragment>', `
           float across = abs(vBladeUV.x);
           float midrib = 1.0 - smoothstep(0.06, 0.30, across);
-          vec2 bladePixel = fwidth(vBladeUV);
-          diffuseColor.rgb = vGColor * (0.95 + midrib * 0.075);
-          if (vSeedHead.x > 0.72 && vBladeUV.y > 0.73) {
-            // Alternate small florets on each side of the stalk. Wider
-            // panicles have more space between florets than tight spikes.
-            float row = (vBladeUV.y - 0.73) * mix(34.0, 24.0, vSeedHead.y);
-            float side = mod(floor(row), 2.0) * 2.0 - 1.0;
-            float offset = mix(0.23, 0.48, vSeedHead.y) * side;
-            float width = mix(0.62, 0.38, vSeedHead.y);
-            float y = (fract(row) - 0.5) * 1.65;
-            float floret = length(vec2((vBladeUV.x - offset) / width, y));
-            float stem = mix(0.21, 0.10, vSeedHead.y);
-            float aa = clamp((bladePixel.x / width + bladePixel.y * 48.0) * 0.3, 0.03, 0.32);
-            float cover = max(1.0 - smoothstep(1.0 - aa, 1.0 + aa, floret),
-                              1.0 - smoothstep(stem, stem + aa, across));
-            if (cover < 0.32) discard;
-            float shade = fract(floor(row) * 0.618 + vSeedHead.z);
-            diffuseColor.rgb *= mix(0.75, 1.11, shade);
-          }`],
+          float vein = cos(vBladeUV.x * 25.0 + 1.8 * vBladeUV.y) * 0.022;
+          diffuseColor.rgb = vGColor * (0.94 + midrib * 0.10 + vein);`],
         ['#include <lights_fragment_end>', `#include <lights_fragment_end>
           { vec3 L = (viewMatrix * vec4(uLightDir, 0.0)).xyz;
             float back = pow(max(dot(normalize(vViewPosition), L), 0.0), 3.0);
@@ -383,18 +356,41 @@ export class Grass {
     const d = this.data;
     d[o] = s.h;
     const dry = clamp(1 - s.moist * 1.2, 0, 1);
+    const bank = 1 - smoothstep(0.6, 5.5, s.waterEdge);
     const patch = clamp(0.5 + w.nMisc.get(x / 7.3 + 31, z / 7.3 - 17) * 0.78, 0, 1);
+    const slope = s.forest >= 0.37 && (s.rock >= 0.24 || s.gorgeBank > 0.10) ? 1 - w.normalAt(x, z, 1)[1] : 0;
+    const woodland = woodlandFloor(w, x, z, s, slope, this.woodlandSample);
+    this.woodlandWeights[o] = woodland.needles * 255;
+    this.woodlandWeights[o + 1] = woodland.leaves * 255;
+    this.woodlandWeights[o + 2] = woodland.carpet * 255;
+    this.woodlandWeights[o + 3] = woodland.earth * 255;
     this.habitat[o] = Math.round(s.forest * 255);
-    this.habitat[o + 1] = 0;
-    this.habitat[o + 2] = Math.round(patch * 255);
-    const outcrop = s.rock * smoothstep(0.45, 0.75, 0.5 + 0.5 * w.nMisc.get(x / 23, z / 23));
-    const gap = smoothstep(0.35, 0.75, patch);
-    const grassy = clamp(1 - s.forest * (0.95 - 0.55 * gap * (1 - s.conifer)), 0, 1);
-    const dens = clamp(grassy * (1 - clamp(outcrop * 0.7, 0, 1)) * (0.40 + 0.75 * smoothstep(0.19, 0.63, patch)), 0, 1);
-    // Short turf fills between the tall stands. In a meadow, variations
-    // in tall stems should read as cuts in height, not missing ground cover.
-    const turf = Math.pow(grassy, 1.6) * (1 - outcrop * 0.97) * (0.84 + 0.16 * patch);
-    const len = clamp((0.55 + 0.85 * s.open * (0.45 + s.moist) * (0.5 + patch)) * (1 - 0.35 * s.rock) * (1 - 0.3 * s.forest), 0.35, 1.7);
+    this.habitat[o + 1] = Math.round(bank * 255);
+    const grouping = clamp(0.52 + w.nMisc.get(x * 0.12 + 4.3, z * 0.12 + 7.1) * 0.62, 0, 1);
+    this.habitat[o + 2] = grassForm(s.forest, bank, patch, dry, grouping);
+    let dens = 0, turf = 0, len = 1;
+    if (s.water === undefined) {
+      const outcrop = s.rock * smoothstep(0.45, 0.75, 0.5 + 0.5 * w.nMisc.get(x / 23, z / 23));
+      const wet = smoothstep(2.2, 0.0, s.waterEdge) * 0.8;
+      const gap = smoothstep(0.35, 0.75, patch);
+      const grassy = clamp(1 - s.forest * (0.95 - 0.55 * gap * (1 - s.conifer)), 0, 1) * woodlandGrassRetention(woodland);
+      dens = grassy * (1 - clamp(outcrop * 0.7, 0, 1)) * (1 - wet * 0.85);
+      dens = clamp(dens * (0.48 + 0.68 * smoothstep(0.16, 0.62, patch)), 0, 1);
+      // Short turf fills between the tall stands. In a meadow, variations
+      // in tall stems should read as cuts in height, not missing ground cover.
+      turf = Math.pow(grassy, 1.10) * (1 - outcrop * 0.94) * (1 - wet * 0.94) * (0.90 + 0.24 * patch);
+      const scree = Math.max(s.cliffTalus * 0.9, s.cliffFace * 0.98);
+      dens *= 1 - scree;
+      turf *= 1 - scree;
+      if (s.waterEdge < 0.4) dens = turf = 0;
+      len = (0.55 + 0.85 * s.open * (0.45 + s.moist) * (0.5 + patch)) * (1 - 0.35 * s.rock) * (1 - 0.3 * s.forest);
+      len = clamp(len, 0.35, 1.7);
+      if (s.waterEdge < 4) len *= 1.15;
+      const needles = spruceFloorWeight(w.seed, x, z);
+      dens *= 1 - needles * 0.92;
+      turf *= 1 - needles * 0.91;
+      len *= 1 - needles * 0.53;
+    }
     this.habitat[o + 3] = Math.round(clamp(turf, 0, 1) * 255);
     d[o + 1] = dens; d[o + 2] = len; d[o + 3] = dry;
   }
@@ -428,12 +424,15 @@ export class Grass {
         const cell = this.scatter.get(cx, cz, true);
         for (const r of cell.rocks) {
           if (r.sy < 0.15) continue;
-          const long = r.variant === 8 || r.variant === 9;
-          paint(r.x, r.z, r.sx * (long ? 1.7 : 1) + 0.14, r.sz + 0.14, r.rot);
+          paint(r.x, r.z, r.sx + 0.09, r.sz + 0.09, r.rot, r.wall);
         }
-        for (const l of cell.logs) paint(l.x, l.z, l.length * 0.5 + 0.16, l.radius + 0.13, -l.rot, true);
-        for (const c of cell.colliders) if (c.tree) paint(c.x, c.z, c.r, c.r, 0);
-        for (const d of cell.landmarks || []) for (const f of d.cover || []) paint(f[0], f[1], f[2], f[3], f[4], f[5] === 1);
+        for (const l of cell.logs) if (l.variant < 4) {
+          paint(l.x, l.z, l.length * 0.5 + 0.16, l.radius + 0.13, -l.rot, true);
+        }
+        for (const c of cell.colliders) if (c.tree) {
+          const bark = Math.max(0.04, c.r - 0.13);
+          paint(c.x, c.z, bark, bark, 0);
+        }
       }
     }
     this.coverTexture.needsUpdate = true;
@@ -484,14 +483,71 @@ export class Grass {
       }
     }
     this.place(camera);
+    this.heads.update(this, camera);
+    this.floorDetail.update(this, camera);
     return !this.pending;
   }
 
   setValid(w) { this.valid.set((w.i0 + 1) * TEXEL, (w.j0 + 1) * TEXEL, (w.i0 + N - 2) * TEXEL, (w.j0 + N - 2) * TEXEL); }
 
+  texelIndex(i, j) {
+    return ((((j % N) + N) % N) * N + (((i % N) + N) % N)) * 4;
+  }
+
+  sampleGround(x, z, sample) {
+    const v = this.valid;
+    if (x < v.x || x > v.z || z < v.y || z > v.w) return false;
+    const cover = COVER_METRES / COVER_N;
+    const coverX = Math.floor((x - this.coverOrigin.x) / cover);
+    const coverZ = Math.floor((z - this.coverOrigin.y) / cover);
+    if (this.cover[coverZ * COVER_N + coverX] < 224) return false;
+
+    const gX = x / TEXEL, gZ = z / TEXEL;
+    const i = Math.floor(gX), j = Math.floor(gZ);
+    const u = gX - i, v0 = gZ - j;
+    sample.a = this.texelIndex(i, j); sample.b = this.texelIndex(i + 1, j);
+    sample.c = this.texelIndex(i, j + 1); sample.d = this.texelIndex(i + 1, j + 1);
+    sample.u = u; sample.v = v0;
+    const {a, b, c, d} = sample;
+    const data = this.data;
+    sample.slopeX = ((data[b] - data[a]) * (1 - v0) + (data[d] - data[c]) * v0) / TEXEL;
+    sample.slopeZ = ((data[c] - data[a]) * (1 - u) + (data[d] - data[b]) * u) / TEXEL;
+    sample.height = this.interpolateGround(data, 0, sample);
+    return true;
+  }
+
+  interpolateGround(data, channel, {a, b, c, d, u, v}) {
+    const top = data[a + channel] * (1 - u) + data[b + channel] * u;
+    const bottom = data[c + channel] * (1 - u) + data[d + channel] * u;
+    return top * (1 - v) + bottom * v;
+  }
+
+  sampleHead(x, z, random, sample) {
+    if (!this.sampleGround(x, z, sample)) return false;
+    sample.density = this.interpolateGround(this.data, 1, sample) *
+      (1 - smoothstep(0.42, 0.85, Math.hypot(sample.slopeX, sample.slopeZ)));
+    if (sample.density < 0.06) return false;
+    sample.length = this.interpolateGround(this.data, 2, sample);
+    const shuffle = random * 17.271 % 1;
+    const formI = Math.floor(x / TEXEL + 0.5 + (random - 0.5) * 0.86);
+    const formJ = Math.floor(z / TEXEL + 0.5 + (shuffle - 0.5) * 0.86);
+    sample.form = this.habitat[this.texelIndex(formI, formJ) + 2];
+    return true;
+  }
+
+  sampleWoodland(x, z, sample) {
+    if (!this.sampleGround(x, z, sample)) return false;
+    const weights = this.woodlandWeights;
+    sample.needles = this.interpolateGround(weights, 0, sample) / 255;
+    sample.leaves = this.interpolateGround(weights, 1, sample) / 255;
+    sample.carpet = this.interpolateGround(weights, 2, sample) / 255;
+    sample.earth = this.interpolateGround(weights, 3, sample) / 255;
+    return sample.needles + sample.leaves + sample.carpet + sample.earth > 0.025;
+  }
+
   heightAtTexel(x, z) {
     const I = Math.round(x / TEXEL), J = Math.round(z / TEXEL);
-    return this.data[((((J % N) + N) % N) * N + (((I % N) + N) % N)) * 4];
+    return this.data[this.texelIndex(I, J)];
   }
 
   place(camera) {
@@ -556,6 +612,8 @@ export class Grass {
   }
 
   dispose() {
+    this.floorDetail.dispose();
+    this.heads.dispose();
     for (const r of this.batches) { this.scene.remove(r.mesh); r.geo.dispose(); }
     this.turf.mesh.material.dispose();
     this.material.dispose(); this.texture.dispose(); this.habitatTexture.dispose(); this.coverTexture.dispose();

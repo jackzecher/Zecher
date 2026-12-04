@@ -1,8 +1,8 @@
 NATURE WALK 1.0.0
 An endless, quiet woodland to wander, for Scriptable on iPhone.
 
-Every walk is a new piece of country: hills, woods, cliffs and meadows,
-generated as you go and never quite the same twice. There is no
+Every walk is a new piece of country: hills, brooks, ponds, cliffs and
+meadows, generated as you go and never quite the same twice. There is no
 goal, no score and no time limit. Walk, sit, listen, and see what turns up.
 
 
@@ -44,13 +44,15 @@ WHAT TO LOOK FOR
 Sit still and the woods come closer. Small birds feed in the crowns and
 lift away in a flock if you rush up on them. Deer graze at the forest edge
 at dawn and dusk. A squirrel may run up a trunk in a spiral. Hares sit out
-in open fields and buzzards circle over them. Butterflies follow the
-flowers in spring and summer, and on a warm summer night there may be
-fireflies.
+in open fields, buzzards circle over them, a heron waits by still water,
+and fish rise on a quiet evening. Butterflies follow the flowers in spring
+and summer, dragonflies patrol the water, and on a warm summer night there
+may be fireflies.
 
 The land holds its own surprises: tors, boulder fields, old stone walls,
-birch glades, a fallen giant in old woods, escarpments, fairy rings, an
-ancient oak standing alone, and, very rarely, a ring of standing stones.
+birch glades, a fallen giant across a brook, cascades, gorges, escarpments,
+hidden lakes, fairy rings, an ancient oak standing alone, and, very rarely,
+a ring of standing stones.
 
 Time passes as you walk (an hour every four minutes), the weather drifts
 between clear, fair, overcast, mist, rain and snow, and each walk falls in
@@ -68,7 +70,7 @@ days, some once in fifty walks. Unfound entries show a small hint.
 
 "Remember this place" saves where you are standing; "Return" in the journal
 brings you back to that exact spot in that same world on a later walk.
-"Wander" lets the walk take itself: it drifts toward landmarks,
+"Wander" lets the walk take itself: it drifts toward water and landmarks,
 pauses to look around, and hands control back the moment you touch the path.
 
 
@@ -77,8 +79,8 @@ SETTINGS
   Sound                  all sound on or off
   Background recording   six woodland recordings to choose from
   Recording volume       the background recording
-  Nature volume          the live sounds of the world: wind, rain,
-                         footsteps, birds and animals around you
+  Nature volume          the live sounds of the world: brooks, wind,
+                         rain, footsteps, birds and animals around you
   Time passes            let the day pass, or keep the light where it is
   Start at, Season       any, or a fixed time of day and season
   Walking pace, Look speed, Head bob
@@ -87,7 +89,7 @@ SETTINGS
                          smooth; Light, Balanced and Rich fix it.
   Forget everything      clears the journal (tap twice)
 
-Headphones are worth it: birds and animals are placed around you.
+Headphones are worth it: birds, brooks and animals are placed around you.
 
 
 TROUBLESHOOTING
@@ -104,7 +106,7 @@ Running hot or slow: choose Detail > Light or Balanced in Settings.
 CREDITS
 
 Nature Walk grew from Forest Meadow 2.3.3. The world, trees, animals,
-sky, weather, sounds and interface are generated in code.
+water, sky, weather, sounds and interface are generated in code.
 
 Woodland recordings (Creative Commons CC0 1.0):
   Quiet woodland: "birds singing in the evening forest" by titi2

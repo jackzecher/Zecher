@@ -20,7 +20,7 @@ await page.keyboard.up('KeyW');
 const r = await page.evaluate(() => {
   const a = window.__nw.audio;
   return {state: a.ctx && a.ctx.state, ready: a.ready, calls: a.calls && a.calls.size, callFiles: a.callInfo.length, bed: !!a.bedSource, bedId: a.bedId,
-    singers: a.singers.map(s => s.kind), events: a.events.length,
+    singers: a.singers.map(s => s.kind), events: a.events.length, brook: a.brookVoices && a.brookVoices.map(v => +v.target.toFixed(3)),
     levels: [a.an, a.bedAn, a.natAn].map(n => { const d = new Float32Array(n.fftSize); n.getFloatTimeDomainData(d); let s = 0, pk = 0; for (const v of d) { s += v * v; pk = Math.max(pk, Math.abs(v)); } return {rmsDb: +(10 * Math.log10(s / d.length + 1e-12)).toFixed(1), peak: +pk.toFixed(3)}; }),
     walked: Math.round(window.__nw.walker.speed * 100) / 100, surface: window.__nw.walker.surface};
 });

@@ -22378,7 +22378,8 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 	this.type = PCFShadowMap;
 	let _previousType = this.type;
 
-	this.render = function ( lights, scene, camera ) {
+	// Optional caster selection and target initialization for cached shadow layers.
+	this.render = function ( lights, scene, camera, options ) {
 
 		if ( scope.enabled === false ) return;
 		if ( scope.autoUpdate === false && scope.needsUpdate === false ) return;
@@ -22464,7 +22465,8 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 			}
 
 			renderer.setRenderTarget( shadow.map );
-			renderer.clear();
+			if ( options?.initialize ) options.initialize( shadow.map );
+			else renderer.clear();
 
 			const viewportCount = shadow.getViewportCount();
 
@@ -22485,7 +22487,7 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 
 				_frustum = shadow.getFrustum();
 
-				renderObject( scene, camera, shadow.camera, light, this.type );
+				renderObject( scene, camera, shadow.camera, light, this.type, options?.include );
 
 			}
 
@@ -22637,7 +22639,7 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 
 	}
 
-	function renderObject( object, camera, shadowCamera, light, type ) {
+	function renderObject( object, camera, shadowCamera, light, type, include ) {
 
 		if ( object.visible === false ) return;
 
@@ -22645,7 +22647,7 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 
 		if ( visible && ( object.isMesh || object.isLine || object.isPoints ) ) {
 
-			if ( ( object.castShadow || ( object.receiveShadow && type === VSMShadowMap ) ) && ( ! object.frustumCulled || _frustum.intersectsObject( object ) ) ) {
+			if ( ( object.castShadow || ( object.receiveShadow && type === VSMShadowMap ) ) && ( ! include || include( object ) ) && ( ! object.frustumCulled || _frustum.intersectsObject( object ) ) ) {
 
 				object.modelViewMatrix.multiplyMatrices( shadowCamera.matrixWorldInverse, object.matrixWorld );
 
@@ -22695,7 +22697,7 @@ function WebGLShadowMap( renderer, objects, capabilities ) {
 
 		for ( let i = 0, l = children.length; i < l; i ++ ) {
 
-			renderObject( children[ i ], camera, shadowCamera, light, type );
+			renderObject( children[ i ], camera, shadowCamera, light, type, include );
 
 		}
 
