@@ -11,6 +11,11 @@
 // within their own range; elsewhere the chunk draws that quarter itself.
 // Chunks are built by background workers. Until the finer chunks are ready,
 // the coarser one keeps standing in for them.
+//
+// Distance here is measured across the ground and then combined with your
+// height above it, hypot(d, lift), the same in the shaders. That measure
+// never grows faster than d, so every margin above still holds, and from
+// high up the fine detail you could not see is simply never built.
 import * as THREE from 'three';
 import workerSource from 'ws:worker';
 import {chunkIndex} from './mesher.js';
@@ -30,6 +35,7 @@ export class Chunks {
     this.index = new THREE.BufferAttribute(shared.index, 1);
     this.quarter = shared.quarter;
     this.frame = 0;
+    this.lift = 0;
     this.stats = {built: 0, ms: 0};
     const url = URL.createObjectURL(new Blob([workerSource], {type: 'text/javascript'}));
     const count = Math.max(2, Math.min(4, (navigator.hardwareConcurrency || 4) - 1));
@@ -47,14 +53,15 @@ export class Chunks {
 
   // Choose the chunks to draw around (x, z), request what's missing and
   // show the best set that is ready.
-  update(x, z) {
+  update(x, z, lift = 0, view = VIEW) {
     this.frame++;
+    this.lift = lift;
     const top = chunkSize(TOP);
-    const r = Math.ceil(VIEW / top) + 1;
+    const r = Math.ceil(view / top) + 1;
     const cx = Math.floor(x / top), cz = Math.floor(z / top);
     const roots = [];
     for (let j = cz - r; j <= cz + r; j++) for (let i = cx - r; i <= cx + r; i++) {
-      if (distToBox(x, z, i * top, j * top, top) < VIEW) roots.push(this.select(TOP, i, j, x, z));
+      if (distToBox(x, z, i * top, j * top, top) < view) roots.push(this.select(TOP, i, j, x, z));
     }
     // Requests: nearest first, and a chunk only once its parent is ready, so
     // the land fills in from coarse to fine.
@@ -76,16 +83,18 @@ export class Chunks {
     if (this.frame % 120 === 0) this.evict();
   }
 
+  dist(x, z, x0, z0, size) { return Math.hypot(distToBox(x, z, x0, z0, size), this.lift); }
+
   // kids[q] is a finer node for quarter q, or null where this chunk draws
   // the quarter itself.
   select(level, ix, iz, x, z) {
     const size = chunkSize(level), node = {level, ix, iz, key: key(level, ix, iz), kids: null};
-    if (level > 0 && distToBox(x, z, ix * size, iz * size, size) < range(level - 1)) {
+    if (level > 0 && this.dist(x, z, ix * size, iz * size, size) < range(level - 1)) {
       const half = size / 2;
       node.kids = [];
       for (let q = 0; q < 4; q++) {
         const cx = ix * 2 + (q & 1), cz = iz * 2 + (q >> 1);
-        node.kids.push(distToBox(x, z, cx * half, cz * half, half) < range(level - 1) ? this.select(level - 1, cx, cz, x, z) : null);
+        node.kids.push(this.dist(x, z, cx * half, cz * half, half) < range(level - 1) ? this.select(level - 1, cx, cz, x, z) : null);
       }
     }
     return node;
@@ -95,7 +104,7 @@ export class Chunks {
     const ready = this.built.has(node.key);
     if (!ready && !this.pending.has(node.key) && parentReady !== false) {
       const size = chunkSize(node.level);
-      const d = distToBox(x, z, node.ix * size, node.iz * size, size);
+      const d = this.dist(x, z, node.ix * size, node.iz * size, size);
       this.queue.push({level: node.level, ix: node.ix, iz: node.iz, key: node.key, score: d / size * 0.5 + d * 0.0015 - (node.level >= TOP - 1 ? 2 : 0)});
     }
     if (node.kids) for (const k of node.kids) if (k) this.collect(k, ready, x, z);
@@ -115,7 +124,7 @@ export class Chunks {
     if (!node.kids) {
       if (rec) { rec.mask = 15; return 0; }
       const size = chunkSize(node.level);
-      if (distToBox(this.cx, this.cz, node.ix * size, node.iz * size, size) < 1200) this.missingNear++;
+      if (this.dist(this.cx, this.cz, node.ix * size, node.iz * size, size) < 1200) this.missingNear++;
       return 1;
     }
     const kidsReady = node.kids.every(k => !k || this.drawable(k));
@@ -186,6 +195,7 @@ export class Chunks {
     g.setAttribute('aMorph', new THREE.BufferAttribute(c.ground.morph, 1));
     g.setAttribute('aNrm', new THREE.BufferAttribute(c.ground.nrm, 4, true));
     g.setAttribute('aWater', new THREE.BufferAttribute(c.ground.water, 1));
+    g.setAttribute('aWaterC', new THREE.BufferAttribute(c.ground.waterC, 1));
     g.setAttribute('aShade', new THREE.BufferAttribute(c.ground.shade, 4, true));
     g.setAttribute('aCoast', new THREE.BufferAttribute(c.ground.coast, 1, true));
     g.setIndex(this.index);
@@ -205,7 +215,8 @@ export class Chunks {
       wg.setIndex(new THREE.BufferAttribute(c.water.index, 1));
       let wlo = Infinity, whi = -Infinity;
       for (let i = 1; i < c.water.pos.length; i += 3) { const y = c.water.pos[i]; if (y > -1e3) { wlo = Math.min(wlo, y); whi = Math.max(whi, y); } }
-      wg.boundingBox = new THREE.Box3(new THREE.Vector3(c.x0, wlo - 1, c.z0), new THREE.Vector3(c.x0 + c.size, whi + 1, c.z0 + c.size));
+      // (Some headroom for far stream ribbons, which widen with distance.)
+      wg.boundingBox = new THREE.Box3(new THREE.Vector3(c.x0, wlo - 1, c.z0), new THREE.Vector3(c.x0 + c.size, whi + 1 + c.size / QUADS * 0.15, c.z0 + c.size));
       wg.boundingSphere = wg.boundingBox.getBoundingSphere(new THREE.Sphere());
       water = new THREE.Mesh(wg, [this.materials.water[c.level]]);
       water.matrixAutoUpdate = false;
@@ -226,9 +237,10 @@ export class Chunks {
     }
   }
 
-  // Ground and water heights under (x, z) from the finest chunk at hand.
+  // Ground and water heights under (x, z) from the finest chunk at hand
+  // (any level that knows about lakes).
   sample(x, z) {
-    for (let level = 0; level <= 2; level++) {
+    for (let level = 0; level <= LAKE_LEVEL; level++) {
       const size = chunkSize(level), ix = Math.floor(x / size), iz = Math.floor(z / size);
       const rec = this.built.get(key(level, ix, iz));
       if (!rec) continue;

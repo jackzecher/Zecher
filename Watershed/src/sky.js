@@ -2,7 +2,7 @@
 // the haze on distant hills, the reflections on water and the sky itself
 // always agree in colour.
 import * as THREE from 'three';
-import {SUN} from './world.js';
+import {SUN, VIEW} from './world.js';
 
 export const sunDir = new THREE.Vector3(...SUN).normalize();
 
@@ -10,12 +10,15 @@ export const shared = {
   uSun: {value: sunDir},
   uSunColor: {value: new THREE.Color(1.0, 0.93, 0.82).multiplyScalar(3.1)},
   uTime: {value: 0},
+  uLift: {value: 0},       // your height above the land, for detail (see chunks.js)
+  uView: {value: VIEW},    // how far the land is drawn this frame
 };
 
 export const SKY_GLSL = /* glsl */`
 uniform vec3 uSun;
 uniform vec3 uSunColor;
 uniform float uTime;
+uniform float uView;
 
 float hash12(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
 float vnoise(vec2 p) {
@@ -36,10 +39,11 @@ vec3 skyBase(vec3 d) {
   return col;
 }
 
+// Below the horizon (seen only past the edge of the drawn land, from high
+// up) the sky takes the colour of the haze, so the land melts into it.
 vec3 skyColor(vec3 d) {
-  vec3 col = skyBase(d);
-  if (d.y < 0.0) col = mix(col, vec3(0.30, 0.34, 0.36), clamp(-d.y * 4.0, 0.0, 1.0) * 0.6);
-  return col;
+  if (d.y < 0.0) return skyBase(normalize(vec3(d.x, 0.02, d.z))) * 0.96;
+  return skyBase(d);
 }
 
 // Height-falling exponential haze: thicker low down, thinner on hilltops.
@@ -51,7 +55,9 @@ float fogTrans(vec3 wp) {
   float camH = max(cameraPosition.y, -50.0);
   float k = dy * falloff * dist;
   float integral = abs(k) > 1e-4 ? (1.0 - exp(-k)) / k : 1.0 - 0.5 * k;
-  return exp(-density * exp(-camH * falloff) * dist * integral);
+  // Fade into the haze before the edge of the drawn land.
+  float edge = 1.0 - smoothstep(uView * 0.7, uView * 0.97, length(v.xz));
+  return exp(-density * exp(-camH * falloff) * dist * integral) * edge;
 }
 vec3 hazeColor(vec3 wp) {
   vec3 dir = normalize(wp - cameraPosition);

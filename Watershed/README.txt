@@ -1,7 +1,7 @@
-WATERSHED 0.1
+WATERSHED 0.2
 An endless landscape where the water follows the land, for Scriptable on iPhone.
 
-This first version has just the land, the water, the sky and you walking.
+This version has just the land, the water, the sky and you moving through it.
 There are no trees, plants, animals or sounds yet.
 
 The ground goes on forever in every direction and is built around you as
@@ -32,15 +32,18 @@ Watershed works fully offline. It makes no network requests, collects
 nothing and saves nothing.
 
 
-HOW TO WALK
+HOW TO MOVE
 
-  Left side of the screen   touch and drag to walk
-  Double-tap the left side  switch between walking and running
+  Left side of the screen   touch and drag to move; push further to go faster
   Right side                drag to look around
+  Up and Down buttons       fly up and come back down
 
-You can wade through shallow water; anything deeper than your knees
-stops you. Climbing steep ground slows you down.
-With a keyboard: W A S D or the arrow keys to walk, Shift to run.
+On the ground you follow the land (and skim across water). Once you fly
+up you stay up until you press Down. The higher you are, the faster you
+move, so you can cross a whole valley from the air and then drop down to
+look closely. The numbers at the top show your height while flying.
+With a keyboard: W A S D or the arrow keys to move, E or Space to fly up,
+Q or C to come down, Shift to go faster.
 
 
 GOOD TO KNOW

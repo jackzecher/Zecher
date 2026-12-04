@@ -1,6 +1,6 @@
-// Touch and desktop input. Left side: a floating stick under the thumb
-// (double-tap there to switch between walking and running). Right side: drag
-// to look. Desktop: WASD or arrows, drag the mouse to look, Shift to run.
+// Touch and desktop input. Left side: a floating stick under the thumb.
+// Right side: drag to look. Up and Down buttons to fly. Desktop: WASD or
+// arrows, drag the mouse to look, E/Space up, Q/C down, Shift for speed.
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export class Controls {
@@ -9,13 +9,24 @@ export class Controls {
     this.look = {dx: 0, dy: 0};
     this.vel = {x: 0, y: 0};
     this.running = false;
-    this.runToggle = false;
     this.keys = new Set();
     this.touches = new Map();
     this.stick = null;
     this.mouse = null;
-    this.lastLeftTap = 0;
     this.activity = 0;
+    this.rise = 0;
+    this.held = {rise: false, sink: false};
+    for (const id of ['rise', 'sink']) {
+      const b = document.getElementById(id);
+      if (!b) continue;
+      const set = on => e => { e.preventDefault(); this.held[id] = on; b.classList.toggle('held', on); this.activity++; };
+      b.addEventListener('touchstart', set(true), {passive: false});
+      b.addEventListener('touchend', set(false), {passive: false});
+      b.addEventListener('touchcancel', set(false), {passive: false});
+      b.addEventListener('mousedown', set(true));
+      b.addEventListener('mouseup', set(false));
+      b.addEventListener('mouseleave', set(false));
+    }
     this.stickEl = document.getElementById('stick');
     this.knobEl = document.getElementById('knob');
     const opt = {passive: false};
@@ -32,7 +43,7 @@ export class Controls {
     window.addEventListener('mouseup', () => { this.mouse = null; });
     window.addEventListener('keydown', e => { this.keys.add(e.code); this.activity++; });
     window.addEventListener('keyup', e => this.keys.delete(e.code));
-    window.addEventListener('blur', () => { this.keys.clear(); this.release(); });
+    window.addEventListener('blur', () => { this.keys.clear(); this.release(); this.held.rise = this.held.sink = false; });
   }
 
   drag(dx, dy) {
@@ -48,8 +59,6 @@ export class Controls {
       const rec = {x: t.clientX, y: t.clientY, role: 'look'};
       if (t.clientX < window.innerWidth * 0.45 && !this.stick) {
         rec.role = 'stick';
-        const now = performance.now();
-        if (now - this.lastLeftTap < 330) { this.runToggle = !this.runToggle; this.lastLeftTap = 0; } else this.lastLeftTap = now;
         this.stick = {id: t.identifier, ox: t.clientX, oy: t.clientY, x: t.clientX, y: t.clientY};
         this.showStick();
       }
@@ -114,7 +123,9 @@ export class Controls {
     const l = Math.hypot(mx, my);
     if (l > 1) { mx /= l; my /= l; }
     this.move.x = mx; this.move.y = my;
-    this.running = this.runToggle || this.keys.has('ShiftLeft') || this.keys.has('ShiftRight');
+    this.running = this.keys.has('ShiftLeft') || this.keys.has('ShiftRight');
+    this.rise = (this.held.rise || this.keys.has('KeyE') || this.keys.has('Space') ? 1 : 0)
+      - (this.held.sink || this.keys.has('KeyQ') || this.keys.has('KeyC') ? 1 : 0);
     const dragging = [...this.touches.values()].some(r => r.role === 'look') || !!this.mouse;
     if (!dragging) {
       this.look.dx += this.vel.x * dt; this.look.dy += this.vel.y * dt;

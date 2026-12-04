@@ -51,9 +51,9 @@ const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; retu
 
 // Cut the channel into ground height h at (x, z). Fills C with the carved
 // height and, near water, the stream surface and its flow.
-const C = {h: 0, w: -1e4, fx: 0, fz: 0, bank: 0};
+const C = {h: 0, half: 0, w: -1e4, fx: 0, fz: 0, bank: 0};
 function carve(t, x, z, h, near) {
-  C.h = h; C.w = -1e4; C.fx = 0; C.fz = 0; C.bank = 0;
+  C.h = h; C.half = 0; C.w = -1e4; C.fx = 0; C.fz = 0; C.bank = 0;
   const i = Math.floor((x - t.x0) / HC), j = Math.floor((z - t.z0) / HC);
   if (i < 0 || j < 0 || i >= HN || j >= HN) return;
   const list = t.cells[j * HN + i];
@@ -75,7 +75,7 @@ function carve(t, x, z, h, near) {
     }
   }
   if (best === Infinity) return;
-  C.h = smin(h, best, 0.9);
+  C.h = smin(h, best, 0.9); C.half = ba;
   C.bank = bd < ba ? 1 : Math.max(0, 1 - (bd - ba) / (1.2 + ba * 0.6));
   if (bd < ba + near) {
     C.w = bd < ba ? bl : Math.min(bl, C.h - 0.03);
@@ -119,36 +119,48 @@ function sunlight(x, z, h, spacing) {
   return s * s * (3 - 2 * s);
 }
 
+// How much of a channel's cut a level keeps: all of it where the grid can
+// hold the channel, fading as cells grow wider than it (far away, the
+// stream is drawn as a ribbon instead), and none past the levels with water.
+const cutAt = (level, half) => level <= CARVE_LEVEL ? 1 : level > LAKE_LEVEL ? 0 : Math.min(1, 3.2 * half * QUADS / chunkSize(level));
+
 export function buildChunk(level, ix, iz) {
   const size = chunkSize(level), s = size / QUADS, x0 = ix * size, z0 = iz * size;
   const tx = Math.floor(x0 / TILE), tz = Math.floor(z0 / TILE);
   const t = level <= LAKE_LEVEL ? tileFor(tx, tz) : null;
-  // Channels are cut at every level that has water data, so detail levels
-  // agree where they meet; stream water itself is only drawn close up.
+  // Channels are cut at every level that has water data; stream water
+  // itself is only part of the grid close up.
   const carving = !!t, streams = level <= CARVE_LEVEL;
 
   // Heights on a grid padded by two cells for normals and coarse normals.
-  const H = new Float64Array(P * P), slope = new Float32Array(P * P);
+  // HC holds, at even vertices, the height the next level builds there:
+  // what this level blends into, so the two always meet exactly.
+  const H = new Float64Array(P * P), HC = new Float64Array(P * P), slope = new Float32Array(P * P);
   const W = new Float32Array(N * N), FX = new Float32Array(N * N), FZ = new Float32Array(N * N), kind = new Uint8Array(N * N);
-  const bank = new Float32Array(N * N);
+  const bank = new Float32Array(N * N), RAW = new Float32Array(N * N);
   for (let j = 0; j < P; j++) {
     for (let i = 0; i < P; i++) {
       const x = x0 + (i - 2) * s, z = z0 + (j - 2) * s;
       const m = macroHeight(x, z);
       const sl = Math.hypot(G.x, G.z);
-      let h = m + microHeight(x, z, sl, m);
+      const raw = m + microHeight(x, z, sl, m);
+      let h = raw, hc = raw;
       slope[j * P + i] = sl;
       const inside = i >= 2 && j >= 2 && i < N + 2 && j < N + 2, v = (j - 2) * N + (i - 2);
+      if (inside) RAW[v] = raw;
       let stream = -1e4;
       if (carving) {
-        carve(t, x, z, h, 2 * s + 1);
-        h = C.h;
+        carve(t, x, z, raw, 2 * s + 1);
+        if (C.half > 0) {
+          h = raw + (C.h - raw) * cutAt(level, C.half);
+          hc = raw + (C.h - raw) * cutAt(level + 1, C.half);
+        }
         if (inside) {
           bank[v] = streams ? C.bank : 0;
           if (streams && C.w > -1e3) { stream = C.w; FX[v] = C.fx; FZ[v] = C.fz; }
         }
       }
-      H[j * P + i] = h;
+      H[j * P + i] = h; HC[j * P + i] = hc;
       if (inside) {
         // Lakes and the sea cover only ground whose broad shape lies below
         // their surface; small bumps and dips outside never flood.
@@ -156,7 +168,11 @@ export function buildChunk(level, ix, iz) {
         const lake = near && near.level > 0;
         const level = lake ? near.level : 0;
         const allowed = lake ? near.member : true;
-        const standing = allowed && m < level;
+        // Within a lake's basin, any ground below its surface is under water
+        // (judged before channels are cut, so a channel can't carry a lake
+        // out of its basin); the sea also needs the broad shape below, so
+        // dips behind a beach stay dry.
+        const standing = allowed && (lake ? raw < level : m < level);
         // Where a stream runs into a lake or the sea, the higher surface wins.
         if (stream > -1e3 && !(standing && level >= stream)) { W[v] = stream; kind[v] = 2; }
         else {
@@ -164,7 +180,9 @@ export function buildChunk(level, ix, iz) {
           W[v] = standing || h >= level ? level : h - 0.02;
           FX[v] = FZ[v] = 0;
         }
-        if (lake && near.member) bank[v] = Math.max(bank[v], Math.min(1, Math.max(0, 1 - (m - level) / 0.9)));
+        // Shore shading by height above the lake alone, so it follows the
+        // ground's contours rather than the basin's 8 m cells.
+        if (lake) bank[v] = Math.max(bank[v], Math.min(1, Math.max(0, 1 - (m - level) / 0.9)));
       }
     }
   }
@@ -172,22 +190,23 @@ export function buildChunk(level, ix, iz) {
   // Vertex attributes for the ground, plus a skirt hanging from the border.
   const skirt = 4 * QUADS, V = N * N + 2 * skirt;
   const pos = new Float32Array(V * 3), morph = new Float32Array(V), nrm = new Int8Array(V * 4);
-  const water = new Float32Array(V), shade = new Uint8Array(V * 4), coast = new Uint8Array(V);
+  const water = new Float32Array(V), waterC = new Float32Array(V), shade = new Uint8Array(V * 4), coast = new Uint8Array(V);
   const at = (i, j) => H[(j + 2) * P + i + 2];
   // The coarser level, as seen from this vertex: odd vertices slide onto
   // the even vertex below them (the shader moves them there with distance),
   // so a fully blended chunk is exactly the next level's mesh, corner for
   // corner, with no T-junctions along its edges.
-  const coarse = (i, j) => at(i - (i & 1), j - (j & 1));
-  const normal = (i, j, r) => {
-    const nx = -(at(i + r, j) - at(i - r, j)) / (2 * r * s), nz = -(at(i, j + r) - at(i, j - r)) / (2 * r * s);
+  const atC = (i, j) => HC[(j + 2) * P + i + 2];
+  const coarse = (i, j) => atC(i - (i & 1), j - (j & 1));
+  const normal = (f, i, j, r) => {
+    const nx = -(f(i + r, j) - f(i - r, j)) / (2 * r * s), nz = -(f(i, j + r) - f(i, j - r)) / (2 * r * s);
     const l = Math.hypot(nx, 1, nz);
     return [nx / l, nz / l];
   };
   const fine = [], coarseN = [];
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    fine.push(normal(i, j, 1));
-    coarseN.push(normal(i - (i & 1), j - (j & 1), 2));
+    fine.push(normal(at, i, j, 1));
+    coarseN.push(normal(atC, i - (i & 1), j - (j & 1), 2));
   }
   const q8 = v => Math.max(-127, Math.min(127, Math.round(v * 127)));
   const write = (v, i, j, drop) => {
@@ -201,14 +220,19 @@ export function buildChunk(level, ix, iz) {
     // Skirt vertices keep their water level, offset by SKIRT so the shader can
     // tell them apart; under water they must shade like the bed around them.
     water[v] = drop >= 0 ? W[g] - SKIRT : W[g];
+    // The coarser level's water surface here, blended like the height.
+    const wc = W[(j - (j & 1)) * N + i - (i & 1)];
+    waterC[v] = drop >= 0 ? wc - SKIRT : wc;
   };
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) write(j * N + i, i, j, -1);
 
   // Light: sunlight by horizon search, and a broad hollow-darkening term.
   const sun = new Float32Array(N * N);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    const g = j * N + i, x = x0 + i * s, z = z0 + j * s, h = at(i, j);
-    sun[g] = sunlight(x, z, h + 0.3, s);
+    const g = j * N + i, x = x0 + i * s, z = z0 + j * s;
+    // From the ground before channels are cut: a channel's own walls would
+    // otherwise shade it in a vertex-by-vertex saw-tooth.
+    sun[g] = sunlight(x, z, Math.max(at(i, j), RAW[g]) + 0.3, s);
     // Broad hollows only, measured the same way at every level of detail so
     // neighbouring chunks agree along their shared edges.
     const m0 = macroHeight(x, z);
@@ -252,24 +276,71 @@ export function buildChunk(level, ix, iz) {
     if (wet(a) || wet(c) || wet(d)) list.push(a, c, d);
     if (wet(a) || wet(d) || wet(b)) list.push(a, d, b);
   }
+  // Grid vertices first; far chunks then add their streams as ribbons.
+  const vx = [], vt = [], vf = [];
+  for (let g = 0; g < N * N; g++) {
+    const i = g % N, j = (g / N) | 0;
+    vx.push(x0 + i * s, W[g], z0 + j * s);
+    // Ground below, the coarser level's ground, and the coarser level's
+    // water surface (so streams blend between detail levels without gaps).
+    vt.push(at(i, j), coarse(i, j), W[(j - (j & 1)) * N + i - (i & 1)]);
+    vf.push(q8(FX[g] / 2.5), q8(FZ[g] / 2.5), kind[g] * 60, q8(sun[g]));
+  }
+  if (t && !streams) ribbons(t.T.lines, level, x0, z0, size, s, sun, vx, vt, vf, parts);
   const wetIdx = parts.flat();
   let waterMesh = null;
   if (wetIdx.length) {
-    const wpos = new Float32Array(N * N * 3), wter = new Float32Array(N * N * 3), wflow = new Int8Array(N * N * 4);
-    for (let g = 0; g < N * N; g++) {
-      const i = g % N, j = (g / N) | 0;
-      wpos[g * 3] = x0 + i * s; wpos[g * 3 + 1] = W[g]; wpos[g * 3 + 2] = z0 + j * s;
-      // Ground below, the coarser level's ground, and the coarser level's
-      // water surface (so streams blend between detail levels without gaps).
-      wter[g * 3] = at(i, j); wter[g * 3 + 1] = coarse(i, j); wter[g * 3 + 2] = W[(j - (j & 1)) * N + i - (i & 1)];
-      wflow[g * 4] = q8(FX[g] / 2.5); wflow[g * 4 + 1] = q8(FZ[g] / 2.5); wflow[g * 4 + 2] = kind[g] * 60; wflow[g * 4 + 3] = q8(sun[g]);
-    }
-    waterMesh = {pos: wpos, terrain: wter, flow: wflow, index: new Uint16Array(wetIdx), parts: parts.map(p => p.length)};
+    const count = vx.length / 3;
+    waterMesh = {pos: new Float32Array(vx), terrain: new Float32Array(vt), flow: new Int8Array(vf),
+      index: count > 65535 ? new Uint32Array(wetIdx) : new Uint16Array(wetIdx), parts: parts.map(p => p.length)};
   }
 
   let minY = Infinity, maxY = -Infinity;
   for (let g = 0; g < N * N; g++) { const h = pos[g * 3 + 1]; if (h < minY) minY = h; if (h > maxY) maxY = h; }
-  return {level, ix, iz, x0, z0, size, minY, maxY, ground: {pos, morph, nrm, water, shade, coast}, water: waterMesh};
+  return {level, ix, iz, x0, z0, size, minY, maxY, ground: {pos, morph, nrm, water, waterC, shade, coast}, water: waterMesh};
+}
+
+// Streams on far chunks, whose cells are too coarse to hold them: a ribbon
+// of three vertices across (bank, middle, bank) along each stream line,
+// sorted into the chunk's quarters like the rest of its water.
+const RIBBON = 100000;                     // marker; matches the water vertex shader
+function ribbons(lines, level, x0, z0, size, s, sun, vx, vt, vf, parts) {
+  const step = 1 << Math.max(0, level - 2); // line points are about 1 m apart
+  const cs = size / 2, q8 = v => Math.max(-127, Math.min(127, Math.round(v * 127)));
+  const sunAt = (x, z) => sun[Math.max(0, Math.min(QUADS, Math.round((z - z0) / s))) * N + Math.max(0, Math.min(QUADS, Math.round((x - x0) / s)))];
+  for (const L of lines) {
+    const n = L.length / 5;
+    let prev = -1;
+    for (let p = 0; p < n; p += step) {
+      const k = p + step < n ? p : n - 1;
+      const x = L[k * 5], z = L[k * 5 + 1], lvl = L[k * 5 + 2], half = L[k * 5 + 3] * 0.55, depth = Math.max(0.6, L[k * 5 + 4]);
+      const a = Math.max(0, k - step), b = Math.min(n - 1, k + step);
+      let tx = L[b * 5] - L[a * 5], tz = L[b * 5 + 1] - L[a * 5 + 1];
+      const len = Math.hypot(tx, tz) || 1; tx /= len; tz /= len;
+      const speed = Math.min(2.4, 0.35 + Math.max(0, L[a * 5 + 2] - L[b * 5 + 2]) / len * 40);
+      const base = vx.length / 3, light = q8(sunAt(x, z));
+      for (let e = -1; e <= 1; e++) {
+        // The bank vertices also carry their offset from the middle, so the
+        // shader can widen a far stream to stay a couple of pixels across.
+        vx.push(x - tz * half * e, lvl, z + tx * half * e);
+        vt.push(lvl - (e === 0 ? depth : 0) - RIBBON, -tz * half * e, tx * half * e);
+        vf.push(q8(tx * speed / 2.5), q8(tz * speed / 2.5), 120, light);
+      }
+      if (prev >= 0) {
+        const mx = (x + L[prev * 5]) / 2, mz = (z + L[prev * 5 + 1]) / 2;
+        if (mx >= x0 && mz >= z0 && mx < x0 + size && mz < z0 + size) {
+          const list = parts[(mx - x0 < cs ? 0 : 1) + (mz - z0 < cs ? 0 : 2)], o = base - 3;
+          for (const [A, B, C] of [[o, o + 1, base], [o + 1, base + 1, base], [o + 1, o + 2, base + 1], [o + 2, base + 2, base + 1]]) {
+            // Face upward, like the rest of the water.
+            const ux = vx[B * 3] - vx[A * 3], uz = vx[B * 3 + 2] - vx[A * 3 + 2], wx = vx[C * 3] - vx[A * 3], wz = vx[C * 3 + 2] - vx[A * 3 + 2];
+            if (uz * wx - ux * wz > 0) list.push(A, B, C); else list.push(A, C, B);
+          }
+        }
+      }
+      prev = k;
+      if (k === n - 1) break;
+    }
+  }
 }
 
 // The triangle list shared by every chunk: grid, then skirt.

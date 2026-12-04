@@ -17,8 +17,11 @@ import {range, MORPH_START, TOP, QUADS, chunkSize} from './world.js';
 const MORPH_GLSL = /* glsl */`
 uniform vec2 uMorph;
 uniform float uSpacing;
+uniform float uLift;
+// Distance for detail: across the ground, combined with your height above it
+// (the same measure chunks.js uses to choose chunks).
 float morphFactor(vec3 wp) {
-  float d = distance(wp.xz, cameraPosition.xz);
+  float d = length(vec2(distance(wp.xz, cameraPosition.xz), uLift));
   return clamp((d - uMorph.x) / (uMorph.y - uMorph.x), 0.0, 1.0);
 }
 // Slide odd grid vertices onto their even neighbour as k goes to 1.
@@ -32,6 +35,7 @@ ${MORPH_GLSL}
 attribute float aMorph;
 attribute vec4 aNrm;
 attribute float aWater;
+attribute float aWaterC;
 attribute vec4 aShade;
 attribute float aCoast;
 centroid varying vec3 vWorld;
@@ -44,7 +48,9 @@ void main() {
   float k = morphFactor(wp.xyz);
   wp.xz = morphXZ(wp.xz, k);
   wp.y = mix(position.y, aMorph, k);
-  float water = aWater;
+  // Water level blended between levels exactly like the ground, so the two
+  // never disagree about what is under water.
+  float water = mix(aWater, aWaterC, k);
   if (aWater < -10000.0) {
     // Skirt: tucked just under the surface, so it only fills cracks.
     water += 20000.0;
@@ -97,8 +103,13 @@ void main() {
   // Lake shores: a pebbly line at the water's edge, soft mud further out.
   float waterline = bank * (1.0 - smoothstep(0.25, 0.7, -above));
   float lakeBed = lakeK * smoothstep(0.15, 0.6, -above);
-  float wShore = (bank * streamK + waterline * lakeK * smoothstep(0.4, 0.7, n2)) * (1.0 - seaSide);
-  float wMud = max(waterline * lakeK * (1.0 - smoothstep(0.4, 0.7, n2)), lakeBed);
+  // The shore band is only a metre or so of height: drawn close up, faded
+  // where the ground's cells are too coarse to follow it cleanly.
+  float rim = 1.0 - smoothstep(160.0, 520.0, dist);
+  // Stream beds are stony up to the waterline; the banks above are damp earth.
+  float streamBed = bank * streamK * (1.0 - smoothstep(0.05, 0.3 + n2 * 0.2, above));
+  float wShore = (streamBed + waterline * lakeK * smoothstep(0.4, 0.7, n2)) * (1.0 - seaSide) * rim;
+  float wMud = max(max(waterline * lakeK * (1.0 - smoothstep(0.4, 0.7, n2)) * rim, lakeBed), (bank * streamK - streamBed) * 0.3);
   float marsh = smoothstep(0.6, 0.78, n3 * 0.7 + n1 * 0.3) * (1.0 - smoothstep(6.0, 22.0, vWorld.y)) * (1.0 - wSand);
   wMud = max(wMud, marsh * 0.85 * (1.0 - wRock));
   // Worn, bare patches here and there.
@@ -154,11 +165,13 @@ void main() {
   vec3 n = normalize(N + vec3(bump.x, 0.0, -bump.y) * 0.9 * detail);
 
   // Wet ground just above the waterline.
-  float damp = max(smoothstep(0.55, 0.95, vShade.z) * (1.0 - smoothstep(0.1, 0.5, above)), (1.0 - smoothstep(0.0, 0.25, above)) * seaSide * 0.6);
+  float damp = max(smoothstep(0.55, 0.95, vShade.z) * (1.0 - smoothstep(0.1, 0.5, above)) * mix(0.35, 1.0, rim), (1.0 - smoothstep(0.0, 0.25, above)) * seaSide * 0.6);
   albedo *= 1.0 - 0.38 * damp;
   // Anything under water is wet through: darker and a little richer.
   float soaked = smoothstep(0.0, 0.04, -above);
   albedo = mix(albedo, albedo * albedo * 1.6, soaked * 0.5) * (1.0 - 0.25 * soaked);
+  // Stream beds: wet stones under a film of algae, darker than dry gravel.
+  albedo *= mix(vec3(1.0), vec3(0.5, 0.52, 0.42), soaked * streamK);
 
   float sun = vShade.x, ao = vShade.y;
   float ndl = max(dot(n, uSun), 0.0);
@@ -196,12 +209,28 @@ attribute vec4 aFlow;
 centroid varying vec3 vWorld;
 varying float vDepth;
 varying vec4 vFlow;
+varying float vRibbon;
 void main() {
   vec4 wp = vec4(position, 1.0);
-  float k = morphFactor(wp.xyz);
-  wp.xz = morphXZ(wp.xz, k);
-  wp.y = mix(position.y, aTerrain.z, k);
-  vDepth = wp.y - mix(aTerrain.x, aTerrain.y, k);
+  vRibbon = 0.0;
+  if (aTerrain.x < -50000.0) {
+    // A stream drawn as a ribbon over farther, coarser ground. Depth runs
+    // from 0 at the banks to the middle.
+    vRibbon = 1.0;
+    vDepth = position.y - (aTerrain.x + 100000.0);
+    float dist = distance(wp.xyz, cameraPosition);
+    // At least a couple of pixels across, so streams stay visible from afar.
+    float hw = length(aTerrain.yz);
+    if (hw > 0.0) wp.xz += aTerrain.yz / hw * max(0.0, dist * 0.0012 - hw);
+    // Pulled toward you (which changes nothing on screen) so the coarse
+    // ground around the channel can't hide it.
+    wp.xyz += (cameraPosition - wp.xyz) / dist * min(uSpacing * 1.2, dist * 0.3);
+  } else {
+    float k = morphFactor(wp.xyz);
+    wp.xz = morphXZ(wp.xz, k);
+    wp.y = mix(position.y, aTerrain.z, k);
+    vDepth = wp.y - mix(aTerrain.x, aTerrain.y, k);
+  }
   vWorld = wp.xyz;
   vFlow = aFlow;
   gl_Position = projectionMatrix * viewMatrix * wp;
@@ -213,6 +242,7 @@ uniform sampler2D uRipples;
 centroid varying vec3 vWorld;
 varying float vDepth;
 varying vec4 vFlow;
+varying float vRibbon;
 
 vec2 ripple(vec2 uv) { return texture2D(uRipples, uv).rg * 2.0 - 1.0; }
 
@@ -264,6 +294,13 @@ void main() {
   vec3 foamCol = vec3(0.85, 0.88, 0.88) * (uSunColor * max(uSun.y, 0.0) * sunVis * 0.6 + vec3(0.35, 0.42, 0.5));
   vec3 surface = mix(refl, foamCol, foam);
   float alpha = mix(fresnel, 1.0, foam);
+  if (vRibbon > 0.5) {
+    // Ribbon streams have no bed drawn beneath them: show the body of the
+    // water itself, dark and a little green, under the reflection.
+    vec3 body = vec3(0.03, 0.045, 0.04) * (uSunColor * max(uSun.y, 0.0) * sunVis + vec3(0.35, 0.45, 0.55));
+    surface = mix(body, surface, alpha);
+    alpha = 0.92;
+  }
 
   // Fade out exactly at the shore.
   float edge = smoothstep(0.0, 0.06 + dist * 0.0006, vDepth);

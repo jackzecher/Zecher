@@ -1,6 +1,6 @@
-// Headless walking check: walks forward, then into the nearest water, and
-// reports distance covered, whether deep water stopped the walker, and the
-// main-thread cost of choosing chunks each frame.
+// Headless movement check: walk, fly up, stay up, fly along, come back down.
+// Reports distances, heights above the ground, and the main-thread cost of
+// choosing chunks each frame.
 import {createRequire} from 'node:module';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -15,27 +15,32 @@ await page.waitForFunction(() => window.__ws && window.__ws.ready, null, {timeou
 await page.evaluate(() => {
   const c = window.__ws.chunks, orig = c.update.bind(c);
   window.__cost = {n: 0, ms: 0, max: 0};
-  c.update = (x, z) => { const t = performance.now(); orig(x, z); const d = performance.now() - t; window.__cost.n++; window.__cost.ms += d; window.__cost.max = Math.max(window.__cost.max, d); };
+  c.update = (...args) => { const t = performance.now(); orig(...args); const d = performance.now() - t; window.__cost.n++; window.__cost.ms += d; window.__cost.max = Math.max(window.__cost.max, d); };
 });
-const pos = () => page.evaluate(() => { const m = window.__ws.me, s = window.__ws.chunks.sample(m.x, m.z); return {x: m.x, z: m.z, eye: m.eye, h: s && s.h, water: s && s.water}; });
+const pos = () => page.evaluate(() => {
+  const m = window.__ws.me, s = window.__ws.chunks.sample(m.x, m.z);
+  return {x: +m.x.toFixed(1), z: +m.z.toFixed(1), above: s ? +(m.eye - Math.max(s.h, s.water)).toFixed(2) : null};
+});
+const hold = async (keys, ms) => { for (const k of keys) await page.keyboard.down(k); await page.waitForTimeout(ms); for (const k of keys) await page.keyboard.up(k); };
+const dist = (a, b) => +Math.hypot(b.x - a.x, b.z - a.z).toFixed(1);
+
 const a = await pos();
-await page.keyboard.down('KeyW'); await page.waitForTimeout(8000); await page.keyboard.up('KeyW');
+await hold(['KeyW'], 5000);
 const b = await pos();
-// Face the lowest nearby water and keep walking into it.
-await page.evaluate(() => {
-  const w = window.__ws, m = w.me;
-  let best = null;
-  for (let r = 4; r < 200 && !best; r += 4) for (let k = 0; k < 32; k++) {
-    const a = k / 32 * Math.PI * 2, s = w.chunks.sample(m.x + Math.cos(a) * r, m.z + Math.sin(a) * r);
-    if (s && s.water - s.h > 1.0) { best = a; break; }
-  }
-  window.__target = best;
-  if (best !== null) m.yaw = Math.atan2(-Math.cos(best), -Math.sin(best));
-});
-await page.keyboard.down('ShiftLeft'); await page.keyboard.down('KeyW'); await page.waitForTimeout(12000); await page.keyboard.up('KeyW'); await page.keyboard.up('ShiftLeft');
+await hold(['KeyE'], 4000);
 const c = await pos();
+await page.waitForTimeout(2000);
+const d = await pos();
+await hold(['KeyW'], 4000);
+const e = await pos();
+await hold(['KeyQ'], 9000);
+await page.waitForTimeout(1500);
+const f = await pos();
 const cost = await page.evaluate(() => window.__cost);
-const target = await page.evaluate(() => window.__target);
-console.log(JSON.stringify({start: a, afterWalk: b, walked: Math.hypot(b.x - a.x, b.z - a.z).toFixed(1), waterDir: target,
-  afterWade: c, depthAtStop: c.water - c.h, chooseMsAvg: (cost.ms / cost.n).toFixed(2), chooseMsMax: cost.max.toFixed(1), frames: cost.n, errors}, null, 1));
+console.log(JSON.stringify({
+  walk5s: {metres: dist(a, b), eyeAboveGround: b.above},
+  afterUp4s: c.above, twoSecondsLater: d.above,
+  fly4s: {metres: dist(d, e), above: e.above},
+  afterDown: f.above,
+  chooseMsAvg: (cost.ms / cost.n).toFixed(2), chooseMsMax: cost.max.toFixed(1), frames: cost.n, errors}, null, 1));
 await browser.close();
