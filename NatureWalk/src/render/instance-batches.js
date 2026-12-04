@@ -24,6 +24,16 @@ function sameValues(a, b) {
   return true;
 }
 
+// Whether a list of instance matrices holds one at the same place as list
+// `from` at offset `i`. Placements never move, so position identifies them.
+function holds(list, from, i) {
+  const x = from[i + 12], y = from[i + 13], z = from[i + 14];
+  for (let j = 0; j < list.length; j += 16) {
+    if (list[j + 12] === x && list[j + 14] === z && list[j + 13] === y) return true;
+  }
+  return false;
+}
+
 // Tiles keep their own bounds. After culling, the surviving instances share
 // one draw per model and material group in each render pass.
 export class InstanceBatches {
@@ -45,6 +55,7 @@ export class InstanceBatches {
     this.selection = [];
     this.edgePlanes = [];
     this.shadowTiles = new Map();
+    this.corner = new THREE.Vector3();
     if (!geometry.boundingSphere) geometry.computeBoundingSphere();
     if (!geometry.boundingBox) geometry.computeBoundingBox();
     this.localCentre = geometry.boundingBox.getCenter(new THREE.Vector3());
@@ -130,7 +141,8 @@ export class InstanceBatches {
   }
 
   // Static depth materials use the instance transform and the source mesh.
-  // Keep the old bounds as well so a removed caster erases its old pixels.
+  // Only the casters that appeared or went away are marked, so a removed
+  // caster erases its old pixels and a reordered tile redraws nothing.
   trackShadowTiles(dirty) {
     if (!this.castShadow || this.customDepthMaterial) return;
     const previous = this.shadowTiles;
@@ -141,13 +153,35 @@ export class InstanceBatches {
       if (old && sameValues(old.matrices, matrices)) {
         next.set(key, old);
       } else {
-        const bounds = tile.bounds.getBoundingBox(new THREE.Box3());
-        next.set(key, {matrices: matrices.slice(), bounds});
-        if (old) dirty(old.bounds);
-        dirty(bounds);
+        const now = {matrices: matrices.slice(), padding: tile.padding};
+        next.set(key, now);
+        this.markChanges(old, now, dirty);
       }
     }
-    for (const [key, old] of previous) if (!next.has(key)) dirty(old.bounds);
+    for (const [key, old] of previous) if (!next.has(key)) this.markChanges(old, null, dirty);
+  }
+
+  markChanges(before, after, dirty) {
+    const box = new THREE.Box3();
+    const {center: c, radius: r} = this.geometry.boundingSphere;
+    const add = (m, i, padding) => {
+      const scale = Math.sqrt(Math.max(m[i] * m[i] + m[i + 1] * m[i + 1] + m[i + 2] * m[i + 2],
+        m[i + 4] * m[i + 4] + m[i + 5] * m[i + 5] + m[i + 6] * m[i + 6],
+        m[i + 8] * m[i + 8] + m[i + 9] * m[i + 9] + m[i + 10] * m[i + 10]));
+      const e = r * scale + padding;
+      const x = m[i + 12] + m[i] * c.x + m[i + 4] * c.y + m[i + 8] * c.z;
+      const y = m[i + 13] + m[i + 1] * c.x + m[i + 5] * c.y + m[i + 9] * c.z;
+      const z = m[i + 14] + m[i + 2] * c.x + m[i + 6] * c.y + m[i + 10] * c.z;
+      box.expandByPoint(this.corner.set(x - e, y - e, z - e)).expandByPoint(this.corner.set(x + e, y + e, z + e));
+    };
+    // Matching is quadratic in a tile's size; a crowded tile is marked whole.
+    const crowded = (before?.matrices.length ?? 0) + (after?.matrices.length ?? 0) > 16 * 256;
+    for (const [list, other] of [[before, after], [after, before]]) {
+      if (!list) continue;
+      const m = list.matrices;
+      for (let i = 0; i < m.length; i += 16) if (crowded || !other || !holds(other.matrices, m, i)) add(m, i, list.padding);
+    }
+    if (!box.isEmpty()) dirty(box);
   }
 
   // Draw one off-screen instance in this pass so its shader is compiled
