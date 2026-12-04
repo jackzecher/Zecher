@@ -20,10 +20,15 @@ const staticCaster = object => object.userData.staticShadow === true;
 const movingCaster = object => object.userData.staticShadow !== true;
 const keep = () => {};
 
-// One cached map and the light frame it was drawn in.
+// One cached map and the light frame it was drawn in. The frame turns about
+// its own origin near the walker, not the world's: turning about a point a
+// kilometre away would shift the texel grid under the walker by whole
+// texels, and every replacement map would visibly jump.
 class Layer {
   constructor() {
     this.map = null;
+    this.origin = new THREE.Vector3();
+    this.step = new THREE.Vector3();
     this.basis = new THREE.Matrix4();
     this.inverse = new THREE.Matrix4();
     this.orientation = new THREE.Quaternion();
@@ -40,6 +45,14 @@ class Layer {
     this.orientation.setFromRotationMatrix(this.basis);
     this.distance = distance;
     this.signature = signature;
+  }
+
+  // Move the origin from `from` to the texel corner nearest `target` in this
+  // frame. Whole-texel moves leave the texel grid where it was.
+  pivot(from, target, texelX, texelY) {
+    const d = this.step.copy(target).sub(from).applyMatrix4(this.inverse);
+    d.set(Math.round(d.x / texelX) * texelX, Math.round(d.y / texelY) * texelY, d.z).applyMatrix4(this.basis);
+    this.origin.copy(from).add(d);
   }
 
   fit(width, height) {
@@ -89,7 +102,7 @@ export class ShadowCache {
 
   // The light target in a layer's frame, in texels across and metres deep.
   locate(layer, texelX, texelY) {
-    this.frame.copy(this.target).applyMatrix4(layer.inverse);
+    this.frame.copy(this.target).sub(layer.origin).applyMatrix4(layer.inverse);
     this.frame.x = Math.round(this.frame.x / texelX);
     this.frame.y = Math.round(this.frame.y / texelY);
     return this.frame;
@@ -97,7 +110,7 @@ export class ShadowCache {
 
   place(layer, x, y, z, texelX, texelY) {
     const light = this.light;
-    this.centre.set(x * texelX, y * texelY, z).applyMatrix4(layer.basis);
+    this.centre.set(x * texelX, y * texelY, z).applyMatrix4(layer.basis).add(layer.origin);
     light.target.position.copy(this.centre);
     light.position.copy(this.centre).addScaledVector(layer.direction, layer.distance);
     light.target.updateMatrixWorld();
@@ -135,7 +148,9 @@ export class ShadowCache {
     const x0 = layer.anchor.x + bounds.left / texelX - padX;
     const y0 = layer.anchor.y + bounds.bottom / texelY - padY;
     const z0 = layer.anchor.z + layer.distance - bounds.far, z1 = layer.anchor.z + layer.distance - bounds.near;
-    const {min, max} = this.localBounds.copy(box).applyMatrix4(layer.inverse);
+    const local = this.localBounds.copy(box);
+    local.min.sub(layer.origin); local.max.sub(layer.origin);
+    const {min, max} = local.applyMatrix4(layer.inverse);
     if (max.z < z0 || min.z > z1) return false;
     return Math.floor(min.x / texelX - x0) - 2 < width && Math.ceil(max.x / texelX - x0) + 2 > 0 &&
       Math.floor(min.y / texelY - y0) - 2 < height && Math.ceil(max.y / texelY - y0) + 2 > 0;
@@ -223,6 +238,7 @@ export class ShadowCache {
       if (!now || now.move > 1 || now.turn > ROTATION_SLACK) {
         // No usable map: draw one whole, at once.
         live.aim(this.currentDirection, distance, view.up, signature);
+        live.pivot(this.valid ? live.origin : this.target, this.target, texelX, texelY);
         live.anchor.copy(this.locate(live, texelX, texelY));
         live.fit(width2, height2);
         this.drawStatic(native, lights, scene, camera, live, bounds, padX, padY, texelX, texelY, null);
@@ -284,6 +300,7 @@ export class ShadowCache {
     const ahead = now.turn > 0 ? Math.min(1, 0.5 / now.turn) : 0;
     this.corner.copy(this.currentDirection).sub(live.direction).multiplyScalar(ahead).add(this.currentDirection).normalize();
     next.aim(this.corner, distance, up, signature);
+    next.pivot(live.origin, this.target, texelX, texelY);
     const f = this.locate(live, texelX, texelY);
     this.lead.set(
       THREE.MathUtils.clamp(f.x - live.anchor.x, -padX / 2, padX / 2),
