@@ -67,19 +67,74 @@ function block(bx, bz) {
   return b;
 }
 
-export function buildTile(tx, tz) {
-  const ox = tx * TILE - APRON, oz = tz * TILE - APRON;
-  const h = new Float32Array(COUNT);
-  const gx0 = ox / CELL, gz0 = oz / CELL;
-  for (let j = 0; j < CELLS; j++) {
+// Copy a W x D window of the 8 m lattice, starting at lattice point (gx0, gz0).
+function lattice(gx0, gz0, W, D) {
+  const h = new Float32Array(W * D);
+  for (let j = 0; j < D; j++) {
     const gz = gz0 + j, bz = Math.floor(gz / BLOCK), lz = gz - bz * BLOCK;
-    for (let k = 0; k < CELLS;) {
+    for (let k = 0; k < W;) {
       const gx = gx0 + k, bx = Math.floor(gx / BLOCK), lx = gx - bx * BLOCK;
-      const b = block(bx, bz), run = Math.min(BLOCK - lx, CELLS - k);
-      for (let r = 0; r < run; r++) h[j * CELLS + k + r] = b[lz * BLOCK + lx + r];
+      const b = block(bx, bz), run = Math.min(BLOCK - lx, W - k);
+      for (let r = 0; r < run; r++) h[j * W + k + r] = b[lz * BLOCK + lx + r];
       k += run;
     }
   }
+  return h;
+}
+
+// Distance to the sea in metres (capped at SEA_REACH), on the same lattice
+// and cached in the same blocks. Beaches form only within reach of the sea,
+// not on every patch of low ground inland.
+export const SEA_REACH = 120;
+const REACH = Math.ceil(SEA_REACH / CELL), seaBlocks = new Map();
+function seaBlock(bx, bz) {
+  const key = bx + ',' + bz;
+  let d = seaBlocks.get(key);
+  if (d) { seaBlocks.delete(key); seaBlocks.set(key, d); return d; }
+  const S = BLOCK + 2 * REACH, h = lattice(bx * BLOCK - REACH, bz * BLOCK - REACH, S, S);
+  const f = new Float32Array(S * S);
+  for (let i = 0; i < S * S; i++) f[i] = h[i] < 0 ? 0 : SEA_REACH;
+  // Two-pass chamfer distance (straight steps 1 cell, diagonals sqrt 2).
+  const a = CELL, b = CELL * Math.SQRT2;
+  for (let j = 0; j < S; j++) for (let k = 0; k < S; k++) {
+    const i = j * S + k; let v = f[i];
+    if (k > 0) v = Math.min(v, f[i - 1] + a);
+    if (j > 0) {
+      v = Math.min(v, f[i - S] + a);
+      if (k > 0) v = Math.min(v, f[i - S - 1] + b);
+      if (k < S - 1) v = Math.min(v, f[i - S + 1] + b);
+    }
+    f[i] = v;
+  }
+  for (let j = S - 1; j >= 0; j--) for (let k = S - 1; k >= 0; k--) {
+    const i = j * S + k; let v = f[i];
+    if (k < S - 1) v = Math.min(v, f[i + 1] + a);
+    if (j < S - 1) {
+      v = Math.min(v, f[i + S] + a);
+      if (k < S - 1) v = Math.min(v, f[i + S + 1] + b);
+      if (k > 0) v = Math.min(v, f[i + S - 1] + b);
+    }
+    f[i] = v;
+  }
+  d = new Float32Array(BLOCK * BLOCK);
+  for (let j = 0; j < BLOCK; j++) for (let k = 0; k < BLOCK; k++) d[j * BLOCK + k] = Math.min(SEA_REACH, f[(j + REACH) * S + k + REACH]);
+  seaBlocks.set(key, d);
+  if (seaBlocks.size > 600) seaBlocks.delete(seaBlocks.keys().next().value);
+  return d;
+}
+const seaAt = (gx, gz) => {
+  const bx = Math.floor(gx / BLOCK), bz = Math.floor(gz / BLOCK);
+  return seaBlock(bx, bz)[(gz - bz * BLOCK) * BLOCK + gx - bx * BLOCK];
+};
+// Smoothly interpolated distance to the sea at any point.
+export function seaDistance(x, z) {
+  const fx = x / CELL, fz = z / CELL, gx = Math.floor(fx), gz = Math.floor(fz), u = fx - gx, v = fz - gz;
+  return (seaAt(gx, gz) * (1 - u) + seaAt(gx + 1, gz) * u) * (1 - v) + (seaAt(gx, gz + 1) * (1 - u) + seaAt(gx + 1, gz + 1) * u) * v;
+}
+
+export function buildTile(tx, tz) {
+  const ox = tx * TILE - APRON, oz = tz * TILE - APRON;
+  const h = lattice(ox / CELL, oz / CELL, CELLS, CELLS);
 
   // 1. Priority flood from the apron's rim and from the sea.
   const F = new Float64Array(COUNT), done = new Uint8Array(COUNT), order = new Int32Array(COUNT);
@@ -205,15 +260,15 @@ export function buildTile(tx, tz) {
       if (r < 0) break;
       c = r;
     }
-    if (pts.length >= 3) lines.push(pts);
+    if (pts.length >= 3) lines.push({pts, mouth: end === 'sea' || end === 'lake'});
   }
 
-  return {tx, tz, ox, oz, h, acc, lake, lines: lines.map(p => shapeLine(p, h, acc, ox, oz))};
+  return {tx, tz, ox, oz, h, acc, lake, lines: lines.map(L => shapeLine(L.pts, L.mouth, h, acc, ox, oz))};
 }
 
 // Turn a chain of grid cells into a smooth, meandering polyline carrying a
 // water surface height, width and depth at every point.
-function shapeLine(cells, h, acc, ox, oz) {
+function shapeLine(cells, mouth, h, acc, ox, oz) {
   let pts = cells.map(c => [ox + (c % CELLS) * CELL, oz + ((c / CELLS) | 0) * CELL, acc[c], h[c]]);
   for (let it = 0; it < 3; it++) {
     const out = [pts[0]];
@@ -241,10 +296,12 @@ function shapeLine(cells, h, acc, ox, oz) {
     const q = pts[i][2];
     const r = Math.max(0, Math.sqrt(q) - Math.sqrt(STREAM_START));
     const width = Math.min(16, 0.8 + 0.012 * r) * (1 + 0.45 * noise(xs[i] / 19, zs[i] / 19, SEED + 2));
-    const depth = Math.min(1.7, 0.16 + 0.0028 * r);
+    let depth = Math.min(1.7, 0.16 + 0.0028 * r), spread = 1;
+    // At a mouth the channel shoals and spreads out into the still water.
+    if (mouth) { const f = Math.min(1, (n - 1 - i) / 48); depth *= 0.3 + 0.7 * f; spread = 1.6 - 0.6 * f; }
     const ground = macroHeight(xs[i], zs[i]);
     level = Math.min(level, ground - depth * 0.35);
-    out.push(xs[i], zs[i], level, width, depth);
+    out.push(xs[i], zs[i], level, width * spread, depth);
   }
   return new Float32Array(out);
 }

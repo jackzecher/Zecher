@@ -65,6 +65,8 @@ export class Chunks {
 
     for (const rec of this.built.values()) rec.mask = 0;
     let missing = 0;
+    this.missingNear = 0;
+    this.cx = x; this.cz = z;
     for (const n of roots) missing += this.show(n);
     for (const rec of this.built.values()) {
       if (rec.mask !== rec.shown) this.applyMask(rec);
@@ -112,6 +114,8 @@ export class Chunks {
     const rec = this.built.get(node.key);
     if (!node.kids) {
       if (rec) { rec.mask = 15; return 0; }
+      const size = chunkSize(node.level);
+      if (distToBox(this.cx, this.cz, node.ix * size, node.iz * size, size) < 1200) this.missingNear++;
       return 1;
     }
     const kidsReady = node.kids.every(k => !k || this.drawable(k));
@@ -183,6 +187,7 @@ export class Chunks {
     g.setAttribute('aNrm', new THREE.BufferAttribute(c.ground.nrm, 4, true));
     g.setAttribute('aWater', new THREE.BufferAttribute(c.ground.water, 1));
     g.setAttribute('aShade', new THREE.BufferAttribute(c.ground.shade, 4, true));
+    g.setAttribute('aCoast', new THREE.BufferAttribute(c.ground.coast, 1, true));
     g.setIndex(this.index);
     const lo = c.minY - 4 * c.size / QUADS - 2, hi = c.maxY + 1;
     g.boundingBox = new THREE.Box3(new THREE.Vector3(c.x0, lo, c.z0), new THREE.Vector3(c.x0 + c.size, hi, c.z0 + c.size));
@@ -195,7 +200,7 @@ export class Chunks {
     if (c.water) {
       const wg = new THREE.BufferGeometry();
       wg.setAttribute('position', new THREE.BufferAttribute(c.water.pos, 3));
-      wg.setAttribute('aTerrain', new THREE.BufferAttribute(c.water.terrain, 2));
+      wg.setAttribute('aTerrain', new THREE.BufferAttribute(c.water.terrain, 3));
       wg.setAttribute('aFlow', new THREE.BufferAttribute(c.water.flow, 4, true));
       wg.setIndex(new THREE.BufferAttribute(c.water.index, 1));
       let wlo = Infinity, whi = -Infinity;

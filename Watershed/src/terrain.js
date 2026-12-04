@@ -3,7 +3,7 @@
 // an erosion filter then cuts slope-aligned gullies so ridges and valleys read
 // like weathered ground rather than lumpy noise. macroHeight() is what water
 // sees; height() adds the small bumps you only notice underfoot.
-import {noise, N, hash} from './noise.js';
+import {noise, N, hash, smoothstep} from './noise.js';
 
 export const SEED = 90217;
 const TAU = Math.PI * 2;
@@ -113,15 +113,18 @@ export function macroHeight(x, z) {
 }
 
 // Small-scale ground relief, added after the water has been worked out.
-export function microHeight(x, z, slope) {
-  const r = 0.5 + Math.min(2.5, slope * 3);
+// Small ground relief. Calmer by the sea, where waves smooth sand and mud
+// flat, so shallows do not break up into a scatter of tiny islands.
+export function microHeight(x, z, slope, h) {
+  const calm = 0.25 + 0.75 * smoothstep(-1.5, 3.5, h);
+  const r = (0.5 + Math.min(2.5, slope * 3)) * calm;
   return r * (0.55 * noise(x / 23, z / 23, SEED + 500) + 0.28 * noise(x / 9.3, z / 9.3, SEED + 501))
-    + 0.09 * noise(x / 3.1, z / 3.1, SEED + 502);
+    + 0.09 * calm * noise(x / 3.1, z / 3.1, SEED + 502);
 }
 
 export function height(x, z) {
   const h = macroHeight(x, z);
-  return h + microHeight(x, z, Math.hypot(G.x, G.z));
+  return h + microHeight(x, z, Math.hypot(G.x, G.z), h);
 }
 
 // Find a dry, gentle place near the origin to start, facing downhill.

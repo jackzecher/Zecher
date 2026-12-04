@@ -6,7 +6,7 @@ self.onmessage = e => {
   try {
     const t = performance.now();
     const c = buildChunk(level, ix, iz);
-    const g = c.ground, list = [g.pos.buffer, g.morph.buffer, g.nrm.buffer, g.water.buffer, g.shade.buffer];
+    const g = c.ground, list = [g.pos.buffer, g.morph.buffer, g.nrm.buffer, g.water.buffer, g.shade.buffer, g.coast.buffer];
     if (c.water) list.push(c.water.pos.buffer, c.water.terrain.buffer, c.water.flow.buffer, c.water.index.buffer);
     c.ms = performance.now() - t;
     self.postMessage({id, chunk: c}, list);

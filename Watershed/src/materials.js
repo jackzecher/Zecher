@@ -33,24 +33,30 @@ attribute float aMorph;
 attribute vec4 aNrm;
 attribute float aWater;
 attribute vec4 aShade;
+attribute float aCoast;
 centroid varying vec3 vWorld;
 centroid varying vec3 vNormal;
 centroid varying float vWater;
 centroid varying vec4 vShade;
+centroid varying float vCoast;
 void main() {
   vec4 wp = vec4(position, 1.0);
   float k = morphFactor(wp.xyz);
   wp.xz = morphXZ(wp.xz, k);
   wp.y = mix(position.y, aMorph, k);
-  if (aWater < -1000.0) {
+  float water = aWater;
+  if (aWater < -10000.0) {
+    // Skirt: tucked just under the surface, so it only fills cracks.
+    water += 20000.0;
     float d = distance(wp.xz, cameraPosition.xz);
     wp.y -= 0.03 + d * d * 6e-7;
   }
   vec2 n2 = mix(aNrm.xy, aNrm.zw, k);
   vNormal = normalize(vec3(n2.x, sqrt(max(0.0, 1.0 - dot(n2, n2))), n2.y));
   vWorld = wp.xyz;
-  vWater = aWater;
+  vWater = water;
   vShade = aShade;
+  vCoast = aCoast;
   gl_Position = projectionMatrix * viewMatrix * wp;
 }`;
 
@@ -63,6 +69,7 @@ centroid varying vec3 vWorld;
 centroid varying vec3 vNormal;
 centroid varying float vWater;
 centroid varying vec4 vShade;
+centroid varying float vCoast;               // 1 at the sea, 0 from 120 m inland
 
 // Layers: 0 grass, 1 mud, 2 rock, 3 sand, 4 shore.
 vec4 colorAt(vec2 uv, float layer) { return texture(uColor, vec3(uv, layer)); }
@@ -83,7 +90,9 @@ void main() {
   // Material weights.
   float wRock = smoothstep(0.13, 0.27, slope + (n1 - 0.5) * 0.14 + (n3 - 0.5) * 0.12);
   float seaSide = 1.0 - smoothstep(0.2, 0.6, kind);
-  float wSand = seaSide * (1.0 - smoothstep(1.4 + n1 * 1.6, 3.2 + n1 * 2.0, vWorld.y)) * (1.0 - wRock * 0.8);
+  // Beaches: a band of sand 30-80 m deep along the sea, low and not too steep.
+  float beach = smoothstep(0.38 + n1 * 0.3, 0.6 + n1 * 0.3, vCoast + (n2 - 0.5) * 0.08);
+  float wSand = beach * (1.0 - smoothstep(1.6 + n1 * 1.6, 3.6 + n1 * 2.0, vWorld.y)) * (1.0 - wRock * 0.8);
   float bank = smoothstep(0.35 + n2 * 0.35, 0.85, vShade.z) * (1.0 - smoothstep(0.3, 0.9 + n1 * 0.8, above));
   // Lake shores: a pebbly line at the water's edge, soft mud further out.
   float waterline = bank * (1.0 - smoothstep(0.25, 0.7, -above));
@@ -164,9 +173,9 @@ void main() {
   if (above < 0.0) {
     float depth = -above;
     float path = depth / max(V.y, 0.12) + depth / max(uSun.y, 0.2);
-    vec3 sigma = mix(mix(vec3(0.42, 0.13, 0.085), vec3(0.34, 0.12, 0.13), lakeK), vec3(0.9, 0.42, 0.5), streamK);
+    vec3 sigma = mix(mix(vec3(0.42, 0.13, 0.085), vec3(0.34, 0.12, 0.13), lakeK), vec3(0.62, 0.5, 0.78), streamK);
     vec3 trans = exp(-sigma * path);
-    vec3 scatter = mix(mix(vec3(0.020, 0.060, 0.075), vec3(0.030, 0.055, 0.040), lakeK), vec3(0.035, 0.05, 0.03), streamK) * (uSunColor.g * 0.35 + 0.25);
+    vec3 scatter = mix(mix(vec3(0.020, 0.060, 0.075), vec3(0.030, 0.055, 0.040), lakeK), vec3(0.032, 0.036, 0.026), streamK) * (uSunColor.g * 0.35 + 0.25);
     // Caustics: bright, slowly crawling light on shallow beds.
     vec2 cp = vWorld.xz * 0.9;
     float ca = vnoise(cp + uTime * 0.35) + vnoise(cp * 1.7 - uTime * 0.27);
@@ -182,7 +191,7 @@ void main() {
 
 const WATER_VERT = /* glsl */`
 ${MORPH_GLSL}
-attribute vec2 aTerrain;
+attribute vec3 aTerrain;
 attribute vec4 aFlow;
 centroid varying vec3 vWorld;
 varying float vDepth;
@@ -191,7 +200,8 @@ void main() {
   vec4 wp = vec4(position, 1.0);
   float k = morphFactor(wp.xyz);
   wp.xz = morphXZ(wp.xz, k);
-  vDepth = position.y - mix(aTerrain.x, aTerrain.y, k);
+  wp.y = mix(position.y, aTerrain.z, k);
+  vDepth = wp.y - mix(aTerrain.x, aTerrain.y, k);
   vWorld = wp.xyz;
   vFlow = aFlow;
   gl_Position = projectionMatrix * viewMatrix * wp;
@@ -249,7 +259,7 @@ void main() {
   // White water where streams run fast, and a faint foam line on the sea.
   float foam = 0.0;
   if (streamK > 0.5) foam = smoothstep(1.5, 2.4, speed) * smoothstep(0.55, 0.85, vnoise(vWorld.xz * vec2(2.1, 1.7) - flow * uTime * 0.8)) * 0.6;
-  foam += seaK * (1.0 - smoothstep(0.0, 0.35, vDepth)) * smoothstep(0.5, 0.8, vnoise(vWorld.xz * 0.9 + uTime * 0.2));
+  foam += seaK * (1.0 - smoothstep(0.0, 0.12, vDepth)) * smoothstep(0.45, 0.75, vnoise(vWorld.xz * 0.9 + uTime * 0.2)) * 0.7;
   foam = min(foam, 1.0) * 0.75;
   vec3 foamCol = vec3(0.85, 0.88, 0.88) * (uSunColor * max(uSun.y, 0.0) * sunVis * 0.6 + vec3(0.35, 0.42, 0.5));
   vec3 surface = mix(refl, foamCol, foam);

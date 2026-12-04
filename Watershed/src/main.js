@@ -106,7 +106,9 @@ async function start() {
     renderer.render(scene, camera);
     if (chunks.error) fail(chunks.error);
 
-    if (!shown && ((chunks.missing === 0 && me.settled) || now - started > 20000)) {
+    // Open the view once the land around you is ready; the far distance
+    // keeps filling in behind the haze.
+    if (!shown && ((me.settled && (chunks.missing === 0 || (chunks.missingNear === 0 && now - started > 2500))) || now - started > 25000)) {
       shown = true;
       loading.classList.add('hide');
       window.__ws.ready = true;
