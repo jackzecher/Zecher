@@ -1,16 +1,11 @@
-WATERSHED 0.2
-An endless landscape where the water follows the land, for Scriptable on iPhone.
+WATERSHED 0.3
+One square of land, 2 km across, for Scriptable on iPhone.
 
-This version has just the land, the water, the sky and you moving through it.
-There are no trees, plants, animals or sounds yet.
-
-The ground goes on forever in every direction and is built around you as
-you walk. Rain falls on every hill, gathers in the folds of the ground and
-runs downhill: small streams join into larger ones, hollows fill into lakes
-(a lake that gets more water than the sun dries up fills to its lip and
-spills over), and everything ends in the sea. Low country is wetter than
-the hills, so there is more water the lower you go. Walk downhill long
-enough and you reach a coast with beaches.
+This version is only the shape of the land. There is no water, no grass,
+no sun and no shading: every point is a shade of grey set by its height,
+dark at the tile's lowest point (about 40 m) and light at its highest
+(about 770 m). The tile is rolling hills with the flank of a mountain range
+rising across one side. It is the same land every time you open it.
 
 
 SETTING UP (ONE TIME)
@@ -38,17 +33,15 @@ HOW TO MOVE
   Right side                drag to look around
   Up and Down buttons       fly up and come back down
 
-On the ground you follow the land (and skim across water). Once you fly
-up you stay up until you press Down. The higher you are, the faster you
-move, so you can cross a whole valley from the air and then drop down to
-look closely. The numbers at the top show your height while flying.
+On the ground you follow the land. Once you fly up you stay up until you
+press Down. The higher you are, the faster you move. You cannot walk or fly
+off the edge of the tile. The number at the top shows your height while
+flying.
 With a keyboard: W A S D or the arrow keys to move, E or Space to fly up,
 Q or C to come down, Shift to go faster.
 
 
 GOOD TO KNOW
 
-The view opens once the ground near you is ready (a few seconds). The far
-distance keeps filling in behind the haze for a little while after that.
-If the phone is busy, the picture gets slightly softer rather than
-stuttering.
+The land takes a second or two to build when you open it. With no shading,
+the shape is easiest to read from the air, looking across the tile.

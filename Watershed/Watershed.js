@@ -1,6 +1,6 @@
 // Variables used by Scriptable.
 // icon-color: deep-blue; icon-glyph: water;
-// Watershed: an endless landscape where water follows the land.
+// Watershed: one tile of land, shown by its elevation.
 
 // PROJECT FOLDER BOOKMARK: change this one setting to your bookmark's name.
 const BOOKMARK_NAME = "Watershed";

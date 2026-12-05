@@ -1,16 +1,16 @@
-// Background builder: turns chunk requests into vertex arrays.
-import {buildChunk} from './mesher.js';
+// Background work: the heights of a band of the tile's rows.
+import {height} from './terrain.js';
+import {TILE, CELL, SIDE, ORIGIN} from './world.js';
 
 self.onmessage = e => {
-  const {id, level, ix, iz} = e.data;
+  const {j0, j1} = e.data;
   try {
-    const t = performance.now();
-    const c = buildChunk(level, ix, iz);
-    const g = c.ground, list = [g.pos.buffer, g.morph.buffer, g.nrm.buffer, g.water.buffer, g.waterC.buffer, g.shade.buffer, g.coast.buffer];
-    if (c.water) list.push(c.water.pos.buffer, c.water.terrain.buffer, c.water.flow.buffer, c.water.index.buffer);
-    c.ms = performance.now() - t;
-    self.postMessage({id, chunk: c}, list);
+    const H = new Float32Array((j1 - j0) * SIDE);
+    for (let j = j0; j < j1; j++) for (let i = 0; i < SIDE; i++) {
+      H[(j - j0) * SIDE + i] = height(ORIGIN.x - TILE / 2 + i * CELL, ORIGIN.z - TILE / 2 + j * CELL);
+    }
+    self.postMessage({j0, H}, [H.buffer]);
   } catch (error) {
-    self.postMessage({id, error: String(error && error.stack || error)});
+    self.postMessage({error: String(error && error.stack || error)});
   }
 };

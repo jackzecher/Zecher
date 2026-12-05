@@ -15,13 +15,12 @@ page.on('pageerror', e => logs.push('pageerror: ' + e.message));
 const t0 = Date.now();
 await page.goto('file://' + (process.env.HTML || path.join(root, 'runtime/index.html')) + (query ? '?' + query : ''));
 await page.waitForFunction(() => window.__ws && window.__ws.ready, null, {timeout: 240000, polling: 500}).catch(e => logs.push('wait: ' + e.message));
-await page.waitForFunction(() => window.__ws.chunks.missing === 0, null, {timeout: +(process.env.WAIT || 90000), polling: 500}).catch(() => logs.push('still missing chunks'));
 await page.waitForTimeout(1500);
 const info = await page.evaluate(() => {
   const w = window.__ws; if (!w) return null;
   const r = w.renderer.info.render;
-  return {built: w.chunks.built.size, missing: w.chunks.missing, avgMs: w.chunks.stats.ms / Math.max(1, w.chunks.stats.built), calls: r.calls, tris: r.triangles,
-    me: {x: +w.me.x.toFixed(1), z: +w.me.z.toFixed(1), y: +w.me.eye.toFixed(1), yaw: +w.me.yaw.toFixed(2)}, line: document.getElementById('loading-line').textContent};
+  return {buildMs: Math.round(w.buildMs), lo: +w.tile.lo.toFixed(1), hi: +w.tile.hi.toFixed(1), calls: r.calls, tris: r.triangles,
+    me: {x: +w.me.x.toFixed(1), z: +w.me.z.toFixed(1), y: +w.me.eye.toFixed(1), yaw: +w.me.yaw.toFixed(2)}};
 });
 await page.screenshot({path: out, timeout: 0});
 console.log(JSON.stringify({seconds: (Date.now() - t0) / 1000, info, logs: logs.slice(0, 12)}, null, 0));
