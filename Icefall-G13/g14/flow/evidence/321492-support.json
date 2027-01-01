@@ -1,0 +1,318 @@
+{
+  "seed": 321492,
+  "original_chords": 10730,
+  "ordinary": 10248,
+  "max_node_error_m": 0.0013703746400778687,
+  "quantization_m": 0.05,
+  "percentiles": [
+    5,
+    50,
+    95,
+    99
+  ],
+  "interior": {
+    "0.25": {
+      "native_chord": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 1300,
+        "both_below_head_5cm": 18,
+        "one_or_both_below_design_5cm": 3916,
+        "center_below_head_5cm": 0,
+        "lower_bank_deficit_m": [
+          -0.26084248557412193,
+          -0.015071282597561186,
+          0.10870110706018583,
+          0.2155441606948894
+        ],
+        "center_deficit_m": [
+          -8.561777417526172e-06,
+          1.3046967950458566e-09,
+          9.797584729653863e-06,
+          2.549906067883968e-05
+        ]
+      },
+      "native_curved": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 1742,
+        "both_below_head_5cm": 161,
+        "one_or_both_below_design_5cm": 4547,
+        "center_below_head_5cm": 643,
+        "lower_bank_deficit_m": [
+          -0.25787986812947034,
+          -0.0108559970901565,
+          0.15795679436331084,
+          0.32280412024024074
+        ],
+        "center_deficit_m": [
+          -0.2640544766566137,
+          -0.017568052980016402,
+          0.06233279037959958,
+          0.16514093637141802
+        ]
+      },
+      "raster_curved": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 6012,
+        "both_below_head_5cm": 4122,
+        "one_or_both_below_design_5cm": 7632,
+        "center_below_head_5cm": 5161,
+        "lower_bank_deficit_m": [
+          -0.4147869824431552,
+          0.08972318550032954,
+          1.0752185089685506,
+          1.7771667630685684
+        ],
+        "center_deficit_m": [
+          -0.5532654685430927,
+          0.05137384758984087,
+          0.9275284862006585,
+          1.6213676515281592
+        ]
+      },
+      "raster_curved_raised": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 6291,
+        "both_below_head_5cm": 4283,
+        "one_or_both_below_design_5cm": 7632,
+        "center_below_head_5cm": 5430,
+        "lower_bank_deficit_m": [
+          -0.4090453819370964,
+          0.10068320218364335,
+          1.0756971521472707,
+          1.7771667630685684
+        ],
+        "center_deficit_m": [
+          -0.5474010279725207,
+          0.06179639592749808,
+          0.9289591126632979,
+          1.6213676515281592
+        ]
+      },
+      "all_raster_curved_raised": {
+        "n": 10730,
+        "one_or_both_below_head_5cm": 6716,
+        "both_below_head_5cm": 4649,
+        "one_or_both_below_design_5cm": 8094,
+        "center_below_head_5cm": 5850,
+        "lower_bank_deficit_m": [
+          -0.40098046831176926,
+          0.10721283057895903,
+          1.0951900441256868,
+          1.8588518135349728
+        ],
+        "center_deficit_m": [
+          -0.5329833951433073,
+          0.06784216733568194,
+          0.9498311753762209,
+          1.6912960843476643
+        ]
+      }
+    },
+    "0.5": {
+      "native_chord": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 1316,
+        "both_below_head_5cm": 18,
+        "one_or_both_below_design_5cm": 3927,
+        "center_below_head_5cm": 0,
+        "lower_bank_deficit_m": [
+          -0.2616403967861075,
+          -0.015296943820792386,
+          0.11130048782970677,
+          0.22068464082373976
+        ],
+        "center_deficit_m": [
+          -1.3307118362604341e-05,
+          3.105909307521415e-09,
+          1.3938272144287111e-05,
+          3.0377673336943213e-05
+        ]
+      },
+      "native_curved": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 1886,
+        "both_below_head_5cm": 462,
+        "one_or_both_below_design_5cm": 4447,
+        "center_below_head_5cm": 1058,
+        "lower_bank_deficit_m": [
+          -0.38852701952028496,
+          -0.020389071522386004,
+          0.21728778021006576,
+          0.48455925577837333
+        ],
+        "center_deficit_m": [
+          -0.5279984527781352,
+          -0.035136637622628086,
+          0.12480629657142682,
+          0.3303666659668745
+        ]
+      },
+      "raster_curved": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 5815,
+        "both_below_head_5cm": 4076,
+        "one_or_both_below_design_5cm": 7296,
+        "center_below_head_5cm": 5061,
+        "lower_bank_deficit_m": [
+          -0.5383429009324828,
+          0.08538534968025147,
+          1.2783558074697474,
+          2.167262814095968
+        ],
+        "center_deficit_m": [
+          -0.693570433513885,
+          0.046865269560811385,
+          1.1080925469407725,
+          2.0090841446380967
+        ]
+      },
+      "raster_curved_raised": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 6045,
+        "both_below_head_5cm": 4193,
+        "one_or_both_below_design_5cm": 7296,
+        "center_below_head_5cm": 5265,
+        "lower_bank_deficit_m": [
+          -0.5251327192643543,
+          0.09456943152240527,
+          1.2812416880219215,
+          2.167262814095968
+        ],
+        "center_deficit_m": [
+          -0.6869089075410522,
+          0.05562929697877905,
+          1.1124820217274216,
+          2.0090841446380967
+        ]
+      },
+      "all_raster_curved_raised": {
+        "n": 10730,
+        "one_or_both_below_head_5cm": 6476,
+        "both_below_head_5cm": 4571,
+        "one_or_both_below_design_5cm": 7763,
+        "center_below_head_5cm": 5688,
+        "lower_bank_deficit_m": [
+          -0.5111674190153592,
+          0.10221281047870961,
+          1.3021968541923943,
+          2.2556927048423723
+        ],
+        "center_deficit_m": [
+          -0.6648368802045382,
+          0.06303147370494955,
+          1.1360191182136559,
+          2.0535574253952795
+        ]
+      }
+    },
+    "0.75": {
+      "native_chord": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 1338,
+        "both_below_head_5cm": 18,
+        "one_or_both_below_design_5cm": 3948,
+        "center_below_head_5cm": 0,
+        "lower_bank_deficit_m": [
+          -0.2636602705025595,
+          -0.015375379404693135,
+          0.1137592307686411,
+          0.22523751025000918
+        ],
+        "center_deficit_m": [
+          -8.450280046190527e-06,
+          2.0673366352141898e-09,
+          9.80973374851146e-06,
+          2.753324607056133e-05
+        ]
+      },
+      "native_curved": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 1635,
+        "both_below_head_5cm": 147,
+        "one_or_both_below_design_5cm": 4323,
+        "center_below_head_5cm": 642,
+        "lower_bank_deficit_m": [
+          -0.277927385944048,
+          -0.014654581685553225,
+          0.1548992681520473,
+          0.3170964802960585
+        ],
+        "center_deficit_m": [
+          -0.2639241187624975,
+          -0.017536492324288666,
+          0.06241984861777892,
+          0.16519082235419094
+        ]
+      },
+      "raster_curved": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 6171,
+        "both_below_head_5cm": 3923,
+        "one_or_both_below_design_5cm": 7773,
+        "center_below_head_5cm": 5189,
+        "lower_bank_deficit_m": [
+          -0.41830940118560983,
+          0.09754488170815934,
+          1.0932566973442215,
+          1.934614816391068
+        ],
+        "center_deficit_m": [
+          -0.555247533830944,
+          0.0516732741182091,
+          0.8817760156271898,
+          1.6293718113289237
+        ]
+      },
+      "raster_curved_raised": {
+        "n": 10248,
+        "one_or_both_below_head_5cm": 6432,
+        "both_below_head_5cm": 4071,
+        "one_or_both_below_design_5cm": 7773,
+        "center_below_head_5cm": 5455,
+        "lower_bank_deficit_m": [
+          -0.41394523816573636,
+          0.10664087010198742,
+          1.0976978436209917,
+          1.934614816391068
+        ],
+        "center_deficit_m": [
+          -0.539296282635199,
+          0.060714542417475315,
+          0.8859436881276407,
+          1.6293718113289237
+        ]
+      },
+      "all_raster_curved_raised": {
+        "n": 10730,
+        "one_or_both_below_head_5cm": 6852,
+        "both_below_head_5cm": 4451,
+        "one_or_both_below_design_5cm": 8235,
+        "center_below_head_5cm": 5873,
+        "lower_bank_deficit_m": [
+          -0.39462317373181,
+          0.11372692544025842,
+          1.1240663078245574,
+          2.003208818935097
+        ],
+        "center_deficit_m": [
+          -0.5321615124642561,
+          0.06724978918715863,
+          0.9124246736412004,
+          1.7574806803226173
+        ]
+      }
+    }
+  },
+  "raster_minus_native_m": [
+    -0.3747088478841363,
+    -0.043616237800093494,
+    0.14780904564989747,
+    1.3856488665285185
+  ],
+  "midpoint_deflection_m": [
+    0.13842934882122845,
+    0.6164368519118723,
+    1.5279751521071636,
+    1.955319295577548
+  ]
+}
