@@ -2,7 +2,8 @@
 Before, all debris of a step was laid down only after the whole attack. What is sea is drawn anew before every turn, because debris can fill shallow water. What rivers bring is laid down in the last turn, at the level of the step.
 Steps of LIMIT years or less behave exactly as before. That is stages 4 to 6 with the standard clock.
 With river, every turn also lays down an equal part of the river load, and load from a mouth that is no longer connected sea follows the fresh route to the first point that is. This part acts in every step, however short. So does drawing the sea anew before the attack: without that, debris of the short steps landed on points that had risen out of the sea since the routing. That was the failed first version, see SHORE_TURNS.md.
-Run:  python shore_turns.py BUILD NEW_BUILD [river] [limit=YEARS]      NEW_BUILD is an untouched copy of BUILD, which must already hold coast_split.py. LIMIT is taken from there unless given.
+With fresh, only together with river, the map of wave exposure is drawn anew before every attack in short steps too. Otherwise a step with a single attack uses the map of the model, which is renewed every sixth step or when the sea has moved 10 m, 4 m on the fine meshes.
+Run:  python shore_turns.py BUILD NEW_BUILD [river] [fresh] [limit=YEARS]      NEW_BUILD is an untouched copy of BUILD, which must already hold coast_split.py. LIMIT is taken from there unless given.
 """
 import hashlib, json, re, sys
 from pathlib import Path
@@ -51,9 +52,9 @@ METHOD_RIVER = METHOD.replace('return o\n', 'return o,rc\n') + '''    def carry(
 def main(build, new, *opt):
     a, b = Path(build) / 'engine/form.py', Path(new) / 'engine/form.py'; t = a.read_text(); assert t == b.read_text(), 'NEW_BUILD must be an untouched copy'; river = 'river' in opt; limit = [x[6:] for x in opt if x.startswith('limit=')]
     old = START + FRESH + CUT; assert t.count(old) == 1 and t.count(LAY) == 1 and t.count(AT) == 1, 'coast_split.py is missing or the engine has changed'
-    t = t.replace(old, RIVER if river else NEW).replace(LAY, (LAY.replace('v(rec),v(Q)', 'v(way),v(flow)') if river else LAY)[:-1] + '; mb+=early\n').replace(AT, (METHOD_RIVER if river else METHOD) + AT); cut = re.compile(r'np\.ceil\(dt/([\d.]+)-1e-9\)')
+    again = 'fresh' in opt; assert river or not again; mine = RIVER.replace('if parts>1: ex2=', 'ex2='); t = t.replace(old, (mine if again else RIVER) if river else NEW).replace(LAY, (LAY.replace('v(rec),v(Q)', 'v(way),v(flow)') if river else LAY)[:-1] + '; mb+=early\n').replace(AT, (METHOD_RIVER if river else METHOD) + AT); cut = re.compile(r'np\.ceil\(dt/([\d.]+)-1e-9\)')
     if limit: t = cut.sub(f'np.ceil(dt/{float(limit[0])}-1e-9)', t, count=1)
-    b.write_text(t); print(json.dumps(dict(river=river, limit_years=float(cut.search(t).group(1)), form_sha256=hashlib.sha256(b.read_bytes()).hexdigest())))
+    b.write_text(t); print(json.dumps(dict(river=river, fresh=again, limit_years=float(cut.search(t).group(1)), form_sha256=hashlib.sha256(b.read_bytes()).hexdigest())))
 
 
 if __name__ == '__main__':

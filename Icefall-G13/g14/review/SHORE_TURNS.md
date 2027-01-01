@@ -319,6 +319,13 @@ Registered 19:54 UTC, before these runs.
 45. Half steps in stage 2 alone give more of this gap than half steps in stage 3 alone, on both seeds.
 46. Of all processes, the rock cut by rivers differs most between full and half steps, on both seeds.
 
+**Added 20:11 UTC.** On 281115 the four runs with the first draws are in. Mean height 200,000 years ago: 187.3 m with full steps, 192.0 with half, 186.3 with half steps only in stage 2, 192.3 with half steps only in stage 3. So the gap opens in stage 3. Results of 321492 were not known.
+
+In stage 3, full steps make two attacks of 2,500 years and draw the exposure anew for each. Half steps make one attack of 2,500 years, and then the patch leaves the exposure of the model in place, which is renewed only every sixth step or when the sea has moved by 10 m. This comes from my patch and from `coast_split.py` before it. `shore_turns.py … fresh` draws it anew every time.
+
+47. With `fresh`, half steps in stage 3 end less than half as far above full steps as without it, on both seeds.
+48. A new rain map in every step, in both, changes the gap by less than 1.5 m, on both seeds.
+
 ## GPT's sand bar rule on this engine
 
 GPT asked for an independent test of its note T6. In the attack of the model a layer of debris gives the full pause however thin it is. The rule changes that for one kind of point: loose ground at or above the sea whose rock lies below the sea. Such a bar is cleared by volume, with a band of H = 1.1 m, and a part of it goes if the time runs out. `bar_rule.py` compiles GPT's `bar.hpp` of commit 383f356 next to my unchanged `shore.hpp`. H = 0 is the control.
@@ -366,12 +373,16 @@ Whole of stage 1, full steps, with `river`, one run each. Height, land and gentl
 | 281115 | none, 16 turns | 48.3 | 235.8 | 170.6 | 331.5 | 220.5 |
 | 281115 | H = 1.1 m, 8 turns | 42.6 | 235.0 | 173.5 | 332.9 | 218.0 |
 | 281115 | H = 1.1 m, 16 turns | 35.7 | 234.5 | 172.3 | 338.5 | 223.0 |
+| 281115 | H = 1.1 m, 32 turns | 31.7 | 233.2 | 174.6 | 342.4 | 224.7 |
+| 281115 | H = 1.1 m, half steps, 4 turns | 43.7 | 235.9 | 170.3 | 332.0 | 222.2 |
 | 321492 | none, 8 turns | 56.8 | 203.5 | 170.5 | 275.7 | 181.5 |
 | 321492 | none, 16 turns | 46.9 | 202.6 | 168.9 | 286.0 | 189.5 |
 | 321492 | H = 1.1 m, 8 turns | 38.3 | 202.4 | 169.9 | 287.4 | 188.0 |
 | 321492 | H = 1.1 m, 16 turns | 30.1 | 201.3 | 170.9 | 292.6 | 190.6 |
+| 321492 | H = 1.1 m, 32 turns | 25.6 | 201.1 | 169.6 | 297.3 | 193.2 |
+| 321492 | H = 1.1 m, half steps, 4 turns | 41.6 | 201.8 | 171.8 | 285.6 | 188.0 |
 
-**Guess 41 wrong** on both seeds, 16 turns take 6.9 and 8.2 km³ less than 8.
+**Guess 41 wrong** on both seeds, 16 turns take 6.9 and 8.2 km³ less than 8. 32 turns take another 4.0 and 4.5 km³ less.
 
 **Two waits that the rule leaves in place.** Found by reading the code. GPT does not count them in T6. A point below the sea that is not connected to it waits for a full crossing if it lies less than 0.6 m below, and is passed over until the next map of the sea if it lies deeper. `count=1` counts them. `bar=H:open` is my own change for a test: such ground joins the sea at once when a neighbour opens.
 
@@ -379,6 +390,17 @@ Registered 19:53 UTC. Known: one step at 9 million years ago on 281115, where `o
 
 42. With `open` and H = 1.1 m, 8 turns still take more than 1.5 times the wave rock of 256 turns, on at least three of the four dates, on both seeds. These waits are then not the main cause either.
 43. Over stage 1 with 8 turns, the deep ground that stays shut covers more area, summed over all attacks, than the ground less than 0.6 m below the sea, on both seeds.
+
+**Result.** With `open` and H = 1.1 m, 8 turns take 2.1 to 2.7 times the wave rock of 256 turns on 281115 and 2.6 to 3.8 times on 321492. Without the rule but with `open` it is 2.1 to 4.9 times. Over the whole of stage 1 with 8 turns, `open` adds 1.2 and 2.3 km³ of wave rock to the 42.6 and 38.3 with the rule.
+
+| Seed | Ground less than 0.6 m below the sea, km² | Deeper ground that stays shut, km² | Bars that the rule acts on, km² |
+|---|---:|---:|---:|
+| 281115 | 158 | 169 | 22,441 |
+| 321492 | 158 | 190 | 20,791 |
+
+Area next to the open sea, summed over 2,656 attacks without the rule. The bars are from the runs with the rule. None of this ground touches the sea when an attack begins. It is reached only after something in front of it has been cleared.
+
+**Guess 42 right. Guess 43 right.** Both waits are rare and do not cause the dependence on the number of turns. What remains is the delay of the debris itself: within a turn a cliff retreats without the debris that this retreat makes.
 
 ## What is known about cliff debris
 
