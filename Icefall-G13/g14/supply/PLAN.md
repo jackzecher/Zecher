@@ -1,0 +1,19 @@
+# Can a river retain its water supply when groundwater moves across divides?
+
+Registered January 1, 2027, before the mobile supply experiment. Use the current annual water budget on the two archived development islands. Do not regenerate the ground or read focus sites. A full annual balance is a necessary condition for sustaining any reported fall. It cannot prove perennial flow or local contact.
+
+## Hypothesis
+
+G13 routes both quick runoff and the slow reservoir release directly down surface receivers. Its water table is computed afterwards. E2 estimates the steady groundwater head and return independently, leaving the original river discharges intact. Using the E2 returns IN PLACE OF the slow release should preserve the island budget while allowing flow between catchments and direct groundwater export to sea. This follows the distinction between groundwater and topographic drainage in [Schaller & Fan 2009](https://doi.org/10.1029/2008JD010636) and [Winter 1999](https://pubs.usgs.gov/publication/70020969). Neither reference specifies the conductivity of these islands.
+
+## Experiment
+
+1. First recover local fast and slow inputs independently from precipitation, evaporation and the stored soil water change. With no lateral subsurface transport, reproduce the complete annual final discharge array. Check the stored receiver order, disconnected basins and missing terminals. Assign every mobile land node to the first marine receiver on its surface path.
+2. Reproduce E2's original accounting. Separate the small drawn streams (≥8 litres/s) below the fixed channel sink cutoff (over 150 litres/s) from other diffuse seepage. This observer must not alter the equilibrium. Reconstruct the implicit gross interbasin fluxes from face geometry, head and conductance, independently of the water budget residual.
+3. Release the prescribed river outlets. On all ordinary terrain let the cap at ground elevation and the solution for subsurface head determine where water reappears. Retain one-way ocean and pond boundaries. Use the original final pond classification and flag ice. Check that no water can enter from the ocean. A positive transfer to a marine cell is an export from the groundwater system. It must never enter another river. Carry emergent water along the existing surface paths without adding it a second time. Include tide and lake limitations in the findings.
+4. Compare surface basin input + gross subsurface imports with marine arrival + gross subsurface exports on each first-receiver basin. Also compare against precipitation less evaporation and signed soil storage change. Check signs, terminal flow, normalized residuals including tiny coastal basins and a control with artificial interbasin leakage. Record all changed outlets and threshold crossings. Use intact upstream tributary discharge when auditing a first visible point. Include skipped under-ice stretches separately.
+5. Repeat at 0.1 and 10 times the E2 transmissivity as sensitivity probes. These are parameter uncertainties with zero effect on seed choice. Require the same numerical tolerance as the E2 flow solver. Check full-profile and reference river counts, differences and discharge extremes. Record any screen breaches.
+
+## Limitations
+
+No history is advanced. The final-year soil budget, conductivity closure and fixed pond stages are inherited experimental inputs. The empirical transmissivity is uncertain. The solution allows subsurface return to surface flow and one-way outflow to lakes and sea. It omits unsaturated flow after return, river leakage back into the aquifer, transient aquifer storage and changes to sediment or ice routing. The ground-based head cap is independent of explicit channel stage. Individual discharge comparisons measure annual supply and cannot qualify a jet, a seasonal threshold or a mouth by themselves.
