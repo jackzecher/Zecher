@@ -2,7 +2,7 @@
 import ctypes as ct, sys
 from pathlib import Path
 import numpy as np
-from hill_ledger import creep_again, slope
+from hill_ledger import Ledger, MOVERS, creep_again, slope
 
 sys.path.insert(0, str(Path(sys.argv[1]).resolve() / 'engine')); from form import lib
 v = lambda a: a.ctypes.data_as(ct.c_void_p); d = ct.c_double
@@ -46,3 +46,15 @@ z = 500 - .6 * x; b, s, qa, qp = creep(m, z, np.zeros(21), 100., 2); assert np.a
 # 7. Slope measure. A tilted plane on an uneven mesh gives its own angle at every node, whatever the datum.
 from scipy.spatial import Delaunay
 xy = rng.uniform(0, 1000, (400, 2)); tr = Delaunay(xy).simplices; z = np.tan(np.deg2rad(23.)) * (xy[:, 0] * .6 + xy[:, 1] * .8); assert np.allclose(slope(xy, tr, z), 23.) and np.allclose(slope(xy, tr, z + 5e3), 23.) and np.allclose(slope(xy, tr[:, ::-1], -z), 23.); print('slope ok')
+# 8. Books. Every process must land under its own name, creep too, which has a method of its own. Each fake call lowers node 3 by 2 m, 1 m of it soil.
+import types
+class Fake:
+    def __getattr__(s, k):
+        def f(*a): I.f['bed'][3] -= 2; I.f['sed'][3] -= 1
+        return f
+M = types.SimpleNamespace(N=5, area=np.array([1., 2, 3, 4, 5]), xy=rng.uniform(0, 9, (5, 2)), tri=np.array([[0, 1, 2], [2, 3, 4]])); I = types.SimpleNamespace(mesh=M, f=dict(bed=np.full(5, 90.), sed=np.full(5, 40.)), t=0., step=1)
+g = Ledger(Fake()); g.sealevel = lambda t: 0.; g.isl = I; g.open(); g.on, g.bin, g.last = True, None, (I.f['bed'].copy(), I.f['sed'].copy())
+for k in MOVERS: getattr(g, k)(*range(14))
+I.f['bed'][1] += 1; g.book('between', *g.last)
+for k in MOVERS: assert np.array_equal(g.net[k][0], [0, 0, 0, -8, 0]) and np.array_equal(g.net[k][1], [0, 0, 0, -4, 0]), k
+assert np.array_equal(g.net['between'][0], [0, 2, 0, 0, 0]); print('every process is booked under its own name, by area')

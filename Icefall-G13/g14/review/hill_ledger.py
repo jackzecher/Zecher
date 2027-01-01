@@ -70,14 +70,15 @@ class Ledger:
     def creep(s, N, p, nb, L, fw, A, skip, prod, Dc, Sc, dt, sub, bed, sed):
         I, M = s.isl, s.isl.mesh; go = s.on and I.step % TENTH == 0
         if go:
-            b, d = I.f['bed'].copy(), I.f['sed'].copy(); K = s.arr(Dc).copy(); cl = np.searchsorted(EDGE, slope(M.xy, M.tri, b), side='right')
+            b, d = I.f['bed'].copy(), I.f['sed'].copy(); K = s.arr(Dc).copy(); S = slope(M.xy, M.tri, b); cl = np.searchsorted(EDGE, S, side='right'); S = np.tan(np.deg2rad(S)); S = S / (1 - np.minimum(S / Sc.value, .97) ** 2)
             x = creep_again(M.p, M.nb, M.L, M.fw, M.area, M.xy, s.arr(skip, ct.c_uint8).copy(), s.arr(prod).copy(), K, Sc.value, dt.value, int(sub), b, d)
-        s.lib.creep(N, p, nb, L, fw, A, skip, prod, Dc, Sc, dt, sub, bed, sed)
+        if s.on: s.around('creep', s.lib.creep, N, p, nb, L, fw, A, skip, prod, Dc, Sc, dt, sub, bed, sed)   # creep has its own method here, so it must book itself
+        else: s.lib.creep(N, p, nb, L, fw, A, skip, prod, Dc, Sc, dt, sub, bed, sed)
         if go:
             s.match = max(s.match, float(np.abs(x[0] - I.f['bed']).max()), float(np.abs(x[1] - I.f['sed']).max())); hill = s.land & ~s.H & (s.ua < 1e5)
             for c in range(C):
                 m = hill & (cl == c)
-                if m.sum() > 50: s.flux.append([len(s.stages) + 1, I.t, c, float(M.area[m].sum() * dt.value), *(float(np.average(q[m], weights=M.area[m])) for q in (K, x[2], x[3], d))])
+                if m.sum() > 50: s.flux.append([len(s.stages) + 1, I.t, c, float(M.area[m].sum() * dt.value), *(float(np.average(q[m], weights=M.area[m])) for q in (K, x[2], x[3], d, S, S * K))])
     def __getattr__(s, k):
         f = getattr(s.lib, k)
         if k not in MOVERS: return f
@@ -112,7 +113,7 @@ def main(build, seed, ref, target):
         I.run(plan); lg.close(); I.hydro(); s = lg.stages[-1]; q = Path(ref) / f'stage{n}.npz'; same = None
         if q.exists():
             with np.load(q) as z: same = all(np.array_equal(z['f_' + k], x) for k, x in I.f.items()) and np.array_equal(z['xy'], I.mesh.xy)
-        s['same_as_saved'] = same; rep.update(worst_step_closure_m3=lg.worst, creep_repeat_difference_m=lg.match, seconds=round(time.time() - t), flux_columns='stage, year, class, weight (m2 years), Dc m2/yr, q actual m2/yr, q without supply limit m2/yr, soil before m'.split(', '), flux=lg.flux); print('stage', n, 'same as saved:', same, 'closure m', s['closure_m'], 'm3', s['closure_m3'], 'creep repeat', lg.match, round(time.time() - t), 's', flush=True)
+        s['same_as_saved'] = same; rep.update(worst_step_closure_m3=lg.worst, creep_repeat_difference_m=lg.match, seconds=round(time.time() - t), flux_columns='stage, year, class, weight (m2 years), Dc m2/yr, q actual m2/yr, q without supply limit m2/yr, soil before m, S/(1-(S/Sc)^2), Dc times that'.split(', '), flux=lg.flux); print('stage', n, 'same as saved:', same, 'closure m', s['closure_m'], 'm3', s['closure_m3'], 'creep repeat', lg.match, round(time.time() - t), 's', flush=True)
         Path(target).write_text(json.dumps(rep))
     form.lib = lg.lib
 
