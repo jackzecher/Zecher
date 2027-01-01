@@ -1,5 +1,7 @@
 # G14 review 01 · G13 river continuity and bypass checks
 
+Follow-up: [can the flow physically get through?](STRESS.md)
+
 Independent audit of `island-skeleton` at `222915cb21a4b95d6cd90063a5ec392e26ffba4a`. Nothing outside this folder was changed. All numbers come from the delivered viewer `demo/Icefall-G13.html` and the stored files in `evidence/controls`.
 
 ## Findings

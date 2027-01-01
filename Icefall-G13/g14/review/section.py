@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from playwright.sync_api import sync_playwright
 import stress
 
-SITES = [('281115', 1272, .5909090909, 'Too little energy for the flow', True), ('281115', 14303, .1476, 'Dry, but the flow is not ruled out', False)]
+SITES = [('281115', 26147, .58102, 'Blocked even with 5 cm more head', True), ('281115', 14303, .1476, 'Dry, but the flow is not ruled out', False)]
 ROW = """([i,t,h,K])=>{const A=ISL.D.A,u=A.rx[i+1]-A.rx[i],v=A.ry[i+1]-A.ry[i],d=Math.hypot(u,v),xy=[];
  for(let l=-K;l<=K;l++)xy.push(A.rx[i]+t*u-v/d*l*h,A.ry[i]+t*v+u/d*l*h);const m=ISL.survey(xy,.05,[12800,12800]),z=[],w=[];
  for(let l=0;l<=2*K;l++){z.push(m[4*l]);w.push(m[4*l+2])}return {z,w,half:A.rw[i]*(1-t)+A.rw[i+1]*t,x:A.rx[i]+t*u,y:A.ry[i]+t*v}}"""
@@ -39,13 +39,14 @@ def main(target, viewer=stress.ROOT / 'demo/Icefall-G13.html'):
             x, z, w = np.arange(-K, K + 1) * stress.H, np.array(s['z']), np.array(s['w'])
             base = r['head']
             lo = (z - base).min() - .05
-            ax.fill_between(x, z - base, np.maximum(z + w, z) - base, where=w > .004, color='#257de0', lw=0, label='Water as drawn')
+            if (w > .004).any():
+                ax.fill_between(x, z - base, np.maximum(z + w, z) - base, where=w > .004, color='#257de0', lw=0, label='Water as drawn')
             ax.fill_between(x, lo, z - base, color='#e4e2dd', lw=0)
             ax.plot(x, z - base, color='#666666', lw=1.5, label='Bed and stones')
             ax.axhline(0, color='#f47230', lw=2, label='Highest possible level')
             for e in (-s['half'], s['half']):
                 ax.axvline(e, color='#b5b5b5', lw=1, ls=(0, (3, 3)))
-            ax.text(s['half'], .31, ' nominal bank', color='#666666', fontsize=8, va='top')
+            ax.text(s['half'] + .06, .31, 'nominal bank', color='#666666', fontsize=8, va='top', bbox=dict(facecolor='white', edgecolor='none', pad=1.5))
             ax.set(ylim=(lo, .32), xlim=(x[0], x[-1]), xlabel='Distance across channel, m', ylabel='Height above or below that level, m')
             ax.set_title(f"{title}\nseed {seed}, x {s['x']:.1f}, y {s['y']:.1f}: needs {r['q']*1000:.0f} L/s, window limit {r['lo'][0]*1000:.0f} L/s", loc='left', fontsize=9.5, color='#191919')
             ax.spines[['top', 'right']].set_visible(False)
