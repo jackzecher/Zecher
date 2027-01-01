@@ -1,0 +1,2092 @@
+{
+ "f1-375": {
+  "step": 375.0,
+  "options": {
+   "cap": "30",
+   "ice": "ship",
+   "draw": "0",
+   "sealed": "book"
+  },
+  "steps": 102,
+  "parity": null,
+  "worst_mass_error": 3.184781221810909e-11,
+  "end": {
+   "footprint": {
+    "area_km2": 4.324755122358255,
+    "rock_lost_Mm3": 1470.5080819256566,
+    "uplift_Mm3": 45.7852554142458,
+    "loose_before_Mm3": 0.3609979228561709,
+    "loose_after_Mm3": 0.03802135971121117,
+    "lowest_rock_before": 42.919626145408124,
+    "lowest_rock": -479.53146152375035,
+    "land_rock_below_sea_level_minus_50m_km2": 0.12348233130548432,
+    "rock_by_mover": {
+     "ice": -357.25,
+     "rivers": -0.43,
+     "dump": 0.0,
+     "lateral": -0.11,
+     "chutes": -0.23,
+     "slips": 0.0,
+     "creep": -15.61,
+     "slides": -1096.88,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -143.1,
+     "rivers": 150.94,
+     "dump": 1.45,
+     "lateral": -0.46,
+     "chutes": -0.21,
+     "slips": -0.82,
+     "creep": 15.38,
+     "slides": -19.46,
+     "repose": -3.1,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -0.94
+    },
+    "sealed_cut_Mm3": 115.03,
+    "limits": {
+     "rock_law": 412.8,
+     "lost_time_to_loose": 2.39,
+     "lost_to_step_cap": 11.81,
+     "lost_to_hardness_cap": 3.9,
+     "loose_law": 200.35,
+     "loose_lost_to_ice_depth": 10.74,
+     "lost_to_meltwater": 87.86,
+     "cut": 500.35
+    }
+   },
+   "control": {
+    "area_km2": 7.061344380331797,
+    "rock_lost_Mm3": 57.428958954580445,
+    "uplift_Mm3": 87.82569386325902,
+    "loose_before_Mm3": 13.530032360047839,
+    "loose_after_Mm3": 2.870867749148138,
+    "lowest_rock_before": -7.7430491640572825,
+    "lowest_rock": -9.768901359934091,
+    "land_rock_below_sea_level_minus_50m_km2": 0.0,
+    "rock_by_mover": {
+     "ice": -9.11,
+     "rivers": -1.37,
+     "dump": 0.0,
+     "lateral": -1.58,
+     "chutes": -0.46,
+     "slips": 0.0,
+     "creep": -31.75,
+     "slides": -13.16,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -10.26,
+     "rivers": -16.58,
+     "dump": 0.92,
+     "lateral": -4.65,
+     "chutes": -1.56,
+     "slips": -7.92,
+     "creep": 31.38,
+     "slides": -0.02,
+     "repose": -1.4,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -0.56
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 9.8,
+     "lost_time_to_loose": 0.11,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 0.24,
+     "loose_law": 11.38,
+     "loose_lost_to_ice_depth": 0.55,
+     "lost_to_meltwater": 1.15,
+     "cut": 19.36
+    }
+   },
+   "whole": {
+    "area_km2": 1474.56,
+    "rock_lost_Mm3": 3266.353827156581,
+    "uplift_Mm3": 822.5543462256977,
+    "loose_before_Mm3": 181840.2293844487,
+    "loose_after_Mm3": 183610.91040887273,
+    "lowest_rock_before": -3621.627200022934,
+    "lowest_rock": -3623.1465607479267,
+    "land_rock_below_sea_level_minus_50m_km2": 135.47544189105136,
+    "rock_by_mover": {
+     "ice": -453.97,
+     "rivers": -30.68,
+     "dump": 0.0,
+     "lateral": -47.24,
+     "chutes": -3.73,
+     "slips": 0.0,
+     "creep": -839.13,
+     "slides": -1676.75,
+     "repose": 0.0,
+     "coast13": -214.87,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -291.17,
+     "rivers": -383.5,
+     "dump": 8.47,
+     "lateral": -171.47,
+     "chutes": -16.7,
+     "slips": -109.34,
+     "creep": 839.13,
+     "slides": -1.44,
+     "repose": 0.0,
+     "coast13": -247.94,
+     "mouths13": 2144.64,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "sealed_cut_Mm3": 117.7,
+    "limits": {
+     "rock_law": 517.38,
+     "lost_time_to_loose": 4.03,
+     "lost_to_step_cap": 11.81,
+     "lost_to_hardness_cap": 7.07,
+     "loose_law": 364.54,
+     "loose_lost_to_ice_depth": 13.65,
+     "lost_to_meltwater": 107.29,
+     "cut": 745.13
+    }
+   }
+  },
+  "ice_peak_Mm3": 517.0355093813816,
+  "slide_max": 378.40963100613067,
+  "loose_peak": [
+   124.68280715368816,
+   -46875.0
+  ],
+  "series": [
+   {
+    "year": -58000,
+    "lowest_rock": -48.8,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 149.5,
+    "ice_max": 320.8,
+    "thickest_loose": 9.2
+   },
+   {
+    "year": -54000,
+    "lowest_rock": -137.2,
+    "loose_Mm3": 96.8,
+    "ice_Mm3": 49.8,
+    "ice_max": 92.9,
+    "thickest_loose": 457.9
+   },
+   {
+    "year": -50000,
+    "lowest_rock": -136.1,
+    "loose_Mm3": 117.1,
+    "ice_Mm3": 61.3,
+    "ice_max": 111.6,
+    "thickest_loose": 465.4
+   },
+   {
+    "year": -46000,
+    "lowest_rock": -135.1,
+    "loose_Mm3": 124.4,
+    "ice_Mm3": 70.6,
+    "ice_max": 120.3,
+    "thickest_loose": 482.9
+   },
+   {
+    "year": -42000,
+    "lowest_rock": -134.1,
+    "loose_Mm3": 115.1,
+    "ice_Mm3": 152.1,
+    "ice_max": 194.1,
+    "thickest_loose": 452.3
+   },
+   {
+    "year": -38000,
+    "lowest_rock": -133.0,
+    "loose_Mm3": 82.9,
+    "ice_Mm3": 305.1,
+    "ice_max": 286.8,
+    "thickest_loose": 371.4
+   },
+   {
+    "year": -34000,
+    "lowest_rock": -132.0,
+    "loose_Mm3": 53.4,
+    "ice_Mm3": 351.8,
+    "ice_max": 349.0,
+    "thickest_loose": 302.3
+   },
+   {
+    "year": -30000,
+    "lowest_rock": -146.6,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 284.2,
+    "ice_max": 404.3,
+    "thickest_loose": 7.2
+   },
+   {
+    "year": -26000,
+    "lowest_rock": -329.3,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 400.8,
+    "ice_max": 509.0,
+    "thickest_loose": 12.7
+   },
+   {
+    "year": -22000,
+    "lowest_rock": -479.5,
+    "loose_Mm3": 0.0,
+    "ice_Mm3": 517.0,
+    "ice_max": 604.1,
+    "thickest_loose": 9.5
+   }
+  ],
+  "hole_below_0": {
+   "Mm3": 119.2,
+   "km2": 0.62
+  }
+ },
+ "f1-750": {
+  "step": 750.0,
+  "options": {
+   "cap": "30",
+   "ice": "ship",
+   "draw": "0",
+   "sealed": "book"
+  },
+  "steps": 51,
+  "parity": {
+   "bed": true,
+   "sed": true,
+   "cum": true,
+   "glac": true,
+   "slid": true,
+   "river": true,
+   "onice": true,
+   "ice": true
+  },
+  "worst_mass_error": 1.7309607170801826e-11,
+  "end": {
+   "footprint": {
+    "area_km2": 4.324755122358255,
+    "rock_lost_Mm3": 1890.6221524061698,
+    "uplift_Mm3": 45.785255377260235,
+    "loose_before_Mm3": 0.3609979228561709,
+    "loose_after_Mm3": 0.028442303021627438,
+    "lowest_rock_before": 42.919626145408124,
+    "lowest_rock": -479.43415430238196,
+    "land_rock_below_sea_level_minus_50m_km2": 0.1430292958834526,
+    "rock_by_mover": {
+     "ice": -515.59,
+     "rivers": -0.41,
+     "dump": 0.0,
+     "lateral": -0.0,
+     "chutes": -0.22,
+     "slips": 0.0,
+     "creep": -13.41,
+     "slides": -1361.0,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -87.56,
+     "rivers": 92.78,
+     "dump": 1.98,
+     "lateral": -0.02,
+     "chutes": -0.27,
+     "slips": -0.38,
+     "creep": 13.06,
+     "slides": -17.11,
+     "repose": -2.52,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -0.29
+    },
+    "sealed_cut_Mm3": 208.96,
+    "limits": {
+     "rock_law": 694.65,
+     "lost_time_to_loose": 1.8,
+     "lost_to_step_cap": 104.54,
+     "lost_to_hardness_cap": 6.44,
+     "loose_law": 141.44,
+     "loose_lost_to_ice_depth": 31.99,
+     "lost_to_meltwater": 94.61,
+     "cut": 603.15
+    }
+   },
+   "control": {
+    "area_km2": 7.061344380331797,
+    "rock_lost_Mm3": 52.10720509224163,
+    "uplift_Mm3": 87.82569379498112,
+    "loose_before_Mm3": 13.530032360047839,
+    "loose_after_Mm3": 3.2824519967116954,
+    "lowest_rock_before": -7.7430491640572825,
+    "lowest_rock": -9.74368445529112,
+    "land_rock_below_sea_level_minus_50m_km2": 0.0,
+    "rock_by_mover": {
+     "ice": -8.1,
+     "rivers": -1.53,
+     "dump": 0.0,
+     "lateral": -1.53,
+     "chutes": -0.52,
+     "slips": 0.0,
+     "creep": -30.98,
+     "slides": -9.45,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -8.51,
+     "rivers": -16.16,
+     "dump": 0.87,
+     "lateral": -4.42,
+     "chutes": -1.27,
+     "slips": -9.16,
+     "creep": 30.64,
+     "slides": -0.03,
+     "repose": -1.06,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -1.15
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 8.73,
+     "lost_time_to_loose": 0.1,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 0.21,
+     "loose_law": 9.98,
+     "loose_lost_to_ice_depth": 1.0,
+     "lost_to_meltwater": 1.0,
+     "cut": 16.61
+    }
+   },
+   "whole": {
+    "area_km2": 1474.56,
+    "rock_lost_Mm3": 3836.1165517271575,
+    "uplift_Mm3": 822.5543454109776,
+    "loose_before_Mm3": 181840.2293844487,
+    "loose_after_Mm3": 183884.71830247992,
+    "lowest_rock_before": -3621.627200022934,
+    "lowest_rock": -3623.1465607479286,
+    "land_rock_below_sea_level_minus_50m_km2": 136.16595050369534,
+    "rock_by_mover": {
+     "ice": -604.5,
+     "rivers": -33.1,
+     "dump": 0.0,
+     "lateral": -43.49,
+     "chutes": -4.01,
+     "slips": 0.0,
+     "creep": -839.71,
+     "slides": -2086.15,
+     "repose": 0.0,
+     "coast13": -225.15,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -229.02,
+     "rivers": -375.62,
+     "dump": 7.01,
+     "lateral": -167.6,
+     "chutes": -14.76,
+     "slips": -132.21,
+     "creep": 839.71,
+     "slides": -2.42,
+     "repose": 0.0,
+     "coast13": -287.07,
+     "mouths13": 2406.46,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "sealed_cut_Mm3": 212.74,
+    "limits": {
+     "rock_law": 790.42,
+     "lost_time_to_loose": 3.63,
+     "lost_to_step_cap": 104.54,
+     "lost_to_hardness_cap": 8.73,
+     "loose_law": 325.1,
+     "loose_lost_to_ice_depth": 64.95,
+     "lost_to_meltwater": 108.88,
+     "cut": 833.51
+    }
+   }
+  },
+  "ice_peak_Mm3": 674.4573038510135,
+  "slide_max": 399.6681728797489,
+  "loose_peak": [
+   74.7168906738097,
+   -44250.0
+  ],
+  "series": [
+   {
+    "year": -58000,
+    "lowest_rock": -15.4,
+    "loose_Mm3": 0.2,
+    "ice_Mm3": 149.0,
+    "ice_max": 313.0,
+    "thickest_loose": 18.0
+   },
+   {
+    "year": -54000,
+    "lowest_rock": -109.3,
+    "loose_Mm3": 0.2,
+    "ice_Mm3": 132.0,
+    "ice_max": 286.9,
+    "thickest_loose": 17.1
+   },
+   {
+    "year": -50000,
+    "lowest_rock": -131.6,
+    "loose_Mm3": 34.8,
+    "ice_Mm3": 108.6,
+    "ice_max": 302.9,
+    "thickest_loose": 311.2
+   },
+   {
+    "year": -46000,
+    "lowest_rock": -130.4,
+    "loose_Mm3": 71.7,
+    "ice_Mm3": 92.7,
+    "ice_max": 238.9,
+    "thickest_loose": 396.5
+   },
+   {
+    "year": -42000,
+    "lowest_rock": -129.4,
+    "loose_Mm3": 71.8,
+    "ice_Mm3": 287.3,
+    "ice_max": 411.9,
+    "thickest_loose": 364.0
+   },
+   {
+    "year": -38000,
+    "lowest_rock": -128.5,
+    "loose_Mm3": 6.5,
+    "ice_Mm3": 237.4,
+    "ice_max": 319.8,
+    "thickest_loose": 95.3
+   },
+   {
+    "year": -34000,
+    "lowest_rock": -209.2,
+    "loose_Mm3": 0.2,
+    "ice_Mm3": 273.8,
+    "ice_max": 410.7,
+    "thickest_loose": 16.0
+   },
+   {
+    "year": -30000,
+    "lowest_rock": -296.4,
+    "loose_Mm3": 0.3,
+    "ice_Mm3": 325.4,
+    "ice_max": 446.4,
+    "thickest_loose": 17.8
+   },
+   {
+    "year": -26000,
+    "lowest_rock": -374.1,
+    "loose_Mm3": 0.2,
+    "ice_Mm3": 522.5,
+    "ice_max": 549.2,
+    "thickest_loose": 8.0
+   },
+   {
+    "year": -22000,
+    "lowest_rock": -479.4,
+    "loose_Mm3": 0.0,
+    "ice_Mm3": 664.3,
+    "ice_max": 602.4,
+    "thickest_loose": 4.7
+   }
+  ],
+  "hole_below_0": {
+   "Mm3": 199.6,
+   "km2": 0.88
+  }
+ },
+ "f1-stop": {
+  "step": 750.0,
+  "options": {
+   "cap": "30",
+   "ice": "ship",
+   "draw": "0",
+   "sealed": "stop"
+  },
+  "steps": 51,
+  "parity": null,
+  "worst_mass_error": 1.7648875273191088e-11,
+  "end": {
+   "footprint": {
+    "area_km2": 4.324755122358255,
+    "rock_lost_Mm3": 1525.0344243203358,
+    "uplift_Mm3": 45.785255377260235,
+    "loose_before_Mm3": 0.3609979228561709,
+    "loose_after_Mm3": 0.1256361917309269,
+    "lowest_rock_before": 42.919626145408124,
+    "lowest_rock": -189.31412362865993,
+    "land_rock_below_sea_level_minus_50m_km2": 0.16114290883689505,
+    "rock_by_mover": {
+     "ice": -405.41,
+     "rivers": -0.38,
+     "dump": 0.0,
+     "lateral": 0.0,
+     "chutes": -0.19,
+     "slips": 0.0,
+     "creep": -12.86,
+     "slides": -1106.19,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -43.4,
+     "rivers": 36.06,
+     "dump": 1.27,
+     "lateral": 0.0,
+     "chutes": -0.19,
+     "slips": -0.27,
+     "creep": 12.52,
+     "slides": -3.08,
+     "repose": -2.96,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -0.19
+    },
+    "sealed_cut_Mm3": 102.69,
+    "limits": {
+     "rock_law": 635.03,
+     "lost_time_to_loose": 0.93,
+     "lost_to_step_cap": 73.55,
+     "lost_to_hardness_cap": 8.5,
+     "loose_law": 80.42,
+     "loose_lost_to_ice_depth": 10.78,
+     "lost_to_meltwater": 181.37,
+     "cut": 448.81
+    }
+   },
+   "control": {
+    "area_km2": 7.061344380331797,
+    "rock_lost_Mm3": 49.04685116746694,
+    "uplift_Mm3": 87.82569379498112,
+    "loose_before_Mm3": 13.530032360047839,
+    "loose_after_Mm3": 3.3403786512046874,
+    "lowest_rock_before": -7.7430491640572825,
+    "lowest_rock": -9.759922424034153,
+    "land_rock_below_sea_level_minus_50m_km2": 0.0,
+    "rock_by_mover": {
+     "ice": -8.36,
+     "rivers": -1.54,
+     "dump": 0.0,
+     "lateral": -1.53,
+     "chutes": -0.54,
+     "slips": 0.0,
+     "creep": -30.93,
+     "slides": -6.16,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -8.53,
+     "rivers": -16.02,
+     "dump": 0.87,
+     "lateral": -4.57,
+     "chutes": -1.25,
+     "slips": -9.05,
+     "creep": 30.6,
+     "slides": -0.02,
+     "repose": -1.07,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -1.15
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 9.0,
+     "lost_time_to_loose": 0.1,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 0.23,
+     "loose_law": 10.12,
+     "loose_lost_to_ice_depth": 1.17,
+     "lost_to_meltwater": 0.96,
+     "cut": 16.89
+    }
+   },
+   "whole": {
+    "area_km2": 1474.56,
+    "rock_lost_Mm3": 3370.786533830027,
+    "uplift_Mm3": 822.5543454109776,
+    "loose_before_Mm3": 181840.2293844487,
+    "loose_after_Mm3": 183623.80518213872,
+    "lowest_rock_before": -3621.627200022934,
+    "lowest_rock": -3623.1465607479286,
+    "land_rock_below_sea_level_minus_50m_km2": 136.14955331058565,
+    "rock_by_mover": {
+     "ice": -505.31,
+     "rivers": -32.97,
+     "dump": 0.0,
+     "lateral": -43.29,
+     "chutes": -4.0,
+     "slips": 0.0,
+     "creep": -835.96,
+     "slides": -1721.07,
+     "repose": 0.0,
+     "coast13": -228.18,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -187.49,
+     "rivers": -443.63,
+     "dump": 6.78,
+     "lateral": -168.63,
+     "chutes": -14.34,
+     "slips": -131.6,
+     "creep": 835.96,
+     "slides": 10.84,
+     "repose": 0.0,
+     "coast13": -280.19,
+     "mouths13": 2155.88,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "sealed_cut_Mm3": 105.64,
+    "limits": {
+     "rock_law": 743.16,
+     "lost_time_to_loose": 2.84,
+     "lost_to_step_cap": 73.57,
+     "lost_to_hardness_cap": 11.52,
+     "loose_law": 271.12,
+     "loose_lost_to_ice_depth": 44.83,
+     "lost_to_meltwater": 200.26,
+     "cut": 692.8
+    }
+   }
+  },
+  "ice_peak_Mm3": 637.2864940758598,
+  "slide_max": 369.62382435518276,
+  "loose_peak": [
+   35.83612012535965,
+   -45000.0
+  ],
+  "series": [
+   {
+    "year": -58000,
+    "lowest_rock": -15.4,
+    "loose_Mm3": 0.2,
+    "ice_Mm3": 149.3,
+    "ice_max": 313.5,
+    "thickest_loose": 17.9
+   },
+   {
+    "year": -54000,
+    "lowest_rock": -57.9,
+    "loose_Mm3": 0.3,
+    "ice_Mm3": 171.6,
+    "ice_max": 327.1,
+    "thickest_loose": 23.6
+   },
+   {
+    "year": -50000,
+    "lowest_rock": -56.9,
+    "loose_Mm3": 1.3,
+    "ice_Mm3": 69.2,
+    "ice_max": 133.0,
+    "thickest_loose": 37.4
+   },
+   {
+    "year": -46000,
+    "lowest_rock": -55.8,
+    "loose_Mm3": 34.4,
+    "ice_Mm3": 79.9,
+    "ice_max": 162.6,
+    "thickest_loose": 283.1
+   },
+   {
+    "year": -42000,
+    "lowest_rock": -54.8,
+    "loose_Mm3": 15.2,
+    "ice_Mm3": 107.0,
+    "ice_max": 208.7,
+    "thickest_loose": 193.6
+   },
+   {
+    "year": -38000,
+    "lowest_rock": -75.8,
+    "loose_Mm3": 0.7,
+    "ice_Mm3": 237.8,
+    "ice_max": 350.0,
+    "thickest_loose": 27.0
+   },
+   {
+    "year": -34000,
+    "lowest_rock": -76.8,
+    "loose_Mm3": 1.2,
+    "ice_Mm3": 266.9,
+    "ice_max": 343.0,
+    "thickest_loose": 40.2
+   },
+   {
+    "year": -30000,
+    "lowest_rock": -98.8,
+    "loose_Mm3": 0.2,
+    "ice_Mm3": 366.5,
+    "ice_max": 394.9,
+    "thickest_loose": 22.2
+   },
+   {
+    "year": -26000,
+    "lowest_rock": -159.2,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 482.3,
+    "ice_max": 449.0,
+    "thickest_loose": 10.2
+   },
+   {
+    "year": -22000,
+    "lowest_rock": -189.3,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 637.3,
+    "ice_max": 491.6,
+    "thickest_loose": 11.7
+   }
+  ],
+  "hole_below_0": {
+   "Mm3": 87.1,
+   "km2": 0.73
+  }
+ },
+ "f1-stop-draw1": {
+  "step": 750.0,
+  "options": {
+   "cap": "30",
+   "ice": "ship",
+   "draw": "1",
+   "sealed": "stop"
+  },
+  "steps": 51,
+  "parity": null,
+  "worst_mass_error": 1.657650588441806e-11,
+  "end": {
+   "footprint": {
+    "area_km2": 4.324755122358255,
+    "rock_lost_Mm3": 1501.3389691119542,
+    "uplift_Mm3": 45.785255377260235,
+    "loose_before_Mm3": 0.3609979228561709,
+    "loose_after_Mm3": 0.1398068291620346,
+    "lowest_rock_before": 42.919626145408124,
+    "lowest_rock": -208.7630393936114,
+    "land_rock_below_sea_level_minus_50m_km2": 0.16042256889533976,
+    "rock_by_mover": {
+     "ice": -383.75,
+     "rivers": -0.38,
+     "dump": 0.0,
+     "lateral": -0.01,
+     "chutes": -0.22,
+     "slips": 0.0,
+     "creep": -12.41,
+     "slides": -1104.56,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -9.78,
+     "rivers": 2.89,
+     "dump": 0.87,
+     "lateral": -0.0,
+     "chutes": -0.15,
+     "slips": -0.23,
+     "creep": 12.13,
+     "slides": -2.69,
+     "repose": -3.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -0.25
+    },
+    "sealed_cut_Mm3": 123.99,
+    "limits": {
+     "rock_law": 609.19,
+     "lost_time_to_loose": 0.58,
+     "lost_to_step_cap": 61.34,
+     "lost_to_hardness_cap": 8.9,
+     "loose_law": 52.22,
+     "loose_lost_to_ice_depth": 0.03,
+     "lost_to_meltwater": 205.94,
+     "cut": 393.53
+    }
+   },
+   "control": {
+    "area_km2": 7.061344380331797,
+    "rock_lost_Mm3": 55.815607290442614,
+    "uplift_Mm3": 87.82569379498112,
+    "loose_before_Mm3": 13.530032360047839,
+    "loose_after_Mm3": 3.3006328841637846,
+    "lowest_rock_before": -7.7430491640572825,
+    "lowest_rock": -10.440755103782864,
+    "land_rock_below_sea_level_minus_50m_km2": 0.0,
+    "rock_by_mover": {
+     "ice": -8.44,
+     "rivers": -1.48,
+     "dump": 0.0,
+     "lateral": -1.51,
+     "chutes": -0.48,
+     "slips": 0.0,
+     "creep": -30.84,
+     "slides": -13.08,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -8.91,
+     "rivers": -15.76,
+     "dump": 0.71,
+     "lateral": -4.49,
+     "chutes": -1.1,
+     "slips": -9.17,
+     "creep": 30.49,
+     "slides": 0.22,
+     "repose": -1.08,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -1.14
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 9.08,
+     "lost_time_to_loose": 0.11,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 0.22,
+     "loose_law": 10.66,
+     "loose_lost_to_ice_depth": 1.24,
+     "lost_to_meltwater": 1.03,
+     "cut": 17.35
+    }
+   },
+   "whole": {
+    "area_km2": 1474.56,
+    "rock_lost_Mm3": 3384.7828645240234,
+    "uplift_Mm3": 822.5543454109776,
+    "loose_before_Mm3": 181840.2293844487,
+    "loose_after_Mm3": 183654.31302400457,
+    "lowest_rock_before": -3621.627200022934,
+    "lowest_rock": -3623.1465607479286,
+    "land_rock_below_sea_level_minus_50m_km2": 136.30654862137675,
+    "rock_by_mover": {
+     "ice": -484.58,
+     "rivers": -33.27,
+     "dump": 0.0,
+     "lateral": -43.89,
+     "chutes": -3.9,
+     "slips": 0.0,
+     "creep": -836.88,
+     "slides": -1755.71,
+     "repose": 0.0,
+     "coast13": -226.55,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -151.12,
+     "rivers": -478.21,
+     "dump": 6.36,
+     "lateral": -165.68,
+     "chutes": -14.1,
+     "slips": -131.86,
+     "creep": 836.88,
+     "slides": 7.78,
+     "repose": 0.0,
+     "coast13": -287.78,
+     "mouths13": 2191.81,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "sealed_cut_Mm3": 126.33,
+    "limits": {
+     "rock_law": 718.69,
+     "lost_time_to_loose": 2.4,
+     "lost_to_step_cap": 61.37,
+     "lost_to_hardness_cap": 11.59,
+     "loose_law": 234.46,
+     "loose_lost_to_ice_depth": 28.22,
+     "lost_to_meltwater": 225.47,
+     "cut": 635.7
+    }
+   }
+  },
+  "ice_peak_Mm3": 588.8905453713269,
+  "slide_max": 379.32486812564747,
+  "loose_peak": [
+   3.706501406172718,
+   -40500.0
+  ],
+  "series": [
+   {
+    "year": -58000,
+    "lowest_rock": -15.4,
+    "loose_Mm3": 0.3,
+    "ice_Mm3": 144.9,
+    "ice_max": 306.8,
+    "thickest_loose": 20.2
+   },
+   {
+    "year": -54000,
+    "lowest_rock": -65.1,
+    "loose_Mm3": 0.2,
+    "ice_Mm3": 167.2,
+    "ice_max": 330.3,
+    "thickest_loose": 27.4
+   },
+   {
+    "year": -50000,
+    "lowest_rock": -64.2,
+    "loose_Mm3": 0.8,
+    "ice_Mm3": 112.5,
+    "ice_max": 221.2,
+    "thickest_loose": 34.0
+   },
+   {
+    "year": -46000,
+    "lowest_rock": -63.0,
+    "loose_Mm3": 2.9,
+    "ice_Mm3": 124.0,
+    "ice_max": 237.5,
+    "thickest_loose": 56.3
+   },
+   {
+    "year": -42000,
+    "lowest_rock": -62.0,
+    "loose_Mm3": 3.5,
+    "ice_Mm3": 177.6,
+    "ice_max": 299.1,
+    "thickest_loose": 64.3
+   },
+   {
+    "year": -38000,
+    "lowest_rock": -81.6,
+    "loose_Mm3": 0.7,
+    "ice_Mm3": 213.7,
+    "ice_max": 349.9,
+    "thickest_loose": 32.7
+   },
+   {
+    "year": -34000,
+    "lowest_rock": -105.9,
+    "loose_Mm3": 0.3,
+    "ice_Mm3": 289.0,
+    "ice_max": 387.6,
+    "thickest_loose": 18.9
+   },
+   {
+    "year": -30000,
+    "lowest_rock": -111.7,
+    "loose_Mm3": 0.5,
+    "ice_Mm3": 329.2,
+    "ice_max": 399.5,
+    "thickest_loose": 30.9
+   },
+   {
+    "year": -26000,
+    "lowest_rock": -157.3,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 459.0,
+    "ice_max": 449.2,
+    "thickest_loose": 10.8
+   },
+   {
+    "year": -22000,
+    "lowest_rock": -208.8,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 568.0,
+    "ice_max": 474.7,
+    "thickest_loose": 9.9
+   }
+  ],
+  "hole_below_0": {
+   "Mm3": 84.3,
+   "km2": 0.7
+  }
+ },
+ "f1-stop-draw2": {
+  "step": 750.0,
+  "options": {
+   "cap": "30",
+   "ice": "ship",
+   "draw": "2",
+   "sealed": "stop"
+  },
+  "steps": 51,
+  "parity": null,
+  "worst_mass_error": 1.436708512102417e-11,
+  "end": {
+   "footprint": {
+    "area_km2": 4.324755122358255,
+    "rock_lost_Mm3": 1590.9150367107347,
+    "uplift_Mm3": 45.785255377260235,
+    "loose_before_Mm3": 0.3609979228561709,
+    "loose_after_Mm3": 0.18186465809674804,
+    "lowest_rock_before": 42.919626145408124,
+    "lowest_rock": -211.4799211199854,
+    "land_rock_below_sea_level_minus_50m_km2": 0.1621609348689473,
+    "rock_by_mover": {
+     "ice": -413.3,
+     "rivers": -0.37,
+     "dump": 0.0,
+     "lateral": -0.02,
+     "chutes": -0.2,
+     "slips": 0.0,
+     "creep": -12.46,
+     "slides": -1164.57,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -7.88,
+     "rivers": 1.46,
+     "dump": 0.48,
+     "lateral": -0.02,
+     "chutes": -0.04,
+     "slips": -0.15,
+     "creep": 12.2,
+     "slides": -2.93,
+     "repose": -3.04,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -0.26
+    },
+    "sealed_cut_Mm3": 104.14,
+    "limits": {
+     "rock_law": 643.96,
+     "lost_time_to_loose": 0.29,
+     "lost_to_step_cap": 60.15,
+     "lost_to_hardness_cap": 8.14,
+     "loose_law": 23.97,
+     "loose_lost_to_ice_depth": 0.0,
+     "lost_to_meltwater": 186.32,
+     "cut": 421.18
+    }
+   },
+   "control": {
+    "area_km2": 7.061344380331797,
+    "rock_lost_Mm3": 53.05745856977944,
+    "uplift_Mm3": 87.82569379498112,
+    "loose_before_Mm3": 13.530032360047839,
+    "loose_after_Mm3": 3.221467490113604,
+    "lowest_rock_before": -7.7430491640572825,
+    "lowest_rock": -10.517222508781359,
+    "land_rock_below_sea_level_minus_50m_km2": 0.0,
+    "rock_by_mover": {
+     "ice": -7.99,
+     "rivers": -1.46,
+     "dump": 0.0,
+     "lateral": -1.46,
+     "chutes": -0.47,
+     "slips": 0.0,
+     "creep": -31.06,
+     "slides": -10.61,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -8.87,
+     "rivers": -15.74,
+     "dump": 0.7,
+     "lateral": -4.55,
+     "chutes": -1.11,
+     "slips": -9.27,
+     "creep": 30.72,
+     "slides": -0.03,
+     "repose": -1.05,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -1.1
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 8.6,
+     "lost_time_to_loose": 0.11,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 0.22,
+     "loose_law": 10.52,
+     "loose_lost_to_ice_depth": 1.19,
+     "lost_to_meltwater": 0.96,
+     "cut": 16.86
+    }
+   },
+   "whole": {
+    "area_km2": 1474.56,
+    "rock_lost_Mm3": 3402.6949339216467,
+    "uplift_Mm3": 822.5543454109776,
+    "loose_before_Mm3": 181840.2293844487,
+    "loose_after_Mm3": 183651.82803449256,
+    "lowest_rock_before": -3621.627200022934,
+    "lowest_rock": -3623.1465607479286,
+    "land_rock_below_sea_level_minus_50m_km2": 136.15364538179284,
+    "rock_by_mover": {
+     "ice": -496.84,
+     "rivers": -32.87,
+     "dump": 0.0,
+     "lateral": -43.51,
+     "chutes": -3.92,
+     "slips": 0.0,
+     "creep": -834.32,
+     "slides": -1769.39,
+     "repose": 0.0,
+     "coast13": -221.84,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -151.41,
+     "rivers": -457.06,
+     "dump": 6.21,
+     "lateral": -168.55,
+     "chutes": -14.15,
+     "slips": -130.85,
+     "creep": 834.32,
+     "slides": 7.89,
+     "repose": 0.0,
+     "coast13": -295.02,
+     "mouths13": 2180.22,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "sealed_cut_Mm3": 108.99,
+    "limits": {
+     "rock_law": 733.53,
+     "lost_time_to_loose": 2.15,
+     "lost_to_step_cap": 60.15,
+     "lost_to_hardness_cap": 11.14,
+     "loose_law": 210.17,
+     "loose_lost_to_ice_depth": 28.06,
+     "lost_to_meltwater": 205.09,
+     "cut": 648.25
+    }
+   }
+  },
+  "ice_peak_Mm3": 625.9532515998395,
+  "slide_max": 384.68742106125063,
+  "loose_peak": [
+   1.273419680679729,
+   -47250.0
+  ],
+  "series": [
+   {
+    "year": -58000,
+    "lowest_rock": -15.4,
+    "loose_Mm3": 0.2,
+    "ice_Mm3": 147.4,
+    "ice_max": 313.6,
+    "thickest_loose": 17.6
+   },
+   {
+    "year": -54000,
+    "lowest_rock": -37.2,
+    "loose_Mm3": 0.5,
+    "ice_Mm3": 148.9,
+    "ice_max": 305.2,
+    "thickest_loose": 37.8
+   },
+   {
+    "year": -50000,
+    "lowest_rock": -36.2,
+    "loose_Mm3": 1.0,
+    "ice_Mm3": 154.3,
+    "ice_max": 295.8,
+    "thickest_loose": 45.3
+   },
+   {
+    "year": -46000,
+    "lowest_rock": -35.1,
+    "loose_Mm3": 0.4,
+    "ice_Mm3": 170.1,
+    "ice_max": 309.4,
+    "thickest_loose": 24.1
+   },
+   {
+    "year": -42000,
+    "lowest_rock": -41.0,
+    "loose_Mm3": 0.9,
+    "ice_Mm3": 181.6,
+    "ice_max": 323.1,
+    "thickest_loose": 29.6
+   },
+   {
+    "year": -38000,
+    "lowest_rock": -64.2,
+    "loose_Mm3": 0.5,
+    "ice_Mm3": 207.7,
+    "ice_max": 348.0,
+    "thickest_loose": 29.5
+   },
+   {
+    "year": -34000,
+    "lowest_rock": -124.7,
+    "loose_Mm3": 0.3,
+    "ice_Mm3": 313.6,
+    "ice_max": 411.8,
+    "thickest_loose": 21.9
+   },
+   {
+    "year": -30000,
+    "lowest_rock": -135.8,
+    "loose_Mm3": 0.4,
+    "ice_Mm3": 367.4,
+    "ice_max": 422.1,
+    "thickest_loose": 23.3
+   },
+   {
+    "year": -26000,
+    "lowest_rock": -190.7,
+    "loose_Mm3": 0.2,
+    "ice_Mm3": 524.7,
+    "ice_max": 480.0,
+    "thickest_loose": 10.8
+   },
+   {
+    "year": -22000,
+    "lowest_rock": -211.5,
+    "loose_Mm3": 0.2,
+    "ice_Mm3": 626.0,
+    "ice_max": 485.6,
+    "thickest_loose": 20.2
+   }
+  ],
+  "hole_below_0": {
+   "Mm3": 93.0,
+   "km2": 0.76
+  }
+ },
+ "f1-stop375": {
+  "step": 375.0,
+  "options": {
+   "cap": "30",
+   "ice": "ship",
+   "draw": "0",
+   "sealed": "stop"
+  },
+  "steps": 102,
+  "parity": null,
+  "worst_mass_error": 3.754810638639703e-11,
+  "end": {
+   "footprint": {
+    "area_km2": 4.324755122358255,
+    "rock_lost_Mm3": 1570.1582801685297,
+    "uplift_Mm3": 45.7852554142458,
+    "loose_before_Mm3": 0.3609979228561709,
+    "loose_after_Mm3": 0.08962834661022556,
+    "lowest_rock_before": 42.919626145408124,
+    "lowest_rock": -222.1921528804576,
+    "land_rock_below_sea_level_minus_50m_km2": 0.14651127881998663,
+    "rock_by_mover": {
+     "ice": -385.09,
+     "rivers": -0.39,
+     "dump": 0.0,
+     "lateral": -0.07,
+     "chutes": -0.24,
+     "slips": 0.0,
+     "creep": -14.66,
+     "slides": -1169.71,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -10.12,
+     "rivers": 1.4,
+     "dump": 0.4,
+     "lateral": -0.06,
+     "chutes": -0.06,
+     "slips": -0.12,
+     "creep": 14.37,
+     "slides": -1.83,
+     "repose": -3.84,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -0.42
+    },
+    "sealed_cut_Mm3": 153.95,
+    "limits": {
+     "rock_law": 600.85,
+     "lost_time_to_loose": 0.78,
+     "lost_to_step_cap": 8.05,
+     "lost_to_hardness_cap": 8.73,
+     "loose_law": 66.27,
+     "loose_lost_to_ice_depth": 0.01,
+     "lost_to_meltwater": 263.07,
+     "cut": 395.22
+    }
+   },
+   "control": {
+    "area_km2": 7.061344380331797,
+    "rock_lost_Mm3": 54.30141154701986,
+    "uplift_Mm3": 87.82569386325902,
+    "loose_before_Mm3": 13.530032360047839,
+    "loose_after_Mm3": 2.9112443606125495,
+    "lowest_rock_before": -7.7430491640572825,
+    "lowest_rock": -9.809855993747972,
+    "land_rock_below_sea_level_minus_50m_km2": 0.0,
+    "rock_by_mover": {
+     "ice": -8.89,
+     "rivers": -1.38,
+     "dump": 0.0,
+     "lateral": -1.5,
+     "chutes": -0.46,
+     "slips": 0.0,
+     "creep": -31.79,
+     "slides": -10.29,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -10.09,
+     "rivers": -16.7,
+     "dump": 0.88,
+     "lateral": -4.64,
+     "chutes": -1.57,
+     "slips": -7.95,
+     "creep": 31.42,
+     "slides": -0.02,
+     "repose": -1.38,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -0.57
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 9.55,
+     "lost_time_to_loose": 0.11,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 0.23,
+     "loose_law": 11.25,
+     "loose_lost_to_ice_depth": 0.54,
+     "lost_to_meltwater": 1.17,
+     "cut": 18.98
+    }
+   },
+   "whole": {
+    "area_km2": 1474.56,
+    "rock_lost_Mm3": 3357.2297104856875,
+    "uplift_Mm3": 822.5543462256977,
+    "loose_before_Mm3": 181840.2293844487,
+    "loose_after_Mm3": 183607.19140774067,
+    "lowest_rock_before": -3621.627200022934,
+    "lowest_rock": -3623.1465607479267,
+    "land_rock_below_sea_level_minus_50m_km2": 135.6031686548934,
+    "rock_by_mover": {
+     "ice": -469.97,
+     "rivers": -30.2,
+     "dump": 0.0,
+     "lateral": -47.12,
+     "chutes": -3.67,
+     "slips": 0.0,
+     "creep": -834.9,
+     "slides": -1762.44,
+     "repose": 0.0,
+     "coast13": -208.93,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -165.91,
+     "rivers": -445.62,
+     "dump": 7.2,
+     "lateral": -182.76,
+     "chutes": -16.05,
+     "slips": -108.35,
+     "creep": 834.9,
+     "slides": 13.59,
+     "repose": 0.0,
+     "coast13": -283.18,
+     "mouths13": 2113.15,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "sealed_cut_Mm3": 156.99,
+    "limits": {
+     "rock_law": 691.69,
+     "lost_time_to_loose": 2.54,
+     "lost_to_step_cap": 8.05,
+     "lost_to_hardness_cap": 11.81,
+     "loose_law": 242.02,
+     "loose_lost_to_ice_depth": 3.46,
+     "lost_to_meltwater": 283.79,
+     "cut": 635.88
+    }
+   }
+  },
+  "ice_peak_Mm3": 615.5610413029293,
+  "slide_max": 387.5086169843835,
+  "loose_peak": [
+   2.5849869404325,
+   -42750.0
+  ],
+  "series": [
+   {
+    "year": -58000,
+    "lowest_rock": -30.5,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 149.6,
+    "ice_max": 321.8,
+    "thickest_loose": 14.4
+   },
+   {
+    "year": -54000,
+    "lowest_rock": -58.2,
+    "loose_Mm3": 0.4,
+    "ice_Mm3": 154.2,
+    "ice_max": 319.2,
+    "thickest_loose": 24.6
+   },
+   {
+    "year": -50000,
+    "lowest_rock": -57.2,
+    "loose_Mm3": 1.2,
+    "ice_Mm3": 123.1,
+    "ice_max": 240.1,
+    "thickest_loose": 45.2
+   },
+   {
+    "year": -46000,
+    "lowest_rock": -56.2,
+    "loose_Mm3": 1.8,
+    "ice_Mm3": 118.2,
+    "ice_max": 222.8,
+    "thickest_loose": 52.1
+   },
+   {
+    "year": -42000,
+    "lowest_rock": -55.1,
+    "loose_Mm3": 2.1,
+    "ice_Mm3": 184.7,
+    "ice_max": 320.4,
+    "thickest_loose": 58.7
+   },
+   {
+    "year": -38000,
+    "lowest_rock": -94.0,
+    "loose_Mm3": 0.3,
+    "ice_Mm3": 212.0,
+    "ice_max": 359.0,
+    "thickest_loose": 25.4
+   },
+   {
+    "year": -34000,
+    "lowest_rock": -93.0,
+    "loose_Mm3": 0.3,
+    "ice_Mm3": 257.7,
+    "ice_max": 377.3,
+    "thickest_loose": 21.1
+   },
+   {
+    "year": -30000,
+    "lowest_rock": -106.6,
+    "loose_Mm3": 0.4,
+    "ice_Mm3": 311.7,
+    "ice_max": 391.0,
+    "thickest_loose": 15.0
+   },
+   {
+    "year": -26000,
+    "lowest_rock": -152.7,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 434.5,
+    "ice_max": 430.0,
+    "thickest_loose": 7.7
+   },
+   {
+    "year": -22000,
+    "lowest_rock": -222.2,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 615.6,
+    "ice_max": 499.3,
+    "thickest_loose": 11.4
+   }
+  ],
+  "hole_below_0": {
+   "Mm3": 89.2,
+   "km2": 0.73
+  }
+ },
+ "stock-750": {
+  "step": 750.0,
+  "options": {
+   "cap": "30",
+   "ice": "ship",
+   "draw": "0",
+   "sealed": "book"
+  },
+  "steps": 51,
+  "parity": {
+   "bed": true,
+   "sed": true,
+   "cum": true,
+   "glac": true,
+   "slid": true,
+   "river": true,
+   "onice": true,
+   "ice": true
+  },
+  "worst_mass_error": 2.1402322701196053e-11,
+  "end": {
+   "footprint": {
+    "area_km2": 4.324591060709335,
+    "rock_lost_Mm3": 63.48292043762397,
+    "uplift_Mm3": 45.78202032025077,
+    "loose_before_Mm3": 3.5000064332884997,
+    "loose_after_Mm3": 0.05035353220704556,
+    "lowest_rock_before": 171.6704853669433,
+    "lowest_rock": 159.162038288946,
+    "land_rock_below_sea_level_minus_50m_km2": 0.0,
+    "rock_by_mover": {
+     "ice": -26.0,
+     "rivers": -1.16,
+     "dump": 0.0,
+     "lateral": -1.18,
+     "chutes": -0.28,
+     "slips": 0.0,
+     "creep": -25.65,
+     "slides": -9.21,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -10.7,
+     "rivers": -5.77,
+     "dump": 0.8,
+     "lateral": -2.81,
+     "chutes": -1.26,
+     "slips": -4.68,
+     "creep": 25.44,
+     "slides": 0.24,
+     "repose": -2.98,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -1.72
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 27.09,
+     "lost_time_to_loose": 0.11,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 1.36,
+     "loose_law": 11.26,
+     "loose_lost_to_ice_depth": 0.11,
+     "lost_to_meltwater": 1.43,
+     "cut": 36.7
+    }
+   },
+   "control": {
+    "area_km2": 7.071866399953189,
+    "rock_lost_Mm3": 72.77396831787041,
+    "uplift_Mm3": 87.9334157291702,
+    "loose_before_Mm3": 9.982423291257277,
+    "loose_after_Mm3": 3.1374275525326465,
+    "lowest_rock_before": -0.39838137044721034,
+    "lowest_rock": -4.941804991365145,
+    "land_rock_below_sea_level_minus_50m_km2": 0.0,
+    "rock_by_mover": {
+     "ice": -11.24,
+     "rivers": -2.61,
+     "dump": 0.0,
+     "lateral": -3.08,
+     "chutes": -0.6,
+     "slips": 0.0,
+     "creep": -34.62,
+     "slides": -20.64,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -9.46,
+     "rivers": -21.09,
+     "dump": 0.94,
+     "lateral": -8.66,
+     "chutes": -1.29,
+     "slips": -8.6,
+     "creep": 34.42,
+     "slides": 5.71,
+     "repose": 0.35,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.84
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 12.04,
+     "lost_time_to_loose": 0.11,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 0.31,
+     "loose_law": 10.56,
+     "loose_lost_to_ice_depth": 0.57,
+     "lost_to_meltwater": 1.23,
+     "cut": 20.7
+    }
+   },
+   "whole": {
+    "area_km2": 1474.56,
+    "rock_lost_Mm3": 1415.3075260956716,
+    "uplift_Mm3": 822.5527689594189,
+    "loose_before_Mm3": 183381.04274884282,
+    "loose_after_Mm3": 184125.65186669832,
+    "lowest_rock_before": -3622.0291594202035,
+    "lowest_rock": -3623.548695249866,
+    "land_rock_below_sea_level_minus_50m_km2": 136.321525331335,
+    "rock_by_mover": {
+     "ice": -78.87,
+     "rivers": -39.85,
+     "dump": 0.0,
+     "lateral": -51.05,
+     "chutes": -3.76,
+     "slips": 0.0,
+     "creep": -896.84,
+     "slides": -117.57,
+     "repose": 0.0,
+     "coast13": -227.37,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -67.74,
+     "rivers": -658.5,
+     "dump": 6.74,
+     "lateral": -188.75,
+     "chutes": -17.68,
+     "slips": -156.21,
+     "creep": 896.84,
+     "slides": 49.13,
+     "repose": 0.0,
+     "coast13": -252.73,
+     "mouths13": 1133.51,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 83.64,
+     "lost_time_to_loose": 0.79,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 4.28,
+     "loose_law": 78.9,
+     "loose_lost_to_ice_depth": 7.72,
+     "lost_to_meltwater": 7.42,
+     "cut": 146.61
+    }
+   }
+  },
+  "ice_peak_Mm3": 233.0210698332725,
+  "slide_max": 102.22486585180971,
+  "loose_peak": [
+   3.7031419518085054,
+   -59250.0
+  ],
+  "series": [
+   {
+    "year": -58000,
+    "lowest_rock": 171.0,
+    "loose_Mm3": 3.5,
+    "ice_Mm3": 24.1,
+    "ice_max": 50.9,
+    "thickest_loose": 35.4
+   },
+   {
+    "year": -54000,
+    "lowest_rock": 169.0,
+    "loose_Mm3": 3.3,
+    "ice_Mm3": 27.4,
+    "ice_max": 54.1,
+    "thickest_loose": 35.2
+   },
+   {
+    "year": -50000,
+    "lowest_rock": 167.5,
+    "loose_Mm3": 3.0,
+    "ice_Mm3": 30.3,
+    "ice_max": 57.2,
+    "thickest_loose": 33.6
+   },
+   {
+    "year": -46000,
+    "lowest_rock": 165.6,
+    "loose_Mm3": 2.8,
+    "ice_Mm3": 35.2,
+    "ice_max": 62.3,
+    "thickest_loose": 31.7
+   },
+   {
+    "year": -42000,
+    "lowest_rock": 163.9,
+    "loose_Mm3": 2.0,
+    "ice_Mm3": 49.8,
+    "ice_max": 74.0,
+    "thickest_loose": 31.4
+   },
+   {
+    "year": -38000,
+    "lowest_rock": 163.1,
+    "loose_Mm3": 0.6,
+    "ice_Mm3": 85.9,
+    "ice_max": 122.9,
+    "thickest_loose": 22.3
+   },
+   {
+    "year": -34000,
+    "lowest_rock": 163.9,
+    "loose_Mm3": 0.4,
+    "ice_Mm3": 120.7,
+    "ice_max": 160.6,
+    "thickest_loose": 14.5
+   },
+   {
+    "year": -30000,
+    "lowest_rock": 164.3,
+    "loose_Mm3": 0.3,
+    "ice_Mm3": 141.8,
+    "ice_max": 180.9,
+    "thickest_loose": 18.5
+   },
+   {
+    "year": -26000,
+    "lowest_rock": 163.1,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 191.9,
+    "ice_max": 221.8,
+    "thickest_loose": 11.9
+   },
+   {
+    "year": -22000,
+    "lowest_rock": 159.2,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 233.0,
+    "ice_max": 259.2,
+    "thickest_loose": 4.3
+   }
+  ],
+  "hole_below_0": {
+   "Mm3": 0.0,
+   "km2": 0.0
+  }
+ },
+ "stock-stop": {
+  "step": 750.0,
+  "options": {
+   "cap": "30",
+   "ice": "ship",
+   "draw": "0",
+   "sealed": "stop"
+  },
+  "steps": 51,
+  "parity": null,
+  "worst_mass_error": 2.6186882015371858e-11,
+  "end": {
+   "footprint": {
+    "area_km2": 4.324591060709335,
+    "rock_lost_Mm3": 63.34734432479601,
+    "uplift_Mm3": 45.78202032025077,
+    "loose_before_Mm3": 3.5000064332884997,
+    "loose_after_Mm3": 0.046938476177016665,
+    "lowest_rock_before": 171.6704853669433,
+    "lowest_rock": 162.0170616461453,
+    "land_rock_below_sea_level_minus_50m_km2": 0.0,
+    "rock_by_mover": {
+     "ice": -25.78,
+     "rivers": -1.16,
+     "dump": 0.0,
+     "lateral": -1.18,
+     "chutes": -0.27,
+     "slips": 0.0,
+     "creep": -25.65,
+     "slides": -9.3,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -10.61,
+     "rivers": -5.94,
+     "dump": 0.81,
+     "lateral": -2.84,
+     "chutes": -1.27,
+     "slips": -4.61,
+     "creep": 25.41,
+     "slides": 0.24,
+     "repose": -2.93,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": -1.71
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 26.91,
+     "lost_time_to_loose": 0.11,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 1.35,
+     "loose_law": 11.19,
+     "loose_lost_to_ice_depth": 0.11,
+     "lost_to_meltwater": 1.49,
+     "cut": 36.39
+    }
+   },
+   "control": {
+    "area_km2": 7.071866399953189,
+    "rock_lost_Mm3": 69.38096753947738,
+    "uplift_Mm3": 87.9334157291702,
+    "loose_before_Mm3": 9.982423291257277,
+    "loose_after_Mm3": 3.181579920497646,
+    "lowest_rock_before": -0.39838137044721034,
+    "lowest_rock": -4.917962343366729,
+    "land_rock_below_sea_level_minus_50m_km2": 0.0,
+    "rock_by_mover": {
+     "ice": -11.23,
+     "rivers": -2.58,
+     "dump": 0.0,
+     "lateral": -2.96,
+     "chutes": -0.6,
+     "slips": 0.0,
+     "creep": -34.51,
+     "slides": -17.51,
+     "repose": 0.0,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -9.64,
+     "rivers": -20.94,
+     "dump": 1.0,
+     "lateral": -8.77,
+     "chutes": -1.32,
+     "slips": -8.54,
+     "creep": 34.31,
+     "slides": 5.92,
+     "repose": 0.35,
+     "coast13": 0.0,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.84
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 11.97,
+     "lost_time_to_loose": 0.11,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 0.3,
+     "loose_law": 11.06,
+     "loose_lost_to_ice_depth": 0.72,
+     "lost_to_meltwater": 1.32,
+     "cut": 20.87
+    }
+   },
+   "whole": {
+    "area_km2": 1474.56,
+    "rock_lost_Mm3": 1415.6749650410293,
+    "uplift_Mm3": 822.5527689594189,
+    "loose_before_Mm3": 183381.04274884282,
+    "loose_after_Mm3": 184125.31393560354,
+    "lowest_rock_before": -3622.0291594202035,
+    "lowest_rock": -3623.548695249866,
+    "land_rock_below_sea_level_minus_50m_km2": 136.46352035650116,
+    "rock_by_mover": {
+     "ice": -78.51,
+     "rivers": -39.78,
+     "dump": 0.0,
+     "lateral": -50.44,
+     "chutes": -3.72,
+     "slips": 0.0,
+     "creep": -897.23,
+     "slides": -120.18,
+     "repose": 0.0,
+     "coast13": -225.8,
+     "mouths13": 0.0,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "loose_by_mover": {
+     "ice": -67.87,
+     "rivers": -660.4,
+     "dump": 6.74,
+     "lateral": -188.47,
+     "chutes": -17.65,
+     "slips": -155.95,
+     "creep": 897.23,
+     "slides": 50.51,
+     "repose": 0.0,
+     "coast13": -254.71,
+     "mouths13": 1134.85,
+     "drift": 0.0,
+     "spread_pc": 0.0
+    },
+    "sealed_cut_Mm3": 0.0,
+    "limits": {
+     "rock_law": 83.21,
+     "lost_time_to_loose": 0.8,
+     "lost_to_step_cap": 0.0,
+     "lost_to_hardness_cap": 4.22,
+     "loose_law": 79.52,
+     "loose_lost_to_ice_depth": 7.99,
+     "lost_to_meltwater": 7.56,
+     "cut": 146.39
+    }
+   }
+  },
+  "ice_peak_Mm3": 233.7343792829988,
+  "slide_max": 102.19914226099874,
+  "loose_peak": [
+   3.7031419518090085,
+   -59250.0
+  ],
+  "series": [
+   {
+    "year": -58000,
+    "lowest_rock": 171.0,
+    "loose_Mm3": 3.5,
+    "ice_Mm3": 24.1,
+    "ice_max": 50.9,
+    "thickest_loose": 35.4
+   },
+   {
+    "year": -54000,
+    "lowest_rock": 169.0,
+    "loose_Mm3": 3.3,
+    "ice_Mm3": 27.4,
+    "ice_max": 54.1,
+    "thickest_loose": 35.2
+   },
+   {
+    "year": -50000,
+    "lowest_rock": 167.5,
+    "loose_Mm3": 3.1,
+    "ice_Mm3": 30.3,
+    "ice_max": 57.2,
+    "thickest_loose": 33.6
+   },
+   {
+    "year": -46000,
+    "lowest_rock": 165.6,
+    "loose_Mm3": 2.7,
+    "ice_Mm3": 34.9,
+    "ice_max": 62.3,
+    "thickest_loose": 36.4
+   },
+   {
+    "year": -42000,
+    "lowest_rock": 164.0,
+    "loose_Mm3": 1.9,
+    "ice_Mm3": 50.3,
+    "ice_max": 74.0,
+    "thickest_loose": 32.6
+   },
+   {
+    "year": -38000,
+    "lowest_rock": 163.3,
+    "loose_Mm3": 0.7,
+    "ice_Mm3": 85.4,
+    "ice_max": 122.1,
+    "thickest_loose": 23.9
+   },
+   {
+    "year": -34000,
+    "lowest_rock": 164.2,
+    "loose_Mm3": 0.4,
+    "ice_Mm3": 121.2,
+    "ice_max": 161.5,
+    "thickest_loose": 15.2
+   },
+   {
+    "year": -30000,
+    "lowest_rock": 164.6,
+    "loose_Mm3": 0.3,
+    "ice_Mm3": 142.3,
+    "ice_max": 181.7,
+    "thickest_loose": 17.4
+   },
+   {
+    "year": -26000,
+    "lowest_rock": 163.6,
+    "loose_Mm3": 0.1,
+    "ice_Mm3": 192.3,
+    "ice_max": 222.4,
+    "thickest_loose": 11.8
+   },
+   {
+    "year": -22000,
+    "lowest_rock": 162.0,
+    "loose_Mm3": 0.0,
+    "ice_Mm3": 233.7,
+    "ice_max": 259.8,
+    "thickest_loose": 4.5
+   }
+  ],
+  "hole_below_0": {
+   "Mm3": 0.0,
+   "km2": 0.0
+  }
+ }
+}

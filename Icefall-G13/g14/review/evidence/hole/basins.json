@@ -1,0 +1,2840 @@
+{
+ "f1-same-4": {
+  "year": -60000.0,
+  "sea": -65.0,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.56,
+   "y_km": 17.17,
+   "depth": 237.9,
+   "mean_depth": 128.1,
+   "length": 1130,
+   "width": 518,
+   "km2": 0.398,
+   "Mm3": 50.9,
+   "rim": 281.5,
+   "rock_depth": 238.5,
+   "depth_to_length": 0.211,
+   "ice_surface_at_lowest": 318.8,
+   "ice_at_lowest": 275.3,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 21.56,
+    "y_km": 17.17,
+    "depth": 237.9,
+    "mean_depth": 128.1,
+    "length": 1130,
+    "width": 518,
+    "km2": 0.398,
+    "Mm3": 50.9,
+    "rim": 281.5,
+    "rock_depth": 238.5,
+    "depth_to_length": 0.211,
+    "ice_surface_at_lowest": 318.8,
+    "ice_at_lowest": 275.3,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 22.33,
+    "y_km": 16.2,
+    "depth": 77.4,
+    "mean_depth": 23.9,
+    "length": 405,
+    "width": 326,
+    "km2": 0.107,
+    "Mm3": 2.6,
+    "rim": 53.1,
+    "rock_depth": 192.1,
+    "depth_to_length": 0.191,
+    "ice_surface_at_lowest": 2.4,
+    "ice_at_lowest": 26.7,
+    "sealed_share": 0.26
+   },
+   {
+    "x_km": 17.48,
+    "y_km": 18.84,
+    "depth": 68.8,
+    "mean_depth": 16.6,
+    "length": 660,
+    "width": 573,
+    "km2": 0.21,
+    "Mm3": 3.5,
+    "rim": 2.2,
+    "rock_depth": 96.5,
+    "depth_to_length": 0.104,
+    "ice_surface_at_lowest": 38.7,
+    "ice_at_lowest": 105.3,
+    "sealed_share": 0.16
+   }
+  ],
+  "all_depth_length": [
+   [
+    237.9,
+    1130
+   ],
+   [
+    77.4,
+    405
+   ],
+   [
+    68.8,
+    660
+   ]
+  ]
+ },
+ "f1-nofuse-4": {
+  "year": -60000.0,
+  "sea": -65.0,
+  "basins": 2,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 21.64,
+   "y_km": 17.07,
+   "depth": 162.7,
+   "mean_depth": 71.4,
+   "length": 1073,
+   "width": 283,
+   "km2": 0.198,
+   "Mm3": 14.1,
+   "rim": 161.5,
+   "rock_depth": 176.3,
+   "depth_to_length": 0.152,
+   "ice_surface_at_lowest": 232.7,
+   "ice_at_lowest": 233.9,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 21.64,
+    "y_km": 17.07,
+    "depth": 162.7,
+    "mean_depth": 71.4,
+    "length": 1073,
+    "width": 283,
+    "km2": 0.198,
+    "Mm3": 14.1,
+    "rim": 161.5,
+    "rock_depth": 176.3,
+    "depth_to_length": 0.152,
+    "ice_surface_at_lowest": 232.7,
+    "ice_at_lowest": 233.9,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 21.99,
+    "y_km": 15.68,
+    "depth": 30.6,
+    "mean_depth": 10.0,
+    "length": 636,
+    "width": 357,
+    "km2": 0.135,
+    "Mm3": 1.4,
+    "rim": 56.4,
+    "rock_depth": 137.3,
+    "depth_to_length": 0.048,
+    "ice_surface_at_lowest": 25.8,
+    "ice_at_lowest": 0.0,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    162.7,
+    1073
+   ],
+   [
+    30.6,
+    636
+   ]
+  ]
+ },
+ "f1-o2-4": {
+  "year": -60000.0,
+  "sea": -65.0,
+  "basins": 3,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 21.51,
+   "y_km": 17.59,
+   "depth": 168.4,
+   "mean_depth": 80.6,
+   "length": 906,
+   "width": 381,
+   "km2": 0.223,
+   "Mm3": 17.9,
+   "rim": 305.8,
+   "rock_depth": 174.8,
+   "depth_to_length": 0.186,
+   "ice_surface_at_lowest": 360.2,
+   "ice_at_lowest": 222.8,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 21.51,
+    "y_km": 17.59,
+    "depth": 168.4,
+    "mean_depth": 80.6,
+    "length": 906,
+    "width": 381,
+    "km2": 0.223,
+    "Mm3": 17.9,
+    "rim": 305.8,
+    "rock_depth": 174.8,
+    "depth_to_length": 0.186,
+    "ice_surface_at_lowest": 360.2,
+    "ice_at_lowest": 222.8,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 22.34,
+    "y_km": 16.04,
+    "depth": 103.2,
+    "mean_depth": 19.5,
+    "length": 780,
+    "width": 374,
+    "km2": 0.175,
+    "Mm3": 3.4,
+    "rim": 46.5,
+    "rock_depth": 117.5,
+    "depth_to_length": 0.132,
+    "ice_surface_at_lowest": 35.9,
+    "ice_at_lowest": 92.6,
+    "sealed_share": 0.26
+   },
+   {
+    "x_km": 17.37,
+    "y_km": 18.95,
+    "depth": 58.8,
+    "mean_depth": 17.1,
+    "length": 627,
+    "width": 501,
+    "km2": 0.187,
+    "Mm3": 3.2,
+    "rim": -8.2,
+    "rock_depth": 98.4,
+    "depth_to_length": 0.094,
+    "ice_surface_at_lowest": -31.8,
+    "ice_at_lowest": 35.2,
+    "sealed_share": 0.22
+   }
+  ],
+  "all_depth_length": [
+   [
+    168.4,
+    906
+   ],
+   [
+    103.2,
+    780
+   ],
+   [
+    58.8,
+    627
+   ]
+  ]
+ },
+ "f1-local-4": {
+  "year": -60000.0,
+  "sea": -65.0,
+  "basins": 1,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 21.35,
+   "y_km": 18.17,
+   "depth": 28.7,
+   "mean_depth": 5.8,
+   "length": 627,
+   "width": 390,
+   "km2": 0.202,
+   "Mm3": 1.2,
+   "rim": 202.5,
+   "rock_depth": 374.2,
+   "depth_to_length": 0.046,
+   "ice_surface_at_lowest": 173.8,
+   "ice_at_lowest": 0.0,
+   "sealed_share": 0.02
+  },
+  "deepest": [
+   {
+    "x_km": 21.35,
+    "y_km": 18.17,
+    "depth": 28.7,
+    "mean_depth": 5.8,
+    "length": 627,
+    "width": 390,
+    "km2": 0.202,
+    "Mm3": 1.2,
+    "rim": 202.5,
+    "rock_depth": 374.2,
+    "depth_to_length": 0.046,
+    "ice_surface_at_lowest": 173.8,
+    "ice_at_lowest": 0.0,
+    "sealed_share": 0.02
+   }
+  ],
+  "all_depth_length": [
+   [
+    28.7,
+    627
+   ]
+  ]
+ },
+ "f1-half-4": {
+  "year": -60000.0,
+  "sea": -65.0,
+  "basins": 2,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.0,
+   "y_km": 15.78,
+   "depth": 93.0,
+   "mean_depth": 28.3,
+   "length": 783,
+   "width": 562,
+   "km2": 0.303,
+   "Mm3": 8.6,
+   "rim": 38.3,
+   "rock_depth": 93.0,
+   "depth_to_length": 0.119,
+   "ice_surface_at_lowest": 1.6,
+   "ice_at_lowest": 56.4,
+   "sealed_share": 0.28
+  },
+  "deepest": [
+   {
+    "x_km": 20.53,
+    "y_km": 20.6,
+    "depth": 103.3,
+    "mean_depth": 62.2,
+    "length": 320,
+    "width": 147,
+    "km2": 0.031,
+    "Mm3": 1.9,
+    "rim": 283.4,
+    "rock_depth": 121.6,
+    "depth_to_length": 0.323,
+    "ice_surface_at_lowest": 362.1,
+    "ice_at_lowest": 182.0,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 21.0,
+    "y_km": 15.78,
+    "depth": 93.0,
+    "mean_depth": 28.3,
+    "length": 783,
+    "width": 562,
+    "km2": 0.303,
+    "Mm3": 8.6,
+    "rim": 38.3,
+    "rock_depth": 93.0,
+    "depth_to_length": 0.119,
+    "ice_surface_at_lowest": 1.6,
+    "ice_at_lowest": 56.4,
+    "sealed_share": 0.28
+   }
+  ],
+  "all_depth_length": [
+   [
+    103.3,
+    320
+   ],
+   [
+    93.0,
+    783
+   ]
+  ]
+ },
+ "stock-same-4": {
+  "year": -60000.0,
+  "sea": -65.0,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "stock-half-4": {
+  "year": -60000.0,
+  "sea": -65.0,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "f1-same-5": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.64,
+   "y_km": 17.16,
+   "depth": 732.3,
+   "mean_depth": 323.9,
+   "length": 1582,
+   "width": 1410,
+   "km2": 1.517,
+   "Mm3": 491.4,
+   "rim": 253.5,
+   "rock_depth": 732.9,
+   "depth_to_length": 0.463,
+   "ice_surface_at_lowest": 120.9,
+   "ice_at_lowest": 599.8,
+   "sealed_share": 0.44
+  },
+  "deepest": [
+   {
+    "x_km": 21.64,
+    "y_km": 17.16,
+    "depth": 732.3,
+    "mean_depth": 323.9,
+    "length": 1582,
+    "width": 1410,
+    "km2": 1.517,
+    "Mm3": 491.4,
+    "rim": 253.5,
+    "rock_depth": 732.9,
+    "depth_to_length": 0.463,
+    "ice_surface_at_lowest": 120.9,
+    "ice_at_lowest": 599.8,
+    "sealed_share": 0.44
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.96,
+    "depth": 238.3,
+    "mean_depth": 39.6,
+    "length": 1822,
+    "width": 1191,
+    "km2": 1.11,
+    "Mm3": 44.0,
+    "rim": 50.0,
+    "rock_depth": 241.1,
+    "depth_to_length": 0.131,
+    "ice_surface_at_lowest": 147.0,
+    "ice_at_lowest": 335.3,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 87.0,
+    "mean_depth": 33.2,
+    "length": 749,
+    "width": 465,
+    "km2": 0.197,
+    "Mm3": 6.5,
+    "rim": -5.4,
+    "rock_depth": 87.0,
+    "depth_to_length": 0.116,
+    "ice_surface_at_lowest": 99.0,
+    "ice_at_lowest": 191.4,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    732.3,
+    1582
+   ],
+   [
+    238.3,
+    1822
+   ],
+   [
+    87.0,
+    749
+   ]
+  ]
+ },
+ "f1-nofuse-5": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 4,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.64,
+   "y_km": 17.07,
+   "depth": 501.1,
+   "mean_depth": 229.0,
+   "length": 1488,
+   "width": 881,
+   "km2": 0.789,
+   "Mm3": 180.7,
+   "rim": 150.4,
+   "rock_depth": 501.8,
+   "depth_to_length": 0.337,
+   "ice_surface_at_lowest": 136.9,
+   "ice_at_lowest": 487.6,
+   "sealed_share": 0.24
+  },
+  "deepest": [
+   {
+    "x_km": 21.64,
+    "y_km": 17.07,
+    "depth": 501.1,
+    "mean_depth": 229.0,
+    "length": 1488,
+    "width": 881,
+    "km2": 0.789,
+    "Mm3": 180.7,
+    "rim": 150.4,
+    "rock_depth": 501.8,
+    "depth_to_length": 0.337,
+    "ice_surface_at_lowest": 136.9,
+    "ice_at_lowest": 487.6,
+    "sealed_share": 0.24
+   },
+   {
+    "x_km": 21.8,
+    "y_km": 15.65,
+    "depth": 154.7,
+    "mean_depth": 34.1,
+    "length": 2082,
+    "width": 1071,
+    "km2": 1.297,
+    "Mm3": 44.2,
+    "rim": 42.3,
+    "rock_depth": 154.7,
+    "depth_to_length": 0.074,
+    "ice_surface_at_lowest": 202.7,
+    "ice_at_lowest": 315.1,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 25.32,
+    "y_km": 19.16,
+    "depth": 47.0,
+    "mean_depth": 16.0,
+    "length": 871,
+    "width": 308,
+    "km2": 0.178,
+    "Mm3": 2.8,
+    "rim": 75.5,
+    "rock_depth": 47.0,
+    "depth_to_length": 0.054,
+    "ice_surface_at_lowest": 222.0,
+    "ice_at_lowest": 193.6,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.24,
+    "y_km": 18.84,
+    "depth": 42.2,
+    "mean_depth": 12.7,
+    "length": 1034,
+    "width": 269,
+    "km2": 0.196,
+    "Mm3": 2.5,
+    "rim": -1.6,
+    "rock_depth": 42.2,
+    "depth_to_length": 0.041,
+    "ice_surface_at_lowest": 113.3,
+    "ice_at_lowest": 157.1,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    501.1,
+    1488
+   ],
+   [
+    154.7,
+    2082
+   ],
+   [
+    47.0,
+    871
+   ],
+   [
+    42.2,
+    1034
+   ]
+  ]
+ },
+ "f1-o2-5": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.55,
+   "y_km": 17.29,
+   "depth": 601.4,
+   "mean_depth": 272.6,
+   "length": 1420,
+   "width": 1121,
+   "km2": 1.092,
+   "Mm3": 297.7,
+   "rim": 251.7,
+   "rock_depth": 608.6,
+   "depth_to_length": 0.423,
+   "ice_surface_at_lowest": 175.4,
+   "ice_at_lowest": 525.1,
+   "sealed_share": 0.36
+  },
+  "deepest": [
+   {
+    "x_km": 21.55,
+    "y_km": 17.29,
+    "depth": 601.4,
+    "mean_depth": 272.6,
+    "length": 1420,
+    "width": 1121,
+    "km2": 1.092,
+    "Mm3": 297.7,
+    "rim": 251.7,
+    "rock_depth": 608.6,
+    "depth_to_length": 0.423,
+    "ice_surface_at_lowest": 175.4,
+    "ice_at_lowest": 525.1,
+    "sealed_share": 0.36
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 16.01,
+    "depth": 133.8,
+    "mean_depth": 23.6,
+    "length": 1842,
+    "width": 1425,
+    "km2": 1.2,
+    "Mm3": 28.3,
+    "rim": 52.7,
+    "rock_depth": 133.8,
+    "depth_to_length": 0.073,
+    "ice_surface_at_lowest": 256.6,
+    "ice_at_lowest": 337.6,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.32,
+    "y_km": 19.0,
+    "depth": 86.4,
+    "mean_depth": 26.9,
+    "length": 731,
+    "width": 514,
+    "km2": 0.219,
+    "Mm3": 5.9,
+    "rim": -19.9,
+    "rock_depth": 86.4,
+    "depth_to_length": 0.118,
+    "ice_surface_at_lowest": 97.5,
+    "ice_at_lowest": 203.8,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    601.4,
+    1420
+   ],
+   [
+    133.8,
+    1842
+   ],
+   [
+    86.4,
+    731
+   ]
+  ]
+ },
+ "f1-local-5": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.59,
+   "y_km": 17.16,
+   "depth": 397.0,
+   "mean_depth": 235.7,
+   "length": 1555,
+   "width": 1165,
+   "km2": 1.248,
+   "Mm3": 294.2,
+   "rim": 113.6,
+   "rock_depth": 398.3,
+   "depth_to_length": 0.255,
+   "ice_surface_at_lowest": 170.8,
+   "ice_at_lowest": 454.2,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 21.59,
+    "y_km": 17.16,
+    "depth": 397.0,
+    "mean_depth": 235.7,
+    "length": 1555,
+    "width": 1165,
+    "km2": 1.248,
+    "Mm3": 294.2,
+    "rim": 113.6,
+    "rock_depth": 398.3,
+    "depth_to_length": 0.255,
+    "ice_surface_at_lowest": 170.8,
+    "ice_at_lowest": 454.2,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 21.89,
+    "y_km": 15.8,
+    "depth": 60.4,
+    "mean_depth": 12.7,
+    "length": 1668,
+    "width": 654,
+    "km2": 0.427,
+    "Mm3": 5.4,
+    "rim": 49.0,
+    "rock_depth": 60.4,
+    "depth_to_length": 0.036,
+    "ice_surface_at_lowest": 250.8,
+    "ice_at_lowest": 262.2,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 25.35,
+    "y_km": 19.32,
+    "depth": 47.5,
+    "mean_depth": 9.4,
+    "length": 1176,
+    "width": 1053,
+    "km2": 0.779,
+    "Mm3": 7.3,
+    "rim": 94.3,
+    "rock_depth": 47.5,
+    "depth_to_length": 0.04,
+    "ice_surface_at_lowest": 179.8,
+    "ice_at_lowest": 133.0,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    397.0,
+    1555
+   ],
+   [
+    60.4,
+    1668
+   ],
+   [
+    47.5,
+    1176
+   ]
+  ]
+ },
+ "f1-half-5": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.0,
+   "y_km": 15.78,
+   "depth": 92.5,
+   "mean_depth": 28.9,
+   "length": 1161,
+   "width": 838,
+   "km2": 0.567,
+   "Mm3": 16.4,
+   "rim": 31.8,
+   "rock_depth": 92.5,
+   "depth_to_length": 0.08,
+   "ice_surface_at_lowest": 248.8,
+   "ice_at_lowest": 309.6,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 20.6,
+    "y_km": 20.55,
+    "depth": 121.3,
+    "mean_depth": 66.5,
+    "length": 431,
+    "width": 203,
+    "km2": 0.059,
+    "Mm3": 3.9,
+    "rim": 267.2,
+    "rock_depth": 121.3,
+    "depth_to_length": 0.282,
+    "ice_surface_at_lowest": 377.5,
+    "ice_at_lowest": 231.6,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 21.0,
+    "y_km": 15.78,
+    "depth": 92.5,
+    "mean_depth": 28.9,
+    "length": 1161,
+    "width": 838,
+    "km2": 0.567,
+    "Mm3": 16.4,
+    "rim": 31.8,
+    "rock_depth": 92.5,
+    "depth_to_length": 0.08,
+    "ice_surface_at_lowest": 248.8,
+    "ice_at_lowest": 309.6,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 20.04,
+    "y_km": 21.72,
+    "depth": 32.9,
+    "mean_depth": 12.8,
+    "length": 485,
+    "width": 294,
+    "km2": 0.107,
+    "Mm3": 1.4,
+    "rim": 13.4,
+    "rock_depth": 32.9,
+    "depth_to_length": 0.068,
+    "ice_surface_at_lowest": 174.4,
+    "ice_at_lowest": 194.0,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    121.3,
+    431
+   ],
+   [
+    92.5,
+    1161
+   ],
+   [
+    32.9,
+    485
+   ]
+  ]
+ },
+ "stock-same-5": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 1,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 21.83,
+   "y_km": 15.8,
+   "depth": 47.9,
+   "mean_depth": 21.7,
+   "length": 652,
+   "width": 519,
+   "km2": 0.219,
+   "Mm3": 4.7,
+   "rim": 48.8,
+   "rock_depth": 47.9,
+   "depth_to_length": 0.074,
+   "ice_surface_at_lowest": 235.7,
+   "ice_at_lowest": 234.8,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 21.83,
+    "y_km": 15.8,
+    "depth": 47.9,
+    "mean_depth": 21.7,
+    "length": 652,
+    "width": 519,
+    "km2": 0.219,
+    "Mm3": 4.7,
+    "rim": 48.8,
+    "rock_depth": 47.9,
+    "depth_to_length": 0.074,
+    "ice_surface_at_lowest": 235.7,
+    "ice_at_lowest": 234.8,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    47.9,
+    652
+   ]
+  ]
+ },
+ "stock-half-5": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "f1-same-6": {
+  "year": 0.0,
+  "sea": 0.0,
+  "basins": 1,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 21.28,
+   "y_km": 17.9,
+   "depth": 237.1,
+   "mean_depth": 161.5,
+   "length": 1917,
+   "width": 1562,
+   "km2": 1.974,
+   "Mm3": 318.9,
+   "rim": 238.2,
+   "rock_depth": 843.1,
+   "depth_to_length": 0.124,
+   "ice_surface_at_lowest": 1.1,
+   "ice_at_lowest": 0.0,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 21.28,
+    "y_km": 17.9,
+    "depth": 237.1,
+    "mean_depth": 161.5,
+    "length": 1917,
+    "width": 1562,
+    "km2": 1.974,
+    "Mm3": 318.9,
+    "rim": 238.2,
+    "rock_depth": 843.1,
+    "depth_to_length": 0.124,
+    "ice_surface_at_lowest": 1.1,
+    "ice_at_lowest": 0.0,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    237.1,
+    1917
+   ]
+  ]
+ },
+ "f1-nofuse-6": {
+  "year": 0.0,
+  "sea": 0.0,
+  "basins": 1,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 21.41,
+   "y_km": 18.07,
+   "depth": 37.2,
+   "mean_depth": 11.4,
+   "length": 1445,
+   "width": 1089,
+   "km2": 1.007,
+   "Mm3": 11.4,
+   "rim": 120.1,
+   "rock_depth": 647.3,
+   "depth_to_length": 0.026,
+   "ice_surface_at_lowest": 82.9,
+   "ice_at_lowest": 0.0,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 21.41,
+    "y_km": 18.07,
+    "depth": 37.2,
+    "mean_depth": 11.4,
+    "length": 1445,
+    "width": 1089,
+    "km2": 1.007,
+    "Mm3": 11.4,
+    "rim": 120.1,
+    "rock_depth": 647.3,
+    "depth_to_length": 0.026,
+    "ice_surface_at_lowest": 82.9,
+    "ice_at_lowest": 0.0,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    37.2,
+    1445
+   ]
+  ]
+ },
+ "f1-o2-6": {
+  "year": 0.0,
+  "sea": 0.0,
+  "basins": 1,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 20.81,
+   "y_km": 17.22,
+   "depth": 102.0,
+   "mean_depth": 67.1,
+   "length": 1639,
+   "width": 1258,
+   "km2": 1.522,
+   "Mm3": 102.1,
+   "rim": 224.1,
+   "rock_depth": 753.9,
+   "depth_to_length": 0.062,
+   "ice_surface_at_lowest": 122.1,
+   "ice_at_lowest": 0.0,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 20.81,
+    "y_km": 17.22,
+    "depth": 102.0,
+    "mean_depth": 67.1,
+    "length": 1639,
+    "width": 1258,
+    "km2": 1.522,
+    "Mm3": 102.1,
+    "rim": 224.1,
+    "rock_depth": 753.9,
+    "depth_to_length": 0.062,
+    "ice_surface_at_lowest": 122.1,
+    "ice_at_lowest": 0.0,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    102.0,
+    1639
+   ]
+  ]
+ },
+ "f1-local-6": {
+  "year": 0.0,
+  "sea": 0.0,
+  "basins": 1,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 21.24,
+   "y_km": 17.97,
+   "depth": 42.8,
+   "mean_depth": 23.9,
+   "length": 1572,
+   "width": 1365,
+   "km2": 1.532,
+   "Mm3": 36.6,
+   "rim": 93.1,
+   "rock_depth": 541.4,
+   "depth_to_length": 0.027,
+   "ice_surface_at_lowest": 50.3,
+   "ice_at_lowest": 0.0,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 21.24,
+    "y_km": 17.97,
+    "depth": 42.8,
+    "mean_depth": 23.9,
+    "length": 1572,
+    "width": 1365,
+    "km2": 1.532,
+    "Mm3": 36.6,
+    "rim": 93.1,
+    "rock_depth": 541.4,
+    "depth_to_length": 0.027,
+    "ice_surface_at_lowest": 50.3,
+    "ice_at_lowest": 0.0,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    42.8,
+    1572
+   ]
+  ]
+ },
+ "f1-half-6": {
+  "year": 0.0,
+  "sea": 0.0,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "stock-same-6": {
+  "year": 0.0,
+  "sea": 0.0,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "stock-half-6": {
+  "year": 0.0,
+  "sea": 0.0,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "half-nofuse-4": {
+  "year": -60000.0,
+  "sea": -65.0,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "half-nofuse-5": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "half-nofuse-6": {
+  "year": 0.0,
+  "sea": 0.0,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "half-o2-4": {
+  "year": -60000.0,
+  "sea": -65.0,
+  "basins": 1,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 21.07,
+   "y_km": 15.81,
+   "depth": 98.8,
+   "mean_depth": 30.6,
+   "length": 795,
+   "width": 640,
+   "km2": 0.367,
+   "Mm3": 11.2,
+   "rim": 42.9,
+   "rock_depth": 98.8,
+   "depth_to_length": 0.124,
+   "ice_surface_at_lowest": 17.2,
+   "ice_at_lowest": 73.1,
+   "sealed_share": 0.25
+  },
+  "deepest": [
+   {
+    "x_km": 21.07,
+    "y_km": 15.81,
+    "depth": 98.8,
+    "mean_depth": 30.6,
+    "length": 795,
+    "width": 640,
+    "km2": 0.367,
+    "Mm3": 11.2,
+    "rim": 42.9,
+    "rock_depth": 98.8,
+    "depth_to_length": 0.124,
+    "ice_surface_at_lowest": 17.2,
+    "ice_at_lowest": 73.1,
+    "sealed_share": 0.25
+   }
+  ],
+  "all_depth_length": [
+   [
+    98.8,
+    795
+   ]
+  ]
+ },
+ "half-o2-5": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 1,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 21.07,
+   "y_km": 15.81,
+   "depth": 95.4,
+   "mean_depth": 30.4,
+   "length": 1165,
+   "width": 850,
+   "km2": 0.589,
+   "Mm3": 17.9,
+   "rim": 33.9,
+   "rock_depth": 95.4,
+   "depth_to_length": 0.082,
+   "ice_surface_at_lowest": 252.4,
+   "ice_at_lowest": 313.9,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 21.07,
+    "y_km": 15.81,
+    "depth": 95.4,
+    "mean_depth": 30.4,
+    "length": 1165,
+    "width": 850,
+    "km2": 0.589,
+    "Mm3": 17.9,
+    "rim": 33.9,
+    "rock_depth": 95.4,
+    "depth_to_length": 0.082,
+    "ice_surface_at_lowest": 252.4,
+    "ice_at_lowest": 313.9,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    95.4,
+    1165
+   ]
+  ]
+ },
+ "half-o2-6": {
+  "year": 0.0,
+  "sea": 0.0,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "half-local-4": {
+  "year": -60000.0,
+  "sea": -65.0,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "half-local-5": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 1,
+  "steeper_than_one_in_five": 0,
+  "hole": {
+   "x_km": 21.9,
+   "y_km": 15.8,
+   "depth": 84.3,
+   "mean_depth": 18.5,
+   "length": 1891,
+   "width": 725,
+   "km2": 0.492,
+   "Mm3": 9.1,
+   "rim": 39.8,
+   "rock_depth": 84.3,
+   "depth_to_length": 0.045,
+   "ice_surface_at_lowest": 247.0,
+   "ice_at_lowest": 291.5,
+   "sealed_share": 0.0
+  },
+  "deepest": [
+   {
+    "x_km": 21.9,
+    "y_km": 15.8,
+    "depth": 84.3,
+    "mean_depth": 18.5,
+    "length": 1891,
+    "width": 725,
+    "km2": 0.492,
+    "Mm3": 9.1,
+    "rim": 39.8,
+    "rock_depth": 84.3,
+    "depth_to_length": 0.045,
+    "ice_surface_at_lowest": 247.0,
+    "ice_at_lowest": 291.5,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    84.3,
+    1891
+   ]
+  ]
+ },
+ "half-local-6": {
+  "year": 0.0,
+  "sea": 0.0,
+  "basins": 0,
+  "steeper_than_one_in_five": 0,
+  "hole": null,
+  "deepest": [],
+  "all_depth_length": []
+ },
+ "end-750": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.64,
+   "y_km": 17.16,
+   "depth": 732.3,
+   "mean_depth": 323.9,
+   "length": 1582,
+   "width": 1410,
+   "km2": 1.517,
+   "Mm3": 491.4,
+   "rim": 253.5,
+   "rock_depth": 732.9,
+   "depth_to_length": 0.463,
+   "ice_surface_at_lowest": 120.9,
+   "ice_at_lowest": 599.8,
+   "sealed_share": 0.44
+  },
+  "deepest": [
+   {
+    "x_km": 21.64,
+    "y_km": 17.16,
+    "depth": 732.3,
+    "mean_depth": 323.9,
+    "length": 1582,
+    "width": 1410,
+    "km2": 1.517,
+    "Mm3": 491.4,
+    "rim": 253.5,
+    "rock_depth": 732.9,
+    "depth_to_length": 0.463,
+    "ice_surface_at_lowest": 120.9,
+    "ice_at_lowest": 599.8,
+    "sealed_share": 0.44
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.96,
+    "depth": 238.3,
+    "mean_depth": 39.6,
+    "length": 1822,
+    "width": 1191,
+    "km2": 1.11,
+    "Mm3": 44.0,
+    "rim": 50.0,
+    "rock_depth": 241.1,
+    "depth_to_length": 0.131,
+    "ice_surface_at_lowest": 147.0,
+    "ice_at_lowest": 335.3,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 87.0,
+    "mean_depth": 33.2,
+    "length": 749,
+    "width": 465,
+    "km2": 0.197,
+    "Mm3": 6.5,
+    "rim": -5.4,
+    "rock_depth": 87.0,
+    "depth_to_length": 0.116,
+    "ice_surface_at_lowest": 99.0,
+    "ice_at_lowest": 191.4,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    732.3,
+    1582
+   ],
+   [
+    238.3,
+    1822
+   ],
+   [
+    87.0,
+    749
+   ]
+  ]
+ },
+ "end-375": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 4,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.65,
+   "y_km": 17.08,
+   "depth": 747.8,
+   "mean_depth": 291.6,
+   "length": 1613,
+   "width": 1153,
+   "km2": 1.213,
+   "Mm3": 353.8,
+   "rim": 271.9,
+   "rock_depth": 751.5,
+   "depth_to_length": 0.464,
+   "ice_surface_at_lowest": 124.7,
+   "ice_at_lowest": 600.6,
+   "sealed_share": 0.38
+  },
+  "deepest": [
+   {
+    "x_km": 21.65,
+    "y_km": 17.08,
+    "depth": 747.8,
+    "mean_depth": 291.6,
+    "length": 1613,
+    "width": 1153,
+    "km2": 1.213,
+    "Mm3": 353.8,
+    "rim": 271.9,
+    "rock_depth": 751.5,
+    "depth_to_length": 0.464,
+    "ice_surface_at_lowest": 124.7,
+    "ice_at_lowest": 600.6,
+    "sealed_share": 0.38
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.93,
+    "depth": 277.1,
+    "mean_depth": 43.0,
+    "length": 1768,
+    "width": 1356,
+    "km2": 1.252,
+    "Mm3": 53.8,
+    "rim": 53.5,
+    "rock_depth": 283.5,
+    "depth_to_length": 0.157,
+    "ice_surface_at_lowest": 128.8,
+    "ice_at_lowest": 352.5,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 86.0,
+    "mean_depth": 32.9,
+    "length": 754,
+    "width": 459,
+    "km2": 0.2,
+    "Mm3": 6.6,
+    "rim": -6.9,
+    "rock_depth": 86.0,
+    "depth_to_length": 0.114,
+    "ice_surface_at_lowest": 106.5,
+    "ice_at_lowest": 199.3,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.17,
+    "y_km": 19.25,
+    "depth": 24.7,
+    "mean_depth": 9.1,
+    "length": 490,
+    "width": 394,
+    "km2": 0.114,
+    "Mm3": 1.0,
+    "rim": -9.3,
+    "rock_depth": 24.7,
+    "depth_to_length": 0.05,
+    "ice_surface_at_lowest": 68.0,
+    "ice_at_lowest": 101.9,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    747.8,
+    1613
+   ],
+   [
+    277.1,
+    1768
+   ],
+   [
+    86.0,
+    754
+   ],
+   [
+    24.7,
+    490
+   ]
+  ]
+ },
+ "end-187": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.64,
+   "y_km": 17.16,
+   "depth": 738.0,
+   "mean_depth": 274.2,
+   "length": 1686,
+   "width": 1308,
+   "km2": 1.417,
+   "Mm3": 388.4,
+   "rim": 275.3,
+   "rock_depth": 921.3,
+   "depth_to_length": 0.438,
+   "ice_surface_at_lowest": 65.1,
+   "ice_at_lowest": 527.8,
+   "sealed_share": 0.36
+  },
+  "deepest": [
+   {
+    "x_km": 21.64,
+    "y_km": 17.16,
+    "depth": 738.0,
+    "mean_depth": 274.2,
+    "length": 1686,
+    "width": 1308,
+    "km2": 1.417,
+    "Mm3": 388.4,
+    "rim": 275.3,
+    "rock_depth": 921.3,
+    "depth_to_length": 0.438,
+    "ice_surface_at_lowest": 65.1,
+    "ice_at_lowest": 527.8,
+    "sealed_share": 0.36
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.9,
+    "depth": 252.1,
+    "mean_depth": 42.3,
+    "length": 1641,
+    "width": 1506,
+    "km2": 1.259,
+    "Mm3": 53.3,
+    "rim": 58.1,
+    "rock_depth": 260.1,
+    "depth_to_length": 0.154,
+    "ice_surface_at_lowest": 118.8,
+    "ice_at_lowest": 312.8,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 85.7,
+    "mean_depth": 32.9,
+    "length": 748,
+    "width": 460,
+    "km2": 0.198,
+    "Mm3": 6.5,
+    "rim": -6.3,
+    "rock_depth": 85.7,
+    "depth_to_length": 0.115,
+    "ice_surface_at_lowest": 103.1,
+    "ice_at_lowest": 195.1,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    738.0,
+    1686
+   ],
+   [
+    252.1,
+    1641
+   ],
+   [
+    85.7,
+    748
+   ]
+  ]
+ },
+ "end-held375": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 4,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.62,
+   "y_km": 17.08,
+   "depth": 600.1,
+   "mean_depth": 274.6,
+   "length": 1689,
+   "width": 1111,
+   "km2": 1.219,
+   "Mm3": 334.6,
+   "rim": 257.6,
+   "rock_depth": 600.3,
+   "depth_to_length": 0.355,
+   "ice_surface_at_lowest": 193.5,
+   "ice_at_lowest": 536.1,
+   "sealed_share": 0.36
+  },
+  "deepest": [
+   {
+    "x_km": 21.62,
+    "y_km": 17.08,
+    "depth": 600.1,
+    "mean_depth": 274.6,
+    "length": 1689,
+    "width": 1111,
+    "km2": 1.219,
+    "Mm3": 334.6,
+    "rim": 257.6,
+    "rock_depth": 600.3,
+    "depth_to_length": 0.355,
+    "ice_surface_at_lowest": 193.5,
+    "ice_at_lowest": 536.1,
+    "sealed_share": 0.36
+   },
+   {
+    "x_km": 22.37,
+    "y_km": 16.04,
+    "depth": 191.3,
+    "mean_depth": 33.0,
+    "length": 1819,
+    "width": 1286,
+    "km2": 1.213,
+    "Mm3": 40.0,
+    "rim": 49.9,
+    "rock_depth": 191.4,
+    "depth_to_length": 0.105,
+    "ice_surface_at_lowest": 167.1,
+    "ice_at_lowest": 308.4,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 88.4,
+    "mean_depth": 32.8,
+    "length": 753,
+    "width": 466,
+    "km2": 0.203,
+    "Mm3": 6.7,
+    "rim": -7.1,
+    "rock_depth": 88.4,
+    "depth_to_length": 0.117,
+    "ice_surface_at_lowest": 107.1,
+    "ice_at_lowest": 202.6,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.17,
+    "y_km": 19.25,
+    "depth": 25.8,
+    "mean_depth": 9.4,
+    "length": 485,
+    "width": 397,
+    "km2": 0.118,
+    "Mm3": 1.1,
+    "rim": -8.9,
+    "rock_depth": 25.8,
+    "depth_to_length": 0.053,
+    "ice_surface_at_lowest": 68.8,
+    "ice_at_lowest": 103.5,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    600.1,
+    1689
+   ],
+   [
+    191.3,
+    1819
+   ],
+   [
+    88.4,
+    753
+   ],
+   [
+    25.8,
+    485
+   ]
+  ]
+ },
+ "end-held187": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.56,
+   "y_km": 17.17,
+   "depth": 762.2,
+   "mean_depth": 303.0,
+   "length": 1567,
+   "width": 1144,
+   "km2": 1.223,
+   "Mm3": 370.7,
+   "rim": 272.5,
+   "rock_depth": 762.2,
+   "depth_to_length": 0.486,
+   "ice_surface_at_lowest": 154.4,
+   "ice_at_lowest": 644.2,
+   "sealed_share": 0.31
+  },
+  "deepest": [
+   {
+    "x_km": 21.56,
+    "y_km": 17.17,
+    "depth": 762.2,
+    "mean_depth": 303.0,
+    "length": 1567,
+    "width": 1144,
+    "km2": 1.223,
+    "Mm3": 370.7,
+    "rim": 272.5,
+    "rock_depth": 762.2,
+    "depth_to_length": 0.486,
+    "ice_surface_at_lowest": 154.4,
+    "ice_at_lowest": 644.2,
+    "sealed_share": 0.31
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.96,
+    "depth": 310.2,
+    "mean_depth": 44.2,
+    "length": 1835,
+    "width": 1463,
+    "km2": 1.533,
+    "Mm3": 67.7,
+    "rim": 59.6,
+    "rock_depth": 310.2,
+    "depth_to_length": 0.169,
+    "ice_surface_at_lowest": 132.3,
+    "ice_at_lowest": 382.9,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 82.9,
+    "mean_depth": 32.4,
+    "length": 748,
+    "width": 461,
+    "km2": 0.197,
+    "Mm3": 6.4,
+    "rim": -6.1,
+    "rock_depth": 82.9,
+    "depth_to_length": 0.111,
+    "ice_surface_at_lowest": 104.7,
+    "ice_at_lowest": 193.7,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    762.2,
+    1567
+   ],
+   [
+    310.2,
+    1835
+   ],
+   [
+    82.9,
+    748
+   ]
+  ]
+ },
+ "end-caprate375": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 4,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.56,
+   "y_km": 17.17,
+   "depth": 648.7,
+   "mean_depth": 293.8,
+   "length": 1577,
+   "width": 1222,
+   "km2": 1.312,
+   "Mm3": 385.4,
+   "rim": 267.7,
+   "rock_depth": 648.7,
+   "depth_to_length": 0.411,
+   "ice_surface_at_lowest": 181.8,
+   "ice_at_lowest": 562.9,
+   "sealed_share": 0.37
+  },
+  "deepest": [
+   {
+    "x_km": 21.56,
+    "y_km": 17.17,
+    "depth": 648.7,
+    "mean_depth": 293.8,
+    "length": 1577,
+    "width": 1222,
+    "km2": 1.312,
+    "Mm3": 385.4,
+    "rim": 267.7,
+    "rock_depth": 648.7,
+    "depth_to_length": 0.411,
+    "ice_surface_at_lowest": 181.8,
+    "ice_at_lowest": 562.9,
+    "sealed_share": 0.37
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.96,
+    "depth": 295.5,
+    "mean_depth": 43.7,
+    "length": 1765,
+    "width": 1354,
+    "km2": 1.272,
+    "Mm3": 55.5,
+    "rim": 52.9,
+    "rock_depth": 298.9,
+    "depth_to_length": 0.167,
+    "ice_surface_at_lowest": 104.6,
+    "ice_at_lowest": 347.2,
+    "sealed_share": 0.02
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 87.0,
+    "mean_depth": 33.0,
+    "length": 754,
+    "width": 459,
+    "km2": 0.2,
+    "Mm3": 6.6,
+    "rim": -6.5,
+    "rock_depth": 87.0,
+    "depth_to_length": 0.115,
+    "ice_surface_at_lowest": 105.4,
+    "ice_at_lowest": 198.9,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.17,
+    "y_km": 19.25,
+    "depth": 24.7,
+    "mean_depth": 9.0,
+    "length": 497,
+    "width": 401,
+    "km2": 0.116,
+    "Mm3": 1.1,
+    "rim": -8.7,
+    "rock_depth": 24.7,
+    "depth_to_length": 0.05,
+    "ice_surface_at_lowest": 66.5,
+    "ice_at_lowest": 99.9,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    648.7,
+    1577
+   ],
+   [
+    295.5,
+    1765
+   ],
+   [
+    87.0,
+    754
+   ],
+   [
+    24.7,
+    497
+   ]
+  ]
+ },
+ "end-iceshare375": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.64,
+   "y_km": 17.0,
+   "depth": 840.2,
+   "mean_depth": 313.3,
+   "length": 1633,
+   "width": 1310,
+   "km2": 1.567,
+   "Mm3": 490.9,
+   "rim": 266.2,
+   "rock_depth": 888.0,
+   "depth_to_length": 0.515,
+   "ice_surface_at_lowest": 13.5,
+   "ice_at_lowest": 587.5,
+   "sealed_share": 0.51
+  },
+  "deepest": [
+   {
+    "x_km": 21.64,
+    "y_km": 17.0,
+    "depth": 840.2,
+    "mean_depth": 313.3,
+    "length": 1633,
+    "width": 1310,
+    "km2": 1.567,
+    "Mm3": 490.9,
+    "rim": 266.2,
+    "rock_depth": 888.0,
+    "depth_to_length": 0.515,
+    "ice_surface_at_lowest": 13.5,
+    "ice_at_lowest": 587.5,
+    "sealed_share": 0.51
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.96,
+    "depth": 232.9,
+    "mean_depth": 41.8,
+    "length": 1668,
+    "width": 1348,
+    "km2": 1.148,
+    "Mm3": 48.0,
+    "rim": 58.9,
+    "rock_depth": 234.7,
+    "depth_to_length": 0.14,
+    "ice_surface_at_lowest": 136.5,
+    "ice_at_lowest": 310.5,
+    "sealed_share": 0.03
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 87.5,
+    "mean_depth": 32.7,
+    "length": 754,
+    "width": 469,
+    "km2": 0.202,
+    "Mm3": 6.6,
+    "rim": -5.7,
+    "rock_depth": 87.5,
+    "depth_to_length": 0.116,
+    "ice_surface_at_lowest": 100.2,
+    "ice_at_lowest": 193.4,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    840.2,
+    1633
+   ],
+   [
+    232.9,
+    1668
+   ],
+   [
+    87.5,
+    754
+   ]
+  ]
+ },
+ "end-cap60": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.6,
+   "y_km": 17.13,
+   "depth": 769.4,
+   "mean_depth": 320.2,
+   "length": 1606,
+   "width": 1320,
+   "km2": 1.495,
+   "Mm3": 478.8,
+   "rim": 262.8,
+   "rock_depth": 773.2,
+   "depth_to_length": 0.479,
+   "ice_surface_at_lowest": 138.0,
+   "ice_at_lowest": 644.6,
+   "sealed_share": 0.35
+  },
+  "deepest": [
+   {
+    "x_km": 21.6,
+    "y_km": 17.13,
+    "depth": 769.4,
+    "mean_depth": 320.2,
+    "length": 1606,
+    "width": 1320,
+    "km2": 1.495,
+    "Mm3": 478.8,
+    "rim": 262.8,
+    "rock_depth": 773.2,
+    "depth_to_length": 0.479,
+    "ice_surface_at_lowest": 138.0,
+    "ice_at_lowest": 644.6,
+    "sealed_share": 0.35
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.96,
+    "depth": 243.5,
+    "mean_depth": 39.1,
+    "length": 1774,
+    "width": 1312,
+    "km2": 1.203,
+    "Mm3": 47.1,
+    "rim": 52.2,
+    "rock_depth": 251.7,
+    "depth_to_length": 0.137,
+    "ice_surface_at_lowest": 152.0,
+    "ice_at_lowest": 343.3,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 86.2,
+    "mean_depth": 32.7,
+    "length": 748,
+    "width": 460,
+    "km2": 0.198,
+    "Mm3": 6.5,
+    "rim": -6.3,
+    "rock_depth": 86.2,
+    "depth_to_length": 0.115,
+    "ice_surface_at_lowest": 104.0,
+    "ice_at_lowest": 196.5,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    769.4,
+    1606
+   ],
+   [
+    243.5,
+    1774
+   ],
+   [
+    86.2,
+    748
+   ]
+  ]
+ },
+ "end-cap120": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.48,
+   "y_km": 17.79,
+   "depth": 488.0,
+   "mean_depth": 261.6,
+   "length": 1592,
+   "width": 1357,
+   "km2": 1.577,
+   "Mm3": 412.5,
+   "rim": 272.0,
+   "rock_depth": 997.7,
+   "depth_to_length": 0.307,
+   "ice_surface_at_lowest": -169.0,
+   "ice_at_lowest": 47.0,
+   "sealed_share": 0.5
+  },
+  "deepest": [
+   {
+    "x_km": 21.48,
+    "y_km": 17.79,
+    "depth": 488.0,
+    "mean_depth": 261.6,
+    "length": 1592,
+    "width": 1357,
+    "km2": 1.577,
+    "Mm3": 412.5,
+    "rim": 272.0,
+    "rock_depth": 997.7,
+    "depth_to_length": 0.307,
+    "ice_surface_at_lowest": -169.0,
+    "ice_at_lowest": 47.0,
+    "sealed_share": 0.5
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 88.2,
+    "mean_depth": 33.5,
+    "length": 754,
+    "width": 467,
+    "km2": 0.202,
+    "Mm3": 6.8,
+    "rim": -6.6,
+    "rock_depth": 88.2,
+    "depth_to_length": 0.117,
+    "ice_surface_at_lowest": 100.7,
+    "ice_at_lowest": 195.5,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 22.84,
+    "y_km": 15.41,
+    "depth": 81.1,
+    "mean_depth": 21.5,
+    "length": 1822,
+    "width": 1236,
+    "km2": 1.035,
+    "Mm3": 22.3,
+    "rim": 50.8,
+    "rock_depth": 186.6,
+    "depth_to_length": 0.045,
+    "ice_surface_at_lowest": -30.3,
+    "ice_at_lowest": 0.0,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    488.0,
+    1592
+   ],
+   [
+    88.2,
+    754
+   ],
+   [
+    81.1,
+    1822
+   ]
+  ]
+ },
+ "end-icefull": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.55,
+   "y_km": 17.24,
+   "depth": 648.0,
+   "mean_depth": 290.3,
+   "length": 1689,
+   "width": 1240,
+   "km2": 1.284,
+   "Mm3": 372.7,
+   "rim": 260.9,
+   "rock_depth": 650.7,
+   "depth_to_length": 0.384,
+   "ice_surface_at_lowest": 171.9,
+   "ice_at_lowest": 559.0,
+   "sealed_share": 0.36
+  },
+  "deepest": [
+   {
+    "x_km": 21.55,
+    "y_km": 17.24,
+    "depth": 648.0,
+    "mean_depth": 290.3,
+    "length": 1689,
+    "width": 1240,
+    "km2": 1.284,
+    "Mm3": 372.7,
+    "rim": 260.9,
+    "rock_depth": 650.7,
+    "depth_to_length": 0.384,
+    "ice_surface_at_lowest": 171.9,
+    "ice_at_lowest": 559.0,
+    "sealed_share": 0.36
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.9,
+    "depth": 291.3,
+    "mean_depth": 43.0,
+    "length": 1838,
+    "width": 1315,
+    "km2": 1.315,
+    "Mm3": 56.6,
+    "rim": 51.5,
+    "rock_depth": 298.9,
+    "depth_to_length": 0.159,
+    "ice_surface_at_lowest": 112.3,
+    "ice_at_lowest": 352.1,
+    "sealed_share": 0.01
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 86.6,
+    "mean_depth": 33.0,
+    "length": 755,
+    "width": 464,
+    "km2": 0.2,
+    "Mm3": 6.6,
+    "rim": -6.5,
+    "rock_depth": 86.6,
+    "depth_to_length": 0.115,
+    "ice_surface_at_lowest": 106.3,
+    "ice_at_lowest": 199.5,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    648.0,
+    1689
+   ],
+   [
+    291.3,
+    1838
+   ],
+   [
+    86.6,
+    755
+   ]
+  ]
+ },
+ "end-draw1": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.61,
+   "y_km": 17.11,
+   "depth": 685.6,
+   "mean_depth": 301.5,
+   "length": 1648,
+   "width": 1260,
+   "km2": 1.383,
+   "Mm3": 417.0,
+   "rim": 264.1,
+   "rock_depth": 687.1,
+   "depth_to_length": 0.416,
+   "ice_surface_at_lowest": 129.8,
+   "ice_at_lowest": 551.3,
+   "sealed_share": 0.45
+  },
+  "deepest": [
+   {
+    "x_km": 21.61,
+    "y_km": 17.11,
+    "depth": 685.6,
+    "mean_depth": 301.5,
+    "length": 1648,
+    "width": 1260,
+    "km2": 1.383,
+    "Mm3": 417.0,
+    "rim": 264.1,
+    "rock_depth": 687.1,
+    "depth_to_length": 0.416,
+    "ice_surface_at_lowest": 129.8,
+    "ice_at_lowest": 551.3,
+    "sealed_share": 0.45
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.99,
+    "depth": 249.0,
+    "mean_depth": 40.7,
+    "length": 1693,
+    "width": 1268,
+    "km2": 1.131,
+    "Mm3": 46.1,
+    "rim": 52.3,
+    "rock_depth": 265.7,
+    "depth_to_length": 0.147,
+    "ice_surface_at_lowest": 145.3,
+    "ice_at_lowest": 342.0,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 86.8,
+    "mean_depth": 33.0,
+    "length": 748,
+    "width": 460,
+    "km2": 0.198,
+    "Mm3": 6.5,
+    "rim": -6.4,
+    "rock_depth": 86.8,
+    "depth_to_length": 0.116,
+    "ice_surface_at_lowest": 101.7,
+    "ice_at_lowest": 194.8,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    685.6,
+    1648
+   ],
+   [
+    249.0,
+    1693
+   ],
+   [
+    86.8,
+    748
+   ]
+  ]
+ },
+ "end-draw2": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.62,
+   "y_km": 17.08,
+   "depth": 616.8,
+   "mean_depth": 279.1,
+   "length": 1691,
+   "width": 1202,
+   "km2": 1.338,
+   "Mm3": 373.3,
+   "rim": 248.6,
+   "rock_depth": 616.8,
+   "depth_to_length": 0.365,
+   "ice_surface_at_lowest": 200.7,
+   "ice_at_lowest": 568.9,
+   "sealed_share": 0.28
+  },
+  "deepest": [
+   {
+    "x_km": 21.62,
+    "y_km": 17.08,
+    "depth": 616.8,
+    "mean_depth": 279.1,
+    "length": 1691,
+    "width": 1202,
+    "km2": 1.338,
+    "Mm3": 373.3,
+    "rim": 248.6,
+    "rock_depth": 616.8,
+    "depth_to_length": 0.365,
+    "ice_surface_at_lowest": 200.7,
+    "ice_at_lowest": 568.9,
+    "sealed_share": 0.28
+   },
+   {
+    "x_km": 22.33,
+    "y_km": 15.88,
+    "depth": 246.0,
+    "mean_depth": 39.9,
+    "length": 1793,
+    "width": 1298,
+    "km2": 1.238,
+    "Mm3": 49.4,
+    "rim": 51.2,
+    "rock_depth": 253.1,
+    "depth_to_length": 0.137,
+    "ice_surface_at_lowest": 133.2,
+    "ice_at_lowest": 327.9,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 86.5,
+    "mean_depth": 33.1,
+    "length": 748,
+    "width": 460,
+    "km2": 0.198,
+    "Mm3": 6.6,
+    "rim": -6.3,
+    "rock_depth": 86.5,
+    "depth_to_length": 0.116,
+    "ice_surface_at_lowest": 104.0,
+    "ice_at_lowest": 196.7,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    616.8,
+    1691
+   ],
+   [
+    246.0,
+    1793
+   ],
+   [
+    86.5,
+    748
+   ]
+  ]
+ },
+ "end-draw3": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.56,
+   "y_km": 17.17,
+   "depth": 675.8,
+   "mean_depth": 303.7,
+   "length": 1656,
+   "width": 1249,
+   "km2": 1.382,
+   "Mm3": 419.6,
+   "rim": 263.7,
+   "rock_depth": 677.2,
+   "depth_to_length": 0.408,
+   "ice_surface_at_lowest": 161.4,
+   "ice_at_lowest": 573.5,
+   "sealed_share": 0.4
+  },
+  "deepest": [
+   {
+    "x_km": 21.56,
+    "y_km": 17.17,
+    "depth": 675.8,
+    "mean_depth": 303.7,
+    "length": 1656,
+    "width": 1249,
+    "km2": 1.382,
+    "Mm3": 419.6,
+    "rim": 263.7,
+    "rock_depth": 677.2,
+    "depth_to_length": 0.408,
+    "ice_surface_at_lowest": 161.4,
+    "ice_at_lowest": 573.5,
+    "sealed_share": 0.4
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.96,
+    "depth": 249.2,
+    "mean_depth": 41.3,
+    "length": 1724,
+    "width": 1371,
+    "km2": 1.235,
+    "Mm3": 51.0,
+    "rim": 53.3,
+    "rock_depth": 252.0,
+    "depth_to_length": 0.145,
+    "ice_surface_at_lowest": 129.7,
+    "ice_at_lowest": 325.6,
+    "sealed_share": 0.01
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 86.1,
+    "mean_depth": 33.2,
+    "length": 748,
+    "width": 459,
+    "km2": 0.197,
+    "Mm3": 6.5,
+    "rim": -6.3,
+    "rock_depth": 86.1,
+    "depth_to_length": 0.115,
+    "ice_surface_at_lowest": 104.8,
+    "ice_at_lowest": 197.3,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    675.8,
+    1656
+   ],
+   [
+    249.2,
+    1724
+   ],
+   [
+    86.1,
+    748
+   ]
+  ]
+ },
+ "end-stop": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.66,
+   "y_km": 17.03,
+   "depth": 462.9,
+   "mean_depth": 266.0,
+   "length": 1528,
+   "width": 1263,
+   "km2": 1.346,
+   "Mm3": 358.1,
+   "rim": 275.5,
+   "rock_depth": 464.8,
+   "depth_to_length": 0.303,
+   "ice_surface_at_lowest": 291.3,
+   "ice_at_lowest": 478.7,
+   "sealed_share": 0.26
+  },
+  "deepest": [
+   {
+    "x_km": 21.66,
+    "y_km": 17.03,
+    "depth": 462.9,
+    "mean_depth": 266.0,
+    "length": 1528,
+    "width": 1263,
+    "km2": 1.346,
+    "Mm3": 358.1,
+    "rim": 275.5,
+    "rock_depth": 464.8,
+    "depth_to_length": 0.303,
+    "ice_surface_at_lowest": 291.3,
+    "ice_at_lowest": 478.7,
+    "sealed_share": 0.26
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.9,
+    "depth": 272.5,
+    "mean_depth": 40.1,
+    "length": 1858,
+    "width": 1445,
+    "km2": 1.468,
+    "Mm3": 58.9,
+    "rim": 53.7,
+    "rock_depth": 276.7,
+    "depth_to_length": 0.147,
+    "ice_surface_at_lowest": 140.1,
+    "ice_at_lowest": 358.9,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 85.4,
+    "mean_depth": 32.8,
+    "length": 753,
+    "width": 469,
+    "km2": 0.2,
+    "Mm3": 6.6,
+    "rim": -6.6,
+    "rock_depth": 85.4,
+    "depth_to_length": 0.113,
+    "ice_surface_at_lowest": 106.8,
+    "ice_at_lowest": 198.8,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    462.9,
+    1528
+   ],
+   [
+    272.5,
+    1858
+   ],
+   [
+    85.4,
+    753
+   ]
+  ]
+ },
+ "end-stop-draw1": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 3,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.61,
+   "y_km": 17.18,
+   "depth": 459.5,
+   "mean_depth": 255.0,
+   "length": 1627,
+   "width": 1163,
+   "km2": 1.26,
+   "Mm3": 321.4,
+   "rim": 257.6,
+   "rock_depth": 466.4,
+   "depth_to_length": 0.282,
+   "ice_surface_at_lowest": 261.5,
+   "ice_at_lowest": 463.3,
+   "sealed_share": 0.35
+  },
+  "deepest": [
+   {
+    "x_km": 21.61,
+    "y_km": 17.18,
+    "depth": 459.5,
+    "mean_depth": 255.0,
+    "length": 1627,
+    "width": 1163,
+    "km2": 1.26,
+    "Mm3": 321.4,
+    "rim": 257.6,
+    "rock_depth": 466.4,
+    "depth_to_length": 0.282,
+    "ice_surface_at_lowest": 261.5,
+    "ice_at_lowest": 463.3,
+    "sealed_share": 0.35
+   },
+   {
+    "x_km": 22.34,
+    "y_km": 15.93,
+    "depth": 279.9,
+    "mean_depth": 41.1,
+    "length": 1825,
+    "width": 1318,
+    "km2": 1.327,
+    "Mm3": 54.6,
+    "rim": 51.1,
+    "rock_depth": 287.6,
+    "depth_to_length": 0.153,
+    "ice_surface_at_lowest": 121.2,
+    "ice_at_lowest": 350.0,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 86.1,
+    "mean_depth": 33.2,
+    "length": 748,
+    "width": 469,
+    "km2": 0.198,
+    "Mm3": 6.6,
+    "rim": -6.0,
+    "rock_depth": 86.1,
+    "depth_to_length": 0.115,
+    "ice_surface_at_lowest": 103.7,
+    "ice_at_lowest": 195.8,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    459.5,
+    1627
+   ],
+   [
+    279.9,
+    1825
+   ],
+   [
+    86.1,
+    748
+   ]
+  ]
+ },
+ "end-stop-draw2": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 4,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.64,
+   "y_km": 17.13,
+   "depth": 463.2,
+   "mean_depth": 260.8,
+   "length": 1641,
+   "width": 1188,
+   "km2": 1.362,
+   "Mm3": 355.4,
+   "rim": 256.9,
+   "rock_depth": 468.4,
+   "depth_to_length": 0.282,
+   "ice_surface_at_lowest": 278.8,
+   "ice_at_lowest": 485.1,
+   "sealed_share": 0.24
+  },
+  "deepest": [
+   {
+    "x_km": 21.64,
+    "y_km": 17.13,
+    "depth": 463.2,
+    "mean_depth": 260.8,
+    "length": 1641,
+    "width": 1188,
+    "km2": 1.362,
+    "Mm3": 355.4,
+    "rim": 256.9,
+    "rock_depth": 468.4,
+    "depth_to_length": 0.282,
+    "ice_surface_at_lowest": 278.8,
+    "ice_at_lowest": 485.1,
+    "sealed_share": 0.24
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.99,
+    "depth": 190.3,
+    "mean_depth": 33.1,
+    "length": 1830,
+    "width": 1375,
+    "km2": 1.302,
+    "Mm3": 43.0,
+    "rim": 53.1,
+    "rock_depth": 190.3,
+    "depth_to_length": 0.104,
+    "ice_surface_at_lowest": 244.1,
+    "ice_at_lowest": 381.3,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 87.4,
+    "mean_depth": 33.1,
+    "length": 770,
+    "width": 466,
+    "km2": 0.202,
+    "Mm3": 6.7,
+    "rim": -6.4,
+    "rock_depth": 87.4,
+    "depth_to_length": 0.113,
+    "ice_surface_at_lowest": 104.4,
+    "ice_at_lowest": 198.3,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.17,
+    "y_km": 19.25,
+    "depth": 25.1,
+    "mean_depth": 8.8,
+    "length": 485,
+    "width": 360,
+    "km2": 0.121,
+    "Mm3": 1.1,
+    "rim": -8.1,
+    "rock_depth": 25.1,
+    "depth_to_length": 0.052,
+    "ice_surface_at_lowest": 66.0,
+    "ice_at_lowest": 99.1,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    463.2,
+    1641
+   ],
+   [
+    190.3,
+    1830
+   ],
+   [
+    87.4,
+    770
+   ],
+   [
+    25.1,
+    485
+   ]
+  ]
+ },
+ "end-stop375": {
+  "year": -22000.0,
+  "sea": -121.11111111111111,
+  "basins": 4,
+  "steeper_than_one_in_five": 1,
+  "hole": {
+   "x_km": 21.64,
+   "y_km": 16.94,
+   "depth": 474.2,
+   "mean_depth": 255.6,
+   "length": 1628,
+   "width": 1263,
+   "km2": 1.333,
+   "Mm3": 340.6,
+   "rim": 255.4,
+   "rock_depth": 477.5,
+   "depth_to_length": 0.291,
+   "ice_surface_at_lowest": 274.8,
+   "ice_at_lowest": 493.6,
+   "sealed_share": 0.25
+  },
+  "deepest": [
+   {
+    "x_km": 21.64,
+    "y_km": 16.94,
+    "depth": 474.2,
+    "mean_depth": 255.6,
+    "length": 1628,
+    "width": 1263,
+    "km2": 1.333,
+    "Mm3": 340.6,
+    "rim": 255.4,
+    "rock_depth": 477.5,
+    "depth_to_length": 0.291,
+    "ice_surface_at_lowest": 274.8,
+    "ice_at_lowest": 493.6,
+    "sealed_share": 0.25
+   },
+   {
+    "x_km": 22.36,
+    "y_km": 15.99,
+    "depth": 188.1,
+    "mean_depth": 33.0,
+    "length": 1769,
+    "width": 1328,
+    "km2": 1.241,
+    "Mm3": 41.0,
+    "rim": 52.0,
+    "rock_depth": 188.4,
+    "depth_to_length": 0.106,
+    "ice_surface_at_lowest": 240.6,
+    "ice_at_lowest": 376.7,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.31,
+    "y_km": 18.99,
+    "depth": 88.2,
+    "mean_depth": 33.2,
+    "length": 748,
+    "width": 466,
+    "km2": 0.2,
+    "Mm3": 6.7,
+    "rim": -6.5,
+    "rock_depth": 88.2,
+    "depth_to_length": 0.118,
+    "ice_surface_at_lowest": 104.7,
+    "ice_at_lowest": 199.4,
+    "sealed_share": 0.0
+   },
+   {
+    "x_km": 17.17,
+    "y_km": 19.25,
+    "depth": 25.0,
+    "mean_depth": 9.1,
+    "length": 491,
+    "width": 367,
+    "km2": 0.116,
+    "Mm3": 1.1,
+    "rim": -8.7,
+    "rock_depth": 25.0,
+    "depth_to_length": 0.051,
+    "ice_surface_at_lowest": 66.2,
+    "ice_at_lowest": 99.9,
+    "sealed_share": 0.0
+   }
+  ],
+  "all_depth_length": [
+   [
+    474.2,
+    1628
+   ],
+   [
+    188.1,
+    1769
+   ],
+   [
+    88.2,
+    748
+   ],
+   [
+    25.0,
+    491
+   ]
+  ]
+ }
+}

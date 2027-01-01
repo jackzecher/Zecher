@@ -1,0 +1,1588 @@
+{
+ "f1-same": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 141.0,
+    "mean_land_m": 246.4,
+    "highest_m": 1533.0,
+    "river": 63.14,
+    "slides": 24.22,
+    "ice": 0.0,
+    "uplift": 161.54
+   },
+   "site": {
+    "mean_m": 837.8,
+    "lowest_rock_m": 364.8,
+    "river": 946.4,
+    "slides": 415.8,
+    "ice": 0.4,
+    "uplift": 2673.9
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 119.3,
+    "mean_land_m": 341.4,
+    "highest_m": 1702.0,
+    "river": 39.3,
+    "slides": 9.71,
+    "ice": 2.37,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 950.9,
+    "lowest_rock_m": 250.0,
+    "river": 149.4,
+    "slides": 159.3,
+    "ice": 113.1,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 149.8,
+    "mean_land_m": 303.4,
+    "highest_m": 1579.7,
+    "river": 22.6,
+    "slides": 5.32,
+    "ice": 3.15,
+    "uplift": 25.64
+   },
+   "site": {
+    "mean_m": 726.1,
+    "lowest_rock_m": 164.4,
+    "river": 88.5,
+    "slides": 262.2,
+    "ice": 159.2,
+    "uplift": 295.2
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 160.8,
+    "mean_land_m": 285.8,
+    "highest_m": 1545.4,
+    "river": 2.91,
+    "slides": 0.73,
+    "ice": 0.82,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 650.9,
+    "lowest_rock_m": 42.9,
+    "river": 11.3,
+    "slides": 45.8,
+    "ice": 65.2,
+    "uplift": 37.9
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 161.7,
+    "mean_land_m": 271.4,
+    "highest_m": 1495.5,
+    "river": 0.9,
+    "slides": 2.1,
+    "ice": 0.83,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 312.0,
+    "lowest_rock_m": -479.4,
+    "river": 0.5,
+    "slides": 238.5,
+    "ice": 129.6,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 159.4,
+    "mean_land_m": 271.4,
+    "highest_m": 1491.0,
+    "river": 0.4,
+    "slides": 0.84,
+    "ice": 0.41,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 286.4,
+    "lowest_rock_m": -604.9,
+    "river": 1.7,
+    "slides": 61.9,
+    "ice": 65.1,
+    "uplift": 5.5
+   }
+  }
+ ],
+ "f1-nofuse": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 139.9,
+    "mean_land_m": 245.8,
+    "highest_m": 1486.7,
+    "river": 64.08,
+    "slides": 25.09,
+    "ice": 0.0,
+    "uplift": 161.54
+   },
+   "site": {
+    "mean_m": 807.1,
+    "lowest_rock_m": 342.7,
+    "river": 1051.5,
+    "slides": 418.1,
+    "ice": 0.1,
+    "uplift": 2673.9
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 118.6,
+    "mean_land_m": 341.6,
+    "highest_m": 1634.5,
+    "river": 39.22,
+    "slides": 9.76,
+    "ice": 2.19,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 785.9,
+    "lowest_rock_m": 207.8,
+    "river": 200.6,
+    "slides": 237.2,
+    "ice": 153.4,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 150.3,
+    "mean_land_m": 300.7,
+    "highest_m": 1496.6,
+    "river": 23.11,
+    "slides": 5.48,
+    "ice": 2.97,
+    "uplift": 25.65
+   },
+   "site": {
+    "mean_m": 648.8,
+    "lowest_rock_m": 105.3,
+    "river": 148.6,
+    "slides": 155.9,
+    "ice": 160.8,
+    "uplift": 294.7
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 161.3,
+    "mean_land_m": 285.2,
+    "highest_m": 1501.7,
+    "river": 2.97,
+    "slides": 0.5,
+    "ice": 0.65,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 614.2,
+    "lowest_rock_m": -14.7,
+    "river": 22.1,
+    "slides": 23.3,
+    "ice": 38.1,
+    "uplift": 38.6
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 161.7,
+    "mean_land_m": 277.8,
+    "highest_m": 1500.3,
+    "river": 0.98,
+    "slides": 1.18,
+    "ice": 0.56,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 412.0,
+    "lowest_rock_m": -351.4,
+    "river": 1.3,
+    "slides": 152.9,
+    "ice": 71.4,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 159.9,
+    "mean_land_m": 277.6,
+    "highest_m": 1490.9,
+    "river": 0.4,
+    "slides": 0.82,
+    "ice": 0.3,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 367.0,
+    "lowest_rock_m": -527.2,
+    "river": 0.6,
+    "slides": 72.5,
+    "ice": 38.2,
+    "uplift": 5.7
+   }
+  }
+ ],
+ "f1-o2": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 141.0,
+    "mean_land_m": 246.4,
+    "highest_m": 1533.0,
+    "river": 63.14,
+    "slides": 24.22,
+    "ice": 0.0,
+    "uplift": 161.54
+   },
+   "site": {
+    "mean_m": 837.8,
+    "lowest_rock_m": 364.8,
+    "river": 946.4,
+    "slides": 415.8,
+    "ice": 0.4,
+    "uplift": 2673.9
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 119.4,
+    "mean_land_m": 341.1,
+    "highest_m": 1740.5,
+    "river": 39.27,
+    "slides": 9.66,
+    "ice": 2.38,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 959.2,
+    "lowest_rock_m": 247.6,
+    "river": 149.1,
+    "slides": 153.5,
+    "ice": 114.2,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 149.8,
+    "mean_land_m": 305.6,
+    "highest_m": 1562.2,
+    "river": 22.44,
+    "slides": 5.15,
+    "ice": 3.19,
+    "uplift": 25.64
+   },
+   "site": {
+    "mean_m": 732.8,
+    "lowest_rock_m": 160.3,
+    "river": 96.3,
+    "slides": 258.3,
+    "ice": 166.6,
+    "uplift": 295.2
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 160.2,
+    "mean_land_m": 288.5,
+    "highest_m": 1530.0,
+    "river": 2.9,
+    "slides": 0.76,
+    "ice": 0.75,
+    "uplift": 3.17
+   },
+   "site": {
+    "mean_m": 685.2,
+    "lowest_rock_m": 131.0,
+    "river": 11.4,
+    "slides": 29.0,
+    "ice": 46.8,
+    "uplift": 38.0
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 161.2,
+    "mean_land_m": 276.2,
+    "highest_m": 1501.8,
+    "river": 0.92,
+    "slides": 1.76,
+    "ice": 0.62,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 396.8,
+    "lowest_rock_m": -356.9,
+    "river": 1.0,
+    "slides": 220.9,
+    "ice": 87.6,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 158.9,
+    "mean_land_m": 277.4,
+    "highest_m": 1503.6,
+    "river": 0.39,
+    "slides": 0.81,
+    "ice": 0.3,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 356.0,
+    "lowest_rock_m": -529.8,
+    "river": 2.8,
+    "slides": 77.2,
+    "ice": 44.0,
+    "uplift": 5.6
+   }
+  }
+ ],
+ "f1-local": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 139.4,
+    "mean_land_m": 246.7,
+    "highest_m": 1495.1,
+    "river": 64.19,
+    "slides": 25.21,
+    "ice": 0.0,
+    "uplift": 161.54
+   },
+   "site": {
+    "mean_m": 812.0,
+    "lowest_rock_m": 285.0,
+    "river": 989.3,
+    "slides": 408.4,
+    "ice": 0.1,
+    "uplift": 2673.9
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 118.5,
+    "mean_land_m": 341.9,
+    "highest_m": 1725.6,
+    "river": 39.04,
+    "slides": 9.58,
+    "ice": 2.4,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 886.8,
+    "lowest_rock_m": 172.0,
+    "river": 161.3,
+    "slides": 181.6,
+    "ice": 124.4,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 150.4,
+    "mean_land_m": 293.4,
+    "highest_m": 1462.8,
+    "river": 23.31,
+    "slides": 6.27,
+    "ice": 3.31,
+    "uplift": 25.65
+   },
+   "site": {
+    "mean_m": 545.0,
+    "lowest_rock_m": -31.7,
+    "river": 176.2,
+    "slides": 310.1,
+    "ice": 259.0,
+    "uplift": 296.2
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 160.9,
+    "mean_land_m": 274.0,
+    "highest_m": 1467.2,
+    "river": 2.98,
+    "slides": 1.42,
+    "ice": 0.87,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 396.9,
+    "lowest_rock_m": -243.9,
+    "river": 24.3,
+    "slides": 123.5,
+    "ice": 121.6,
+    "uplift": 36.4
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 161.3,
+    "mean_land_m": 272.6,
+    "highest_m": 1480.9,
+    "river": 1.02,
+    "slides": 0.14,
+    "ice": 0.61,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 290.7,
+    "lowest_rock_m": -284.7,
+    "river": 6.6,
+    "slides": 10.3,
+    "ice": 100.4,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 160.0,
+    "mean_land_m": 272.0,
+    "highest_m": 1481.8,
+    "river": 0.4,
+    "slides": 0.74,
+    "ice": 0.32,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 273.9,
+    "lowest_rock_m": -448.3,
+    "river": -0.4,
+    "slides": 63.2,
+    "ice": 49.5,
+    "uplift": 6.3
+   }
+  }
+ ],
+ "f1-half-same": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 184.3,
+    "mean_land_m": 252.0,
+    "highest_m": 1588.6,
+    "river": 109.58,
+    "slides": 31.69,
+    "ice": 0.01,
+    "uplift": 161.53
+   },
+   "site": {
+    "mean_m": 735.6,
+    "lowest_rock_m": 300.7,
+    "river": 1330.9,
+    "slides": 355.4,
+    "ice": 0.9,
+    "uplift": 2673.8
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 145.0,
+    "mean_land_m": 317.2,
+    "highest_m": 1652.1,
+    "river": 52.36,
+    "slides": 12.28,
+    "ice": 4.95,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 766.2,
+    "lowest_rock_m": 136.5,
+    "river": 222.8,
+    "slides": 150.1,
+    "ice": 175.4,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 162.1,
+    "mean_land_m": 284.8,
+    "highest_m": 1698.2,
+    "river": 29.13,
+    "slides": 6.45,
+    "ice": 3.6,
+    "uplift": 25.65
+   },
+   "site": {
+    "mean_m": 669.6,
+    "lowest_rock_m": 108.0,
+    "river": 171.6,
+    "slides": 128.3,
+    "ice": 109.9,
+    "uplift": 297.8
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 170.0,
+    "mean_land_m": 275.3,
+    "highest_m": 1736.5,
+    "river": 3.3,
+    "slides": 0.62,
+    "ice": 0.57,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 658.5,
+    "lowest_rock_m": 89.8,
+    "river": 11.1,
+    "slides": 14.3,
+    "ice": 15.2,
+    "uplift": 35.8
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 171.1,
+    "mean_land_m": 273.5,
+    "highest_m": 1748.2,
+    "river": 1.03,
+    "slides": 0.21,
+    "ice": 0.29,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 657.8,
+    "lowest_rock_m": 91.0,
+    "river": 1.2,
+    "slides": 2.6,
+    "ice": 7.1,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 168.2,
+    "mean_land_m": 279.0,
+    "highest_m": 1752.7,
+    "river": 0.4,
+    "slides": 0.15,
+    "ice": 0.15,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 656.6,
+    "lowest_rock_m": 78.9,
+    "river": 2.2,
+    "slides": 1.5,
+    "ice": 2.8,
+    "uplift": 5.2
+   }
+  }
+ ],
+ "f1-half-nofuse": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 183.8,
+    "mean_land_m": 251.9,
+    "highest_m": 1490.5,
+    "river": 109.32,
+    "slides": 31.55,
+    "ice": 0.01,
+    "uplift": 161.53
+   },
+   "site": {
+    "mean_m": 708.6,
+    "lowest_rock_m": 300.5,
+    "river": 1371.3,
+    "slides": 362.8,
+    "ice": 0.6,
+    "uplift": 2673.8
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 145.7,
+    "mean_land_m": 311.0,
+    "highest_m": 1599.8,
+    "river": 52.59,
+    "slides": 12.62,
+    "ice": 4.88,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 699.4,
+    "lowest_rock_m": 163.3,
+    "river": 245.3,
+    "slides": 166.9,
+    "ice": 190.7,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 162.8,
+    "mean_land_m": 280.2,
+    "highest_m": 1634.6,
+    "river": 29.52,
+    "slides": 6.44,
+    "ice": 3.1,
+    "uplift": 25.64
+   },
+   "site": {
+    "mean_m": 603.0,
+    "lowest_rock_m": 133.5,
+    "river": 168.5,
+    "slides": 115.6,
+    "ice": 134.9,
+    "uplift": 294.5
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 170.0,
+    "mean_land_m": 272.3,
+    "highest_m": 1658.8,
+    "river": 3.29,
+    "slides": 0.66,
+    "ice": 0.43,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 600.2,
+    "lowest_rock_m": 129.8,
+    "river": 21.0,
+    "slides": 6.0,
+    "ice": 15.7,
+    "uplift": 38.2
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 171.2,
+    "mean_land_m": 270.8,
+    "highest_m": 1668.4,
+    "river": 1.03,
+    "slides": 0.18,
+    "ice": 0.22,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 600.8,
+    "lowest_rock_m": 137.5,
+    "river": 1.6,
+    "slides": 0.9,
+    "ice": 6.8,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 167.8,
+    "mean_land_m": 277.5,
+    "highest_m": 1669.8,
+    "river": 0.41,
+    "slides": 0.08,
+    "ice": 0.13,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 601.6,
+    "lowest_rock_m": 136.2,
+    "river": 2.6,
+    "slides": 0.5,
+    "ice": 2.6,
+    "uplift": 6.6
+   }
+  }
+ ],
+ "f1-half-o2": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 184.3,
+    "mean_land_m": 252.0,
+    "highest_m": 1588.6,
+    "river": 109.58,
+    "slides": 31.69,
+    "ice": 0.01,
+    "uplift": 161.53
+   },
+   "site": {
+    "mean_m": 735.6,
+    "lowest_rock_m": 300.7,
+    "river": 1330.9,
+    "slides": 355.4,
+    "ice": 0.9,
+    "uplift": 2673.8
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 145.2,
+    "mean_land_m": 316.6,
+    "highest_m": 1637.9,
+    "river": 52.42,
+    "slides": 12.28,
+    "ice": 4.88,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 767.6,
+    "lowest_rock_m": 161.5,
+    "river": 220.9,
+    "slides": 148.6,
+    "ice": 175.7,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 162.3,
+    "mean_land_m": 284.3,
+    "highest_m": 1698.5,
+    "river": 29.25,
+    "slides": 6.42,
+    "ice": 3.63,
+    "uplift": 25.64
+   },
+   "site": {
+    "mean_m": 675.3,
+    "lowest_rock_m": 108.8,
+    "river": 161.2,
+    "slides": 123.7,
+    "ice": 114.0,
+    "uplift": 296.2
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 170.1,
+    "mean_land_m": 275.3,
+    "highest_m": 1733.3,
+    "river": 3.22,
+    "slides": 0.63,
+    "ice": 0.55,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 665.4,
+    "lowest_rock_m": 93.5,
+    "river": 17.1,
+    "slides": 12.3,
+    "ice": 16.4,
+    "uplift": 37.4
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 171.1,
+    "mean_land_m": 274.0,
+    "highest_m": 1747.4,
+    "river": 1.01,
+    "slides": 0.19,
+    "ice": 0.27,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 662.8,
+    "lowest_rock_m": 92.9,
+    "river": 1.7,
+    "slides": 4.0,
+    "ice": 7.1,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 168.6,
+    "mean_land_m": 278.9,
+    "highest_m": 1742.8,
+    "river": 0.4,
+    "slides": 0.12,
+    "ice": 0.15,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 661.4,
+    "lowest_rock_m": 84.1,
+    "river": 3.7,
+    "slides": 0.6,
+    "ice": 3.3,
+    "uplift": 5.0
+   }
+  }
+ ],
+ "f1-half-local": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 182.3,
+    "mean_land_m": 256.0,
+    "highest_m": 1561.5,
+    "river": 109.33,
+    "slides": 31.31,
+    "ice": 0.01,
+    "uplift": 161.53
+   },
+   "site": {
+    "mean_m": 769.6,
+    "lowest_rock_m": 286.7,
+    "river": 1310.6,
+    "slides": 317.7,
+    "ice": 0.6,
+    "uplift": 2673.8
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 145.6,
+    "mean_land_m": 313.1,
+    "highest_m": 1685.3,
+    "river": 52.1,
+    "slides": 12.51,
+    "ice": 5.45,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 738.7,
+    "lowest_rock_m": 81.1,
+    "river": 210.1,
+    "slides": 170.9,
+    "ice": 205.9,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 163.8,
+    "mean_land_m": 276.0,
+    "highest_m": 1685.1,
+    "river": 30.28,
+    "slides": 6.73,
+    "ice": 3.05,
+    "uplift": 25.64
+   },
+   "site": {
+    "mean_m": 533.0,
+    "lowest_rock_m": 73.7,
+    "river": 213.0,
+    "slides": 173.9,
+    "ice": 138.9,
+    "uplift": 294.7
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 171.4,
+    "mean_land_m": 267.9,
+    "highest_m": 1715.2,
+    "river": 3.33,
+    "slides": 0.58,
+    "ice": 0.44,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 520.6,
+    "lowest_rock_m": 68.4,
+    "river": 22.7,
+    "slides": 12.8,
+    "ice": 18.7,
+    "uplift": 38.4
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 172.5,
+    "mean_land_m": 266.5,
+    "highest_m": 1719.1,
+    "river": 1.06,
+    "slides": 0.16,
+    "ice": 0.24,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 519.0,
+    "lowest_rock_m": 61.0,
+    "river": 2.7,
+    "slides": 0.5,
+    "ice": 8.4,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 169.1,
+    "mean_land_m": 273.0,
+    "highest_m": 1720.3,
+    "river": 0.41,
+    "slides": 0.08,
+    "ice": 0.14,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 517.4,
+    "lowest_rock_m": 56.8,
+    "river": 1.9,
+    "slides": 2.2,
+    "ice": 3.7,
+    "uplift": 5.9
+   }
+  }
+ ],
+ "stock-same": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 139.6,
+    "mean_land_m": 221.7,
+    "highest_m": 1451.6,
+    "river": 60.69,
+    "slides": 24.49,
+    "ice": 0.0,
+    "uplift": 161.54
+   },
+   "site": {
+    "mean_m": 769.8,
+    "lowest_rock_m": 282.9,
+    "river": 965.4,
+    "slides": 465.4,
+    "ice": 0.0,
+    "uplift": 2673.9
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 117.6,
+    "mean_land_m": 296.4,
+    "highest_m": 1454.3,
+    "river": 42.22,
+    "slides": 10.33,
+    "ice": 0.92,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 643.4,
+    "lowest_rock_m": 176.9,
+    "river": 339.8,
+    "slides": 294.3,
+    "ice": 82.6,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 148.8,
+    "mean_land_m": 267.9,
+    "highest_m": 1478.9,
+    "river": 25.44,
+    "slides": 4.88,
+    "ice": 1.12,
+    "uplift": 25.65
+   },
+   "site": {
+    "mean_m": 563.1,
+    "lowest_rock_m": 122.1,
+    "river": 226.6,
+    "slides": 113.9,
+    "ice": 80.4,
+    "uplift": 296.2
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 159.7,
+    "mean_land_m": 255.7,
+    "highest_m": 1514.5,
+    "river": 3.21,
+    "slides": 0.43,
+    "ice": 0.28,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 553.5,
+    "lowest_rock_m": 103.4,
+    "river": 33.0,
+    "slides": 7.5,
+    "ice": 16.3,
+    "uplift": 37.0
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 161.0,
+    "mean_land_m": 254.0,
+    "highest_m": 1527.2,
+    "river": 1.13,
+    "slides": 0.12,
+    "ice": 0.15,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 549.9,
+    "lowest_rock_m": 91.0,
+    "river": 4.9,
+    "slides": 1.3,
+    "ice": 6.5,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 158.0,
+    "mean_land_m": 259.9,
+    "highest_m": 1531.2,
+    "river": 0.45,
+    "slides": 0.07,
+    "ice": 0.1,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 547.7,
+    "lowest_rock_m": 74.6,
+    "river": 4.2,
+    "slides": 1.2,
+    "ice": 3.2,
+    "uplift": 5.4
+   }
+  }
+ ],
+ "stock-nofuse": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 141.2,
+    "mean_land_m": 222.5,
+    "highest_m": 1494.3,
+    "river": 61.46,
+    "slides": 24.64,
+    "ice": 0.0,
+    "uplift": 161.54
+   },
+   "site": {
+    "mean_m": 773.5,
+    "lowest_rock_m": 264.5,
+    "river": 960.6,
+    "slides": 465.3,
+    "ice": 0.1,
+    "uplift": 2673.9
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 116.5,
+    "mean_land_m": 297.2,
+    "highest_m": 1476.1,
+    "river": 42.67,
+    "slides": 11.1,
+    "ice": 0.9,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 633.5,
+    "lowest_rock_m": 174.2,
+    "river": 370.5,
+    "slides": 299.3,
+    "ice": 88.6,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 148.6,
+    "mean_land_m": 271.0,
+    "highest_m": 1443.5,
+    "river": 24.97,
+    "slides": 4.38,
+    "ice": 1.15,
+    "uplift": 25.65
+   },
+   "site": {
+    "mean_m": 559.1,
+    "lowest_rock_m": 91.2,
+    "river": 239.4,
+    "slides": 107.2,
+    "ice": 85.0,
+    "uplift": 294.8
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 159.7,
+    "mean_land_m": 258.2,
+    "highest_m": 1463.6,
+    "river": 3.12,
+    "slides": 0.42,
+    "ice": 0.31,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 543.4,
+    "lowest_rock_m": 72.5,
+    "river": 24.4,
+    "slides": 14.6,
+    "ice": 19.9,
+    "uplift": 38.9
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 161.0,
+    "mean_land_m": 256.6,
+    "highest_m": 1476.8,
+    "river": 1.1,
+    "slides": 0.12,
+    "ice": 0.17,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 537.2,
+    "lowest_rock_m": 66.0,
+    "river": 3.6,
+    "slides": 2.7,
+    "ice": 9.1,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 158.3,
+    "mean_land_m": 261.6,
+    "highest_m": 1477.2,
+    "river": 0.45,
+    "slides": 0.11,
+    "ice": 0.11,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 529.6,
+    "lowest_rock_m": 56.6,
+    "river": 6.1,
+    "slides": 5.2,
+    "ice": 4.9,
+    "uplift": 5.0
+   }
+  }
+ ],
+ "stock-o2": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 137.3,
+    "mean_land_m": 227.0,
+    "highest_m": 1415.2,
+    "river": 60.94,
+    "slides": 24.43,
+    "ice": 0.0,
+    "uplift": 161.54
+   },
+   "site": {
+    "mean_m": 753.2,
+    "lowest_rock_m": 267.3,
+    "river": 990.1,
+    "slides": 469.1,
+    "ice": 0.1,
+    "uplift": 2673.9
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 118.2,
+    "mean_land_m": 294.7,
+    "highest_m": 1356.8,
+    "river": 42.15,
+    "slides": 10.68,
+    "ice": 0.93,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 612.7,
+    "lowest_rock_m": 144.7,
+    "river": 393.2,
+    "slides": 297.4,
+    "ice": 86.9,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 149.1,
+    "mean_land_m": 269.6,
+    "highest_m": 1473.5,
+    "river": 25.17,
+    "slides": 4.68,
+    "ice": 1.1,
+    "uplift": 25.65
+   },
+   "site": {
+    "mean_m": 554.4,
+    "lowest_rock_m": 97.1,
+    "river": 251.3,
+    "slides": 102.7,
+    "ice": 74.4,
+    "uplift": 296.3
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 160.0,
+    "mean_land_m": 257.4,
+    "highest_m": 1497.5,
+    "river": 3.17,
+    "slides": 0.44,
+    "ice": 0.3,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 541.3,
+    "lowest_rock_m": 87.8,
+    "river": 25.5,
+    "slides": 11.8,
+    "ice": 19.7,
+    "uplift": 36.4
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 161.3,
+    "mean_land_m": 255.9,
+    "highest_m": 1510.7,
+    "river": 1.12,
+    "slides": 0.09,
+    "ice": 0.16,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 536.6,
+    "lowest_rock_m": 84.9,
+    "river": 4.6,
+    "slides": 2.9,
+    "ice": 6.2,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 158.5,
+    "mean_land_m": 261.5,
+    "highest_m": 1512.3,
+    "river": 0.45,
+    "slides": 0.06,
+    "ice": 0.11,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 535.6,
+    "lowest_rock_m": 70.3,
+    "river": 3.4,
+    "slides": 0.6,
+    "ice": 3.4,
+    "uplift": 6.0
+   }
+  }
+ ],
+ "stock-local": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 140.5,
+    "mean_land_m": 219.1,
+    "highest_m": 1453.9,
+    "river": 61.51,
+    "slides": 25.2,
+    "ice": 0.0,
+    "uplift": 161.54
+   },
+   "site": {
+    "mean_m": 750.1,
+    "lowest_rock_m": 280.0,
+    "river": 1007.7,
+    "slides": 475.8,
+    "ice": 0.0,
+    "uplift": 2673.9
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 116.1,
+    "mean_land_m": 298.7,
+    "highest_m": 1424.9,
+    "river": 42.35,
+    "slides": 10.53,
+    "ice": 0.87,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 607.1,
+    "lowest_rock_m": 176.6,
+    "river": 410.8,
+    "slides": 296.9,
+    "ice": 80.0,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 148.6,
+    "mean_land_m": 269.1,
+    "highest_m": 1464.4,
+    "river": 25.11,
+    "slides": 4.78,
+    "ice": 1.09,
+    "uplift": 25.64
+   },
+   "site": {
+    "mean_m": 546.7,
+    "lowest_rock_m": 109.2,
+    "river": 270.2,
+    "slides": 103.7,
+    "ice": 75.5,
+    "uplift": 295.9
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 160.0,
+    "mean_land_m": 256.2,
+    "highest_m": 1487.2,
+    "river": 3.22,
+    "slides": 0.4,
+    "ice": 0.28,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 542.3,
+    "lowest_rock_m": 88.6,
+    "river": 28.0,
+    "slides": 6.4,
+    "ice": 15.6,
+    "uplift": 37.6
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 161.3,
+    "mean_land_m": 254.9,
+    "highest_m": 1500.5,
+    "river": 1.12,
+    "slides": 0.09,
+    "ice": 0.15,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 538.6,
+    "lowest_rock_m": 75.8,
+    "river": 4.9,
+    "slides": 2.0,
+    "ice": 6.0,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 158.5,
+    "mean_land_m": 260.3,
+    "highest_m": 1502.4,
+    "river": 0.46,
+    "slides": 0.06,
+    "ice": 0.1,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 536.1,
+    "lowest_rock_m": 67.2,
+    "river": 3.9,
+    "slides": 1.9,
+    "ice": 3.4,
+    "uplift": 5.4
+   }
+  }
+ ],
+ "stock-half": [
+  {
+   "stage": 1,
+   "island": {
+    "land_km2": 183.2,
+    "mean_land_m": 235.2,
+    "highest_m": 1636.7,
+    "river": 111.08,
+    "slides": 33.08,
+    "ice": 0.0,
+    "uplift": 161.53
+   },
+   "site": {
+    "mean_m": 688.3,
+    "lowest_rock_m": 290.1,
+    "river": 1375.7,
+    "slides": 379.7,
+    "ice": 0.4,
+    "uplift": 2673.8
+   }
+  },
+  {
+   "stage": 2,
+   "island": {
+    "land_km2": 145.0,
+    "mean_land_m": 269.8,
+    "highest_m": 1601.7,
+    "river": 58.48,
+    "slides": 13.69,
+    "ice": 2.68,
+    "uplift": 50.88
+   },
+   "site": {
+    "mean_m": 587.7,
+    "lowest_rock_m": 119.4,
+    "river": 354.9,
+    "slides": 215.8,
+    "ice": 143.3,
+    "uplift": 567.6
+   }
+  },
+  {
+   "stage": 3,
+   "island": {
+    "land_km2": 161.6,
+    "mean_land_m": 247.9,
+    "highest_m": 1660.4,
+    "river": 32.13,
+    "slides": 5.36,
+    "ice": 1.4,
+    "uplift": 25.64
+   },
+   "site": {
+    "mean_m": 472.8,
+    "lowest_rock_m": 127.0,
+    "river": 300.9,
+    "slides": 109.8,
+    "ice": 80.2,
+    "uplift": 296.1
+   }
+  },
+  {
+   "stage": 4,
+   "island": {
+    "land_km2": 169.4,
+    "mean_land_m": 241.4,
+    "highest_m": 1697.8,
+    "river": 3.51,
+    "slides": 0.42,
+    "ice": 0.25,
+    "uplift": 3.16
+   },
+   "site": {
+    "mean_m": 461.7,
+    "lowest_rock_m": 124.6,
+    "river": 40.1,
+    "slides": 4.1,
+    "ice": 12.5,
+    "uplift": 37.3
+   }
+  },
+  {
+   "stage": 5,
+   "island": {
+    "land_km2": 170.8,
+    "mean_land_m": 239.8,
+    "highest_m": 1706.1,
+    "river": 1.11,
+    "slides": 0.2,
+    "ice": 0.13,
+    "uplift": 0.82
+   },
+   "site": {
+    "mean_m": 458.2,
+    "lowest_rock_m": 117.0,
+    "river": 7.9,
+    "slides": 0.7,
+    "ice": 5.6,
+    "uplift": 9.9
+   }
+  },
+  {
+   "stage": 6,
+   "island": {
+    "land_km2": 166.6,
+    "mean_land_m": 246.7,
+    "highest_m": 1676.9,
+    "river": 0.42,
+    "slides": 0.12,
+    "ice": 0.08,
+    "uplift": 0.5
+   },
+   "site": {
+    "mean_m": 457.5,
+    "lowest_rock_m": 115.4,
+    "river": 2.1,
+    "slides": 1.3,
+    "ice": 2.2,
+    "uplift": 5.1
+   }
+  }
+ ]
+}

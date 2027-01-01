@@ -1,5 +1,5 @@
 """Closed basins in the ground of saved states, measured with the model's own routing on its own mesh (ice left out).
-Run:  python basin.py BUILD OUT.json NAME=STATE.npz [NAME=STATE.npz ...]      STATE: a saved stage file
+Run:  python basin.py BUILD OUT.json NAME=STATE.npz [NAME=STATE.npz ...]      STATE: a saved stage file, or STAGE4.npz+end.npz for the end of a run of hole.py
 A basin is a connected patch of ground below its lowest rim, outside the sea. Depth is from rim to lowest ground, length and width are the extents along and across the main axis of the patch.
 Kept: deeper than 20 m and more than 1 million m3, as in Haeberli and others 2016 (over 1 million m3). `hole` is the basin with the greatest depth within 2.5 km of (21.5, 17.3) km.
 """
@@ -11,10 +11,14 @@ from hole import engine
 
 
 def measure(form, path):
-    I = form.Island.load(path, '/tmp'); M, f, N = I.mesh, I.f, I.mesh.N; v, d = form.v, form.d; sea = form.world.sealevel(I.t); oc = np.empty(N, 'u1'); w, ln = np.empty(N), np.empty(N); rec, od = np.empty(N, 'i4'), np.empty(N, 'i4')
+    path, _, end = path.partition('+'); I = form.Island.load(path, '/tmp'); H = None
+    if end:
+        with np.load(end) as z: assert np.array_equal(z['xy'], I.mesh.xy); I.f['bed'], I.f['sed'], H, I.t = z['bed'].copy(), z['sed'].copy(), z['ice'].copy(), -22000.
+    M, f, N = I.mesh, I.f, I.mesh.N; v, d = form.v, form.d; sea = form.world.sealevel(I.t); oc = np.empty(N, 'u1'); w, ln = np.empty(N), np.empty(N); rec, od = np.empty(N, 'i4'), np.empty(N, 'i4')
     form.lib.route(N, v(M.p), v(M.nb), v(M.L), v(f['bed']), v(np.zeros(N)), v(M.rim), d(sea), v(oc), v(w), v(rec), v(ln), v(od)); dep = np.where(oc == 0, w - f['bed'], 0); wet = dep > .01
     a = np.repeat(np.arange(N), np.diff(M.p)); b = np.asarray(M.nb); k = wet[a] & wet[b] & (np.abs(w[a] - w[b]) < 1e-6); lab = connected_components(coo_matrix((np.ones(k.sum(), 'i1'), (a[k], b[k])), (N, N)), directed=False)[1]
-    with np.load(path) as z: H = np.maximum(M.node(z['H']), 0) if 'H' in z and z['H'].size > 1 else np.zeros(N)
+    if H is None:
+      with np.load(path) as z: H = np.maximum(M.node(z['H']), 0) if 'H' in z and z['H'].size > 1 else np.zeros(N)
     A = M.area; i = np.nonzero(wet)[0]; vol = np.bincount(lab[i], dep[i] * A[i], N) / 1e6; o = np.argsort(lab[i], kind='stable'); i = i[o]; cut = np.flatnonzero(np.diff(lab[i])) + 1; out = []
     for q in np.split(i, cut):
         h = dep[q].max()
