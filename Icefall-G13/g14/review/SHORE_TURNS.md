@@ -106,6 +106,11 @@ Registered 18:33 UTC, before these runs. The results of stage 1 above were known
 28. With full steps the land today is at least 5 m higher on average than with the three repairs alone, on both seeds.
 29. Gentle lowland today changes by less than 5 km², on both seeds. Now it is 57 and 26 km².
 
+**Changed 18:54 UTC, before any whole history was started.** The river load goes along, because of the piles. So the main pair is `shore_turns.py … river`, full and half steps. Turns without `river` and the three repairs alone follow with full steps, all with `mouth_piles.py … full`. Guesses 27 to 29 are judged on the runs with `river`.
+
+35. With the three repairs alone, loads thicker than 10 m also get stuck in at least one of stages 4 to 6, on both seeds.
+36. With `river`, none does in any stage, on both seeds.
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
