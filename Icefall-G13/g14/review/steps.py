@@ -1,5 +1,5 @@
 """Does the length of the time step change the island? Form stage 1 (11 to 2.7 million years ago) from nothing with a chosen step and book every process.
-Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N]      STEP in years, 25000 is the standard. Engine files are not changed.
+Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N] [river=N] [rain=1] [sea=YEARS]      STEP in years, 25000 is the standard. Engine files are not changed.
 draw shifts every random seed. coast splits only the wave attack into N parts, each with a fresh wave exposure map, at the sea level of the step (still) or of its own time (moving).
 shared is still, and the river mouths also get the last map, as in coast_split.py. With still and moving they keep the map of the step.
 coast=1:fresh makes a fresh exposure map in every step but does not split the attack. weather splits soil production and creep into N parts that take turns.
@@ -7,6 +7,7 @@ map=K makes the wave map of the split attack K times finer than the 240 m of sta
 lakes=real gives lake mobility only to ground where water stood at routing, as in real_lakes.py. See DRY_SLOPES.md.
 rate=F multiplies the soil production rate of the model by F.
 creep=N divides only the downhill movement of soil within a step into N times as many parts. Soil is still made once, at the start. See SLOPE_BUDGET.md.
+river=N calls river erosion and transport N times with a step N times shorter, on the same flow routes. rain=1 makes the rain map new in every step instead of every fourth. sea=YEARS holds the sea level that a run with that step would use. See EARLY_STEPS.md.
 soil=follow lets soil form while it is being carried off, at the rate at which the same place lost soil since the last step. With no loss, or very short steps, it is the formula of the model.
 coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step.
 Per process, in km3 over the whole domain: rock removed, ground lowered (sum over places that went down in the call) and ground raised. Ends with land area, mean and highest land, and the sea level used.
@@ -21,7 +22,7 @@ MOVERS = 'fluvial13 dump lateral chutes slips creep slides repose coast13 mouths
 
 class Split:
     """Stands between the model and its library and changes only how wave attack and soil production are divided in time."""
-    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None; s.fine = int(o.get('map', 1)); s.rate = float(o.get('rate', 1)); s.cn = int(o.get('creep', 1))
+    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None; s.fine = int(o.get('map', 1)); s.rate = float(o.get('rate', 1)); s.cn = int(o.get('creep', 1)); s.rn = int(o.get('river', 1))
     def __getattr__(s, k): return getattr(s.lib, k)
     def exposure(s, sea):   # the same sums as in form.advance
         from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
@@ -56,6 +57,11 @@ class Split:
         for _ in range(parts): g = h0 * np.log1p(P[i] * h * np.exp(-z / h0) / h0); made += g; z = (z + g) * keep
         plain = h0 * np.log1p(P * dt * np.exp(-s0 / h0) / h0); G = plain.copy(); G[i] = np.maximum(made, plain[i]); P[i] = h0 * np.expm1(G[i] / h0) * np.exp(s0[i] / h0) / dt   # the rate for which creep makes exactly this much
         s.had = np.where(on, s0 + G, 0.); s.span = dt; return P
+    def fluvial13(s, N, *a):
+        if s.rn == 1: return s.lib.fluvial13(N, *a)
+        a = list(a); get = lambda q, n: np.ctypeslib.as_array(ct.cast(q, ct.POINTER(ct.c_double)), (n,)); v, d = s.form.v, s.form.d; load, bk, gl, dt = get(a[19], N), get(a[20], 8), get(a[14], N) / s.rn, a[13].value; L, B, r = np.zeros(N), np.zeros(8), 0.
+        for _ in range(s.rn): l, b = np.zeros(N), np.zeros(8); a[13], a[14], a[19], a[20] = d(dt / s.rn), v(gl), v(l), v(b); r = s.lib.fluvial13(N, *a); L += l; B += b
+        load += L; bk += B; return r
     def route(s, *a): s.ice = np.ctypeslib.as_array(ct.cast(a[5], ct.POINTER(ct.c_double)), (a[0],)).copy(); return s.lib.route(*a)
 
 
@@ -80,7 +86,10 @@ def main(build, seed, out, step, *opt):
         r = go(dt); err.append(abs(r[6])); b, A = I.f['bed'], I.mesh.area; L = b > 0
         if len(err) % max(1, round(500000 / float(step))) == 0: trace.append([float(I.t), round(float(A[L].sum() / 1e6), 2), round(float((b * A)[L].sum() / A[L].sum()), 1), round(float(b.max()), 1)])
         return r
-    I.advance = advance; I.run([(120., -2.7e6, float(step), -1.1e7)]); b, A, f = I.f['bed'], I.mesh.area, I.f; L = b > 0
+    I.advance = advance
+    if 'rain' in o: old = go; go = lambda dt: (setattr(I, 'rainN', None), old(dt))[1]
+    if 'sea' in o: real, g = form.world.sealevel, float(o['sea']); form.world.sealevel = lambda t: real(min(-1.1e7 + g * np.ceil((t + 1.1e7) / g - 1e-6), -2.7e6))
+    I.run([(120., -2.7e6, float(step), -1.1e7)]); b, A, f = I.f['bed'], I.mesh.area, I.f; L = b > 0
     rep = dict(seed=int(seed), step=float(step), options=opt, steps=len(err), nodes=len(b), seconds=round(time.time() - t, 1), worst_mass_error=max(err), land_km2=float(A[L].sum() / 1e6), mean_height=float((b * A)[L].sum() / A[L].sum()), highest=float(b.max()),
         land_above_200m_km2=float(A[b > 200].sum() / 1e6), loose_km3=float((f['sed'] * A).sum() / 1e9), loose_on_land_km3=float((f['sed'] * A)[L].sum() / 1e9), uplift_km3=float((f['cum'] * A).sum() / 1e9), movers={k: dict(zip(('rock_removed', 'lowered', 'raised'), (round(x, 3) for x in v))) for k, v in bk.sum.items()}, trace_year_land_mean_max=trace)
     (out / 'run.json').write_text(json.dumps(rep, indent=1)); I.save('stage1'); (out / 'stage1-hist.npz').unlink(missing_ok=True)

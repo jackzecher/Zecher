@@ -89,3 +89,19 @@ Registered 16:52 UTC, after the first pair was scored. Old stage 1 runs with the
 - **Loose cover keeps getting thinner**, 2.40, 2.02, 1.79 m and 3.61, 2.82, 2.43 m on average. It settles more slowly than height.
 
 Numbers: [all scores](evidence/early_steps/scores.json), [29 measures](evidence/early_steps/twins-281115.json) for [both seeds](evidence/early_steps/twins-321492.json), [lowland by the original rule](evidence/early_steps/lowland.json). Made with `early_steps.py`, `early_table.py`, `twins.py`, `lowland.py`.
+
+## Which process still depends on the step?
+
+Registered 17:07 UTC, before the runs. Stage 1 only, both seeds, three repairs. Change one thing at a time and compare mean height, gentle lowland and loose cover at the end of stage 1 with full steps (three sets of draws) and half steps (two).
+
+| Run | Change |
+|---|---|
+| 25,000 years, waves in 16 parts | wave attack as short as in the half-step run |
+| 25,000 years, rivers in 4 parts | river erosion and transport, on the same routes |
+| 25,000 years, rain map new in every step | it is remade only every fourth step, so every 100,000 years |
+| 12,500 years, sea level of the 25,000 year run | does finer sampling of the sea matter? |
+| 12,500 years, waves in 4 parts | wave attack as long as in the full-step run |
+
+7. Rivers in 4 parts give at least half of the gain in height, on both seeds.
+8. None of the other four changes moves the height by a third of that gain.
+9. Rivers in 4 parts also give at least half of the thinner loose cover.
