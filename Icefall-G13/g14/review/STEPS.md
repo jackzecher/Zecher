@@ -169,3 +169,14 @@ Unchanged model, 281115, stage 1, at 1,562.5 and 781.25 years. Both repairs at 1
 GPT's W1 shows on straight test cliffs that a finer wave map stops a cliff sooner. Here the same on 281115, stage 1, standard step: `coast=8:shared` with a wave map of 120 m (`map=2`) and 60 m (`map=4`) instead of 240 m. Ground stays at 120 m spacing.
 
 18. Each halving of the map spacing lowers the rock removed by waves by at least 5 km³ (75 km³ at 240 m). Land grows.
+
+## Is the soil rate itself right? Registered 14:20 UTC
+
+The rate at which G13 would turn bare rock to soil has a median of 0.66 mm a year over the ground above water (5 to 95%: 0.19 to 1.78; 281115, 4.0 to 2.7 million years ago). In the long steps only 0.026 mm a year is reached on average. With both repairs it is 0.117.
+
+Measured: [Dixon and von Blanckenburg 2012](https://comptes-rendus.academie-sciences.fr/geoscience/articles/10.1016/j.crte.2012.10.012/) collect 288 rates with a median of 70 t per km² and year, which they give as 0.027 mm a year. They put a limit, their 95% value, at 320 to 450 t, or 0.12 to 0.17 mm a year at their density of 2.6. [Larsen and others 2014](https://authors.library.caltech.edu/records/hy09d-1n804) report up to 2.5 mm a year in the western Southern Alps, which they call the most rapidly uplifting mountains on Earth.
+
+So the long steps seem to hide a rate that is about four times too high for ordinary ground. A repair of the step alone would bring that rate out. As a sensitivity test, both repairs with the soil rate times 0.2, which puts its median near 0.14 mm a year, inside the published limit. That number comes from the measurements, not from any island. 281115 and 321492, stage 1, at 25,000 and 6,250 years.
+
+19. Rock turned to soil then lies between 20 and 70 km³ on 281115, and changes by less than 15% between the two steps.
+20. Mean height is above 222 m, the value of the unchanged model.
