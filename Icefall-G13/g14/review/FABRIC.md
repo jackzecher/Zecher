@@ -53,6 +53,20 @@ F1 changes two things at once: the mix of lengths, and the amount of damaged roc
 - If it separates from F1, the mix of lengths matters for that measure.
 - My guess: the heights follow the amount of damage.
 
+**How well the control matches, added at GPT's request before the control runs finished** ([`fabric_paths.py`](fabric_paths.py), [data](evidence/fabric/paths.json)). Input fields only, inside the 11.8 km disc that holds the island. "Damaged" means stored damage above 0.5, on a scale that ends at 1.5.
+
+| Input | Stock | F1 | Control |
+|---|---:|---:|---:|
+| Mean damage in the disc | 0.218 | 0.037 | 0.040 |
+| Damaged area, 30 m grid, % | 18.1 | 2.2 | 3.1 |
+| Damaged area, shared first mesh (120 m), % | 18.2 | 2.1 | 3.1 |
+| Length of damaged fracture axes, km | 1,114 | 209 | 183 |
+| Longest connected damaged path, km | 38.7 | 8.1 | 14.0 |
+| Path that an average damaged cell belongs to, km | 35.9 | 3.7 | 7.6 |
+| Largest connected patch, % of damaged area | 91 | 18 | 22 |
+
+In stock, nearly all damaged rock is one connected network. Both reduced builds break it up. The control matches mean damage but not connection: its paths are about twice as long as F1's, and it has 1.4 times the strongly damaged area. So a difference between control and F1 could come from length, connection or the area of strong damage. **The control cannot separate loss of damage from loss of the connected network, because both reduced builds lose both.**
+
 With four runs on each side, chance separates one measure 2.9% of the time. This is a diagnostic. It is not a proposal to use fewer fractures.
 
 ## Limits
