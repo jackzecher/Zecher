@@ -1,0 +1,1392 @@
+{
+ "seed": 281115,
+ "state_sha256": "67edb4ab1f6096f1ea3e6e88ff60c40cf0087136e9775d78902705217f2e2f6d",
+ "pairing": {
+  "links": 15830,
+  "ordinary": 15245,
+  "max_distance_m": 0.0013748596721742219,
+  "binary_sha256": "3672bbbd1520bff5e96b5aafda9589591ffae32f335b60836ce910cdd85fa8bd",
+  "origin_m": [
+   8560,
+   5280
+  ]
+ },
+ "plan_sha256": "9c7925db6f99423b32fe1920bb50b30db8335ca974f915ee04f9e9b294dd74ba",
+ "code": {
+  "rays.cpp": "d252976ce14e8aa93c10faa7d9ad206a7c00ba1d0edc48ca3052fd90518fe731",
+  "terrain.py": "8ec1d84ab364ead04e6323f40fd9884a6f70e693b286546fc176ec4e398adf32",
+  "banks.py": "c4c191bce0eb216ffa7809a747081ab22df8b11685de9913688088d4beae5955",
+  "study.py": "0a99c4b93cf77890940b06e74b62e166de9a1c8bc3c8d8e2186e131a3f1f9bcd"
+ },
+ "land": 466919,
+ "exposed": 465386,
+ "duplicated_Q_m3yr": 0.0,
+ "percentiles": [
+  10,
+  50,
+  90,
+  99,
+  100
+ ],
+ "banks": {
+  "paired_stations": 45735,
+  "percentiles": [
+   10.0,
+   50.0,
+   90.0,
+   99.0,
+   100.0
+  ],
+  "half_width_m": [
+   0.34318395256996154,
+   0.6076595783233643,
+   2.6093758583068847,
+   6.9508286476135215,
+   7.316180229187012
+  ],
+  "old_datum_minus_bed_m": [
+   -4.859916919031092e-06,
+   6.429281995679048e-09,
+   5.709261205311115e-06,
+   0.0002577201329017498,
+   0.04734692364235116
+  ],
+  "station_move_m": [
+   0.0,
+   0.0,
+   27.987251397152075,
+   120.15011144946997,
+   452.4798739108095
+  ],
+  "stations_inside_new_face": 11558,
+  "original": {
+   "event_half_width": {
+    "edge": {
+     "exposed": 4651,
+     "both_sides": 68,
+     "exposed_without_intervening_crest": 2386,
+     "either_side_unenclosed": 6806,
+     "both_sides_unenclosed": 314,
+     "worst_side_signed_gap_m": [
+      -0.18442666754086756,
+      -0.019340410400452868,
+      0.05124343832439988,
+      0.2005579136402599,
+      0.7337942166458333
+     ]
+    },
+    "planes": {
+     "exposed": 128,
+     "both_sides": 0,
+     "exposed_without_intervening_crest": 68,
+     "either_side_unenclosed": 5964,
+     "both_sides_unenclosed": 4958,
+     "worst_side_signed_gap_m": [
+      -0.18980482483037803,
+      -0.02176262133087903,
+      1.2261816323189105e-06,
+      0.003185369294513121,
+      1.2126274734379052
+     ]
+    },
+    "lost": 4554,
+    "new": 31,
+    "open_lost": 2332,
+    "open_new": 14
+   },
+   "1m": {
+    "edge": {
+     "exposed": 6594,
+     "both_sides": 129,
+     "exposed_without_intervening_crest": 3371,
+     "either_side_unenclosed": 6815,
+     "both_sides_unenclosed": 283,
+     "worst_side_signed_gap_m": [
+      -0.12936445602122007,
+      -0.02842792469533606,
+      0.08689377811208485,
+      0.3317188092932815,
+      0.9083272415787178
+     ]
+    },
+    "planes": {
+     "exposed": 143,
+     "both_sides": 0,
+     "exposed_without_intervening_crest": 65,
+     "either_side_unenclosed": 5967,
+     "both_sides_unenclosed": 4550,
+     "worst_side_signed_gap_m": [
+      -0.13577064830836888,
+      -0.03149546021558436,
+      1.3867321115412775e-06,
+      0.011116870243734946,
+      1.9074329153950131
+     ]
+    },
+    "lost": 6493,
+    "new": 42,
+    "open_lost": 3324,
+    "open_new": 18
+   },
+   "5m": {
+    "edge": {
+     "exposed": 11162,
+     "both_sides": 351,
+     "exposed_without_intervening_crest": 5590,
+     "either_side_unenclosed": 6723,
+     "both_sides_unenclosed": 244,
+     "worst_side_signed_gap_m": [
+      -0.6482129043683245,
+      -0.14307701289197894,
+      0.43448123371163544,
+      1.658649784593956,
+      4.541551983985869
+     ]
+    },
+    "planes": {
+     "exposed": 1507,
+     "both_sides": 20,
+     "exposed_without_intervening_crest": 737,
+     "either_side_unenclosed": 5498,
+     "both_sides_unenclosed": 1662,
+     "worst_side_signed_gap_m": [
+      -0.6828091999041191,
+      -0.160585661254121,
+      3.1908682558423602e-06,
+      0.28445950702426304,
+      9.537163642395655
+     ]
+    },
+    "lost": 9795,
+    "new": 140,
+    "open_lost": 4924,
+    "open_new": 71
+   },
+   "20m": {
+    "edge": {
+     "exposed": 12357,
+     "both_sides": 219,
+     "exposed_without_intervening_crest": 5251,
+     "either_side_unenclosed": 5399,
+     "both_sides_unenclosed": 72,
+     "worst_side_signed_gap_m": [
+      -2.6389881068119414,
+      -0.6076704701698645,
+      1.7271047538369708,
+      6.536538447664552,
+      19.374669831825145
+     ]
+    },
+    "planes": {
+     "exposed": 6737,
+     "both_sides": 228,
+     "exposed_without_intervening_crest": 2077,
+     "either_side_unenclosed": 2306,
+     "both_sides_unenclosed": 81,
+     "worst_side_signed_gap_m": [
+      -2.8968512249809297,
+      -0.7634125152243643,
+      0.29952982238401654,
+      3.114664520517728,
+      38.46046152260611
+     ]
+    },
+    "lost": 6212,
+    "new": 592,
+    "open_lost": 3429,
+    "open_new": 255
+   }
+  },
+  "cases": {
+   "largest_original": [
+    {
+     "donor": 432596,
+     "station": 0.75,
+     "Q_m3s": 0.3757290004203332,
+     "radius": 2.23752224445343,
+     "original_gap_m": 0.7337942166458333,
+     "plane_gap_m": -0.0619422665553202,
+     "original_xyz": [
+      12714.657685996648,
+      12199.325051963591,
+      270.982839503762
+     ],
+     "new_xyz": [
+      12720.77294934327,
+      12189.306760576175,
+      265.12113775583384
+     ],
+     "new_side_rise_m": [
+      2.155882271079463,
+      0.06193662509798514
+     ],
+     "new_max_rise_m": [
+      2.155882271079463,
+      0.06193662509798514
+     ]
+    },
+    {
+     "donor": 432596,
+     "station": 0.5,
+     "Q_m3s": 0.3757290004203332,
+     "radius": 2.236619234085083,
+     "original_gap_m": 0.7334990683405636,
+     "plane_gap_m": -4.645720196094771e-06,
+     "original_xyz": [
+      12709.47691636131,
+      12197.42734800396,
+      275.99680030001804
+     ],
+     "new_xyz": [
+      12716.282754040094,
+      12193.714080421643,
+      269.4387833220914
+     ],
+     "new_side_rise_m": [
+      -9.663381206337363e-13,
+      9.663381206337363e-13
+     ],
+     "new_max_rise_m": [
+      0.0,
+      9.663381206337363e-13
+     ]
+    },
+    {
+     "donor": 432596,
+     "station": 0.25,
+     "Q_m3s": 0.3757290004203332,
+     "radius": 2.2357163429260254,
+     "original_gap_m": 0.7332039591283888,
+     "plane_gap_m": -3.6499879456641793e-06,
+     "original_xyz": [
+      12704.296146725967,
+      12195.529644044327,
+      281.01076109627803
+     ],
+     "new_xyz": [
+      12707.69906556536,
+      12193.67301025317,
+      277.73175260731205
+     ],
+     "new_side_rise_m": [
+      1.0231815394945443e-12,
+      -1.0231815394945443e-12
+     ],
+     "new_max_rise_m": [
+      1.0231815394945443e-12,
+      0.0
+     ]
+    }
+   ],
+   "highest_Q": [
+    {
+     "donor": 523179,
+     "station": 0.75,
+     "Q_m3s": 4.052884328868281,
+     "radius": 7.015683650970459,
+     "original_gap_m": 0.05515401931955477,
+     "plane_gap_m": 0.05515401931955477,
+     "original_xyz": [
+      20580.493053408987,
+      13965.373781941533,
+      0.6697910841776464
+     ],
+     "new_xyz": [
+      20580.493053408987,
+      13965.373781941533,
+      0.6697910841776464
+     ],
+     "new_side_rise_m": [
+      1.5235679820132144,
+      -0.019746726126366854
+     ],
+     "new_max_rise_m": [
+      1.5235679820132144,
+      0.0
+     ]
+    },
+    {
+     "donor": 499239,
+     "station": 0.25,
+     "Q_m3s": 3.996042428242251,
+     "radius": 6.972816705703735,
+     "original_gap_m": 0.19591101076170503,
+     "plane_gap_m": 0.19591101076170503,
+     "original_xyz": [
+      19346.424648210366,
+      13595.831061521683,
+      36.22025309014856
+     ],
+     "new_xyz": [
+      19346.424648210366,
+      13595.831061521683,
+      36.22025309014856
+     ],
+     "new_side_rise_m": [
+      -0.19591111018760898,
+      0.017799258728267375
+     ],
+     "new_max_rise_m": [
+      7.105427357601002e-15,
+      0.017799258728267375
+     ]
+    },
+    {
+     "donor": 499239,
+     "station": 0.5,
+     "Q_m3s": 3.996042428242251,
+     "radius": 6.972877502441406,
+     "original_gap_m": 0.19591091766321966,
+     "plane_gap_m": 0.19591091766321966,
+     "original_xyz": [
+      19350.627956560726,
+      13596.974879459438,
+      36.16998862554793
+     ],
+     "new_xyz": [
+      19350.627956560726,
+      13596.974879459438,
+      36.16998862554793
+     ],
+     "new_side_rise_m": [
+      -0.19591281835763397,
+      0.017799413921892437
+     ],
+     "new_max_rise_m": [
+      0.0,
+      0.017799413921892437
+     ]
+    }
+   ],
+   "largest_new": [
+    {
+     "donor": 448853,
+     "station": 0.75,
+     "Q_m3s": 0.056742137012645404,
+     "radius": 0.873122364282608,
+     "original_gap_m": 0.0014404887158434576,
+     "plane_gap_m": 0.6774469904536318,
+     "original_xyz": [
+      13074.474615165433,
+      12586.571167673701,
+      371.78561105540416
+     ],
+     "new_xyz": [
+      13049.710557315058,
+      12561.19514500531,
+      355.28628455456993
+     ],
+     "new_side_rise_m": [
+      0.32159772515808527,
+      -0.6774440321859174
+     ],
+     "new_max_rise_m": [
+      0.32159772515808527,
+      0.0
+     ]
+    },
+    {
+     "donor": 448835,
+     "station": 0.75,
+     "Q_m3s": 0.06998255659500367,
+     "radius": 0.9690786302089691,
+     "original_gap_m": 0.039796775483239344,
+     "plane_gap_m": 0.4744618418971527,
+     "original_xyz": [
+      13025.278436654735,
+      12511.223644783233,
+      332.27077507000706
+     ],
+     "new_xyz": [
+      13015.253183757599,
+      12500.626116722196,
+      326.51702020651095
+     ],
+     "new_side_rise_m": [
+      -0.4744696999901521,
+      0.3203649616530697
+     ],
+     "new_max_rise_m": [
+      0.0,
+      0.3203649616530697
+     ]
+    },
+    {
+     "donor": 448760,
+     "station": 0.5,
+     "Q_m3s": 0.5142040551745615,
+     "radius": 2.6179585456848145,
+     "original_gap_m": 0.026269277434892047,
+     "plane_gap_m": 0.4535791985772448,
+     "original_xyz": [
+      12886.636402536697,
+      12519.076789728439,
+      299.31118251814763
+     ],
+     "new_xyz": [
+      12887.536761224976,
+      12506.062475762486,
+      297.24226144773854
+     ],
+     "new_side_rise_m": [
+      0.0,
+      -0.4535739725842518
+     ],
+     "new_max_rise_m": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "largest_remaining": [
+    {
+     "donor": 422092,
+     "station": 0.75,
+     "Q_m3s": 0.030191864254043986,
+     "radius": 0.6357378959655762,
+     "original_gap_m": 0.06489873487901576,
+     "plane_gap_m": 1.2126274734379052,
+     "original_xyz": [
+      7531.216939271089,
+      12008.344385552857,
+      40.47571921825492
+     ],
+     "new_xyz": [
+      7528.249884947114,
+      12018.562008856083,
+      38.68489608953042
+     ],
+     "new_side_rise_m": [
+      0.19160690955570914,
+      -1.2126272397885316
+     ],
+     "new_max_rise_m": [
+      0.19160690955570914,
+      0.0
+     ]
+    },
+    {
+     "donor": 448846,
+     "station": 0.75,
+     "Q_m3s": 0.05685877779957793,
+     "radius": 0.874932199716568,
+     "original_gap_m": 0.09931848825857514,
+     "plane_gap_m": 0.7340466511139425,
+     "original_xyz": [
+      13056.332590640588,
+      12561.85943465248,
+      356.8135965845074
+     ],
+     "new_xyz": [
+      13062.719593540885,
+      12549.197117487573,
+      354.94433081111174
+     ],
+     "new_side_rise_m": [
+      -0.734044602808865,
+      0.3591902301065488
+     ],
+     "new_max_rise_m": [
+      0.0,
+      0.3591902301065488
+     ]
+    },
+    {
+     "donor": 448846,
+     "station": 0.5,
+     "Q_m3s": 0.05685877779957793,
+     "radius": 0.8745118379592896,
+     "original_gap_m": 0.09926626336806521,
+     "plane_gap_m": 0.7336894706559178,
+     "original_xyz": [
+      13059.219362867381,
+      12563.488004913372,
+      358.1274743837647
+     ],
+     "new_xyz": [
+      13057.607514462172,
+      12555.279364030634,
+      355.250483074269
+     ],
+     "new_side_rise_m": [
+      -0.7336919305924994,
+      0.3590176569209689
+     ],
+     "new_max_rise_m": [
+      0.0,
+      0.3590176569209689
+     ]
+    }
+   ],
+   "largest_increase": [
+    {
+     "donor": 422092,
+     "station": 0.75,
+     "Q_m3s": 0.030191864254043986,
+     "radius": 0.6357378959655762,
+     "original_gap_m": 0.06489873487901576,
+     "plane_gap_m": 1.2126274734379052,
+     "original_xyz": [
+      7531.216939271089,
+      12008.344385552857,
+      40.47571921825492
+     ],
+     "new_xyz": [
+      7528.249884947114,
+      12018.562008856083,
+      38.68489608953042
+     ],
+     "new_side_rise_m": [
+      0.19160690955570914,
+      -1.2126272397885316
+     ],
+     "new_max_rise_m": [
+      0.19160690955570914,
+      0.0
+     ]
+    },
+    {
+     "donor": 448853,
+     "station": 0.75,
+     "Q_m3s": 0.056742137012645404,
+     "radius": 0.873122364282608,
+     "original_gap_m": 0.0014404887158434576,
+     "plane_gap_m": 0.6774469904536318,
+     "original_xyz": [
+      13074.474615165433,
+      12586.571167673701,
+      371.78561105540416
+     ],
+     "new_xyz": [
+      13049.710557315058,
+      12561.19514500531,
+      355.28628455456993
+     ],
+     "new_side_rise_m": [
+      0.32159772515808527,
+      -0.6774440321859174
+     ],
+     "new_max_rise_m": [
+      0.32159772515808527,
+      0.0
+     ]
+    },
+    {
+     "donor": 448846,
+     "station": 0.75,
+     "Q_m3s": 0.05685877779957793,
+     "radius": 0.874932199716568,
+     "original_gap_m": 0.09931848825857514,
+     "plane_gap_m": 0.7340466511139425,
+     "original_xyz": [
+      13056.332590640588,
+      12561.85943465248,
+      356.8135965845074
+     ],
+     "new_xyz": [
+      13062.719593540885,
+      12549.197117487573,
+      354.94433081111174
+     ],
+     "new_side_rise_m": [
+      -0.734044602808865,
+      0.3591902301065488
+     ],
+     "new_max_rise_m": [
+      0.0,
+      0.3591902301065488
+     ]
+    }
+   ]
+  },
+  "raised10cm": {
+   "event_half_width": {
+    "edge": {
+     "exposed": 31472,
+     "both_sides": 13141,
+     "exposed_without_intervening_crest": 31472,
+     "either_side_unenclosed": 37190,
+     "both_sides_unenclosed": 23076,
+     "worst_side_signed_gap_m": [
+      -0.08443515844023179,
+      0.08061831909958528,
+      0.15113279221746437,
+      0.3005654051081796,
+      0.8337998581031911
+     ]
+    },
+    "planes": {
+     "exposed": 30836,
+     "both_sides": 20202,
+     "exposed_without_intervening_crest": 30836,
+     "either_side_unenclosed": 36836,
+     "both_sides_unenclosed": 28113,
+     "worst_side_signed_gap_m": [
+      -0.08980543441186768,
+      0.07820417065323682,
+      0.10000000000025011,
+      0.10053811824411693,
+      1.312627239788533
+     ]
+    },
+    "lost": 636,
+    "new": 0,
+    "open_lost": 636,
+    "open_new": 0
+   },
+   "1m": {
+    "edge": {
+     "exposed": 29877,
+     "both_sides": 7014,
+     "exposed_without_intervening_crest": 29877,
+     "either_side_unenclosed": 39045,
+     "both_sides_unenclosed": 19107,
+     "worst_side_signed_gap_m": [
+      -0.029598513736889487,
+      0.07141065616815467,
+      0.18688263558965446,
+      0.4317327438245252,
+      1.008306185601782
+     ]
+    },
+    "planes": {
+     "exposed": 29042,
+     "both_sides": 15208,
+     "exposed_without_intervening_crest": 29042,
+     "either_side_unenclosed": 38602,
+     "both_sides_unenclosed": 26022,
+     "worst_side_signed_gap_m": [
+      -0.035845526455261734,
+      0.06836638613157575,
+      0.10000000000025011,
+      0.10719185831763803,
+      2.007432681745641
+     ]
+    },
+    "lost": 835,
+    "new": 0,
+    "open_lost": 835,
+    "open_new": 0
+   },
+   "5m": {
+    "edge": {
+     "exposed": 16604,
+     "both_sides": 976,
+     "exposed_without_intervening_crest": 16581,
+     "either_side_unenclosed": 19863,
+     "both_sides_unenclosed": 1752,
+     "worst_side_signed_gap_m": [
+      -0.5482963893761621,
+      -0.0431293687967127,
+      0.5344715405882243,
+      1.7586637191251997,
+      4.641530928012344
+     ]
+    },
+    "planes": {
+     "exposed": 14773,
+     "both_sides": 4815,
+     "exposed_without_intervening_crest": 14749,
+     "either_side_unenclosed": 18320,
+     "both_sides_unenclosed": 6052,
+     "worst_side_signed_gap_m": [
+      -0.5828040398975531,
+      -0.06070260906739122,
+      0.10000000000025011,
+      0.3830063477044747,
+      9.637163408746282
+     ]
+    },
+    "lost": 1855,
+    "new": 24,
+    "open_lost": 1857,
+    "open_new": 25
+   },
+   "20m": {
+    "edge": {
+     "exposed": 13622,
+     "both_sides": 295,
+     "exposed_without_intervening_crest": 12078,
+     "either_side_unenclosed": 12534,
+     "both_sides_unenclosed": 338,
+     "worst_side_signed_gap_m": [
+      -2.538988994609458,
+      -0.508041333560552,
+      1.827106958907904,
+      6.636537534852236,
+      19.47467388612438
+     ]
+    },
+    "planes": {
+     "exposed": 8664,
+     "both_sides": 424,
+     "exposed_without_intervening_crest": 6658,
+     "either_side_unenclosed": 7298,
+     "both_sides_unenclosed": 483,
+     "worst_side_signed_gap_m": [
+      -2.796839269359159,
+      -0.6635034027977866,
+      0.3995359819588564,
+      3.214643023093405,
+      38.56046128895674
+     ]
+    },
+    "lost": 5577,
+    "new": 619,
+    "open_lost": 5993,
+    "open_new": 573
+   }
+  },
+  "decomposition": {
+   "predicted": 4651,
+   "observed_and_predicted": 4651,
+   "observed_same_side": 4651,
+   "without_further_crossing": 4649,
+   "false_positive": 0,
+   "false_negative": 0,
+   "stations_on_two_initial_faces": 45392,
+   "disagreement_there": 0,
+   "max_side_error_on_initial_face_m": 1.4920509272542404e-11,
+   "by_downward_sides": {
+    "0": {
+     "stations": 32364,
+     "exposed": 0
+    },
+    "1": {
+     "stations": 12876,
+     "exposed": 4444
+    },
+    "2": {
+     "stations": 495,
+     "exposed": 207
+    }
+   },
+   "exposed_by_fraction": {
+    "0.25": 1528,
+    "0.5": 1553,
+    "0.75": 1570
+   },
+   "exposed_by_discharge": {
+    "0.008": {
+     "stations": 45735,
+     "exposed": 4651
+    },
+    "0.03": {
+     "stations": 22002,
+     "exposed": 1805
+    },
+    "0.15": {
+     "stations": 10404,
+     "exposed": 560
+    },
+    "0.5": {
+     "stations": 4806,
+     "exposed": 154
+    },
+    "1": {
+     "stations": 2310,
+     "exposed": 34
+    }
+   }
+  }
+ },
+ "sample": {
+  "eligible": 14820,
+  "length_km": 302.7198928379894,
+  "sites": [
+   {
+    "label": "draw1",
+    "donor": 636936,
+    "receiver": 636945,
+    "q": 0.027201700012652714,
+    "grade": 0.09736210871755056,
+    "cross_grade": -0.06420127658257099,
+    "xyz": [
+     19955.552566679344,
+     16424.411050308227,
+     22.806871319125666
+    ]
+   },
+   {
+    "label": "draw2",
+    "donor": 589002,
+    "receiver": 589007,
+    "q": 0.013733451620607547,
+    "grade": 0.49874318525574846,
+    "cross_grade": -0.25833047362729333,
+    "xyz": [
+     12970.351561018204,
+     15376.66815524939,
+     780.3770274134257
+    ]
+   },
+   {
+    "label": "draw3",
+    "donor": 266830,
+    "receiver": 266818,
+    "q": 0.014958222693239175,
+    "grade": 0.06150405210402543,
+    "cross_grade": -0.02026000045912,
+    "xyz": [
+     15467.11321026937,
+     8980.420778024087,
+     63.76145057982222
+    ]
+   },
+   {
+    "label": "draw4",
+    "donor": 174624,
+    "receiver": 174625,
+    "q": 0.016631587044863387,
+    "grade": 0.2067675438200115,
+    "cross_grade": -0.1622817460301867,
+    "xyz": [
+     16782.15705378316,
+     7275.174400170505,
+     153.45160697234772
+    ]
+   },
+   {
+    "label": "peakQ",
+    "donor": 86881,
+    "receiver": 86892,
+    "q": 4.403904695919571,
+    "grade": 3.583061717392472e-05,
+    "cross_grade": -0.07867335534707184,
+    "xyz": [
+     11761.153061777408,
+     5415.321781767008,
+     0.40855574483387397
+    ]
+   },
+   {
+    "label": "peakCross",
+    "donor": 502822,
+    "receiver": 502832,
+    "q": 0.009944885963900713,
+    "grade": 1.5027555701927264,
+    "cross_grade": 0.9083061856021655,
+    "xyz": [
+     10386.313626923955,
+     13760.065385458562,
+     641.7804246723821
+    ]
+   },
+   {
+    "label": "peakProduct",
+    "donor": 432596,
+    "receiver": 432607,
+    "q": 0.3757290004203332,
+    "grade": 0.9087549904672824,
+    "cross_grade": 0.327951983459581,
+    "xyz": [
+     12699.115377090628,
+     12193.631940084691,
+     286.0247218925327
+    ]
+   },
+   {
+    "label": "lowSlope",
+    "donor": 86881,
+    "receiver": 86892,
+    "q": 4.403904695919571,
+    "grade": 3.583061717392472e-05,
+    "cross_grade": -0.07867335534707184,
+    "xyz": [
+     11761.153061777408,
+     5415.321781767008,
+     0.40855574483387397
+    ]
+   }
+  ]
+ },
+ "routes": {
+  "edge": {
+   "water": {
+    "in_m3yr": 527929500.59192896,
+    "out_m3yr": 527929500.5919291,
+    "residual_m3yr": -1.1920928955078125e-07,
+    "cell": {
+     "active": 469550,
+     "worst_ratio": 4.2092212636479766e-16,
+     "max_m3yr": 2.9802322387695312e-08,
+     "over_point_one_percent": 0
+    },
+    "basin": {
+     "active": 2631,
+     "worst_ratio": 7.666520650288436e-15,
+     "max_m3yr": 4.470348358154297e-07,
+     "over_point_one_percent": 0
+    },
+    "gross_crossing_m3yr": 0.0,
+    "net_reassigned_m3yr": 0.0,
+    "from_other_mouth_m3yr": 0.0,
+    "foreign_source_share": 0.0,
+    "net_share": 0.0,
+    "source_share_split_over_mouths": 0.0,
+    "active_outlets": 2631,
+    "lost": 0,
+    "gained": 0,
+    "changed_over_1ppm": 0,
+    "largest_changes": []
+   },
+   "wash_load": {
+    "in_m3yr": 27706.53915902757,
+    "out_m3yr": 27706.539159027576,
+    "residual_m3yr": -7.275957614183426e-12,
+    "cell": {
+     "active": 453221,
+     "worst_ratio": 3.868785826143517e-16,
+     "max_m3yr": 9.094947017729282e-13,
+     "over_point_one_percent": 0
+    },
+    "basin": {
+     "active": 2609,
+     "worst_ratio": 1.6625991525222483e-14,
+     "max_m3yr": 1.2641976354643703e-10,
+     "over_point_one_percent": 0
+    },
+    "gross_crossing_m3yr": 0.0,
+    "net_reassigned_m3yr": 0.0,
+    "from_other_mouth_m3yr": 0.0,
+    "foreign_source_share": 0.0,
+    "net_share": 0.0,
+    "source_share_split_over_mouths": 0.0,
+    "active_outlets": 2609,
+    "lost": 0,
+    "gained": 0,
+    "changed_over_1ppm": 0,
+    "largest_changes": []
+   },
+   "max_mouths_per_source": 1,
+   "split_sources": 0,
+   "wholly_reassigned": 0,
+   "mapped": {
+    "donors": 15830,
+    "prior_donors": 15830,
+    "dropped": 0,
+    "added": 0,
+    "old_Q_changes_over_10_percent": 0,
+    "max_old_Q_change_m3s": 0.0,
+    "ratio_to_prior": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "ordinary_support": {
+    "donors": 15245,
+    "discharge_length_m4s": 67246.64713819712,
+    "fraction_on_faces": 0.0,
+    "1m": {
+     "weighted_exposure": 0.0247341894781765,
+     "weighted_unenclosed_at_10cm": 0.7917134190923735
+    },
+    "5m": {
+     "weighted_exposure": 0.05877807290006491,
+     "weighted_unenclosed_at_10cm": 0.21226170624965685
+    },
+    "20m": {
+     "weighted_exposure": 0.06661084326425575,
+     "weighted_unenclosed_at_10cm": 0.07485935199309318
+    }
+   }
+  },
+  "planes": {
+   "water": {
+    "in_m3yr": 527929500.59192896,
+    "out_m3yr": 527929500.5919292,
+    "residual_m3yr": -2.384185791015625e-07,
+    "cell": {
+     "active": 469550,
+     "worst_ratio": 1.0359606027327598e-15,
+     "max_m3yr": 4.470348358154297e-08,
+     "over_point_one_percent": 0
+    },
+    "basin": {
+     "active": 2631,
+     "worst_ratio": 7.333448484719019e-15,
+     "max_m3yr": 5.066394805908203e-07,
+     "over_point_one_percent": 0
+    },
+    "gross_crossing_m3yr": 15216445.493715,
+    "net_reassigned_m3yr": 9913167.970584264,
+    "from_other_mouth_m3yr": 13973830.341099286,
+    "foreign_source_share": 0.026469121966913096,
+    "net_share": 0.018777446533049108,
+    "source_share_split_over_mouths": 0.0,
+    "active_outlets": 2631,
+    "lost": 0,
+    "gained": 0,
+    "changed_over_1ppm": 2011,
+    "largest_changes": [
+     {
+      "outlet": 183555,
+      "xy": [
+       18759.835969497286,
+       7501.39075425239
+      ],
+      "old": 969.0119432955308,
+      "new": 1792459.1568081158
+     },
+     {
+      "outlet": 183561,
+      "xy": [
+       18765.958017475044,
+       7519.765861993465
+      ],
+      "old": 1787195.811827175,
+      "new": 3041.8205543928825
+     },
+     {
+      "outlet": 470333,
+      "xy": [
+       7950.90706842755,
+       13102.715465642763
+      ],
+      "old": 6166.637760530084,
+      "new": 478590.3669490012
+     },
+     {
+      "outlet": 763617,
+      "xy": [
+       16763.69828400503,
+       19444.49863950097
+      ],
+      "old": 2533.2752835598053,
+      "new": 452417.07843309036
+     },
+     {
+      "outlet": 763597,
+      "xy": [
+       16717.765178482026,
+       19469.802795992706
+      ],
+      "old": 448340.50030382606,
+      "new": 12991.109810894719
+     }
+    ]
+   },
+   "wash_load": {
+    "in_m3yr": 27706.53915902757,
+    "out_m3yr": 27706.539159027576,
+    "residual_m3yr": -7.275957614183426e-12,
+    "cell": {
+     "active": 429852,
+     "worst_ratio": 1.2582544394101281e-15,
+     "max_m3yr": 3.637978807091713e-12,
+     "over_point_one_percent": 0
+    },
+    "basin": {
+     "active": 2621,
+     "worst_ratio": 1.660571034681119e-14,
+     "max_m3yr": 1.2641976354643703e-10,
+     "over_point_one_percent": 0
+    },
+    "gross_crossing_m3yr": 875.9928273038704,
+    "net_reassigned_m3yr": 586.2062700670683,
+    "from_other_mouth_m3yr": 826.5478673190389,
+    "foreign_source_share": 0.029832230672148977,
+    "net_share": 0.02115768651950404,
+    "source_share_split_over_mouths": 0.0,
+    "active_outlets": 2610,
+    "lost": 11,
+    "gained": 12,
+    "changed_over_1ppm": 2009,
+    "largest_changes": [
+     {
+      "outlet": 183561,
+      "xy": [
+       18765.958017475044,
+       7519.765861993465
+      ],
+      "old": 91.95233032640402,
+      "new": 0.045252397154850174
+     },
+     {
+      "outlet": 183555,
+      "xy": [
+       18759.835969497286,
+       7501.39075425239
+      ],
+      "old": 0.009229538611534353,
+      "new": 91.85759348707273
+     },
+     {
+      "outlet": 763617,
+      "xy": [
+       16763.69828400503,
+       19444.49863950097
+      ],
+      "old": 0.22194625583553015,
+      "new": 31.50743041308082
+     },
+     {
+      "outlet": 763597,
+      "xy": [
+       16717.765178482026,
+       19469.802795992706
+      ],
+      "old": 31.045811423449436,
+      "new": 1.0662251603795614
+     },
+     {
+      "outlet": 99996,
+      "xy": [
+       12562.20626918734,
+       5675.930131551775
+      ],
+      "old": 24.86674243450053,
+      "new": 0.07380165924397307
+     }
+    ]
+   },
+   "max_mouths_per_source": 1,
+   "split_sources": 0,
+   "wholly_reassigned": 21200,
+   "mapped": {
+    "donors": 10699,
+    "prior_donors": 15830,
+    "dropped": 5415,
+    "added": 284,
+    "old_Q_changes_over_10_percent": 6409,
+    "max_old_Q_change_m3s": 3.0402335177932716,
+    "ratio_to_prior": [
+     0.002243633144472376,
+     0.9775479734287811,
+     1.0132102798711975,
+     1.2699013404862438,
+     34.65857134020405
+    ]
+   },
+   "ordinary_support": {
+    "donors": 10149,
+    "discharge_length_m4s": 66313.26426214512,
+    "fraction_on_faces": 0.10111541425932363,
+    "1m": {
+     "weighted_exposure": 0.0018669448948501004,
+     "weighted_unenclosed_at_10cm": 0.7954820533465327
+    },
+    "5m": {
+     "weighted_exposure": 0.012533933511147578,
+     "weighted_unenclosed_at_10cm": 0.21970943234710863
+    },
+    "20m": {
+     "weighted_exposure": 0.04406422568614038,
+     "weighted_unenclosed_at_10cm": 0.0544041464913119
+    }
+   }
+  },
+  "split": {
+   "water": {
+    "in_m3yr": 527929500.59192896,
+    "out_m3yr": 527929500.59192914,
+    "residual_m3yr": -1.7881393432617188e-07,
+    "cell": {
+     "active": 469550,
+     "worst_ratio": 4.3358698509824154e-16,
+     "max_m3yr": 2.9802322387695312e-08,
+     "over_point_one_percent": 0
+    },
+    "basin": {
+     "active": 2631,
+     "worst_ratio": 7.890124189652436e-15,
+     "max_m3yr": 4.172325134277344e-07,
+     "over_point_one_percent": 0
+    },
+    "gross_crossing_m3yr": 52876865.24211441,
+    "net_reassigned_m3yr": 21394891.496769495,
+    "from_other_mouth_m3yr": 29549906.030864894,
+    "foreign_source_share": 0.05597320475126458,
+    "net_share": 0.040526038936602254,
+    "source_share_split_over_mouths": 0.22451989503101308,
+    "active_outlets": 2631,
+    "lost": 0,
+    "gained": 0,
+    "changed_over_1ppm": 2177,
+    "largest_changes": [
+     {
+      "outlet": 517476,
+      "xy": [
+       8472.691378569081,
+       13981.999939848756
+      ],
+      "old": 18822853.592484888,
+      "new": 14182986.90804301
+     },
+     {
+      "outlet": 517468,
+      "xy": [
+       8451.85921425544,
+       13949.073598003135
+      ],
+      "old": 6411.978843319003,
+      "new": 4582870.093663232
+     },
+     {
+      "outlet": 397864,
+      "xy": [
+       7194.166794761217,
+       11589.481674545314
+      ],
+      "old": 4416271.723131811,
+      "new": 2118622.1760651544
+     },
+     {
+      "outlet": 397860,
+      "xy": [
+       7179.8682954427895,
+       11567.221659819828
+      ],
+      "old": 6140.505108916511,
+      "new": 2239607.1586076794
+     },
+     {
+      "outlet": 806396,
+      "xy": [
+       14474.107254228886,
+       20652.500985135863
+      ],
+      "old": 6221259.676144005,
+      "new": 4174695.76336878
+     }
+    ]
+   },
+   "wash_load": {
+    "in_m3yr": 27706.53915902757,
+    "out_m3yr": 27706.53915902756,
+    "residual_m3yr": 7.275957614183426e-12,
+    "cell": {
+     "active": 468491,
+     "worst_ratio": 4.3842568570298383e-16,
+     "max_m3yr": 1.8189894035458565e-12,
+     "over_point_one_percent": 0
+    },
+    "basin": {
+     "active": 2626,
+     "worst_ratio": 1.7989545067819726e-14,
+     "max_m3yr": 1.3733369996771216e-10,
+     "over_point_one_percent": 0
+    },
+    "gross_crossing_m3yr": 2682.0303620708955,
+    "net_reassigned_m3yr": 999.3242598433878,
+    "from_other_mouth_m3yr": 1481.1094006684634,
+    "foreign_source_share": 0.053457033813112544,
+    "net_share": 0.036068173441206566,
+    "source_share_split_over_mouths": 0.2064545703566222,
+    "active_outlets": 2626,
+    "lost": 0,
+    "gained": 17,
+    "changed_over_1ppm": 2176,
+    "largest_changes": [
+     {
+      "outlet": 517476,
+      "xy": [
+       8472.691378569081,
+       13981.999939848756
+      ],
+      "old": 549.3327072019016,
+      "new": 413.81586877068787
+     },
+     {
+      "outlet": 517468,
+      "xy": [
+       8451.85921425544,
+       13949.073598003135
+      ],
+      "old": 0.6169986412786139,
+      "new": 134.4840600551904
+     },
+     {
+      "outlet": 806396,
+      "xy": [
+       14474.107254228886,
+       20652.500985135863
+      ],
+      "old": 302.1147418299959,
+      "new": 202.48232305630484
+     },
+     {
+      "outlet": 806407,
+      "xy": [
+       14493.612261336577,
+       20649.999474045446
+      ],
+      "old": 0.13725895077787975,
+      "new": 98.73854235278905
+     },
+     {
+      "outlet": 178727,
+      "xy": [
+       8321.767614309789,
+       7504.985255459222
+      ],
+      "old": 2.602769031289593,
+      "new": 96.71189826819135
+     }
+    ]
+   },
+   "max_mouths_per_source": 102,
+   "split_sources": 137958,
+   "wholly_reassigned": 28,
+   "mapped": {
+    "donors": 15934,
+    "prior_donors": 15830,
+    "dropped": 2341,
+    "added": 2445,
+    "old_Q_changes_over_10_percent": 6435,
+    "max_old_Q_change_m3s": 0.9213730027113242,
+    "ratio_to_prior": [
+     0.5001117104923066,
+     0.9777456000667433,
+     1.0282216647624205,
+     1.8406644873574824,
+     36.7424681241541
+    ]
+   }
+  }
+ },
+ "gravity_paths": {
+  "next_vertex_changes": 396584,
+  "changed_original_ordinary": 4210,
+  "total_ordinary": 15245,
+  "split_into_two": 403338,
+  "maximum_legs": 158,
+  "longest_path_m": 1403.3146725744932,
+  "ordinary_length_m": [
+   17.050255252992134,
+   22.22874614770467,
+   78.06480348385352,
+   237.1042233426384,
+   623.4224902671457
+  ],
+  "by_type": {
+   "boundary_or_storage": {
+    "all_land": 7582,
+    "original_ordinary": 159
+   },
+   "edge": {
+    "all_land": 55007,
+    "original_ordinary": 10674
+   },
+   "convergent": {
+    "all_land": 376967,
+    "original_ordinary": 4273
+   },
+   "exposed_limit": {
+    "all_land": 27363,
+    "original_ordinary": 139
+   },
+   "vertex_hit": {
+    "all_land": 0,
+    "original_ordinary": 0
+   },
+   "degenerate": {
+    "all_land": 0,
+    "original_ordinary": 0
+   }
+  }
+ }
+}
