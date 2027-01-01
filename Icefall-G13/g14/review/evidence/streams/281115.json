@@ -1,0 +1,114 @@
+{
+ "seed": 281115,
+ "gauges": 24853,
+ "unique": 24853,
+ "always": {
+  "s1_8": 3221,
+  "s1_30": 1377,
+  "s2_8": 4315,
+  "s2_30": 2017,
+  "groups_8": 4315,
+  "groups_30": 2017,
+  "storage_8": 4315,
+  "storage_30": 2017,
+  "whole_8": 4315,
+  "whole_30": 2017,
+  "saddle_8": 4315,
+  "saddle_30": 2017
+ },
+ "gained": 640,
+ "lost": 0,
+ "gained_km": 13.042759549557635,
+ "gauge_days_s1": 1921223,
+ "gauge_days_s2": 1923954,
+ "days_in_s1_of_gained": {
+  "least": 274.0,
+  "quarter": 302.0,
+  "median": 318.0,
+  "three_quarters": 328.0,
+  "most": 334.0
+ },
+ "at_least": {
+  "275": [
+   2449,
+   2598
+  ],
+  "300": [
+   2004,
+   2432
+  ],
+  "320": [
+   1698,
+   2338
+  ],
+  "330": [
+   1475,
+   2226
+  ],
+  "335": [
+   1377,
+   2017
+  ]
+ },
+ "json_agrees": true,
+ "lakes": {
+  "count": 424,
+  "one_outlet_each": true,
+  "pond_points_outside": 0,
+  "with_pond_and_river_points": 52,
+  "only_river_points": 86,
+  "with_ice_points": 0,
+  "river_points_inside": 251
+ },
+ "tables_valid": {
+  "all_river_points": true,
+  "none_in_lakes": true,
+  "none_in_sea": true,
+  "downstream_of_lake": 4531,
+  "walked_visits": 12057,
+  "loops": 0
+ },
+ "share_below_a_lake": {
+  "all_gauges": 0.1823119945278236,
+  "always_s1": 0.8474945533769063,
+  "gained": 0.834375,
+  "s1_200_to_334_days": 0.8041101880192392,
+  "s1_200_to_334_days_not_gained": 0.7923497267759563,
+  "chance_to_gain_below": 0.2903752039151713,
+  "chance_to_gain_elsewhere": 0.23660714285714285
+ },
+ "gained_pieces": {
+  "count": 21,
+  "extend_an_always_reach_upstream": 10,
+  "gauges_in_those": 470,
+  "largest": [
+   102,
+   98,
+   64,
+   64,
+   50,
+   47,
+   36,
+   34,
+   29,
+   23
+  ],
+  "share_of_five_longest": 0.5952635966594617,
+  "single_gauges": 0,
+  "river_mouths": 9
+ },
+ "always_s1": {
+  "gauges": 1377,
+  "km": 28.37800616810171,
+  "pieces": 84,
+  "river_mouths": 7,
+  "heads": 89
+ },
+ "always_s2": {
+  "gauges": 2017,
+  "km": 41.42076571765935,
+  "pieces": 95,
+  "river_mouths": 9,
+  "heads": 101
+ }
+}
