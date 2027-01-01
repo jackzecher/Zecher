@@ -141,3 +141,14 @@ Runs: both seeds with standard steps and with all steps halved, each with the sp
 10. On both seeds the split attack at standard steps moves today's land area at least half of the way from the standard to the half-step history.
 11. With the split attack, halving all steps changes today's land area less than half as much as without it.
 12. Mean loose material and bare ground still change when steps are halved, because soil production is not repaired.
+
+## A repair for the soil part, registered 13:57 UTC
+
+Within one step the model makes soil as if none of it were carried off. `soil=follow` in `steps.py` measures, at every place, which share of its soil disappeared between the last two calls, turns that into a steady rate of loss k, and makes soil over the step under dz/dt = P exp(−z/h) − k z. P and h are the model's own numbers, so nothing new is chosen. Without loss, or for very short steps, this is the model's own formula. The soil that is made stays in place until the other processes move it, as before, so mass is accounted for in the same way.
+
+Test on 281115, stage 1, with the split wave attack (`coast=N:shared`, parts of 3,125 years), at 25,000, 12,500, 6,250 and 3,125 years. For comparison the same without the repair at 12,500 and 6,250.
+
+13. At 25,000 years the repair closes more than half of the gap in soil production.
+14. With both repairs, rock turned to soil and mean height change by less than 15% from 12,500 to 6,250 years. Without the soil repair soil changes by more than 30%.
+
+If the repaired series does not come together, the repair fails.

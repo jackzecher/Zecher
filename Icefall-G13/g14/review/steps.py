@@ -1,7 +1,9 @@
 """Does the length of the time step change the island? Form stage 1 (11 to 2.7 million years ago) from nothing with a chosen step and book every process.
-Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving] [coastevery=N] [weatherevery=N] [weather=N]      STEP in years, 25000 is the standard. Engine files are not changed.
+Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow]      STEP in years, 25000 is the standard. Engine files are not changed.
 draw shifts every random seed. coast splits only the wave attack into N parts, each with a fresh wave exposure map, at the sea level of the step (still) or of its own time (moving).
+shared is still, and the river mouths also get the last map, as in coast_split.py. With still and moving they keep the map of the step.
 coast=1:fresh makes a fresh exposure map in every step but does not split the attack. weather splits soil production and creep into N parts that take turns.
+soil=follow lets soil form while it is being carried off, at the rate at which the same place lost soil since the last step. With no loss, or very short steps, it is the formula of the model.
 coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step.
 Per process, in km3 over the whole domain: rock removed, ground lowered (sum over places that went down in the call) and ground raised. Ends with land area, mean and highest land, and the sea level used.
 """
@@ -15,7 +17,7 @@ MOVERS = 'fluvial13 dump lateral chutes slips creep slides repose coast13 mouths
 
 class Split:
     """Stands between the model and its library and changes only how wave attack and soil production are divided in time."""
-    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1))
+    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None
     def __getattr__(s, k): return getattr(s.lib, k)
     def exposure(s, sea):   # the same sums as in form.advance
         from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
@@ -31,6 +33,7 @@ class Split:
             z = s.form.world.sealevel(I.t + k * h) if s.sea == 'moving' else sea.value
             if s.sea == 'moving': w, ln = np.empty(N), np.empty(N); rc, od = np.empty(N, 'i4'), np.empty(N, 'i4'); s.lib.route(N, v(M.p), v(M.nb), v(M.L), v(I.f['bed']), v(s.ice), v(M.rim), d(z), oc, v(w), v(rc), v(ln), v(od))
             e = np.ascontiguousarray(s.exposure(z)).copy(); tot += s.lib.coast13(N, p, nb, L, A, oc, v(e), rate, d(z), d(h), notch, bed, sed, load, wear)
+        if s.sea == 'shared': np.ctypeslib.as_array(ct.cast(ex, ct.POINTER(ct.c_double)), (N,))[:] = e
         return tot
     def creep(s, N, p, nb, L, fw, A, skip, prod, *a):
         if s.wn > 1:
@@ -38,7 +41,15 @@ class Split:
             for _ in range(s.wn): s.lib.creep(N, p, nb, L, fw, A, skip, prod, Dc, Sc, s.form.d(dt.value / s.wn), -(-sub // s.wn), *rest)
             return
         if s.we > 1: q = np.ctypeslib.as_array(ct.cast(prod, ct.POINTER(ct.c_double)), (N,)).copy() * (s.we if (s.isl.step + 1) % s.we == 0 else 0); prod = s.form.v(q)
+        if s.follow: prod = s.form.v(s.following(N, skip, prod, a[2].value))
         return s.lib.creep(N, p, nb, L, fw, A, skip, prod, *a)
+    def following(s, N, skip, prod, dt, h0=.45, parts=32):
+        get = lambda q, c: np.ctypeslib.as_array(ct.cast(q, ct.POINTER(c)), (N,)); P = get(prod, ct.c_double).copy(); on = (get(skip, ct.c_uint8) == 0) & (P > 0); s0 = s.isl.f['sed'].copy(); k = np.zeros(N)
+        if s.had is not None and len(s.had) == N: m = on & (s.had > 1e-6); k[m] = -np.log(np.maximum(1 - np.maximum(1 - s0[m] / s.had[m], 0), 1e-9)) / s.span
+        i = np.flatnonzero(on & (s0 < 5) & (k > 0)); z = s0[i].copy(); made = np.zeros(len(i)); h = dt / parts; keep = np.exp(-k[i] * h)   # dz/dt = P exp(-z/h0) - k z
+        for _ in range(parts): g = h0 * np.log1p(P[i] * h * np.exp(-z / h0) / h0); made += g; z = (z + g) * keep
+        plain = h0 * np.log1p(P * dt * np.exp(-s0 / h0) / h0); G = plain.copy(); G[i] = np.maximum(made, plain[i]); P[i] = h0 * np.expm1(G[i] / h0) * np.exp(s0[i] / h0) / dt   # the rate for which creep makes exactly this much
+        s.had = np.where(on, s0 + G, 0.); s.span = dt; return P
     def route(s, *a): s.ice = np.ctypeslib.as_array(ct.cast(a[5], ct.POINTER(ct.c_double)), (a[0],)).copy(); return s.lib.route(*a)
 
 

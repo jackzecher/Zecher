@@ -31,7 +31,7 @@ Standard build against the same build without fusing, first stage, 37,881 points
 | 200 | 6.00 million | 680 m | 9 m |
 | 332 | 2.70 million | 640 m | 17 m |
 
-**The last state before the split is step 72.** Until then the two builds agree within half a millimetre everywhere. In step 73 the sea stands at −21 m and 1.0 km² of shoals come above water. 549 points then differ by more than a millimetre, one by more than a metre. Two earlier and smaller exposures, steps 68 and 70, did not do this. From step 81 on larger areas surface and the islands part. I found no single wrong step to repair: waves, rivers and slides act at thresholds, and a tiny difference decides which side a point falls on.
+**The last state before the split is step 72.** Until then the two builds agree within half a millimetre everywhere. In step 73 the sea stands at −21 m and 1.0 km² of shoals come above water. 549 points then differ by more than a millimetre, one by more than a metre. Two earlier and smaller exposures, steps 68 and 70, did not do this. From step 81 on larger areas surface and the islands part. **GPT then found the operator:** [shore spreading](https://github.com/jackzecher/Zecher/blob/c02c55155474d18316d8744c66cb79de6e3d8572/Icefall-G13/g14/portability/RESULTS.md). Between two almost level points, the sign of a height difference of 0.000000000000004 m picks which one's sand mobility counts, 0.284 or 23.194. My own search had stopped at the step. A repair of that rule removes this jump. Whether the islands then stay together is open, because slides, rivers and waves also act at thresholds.
 
 ## What else makes machines differ
 
