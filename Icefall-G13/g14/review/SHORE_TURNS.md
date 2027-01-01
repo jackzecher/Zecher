@@ -646,7 +646,7 @@ Registered 21:24 UTC, a test of that reason: half steps with F = 1, where loose 
 | 321492 | Half, sand spread every second step | 4.91 | 201.7 | 169.1 |
 | 321492 | Half, slopes settle every second step | 5.63 | 193.1 | 177.4 |
 
-**Guess 69 wrong, just.** Spreading sand every second step takes away 48 and 49% of the extra wave rock. But it brings back 87 and 99% of the lost land. Settling slopes less often changes nothing at the shore. So how often shore sand is spread decides most of the land that the step length costs, with the debris rule as without it. Spreading sand is the process that most needs a step of its own in any further work on the shore. The other half of the wave rock is open.
+**Guess 69 wrong, just.** Spreading sand every second step takes away 48 and 49% of the extra wave rock. But it brings back 88 and 99% of the lost land. Settling slopes less often changes nothing at the shore. So with the debris rule, how often shore sand is spread decides most of the land that the step length costs. Without the rule the same test brought back 60 and 11%, and `spread` in full steps caused 65 and 60% of the loss. Spreading sand is the process that most needs a step of its own in any further work on the shore. The other half of the wave rock is open.
 
 ## What is known about cliff debris
 
