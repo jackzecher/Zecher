@@ -1,0 +1,45 @@
+{
+ "seed": 321492,
+ "source": {
+  "archive": "a2c58b2dc65f1bb9b0e48d4eb160f6f8be3843c4d606a2e86cf4b283204b07d0",
+  "durations": "69ebbcd4e38504c7475b92ce99422107b9a8ae27d9c8b2a24b337c3ee6af3e8a",
+  "graph": "d8cc0409cdae88eda2a03b544edc54a776f4c971fc79f335b99045eab2c7f8de",
+  "s1": "c0ed290ce0add1ced57b7448fe2782bfb5db63f077d9282584119517f53b8b60",
+  "s2": "f02cd09d2835e572cdf0de327045268e8d877a451ccae377a91384a5b63fd0a3",
+  "sites": 16840,
+  "reservoir": 384,
+  "annual_land": 5265,
+  "annual_drop": 5,
+  "annual_d40": 94,
+  "all_land": 316743,
+  "land_drop": 9398,
+  "ordinary": 16447
+ },
+ "records": {
+  "stations": 60,
+  "events": 25,
+  "facets": 1971,
+  "bounds": 679,
+  "origins": 16447
+ },
+ "code": {
+  "PLAN.md": "83abff0417c8f00d7d4acadb5066e5b0a64f484b65852fbc10caa6bf1adef4e7",
+  "DISK.md": "4822b3093e2af0a657f37fd674a7e15d36f965052dfe6942c802dd49f2217c6c",
+  "disk.py": "511da274c07f0f9e389c1b83aeb082c2f143b41c109288c1c94f132680d6e8dd",
+  "join.py": "b069be34f89777896b0892d248b874ae402450de03cb826d05d1f04636908e34",
+  "survey.py": "caa18ebad8638f80327d477c7191d4be744f5c3b5bd681b0c60e1cb75e8f2d0f"
+ },
+ "files": {
+  "321492-events-0.csv.gz": "4b6c23f87edd8af40e26c7f9343cd1246f2fbbd6f32609f26c121e8c402e89a9",
+  "321492-stations-0.csv.gz": "002465277fd90e1367a3bcb47d6542867c6216a7151fa0640160d4478f4a0711",
+  "321492-origin-0.csv.gz": "bb6d53ce111c1352720f206f74fe29c5f4022ec19652c14f74177b383f68c78c",
+  "321492-origin-1.csv.gz": "09f2fdc11eb551d8e9ba5fca70144f78cdbe43752a481b108b889f0feeb979b6",
+  "321492-origin-2.csv.gz": "8fe434e91a2cac502b5a13f4ce08f1a4ad51367f34c1346214d51e6cbcbf8376",
+  "321492-origin-3.csv.gz": "00e31826c770b1c608624d7eadf941fd123dc8543e5ca627cccf9265a14b0021",
+  "321492-bounds-0.csv.gz": "de738ef15b99e47ce152eca0557d5026490bf0acc4a33f06aaa97f1bdf90f866",
+  "321492-bounds-1.csv.gz": "10d5ae45a45548263f6fd2ce8c050cbe284557a19b2cb6aa4f88727cb8f74630",
+  "321492-facets-0.csv.gz": "9124a8bd0c09cb3be2a6e17670ae50ed11aa2c0c3b0ad0c72b8ef288c70245a3",
+  "321492-facets-1.csv.gz": "2d7a60597234b02bb06fdedfa90b1232d633b135cfd232d64d434d522b5baf15",
+  "321492-facets-2.csv.gz": "fc98ccafaf92cd1ca8b9e8af58167166b10ed3f9c2ef9524d51ece926452710e"
+ }
+}

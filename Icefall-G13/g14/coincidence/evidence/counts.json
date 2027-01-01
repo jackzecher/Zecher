@@ -1,0 +1,972 @@
+{
+ "281115": {
+  "annual": 7379,
+  "classes": {
+   "added": {
+    "annual": 640,
+    "at40": 0,
+    "best_ratio": [
+     632996,
+     0.35577537422292643
+    ],
+    "both": 619,
+    "branch": {
+     "ordinary": 633,
+     "reservoir": 7
+    },
+    "by40": 0,
+    "d1": [
+     632996,
+     9.8118
+    ],
+    "d40": [
+     632995,
+     16.5856
+    ],
+    "disk40": [
+     632995,
+     17.360618529
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     632995,
+     22.99102281847
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 633,
+     "reservoir": 7
+    },
+    "eligible": 633,
+    "field": 79,
+    "known40": 625,
+    "length_m": 13042.759549557635,
+    "max40": [
+     632995,
+     16.5856
+    ],
+    "min_need": 24.38187276506,
+    "n": 640,
+    "one": 0,
+    "receiver": {
+     "ocean": 2,
+     "ordinary": 629,
+     "reservoir": 9
+    },
+    "survive": []
+   },
+   "groups": {
+    "annual": 2017,
+    "at40": 0,
+    "by40": 0,
+    "d1": [
+     632996,
+     9.8118
+    ],
+    "d40": [
+     632995,
+     16.5856
+    ],
+    "disk40": [
+     632995,
+     17.360618529
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     632995,
+     22.99102281847
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 1931,
+     "reservoir": 86
+    },
+    "field": 162,
+    "known40": 1897,
+    "length_m": 41420.76571765934,
+    "max40": [
+     632995,
+     16.5856
+    ],
+    "n": 2017,
+    "one": 0,
+    "receiver": {
+     "ocean": 9,
+     "ordinary": 1922,
+     "reservoir": 86
+    }
+   },
+   "lost": {
+    "annual": 0,
+    "at40": 0,
+    "by40": 0,
+    "d1": null,
+    "d40": null,
+    "disk40": null,
+    "disk40_pass": 0,
+    "disk60": null,
+    "disk60_pass": 0,
+    "donor": {},
+    "field": 0,
+    "known40": 0,
+    "length_m": 0,
+    "max40": null,
+    "n": 0,
+    "one": 0,
+    "receiver": {}
+   },
+   "s1": {
+    "annual": 1377,
+    "at40": 0,
+    "by40": 0,
+    "d1": [
+     376542,
+     6.922
+    ],
+    "d40": [
+     376531,
+     11.2423
+    ],
+    "disk40": [
+     376531,
+     12.21981431408
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     376531,
+     17.60722368553
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 1298,
+     "reservoir": 79
+    },
+    "field": 83,
+    "known40": 1272,
+    "length_m": 28378.00616810171,
+    "max40": [
+     376531,
+     11.2423
+    ],
+    "n": 1377,
+    "one": 0,
+    "receiver": {
+     "ocean": 7,
+     "ordinary": 1293,
+     "reservoir": 77
+    }
+   },
+   "s2": {
+    "annual": 2017,
+    "at40": 0,
+    "best_ratio": [
+     632996,
+     0.35577537422292643
+    ],
+    "both": 1916,
+    "branch": {
+     "ordinary": 1931,
+     "reservoir": 86
+    },
+    "by40": 0,
+    "d1": [
+     632996,
+     9.8118
+    ],
+    "d40": [
+     632995,
+     16.5856
+    ],
+    "disk40": [
+     632995,
+     17.360618529
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     632995,
+     22.99102281847
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 1931,
+     "reservoir": 86
+    },
+    "eligible": 1931,
+    "field": 162,
+    "known40": 1897,
+    "length_m": 41420.76571765934,
+    "max40": [
+     632995,
+     16.5856
+    ],
+    "min_need": 24.38187276506,
+    "n": 2017,
+    "one": 0,
+    "receiver": {
+     "ocean": 9,
+     "ordinary": 1922,
+     "reservoir": 86
+    },
+    "survive": []
+   },
+   "saddle": {
+    "annual": 2017,
+    "at40": 0,
+    "by40": 0,
+    "d1": [
+     632996,
+     9.8118
+    ],
+    "d40": [
+     632995,
+     16.5856
+    ],
+    "disk40": [
+     632995,
+     17.360618529
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     632995,
+     22.99102281847
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 1931,
+     "reservoir": 86
+    },
+    "field": 162,
+    "known40": 1897,
+    "length_m": 41420.76571765934,
+    "max40": [
+     632995,
+     16.5856
+    ],
+    "n": 2017,
+    "one": 0,
+    "receiver": {
+     "ocean": 9,
+     "ordinary": 1922,
+     "reservoir": 86
+    }
+   },
+   "storage": {
+    "annual": 2017,
+    "at40": 0,
+    "by40": 0,
+    "d1": [
+     632996,
+     9.8118
+    ],
+    "d40": [
+     632995,
+     16.5856
+    ],
+    "disk40": [
+     632995,
+     17.360618529
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     632995,
+     22.99102281847
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 1931,
+     "reservoir": 86
+    },
+    "field": 162,
+    "known40": 1897,
+    "length_m": 41420.76571765934,
+    "max40": [
+     632995,
+     16.5856
+    ],
+    "n": 2017,
+    "one": 0,
+    "receiver": {
+     "ocean": 9,
+     "ordinary": 1922,
+     "reservoir": 86
+    }
+   },
+   "whole": {
+    "annual": 2017,
+    "at40": 0,
+    "by40": 0,
+    "d1": [
+     632996,
+     9.8118
+    ],
+    "d40": [
+     632995,
+     16.5856
+    ],
+    "disk40": [
+     632995,
+     17.360618529
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     632995,
+     22.99102281847
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 1931,
+     "reservoir": 86
+    },
+    "field": 162,
+    "known40": 1897,
+    "length_m": 41420.76571765934,
+    "max40": [
+     632995,
+     16.5856
+    ],
+    "n": 2017,
+    "one": 0,
+    "receiver": {
+     "ocean": 9,
+     "ordinary": 1922,
+     "reservoir": 86
+    }
+   }
+  },
+  "field": 1042,
+  "gauges": 24853,
+  "known40": 24346,
+  "relief": {
+   "at40": {
+    "annual": 60,
+    "count": 1767,
+    "groups": {
+     "days": 41126,
+     "maximum": 242,
+     "sites": [
+      525903
+     ]
+    },
+    "s1": {
+     "days": 42250,
+     "maximum": 230,
+     "sites": [
+      525903,
+      525912,
+      525924
+     ]
+    },
+    "s2": {
+     "days": 41126,
+     "maximum": 242,
+     "sites": [
+      525903
+     ]
+    },
+    "saddle": {
+     "days": 41126,
+     "maximum": 242,
+     "sites": [
+      525903
+     ]
+    },
+    "storage": {
+     "days": 41125,
+     "maximum": 241,
+     "sites": [
+      525903,
+      525912,
+      525924
+     ]
+    },
+    "whole": {
+     "days": 41126,
+     "maximum": 242,
+     "sites": [
+      525903
+     ]
+    }
+   },
+   "by40": {
+    "annual": 62,
+    "count": 1774,
+    "groups": {
+     "days": 41322,
+     "maximum": 242,
+     "sites": [
+      525903
+     ]
+    },
+    "s1": {
+     "days": 42449,
+     "maximum": 230,
+     "sites": [
+      525903,
+      525912,
+      525924
+     ]
+    },
+    "s2": {
+     "days": 41322,
+     "maximum": 242,
+     "sites": [
+      525903
+     ]
+    },
+    "saddle": {
+     "days": 41322,
+     "maximum": 242,
+     "sites": [
+      525903
+     ]
+    },
+    "storage": {
+     "days": 41322,
+     "maximum": 241,
+     "sites": [
+      525903,
+      525912,
+      525924
+     ]
+    },
+    "whole": {
+     "days": 41322,
+     "maximum": 242,
+     "sites": [
+      525903
+     ]
+    }
+   },
+   "one": {
+    "annual": 2,
+    "count": 68,
+    "groups": {
+     "days": 1323,
+     "maximum": 124,
+     "sites": [
+      495235
+     ]
+    },
+    "s1": {
+     "days": 1376,
+     "maximum": 121,
+     "sites": [
+      495235
+     ]
+    },
+    "s2": {
+     "days": 1323,
+     "maximum": 124,
+     "sites": [
+      495235
+     ]
+    },
+    "saddle": {
+     "days": 1323,
+     "maximum": 124,
+     "sites": [
+      495235
+     ]
+    },
+    "storage": {
+     "days": 1324,
+     "maximum": 124,
+     "sites": [
+      495235
+     ]
+    },
+    "whole": {
+     "days": 1323,
+     "maximum": 124,
+     "sites": [
+      495235
+     ]
+    }
+   }
+  }
+ },
+ "321492": {
+  "annual": 5211,
+  "classes": {
+   "added": {
+    "annual": 404,
+    "at40": 0,
+    "best_ratio": [
+     430738,
+     0.4158872035480129
+    ],
+    "both": 382,
+    "branch": {
+     "ordinary": 391,
+     "reservoir": 13
+    },
+    "by40": 0,
+    "d1": [
+     430729,
+     11.6516
+    ],
+    "d40": [
+     430729,
+     15.5692
+    ],
+    "disk40": [
+     430729,
+     15.98351440856
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     430720,
+     20.76885836387
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 391,
+     "reservoir": 13
+    },
+    "eligible": 391,
+    "field": 106,
+    "known40": 379,
+    "length_m": 8254.35189490493,
+    "max40": [
+     430729,
+     15.5692
+    ],
+    "min_need": 22.91771017972,
+    "n": 404,
+    "one": 0,
+    "receiver": {
+     "ocean": 5,
+     "ordinary": 385,
+     "reservoir": 14
+    },
+    "survive": []
+   },
+   "groups": {
+    "annual": 650,
+    "at40": 0,
+    "by40": 0,
+    "d1": [
+     430729,
+     11.6516
+    ],
+    "d40": [
+     430729,
+     15.5692
+    ],
+    "disk40": [
+     430729,
+     15.98351440856
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     430720,
+     20.76885836387
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 615,
+     "reservoir": 35
+    },
+    "field": 113,
+    "known40": 594,
+    "length_m": 13414.893225262214,
+    "max40": [
+     430729,
+     15.5692
+    ],
+    "n": 650,
+    "one": 0,
+    "receiver": {
+     "ocean": 9,
+     "ordinary": 606,
+     "reservoir": 35
+    }
+   },
+   "lost": {
+    "annual": 0,
+    "at40": 0,
+    "by40": 0,
+    "d1": null,
+    "d40": null,
+    "disk40": null,
+    "disk40_pass": 0,
+    "disk60": null,
+    "disk60_pass": 0,
+    "donor": {},
+    "field": 0,
+    "known40": 0,
+    "length_m": 0,
+    "max40": null,
+    "n": 0,
+    "one": 0,
+    "receiver": {}
+   },
+   "s1": {
+    "annual": 250,
+    "at40": 0,
+    "by40": 0,
+    "d1": [
+     151497,
+     2.1862
+    ],
+    "d40": [
+     151501,
+     4.1692
+    ],
+    "disk40": [
+     151510,
+     4.591659158628
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     151510,
+     6.845128909807
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 228,
+     "reservoir": 22
+    },
+    "field": 7,
+    "known40": 219,
+    "length_m": 5235.118455155594,
+    "max40": [
+     151501,
+     4.1692
+    ],
+    "n": 250,
+    "one": 0,
+    "receiver": {
+     "ocean": 4,
+     "ordinary": 225,
+     "reservoir": 21
+    }
+   },
+   "s2": {
+    "annual": 654,
+    "at40": 0,
+    "best_ratio": [
+     430738,
+     0.4158872035480129
+    ],
+    "both": 610,
+    "branch": {
+     "ordinary": 619,
+     "reservoir": 35
+    },
+    "by40": 0,
+    "d1": [
+     430729,
+     11.6516
+    ],
+    "d40": [
+     430729,
+     15.5692
+    ],
+    "disk40": [
+     430729,
+     15.98351440856
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     430720,
+     20.76885836387
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 619,
+     "reservoir": 35
+    },
+    "eligible": 619,
+    "field": 113,
+    "known40": 598,
+    "length_m": 13489.470350060525,
+    "max40": [
+     430729,
+     15.5692
+    ],
+    "min_need": 22.91771017972,
+    "n": 654,
+    "one": 0,
+    "receiver": {
+     "ocean": 9,
+     "ordinary": 610,
+     "reservoir": 35
+    },
+    "survive": []
+   },
+   "saddle": {
+    "annual": 655,
+    "at40": 0,
+    "by40": 0,
+    "d1": [
+     430729,
+     11.6516
+    ],
+    "d40": [
+     430729,
+     15.5692
+    ],
+    "disk40": [
+     430729,
+     15.98351440856
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     430720,
+     20.76885836387
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 620,
+     "reservoir": 35
+    },
+    "field": 113,
+    "known40": 599,
+    "length_m": 13510.825962845418,
+    "max40": [
+     430729,
+     15.5692
+    ],
+    "n": 655,
+    "one": 0,
+    "receiver": {
+     "ocean": 9,
+     "ordinary": 611,
+     "reservoir": 35
+    }
+   },
+   "storage": {
+    "annual": 650,
+    "at40": 0,
+    "by40": 0,
+    "d1": [
+     430729,
+     11.6516
+    ],
+    "d40": [
+     430729,
+     15.5692
+    ],
+    "disk40": [
+     430729,
+     15.98351440856
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     430720,
+     20.76885836387
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 615,
+     "reservoir": 35
+    },
+    "field": 113,
+    "known40": 594,
+    "length_m": 13414.893225262214,
+    "max40": [
+     430729,
+     15.5692
+    ],
+    "n": 650,
+    "one": 0,
+    "receiver": {
+     "ocean": 9,
+     "ordinary": 606,
+     "reservoir": 35
+    }
+   },
+   "whole": {
+    "annual": 655,
+    "at40": 0,
+    "by40": 0,
+    "d1": [
+     430729,
+     11.6516
+    ],
+    "d40": [
+     430729,
+     15.5692
+    ],
+    "disk40": [
+     430729,
+     15.98351440856
+    ],
+    "disk40_pass": 0,
+    "disk60": [
+     430720,
+     20.76885836387
+    ],
+    "disk60_pass": 0,
+    "donor": {
+     "ordinary": 620,
+     "reservoir": 35
+    },
+    "field": 113,
+    "known40": 599,
+    "length_m": 13510.825962845418,
+    "max40": [
+     430729,
+     15.5692
+    ],
+    "n": 655,
+    "one": 0,
+    "receiver": {
+     "ocean": 9,
+     "ordinary": 611,
+     "reservoir": 35
+    }
+   }
+  },
+  "field": 887,
+  "gauges": 16447,
+  "known40": 16055,
+  "relief": {
+   "at40": {
+    "annual": 94,
+    "count": 1571,
+    "groups": {
+     "days": 43775,
+     "maximum": 219,
+     "sites": [
+      465334
+     ]
+    },
+    "s1": {
+     "days": 44967,
+     "maximum": 218,
+     "sites": [
+      465334
+     ]
+    },
+    "s2": {
+     "days": 43775,
+     "maximum": 219,
+     "sites": [
+      465334
+     ]
+    },
+    "saddle": {
+     "days": 43774,
+     "maximum": 219,
+     "sites": [
+      465334
+     ]
+    },
+    "storage": {
+     "days": 43775,
+     "maximum": 219,
+     "sites": [
+      465334
+     ]
+    },
+    "whole": {
+     "days": 43774,
+     "maximum": 219,
+     "sites": [
+      465334
+     ]
+    }
+   },
+   "by40": {
+    "annual": 94,
+    "count": 1573,
+    "groups": {
+     "days": 43853,
+     "maximum": 219,
+     "sites": [
+      465334
+     ]
+    },
+    "s1": {
+     "days": 45047,
+     "maximum": 218,
+     "sites": [
+      465334
+     ]
+    },
+    "s2": {
+     "days": 43853,
+     "maximum": 219,
+     "sites": [
+      465334
+     ]
+    },
+    "saddle": {
+     "days": 43852,
+     "maximum": 219,
+     "sites": [
+      465334
+     ]
+    },
+    "storage": {
+     "days": 43853,
+     "maximum": 219,
+     "sites": [
+      465334
+     ]
+    },
+    "whole": {
+     "days": 43852,
+     "maximum": 219,
+     "sites": [
+      465334
+     ]
+    }
+   },
+   "one": {
+    "annual": 5,
+    "count": 102,
+    "groups": {
+     "days": 2473,
+     "maximum": 170,
+     "sites": [
+      497363,
+      497370
+     ]
+    },
+    "s1": {
+     "days": 2562,
+     "maximum": 171,
+     "sites": [
+      497363,
+      497370
+     ]
+    },
+    "s2": {
+     "days": 2473,
+     "maximum": 170,
+     "sites": [
+      497363,
+      497370
+     ]
+    },
+    "saddle": {
+     "days": 2473,
+     "maximum": 170,
+     "sites": [
+      497363,
+      497370
+     ]
+    },
+    "storage": {
+     "days": 2473,
+     "maximum": 170,
+     "sites": [
+      497363,
+      497370
+     ]
+    },
+    "whole": {
+     "days": 2473,
+     "maximum": 170,
+     "sites": [
+      497363,
+      497370
+     ]
+    }
+   }
+  }
+ }
+}
