@@ -78,3 +78,18 @@ A collaborator's independent 321492 run produced different routing on another ma
 
     python g14/mesh/test_pairing.py
     python g14/mesh/test_pairing.py release ../standalone/Icefall-G13.html
+
+## Rerunning conveyance against the transferred ground
+
+1 January 2027 · [Paired measurements](evidence/coupled.json) · [Ground-only controls](evidence/frozen.json)
+
+With the original levels the curved bed transfer improved bank support but made surface continuity worse. The paired run resurveyed the same geometry at factor 5, 24 panels, then propagated receiver constraints upstream. On 281115 the maximum distance between new sections was 0.20 m. No terrain cell was adjusted in response to the test locations.
+
+| Seed | Dry profiles, G13 → transferred → re-solved | Edges exposed >5 cm, same sequence | Worst final edge | Original windows with no path on any screen |
+|---|---|---|---:|---:|
+| 281115 | 49 → 207 → 2 | 57.81% → 12.73% → 14.49% | 2.812 m | 2 of 49 |
+| 321492 | 31 → 169 → 2 | 58.58% → 16.10% → 17.85% | 2.700 m | 0 of 31 |
+
+The profile protocol tests 94,980 and 64,380 fixed transverse profiles, respectively. Edge incidence uses a separate fixed sample of 20,000 stations per island. A dry transverse line and a completely disconnected local window are different failures. On 281115, 48 of 49 original profile gaps became wet, but segment 9576 at 75% distance became dry. Water passed around that new obstruction in all four local checks. Only 41 of the 49 original neighborhoods on 281115 and 30 of the 31 on 321492 exhibited some path in all four checks. A connected path does not prove it can convey the supplied flow.
+
+The re-solve raises some stages beyond the design bank. The proportion above that level is now 3.06% and 3.22%. A physical surface solver must handle lateral outflow or storage, including cases where a bank or bend cannot contain the prescribed flow. These results reject both transfer alone and this coupled pass as final solutions. They provide a stronger comparison point for the next experiment.
