@@ -1,0 +1,756 @@
+{
+ "seed": 281115,
+ "network": "56427e89af434c67d02eecf35d7a515149b57bdb22988e6699426b32a000ddd8",
+ "protocol": "67730c1db682cee0a942b6ceae7d8b870518f328ed98ddc4bebaa17e89a03e28",
+ "code": {
+  "rays.cpp": "d252976ce14e8aa93c10faa7d9ad206a7c00ba1d0edc48ca3052fd90518fe731",
+  "side.cpp": "59bd8a1eb7a9f0cfd14fcbc9e94383651faf1bafb13f81be56bcc881dbd785d8",
+  "side.py": "afe582cd4905fd4601c7e6fd6a26e39769d485788a2e3dc1703682a78447e26f"
+ },
+ "groups": {
+  "original_event_half_width": {
+   "original": {
+    "total": 4651,
+    "terminal": null,
+    "geometry": null,
+    "predicted_first_face": 4651,
+    "no_further_edge": 4649,
+    "first_touches_storage": 62,
+    "any_storage": 62,
+    "adjacent": {
+     "ocean": 6,
+     "pond": 51,
+     "ice": 0,
+     "river_storage": 6
+    },
+    "restricted": 4,
+    "incomplete_fan": 103,
+    "dry_unconstrained": 4548,
+    "dry_predicted": 4548,
+    "dry_behind_crest": 2222,
+    "behind_crest": 2265,
+    "highest_gap": [
+     {
+      "donor": 432596,
+      "fraction": 0.75,
+      "Q": 0.3757290004203332,
+      "width_m": 4.47504448890686,
+      "signed_gap_m": 0.7337942166458333,
+      "grade": -0.327951983459581,
+      "route": "original",
+      "station": "original",
+      "side": "right",
+      "breaks": 0.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": 5.641458699301438e-06
+     }
+    ],
+    "highest_rate": [
+     {
+      "donor": 523179,
+      "fraction": 0.75,
+      "Q": 4.052884328868281,
+      "width_m": 14.031367301940918,
+      "signed_gap_m": 0.05515401931955477,
+      "grade": -0.002814654580902101,
+      "route": "original",
+      "station": "original",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [
+       "pond",
+       "river_storage"
+      ],
+      "complete_fan": false,
+      "ineligible_length_m": 7.015683650970459,
+      "crest_minus_stage_m": -0.035407293193187916
+     }
+    ],
+    "highest_dry_gap": [
+     {
+      "donor": 432596,
+      "fraction": 0.75,
+      "Q": 0.3757290004203332,
+      "width_m": 4.47504448890686,
+      "signed_gap_m": 0.7337942166458333,
+      "grade": -0.327951983459581,
+      "route": "original",
+      "station": "original",
+      "side": "right",
+      "breaks": 0.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": 5.641458699301438e-06
+     }
+    ]
+   },
+   "continuing": {
+    "total": 97,
+    "terminal": {
+     "retained": 4,
+     "original_edge": 46,
+     "fold": 27,
+     "exposed_limit": 20,
+     "vertex": 0,
+     "flat": 0
+    },
+    "geometry": {
+     "retained": 4,
+     "original_edge": 46,
+     "fold": 0,
+     "exposed_limit": 19,
+     "vertex": 0,
+     "flat": 0,
+     "face": 28
+    },
+    "predicted_first_face": 69,
+    "no_further_edge": 69,
+    "first_touches_storage": 69,
+    "any_storage": 72,
+    "adjacent": {
+     "ocean": 9,
+     "pond": 58,
+     "ice": 0,
+     "river_storage": 6
+    },
+    "restricted": 24,
+    "incomplete_fan": 54,
+    "dry_unconstrained": 23,
+    "dry_predicted": 0,
+    "dry_behind_crest": 14,
+    "behind_crest": 43,
+    "highest_gap": [
+     {
+      "donor": 422092,
+      "fraction": 0.75,
+      "Q": 0.030191864254043986,
+      "width_m": 1.2714757919311523,
+      "signed_gap_m": 1.2126274734379052,
+      "grade": -1.9074326817498461,
+      "route": "exposed_limit",
+      "station": "exposed_limit",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [
+       "ocean"
+      ],
+      "complete_fan": true,
+      "ineligible_length_m": 0.6357378959646879,
+      "crest_minus_stage_m": -2.3364937362657656e-07
+     }
+    ],
+    "highest_rate": [
+     {
+      "donor": 523179,
+      "fraction": 0.75,
+      "Q": 4.052884328868281,
+      "width_m": 14.031367301940918,
+      "signed_gap_m": 0.05515401931955477,
+      "grade": -0.002814654580902101,
+      "route": "retained",
+      "station": "retained",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [
+       "pond",
+       "river_storage"
+      ],
+      "complete_fan": false,
+      "ineligible_length_m": 7.015683650970459,
+      "crest_minus_stage_m": -0.035407293193187916
+     }
+    ],
+    "highest_dry_gap": [
+     {
+      "donor": 596047,
+      "fraction": 0.5,
+      "Q": 0.47775901230411144,
+      "width_m": 5.050839424133301,
+      "signed_gap_m": 0.6089880152285332,
+      "grade": 4.6074255521944e-15,
+      "route": "fold",
+      "station": "face",
+      "side": "left",
+      "breaks": 1.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": -1.3985489317747124e-06
+     }
+    ]
+   },
+   "new": {
+    "total": 31,
+    "terminal": {
+     "retained": 0,
+     "original_edge": 0,
+     "fold": 18,
+     "exposed_limit": 13,
+     "vertex": 0,
+     "flat": 0
+    },
+    "geometry": {
+     "retained": 0,
+     "original_edge": 0,
+     "fold": 0,
+     "exposed_limit": 12,
+     "vertex": 0,
+     "flat": 0,
+     "face": 19
+    },
+    "predicted_first_face": 12,
+    "no_further_edge": 12,
+    "first_touches_storage": 12,
+    "any_storage": 12,
+    "adjacent": {
+     "ocean": 5,
+     "pond": 7,
+     "ice": 0,
+     "river_storage": 0
+    },
+    "restricted": 13,
+    "incomplete_fan": 1,
+    "dry_unconstrained": 18,
+    "dry_predicted": 0,
+    "dry_behind_crest": 8,
+    "behind_crest": 17,
+    "highest_gap": [
+     {
+      "donor": 448853,
+      "fraction": 0.75,
+      "Q": 0.056742137012645404,
+      "width_m": 1.746244728565216,
+      "signed_gap_m": 0.6774469904536318,
+      "grade": -0.7758867025953105,
+      "route": "exposed_limit",
+      "station": "exposed_limit",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [
+       "pond"
+      ],
+      "complete_fan": true,
+      "ineligible_length_m": 0.8731223642835986,
+      "crest_minus_stage_m": -2.9582677143480396e-06
+     }
+    ],
+    "highest_rate": [
+     {
+      "donor": 742982,
+      "fraction": 0.5,
+      "Q": 0.7278236103791438,
+      "width_m": 6.090513706207275,
+      "signed_gap_m": 0.18973715442705696,
+      "grade": 9.827208491408612e-15,
+      "route": "fold",
+      "station": "face",
+      "side": "left",
+      "breaks": 1.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": 1.9103892334726424e-07
+     }
+    ],
+    "highest_dry_gap": [
+     {
+      "donor": 448760,
+      "fraction": 0.5,
+      "Q": 0.5142040551745615,
+      "width_m": 5.235917091369629,
+      "signed_gap_m": 0.4535791985772448,
+      "grade": 3.100644740960945e-14,
+      "route": "fold",
+      "station": "face",
+      "side": "left",
+      "breaks": 2.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": -5.2259929930187354e-06
+     }
+    ]
+   }
+  },
+  "raised10cm_event_half_width": {
+   "original": {
+    "total": 31472,
+    "terminal": null,
+    "geometry": null,
+    "predicted_first_face": 31471,
+    "no_further_edge": 31456,
+    "first_touches_storage": 322,
+    "any_storage": 322,
+    "adjacent": {
+     "ocean": 15,
+     "pond": 98,
+     "ice": 0,
+     "river_storage": 232
+    },
+    "restricted": 217,
+    "incomplete_fan": 623,
+    "dry_unconstrained": 30849,
+    "dry_predicted": 30848,
+    "dry_behind_crest": 0,
+    "behind_crest": 0,
+    "highest_gap": [
+     {
+      "donor": 432596,
+      "fraction": 0.75,
+      "Q": 0.3757290004203332,
+      "width_m": 4.47504448890686,
+      "signed_gap_m": 0.8337998581031911,
+      "grade": -0.327951983459581,
+      "route": "original",
+      "station": "original",
+      "side": "right",
+      "breaks": 0.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": -0.09999999999863576
+     }
+    ],
+    "highest_rate": [
+     {
+      "donor": 99606,
+      "fraction": 0.25,
+      "Q": 4.402047830975854,
+      "width_m": 14.630129337310791,
+      "signed_gap_m": 0.1030001327812935,
+      "grade": -0.0004101307257268188,
+      "route": "original",
+      "station": "original",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [
+       "river_storage"
+      ],
+      "complete_fan": false,
+      "ineligible_length_m": 7.3150646686553955,
+      "crest_minus_stage_m": -0.1
+     }
+    ],
+    "highest_dry_gap": [
+     {
+      "donor": 432596,
+      "fraction": 0.75,
+      "Q": 0.3757290004203332,
+      "width_m": 4.47504448890686,
+      "signed_gap_m": 0.8337998581031911,
+      "grade": -0.327951983459581,
+      "route": "original",
+      "station": "original",
+      "side": "right",
+      "breaks": 0.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": -0.09999999999863576
+     }
+    ]
+   },
+   "continuing": {
+    "total": 30836,
+    "terminal": {
+     "retained": 217,
+     "original_edge": 18019,
+     "fold": 12183,
+     "exposed_limit": 417,
+     "vertex": 0,
+     "flat": 0
+    },
+    "geometry": {
+     "retained": 217,
+     "original_edge": 18019,
+     "fold": 1001,
+     "exposed_limit": 46,
+     "vertex": 0,
+     "flat": 0,
+     "face": 11553
+    },
+    "predicted_first_face": 30835,
+    "no_further_edge": 30481,
+    "first_touches_storage": 356,
+    "any_storage": 361,
+    "adjacent": {
+     "ocean": 32,
+     "pond": 120,
+     "ice": 0,
+     "river_storage": 232
+    },
+    "restricted": 634,
+    "incomplete_fan": 611,
+    "dry_unconstrained": 29820,
+    "dry_predicted": 29819,
+    "dry_behind_crest": 0,
+    "behind_crest": 0,
+    "highest_gap": [
+     {
+      "donor": 422092,
+      "fraction": 0.75,
+      "Q": 0.030191864254043986,
+      "width_m": 1.2714757919311523,
+      "signed_gap_m": 1.312627239788533,
+      "grade": -1.9074326817498461,
+      "route": "exposed_limit",
+      "station": "exposed_limit",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [
+       "ocean"
+      ],
+      "complete_fan": true,
+      "ineligible_length_m": 0.6357378959646879,
+      "crest_minus_stage_m": -0.1
+     }
+    ],
+    "highest_rate": [
+     {
+      "donor": 99606,
+      "fraction": 0.25,
+      "Q": 4.402047830975854,
+      "width_m": 14.630129337310791,
+      "signed_gap_m": 0.1030001327812935,
+      "grade": -0.0004101307257268188,
+      "route": "retained",
+      "station": "retained",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [
+       "river_storage"
+      ],
+      "complete_fan": false,
+      "ineligible_length_m": 7.3150646686553955,
+      "crest_minus_stage_m": -0.1
+     }
+    ],
+    "highest_dry_gap": [
+     {
+      "donor": 596047,
+      "fraction": 0.5,
+      "Q": 0.47775901230411144,
+      "width_m": 5.050839424133301,
+      "signed_gap_m": 0.7089866166795389,
+      "grade": 4.6074255521944e-15,
+      "route": "fold",
+      "station": "face",
+      "side": "left",
+      "breaks": 1.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": -0.09999999999994316
+     }
+    ]
+   },
+   "new": {
+    "total": 0,
+    "terminal": {
+     "retained": 0,
+     "original_edge": 0,
+     "fold": 0,
+     "exposed_limit": 0,
+     "vertex": 0,
+     "flat": 0
+    },
+    "geometry": {
+     "retained": 0,
+     "original_edge": 0,
+     "fold": 0,
+     "exposed_limit": 0,
+     "vertex": 0,
+     "flat": 0,
+     "face": 0
+    },
+    "predicted_first_face": 0,
+    "no_further_edge": 0,
+    "first_touches_storage": 0,
+    "any_storage": 0,
+    "adjacent": {
+     "ocean": 0,
+     "pond": 0,
+     "ice": 0,
+     "river_storage": 0
+    },
+    "restricted": 0,
+    "incomplete_fan": 0,
+    "dry_unconstrained": 0,
+    "dry_predicted": 0,
+    "dry_behind_crest": 0,
+    "behind_crest": 0,
+    "highest_gap": [],
+    "highest_rate": [],
+    "highest_dry_gap": []
+   }
+  },
+  "original_5m": {
+   "original": {
+    "total": 11162,
+    "terminal": null,
+    "geometry": null,
+    "predicted_first_face": 11113,
+    "no_further_edge": 10518,
+    "first_touches_storage": 107,
+    "any_storage": 111,
+    "adjacent": {
+     "ocean": 15,
+     "pond": 84,
+     "ice": 0,
+     "river_storage": 21
+    },
+    "restricted": 16,
+    "incomplete_fan": 186,
+    "dry_unconstrained": 10972,
+    "dry_predicted": 10924,
+    "dry_behind_crest": 5491,
+    "behind_crest": 5572,
+    "highest_gap": [
+     {
+      "donor": 502822,
+      "fraction": 0.5,
+      "Q": 0.009944885963900713,
+      "width_m": 10.0,
+      "signed_gap_m": 4.541551983985869,
+      "grade": -0.9083061856021655,
+      "route": "original",
+      "station": "original",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": -2.105597695845063e-05
+     }
+    ],
+    "highest_rate": [
+     {
+      "donor": 499239,
+      "fraction": 0.25,
+      "Q": 3.996042428242251,
+      "width_m": 10.0,
+      "signed_gap_m": 0.1404819456759654,
+      "grade": -0.028096409020381758,
+      "route": "original",
+      "station": "original",
+      "side": "right",
+      "breaks": 0.0,
+      "adjacent": [
+       "pond"
+      ],
+      "complete_fan": false,
+      "ineligible_length_m": 4.999999999998006,
+      "crest_minus_stage_m": 9.942591105982501e-08
+     }
+    ],
+    "highest_dry_gap": [
+     {
+      "donor": 502822,
+      "fraction": 0.5,
+      "Q": 0.009944885963900713,
+      "width_m": 10.0,
+      "signed_gap_m": 4.541551983985869,
+      "grade": -0.9083061856021655,
+      "route": "original",
+      "station": "original",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": -2.105597695845063e-05
+     }
+    ]
+   },
+   "continuing": {
+    "total": 1367,
+    "terminal": {
+     "retained": 16,
+     "original_edge": 104,
+     "fold": 1168,
+     "exposed_limit": 79,
+     "vertex": 0,
+     "flat": 0
+    },
+    "geometry": {
+     "retained": 16,
+     "original_edge": 104,
+     "fold": 4,
+     "exposed_limit": 36,
+     "vertex": 0,
+     "flat": 0,
+     "face": 1207
+    },
+    "predicted_first_face": 130,
+    "no_further_edge": 121,
+    "first_touches_storage": 131,
+    "any_storage": 146,
+    "adjacent": {
+     "ocean": 28,
+     "pond": 106,
+     "ice": 0,
+     "river_storage": 21
+    },
+    "restricted": 95,
+    "incomplete_fan": 104,
+    "dry_unconstrained": 1179,
+    "dry_predicted": 0,
+    "dry_behind_crest": 612,
+    "behind_crest": 701,
+    "highest_gap": [
+     {
+      "donor": 422092,
+      "fraction": 0.75,
+      "Q": 0.030191864254043986,
+      "width_m": 10.0,
+      "signed_gap_m": 9.537163642395655,
+      "grade": -1.9074326817498461,
+      "route": "exposed_limit",
+      "station": "exposed_limit",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [
+       "ocean"
+      ],
+      "complete_fan": true,
+      "ineligible_length_m": 4.999999999999112,
+      "crest_minus_stage_m": -2.3364937362657656e-07
+     }
+    ],
+    "highest_rate": [
+     {
+      "donor": 499239,
+      "fraction": 0.25,
+      "Q": 3.996042428242251,
+      "width_m": 10.0,
+      "signed_gap_m": 0.1404819456759654,
+      "grade": -0.028096409020381758,
+      "route": "original_edge",
+      "station": "original_edge",
+      "side": "right",
+      "breaks": 0.0,
+      "adjacent": [
+       "pond"
+      ],
+      "complete_fan": false,
+      "ineligible_length_m": 4.999999999998006,
+      "crest_minus_stage_m": 9.942591105982501e-08
+     }
+    ],
+    "highest_dry_gap": [
+     {
+      "donor": 690206,
+      "fraction": 0.5,
+      "Q": 0.036124793104034436,
+      "width_m": 10.0,
+      "signed_gap_m": 3.0144372465240394,
+      "grade": -4.022823740790216e-15,
+      "route": "fold",
+      "station": "face",
+      "side": "left",
+      "breaks": 1.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": 1.5971620541677112e-06
+     }
+    ]
+   },
+   "new": {
+    "total": 140,
+    "terminal": {
+     "retained": 0,
+     "original_edge": 0,
+     "fold": 124,
+     "exposed_limit": 16,
+     "vertex": 0,
+     "flat": 0
+    },
+    "geometry": {
+     "retained": 0,
+     "original_edge": 0,
+     "fold": 0,
+     "exposed_limit": 10,
+     "vertex": 0,
+     "flat": 0,
+     "face": 130
+    },
+    "predicted_first_face": 10,
+    "no_further_edge": 10,
+    "first_touches_storage": 10,
+    "any_storage": 13,
+    "adjacent": {
+     "ocean": 3,
+     "pond": 10,
+     "ice": 0,
+     "river_storage": 0
+    },
+    "restricted": 16,
+    "incomplete_fan": 0,
+    "dry_unconstrained": 122,
+    "dry_predicted": 0,
+    "dry_behind_crest": 61,
+    "behind_crest": 69,
+    "highest_gap": [
+     {
+      "donor": 448853,
+      "fraction": 0.75,
+      "Q": 0.056742137012645404,
+      "width_m": 10.0,
+      "signed_gap_m": 3.8794364712447873,
+      "grade": -0.7758867025953105,
+      "route": "exposed_limit",
+      "station": "exposed_limit",
+      "side": "left",
+      "breaks": 0.0,
+      "adjacent": [
+       "pond"
+      ],
+      "complete_fan": true,
+      "ineligible_length_m": 5.00000000000099,
+      "crest_minus_stage_m": -2.9582677143480396e-06
+     }
+    ],
+    "highest_rate": [
+     {
+      "donor": 742982,
+      "fraction": 0.5,
+      "Q": 0.7278236103791438,
+      "width_m": 10.0,
+      "signed_gap_m": 0.3189406586639141,
+      "grade": 9.827208491408612e-15,
+      "route": "fold",
+      "station": "face",
+      "side": "left",
+      "breaks": 1.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": 1.9103892334726424e-07
+     }
+    ],
+    "highest_dry_gap": [
+     {
+      "donor": 558722,
+      "fraction": 0.75,
+      "Q": 0.03204152968314427,
+      "width_m": 10.0,
+      "signed_gap_m": 1.2164448723260648,
+      "grade": -1.0486056467584604e-13,
+      "route": "fold",
+      "station": "face",
+      "side": "left",
+      "breaks": 1.0,
+      "adjacent": [],
+      "complete_fan": true,
+      "ineligible_length_m": 0.0,
+      "crest_minus_stage_m": -1.5311723586819426e-05
+     }
+    ]
+   }
+  }
+ }
+}

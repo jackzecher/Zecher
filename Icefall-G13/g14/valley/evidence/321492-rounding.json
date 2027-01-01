@@ -1,0 +1,373 @@
+{
+ "seed": 321492,
+ "code": {
+  "rounding.py": "e1936db75e61c635144b5275207bed2d00371c112159b1bd693991fc0d432e0c",
+  "water.py": "cb635a598ca1b3038f776d6887fd839f55fd6645d1f919e9fed6192c501dc6dc",
+  "storage.cpp": "aa12f4592f8a69192c31355ff5e494e2be1def4b9e0069a2facc841e6201f4ac",
+  "windows.py": "e961d98d7c868d7e07ebd2500c94a08f0c45a7a7ad34c1726f55f339ed70514e",
+  "pulses.py": "565a75209d3a25247c5468102ac2f97bf5069d61af4699df9ac2d32cde289194",
+  "terrain.py": "8ec1d84ab364ead04e6323f40fd9884a6f70e693b286546fc176ec4e398adf32",
+  "ROUNDING.md": "d4051e5cf990dd350d3a81e28a3d25ec485799b044f47de5e8e06b05811ec9de"
+ },
+ "checked": {
+  "pulses": 120,
+  "refined": 12,
+  "diversion/pulses": 6
+ },
+ "protocol": "d4051e5cf990dd350d3a81e28a3d25ec485799b044f47de5e8e06b05811ec9de",
+ "replays": [
+  {
+   "label": "draw3",
+   "case": "ref",
+   "radius": 120,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 8,
+   "independent_flags": 8,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    4.342867897591142e-15,
+    3.4724627893617854e-15,
+    2.4600225862629383e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    6.776263578034403e-21,
+    1.0164395367051604e-20
+   ],
+   "group": "pulses",
+   "signature": "dd0e84a3469e10828a0c18fae3d47b61e6984dae780da8e778e8a3ff9ab73f0b"
+  },
+  {
+   "label": "draw3",
+   "case": "ref",
+   "radius": 120,
+   "division": 4,
+   "dt": 1.0,
+   "original_flags": 6,
+   "independent_flags": 6,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    2.8169016134870726e-15,
+    1.8065363094055273e-15,
+    1.6495682719464254e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    5.505714157152952e-21,
+    1.6940658945086007e-20
+   ],
+   "group": "pulses",
+   "signature": "0c21410c87f31fc98b6dd93940cdb0349c7e50825c2941a88488f021b2e53c34"
+  },
+  {
+   "label": "draw4",
+   "case": "ref",
+   "radius": 120,
+   "division": 2,
+   "dt": 0.5,
+   "original_flags": 2,
+   "independent_flags": 2,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    2.678495864141501e-15,
+    1.4802198428553543e-15,
+    1.1534313882309662e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.2705494208814505e-21,
+    6.776263578034403e-21
+   ],
+   "group": "pulses",
+   "signature": "514617fafecf14e2cb849e619ba2e22886574f9e552597b681704f7377086ab4"
+  },
+  {
+   "label": "draw4",
+   "case": "ref",
+   "radius": 120,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 1,
+   "independent_flags": 1,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    3.3622376441174773e-15,
+    1.3690275763273929e-15,
+    1.2809187212024953e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    3.1763735522036263e-21,
+    3.3881317890172014e-21
+   ],
+   "group": "pulses",
+   "signature": "aafb4e5b33a6166a8b6e04b0d33ee6e897888740d8f63a8638875019a39a9b2b"
+  },
+  {
+   "label": "peakCross",
+   "case": "free",
+   "radius": 60,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 0,
+   "independent_flags": 0,
+   "pressure_outliers": [
+    {
+     "ratio": 0.9,
+     "max_depth_m": 2.9124035633317176e-108,
+     "width_m": 1.7932829573535953e-107,
+     "pressure": 2.47e-322,
+     "momentum": 2.2e-322,
+     "pressure_decimal": "2.4861158010e-322",
+     "momentum_decimal": "2.2098807120e-322",
+     "momentum_ratio_decimal": "0.888888888888889",
+     "pressure_error_subnormal_steps": 0.3195440103933969,
+     "momentum_error_subnormal_steps": 0.27151643520586943
+    }
+   ],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 448
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    1.9069033763130902e-15,
+    1.6230201317074883e-15,
+    1.15329080480232e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    5.929230630780102e-21,
+    6.776263578034403e-21
+   ],
+   "group": "pulses",
+   "signature": "f7c841dc16e2ce8976d1df41588339b37cbdd7a178e7afd345a30452ff924a55"
+  },
+  {
+   "label": "peakProduct",
+   "case": "ref",
+   "radius": 120,
+   "division": 4,
+   "dt": 1.0,
+   "original_flags": 1,
+   "independent_flags": 1,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    3.2611010952461474e-15,
+    3.36978425777667e-15,
+    1.838023100677145e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.0164395367051604e-19,
+    3.2526065174565133e-19
+   ],
+   "group": "pulses",
+   "signature": "21c604b153d8bc16d35c7c07730190f6ae566510330503842ae219392a708332"
+  },
+  {
+   "label": "peakProduct",
+   "case": "free",
+   "radius": 60,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 0,
+   "independent_flags": 0,
+   "pressure_outliers": [
+    {
+     "ratio": 0.9,
+     "max_depth_m": 2.1458772928133102e-108,
+     "width_m": 1.958642078298453e-107,
+     "pressure": 1.5e-322,
+     "momentum": 1.33e-322,
+     "pressure_decimal": "1.4741248724e-322",
+     "momentum_decimal": "1.3103332199e-322",
+     "momentum_ratio_decimal": "0.888888888888889",
+     "pressure_error_subnormal_steps": 0.16338041714767013,
+     "momentum_error_subnormal_steps": 0.478560370797929
+    }
+   ],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 497
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    1.4590648015291191e-15,
+    1.2857112216163805e-15,
+    1.4434352155519026e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    4.0657581468206416e-20,
+    4.336808689942018e-19
+   ],
+   "group": "pulses",
+   "signature": "6b219b63b933f1bb9aee035fee72498b40d446df302381d6a7880736347b2b9e"
+  },
+  {
+   "label": "peakProduct",
+   "case": "ref",
+   "radius": 60,
+   "division": 4,
+   "dt": 1.0,
+   "original_flags": 1,
+   "independent_flags": 1,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    3.215765000667983e-15,
+    2.149284875132329e-15,
+    1.2842708262608385e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.2197274440461925e-19,
+    3.2526065174565133e-19
+   ],
+   "group": "pulses",
+   "signature": "eba7a0219b3f9ac04cde2d3addb40dab2ead6d2d1767403484f19b7096e3b2c4"
+  },
+  {
+   "label": "peakCross",
+   "case": "refine",
+   "radius": 60,
+   "division": 16,
+   "dt": 0.125,
+   "original_flags": 7,
+   "independent_flags": 7,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    3.9639562664075926e-14,
+    7.260808920368417e-15,
+    4.651199863443714e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    9.740878893424454e-21,
+    6.776263578034403e-21
+   ],
+   "group": "refined",
+   "signature": "d5b13a3b1ad01f69b0a9e7e101dd3cc567232e23a44c8cb9f5c035a924573b4a"
+  }
+ ],
+ "details": {
+  "321492-cells-0.json": "1923798eb3bd4028333dcd91063c42c641a3226ea853d97108e17b64bd1b45ec"
+ }
+}

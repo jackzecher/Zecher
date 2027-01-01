@@ -1,0 +1,76 @@
+{
+ "seed": 281115,
+ "code": "4e60b86a5417b4ce4e97db15de4f562e028c3aa04bfa70ec3e5b659e3ac19454",
+ "source": "1467e6bc338f3bd8935b1c129e70a4504ed0f1f791b2095051de511da0cce55a",
+ "solver": "aa12f4592f8a69192c31355ff5e494e2be1def4b9e0069a2facc841e6201f4ac",
+ "protocol": "16cb1ed5c4f27857b08d9e595f8ea1dada86f980ef32012ee353a65912711278",
+ "records": [
+  {
+   "label": "draw1",
+   "division": 8,
+   "dt": 0.25,
+   "intervals": [
+    {
+     "at": 1.0,
+     "original_failure": false,
+     "events": 242,
+     "debit_credit_net": [
+      1.4199819207018233e-16,
+      1.049178737206624e-16
+     ],
+     "debit_credit_abs_sum": [
+      8.550857483090652e-16,
+      5.793836121134348e-16
+     ],
+     "debit_credit_max": [
+      5.551115123125783e-17,
+      5.551115123125783e-17
+     ],
+     "unchanged_counts": [
+      0,
+      0,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      0.0
+     ],
+     "exact_residual": -2.4691606579084474e-16,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    },
+    {
+     "at": 10.0,
+     "original_failure": true,
+     "events": 13983,
+     "debit_credit_net": [
+      1.0344040396504192e-16,
+      1.1472081593693024e-16
+     ],
+     "debit_credit_abs_sum": [
+      6.470198874134663e-15,
+      7.250140199776332e-15
+     ],
+     "debit_credit_max": [
+      4.163336342344337e-17,
+      4.163336342344337e-17
+     ],
+     "unchanged_counts": [
+      0,
+      0,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      0.0
+     ],
+     "exact_residual": -2.1816121990197216e-16,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    }
+   ]
+  }
+ ]
+}
