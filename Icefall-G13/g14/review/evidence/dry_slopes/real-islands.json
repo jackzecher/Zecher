@@ -285,6 +285,40 @@
    "peak": "6 to 8",
    "gentle_share_of_land": 41.8,
    "median_slope": 8.6
+  },
+  "all281": {
+   "land_km2": 168.8,
+   "highest": 1419,
+   "low_km2": 113.5,
+   "classes": [
+    6.6,
+    17.4,
+    17.9,
+    14.6,
+    16.9,
+    10.6,
+    16.0
+   ],
+   "peak": "4 to 6",
+   "gentle_share_of_land": 38.0,
+   "median_slope": 11.4
+  },
+  "all321": {
+   "land_km2": 115.4,
+   "highest": 1252,
+   "low_km2": 67.7,
+   "classes": [
+    7.2,
+    12.3,
+    14.1,
+    10.5,
+    14.1,
+    14.6,
+    27.2
+   ],
+   "peak": "4 to 6",
+   "gentle_share_of_land": 25.9,
+   "median_slope": 20.9
   }
  },
  "middle_of_real": [

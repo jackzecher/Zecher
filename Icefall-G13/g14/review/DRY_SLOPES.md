@@ -72,6 +72,17 @@ Low ground splits into flatter plains and steeper hills. The even ramps of 4 to 
 
 **Stage 1.** The rule hardly matters for the results on step length. At 25,000 and 6,250 years rock turned to soil is 22 and 85 km³ on 281115 with and without it, rock removed by waves 172 and 72 against 173 and 72.
 
+**Halved steps.** Without the rule, step length hardly matters for the soil any more:
+
+| Standard steps → halved | 281115, unchanged | 281115, real lakes | 321492, unchanged | 321492, real lakes |
+|---|---:|---:|---:|---:|
+| Bare ground, % | 22.0 → 13.6 | 10.1 → 11.2 | 24.4 → 17.2 | 12.9 → 13.6 |
+| Thin next to thick, % | 15.7 → 5.9 | 2.9 → 2.8 | 16.8 → 7.5 | 3.0 → 3.3 |
+| Gentle lowland, km² | 57.8 → 61.3 | 48.3 → 49.6 | 34.9 → 34.6 | 28.8 → 28.6 |
+| Land, km² | 158 → 167 | 158 → 166 | 108 → 119 | 108 → 117 |
+
+So most of the change in bare ground that I had put down to step length came from this rule. Land area still depends on the step. That is the wave attack ([STEPS.md](STEPS.md)).
+
 ## Guesses against results
 
 | | Guess | Result |
@@ -80,7 +91,13 @@ Low ground splits into flatter plains and steeper hills. The even ramps of 4 to 
 | 2 | Bare ground below 16%, isolated bare spots down by over 80% | True: 10.1 and 12.9%, down by 87 and 90% |
 | 3 | Loose cover on land thicker by more than a quarter | True: +50% and +30% |
 | 4 | Gentle lowland shrinks by less than 3 km² | **False:** −9.5 and −6.1 km² |
-| 5 | Halving the steps changes bare ground by less than 4 points | running |
+| 5 | Halving the steps changes bare ground by less than 4 points | True: 1.1 and 0.8 points, against 8.4 and 7.3 in the unchanged model |
+| 6 | In at least five of seven real islands low ground does not peak at 4 to 6° | **False:** four of seven |
+| 7 | Real lakes are closer to the real islands in at least four of seven slope classes, both seeds | **False:** 3 and 4 |
+| 8 | All three repairs: gentle lowland at least as large as standard, both seeds | **False:** 64.1 against 57.6 on 281115, but 29.9 against 34.5 on 321492 |
+| 9 | All three: bare ground below 10%, thin next to thick below 4% | True: 5.7 and 6.3%, 1.6 and 1.8% |
+| 10 | All three: median slope of all land 8 to 15°, both seeds | **False:** 12.6° on 281115, but 21.8° on 321492 |
+| 11 | All three: mean height below 215 m, both seeds | **False:** 202 m and 221 m |
 
 ## Cause
 
@@ -174,3 +191,24 @@ Full histories, both seeds, standard steps, original rock: split wave attack, so
 9. Bare ground is below 10% and thin soil next to thick below 4% of neighbours on both seeds.
 10. The median slope of all land lies between 8 and 15° on both seeds.
 11. Mean height is below 215 m on both seeds, against about 261 m. That is a cost.
+
+**Result, 15:14 UTC.** One history per seed.
+
+| Today | 281115, standard (4) | all three | 321492, standard (4) | all three |
+|---|---:|---:|---:|---:|
+| Bare ground, % | 21.7 to 22.1 | **5.7** | 24.1 to 24.6 | **6.3** |
+| Thin next to thick, % | 15.4 to 15.8 | **1.6** | 16.8 to 17.0 | **1.8** |
+| Loose material on land, million m³ | 248 to 264 | 294 | 181 to 190 | 221 |
+| Land, km² | 158.0 to 158.5 | 167.8 | 107.9 to 108.6 | 114.9 |
+| Gentle lowland, km² | 57.6 to 58.6 | 64.1 | 34.5 to 35.5 | **29.9** |
+| Median slope, ° | 13.1 to 13.3 | 12.6 | 14.4 to 14.7 | **21.8** |
+| Rivers over 0.1 m³/s, km | 96 to 100 | 104 | 57 to 61 | 63 |
+| **Mean height, m** | 260 to 262 | **202** | 261 to 264 | **221** |
+| **Ground over 50°, %** | 3.9 to 4.2 | **1.9** | 5.5 to 5.9 | **2.4** |
+
+- **Soil is continuous, on both seeds.**
+- **The idea that better soil smooths the hills works on one seed only.** On 281115 lowland and slope are back at or above standard. On 321492 they are not.
+- **Cliffs are halved on both.** That speaks against adopting the three together as they are.
+- Share of low ground by slope, as in the table of real islands: 7, 17, 18, 15, 17, 11, 16% on 281115 and 7, 12, 14, 11, 14, 15, 27% on 321492. Both still have more low ground over 20° than the middle of the seven islands, 8%. Only Auckland and Great Barrier, at 24 and 23%, come near.
+
+Running: the same with halved steps and with a second rounding variant, both seeds.
