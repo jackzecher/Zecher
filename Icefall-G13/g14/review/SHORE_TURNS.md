@@ -558,12 +558,16 @@ Registered 20:57 UTC, for links that turn uphill, 8 turns, pooled over stage 1. 
 | 281115 | F = 0.5, 16 turns | 19.8 | 170.2 | 231.9 | 176.6 | 347.7 | 223.3 |
 | 281115 | F = 1, 8 turns | 18.2 | 171.1 | 231.7 | 177.5 | 347.2 | 219.6 |
 | 281115 | F = 1, 16 turns | 16.8 | 172.0 | 230.9 | 179.5 | 348.1 | 218.6 |
+| 281115 | F = 1, 32 turns | 15.8 | 173.2 | 231.3 | 177.8 | 349.7 | 222.6 |
+| 281115 | F = 1, half steps, 4 turns | 19.5 | 180.1 | 232.4 | 174.8 | 345.1 | 222.1 |
 | 321492 | F = 0, 8 turns | 38.3 | 128.0 | 202.4 | 169.9 | 287.4 | 188.0 |
 | 321492 | F = 0, 16 turns | 30.1 | 135.1 | 201.3 | 170.9 | 292.6 | 190.6 |
 | 321492 | F = 0.5, 8 turns | 16.7 | 146.5 | 200.3 | 171.4 | 300.1 | 192.7 |
 | 321492 | F = 0.5, 16 turns | 15.3 | 147.4 | 199.9 | 171.7 | 302.5 | 193.3 |
 | 321492 | F = 1, 8 turns | 14.3 | 147.9 | 199.8 | 172.7 | 300.9 | 192.3 |
 | 321492 | F = 1, 16 turns | 12.9 | 149.1 | 199.3 | 173.7 | 302.8 | 194.5 |
+| 321492 | F = 1, 32 turns | 11.8 | 150.1 | 199.3 | 173.7 | 302.6 | 193.5 |
+| 321492 | F = 1, half steps, 4 turns | 16.1 | 154.1 | 199.8 | 173.1 | 297.5 | 190.1 |
 
 What waves no longer take, soil making mostly takes instead. Rock broken by all processes falls by only 1.4 and 1.2% from F = 0 to F = 1. With F = 1 and 8 turns, 19.8 and 14.8 of the 24.5 and 19.7 km³ that fell in place were not cleared by the end of their own attack.
 
@@ -587,6 +591,13 @@ What waves no longer take, soil making mostly takes instead. Rock broken by all 
 65. No load gets stuck at a river mouth in any stage, on both seeds.
 66. With F = 1 less of the shore today has ground over 30 m within 150 m, on both seeds.
 
+Registered 21:12 UTC: full and half steps in stage 3 again with `later_steps.py`, this time with F = 1 and from the end of its own stage 1.
+
+67. Half steps in stage 3 lose less than half as much land as without the rule, so less than 1.8 and 1.5 km², on both seeds.
+68. The gap in mean height stays over 3 m, on both seeds, because it goes with soil and not with waves.
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
+
+**What this means for the debris rule.** At the four dates of the single-step test, the sand bar rate clears 1.1 m of loose ground in 700 to 2,700 years at the median point that lost rock. A pile of 10 m would take 7,000 to 25,000 years. That is hundreds to thousands of times longer than the decades in the review. The review covers soft rock only, and blocks of hard rock can lie longer. Still, F = 0.5 and F = 1 leave debris in front of cliffs far longer than this evidence supports. The steadier numbers are no reason to choose them. The clearing rate itself, 0.25 times exposure over spacing, comes from the model and has no measurement behind it here.
