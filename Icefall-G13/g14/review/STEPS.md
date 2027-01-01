@@ -4,16 +4,22 @@ January 1, 2027. Found while checking the [glacial hole](HOLE.md). Open item G03
 
 ## Answer
 
-**Yes, a lot, and two causes explain most of it.** Both are in how a long step is applied, not in the physics the model intends.
+**Yes, a lot, and two causes explain most of it.** Both are in how a long step is applied, not in the physics the model intends. **With both repaired, today's land area and mean height hardly depend on the step any more. The price is an island about 65 m lower, with half the cliffs.**
 
 1. **Waves cut too much in long steps.** When a cliff starts to retreat, it runs inland for the whole step on its first wave strength. The shallow platform it leaves behind should weaken the waves, but the exposure map is made only once per step. At the standard 25,000 years waves remove 172 km³ of rock on 281115, at 3,125 years 59.
-2. **Soil shields rock for too long.** Soil is made once per step and then protects the rock for the whole step, also where rivers and slides would carry it off. Rock turned to soil rises from 22 to 117 km³, and it is still rising at the shortest step.
+2. **Soil shields rock for too long.** Soil is made once per step and then protects the rock for the whole step, also where rivers and slides would carry it off. Rock turned to soil rises from 22 km³ to 117 at 3,125 years and 147 at 781.
 
 Waves decide how much land survives. Soil decides how high it stands.
+
+![Unchanged, rock turned to soil rises from 22 to 147 km³ as steps shorten. With both repairs it starts at 133 and ends at 160](evidence/steps/repair.png)
+
+Neither repair is proposed for production yet. They bring out rates that were chosen with long steps, above all a soil rate that looks high ([below](#is-the-soil-rate-itself-right-registered-1420-utc)). And a third error changes the soil and the slopes on both sides of this comparison: [DRY_SLOPES.md](DRY_SLOPES.md).
 
 ![Rock removed by waves falls and rock turned to soil rises as steps get shorter](evidence/steps/steps.png)
 
 **The wave part has a cheap repair, but it mostly moves the loss.** Splitting only the wave attack into 4 to 8 parts, each with a fresh exposure map, closes 72 to 86% of the gap at the standard step. In [full histories](#todays-island-with-the-split-wave-attack) it keeps 10 to 12 km² more land. Of the 25 km³ of rock it saves in stage 1 only 7 are still saved today. Rivers, slides and ice take the rest.
+
+**The soil part now has a repair too.** [`soil_follow.py`](soil_follow.py) lets soil form while it is carried off. It uses the model's own numbers. See [Both repairs](#both-repairs).
 
 ## Stage 1 by step length
 
@@ -92,6 +98,40 @@ Gentle lowland is the original rule: dry, below 200 m, slope under 8°, on 60 m 
 - Rock type: on 281115 most of the extra land is on middling rock (5.4 km² with an erosion multiplier of 1 to 2, 3.9 with 2 to 4). On 321492 it is spread over all types. The split does not pick one rock.
 - Soil making is not booked in finished histories.
 
+## Both repairs
+
+**Stage 1, 281115, original rock.** Split wave attack in parts of 3,125 years, and soil that forms while it is carried off.
+
+| Step, years | 25,000 | 12,500 | 6,250 | 3,125 | 1,563 | 781 |
+|---|---:|---:|---:|---:|---:|---:|
+| Rock turned to soil, km³, unchanged | 22 | 50 | 85 | 117 | 138 | 147 |
+| **with both repairs** | **133** | **151** | **155** | **156** | **160** | |
+| Mean height, m, unchanged | 222 | 235 | 213 | 189 | 170 | 162 |
+| **with both repairs** | **164** | **144** | **146** | **148** | **145** | |
+| Land, km², unchanged | 140 | 183 | 206 | 215 | 219 | 221 |
+| **with both repairs** | **202** | **221** | **217** | **212** | **219** | |
+| Time, s, unchanged | 42 | 75 | 164 | 280 | 572 | 1,428 |
+| **with both repairs** | **80** | **120** | **172** | **258** | **621** | |
+
+The unchanged model approaches the repaired one as its steps shorten, as it should. It is not there yet at 781 years. If its last two changes keep shrinking at the same rate, it ends near 153 km³ and 158 m. So the repair is close for soil and perhaps 10 to 15 m too low for height.
+
+**Today's island, full histories.** One each, standard range from four.
+
+| Today | 281115, standard (4) | both repairs | both, half steps | 321492, standard (4) | both repairs | both, half steps |
+|---|---:|---:|---:|---:|---:|---:|
+| Land, km² | 158.0 to 158.5 | 168.3 | 166.9 | 107.9 to 108.6 | 118.6 | 118.6 |
+| Mean height, m | 260 to 262 | **194** | 191 | 261 to 264 | **200** | 199 |
+| Mean loose material, m | 1.6 to 1.7 | 1.28 | 1.26 | 1.7 to 1.8 | 1.41 | 1.41 |
+| Gentle lowland, km² | 57.6 to 58.6 | 85.4 | 72.2 | 34.5 to 35.5 | 49.8 | 41.1 |
+| Median slope, ° | 13.1 to 13.3 | 7.9 | 9.9 | 14.4 to 14.7 | 9.0 | 11.2 |
+| **Ground over 50°, %** | 3.9 to 4.2 | **1.8** | 2.2 | 5.5 to 5.9 | **2.6** | 3.0 |
+| Bare ground, % | 21.7 to 22.1 | 9.9 | 7.6 | 24.1 to 24.6 | 11.6 | 8.7 |
+| Rivers over 0.1 m³/s, km | 96 to 100 | 81 | 82 | 57 to 61 | 57 | 58 |
+
+- Land, height and loose material hold still when all steps are halved. In the unchanged model land grows by 8 and 10 km².
+- **Slope, lowland and bare ground still move.** They depend on the lake rule of [DRY_SLOPES.md](DRY_SLOPES.md), which acts on ground that is lowered by 8 cm within a step.
+- **Cliffs pay:** ground over 50° falls by more than half at standard steps.
+
 ## Guesses against results
 
 | | Guess | Result |
@@ -108,12 +148,25 @@ Gentle lowland is the original rule: dry, below 200 m, slope under 8°, on 60 m 
 | 10 | The split attack moves today's land at least half of the way to the half-step history | True, 150% and 100%. On 281115 it overshoots |
 | 11 | With the split, halving the steps changes today's land less than half as much | True, −2.6 instead of +8.3 km², +1.3 instead of +10.2 |
 | 12 | Loose material and bare ground still change with the steps | **Half wrong.** Bare ground does, 24 to 13% and 30 to 19%. Mean loose material changes by 3% and 8% only |
+| 13 | At 25,000 years the soil repair closes more than half of the soil gap | True, and it overshoots the 3,125 value it was measured against: 133 against 117. The 781 value is 147 |
+| 14 | With both repairs soil and mean height change by less than 15% from 12,500 to 6,250, without the soil repair soil by more than 30% | True: 2% and 1%, against 40% |
+| 15 | At 781 years the unchanged model makes 140 to 170 km³ of soil at a mean height of 130 to 160 m | **Half wrong.** 147 km³, but 162 m and still falling. The rule for rejecting the repair, outside both ranges, is not met |
+| 16 | With both repairs halving the steps changes land, height and loose material by less than a third of the unchanged model | True in five of six cases. Mean height on 321492 changes by 1.5 m, and by 1.7 in the unchanged model |
+| 17 | With both repairs today's island is lower on both seeds | True, by 67 and 62 m |
+| 18 | Each halving of the wave map spacing lowers rock removed by waves by at least 5 km³, and land grows | True for the one halving that was run, 75 to 49 km³, land 197 to 220 km². The second was stopped when GPT asked for no more runs on this |
+| 19 | With a fifth of the soil rate 20 to 70 km³ turn to soil on 281115, and that changes by less than 15% from 25,000 to 6,250 years | **False:** 66 and 77 km³, 16% |
+| 20 | Mean height is then above 222 m | True, 256 and 229 m |
+| 21 | In a full history with that soil rate mean height today is 230 to 300 m | **False** on the one seed that was run, 321492: 306 m |
+| 22 | Bare ground is above the standard | True there, 39% against 24%. Median slope rises to 25°, ground over 50° to 9% |
+| 23 | Halving the steps then changes mean height by less than 15 m | Not tested. Three of the four runs were dropped for the more urgent [DRY_SLOPES.md](DRY_SLOPES.md) |
 
 ## Limits
 
 - **Shorter steps are closer to the model's own equations, not proven closer to nature.** Wave, soil and river rates in G13 were chosen with the standard steps. Changing the step without looking at them again changes the balance.
 - **The wave map itself is coarse.** GPT showed on test cliffs that the first two map cells in front of a cliff are never sampled ([W1](https://github.com/jackzecher/Zecher/blob/3e95cacd90d7f04e71e9c04c7a5a6c1268856989/Icefall-G13/g14/platform/README.md)). In stage 1 that is 480 m. So waves settle here at a value that still depends on the map.
-- **Soil has not settled at 3,125 years.** The land is still getting lower with every halving.
+- **The soil rate decides the height.** On 321492 today's mean height is 200 m with the model's own rate and 306 m with a fifth of it. Neither is shown to be right.
+- **The unchanged model has not settled at 781 years**, the shortest step tested.
+- The soil repair at 1,563 years was run without splitting the waves, because parts of 3,125 years are longer than that step.
 - **One run per point**, so rounding adds about 2 km² to land area after stage 1 (139.4 to 141.0 in four F1 variants).
 - **The step tests cover stage 1.** Later stages were not taken apart process by process.
 - Stage 1 ends exactly when the sea level formula changes, so its last step stands at −78 m whatever its length. Land is counted above present sea level and not affected directly.

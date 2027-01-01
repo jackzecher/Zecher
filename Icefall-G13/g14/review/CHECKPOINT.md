@@ -19,6 +19,8 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **GPT task 11, fracture abundance:** done. Published length per area supports 11,936 fractures, not 4,200 (F2). All 15 runs scored on both seeds. Ice digs a very deep hole on 281115 with F1, see task 12. See `ABUNDANCE.md`. Scratch states are not in Git. Rebuild with `fabric_abundance.py`.
 - **GPT task 12, glacial hole on 281115:** done. A mountain collapse, decided by the state at −60,000 years, made deeper by a gap in `evac`. Four of four standard F1 histories here, none of four with half steps, not in GPT's own history. See `HOLE.md`. Rebuild with `hole.py` from stage 4 states.
 - **R1, machine differences:** solved. Compiler version, through fused multiply-adds. `-ffp-contract=off` makes g++ 13.3 and 14.2 agree bit for bit over a full history. See `PORTABLE.md`.
-- **GPT task 13, step length (running):** halving all steps changes the whole island. Stage 1 refinement with `steps.py`. See `STEPS.md`.
+- **GPT task 13, step length:** done. Two causes, two repairs, full histories with standard and halved steps. See `STEPS.md`. Not run: a fifth of the soil rate on 281115 and with halved steps.
+- **Lake rule on dry slopes:** see `DRY_SLOPES.md`. Same cause as GPT's lake change in `LAKES.md`, now on both seeds and against real islands. Running: halved steps without the rule, and all three repairs together (`real_lakes.py` on top of `coast_split.py` and `soil_follow.py`).
+- **GPT task 14, lowland summaries:** running `g14/lowrelief/survey.py` on the finished histories. Output in `evidence/L1`.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.

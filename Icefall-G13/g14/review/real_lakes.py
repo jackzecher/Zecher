@@ -1,4 +1,4 @@
-"""Experiment, not a proposal for production yet: only ground where water stood at routing gets lake mobility. See LAKES.md.
+"""Experiment, not a proposal for production yet: only ground where water stood at routing gets lake mobility. See DRY_SLOPES.md.
 Run:  python real_lakes.py BUILD NEW_BUILD      NEW_BUILD is an untouched copy of BUILD, which may already hold coast_split.py or soil_follow.py. Ground under ice keeps the old rule, and so do the dunes.
 """
 import hashlib, json, sys

@@ -4,7 +4,7 @@ draw shifts every random seed. coast splits only the wave attack into N parts, e
 shared is still, and the river mouths also get the last map, as in coast_split.py. With still and moving they keep the map of the step.
 coast=1:fresh makes a fresh exposure map in every step but does not split the attack. weather splits soil production and creep into N parts that take turns.
 map=K makes the wave map of the split attack K times finer than the 240 m of stage 1.
-lakes=real gives lake mobility only to ground where water stood at routing, as in real_lakes.py. See LAKES.md.
+lakes=real gives lake mobility only to ground where water stood at routing, as in real_lakes.py. See DRY_SLOPES.md.
 rate=F multiplies the soil production rate of the model by F.
 soil=follow lets soil form while it is being carried off, at the rate at which the same place lost soil since the last step. With no loss, or very short steps, it is the formula of the model.
 coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step.
