@@ -280,6 +280,40 @@
     7.85
    ]
   },
+  "upbunch": {
+   "mean_height_m": [
+    168.77
+   ],
+   "gentle_km2": [
+    214.42
+   ],
+   "loose_mean_m": [
+    4.41
+   ],
+   "land_km2": [
+    322.9
+   ],
+   "bare_pct": [
+    8.11
+   ]
+  },
+  "sandbunch": {
+   "mean_height_m": [
+    166.7
+   ],
+   "gentle_km2": [
+    213.09
+   ],
+   "loose_mean_m": [
+    4.52
+   ],
+   "land_km2": [
+    321.49
+   ],
+   "bare_pct": [
+    8.19
+   ]
+  },
   "c16": {
    "mean_height_m": [
     156.31,
@@ -587,6 +621,40 @@
    ],
    "bare_pct": [
     9.08
+   ]
+  },
+  "upbunch": {
+   "mean_height_m": [
+    170.05
+   ],
+   "gentle_km2": [
+    181.67
+   ],
+   "loose_mean_m": [
+    9.64
+   ],
+   "land_km2": [
+    276.18
+   ],
+   "bare_pct": [
+    9.26
+   ]
+  },
+  "sandbunch": {
+   "mean_height_m": [
+    169.49
+   ],
+   "gentle_km2": [
+    180.13
+   ],
+   "loose_mean_m": [
+    9.91
+   ],
+   "land_km2": [
+    274.29
+   ],
+   "bare_pct": [
+    9.12
    ]
   },
   "c16": {

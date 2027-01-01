@@ -170,7 +170,7 @@ By the rule fixed before, land area parts at the first date with land: 9.0 milli
 
 **Guesses 7 to 13:** 7 false, rivers give 60 / 28% of the mean gain of the two half-step runs. 8 false, the sea level matters. 9 false. 10 false, 3.6 m on 281115 and 0.2 m on 321492. 11 false, the second gain is 0.51 / 0.38 of the first. 12 false, 0.9 / 0.0 m. **13 true.**
 
-**What I would try next, not done:** break the wave attack into bunches of at most 12,500 or 6,250 years that take turns with uplift, rivers, soil and shore sand, and let each use the sea level of its own time. Which of these has to come in between is not known. Then test a whole history.
+**What I would try next, not done:** break the wave attack into bunches of at most 12,500 or 6,250 years that take turns with uplift, rivers, soil and shore sand, and let each use the sea level of its own time. Uplift and shore sand are not the ones that matter (below). Then test a whole history.
 
 ### Which process has to come between two wave attacks?
 
@@ -178,5 +178,14 @@ Registered 17:27 UTC, before the runs. Half steps, waves in every step. Only one
 
 14. Bunched spreading brings back at least a third of the missing wave erosion, on both seeds.
 15. Bunched uplift brings back less than a third, on both seeds.
+
+| Half steps, bunched into every second step | Waves, rock, km³ | Share brought back | Mean height, m |
+|---|---:|---:|---:|
+| Nothing | −18.4 / −18.6 | | +6.5 / +12.1 |
+| Waves | −5.3 / −5.2 | 71 / 72% | −1.4 / +2.1 |
+| Spreading of loose ground | −16.9 / −17.5 | 8 / 6% | +5.6 / +12.6 |
+| Uplift | −18.9 / −18.8 | −3 / −1% | +7.7 / +13.2 |
+
+**Guess 14 is false, 15 is true.** It is neither of the two. What is left: rivers, soil making and slopes, and the map of what is sea, which is drawn anew only once per step. Not tested. The uplift runs show a sediment error of 5·10⁻⁴, but only as a share of nothing: at most 0.0007 m³ in steps without uplift and export. In steps with uplift it is 5·10⁻¹² or less.
 
 Numbers: [books by date](evidence/early_steps/books/281115.json) for [both seeds](evidence/early_steps/books/321492.json), [one change at a time](evidence/early_steps/one-change.json). Made with `steps.py` and `step_books.py`.
