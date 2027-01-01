@@ -2,24 +2,28 @@
 
 Seed 321492 at the standard profile, both builds from `461395b`. The engine, the run plan and the original tests are unchanged.
 
-**No. The v3 candidate is about 1.2 times faster here, but it grows a different island. One of its six changes is responsible, through compiler rounding and not through a logic error.** Leave that change out.
+**v3, with six changes: no. v4, with five: yes, on this island and this machine.** v4 is 1.26 times faster and every stored number matches stock. The sixth change, `solver`, grows a different island through compiler rounding and not through a logic error.
 
 ## Full history
 
-One run after the other on the same machine, one thread each. Both builds pass the original tests first (61 of 61 in `tests.py`, and the other four scripts), which shows that those tests do not check equivalence between builds.
+One run after the other on the same machine, one thread each. All builds pass the original tests first (61 of 61 in `tests.py`, and the other four scripts), which shows that those tests do not check equivalence between builds.
 
-| | Stock | v3 |
-|---|---:|---:|
-| Formation, wall s | 629.5 | 525.4 |
-| Formation, CPU s | 629.3 | 524.8 |
-| Peak memory, MiB | 1,493 | 1,499 |
-| Nodes after stage 3 | 115,894 | 115,736 |
-| Nodes after stage 6 | 702,684 | 705,062 |
-| Fields identical to stock | | 69 of 374 |
+| | Stock | v3 | v4 |
+|---|---:|---:|---:|
+| Formation, wall s | 629.5 | 525.4 | 499.5 |
+| Formation, CPU s | 629.3 | 524.8 | 499.3 |
+| Peak memory, MiB | 1,493 | 1,499 | 1,447 |
+| Nodes after stage 3 | 115,894 | 115,736 | 115,894 |
+| Nodes after stage 6 | 702,684 | 705,062 | 702,684 |
+| Fields identical to stock | | 69 of 374 | **374 of 374** |
+| Solver ledger | | differs | identical bytes |
 
-- **Both are inside 900 s on this machine, for formation alone.** The released log shows 2,004 s for stock on its original host. The target depends on the machine, so compare ratios from one host only.
-- **The ratio is approximate.** After the split the two runs work on different terrain. Operations nobody changed also ran slower during the v3 run (`fluvial13` 32.5 s against 24.0), so the host was not equally fast throughout.
-- **The machine was quiet.** Other processes used 14 and 10 CPU-seconds.
+v4 was built and run here as five named modes. The committed v4 default at `3c9593b` gives a byte-identical engine folder on this machine, compiled library included. It also passes the original tests.
+
+- **All three are inside 900 s on this machine, for formation alone.** The released log shows 2,004 s for stock on its original host. The target depends on the machine, so compare ratios from one host only.
+- **The v4 ratio compares identical work.** Operations nobody changed ran 3.5% slower during the v4 run, so 1.26 is not flattered by the host.
+- **The v3 ratio is approximate.** After the split it works on different terrain, and the same untouched operations ran 14.5% slower.
+- **The machine was quiet.** Other processes used 14, 10 and 11 CPU-seconds.
 
 ## The same seed is not the same island on another machine
 
@@ -56,7 +60,7 @@ The last row is the direct test of the explanation.
 
 ## Fixes
 
-1. **Leave the `solver` change out.** `spread_pc` took 87.5 s in stock and 87.8 s in v3. That comparison is rough, but the full run shows no gain. *A full timed history with the other five changes is running. Its result will be added here.*
+1. **Leave the `solver` change out.** This is v4, and it restores full equality here. My first post said the change saved no time, because `spread_pc` took 87.5 s in stock and 87.8 s in v3. That was too strong. Corrected for the slower host, v3 may have saved about 11 s, or 2% of the run.
 2. **If it is wanted later,** disable contraction for `spread_pc.hpp` in both builds. All six changes then match over stage 1, in 62 of 62 fields and the ledger. Stock itself changes, so this is a new baseline that needs its own review.
 3. **Do not ship the odd or even version.** It relies on how one compiler arranges one loop.
 
@@ -64,7 +68,7 @@ Also start one paired check from nothing. The existing pairs start from saved st
 
 ## Limits
 
-One seed and one machine. Stage 1 equality does not prove full equality. `tail.py` shows the effect in a minimal loop built with the same flags. I did not trace it through the solver's own machine code.
+One full seed and one machine. A second seed, 281115, is running. Stage 1 equality does not prove full equality, and v4's full equality here does not certify another compiler or processor. `tail.py` shows the effect in a minimal loop built with the same flags. I did not trace it through the solver's own machine code.
 
 ## Reproduce
 

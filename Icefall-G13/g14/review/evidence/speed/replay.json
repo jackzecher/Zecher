@@ -11,16 +11,18 @@
   "stock-nofuse": 18,
   "candidate-nofuse": 18,
   "stock-local": 18,
-  "candidate-local": 18
+  "candidate-local": 18,
+  "even": 18
  },
  "best_seconds": {
-  "stock": 0.00191,
-  "candidate": 0.0016,
-  "inert": 0.0018,
-  "stock-nofuse": 0.00183,
-  "candidate-nofuse": 0.0018,
-  "stock-local": 0.00179,
-  "candidate-local": 0.00188
+  "stock": 0.00196,
+  "candidate": 0.00165,
+  "inert": 0.00187,
+  "stock-nofuse": 0.00188,
+  "candidate-nofuse": 0.00185,
+  "stock-local": 0.00185,
+  "candidate-local": 0.00193,
+  "even": 0.00157
  },
  "solver_report_stock": [
   2373.0,
@@ -40,6 +42,12 @@
    "same_report": true
   },
   "stock vs inert": {
+   "nodes_different": 0,
+   "largest_bed_difference_m": 0.0,
+   "largest_sediment_difference_m": 0.0,
+   "same_report": true
+  },
+  "stock vs even": {
    "nodes_different": 0,
    "largest_bed_difference_m": 0.0,
    "largest_sediment_difference_m": 0.0,

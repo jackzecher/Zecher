@@ -10,6 +10,8 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **Candidate at `201c06d`** (×1, ×5, ×20 at 24 panels): scored. See CANDIDATE.md.
 - **GPT TASK 06, in progress:** full 321492 history, stock against the v3 speed candidate, both from `461395b`. Timed one after the other with `bench.py`. Original tests pass on both builds (61 of 61 in `tests.py`). Raw states stay in scratch. If the container is lost, start again from `g14/performance/README.md`, with the same thread limits exported for both runs.
 - **Task 06 baseline done:** stock 321492 took 629.8 s here (released log: 2,004 s). The same seed gives a slightly different island on this machine, so a local `stage6.npz` must not be combined with the released viewer. Next: candidate timing, then export a viewer from the local state and score native ground on it.
-- **Tasks 06 and 07:** v3 is not equivalent. The `solver` change alone causes it, through compiler rounding. See `SPEED.md`. Running: a full history with the other five changes. Then: export a viewer from the local state and score native ground.
+- **Tasks 06 and 07:** done for 321492. v3 is not equivalent, v4 is, at 1.26 times the speed. See `SPEED.md`. Running: 281115 with stock and v4.
+- **Lake fix over a full history:** running. Several rounding variants of 321492 with v4 and with v4 plus `pond_stage.py`, scored by `twins.py`, whose measures and rule were fixed first.
+- **Next:** score native ground on a viewer exported from the local 321492 state.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.
