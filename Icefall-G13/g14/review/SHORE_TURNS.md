@@ -286,6 +286,16 @@ The gap is closed at the end of stage 1 and opens again in stages 2 and 3, with 
 
 **Guess 27 wrong** on both seeds, 6.8 and 10.9 m instead of less than 4.3 and 4.5 m. **Guess 28 wrong,** the land is 3.0 m higher and 1.4 m lower instead of at least 5 m higher. **Guess 29 right,** gentle lowland changes by 1.7 and 0.3 km². **Guess 36 right** for the corrected version.
 
+## Where full and half steps part after stage 1
+
+`later_steps.py` starts both step lengths from the same state at 2.7 million years ago, the corrected build with turns and `river`, and books every process through stages 2 and 3. Runs with half steps in only one of the two stages show where the gap opens. A second set of random draws shows how much is chance.
+
+Registered 19:54 UTC, before these runs.
+
+44. From the same state, half steps in stages 2 and 3 end with land at least 4 m higher 200,000 years ago than full steps, on both seeds.
+45. Half steps in stage 2 alone give more of this gap than half steps in stage 3 alone, on both seeds.
+46. Of all processes, the rock cut by rivers differs most between full and half steps, on both seeds.
+
 ## GPT's sand bar rule on this engine
 
 GPT asked for an independent test of its note T6. In the attack of the model a layer of debris gives the full pause however thin it is. The rule changes that for one kind of point: loose ground at or above the sea whose rock lies below the sea. Such a bar is cleared by volume, with a band of H = 1.1 m, and a part of it goes if the time runs out. `bar_rule.py` compiles GPT's `bar.hpp` of commit 383f356 next to my unchanged `shore.hpp`. H = 0 is the control.
