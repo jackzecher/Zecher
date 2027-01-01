@@ -1,6 +1,6 @@
 # January 1, 2027 • Formation kernel verification
 
-The candidate in [stage.py](stage.py) matched G13 on **2,884 field and ledger fingerprints** across 32 paired advances and eight final reroutes. Each comparison covers one typed field at one observation. Repeated observations include static mesh fields. These are equivalence checks on two seeds, not 2,884 independent tests of terrain quality.
+The six-change v3 experiment in [stage.py](stage.py) matched G13 on **2,884 field and ledger fingerprints** across 32 paired advances and eight final reroutes. Each comparison covers one typed field at one observation. Repeated observations include static mesh fields. These are equivalence checks on two seeds, not 2,884 independent tests of terrain quality.
 
 ## Replaying the same inputs
 
@@ -33,3 +33,9 @@ This record covers only the eight coupled pairs, diffusion input replays and fiv
 ## Full-history contradiction
 
 **Do not use v3 as an equivalent replacement.** At 09:22 UTC the [independent timing run](https://github.com/jackzecher/Zecher/pull/4#issuecomment-8277868910) reported a first shoreline ledger difference on 321492 at step 72, followed by different mesh sizes at stages 3 and 4. This is outside the saved-state continuations tested above. Keep both results visible. A repeat of the stock engine under the same conditions and separate changes are needed to isolate the cause. The candidate cannot inherit any full-history result merely by reproducing four-step continuations.
+
+### Isolated failure and revised default
+
+[Independent full run 06 and isolation 07](https://github.com/jackzecher/Zecher/pull/4#issuecomment-8278052282) found that on 321492 only 69 of 374 fields matched in the full run. The stock rerun matched itself in stage 1. Changing the solver alone reproduced the divergence. The reported first difference in bed and sediment was just 3.5 × 10⁻¹¹ m in step 70, before any change was visible in the shoreline ledger. Shrinking 2,373 equations to 2,368 altered rounding in the compiled reduction. Preserving parity of the loop length removed that difference on this call, as did disabling floating-point contraction on both paths. Neither adjustment is portable evidence of equivalence. Compaction saved no net solver time in this run.
+
+The default v4 build retains the original solver, including the original compiler settings. Reproduce the rejected v3 with the explicit modes in README.md. The 281115 v3 run on a different machine matched the archive on 124 of 124 fields through stage 2 and all 482 ledger entries. The positive partial result cannot override the failed full run. Testing v4 requires a separate full run.

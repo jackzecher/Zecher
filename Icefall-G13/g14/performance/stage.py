@@ -11,7 +11,9 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 BASE=HERE.parents[1]
-MODES=("shore","grid","edges","slides","drift","solver")
+DEFAULT=("shore","grid","edges","slides","drift")
+# Solver is a negative control only. See VERIFICATION.md, full-history contradiction.
+MODES=DEFAULT+("solver",)
 
 
 def one(src, before, after):
@@ -116,7 +118,8 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("dest",type=Path)
     group=p.add_mutually_exclusive_group()
-    group.add_argument("--modes",nargs="+",default=list(MODES),choices=MODES)
+    group.add_argument("--modes",nargs="+",default=list(DEFAULT),choices=MODES,
+                       help="Use explicit modes. The solver experiment breaks parity and is excluded by default.")
     group.add_argument("--stock",action="store_true")
     a=p.parse_args()
     generate(a.dest,[] if a.stock else a.modes)

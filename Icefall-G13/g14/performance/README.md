@@ -1,6 +1,10 @@
-# Exact formation kernel experiments
+# Formation kernel equivalence experiments
 
 This is a candidate build alongside Icefall G13. The builder copies the engine and uses unique source anchors in that copy. It leaves the original engine, released data, run plan, forcing, time steps and acceptance tests alone. None of the validation code is imported during generation.
+
+## Current candidate
+
+The default (v4) contains shore, grid, edges, slides and drift. It keeps the original diffusion solver unchanged. The short-run table in [VERIFICATION.md](VERIFICATION.md) concerns the **rejected** six-change build v3. That experiment failed in a full seed history. For its exact reproduction only, append `--modes shore grid edges slides drift solver` to the candidate stage.py invocation. A successful check on one host does not certify another compiler or processor.
 
 ## January 1 review
 
@@ -32,7 +36,7 @@ The last command tests the comparator against deliberate corruptions, then reads
 ## What changes
 
 * **Alongshore drift** reuses mesh geometry for one native call. Each center keeps the original breadth-first order and expansion cutoff. Every shoreline rebuild recomputes normals, transport and direction using the current wet mask. The serial loop still reads live sediment, checks wetness and draws exactly once per successful transfer. Its seven possible destinations only depend on the last rebuild. Swash can reuse a landing until any wet/dry flip or the next rebuild. Neither erosion nor deposition is cached.
-* **Littoral diffusion** removes only isolated equations with zero incident couplings, finite coefficients and an exact zero initial residual from the iterative solve. Such a row remains at its initial value and carries zero search direction in every iteration. If any retained row points to a proposed isolate, compaction is abandoned. The original neighbor order, active count, convergence checks, tolerance, cap, redistribution and final zero-transfer clamp are preserved. No early exit is added.
+* **Rejected v3 littoral diffusion** removes only isolated equations with zero incident couplings, finite coefficients and an exact zero initial residual from the iterative solve. Such a row remains at its initial value and carries zero search direction in every iteration. If any retained row points to a proposed isolate, compaction is abandoned. The original neighbor order, active count, convergence checks, tolerance, cap, redistribution and final zero-transfer clamp are preserved. No early exit is added.
 * **Slope failure** screens faces in mesh order with the existing node-keyed random draw. The original shuffle and serial failure recheck still govern releases.
 * **Shoreface** uses the G13 experimental nearest-coast search. It returns the capped distance and side, leaving the final fractional power to NumPy. The earlier C++ power implementation changed low bits. This test does not accept a small numerical tolerance.
 * **Raster and edge operations** stream the existing triangle map and mesh adjacency directly. The raster retains single-precision subtraction of the third barycentric weight. Native routines replacing NumPy operations disable floating-point contraction on the measured GCC build.
