@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="525" viewBox="0 0 1120 525">
+<rect fill="white" width="1120" height="525"/>
+<title>As the gap closes, the energy difference shrinks</title>
+<desc>Absolute differences are plotted on logarithmic scales. Smaller gaps are to the right.</desc>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="40" y="40" text-anchor="start" font-size="27" font-weight="700" fill="#1f3548">As the gap closes, the energy difference shrinks</text>
+<text x="40" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#5e7382">Absolute differences are plotted on logarithmic scales. Smaller gaps are to the right.</text>
+<text x="39" y="121" text-anchor="start" font-size="19" font-weight="700" fill="#1f3548">A    Potential difference at 594006 (m⁴)</text>
+<polyline points="86.0000,160.0000 504.0000,160.0000" stroke="#d7e0e6" stroke-width="1.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="79" y="165" text-anchor="end" font-size="14" font-weight="400" fill="#1f3548">10⁰</text>
+<polyline points="86.0000,230.0000 504.0000,230.0000" stroke="#d7e0e6" stroke-width="1.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="79" y="235" text-anchor="end" font-size="14" font-weight="400" fill="#1f3548">10⁻⁴</text>
+<polyline points="86.0000,300.0000 504.0000,300.0000" stroke="#d7e0e6" stroke-width="1.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="79" y="305" text-anchor="end" font-size="14" font-weight="400" fill="#1f3548">10⁻⁸</text>
+<polyline points="86.0000,370.0000 504.0000,370.0000" stroke="#d7e0e6" stroke-width="1.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="79" y="375" text-anchor="end" font-size="14" font-weight="400" fill="#1f3548">10⁻¹²</text>
+<polyline points="86.0000,405.0000 504.0000,405.0000" stroke="#d7e0e6" stroke-width="1.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="79" y="410" text-anchor="end" font-size="14" font-weight="400" fill="#1f3548">10⁻¹⁴</text>
+<text x="89" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻²</text>
+<text x="171" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻⁴</text>
+<text x="253" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻⁶</text>
+<text x="335" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻⁸</text>
+<text x="417" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻¹⁰</text>
+<text x="499" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻¹²</text>
+<text x="294" y="458" text-anchor="middle" font-size="15" font-weight="400" fill="#1f3548">Gap from full reach</text>
+<polyline points="89.0000,181.4511 171.0000,181.2576 253.0000,181.2556 335.0000,181.2556 417.0000,181.2556 499.0000,181.2556" stroke="#ac3c29" stroke-width="3.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<circle cx="89.0000" cy="181.4511" r="3.8" fill="#ac3c29" stroke="#ac3c29" stroke-width="2"/>
+<circle cx="171.0000" cy="181.2576" r="3.8" fill="#ac3c29" stroke="#ac3c29" stroke-width="2"/>
+<circle cx="253.0000" cy="181.2556" r="3.8" fill="#ac3c29" stroke="#ac3c29" stroke-width="2"/>
+<circle cx="335.0000" cy="181.2556" r="3.8" fill="#ac3c29" stroke="#ac3c29" stroke-width="2"/>
+<circle cx="417.0000" cy="181.2556" r="3.8" fill="#ac3c29" stroke="#ac3c29" stroke-width="2"/>
+<circle cx="499.0000" cy="181.2556" r="3.8" fill="#ac3c29" stroke="#ac3c29" stroke-width="2"/>
+<polyline points="89.0000,208.5700 171.0000,243.5671 253.0000,278.5670 335.0000,313.5670 417.0000,348.5670 499.0000,383.5670" stroke="#05776e" stroke-width="3.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<circle cx="89.0000" cy="208.5700" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<circle cx="171.0000" cy="243.5671" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<circle cx="253.0000" cy="278.5670" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<circle cx="335.0000" cy="313.5670" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<circle cx="417.0000" cy="348.5670" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<circle cx="499.0000" cy="383.5670" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<text x="197" y="166" text-anchor="start" font-size="15" font-weight="700" fill="#ac3c29">Original switch</text>
+<text x="277" y="264" text-anchor="start" font-size="15" font-weight="700" fill="#05776e">Geometric blend</text>
+<text x="593" y="121" text-anchor="start" font-size="19" font-weight="700" fill="#1f3548">B    Directional slope mismatch (m⁴)</text>
+<polyline points="640.0000,160.0000 1058.0000,160.0000" stroke="#d7e0e6" stroke-width="1.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="633" y="165" text-anchor="end" font-size="14" font-weight="400" fill="#1f3548">10⁰</text>
+<polyline points="640.0000,230.0000 1058.0000,230.0000" stroke="#d7e0e6" stroke-width="1.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="633" y="235" text-anchor="end" font-size="14" font-weight="400" fill="#1f3548">10⁻⁴</text>
+<polyline points="640.0000,300.0000 1058.0000,300.0000" stroke="#d7e0e6" stroke-width="1.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="633" y="305" text-anchor="end" font-size="14" font-weight="400" fill="#1f3548">10⁻⁸</text>
+<polyline points="640.0000,370.0000 1058.0000,370.0000" stroke="#d7e0e6" stroke-width="1.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="633" y="375" text-anchor="end" font-size="14" font-weight="400" fill="#1f3548">10⁻¹²</text>
+<polyline points="640.0000,405.0000 1058.0000,405.0000" stroke="#d7e0e6" stroke-width="1.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<text x="633" y="410" text-anchor="end" font-size="14" font-weight="400" fill="#1f3548">10⁻¹⁴</text>
+<text x="643" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻²</text>
+<text x="725" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻⁴</text>
+<text x="807" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻⁶</text>
+<text x="889" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻⁸</text>
+<text x="971" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻¹⁰</text>
+<text x="1053" y="431" text-anchor="middle" font-size="14" font-weight="400" fill="#1f3548">10⁻¹²</text>
+<text x="848" y="458" text-anchor="middle" font-size="15" font-weight="400" fill="#1f3548">Gap from full reach</text>
+<polyline points="643.0000,185.4243 725.0000,184.1655 807.0000,184.1538 889.0000,184.1537 971.0000,184.1537 1053.0000,184.1537" stroke="#315e94" stroke-width="3.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<circle cx="643.0000" cy="185.4243" r="3.8" fill="#315e94" stroke="#315e94" stroke-width="2"/>
+<circle cx="725.0000" cy="184.1655" r="3.8" fill="#315e94" stroke="#315e94" stroke-width="2"/>
+<circle cx="807.0000" cy="184.1538" r="3.8" fill="#315e94" stroke="#315e94" stroke-width="2"/>
+<circle cx="889.0000" cy="184.1537" r="3.8" fill="#315e94" stroke="#315e94" stroke-width="2"/>
+<circle cx="971.0000" cy="184.1537" r="3.8" fill="#315e94" stroke="#315e94" stroke-width="2"/>
+<circle cx="1053.0000" cy="184.1537" r="3.8" fill="#315e94" stroke="#315e94" stroke-width="2"/>
+<polyline points="643.0000,200.3055 725.0000,235.2684 807.0000,270.2680 889.0000,305.2680 971.0000,340.2680 1053.0000,375.2680" stroke="#05776e" stroke-width="3.0" stroke-dasharray="none" stroke-linejoin="round" fill="none"/>
+<circle cx="643.0000" cy="200.3055" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<circle cx="725.0000" cy="235.2684" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<circle cx="807.0000" cy="270.2680" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<circle cx="889.0000" cy="305.2680" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<circle cx="971.0000" cy="340.2680" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<circle cx="1053.0000" cy="375.2680" r="3.8" fill="#05776e" stroke="#05776e" stroke-width="2"/>
+<text x="751" y="166" text-anchor="start" font-size="15" font-weight="700" fill="#315e94">Plain blend and original</text>
+<text x="831" y="264" text-anchor="start" font-size="15" font-weight="700" fill="#05776e">Geometric blend</text>
+<text x="40" y="502" text-anchor="start" font-size="15" font-weight="400" fill="#5e7382">A uses the 25 ms state at fixed corner volumes. B compares the joint derivative with the sum of axial derivatives.</text>
+</g></svg>

@@ -1,0 +1,11 @@
+{
+ "study": "1d203f1f39cca1a43e4027ee09549215e5f8b05c0a45c1d80ef1abc47c7ce469",
+ "source": {
+  "contact_test.py": "05088a8bb2594cf1da7edde25f11d13c9ec8e0f382cec9fda68d657e8e8df350",
+  "CONTACT.md": "d0ccaaadccbd7ff9c357830d28ada88f41b4a271984f25919f12f276ffc73109"
+ },
+ "outputs": {
+  "contact.csv.gz": "3233f02bbaf1be751ce21914bb1a5cab8c238251a928db065d704c1f2bb76a4a"
+ },
+ "count": 18
+}
