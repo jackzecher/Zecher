@@ -1,0 +1,37 @@
+# A finer survey of obstructed channels
+
+Registered before inspecting candidate continuity counts, 1 January 2027. The two development islands are fixed. These screens diagnose mechanisms. No held-out runs or claims of acceptance are involved.
+
+## Hypothesis
+
+Obstacles much shorter than one metre can protrude above the water between G13 hydraulic controls. The renderer includes them at its 5 cm footprint. A longitudinally undersampled calculation cannot respond to all of them. Even an exact normal-depth calculation on each transect can route water into disconnected pockets, misidentify a side channel or violate energy balance. A numerical refinement experiment should expose both effects.
+
+## Design
+
+1. Replay the published observer on the unmodified demo HTML. Require identical output files. On 281115 and 321492 respectively, the original reports have 49/94,980 and 31/64,380 dry sections. The original four local screens find no connection on 28 and 15 maps.
+2. Use the published viewer to measure the incident surface and positive grain protrusions at the same 5 cm footprint, on centered transects spanning each modeled bank. Start with 24 equal intervals in the original parabolic coordinate. Store 20 longitudinal subdivisions of each existing interval, including knot positions. The measured sections share one datum on the reach axis. The solver must never read a list of defects.
+3. Compare factors 1, 5, 10 and 20 at 24 panels, and repeat at 12 panels for a transverse sensitivity check. Quantify numerical error, stage, velocity, bank exceedance and adjacent upstream rises. Compute the area at the backed-up stage including at original knots. Hold geometry, discharge, the normal-depth law, existing downstream storage constraint, display threshold, cameras and shader constant. Shared junctions use the downstream observation. Preserve the complete old controls as a separate comparison.
+4. Evaluate the original quarter sections on both seeds in the browser, including all newly dry locations. Recheck the original 80 windows even if a transect becomes wet. Use edge and diagonal connectivity at 5 and 2.5 cm, to three nominal half-widths, plus shifted samples independent of solver stations. Compare width and head at matched locations, including unremarkable sections. Include every regression. Keep cases with inconsistent connectivity unresolved.
+5. Record falsifying cases on synthetic sections. A zero protrusion on the analytic bed must recover the reference stage. A uniform upward translation must translate the solved stage. Positive obstruction must not reduce required stage for the same discharge. Duplicated junctions must agree; adding a downstream control must never reduce upstream elevation. Reject nonpositive through-flow for this observer, which only receives mapped flowing reaches. Test the zero-supply boundary in the separate hydrological model.
+6. Report the strongest remaining counterexamples. A path or a wet pixel cannot establish passage of the actual discharge. Flag spill, rapid transitions, unmet conveyance and disconnected pockets separately. The next experiment should test physically distinct alternatives with measured water, momentum and contact checks.
+
+## Scope
+
+This first numerical experiment keeps G13's friction approximation and level-pool backwater. The exported flow volume is a rate. No extra source, cosmetic coating, local excavation, relocated clast or forced feature is allowed. Without resolved overbank storage and routing, the approximation cannot certify M03–M05. A control in this experiment is a sampled hydraulic section, independent of any acceptance threshold. A detailed survey of an already generated bed has no effect on its history.
+
+For hydraulic interpretation see Nitsche et al., [Macroroughness and variations in reach-averaged flow resistance in steep mountain streams](https://doi.org/10.1029/2012WR012091), and USACE, [HEC-RAS Hydraulic Reference Manual](https://www.hec.usace.army.mil/software/hec-ras/documentation/HEC-RAS%20Hydraulic%20Reference%20Manual-v6.4.1.pdf). These sources motivate examining step and boulder resistance and checking for critical controls. They do not calibrate this model.
+
+## First replay
+
+From Icefall-G13, set ICE_CHROMIUM to a browser with WebGL 2 support. Run the following in an environment with the project's pinned dependencies.
+
+```sh
+mkdir -p runs/g14-water/ref
+FLOW_DIR=runs/g14-water/ref python validation/continuity.py ../demo/Icefall-G13.html 281115 321492
+for s in 281115 321492; do
+  cmp runs/g14-water/ref/$s-between.json evidence/controls/$s-between.json
+  python g14/flow/survey.py $s
+done
+```
+
+The bundled demo has SHA-256 ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6fe678bb3ad03c. Both cmp checks passed with Chromium 158.0.8127.0 using SwiftShader. The two reference outputs have SHA-256 values 1777c6548c0c690908daefeac7056a4350e580a0d70a633806e35b676f1de04e and e9fd1e86a850842213f7d1f6e0efab2ce6d7b4b21aed69dad275a656c51f7815. A broken system Chromium path failed to start on the first attempt. The explicit path to the compatible headless build resolved it.
