@@ -271,7 +271,7 @@ From the finished histories, one per seed and row. Halved steps in brackets.
 - **At a rate near the published limit both islands are steeper than the seven,** and a third of 321492 is bare.
 - **Withdrawn, 15:53 UTC:** I had concluded that the soil rate cannot repair the shape of the hills. Against real islands that are as high for their size the lower rates are not too steep. See [HILLS.md](HILLS.md).
 
-**Limits.** No halved steps and no rounding variant at the lower rates. The real islands are lower than these. Nothing was rendered or judged as scenery.
+**Limits.** No rounding variant at the lower rates. Halved steps are in the next section. The real islands are lower than these. Nothing was rendered or judged as scenery.
 
 ## Do the lower soil rates hold still with halved steps? Registered 15:53 UTC
 
@@ -280,3 +280,25 @@ Three repairs at 0.5 and 0.2 of the soil rate, both seeds, all steps halved, aga
 15. Land changes by less than 3 km² in all four pairs.
 16. Mean height changes by less than 10 m in all four pairs, as it did at the full rate.
 17. Bare ground changes by less than 3 points in all four pairs.
+
+### Result, 16:30 UTC
+
+| Standard steps → halved steps | 281115, × 0.5 | 281115, × 0.2 | 321492, × 0.5 | 321492, × 0.2 |
+|---|---:|---:|---:|---:|
+| Land, km² | 171.7 → 170.5 | 176.5 → 176.8 | 121.4 → 123.7 | 127.9 → **131.0** |
+| Mean height, m | 243 → **254** | 284 → **297** | 265 → 273 | 306 → 312 |
+| Bare ground, % | 12.9 → 14.2 | 28.0 → 30.9 | 16.1 → 17.7 | 33.6 → 34.9 |
+| Gentle lowland, km² | 59.8 → 54.0 | 43.8 → 37.9 | 30.8 → 29.8 | 28.1 → 26.3 |
+| Ground over 50°, % | 3.5 → 4.0 | 6.1 → 6.7 | 5.4 → 6.5 | 10.3 → 10.8 |
+
+- **Guess 15 false:** three pairs hold, one changes by 3.1 km².
+- **Guess 16 false:** 10 and 13 m on 281115, 8 and 5 m on 321492.
+- **Guess 17 true,** the largest change is 2.9 points.
+
+**Finer steps push the same way every time.** In all six pairs, the full rate included, the land gets 5 to 13 m higher, 1 to 6.5 km² of gentle lowland goes and bare ground grows by 1 to 3 points. That is small next to the effect of the soil rate (41 to 85 m), but it is not chance: with the three repairs the islands still depend on the length of the step. Any lowland gained by a repair should be judged with halved steps too.
+
+**It comes from the early stages.** In five of the six pairs most of the height difference is already there 200,000 years ago, after the 25,000-, 10,000- and 5,000-year steps (7.0 of 9.2 m, 8.2 of 10.3, 12.9 of 12.6, 7.9 of 8.9, 4.0 of 5.4). The exception is 321492 at half the rate. Which process causes it is open. Finer creep is an unlikely cause: in stage 1 it lowers the land ([SLOPE_BUDGET.md](SLOPE_BUDGET.md)).
+
+**Proposal, not tested:** halve the steps of stages 1 to 3 only. They take 33 to 44 percent of a standard run here, so a history would take about 1.3 to 1.4 times as long. Halving every step took 28 to 32 minutes an island with four runs side by side, about twice the target of 15 minutes.
+
+**Exact parameters:** `run.py --profile half`, 1,730 steps, default build `land.so` `82178064cb`, `form.py` `a611511d` (× 0.5) and `7dfa70b4` (× 0.2), which differ from the three-repair build only in `prod`. All four runs ended without an error. `stage6.npz`, first 16 digits of the SHA-256, 281115 / 321492: × 0.5 `62858e56d0b00987`, `409af9f418a0cfc0`, × 0.2 `2e0a47ab7a098713`, `50b118251a00d12a`.
