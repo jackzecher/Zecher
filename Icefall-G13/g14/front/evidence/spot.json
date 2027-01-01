@@ -1,0 +1,91 @@
+{
+ "build": "c778f28e5d0960eeaa1d9960bb8c058cd184d6caaa91d89dfb5caabd3dd8c3ba",
+ "generated": {
+  "state.hpp": "dd1a075724f61c4aef93269a58212abcab07f9bd91b9c5787ed66027a12011c8",
+  "wet.hpp": "674c6ae1ab1c18dc7905fcb981e23de03fa760afb3cc36edde57bafb93642da1",
+  "flux.hpp": "d5f278dba3f1dda0c4ead3d0df0dce9898f163cb5519c9edc8e2d53184b15a35",
+  "step.cpp": "8f57eaf3e4f2f639bcbc462a323641827b8f3f025963503374b1e6d606a9e214"
+ },
+ "records": [
+  {
+   "key": "321492-peakCross-r60-day268-d1-25-pond",
+   "triangle": 50,
+   "nodes": [
+    9,
+    20,
+    16
+   ],
+   "xyz": [
+    [
+     -22.57560262248444,
+     12.14521322697692,
+     31.22032578971993
+    ],
+    [
+     0.0,
+     0.0,
+     25.818889549215406
+    ],
+    [
+     -4.288385006180761,
+     23.487520932736516,
+     18.13600385547921
+    ]
+   ],
+   "area": 239.08079443265427,
+   "snapshot": "c5f8b47963eb800271e0ea5ca103e866d760f4ea292ad1a0e2efac793dafe846",
+   "work": "a4ea84ea5f93d76c9576f4557d71df4cf133eb503af370fc6415879f5e0ace52",
+   "step": 5863,
+   "at": 146.575,
+   "recorded": "07707bf5796638f73af03d8d87093b4017c1b32b9f2ee38c4590091c523b88f5",
+   "full": [
+    0
+   ]
+  },
+  {
+   "key": "321492-peakCross-r60-day268-d1-50-pond",
+   "triangle": 50,
+   "nodes": [
+    9,
+    20,
+    16
+   ],
+   "xyz": [
+    [
+     -22.57560262248444,
+     12.14521322697692,
+     31.22032578971993
+    ],
+    [
+     0.0,
+     0.0,
+     25.818889549215406
+    ],
+    [
+     -4.288385006180761,
+     23.487520932736516,
+     18.13600385547921
+    ]
+   ],
+   "area": 239.08079443265427,
+   "snapshot": "b26d1905b0c10ba93f2eaf49366dd74d4b01c8cd3fb062e5a81d533b51b89658",
+   "work": "519fae4e741e80d4740c01be9963cb59df1c6b5f78e8a3b664c27585a0879afc",
+   "step": 2932,
+   "at": 146.6,
+   "recorded": "c2128a571ac0d5afb4dad17fec3a3fa5abb3c4b1624bb196783d07bebdd5daec",
+   "full": [
+    0
+   ]
+  }
+ ],
+ "original": "573084aacba02ac9265b3a569a2e5651dd76bd71b284645cea9e37707055c3bb",
+ "manifest": "75cccb6619c8348b6c35d2a525fdad75633733d283a27a1f346f7fbf73f970c1",
+ "outputs": {
+  "spot.csv.gz": "f0be329c27c51e4aa0c18e4c18518ae2b27804a37d8bfbe171fcbb3feeafd4d6",
+  "limit.csv.gz": "9319a58a71cf13f8ee37d5da98f21c58d66b2b7b50f7e9e5257ed5d29ced7672"
+ },
+ "sources": {
+  "microscope.py": "4b47b540e125f337aab8f80a7c0282fd95bdf88b91f29bb61eb9c057dc92efb0",
+  "REMAINDER.md": "00cc5c803a9e4bff30e1fa06182961c988ef22e4494607946b354b6a805f5553"
+ }
+}

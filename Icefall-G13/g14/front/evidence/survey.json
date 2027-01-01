@@ -1,0 +1,70 @@
+{
+ "manifest": "75cccb6619c8348b6c35d2a525fdad75633733d283a27a1f346f7fbf73f970c1",
+ "old": "c0b900ece364193e59531373901adca8ba99f5da345f83eb5290e3e01ce77fbe",
+ "sources": {
+  "survey.py": "bcd28d17af13bb88922ddd6121cc4115365c0889644b3af6f15033942ac30d5e",
+  "contact.py": "a4536a26d27c65c2f29c423204aa619241dd28744783d7d65d8116967d49c216",
+  "facets.py": "7dad811d588e60daf476eb9243d76a6d75e99362065eecfa71c154534f82f20e",
+  "locality.py": "f3d6dc82825764d6a9a740be08e3f8397c29c8a689e31df82891cc5a18e82c36"
+ },
+ "counts": {
+  "steps": 350,
+  "arrivals": 140,
+  "cuts": 227,
+  "thresholds": 700,
+  "book": 350,
+  "native": 350,
+  "fixed": 10,
+  "segments": 310,
+  "stations": 1400,
+  "extremes": 1400,
+  "summary": 70,
+  "pairs": 270
+ },
+ "historical": {
+  "pond.csv": "6ff82b3d4dc1fe3131da7d97410c7811c46f39e4103816788ea64a029267de38",
+  "conditioned-281115.csv": "68b0ba9e6e28bab4dfdec23aead67f0d9ed48d24ffc62b8c36fd369986e9fb17",
+  "conditioned-321492.csv": "37c5863bc1e07b17f8059bc3baba9a5a44595912bfb896e0633ee5bbd7f2a604",
+  "connectivity.csv.gz": "f2d69d52f5498042d7748ebfde48fbe554e0f0c5a39d030c0d08134fb99d85c8",
+  "pond-contact.csv.gz": "7fac1b480b58f29097e512b714650312683095f2be1a7523c31c0ac4b124c327",
+  "pond-ordinary.csv": "560c654778d4e10a1b6655a3cc37c04e3d1a67136bc61604b90ce6ae98d04210",
+  "pond-capacity.csv": "5c15225294cc4a99394422e7d4a57700337fd9b43855c408d0bcefd5cfd0bc6d",
+  "pond-cuts.csv.gz": "e2fcaf18d532c29693d4d93a0d44c2f9c3df38f15d5707a6682c257707889957",
+  "281115-sections.csv.gz": "55d1101b94343f15703429681b910621a3000c156173cc427dde2986ed3b8990",
+  "321492-sections.csv.gz": "1e0809147175315f82328287794ba8fc72ab158b3d3b9ff99d64fedb6d4805b8",
+  "pond-sections.csv.gz": "d3d0a2a3be57d91f20f48cfbd2f74f7a3b6ef0041250006314c3285af9a12dcc"
+ },
+ "reports": {
+  "arrivals.csv.gz": "22f165497b9756b5a7b4ac5453095c77b74cdefe4bf2d8bfb6757f12cbe0b260",
+  "book-01.csv.gz": "a3d52619106300987bb7178353f1485bcb619af42ddd410c66c22cfa5d0ae2f4",
+  "book-02.csv.gz": "ea704119e9313ec0c9fa52635484a04201c48396f053de244469be4849557bee",
+  "book-03.csv.gz": "c6903913659d88fb4770ed358936bf46f3f86f7b8cff9fd665deb2b29c556cf8",
+  "book-04.csv.gz": "6e772d315f13c9fa0b44c7532261129aeb5bcf4ed84baad912409d793c1d075e",
+  "book-05.csv.gz": "c080961ce2b756e974ff3606bd169cfc148a459d5cc4c2b5c054ff0b0294f3e7",
+  "book-06.csv.gz": "635aeddb4afc4e51efec57002abb9b41edc7e6f1b730072788d26b28b6ca9d5a",
+  "cuts-01.csv.gz": "d4b4dfe47c5de80887147ebbfbf1cdca7b1fa3417f15652cff4bef713b449872",
+  "extremes-01.csv.gz": "90ebc2fb8beddaac42209b2926ff1f427ecb6629646b5e0da5d90094a7fe8019",
+  "extremes-02.csv.gz": "faf17437bb4e255278d88aa456651b35f02eaa59eed68b5b0951198012d519d1",
+  "extremes-03.csv.gz": "6aa57a97d842eb396c1f72fc1522dbabc456fed7a0e44a7aa3978b60d6bf18ed",
+  "extremes-04.csv.gz": "faf1751371a959c433d5ca879eb8316ded3ba7b4b447c33223819a7a52e45753",
+  "extremes-05.csv.gz": "f15da032932578c2abec504787854abc05c36fd14f0a8cc72a6f16bf081978f3",
+  "fixed.csv.gz": "26e97fe03b1d8ac15550e2ef67dc2949372f2a313094a6442d87fea33682412e",
+  "native.csv.gz": "1555ae04cb9332f8914977e8fbc44fea3bca166eb974354018f6a4f0a2fee887",
+  "pairs.csv.gz": "252e36e834eac8037c9c382cc14819ca9411225c456339129960ef4abca6cb62",
+  "segments.csv.gz": "3af7215220fd0f4cea3a693c31b0454507e121bad865ed7e403e59d502c8f4b2",
+  "stations-01.csv.gz": "5fb76fca82b3348b9ba32bb455a691832b8481860aebd34cde5a49f4d6fc6cce",
+  "stations-02.csv.gz": "3b2b988fdc3bda4d18f4f07350396552fac02f46db1134b2fb785b81ff4e4817",
+  "steps-01.csv.gz": "213dd15f361376813931fd0ae869ab1ec4a9ec09b4a87afc0f91d45dcc31408d",
+  "steps-02.csv.gz": "ab9f5042daf8acdf4231a3e51c03fd1f6d8a45804dd3925777dcaf942fcd1df4",
+  "steps-03.csv.gz": "8b9e955c09be4c6227a5a237c3ded7cb1381a7c36e80dcc473333f5ffa03f672",
+  "steps-04.csv.gz": "3fa5693554c1ee2e93c8c929b6d73c3d282d7e7a40cd215e928cf0e4ca57e51e",
+  "summary-01.csv.gz": "e93c851918f095d972cd48479bee72151614dda5f801d20b56a45bbd27b8c69c",
+  "thresholds.csv.gz": "148805673958ea33d8b622ab93e2b57e5351747135e0a688e28ba9e078113000"
+ },
+ "prior": {
+  "witness.py": "cd7b10208c53b09d2b4206b16f2a26049ea8ead350e56a3aba390b36859883f8",
+  "reconcile.py": "8ce2ff5251dc7e579eb855eb360e7ace337df2a842f8d105a17a62251687373d",
+  "donors.py": "8620284893a661488046e8aaa59b325640c82a3298a8fb37931d0a11362d8063",
+  "scales.py": "1243786cf72e3cd083fd9e53095f38dad8e190dcc7ff1d4060373b76ace9fb61"
+ }
+}
