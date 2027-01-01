@@ -694,6 +694,15 @@ Registered 21:51 UTC: does it last? Stages 2 and 3, without the debris rule, fro
 
 73. 200,000 years ago the two islands differ by less than 2 km² of land and 2 m of mean height, on both seeds.
 
+| Seed | Years ago | Land, km², level as it is | With the earlier level | Mean height, m, level as it is | With the earlier level |
+|---|---|---:|---:|---:|---:|
+| 281115 | 1.2 million | 161.8 | -0.7 | 179.1 | +0.8 |
+| 281115 | 200,000 | 207.3 | -0.8 | 187.3 | +0.2 |
+| 321492 | 1.2 million | 116.3 | -1.2 | 218.6 | +3.4 |
+| 321492 | 200,000 | 161.4 | -0.7 | 181.6 | +1.4 |
+
+**Guess 73 right.** The jump is large in its own step and small 200,000 years ago, where a second draw moves land by 0.2 to 0.3 km² and mean height by 1.0 to 1.3 m. The land is 0.8 and 0.7 km² smaller with the earlier level, which is more than one second draw gives and far less than the 3.0 to 3.7 km² of the step length. So the jump matters for any count of wave rock around this date, and is no explanation for the later island.
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
