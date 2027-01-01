@@ -50,3 +50,15 @@ No limit will be tuned to a wanted depth. 60 and 120 m only repeat the yearly li
 **Guesses:** 5. At least one of the three new half-step histories loses the mountain. 6. Starting from the half-step stage 4, none of the five new restarts forms a hole below −100 m. 7. Both standard states still collapse at 375 years.
 
 **What counts as the collapse:** over 1 km³ of rock lost within one stage in a connected patch of 250 m squares that each sank more than 75 m, within 2 km of (21, 17.5) km.
+
+## Can the meltwater get out at all? Registered 12:49 UTC before running
+
+**What made me ask:** at −22,000 years the ice surface above the hole stands at 122 m in the F1 run, and the lowest point of the surrounding rim at 253 m. I saw this in saved end states of six F1 runs.
+
+**What the code checks:** `evac` in [`land.cpp`](https://github.com/jackzecher/Zecher/blob/222915cb21a4b95d6cd90063a5ec392e26ffba4a/Icefall-G13/engine/land.cpp) lets ice dig only while meltwater can climb out, but it compares each place with its next lower neighbour on the **ice surface**. Inside a closed low of the ice surface, that neighbour leads to the bottom of the low. Nothing checks the way from there to the sea.
+
+**Stricter test:** a place is *sealed* if water at the highest pressure the ice can hold (bed + 0.917 × ice thickness) stays below the lowest rim on any way to the sea. This is a necessary condition only. It ignores all energy losses and the work to lift debris, so it finds fewer trapped places than GPT's path tests [B1](https://github.com/jackzecher/Zecher/blob/a82a669/Icefall-G13/g14/evacuation/PLAN.md) and [B2](https://github.com/jackzecher/Zecher/blob/a82a669/Icefall-G13/g14/pressure/PLAN.md), which follow the model's own flow paths.
+
+**Runs:** count only, for F1 at 750 and 375 years and stock at 750. As an experiment, set the cut in sealed places to zero, for F1 at 750 (draws 0, 1, 2), F1 at 375, and stock at 750.
+
+**Guesses:** 8. In F1, more than half of what ice cuts in the footprint after −40,000 years is cut in sealed places. In stock, none. 9. With that cut set to zero, the mountain still collapses, but the lowest rock stays above −340 m, higher than in all 13 earlier F1 runs.

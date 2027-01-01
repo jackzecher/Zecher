@@ -1,11 +1,13 @@
 """Why does ice dig a deep hole on 281115 with F1? Repeat stage 5 (60,000 to 22,000 years ago) from the saved stage 4 and book every process. Engine files are not changed on disk.
 Three places in form.py are replaced in memory: the limit on rock cut per step, the years of ice flow per step, and one added read-only note after the ice cut. With the defaults all three give the original numbers, which `parity` checks bit for bit.
 
-Run:  python hole.py BUILD STAGE4.npz REF OUT STEP [cap=30|60|120|rate] [ice=ship|share|full] [draw=N]
+Run:  python hole.py BUILD STAGE4.npz REF OUT STEP [cap=30|60|120|rate] [ice=ship|share|full] [draw=N] [sealed=book|stop]
   REF    folder of the original F1 run (stage4.npz, stage5.npz): fixes the footprint for every run
   cap    metres of rock per step. rate = 30 m per 750 years at any step
   ice    ship = 200 to 400 years per step as in form.py. share = 400/750 of the step. full = the whole step
   draw   shifts every random seed
+  sealed a place is sealed if water at the highest pressure the ice can hold (bed + 0.917 ice thickness) stays below the lowest rim on any way to the sea. The rim level comes from the model's own routing, run on the bed without ice.
+         book = only count what the ice cuts there. stop = also set that cut to zero, as an experiment. Places that become sealed during a step are caught one step later
 Footprint: nodes within 1.5 km of (21.5, 17.3) km whose rock sank more than 100 m against uplift in the original F1 stage 5. Control: 1.5 km around (20.0, 20.75) km. A node of another mesh belongs to the footprint if its nearest F1 node does.
 """
 import ctypes as ct, json, os, sys, types
@@ -19,7 +21,7 @@ MOVERS = 'fluvial13 dump lateral chutes slips creep slides repose coast13 mouths
 
 def engine(build):
     p = Path(build).resolve() / 'engine' / 'form.py'; sys.path.insert(0, str(p.parent)); t = p.read_text()
-    for a, b in (('yrs=float(np.clip(dt,200,400)) if s.pitch<45 else 250.', 'yrs=s.iceyears(dt)'), ('np.minimum(rk*(dt-ts),30.)', 'np.minimum(rk*(dt-ts),s.cap(dt))'), ("v(gl)); f['glac']+=gl\n", "v(gl)); f['glac']+=gl; s.note(dt,H,K,u,rk,so,ts,gl,iced)\n")):
+    for a, b in (('yrs=float(np.clip(dt,200,400)) if s.pitch<45 else 250.', 'yrs=s.iceyears(dt)'), ('np.minimum(rk*(dt-ts),30.)', 'np.minimum(rk*(dt-ts),s.cap(dt))'), ("v(gl)); f['glac']+=gl\n", "v(gl)); s.seal(gl,H,sea); f['glac']+=gl; s.note(dt,H,K,u,rk,so,ts,gl,iced)\n")):
         assert t.count(a) == 1, a; t = t.replace(a, b)
     m = types.ModuleType('form'); m.__file__ = str(p); sys.modules['form'] = m; exec(compile(t, str(p), 'exec'), m.__dict__); return m
 
@@ -52,11 +54,18 @@ class Books:
 
 
 def main(build, src, ref, out, step, *opt):
-    o = dict(cap='30', ice='ship', draw='0', **{}); o.update(x.split('=') for x in opt); step = float(step); form = engine(build); out = Path(out); out.mkdir(parents=True)
+    o = dict(cap='30', ice='ship', draw='0', sealed='book'); o.update(x.split('=') for x in opt); step = float(step); form = engine(build); out = Path(out); out.mkdir(parents=True)
     I = form.Island.load(src, out); I.rainN = I.mesh.node(I.R); I.snap = {}; I.shot = lambda: None; I.iced = None; A = I.mesh.area; f = I.f
     I.cap = (lambda dt: 30. * dt / 750) if o['cap'] == 'rate' else (lambda dt, c=float(o['cap']): c)
     I.iceyears = dict(ship=lambda dt: float(np.clip(dt, 200, 400)), share=lambda dt: dt * 400 / 750, full=lambda dt: dt)[o['ice']]
     reg = regions(ref, I.mesh.xy); bk = Books(form.lib, I, reg, int(o['draw'])); form.lib = bk; steps = []; tot = lambda q, i: float((q * A)[i].sum() / 1e6)
+
+    def seal(gl, H, sea):
+        N = len(A); M = I.mesh; v, d = form.v, form.d; oc = np.empty(N, 'u1'); w, ln = np.empty(N), np.empty(N); rec, od = np.empty(N, 'i4'), np.empty(N, 'i4')
+        bk.lib.route(N, v(M.p), v(M.nb), v(M.L), v(f['bed']), v(np.zeros(N)), v(M.rim), d(sea), v(oc), v(w), v(rec), v(ln), v(od)); under = (H > 5) & (oc == 0); shut = under & (f['bed'] + .917 * H < w - .1)
+        I.shut = {n: dict(sealed_cut=tot(np.where(shut, gl, 0), i), sealed_km2=float(A[i][shut[i]].sum() / 1e6), rim_above_ice_surface_km2=float(A[i][(under & (f['bed'] + H < w - .1))[i]].sum() / 1e6), deepest_below_rim=float(np.where(under, w - f['bed'], 0)[i].max())) for n, i in reg.items()}
+        if o['sealed'] == 'stop': gl[shut] = 0
+    I.seal = seal; I.shut = {}
 
     def note(dt, H, K, u, rk, so, ts, gl, iced):
         cap = I.cap(dt); deep, loose = rk * (dt - ts), so * ts; pre = np.where(iced, np.minimum(loose, .4 * H) + np.minimum(deep, cap), 0.); I.iced = iced.copy(); hard = np.where(iced, I.par['Kg'] * u * u * np.maximum(K - 6, 0) * dt, 0.)
@@ -66,14 +75,15 @@ def main(build, src, ref, out, step, *opt):
     I.note = note; go = I.advance; r0, c0, s0 = f['bed'] - f['sed'], f['cum'].copy(), f['sed'].copy()
 
     def advance(dt):
-        bk.now = {n: {} for n in reg}; I.iced = None; rb, sb, cb = f['bed'] - f['sed'], f['sed'].copy(), f['cum'].copy(); led = go(dt); H = I.last['H']; row = dict(year=I.t, step=dt, sea=led[1], cold=float(form.world.cold(I.t)), mass_error=led[6])
+        bk.now = {n: {} for n in reg}; I.iced = None; I.shut = {}; rb, sb, cb = f['bed'] - f['sed'], f['sed'].copy(), f['cum'].copy(); led = go(dt); H = I.last['H']; row = dict(year=I.t, step=dt, sea=led[1], cold=float(form.world.cold(I.t)), mass_error=led[6])
         for n, i in reg.items():
             lim = bk.now[n].pop('limits', None); r = f['bed'] - f['sed']
-            row[n] = dict(lowest_rock=float(r[i].min()), thickest_loose=float(f['sed'][i].max()), loose_Mm3=tot(f['sed'], i), on_ice_Mm3=tot(f['onice'] + f['pend'], i), ice_Mm3=tot(H, i), ice_max=float(H[i].max()), rock_change=tot(r - rb - f['cum'] + cb, i), loose_change=tot(f['sed'] - sb, i), movers={k: [round(x, 4) for x in v] for k, v in bk.now[n].items()}, limits=lim)
+            row[n] = dict(lowest_rock=float(r[i].min()), thickest_loose=float(f['sed'][i].max()), loose_Mm3=tot(f['sed'], i), on_ice_Mm3=tot(f['onice'] + f['pend'], i), ice_Mm3=tot(H, i), ice_max=float(H[i].max()), rock_change=tot(r - rb - f['cum'] + cb, i), loose_change=tot(f['sed'] - sb, i), movers={k: [round(x, 4) for x in v] for k, v in bk.now[n].items()}, limits=lim, sealed=I.shut.get(n))
         steps.append(row); return led
     I.advance = advance; I.run([(I.pitch, -22000., step)]); r = f['bed'] - f['sed']
     ends = {n: dict(area_km2=float(A[i].sum() / 1e6), rock_lost_Mm3=tot(r0 - r + f['cum'] - c0, i), uplift_Mm3=tot(f['cum'] - c0, i), loose_before_Mm3=tot(s0, i), loose_after_Mm3=tot(f['sed'], i), lowest_rock_before=float(r0[i].min()), lowest_rock=float(r[i].min()), land_rock_below_sea_level_minus_50m_km2=float(A[i][(r[i] < -50) & (f['bed'][i] > I.last['sea'])].sum() / 1e6),
         rock_by_mover={k: round(sum(t[n]['movers'].get(k, [0, 0])[0] for t in steps), 2) for k in dict.fromkeys(x for t in steps for x in t[n]['movers'])}, loose_by_mover={k: round(sum(t[n]['movers'].get(k, [0, 0])[1] for t in steps), 2) for k in dict.fromkeys(x for t in steps for x in t[n]['movers'])},
+        sealed_cut_Mm3=round(sum(t[n]['sealed']['sealed_cut'] for t in steps if t[n]['sealed']), 2),
         limits={k: round(sum(t[n]['limits'][k] for t in steps if t[n]['limits']), 2) for k in 'rock_law lost_time_to_loose lost_to_step_cap lost_to_hardness_cap loose_law loose_lost_to_ice_depth lost_to_meltwater cut'.split()}) for n, i in reg.items()}
     same = None; five = Path(src).parent / 'stage5.npz'
     if step == 750 and not opt and five.exists():
