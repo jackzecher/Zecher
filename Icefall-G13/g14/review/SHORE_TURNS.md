@@ -609,7 +609,7 @@ What waves no longer take, soil making mostly takes instead. Rock broken by all 
 - More of the shore is backed by ground over 30 m. The share with ground over 60 m falls a little, by 4 and 1 points.
 - The formation took 1,071 and 958 s, with two to three other programs on four cores. Without the rule it was 885 and 766 s, under a similar load.
 
-**Guess 63 wrong,** the land is 18.2 and 38.6 m lower on average, not higher. **Guess 64 wrong,** gentle lowland grows by 20.1 and 20.9 km². **Guess 65 right,** nothing got stuck in any stage. **Guess 66 wrong,** the share with ground over 30 m rises from 46 to 54% and from 24 to 43%.
+**Guess 63 wrong,** the land is 18.2 and 38.6 m lower on average, not higher. **Guess 64 wrong,** gentle lowland grows by 20.1 and 20.8 km². **Guess 65 right,** nothing got stuck in any stage. **Guess 66 wrong,** the share with ground over 30 m rises from 46 to 54% and from 24 to 43%.
 
 This is a large change to the finished island from a rule whose clearing time has no evidence behind it. It is not a reason to prefer the rule.
 
