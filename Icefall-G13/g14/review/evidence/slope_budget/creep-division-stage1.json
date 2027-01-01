@@ -1,0 +1,146 @@
+{
+ "281115": {
+  "c1": [
+   {
+    "land_km2": 190.81,
+    "mean_height": 157.05,
+    "highest": 1148.38,
+    "over_200m_km2": 46.96,
+    "soil_on_land_km3": 1.52,
+    "rock_to_soil_km3": 127.69,
+    "creep_lowered_km3": 37.74,
+    "rivers_lowered_km3": 135.64,
+    "worst": 0.0
+   },
+   {
+    "land_km2": 187.32,
+    "mean_height": 159.16,
+    "highest": 1117.89,
+    "over_200m_km2": 47.34,
+    "soil_on_land_km3": 1.26,
+    "rock_to_soil_km3": 127.6,
+    "creep_lowered_km3": 37.28,
+    "rivers_lowered_km3": 134.92,
+    "worst": 0.0
+   },
+   {
+    "land_km2": 187.05,
+    "mean_height": 159.95,
+    "highest": 1113.53,
+    "over_200m_km2": 46.97,
+    "soil_on_land_km3": 1.22,
+    "rock_to_soil_km3": 128.15,
+    "creep_lowered_km3": 37.34,
+    "rivers_lowered_km3": 136.56,
+    "worst": 0.0
+   }
+  ],
+  "c16": [
+   {
+    "land_km2": 188.28,
+    "mean_height": 151.68,
+    "highest": 1159.63,
+    "over_200m_km2": 42.94,
+    "soil_on_land_km3": 1.39,
+    "rock_to_soil_km3": 130.24,
+    "creep_lowered_km3": 48.15,
+    "rivers_lowered_km3": 138.59,
+    "worst": 0.0
+   },
+   {
+    "land_km2": 191.22,
+    "mean_height": 151.23,
+    "highest": 1147.08,
+    "over_200m_km2": 42.52,
+    "soil_on_land_km3": 1.42,
+    "rock_to_soil_km3": 130.56,
+    "creep_lowered_km3": 48.52,
+    "rivers_lowered_km3": 139.04,
+    "worst": 0.0
+   },
+   {
+    "land_km2": 192.84,
+    "mean_height": 150.23,
+    "highest": 1162.65,
+    "over_200m_km2": 43.28,
+    "soil_on_land_km3": 1.37,
+    "rock_to_soil_km3": 130.69,
+    "creep_lowered_km3": 48.44,
+    "rivers_lowered_km3": 139.34,
+    "worst": 0.0
+   }
+  ]
+ },
+ "321492": {
+  "c1": [
+   {
+    "land_km2": 155.42,
+    "mean_height": 160.43,
+    "highest": 1266.76,
+    "over_200m_km2": 43.18,
+    "soil_on_land_km3": 1.17,
+    "rock_to_soil_km3": 95.05,
+    "creep_lowered_km3": 31.36,
+    "rivers_lowered_km3": 105.89,
+    "worst": 0.0
+   },
+   {
+    "land_km2": 156.88,
+    "mean_height": 160.64,
+    "highest": 1272.7,
+    "over_200m_km2": 43.97,
+    "soil_on_land_km3": 1.16,
+    "rock_to_soil_km3": 94.29,
+    "creep_lowered_km3": 30.64,
+    "rivers_lowered_km3": 105.5,
+    "worst": 0.0
+   },
+   {
+    "land_km2": 156.36,
+    "mean_height": 159.42,
+    "highest": 1257.52,
+    "over_200m_km2": 43.49,
+    "soil_on_land_km3": 1.22,
+    "rock_to_soil_km3": 94.46,
+    "creep_lowered_km3": 30.68,
+    "rivers_lowered_km3": 105.32,
+    "worst": 0.0
+   }
+  ],
+  "c16": [
+   {
+    "land_km2": 155.07,
+    "mean_height": 156.36,
+    "highest": 1224.26,
+    "over_200m_km2": 40.23,
+    "soil_on_land_km3": 1.15,
+    "rock_to_soil_km3": 96.51,
+    "creep_lowered_km3": 39.67,
+    "rivers_lowered_km3": 107.7,
+    "worst": 0.0
+   },
+   {
+    "land_km2": 155.77,
+    "mean_height": 154.97,
+    "highest": 1277.09,
+    "over_200m_km2": 40.08,
+    "soil_on_land_km3": 1.14,
+    "rock_to_soil_km3": 96.58,
+    "creep_lowered_km3": 39.75,
+    "rivers_lowered_km3": 107.92,
+    "worst": 0.0
+   },
+   {
+    "land_km2": 154.94,
+    "mean_height": 154.81,
+    "highest": 1251.54,
+    "over_200m_km2": 40.66,
+    "soil_on_land_km3": 1.21,
+    "rock_to_soil_km3": 96.2,
+    "creep_lowered_km3": 39.52,
+    "rivers_lowered_km3": 108.31,
+    "worst": 0.0
+   }
+  ]
+ }
+}

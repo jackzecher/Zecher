@@ -1,0 +1,974 @@
+{
+ "281115-stage1-10000yr": [
+  {
+   "parts": 1,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.351,
+   "q_if_soil_never_short": 1.477,
+   "D_that_gives_q": 39.1,
+   "Dc_m2_per_ka": 39.34
+  },
+  {
+   "parts": 1,
+   "cls": "5-15",
+   "q_m2_per_ka": 5.356,
+   "q_if_soil_never_short": 6.738,
+   "D_that_gives_q": 33.97,
+   "Dc_m2_per_ka": 34.9
+  },
+  {
+   "parts": 1,
+   "cls": "15-35",
+   "q_m2_per_ka": 12.745,
+   "q_if_soil_never_short": 54.685,
+   "D_that_gives_q": 18.15,
+   "Dc_m2_per_ka": 30.47
+  },
+  {
+   "parts": 1,
+   "cls": "35-50",
+   "q_m2_per_ka": 20.474,
+   "q_if_soil_never_short": 185.519,
+   "D_that_gives_q": 2.37,
+   "Dc_m2_per_ka": 24.0
+  },
+  {
+   "parts": 1,
+   "cls": "50+",
+   "q_m2_per_ka": 19.829,
+   "q_if_soil_never_short": 453.889,
+   "D_that_gives_q": 0.87,
+   "Dc_m2_per_ka": 22.85
+  },
+  {
+   "parts": 4,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.357,
+   "q_if_soil_never_short": 1.45,
+   "D_that_gives_q": 39.26,
+   "Dc_m2_per_ka": 39.34
+  },
+  {
+   "parts": 4,
+   "cls": "5-15",
+   "q_m2_per_ka": 5.648,
+   "q_if_soil_never_short": 6.46,
+   "D_that_gives_q": 35.83,
+   "Dc_m2_per_ka": 34.9
+  },
+  {
+   "parts": 4,
+   "cls": "15-35",
+   "q_m2_per_ka": 20.554,
+   "q_if_soil_never_short": 46.45,
+   "D_that_gives_q": 29.28,
+   "Dc_m2_per_ka": 30.47
+  },
+  {
+   "parts": 4,
+   "cls": "35-50",
+   "q_m2_per_ka": 49.009,
+   "q_if_soil_never_short": 169.135,
+   "D_that_gives_q": 5.68,
+   "Dc_m2_per_ka": 24.0
+  },
+  {
+   "parts": 4,
+   "cls": "50+",
+   "q_m2_per_ka": 63.748,
+   "q_if_soil_never_short": 440.838,
+   "D_that_gives_q": 2.81,
+   "Dc_m2_per_ka": 22.85
+  },
+  {
+   "parts": 16,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.357,
+   "q_if_soil_never_short": 1.437,
+   "D_that_gives_q": 39.27,
+   "Dc_m2_per_ka": 39.34
+  },
+  {
+   "parts": 16,
+   "cls": "5-15",
+   "q_m2_per_ka": 5.677,
+   "q_if_soil_never_short": 6.359,
+   "D_that_gives_q": 36.01,
+   "Dc_m2_per_ka": 34.9
+  },
+  {
+   "parts": 16,
+   "cls": "15-35",
+   "q_m2_per_ka": 22.099,
+   "q_if_soil_never_short": 43.024,
+   "D_that_gives_q": 31.48,
+   "Dc_m2_per_ka": 30.47
+  },
+  {
+   "parts": 16,
+   "cls": "35-50",
+   "q_m2_per_ka": 57.941,
+   "q_if_soil_never_short": 157.209,
+   "D_that_gives_q": 6.72,
+   "Dc_m2_per_ka": 24.0
+  },
+  {
+   "parts": 16,
+   "cls": "50+",
+   "q_m2_per_ka": 86.271,
+   "q_if_soil_never_short": 427.114,
+   "D_that_gives_q": 3.8,
+   "Dc_m2_per_ka": 22.85
+  },
+  {
+   "parts": 64,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.357,
+   "q_if_soil_never_short": 1.434,
+   "D_that_gives_q": 39.27,
+   "Dc_m2_per_ka": 39.34
+  },
+  {
+   "parts": 64,
+   "cls": "5-15",
+   "q_m2_per_ka": 5.677,
+   "q_if_soil_never_short": 6.344,
+   "D_that_gives_q": 36.01,
+   "Dc_m2_per_ka": 34.9
+  },
+  {
+   "parts": 64,
+   "cls": "15-35",
+   "q_m2_per_ka": 22.213,
+   "q_if_soil_never_short": 42.588,
+   "D_that_gives_q": 31.64,
+   "Dc_m2_per_ka": 30.47
+  },
+  {
+   "parts": 64,
+   "cls": "35-50",
+   "q_m2_per_ka": 58.426,
+   "q_if_soil_never_short": 155.24,
+   "D_that_gives_q": 6.77,
+   "Dc_m2_per_ka": 24.0
+  },
+  {
+   "parts": 64,
+   "cls": "50+",
+   "q_m2_per_ka": 87.1,
+   "q_if_soil_never_short": 424.401,
+   "D_that_gives_q": 3.84,
+   "Dc_m2_per_ka": 22.85
+  }
+ ],
+ "281115-stage3-1750yr": [
+  {
+   "parts": 1,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.262,
+   "q_if_soil_never_short": 1.267,
+   "D_that_gives_q": 32.25,
+   "Dc_m2_per_ka": 33.89
+  },
+  {
+   "parts": 1,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.22,
+   "q_if_soil_never_short": 4.421,
+   "D_that_gives_q": 27.26,
+   "Dc_m2_per_ka": 28.88
+  },
+  {
+   "parts": 1,
+   "cls": "15-35",
+   "q_m2_per_ka": 9.455,
+   "q_if_soil_never_short": 22.323,
+   "D_that_gives_q": 11.76,
+   "Dc_m2_per_ka": 23.04
+  },
+  {
+   "parts": 1,
+   "cls": "35-50",
+   "q_m2_per_ka": 9.736,
+   "q_if_soil_never_short": 61.005,
+   "D_that_gives_q": 1.64,
+   "Dc_m2_per_ka": 16.42
+  },
+  {
+   "parts": 1,
+   "cls": "50+",
+   "q_m2_per_ka": 6.16,
+   "q_if_soil_never_short": 252.121,
+   "D_that_gives_q": 0.26,
+   "Dc_m2_per_ka": 12.82
+  },
+  {
+   "parts": 4,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.261,
+   "q_if_soil_never_short": 1.262,
+   "D_that_gives_q": 32.22,
+   "Dc_m2_per_ka": 33.89
+  },
+  {
+   "parts": 4,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.334,
+   "q_if_soil_never_short": 4.397,
+   "D_that_gives_q": 28.0,
+   "Dc_m2_per_ka": 28.88
+  },
+  {
+   "parts": 4,
+   "cls": "15-35",
+   "q_m2_per_ka": 15.979,
+   "q_if_soil_never_short": 21.444,
+   "D_that_gives_q": 19.87,
+   "Dc_m2_per_ka": 23.04
+  },
+  {
+   "parts": 4,
+   "cls": "35-50",
+   "q_m2_per_ka": 25.953,
+   "q_if_soil_never_short": 59.921,
+   "D_that_gives_q": 4.37,
+   "Dc_m2_per_ka": 16.42
+  },
+  {
+   "parts": 4,
+   "cls": "50+",
+   "q_m2_per_ka": 22.32,
+   "q_if_soil_never_short": 251.579,
+   "D_that_gives_q": 0.95,
+   "Dc_m2_per_ka": 12.82
+  },
+  {
+   "parts": 16,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.26,
+   "q_if_soil_never_short": 1.261,
+   "D_that_gives_q": 32.2,
+   "Dc_m2_per_ka": 33.89
+  },
+  {
+   "parts": 16,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.343,
+   "q_if_soil_never_short": 4.391,
+   "D_that_gives_q": 28.05,
+   "Dc_m2_per_ka": 28.88
+  },
+  {
+   "parts": 16,
+   "cls": "15-35",
+   "q_m2_per_ka": 17.116,
+   "q_if_soil_never_short": 21.003,
+   "D_that_gives_q": 21.28,
+   "Dc_m2_per_ka": 23.04
+  },
+  {
+   "parts": 16,
+   "cls": "35-50",
+   "q_m2_per_ka": 33.266,
+   "q_if_soil_never_short": 58.693,
+   "D_that_gives_q": 5.6,
+   "Dc_m2_per_ka": 16.42
+  },
+  {
+   "parts": 16,
+   "cls": "50+",
+   "q_m2_per_ka": 47.098,
+   "q_if_soil_never_short": 249.982,
+   "D_that_gives_q": 2.0,
+   "Dc_m2_per_ka": 12.82
+  },
+  {
+   "parts": 64,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.26,
+   "q_if_soil_never_short": 1.26,
+   "D_that_gives_q": 32.19,
+   "Dc_m2_per_ka": 33.89
+  },
+  {
+   "parts": 64,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.343,
+   "q_if_soil_never_short": 4.39,
+   "D_that_gives_q": 28.05,
+   "Dc_m2_per_ka": 28.88
+  },
+  {
+   "parts": 64,
+   "cls": "15-35",
+   "q_m2_per_ka": 17.253,
+   "q_if_soil_never_short": 20.919,
+   "D_that_gives_q": 21.45,
+   "Dc_m2_per_ka": 23.04
+  },
+  {
+   "parts": 64,
+   "cls": "35-50",
+   "q_m2_per_ka": 34.305,
+   "q_if_soil_never_short": 58.419,
+   "D_that_gives_q": 5.77,
+   "Dc_m2_per_ka": 16.42
+  },
+  {
+   "parts": 64,
+   "cls": "50+",
+   "q_m2_per_ka": 51.5,
+   "q_if_soil_never_short": 249.305,
+   "D_that_gives_q": 2.19,
+   "Dc_m2_per_ka": 12.82
+  }
+ ],
+ "321492-stage1-10000yr": [
+  {
+   "parts": 1,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.034,
+   "q_if_soil_never_short": 1.075,
+   "D_that_gives_q": 42.96,
+   "Dc_m2_per_ka": 40.93
+  },
+  {
+   "parts": 1,
+   "cls": "5-15",
+   "q_m2_per_ka": 6.185,
+   "q_if_soil_never_short": 9.453,
+   "D_that_gives_q": 34.29,
+   "Dc_m2_per_ka": 34.79
+  },
+  {
+   "parts": 1,
+   "cls": "15-35",
+   "q_m2_per_ka": 12.517,
+   "q_if_soil_never_short": 54.548,
+   "D_that_gives_q": 17.52,
+   "Dc_m2_per_ka": 27.61
+  },
+  {
+   "parts": 1,
+   "cls": "35-50",
+   "q_m2_per_ka": 20.332,
+   "q_if_soil_never_short": 174.448,
+   "D_that_gives_q": 2.38,
+   "Dc_m2_per_ka": 23.1
+  },
+  {
+   "parts": 1,
+   "cls": "50+",
+   "q_m2_per_ka": 15.432,
+   "q_if_soil_never_short": 366.765,
+   "D_that_gives_q": 0.64,
+   "Dc_m2_per_ka": 17.48
+  },
+  {
+   "parts": 4,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.039,
+   "q_if_soil_never_short": 1.057,
+   "D_that_gives_q": 43.18,
+   "Dc_m2_per_ka": 40.93
+  },
+  {
+   "parts": 4,
+   "cls": "5-15",
+   "q_m2_per_ka": 6.726,
+   "q_if_soil_never_short": 8.605,
+   "D_that_gives_q": 37.29,
+   "Dc_m2_per_ka": 34.79
+  },
+  {
+   "parts": 4,
+   "cls": "15-35",
+   "q_m2_per_ka": 20.5,
+   "q_if_soil_never_short": 46.593,
+   "D_that_gives_q": 28.69,
+   "Dc_m2_per_ka": 27.61
+  },
+  {
+   "parts": 4,
+   "cls": "35-50",
+   "q_m2_per_ka": 47.333,
+   "q_if_soil_never_short": 159.514,
+   "D_that_gives_q": 5.55,
+   "Dc_m2_per_ka": 23.1
+  },
+  {
+   "parts": 4,
+   "cls": "50+",
+   "q_m2_per_ka": 48.154,
+   "q_if_soil_never_short": 360.029,
+   "D_that_gives_q": 1.99,
+   "Dc_m2_per_ka": 17.48
+  },
+  {
+   "parts": 16,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.039,
+   "q_if_soil_never_short": 1.054,
+   "D_that_gives_q": 43.17,
+   "Dc_m2_per_ka": 40.93
+  },
+  {
+   "parts": 16,
+   "cls": "5-15",
+   "q_m2_per_ka": 6.801,
+   "q_if_soil_never_short": 8.298,
+   "D_that_gives_q": 37.7,
+   "Dc_m2_per_ka": 34.79
+  },
+  {
+   "parts": 16,
+   "cls": "15-35",
+   "q_m2_per_ka": 21.932,
+   "q_if_soil_never_short": 43.377,
+   "D_that_gives_q": 30.69,
+   "Dc_m2_per_ka": 27.61
+  },
+  {
+   "parts": 16,
+   "cls": "35-50",
+   "q_m2_per_ka": 55.146,
+   "q_if_soil_never_short": 149.546,
+   "D_that_gives_q": 6.46,
+   "Dc_m2_per_ka": 23.1
+  },
+  {
+   "parts": 16,
+   "cls": "50+",
+   "q_m2_per_ka": 63.959,
+   "q_if_soil_never_short": 351.732,
+   "D_that_gives_q": 2.64,
+   "Dc_m2_per_ka": 17.48
+  },
+  {
+   "parts": 64,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.039,
+   "q_if_soil_never_short": 1.054,
+   "D_that_gives_q": 43.17,
+   "Dc_m2_per_ka": 40.93
+  },
+  {
+   "parts": 64,
+   "cls": "5-15",
+   "q_m2_per_ka": 6.8,
+   "q_if_soil_never_short": 8.265,
+   "D_that_gives_q": 37.7,
+   "Dc_m2_per_ka": 34.79
+  },
+  {
+   "parts": 64,
+   "cls": "15-35",
+   "q_m2_per_ka": 22.015,
+   "q_if_soil_never_short": 42.96,
+   "D_that_gives_q": 30.81,
+   "Dc_m2_per_ka": 27.61
+  },
+  {
+   "parts": 64,
+   "cls": "35-50",
+   "q_m2_per_ka": 55.602,
+   "q_if_soil_never_short": 147.973,
+   "D_that_gives_q": 6.52,
+   "Dc_m2_per_ka": 23.1
+  },
+  {
+   "parts": 64,
+   "cls": "50+",
+   "q_m2_per_ka": 64.804,
+   "q_if_soil_never_short": 350.056,
+   "D_that_gives_q": 2.67,
+   "Dc_m2_per_ka": 17.48
+  }
+ ],
+ "321492-stage3-1750yr": [
+  {
+   "parts": 1,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.261,
+   "q_if_soil_never_short": 1.265,
+   "D_that_gives_q": 37.05,
+   "Dc_m2_per_ka": 38.71
+  },
+  {
+   "parts": 1,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.399,
+   "q_if_soil_never_short": 4.737,
+   "D_that_gives_q": 27.91,
+   "Dc_m2_per_ka": 29.64
+  },
+  {
+   "parts": 1,
+   "cls": "15-35",
+   "q_m2_per_ka": 10.04,
+   "q_if_soil_never_short": 23.318,
+   "D_that_gives_q": 12.69,
+   "Dc_m2_per_ka": 24.71
+  },
+  {
+   "parts": 1,
+   "cls": "35-50",
+   "q_m2_per_ka": 10.51,
+   "q_if_soil_never_short": 60.343,
+   "D_that_gives_q": 1.79,
+   "Dc_m2_per_ka": 16.9
+  },
+  {
+   "parts": 1,
+   "cls": "50+",
+   "q_m2_per_ka": 7.661,
+   "q_if_soil_never_short": 299.128,
+   "D_that_gives_q": 0.31,
+   "Dc_m2_per_ka": 15.28
+  },
+  {
+   "parts": 4,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.259,
+   "q_if_soil_never_short": 1.26,
+   "D_that_gives_q": 37.0,
+   "Dc_m2_per_ka": 38.71
+  },
+  {
+   "parts": 4,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.593,
+   "q_if_soil_never_short": 4.695,
+   "D_that_gives_q": 29.14,
+   "Dc_m2_per_ka": 29.64
+  },
+  {
+   "parts": 4,
+   "cls": "15-35",
+   "q_m2_per_ka": 17.027,
+   "q_if_soil_never_short": 22.405,
+   "D_that_gives_q": 21.53,
+   "Dc_m2_per_ka": 24.71
+  },
+  {
+   "parts": 4,
+   "cls": "35-50",
+   "q_m2_per_ka": 28.187,
+   "q_if_soil_never_short": 59.092,
+   "D_that_gives_q": 4.81,
+   "Dc_m2_per_ka": 16.9
+  },
+  {
+   "parts": 4,
+   "cls": "50+",
+   "q_m2_per_ka": 26.322,
+   "q_if_soil_never_short": 298.11,
+   "D_that_gives_q": 1.08,
+   "Dc_m2_per_ka": 15.28
+  },
+  {
+   "parts": 16,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.259,
+   "q_if_soil_never_short": 1.259,
+   "D_that_gives_q": 36.97,
+   "Dc_m2_per_ka": 38.71
+  },
+  {
+   "parts": 16,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.611,
+   "q_if_soil_never_short": 4.684,
+   "D_that_gives_q": 29.25,
+   "Dc_m2_per_ka": 29.64
+  },
+  {
+   "parts": 16,
+   "cls": "15-35",
+   "q_m2_per_ka": 18.211,
+   "q_if_soil_never_short": 21.922,
+   "D_that_gives_q": 23.02,
+   "Dc_m2_per_ka": 24.71
+  },
+  {
+   "parts": 16,
+   "cls": "35-50",
+   "q_m2_per_ka": 34.644,
+   "q_if_soil_never_short": 57.791,
+   "D_that_gives_q": 5.91,
+   "Dc_m2_per_ka": 16.9
+  },
+  {
+   "parts": 16,
+   "cls": "50+",
+   "q_m2_per_ka": 47.87,
+   "q_if_soil_never_short": 296.218,
+   "D_that_gives_q": 1.96,
+   "Dc_m2_per_ka": 15.28
+  },
+  {
+   "parts": 64,
+   "cls": "0-5",
+   "q_m2_per_ka": 1.258,
+   "q_if_soil_never_short": 1.259,
+   "D_that_gives_q": 36.97,
+   "Dc_m2_per_ka": 38.71
+  },
+  {
+   "parts": 64,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.612,
+   "q_if_soil_never_short": 4.682,
+   "D_that_gives_q": 29.26,
+   "Dc_m2_per_ka": 29.64
+  },
+  {
+   "parts": 64,
+   "cls": "15-35",
+   "q_m2_per_ka": 18.348,
+   "q_if_soil_never_short": 21.822,
+   "D_that_gives_q": 23.2,
+   "Dc_m2_per_ka": 24.71
+  },
+  {
+   "parts": 64,
+   "cls": "35-50",
+   "q_m2_per_ka": 35.438,
+   "q_if_soil_never_short": 57.529,
+   "D_that_gives_q": 6.05,
+   "Dc_m2_per_ka": 16.9
+  },
+  {
+   "parts": 64,
+   "cls": "50+",
+   "q_m2_per_ka": 50.474,
+   "q_if_soil_never_short": 295.446,
+   "D_that_gives_q": 2.07,
+   "Dc_m2_per_ka": 15.28
+  }
+ ],
+ "281115-stage6-400yr": [
+  {
+   "parts": 2,
+   "cls": "0-5",
+   "q_m2_per_ka": 2.005,
+   "q_if_soil_never_short": 2.006,
+   "D_that_gives_q": 35.25,
+   "Dc_m2_per_ka": 35.5
+  },
+  {
+   "parts": 2,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.691,
+   "q_if_soil_never_short": 4.709,
+   "D_that_gives_q": 28.78,
+   "Dc_m2_per_ka": 30.0
+  },
+  {
+   "parts": 2,
+   "cls": "15-35",
+   "q_m2_per_ka": 15.542,
+   "q_if_soil_never_short": 17.702,
+   "D_that_gives_q": 20.0,
+   "Dc_m2_per_ka": 25.23
+  },
+  {
+   "parts": 2,
+   "cls": "35-50",
+   "q_m2_per_ka": 17.543,
+   "q_if_soil_never_short": 62.421,
+   "D_that_gives_q": 3.08,
+   "Dc_m2_per_ka": 17.92
+  },
+  {
+   "parts": 2,
+   "cls": "50+",
+   "q_m2_per_ka": 2.661,
+   "q_if_soil_never_short": 364.005,
+   "D_that_gives_q": 0.11,
+   "Dc_m2_per_ka": 17.08
+  },
+  {
+   "parts": 8,
+   "cls": "0-5",
+   "q_m2_per_ka": 2.003,
+   "q_if_soil_never_short": 2.003,
+   "D_that_gives_q": 35.21,
+   "Dc_m2_per_ka": 35.5
+  },
+  {
+   "parts": 8,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.692,
+   "q_if_soil_never_short": 4.702,
+   "D_that_gives_q": 28.79,
+   "Dc_m2_per_ka": 30.0
+  },
+  {
+   "parts": 8,
+   "cls": "15-35",
+   "q_m2_per_ka": 16.777,
+   "q_if_soil_never_short": 17.512,
+   "D_that_gives_q": 21.59,
+   "Dc_m2_per_ka": 25.23
+  },
+  {
+   "parts": 8,
+   "cls": "35-50",
+   "q_m2_per_ka": 27.477,
+   "q_if_soil_never_short": 61.858,
+   "D_that_gives_q": 4.82,
+   "Dc_m2_per_ka": 17.92
+  },
+  {
+   "parts": 8,
+   "cls": "50+",
+   "q_m2_per_ka": 9.12,
+   "q_if_soil_never_short": 363.567,
+   "D_that_gives_q": 0.36,
+   "Dc_m2_per_ka": 17.08
+  },
+  {
+   "parts": 32,
+   "cls": "0-5",
+   "q_m2_per_ka": 2.003,
+   "q_if_soil_never_short": 2.003,
+   "D_that_gives_q": 35.2,
+   "Dc_m2_per_ka": 35.5
+  },
+  {
+   "parts": 32,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.691,
+   "q_if_soil_never_short": 4.701,
+   "D_that_gives_q": 28.78,
+   "Dc_m2_per_ka": 30.0
+  },
+  {
+   "parts": 32,
+   "cls": "15-35",
+   "q_m2_per_ka": 16.826,
+   "q_if_soil_never_short": 17.449,
+   "D_that_gives_q": 21.65,
+   "Dc_m2_per_ka": 25.23
+  },
+  {
+   "parts": 32,
+   "cls": "35-50",
+   "q_m2_per_ka": 31.963,
+   "q_if_soil_never_short": 61.243,
+   "D_that_gives_q": 5.61,
+   "Dc_m2_per_ka": 17.92
+  },
+  {
+   "parts": 32,
+   "cls": "50+",
+   "q_m2_per_ka": 18.935,
+   "q_if_soil_never_short": 363.034,
+   "D_that_gives_q": 0.75,
+   "Dc_m2_per_ka": 17.08
+  },
+  {
+   "parts": 128,
+   "cls": "0-5",
+   "q_m2_per_ka": 2.003,
+   "q_if_soil_never_short": 2.003,
+   "D_that_gives_q": 35.2,
+   "Dc_m2_per_ka": 35.5
+  },
+  {
+   "parts": 128,
+   "cls": "5-15",
+   "q_m2_per_ka": 4.691,
+   "q_if_soil_never_short": 4.701,
+   "D_that_gives_q": 28.78,
+   "Dc_m2_per_ka": 30.0
+  },
+  {
+   "parts": 128,
+   "cls": "15-35",
+   "q_m2_per_ka": 16.835,
+   "q_if_soil_never_short": 17.436,
+   "D_that_gives_q": 21.66,
+   "Dc_m2_per_ka": 25.23
+  },
+  {
+   "parts": 128,
+   "cls": "35-50",
+   "q_m2_per_ka": 33.285,
+   "q_if_soil_never_short": 60.962,
+   "D_that_gives_q": 5.84,
+   "Dc_m2_per_ka": 17.92
+  },
+  {
+   "parts": 128,
+   "cls": "50+",
+   "q_m2_per_ka": 22.951,
+   "q_if_soil_never_short": 362.757,
+   "D_that_gives_q": 0.91,
+   "Dc_m2_per_ka": 17.08
+  }
+ ],
+ "321492-stage6-400yr": [
+  {
+   "parts": 2,
+   "cls": "0-5",
+   "q_m2_per_ka": 2.104,
+   "q_if_soil_never_short": 2.105,
+   "D_that_gives_q": 41.14,
+   "Dc_m2_per_ka": 42.61
+  },
+  {
+   "parts": 2,
+   "cls": "5-15",
+   "q_m2_per_ka": 5.335,
+   "q_if_soil_never_short": 5.351,
+   "D_that_gives_q": 31.29,
+   "Dc_m2_per_ka": 32.39
+  },
+  {
+   "parts": 2,
+   "cls": "15-35",
+   "q_m2_per_ka": 16.258,
+   "q_if_soil_never_short": 18.002,
+   "D_that_gives_q": 21.51,
+   "Dc_m2_per_ka": 26.68
+  },
+  {
+   "parts": 2,
+   "cls": "35-50",
+   "q_m2_per_ka": 20.163,
+   "q_if_soil_never_short": 59.788,
+   "D_that_gives_q": 3.8,
+   "Dc_m2_per_ka": 19.01
+  },
+  {
+   "parts": 2,
+   "cls": "50+",
+   "q_m2_per_ka": 3.284,
+   "q_if_soil_never_short": 421.958,
+   "D_that_gives_q": 0.12,
+   "Dc_m2_per_ka": 18.8
+  },
+  {
+   "parts": 8,
+   "cls": "0-5",
+   "q_m2_per_ka": 2.103,
+   "q_if_soil_never_short": 2.103,
+   "D_that_gives_q": 41.12,
+   "Dc_m2_per_ka": 42.61
+  },
+  {
+   "parts": 8,
+   "cls": "5-15",
+   "q_m2_per_ka": 5.337,
+   "q_if_soil_never_short": 5.342,
+   "D_that_gives_q": 31.31,
+   "Dc_m2_per_ka": 32.39
+  },
+  {
+   "parts": 8,
+   "cls": "15-35",
+   "q_m2_per_ka": 17.336,
+   "q_if_soil_never_short": 17.83,
+   "D_that_gives_q": 22.93,
+   "Dc_m2_per_ka": 26.68
+  },
+  {
+   "parts": 8,
+   "cls": "35-50",
+   "q_m2_per_ka": 30.368,
+   "q_if_soil_never_short": 59.134,
+   "D_that_gives_q": 5.72,
+   "Dc_m2_per_ka": 19.01
+  },
+  {
+   "parts": 8,
+   "cls": "50+",
+   "q_m2_per_ka": 11.849,
+   "q_if_soil_never_short": 421.695,
+   "D_that_gives_q": 0.45,
+   "Dc_m2_per_ka": 18.8
+  },
+  {
+   "parts": 32,
+   "cls": "0-5",
+   "q_m2_per_ka": 2.103,
+   "q_if_soil_never_short": 2.103,
+   "D_that_gives_q": 41.11,
+   "Dc_m2_per_ka": 42.61
+  },
+  {
+   "parts": 32,
+   "cls": "5-15",
+   "q_m2_per_ka": 5.337,
+   "q_if_soil_never_short": 5.341,
+   "D_that_gives_q": 31.3,
+   "Dc_m2_per_ka": 32.39
+  },
+  {
+   "parts": 32,
+   "cls": "15-35",
+   "q_m2_per_ka": 17.381,
+   "q_if_soil_never_short": 17.765,
+   "D_that_gives_q": 22.99,
+   "Dc_m2_per_ka": 26.68
+  },
+  {
+   "parts": 32,
+   "cls": "35-50",
+   "q_m2_per_ka": 34.246,
+   "q_if_soil_never_short": 58.375,
+   "D_that_gives_q": 6.45,
+   "Dc_m2_per_ka": 19.01
+  },
+  {
+   "parts": 32,
+   "cls": "50+",
+   "q_m2_per_ka": 24.952,
+   "q_if_soil_never_short": 421.09,
+   "D_that_gives_q": 0.95,
+   "Dc_m2_per_ka": 18.8
+  },
+  {
+   "parts": 128,
+   "cls": "0-5",
+   "q_m2_per_ka": 2.103,
+   "q_if_soil_never_short": 2.103,
+   "D_that_gives_q": 41.11,
+   "Dc_m2_per_ka": 42.61
+  },
+  {
+   "parts": 128,
+   "cls": "5-15",
+   "q_m2_per_ka": 5.336,
+   "q_if_soil_never_short": 5.34,
+   "D_that_gives_q": 31.3,
+   "Dc_m2_per_ka": 32.39
+  },
+  {
+   "parts": 128,
+   "cls": "15-35",
+   "q_m2_per_ka": 17.388,
+   "q_if_soil_never_short": 17.75,
+   "D_that_gives_q": 23.0,
+   "Dc_m2_per_ka": 26.68
+  },
+  {
+   "parts": 128,
+   "cls": "35-50",
+   "q_m2_per_ka": 35.235,
+   "q_if_soil_never_short": 58.065,
+   "D_that_gives_q": 6.64,
+   "Dc_m2_per_ka": 19.01
+  },
+  {
+   "parts": 128,
+   "cls": "50+",
+   "q_m2_per_ka": 28.918,
+   "q_if_soil_never_short": 420.747,
+   "D_that_gives_q": 1.1,
+   "Dc_m2_per_ka": 18.8
+  }
+ ]
+}

@@ -32,7 +32,7 @@ def main(out, *files):
         for n in sorted(set(F[:, 0])):
             for c in range(5):
                 m = F[(F[:, 0] == n) & (F[:, 2] == c)]
-                if len(m): w = m[:, 3]; a = (m[:, 4:8] * w[:, None]).sum(0) / w.sum(); R['flux'].append(dict(stage=int(n), cls=CLASS[c], samples=len(m), Dc_m2_per_ka=round(a[0] * 1e3, 2), Dc_range=[round(x * 1e3, 2) for x in (m[:, 4].min(), m[:, 4].max())], q_m2_per_ka=round(a[1] * 1e3, 3), q_if_soil_never_short=round(a[2] * 1e3, 3), cut_percent=round(100 * (1 - a[1] / a[2]), 1), soil_m=round(a[3], 3)))
+                if len(m): w = m[:, 3]; a = (m[:, 4:10] * w[:, None]).sum(0) / w.sum(); R['flux'].append(dict(stage=int(n), cls=CLASS[c], samples=len(m), Dc_m2_per_ka=round(a[0] * 1e3, 2), Dc_range=[round(x * 1e3, 2) for x in (m[:, 4].min(), m[:, 4].max())], q_m2_per_ka=round(a[1] * 1e3, 3), q_if_soil_never_short=round(a[2] * 1e3, 3), cut_percent=round(100 * (1 - a[1] / a[2]), 1), soil_m=round(a[3], 3), D_that_gives_q=round(a[1] / a[4] * 1e3, 2)))
         R.update(worst_step_closure_m3=z['worst_step_closure_m3'], creep_repeat_difference_m=z['creep_repeat_difference_m'], seconds=z['seconds'])
         for e in R['stages']:
             print('\n', z['seed'], 'stage', e['stage'], e['years'], 'same', e['same_as_saved'], '| slopes without ice')
