@@ -1,8 +1,8 @@
 # Task 11: how fractured should the rock be?
 
-January 1, 2027. Which published measurements fix the number of fractures and the damage around them, and what follows for G13, F1 and the matched-damage control. Parts 1 to 3 were written before any F2 island was grown.
+January 1, 2027. Which published measurements fix the number of fractures and the damage around them, and what follows for G13, F1 and the matched-damage control. Parts 1 to 4 were written before any F2 island was grown, part 5 after all 15.
 
-**F1 corrects the lengths but leaves too few fractures. The same published fit gives both numbers. Used together, they call for 11,936 fractures in the 38.4 km square. G13 assumes 4,200.**
+**F1 corrects the lengths but leaves too few fractures. The same published fit gives both numbers. Used together, they call for 11,936 fractures in the 38.4 km square. G13 assumes 4,200. With that number, both seeds grow higher, steeper islands than stock, with steeper streams, and without the huge lake that F1 puts on 281115.**
 
 ## 1. Length per area: three regions agree
 
@@ -69,6 +69,75 @@ These are Swedish boreholes and tunnels in crystalline rock. So G13 is right in 
 - **Already seen:** the 14 new measures were tried on the 13 older islands of 321492 ([data](evidence/fabric/extra-before-f2.json)). Those values are not a registered result.
 
 F2 is chosen by the fit alone. If its islands look worse than F1's, it is still the better supported input.
+
+## 5. Results
+
+All 15 runs finished all six stages. All islands are distinct. Chance per measure is 1.6% for 321492 against stock and 2.9% everywhere else.
+
+**All four guesses hold on both seeds:** F2's median lies between stock and F1 each time.
+
+| Median (range) | | Stock | F1 | F2 |
+|---|---|---:|---:|---:|
+| Mean height, m | 321492 | 262 (261–264) | 286 (285–290) | 276 (273–277) |
+| | 281115 | 261 (260–262) | 275 (271–278) | 269 (266–277) |
+| Land above 600 m, % | 321492 | 14.4 (13.9–14.5) | 16.5 (16.3–16.7) | 15.2 (14.9–15.4) |
+| | 281115 | 13.7 (13.6–13.8) | 14.9 (14.5–15.3) | 14.6 (14.1–15.7) |
+| Median slope, ° | 321492 | 14.6 (14.4–14.7) | 16.1 (15.7–16.5) | 15.6 (15.2–15.7) |
+| | 281115 | 13.2 (13.1–13.3) | 14.6 (14.5–14.7) | 14.0 (13.6–14.2) |
+| Steep share of stream length, % | 321492 | 11.8 (9.0–12.0) | 22.0 (20.7–24.5) | 16.9 (12.6–18.7) |
+| | 281115 | 7.1 (6.2–10.0) | 12.9 (11.4–15.2) | 10.2 (7.5–11.0) |
+
+On 281115, F2's steep stream share overlaps stock, so that one shift is not established there.
+
+**Other measures**
+
+| Median (range) | | Stock | F1 | F2 |
+|---|---|---:|---:|---:|
+| Over 50°, % of land | 321492 | 5.8 (5.5–5.9) | 7.0 (6.7–7.3) | 6.2 (6.1–6.5) |
+| | 281115 | 3.9 (3.9–4.2) | 5.2 (5.0–5.5) | 4.5 (4.3–4.7) |
+| Gentle lowland, km² | 321492 | 18.6 (18.3–18.8) | 18.8 (17.8–19.6) | 19.4 (19.1–19.7) |
+| | 281115 | 22.5 (22.3–22.5) | 22.5 (21.0–23.5) | 22.7 (22.6–23.6) |
+| Lake volume, million m³ | 321492 | 0.13 (0.10–0.18) | 1.35 (0.96–1.57) | 0.63 (0.31–1.44) |
+| | 281115 | 0.5 (0.3–1.2) | **70 (14–323)** | 0.6 (0.4–0.6) |
+| Mean loose material, m | 321492 | 1.7 (1.7–1.8) | 2.2 (1.9–2.8) | 2.0 (1.9–2.2) |
+| | 281115 | 1.6 (1.6–1.7) | **4.2 (3.7–4.4)** | 1.8 (1.6–2.3) |
+| Outlets over 30 L/s | 321492 | 44 (38–48) | 43.5 (38–46) | 42 (39–43) |
+| | 281115 | 34 (33–39) | 37 (34–42) | 38 (33–39) |
+| Flow to the sea, m³/s | 321492 | 11.2 (11.2–11.3) | 12.3 (12.3–12.4) | 12.0 (11.9–12.0) |
+| | 281115 | 16.8 (16.7–16.8) | 17.5 (17.3–17.7) | 17.4 (17.1–17.7) |
+| Formation time, s, four at once | 321492 | 544 (504–664) | 548 (541–553) | 541 (538–554) |
+| | 281115 | 622 (611–709) | 637 (629–643) | 614 (608–616) |
+
+- **Solid on both seeds, for F1 and for F2:** mean and median height, land above 600 m, median slope, land over 35°, 50° and 60°, nearly bare land, steep links of 10 m or more, and flow to the sea. That is 10 of 43 measures. None moves one way on one seed and the other way on the other.
+- **F2 alone adds gentle lowland on both seeds,** by 0.8 and 0.2 km². The second separates only just.
+- **Nulls:** T/L in all three bands, the valley rise by 240 m for F2, outlet counts, the share of the largest outlets, and steep slopes below 100 m. On 281115 the valley rise does not move for F1 either, so its shift on 321492 did not repeat.
+- **Still short of Fiordland:** steep streams are 26 to 28% there by the same measure. T/L and the valley rise stay far outside the Fiordland range in every group.
+
+![Stock, F1 and F2 on 321492](evidence/abundance/maps-321492.jpg)
+![Stock, F1 and F2 on 281115](evidence/abundance/maps-281115.jpg)
+
+### A warning for F1 on 281115
+
+All four F1 islands get a large mountain lake and more than twice the loose rock. This was found afterwards, so it is an explanation, not a test ([`trough.py`](trough.py), [data](evidence/abundance/trough-281115.json)).
+
+| Lowest rock within 1.5 km, m above present sea level | 60,000 years ago | 22,000 years ago | Today | Thickest loose rock today, m |
+|---|---:|---:|---:|---:|
+| Stock, four runs | −1 to 18 | −11 to 7 | −21 to −3 | 61 to 88 |
+| F1, four runs | −244 to −27 | **−479 to −285** | **−605 to −448** | **516 to 695** |
+| F2, four runs | 0 to 106 | −8 to 87 | −155 to 70 | 96 to 309 |
+
+In three of the four F1 runs the lowest rock drops 305 to 358 m between 60,000 and 22,000 years ago, or 8 to 9 mm a year for 38,000 years. The loose rock fills the hole afterwards. Deep glacial troughs exist in Fiordland. But this one appears on an island of 160 km², and GPT is already checking G13's ice and debris accounting. Until that is settled, part of F1's extra relief on this seed may come from a glacier fault and not from the rock. Two of the four F2 runs show a weaker version.
+
+### What to use
+
+1. **Do not keep 4,200.** It has no source, and results depend on it.
+2. **Treat F1 and F2 as low and high bounds.** F2 has the observed number of lines. But only some lines are crushed zones. At Tromm, mapped faults are 1.4 of 3.4 km per km², or 41%. The same share of 4.2 is 1.7 km per km², close to F1's 1.8. So F1 has too few lines, but its amount of weak rock cannot be ruled out.
+3. **Rely on what both bounds agree on:** the ten measures above.
+4. **Check the trough before choosing.** The glacier result depends strongly on rock strength.
+
+## Limits
+
+Two seeds, one machine. Groups differ by rounding only, so their spread is not the spread between islands. No viewer, channel, waterfall or naturalness review was done on these islands. Times are for four runs at once, without export. F2 tests the number of fractures. It does not test their width, strength, direction, or their number in schist.
 
 ## Sources
 

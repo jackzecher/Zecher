@@ -1,0 +1,204 @@
+{
+ "runs_before": 4,
+ "runs_after": 4,
+ "chance_of_separating_per_measure": 0.02857142857142857,
+ "measures": {
+  "across_over_along_8-20deg": {
+   "before": [
+    1.2158874373656081,
+    1.376389418299511,
+    1.4123697153707602
+   ],
+   "after": [
+    1.2922208483752748,
+    1.3435318137833265,
+    1.5056960500918861
+   ],
+   "n": [
+    4,
+    4
+   ],
+   "separate": false
+  },
+  "across_over_along_20-35deg": {
+   "before": [
+    1.383236783963107,
+    1.479542238285922,
+    1.5572889101052028
+   ],
+   "after": [
+    1.382531966046027,
+    1.4248764369906013,
+    1.4667212432352859
+   ],
+   "n": [
+    4,
+    4
+   ],
+   "separate": false
+  },
+  "across_over_along_35-50deg": {
+   "before": [
+    1.7487388274747993,
+    1.8344989124937905,
+    1.9469006915158005
+   ],
+   "after": [
+    1.5781391790774522,
+    1.6926124620758947,
+    1.7769651097992671
+   ],
+   "n": [
+    4,
+    4
+   ],
+   "separate": false
+  },
+  "rise_by_240m_pct": {
+   "before": [
+    27.096017429751633,
+    33.98239317115314,
+    37.03170305148107
+   ],
+   "after": [
+    37.02499541897418,
+    40.54172165425726,
+    50.81162806233996
+   ],
+   "n": [
+    4,
+    4
+   ],
+   "separate": false
+  },
+  "rise_by_240m_thinned_pct": {
+   "before": [
+    33.89020403259585,
+    33.89020403259585,
+    33.89020403259585
+   ],
+   "after": [
+    46.50645827431564,
+    63.18627354059326,
+    65.98344877584049
+   ],
+   "n": [
+    1,
+    3
+   ],
+   "separate": true
+  },
+  "sections": {
+   "before": [
+    101,
+    121.0,
+    141
+   ],
+   "after": [
+    133,
+    142.5,
+    147
+   ],
+   "n": [
+    4,
+    4
+   ],
+   "separate": false
+  },
+  "sections_thinned": {
+   "before": [
+    8,
+    8.5,
+    10
+   ],
+   "after": [
+    9,
+    10.5,
+    11
+   ],
+   "n": [
+    4,
+    4
+   ],
+   "separate": false
+  }
+ },
+ "runs": {
+  "before": {
+   "same/321492": {
+    "across_over_along_8-20deg": 1.3980404743441441,
+    "across_over_along_20-35deg": 1.5364935419323236,
+    "across_over_along_35-50deg": 1.7658240075055562,
+    "rise_by_240m_pct": 31.88060072364588,
+    "rise_by_240m_thinned_pct": 33.89020403259585,
+    "sections": 141,
+    "sections_thinned": 10
+   },
+   "nofuse/321492": {
+    "across_over_along_8-20deg": 1.2158874373656081,
+    "across_over_along_20-35deg": 1.4225909346395207,
+    "across_over_along_35-50deg": 1.9469006915158005,
+    "rise_by_240m_pct": 27.096017429751633,
+    "rise_by_240m_thinned_pct": null,
+    "sections": 109,
+    "sections_thinned": 8
+   },
+   "o2/321492": {
+    "across_over_along_8-20deg": 1.4123697153707602,
+    "across_over_along_20-35deg": 1.383236783963107,
+    "across_over_along_35-50deg": 1.7487388274747993,
+    "rise_by_240m_pct": 37.03170305148107,
+    "rise_by_240m_thinned_pct": null,
+    "sections": 133,
+    "sections_thinned": 8
+   },
+   "local/321492": {
+    "across_over_along_8-20deg": 1.3547383622548776,
+    "across_over_along_20-35deg": 1.5572889101052028,
+    "across_over_along_35-50deg": 1.9031738174820247,
+    "rise_by_240m_pct": 36.0841856186604,
+    "rise_by_240m_thinned_pct": null,
+    "sections": 101,
+    "sections_thinned": 9
+   }
+  },
+  "after": {
+   "f2-same/321492": {
+    "across_over_along_8-20deg": 1.3023594178306286,
+    "across_over_along_20-35deg": 1.4275925609050721,
+    "across_over_along_35-50deg": 1.7769651097992671,
+    "rise_by_240m_pct": 37.90075000869457,
+    "rise_by_240m_thinned_pct": 63.18627354059326,
+    "sections": 133,
+    "sections_thinned": 11
+   },
+   "f2-nofuse/321492": {
+    "across_over_along_8-20deg": 1.3847042097360247,
+    "across_over_along_20-35deg": 1.4221603130761304,
+    "across_over_along_35-50deg": 1.6880738792381214,
+    "rise_by_240m_pct": 50.81162806233996,
+    "rise_by_240m_thinned_pct": 46.50645827431564,
+    "sections": 142,
+    "sections_thinned": 11
+   },
+   "f2-o2/321492": {
+    "across_over_along_8-20deg": 1.2922208483752748,
+    "across_over_along_20-35deg": 1.382531966046027,
+    "across_over_along_35-50deg": 1.697151044913668,
+    "rise_by_240m_pct": 43.182693299819945,
+    "rise_by_240m_thinned_pct": 65.98344877584049,
+    "sections": 147,
+    "sections_thinned": 10
+   },
+   "f2-local/321492": {
+    "across_over_along_8-20deg": 1.5056960500918861,
+    "across_over_along_20-35deg": 1.4667212432352859,
+    "across_over_along_35-50deg": 1.5781391790774522,
+    "rise_by_240m_pct": 37.02499541897418,
+    "rise_by_240m_thinned_pct": null,
+    "sections": 143,
+    "sections_thinned": 9
+   }
+  }
+ }
+}
