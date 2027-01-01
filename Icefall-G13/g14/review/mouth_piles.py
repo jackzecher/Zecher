@@ -15,11 +15,14 @@ import steps
 
 class Piles(steps.Books):
     last = None
-    def __init__(s, lib, draw): super().__init__(lib, draw); s.__dict__.update(river=None, rows=[], tot=np.zeros(8), now=None, opening=None, worst=0.); Piles.last = s
+    def __init__(s, lib, draw): super().__init__(lib, draw); s.__dict__.update(river=None, rows=[], tot=np.zeros(8), now=None, opening=None, worst=0., first=True); Piles.last = s
     def __getattr__(s, k):
         f = super().__getattr__(k); view = lambda q, n, c=ct.c_double: np.ctypeslib.as_array(ct.cast(q, ct.POINTER(c)), (n,))
         if k == 'route':
-            def call(*a): r = f(*a); s.opening = view(a[8], a[0], ct.c_uint8).copy(); return r
+            def call(*a):
+                r = f(*a)
+                if s.first: s.opening = view(a[8], a[0], ct.c_uint8).copy(); s.first = False   # later calls in a step come from shore_turns.py
+                return r
         elif k == 'coast13':
             def call(*a):
                 if s.river is None: s.river = view(a[13], a[0]).copy()
@@ -34,6 +37,7 @@ class Piles(steps.Books):
         else: return f
         return call
     def finish(s):
+        s.first = True
         if s.now is None or not len(s.now[0]): s.now = None; return
         I, (x, rv, wv, b0, b1, tide) = s.isl, s.now; A = I.mesh.area[x]; T = b1 - b0; up = b1 > tide; end = I.f['bed'][x]
         for q in np.argsort(-T)[:3]: s.rows.append(dict(year=float(I.t), vertex=int(x[q]), xy=[round(float(c)) for c in I.mesh.xy[x[q]]], opening_sea=bool(s.opening[x[q]] == 1), tide=round(tide, 3), before=round(float(b0[q]), 3), after=round(float(b1[q]), 3), end_of_step=round(float(end[q]), 3), thickness=float(T[q]), river_km3=float(rv[q] / 1e9), wave_km3=float(wv[q] / 1e9), wave_share=float(wv[q] / (rv[q] + wv[q]))))

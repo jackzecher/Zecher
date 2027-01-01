@@ -184,6 +184,8 @@ Registered 18:33 UTC, before these runs. The results of stage 1 above were known
 35. With the three repairs alone, loads thicker than 10 m also get stuck in at least one of stages 4 to 6, on both seeds.
 36. With `river`, none does in any stage, on both seeds.
 
+**First version of the patch failed, 19:14 UTC.** On 281115 nothing got stuck in stages 1 to 3, but 0.044 km³ did in stages 4 to 6, up to 357 m thick and 188 m at the end of a step. In steps of 3,125 years or less the patch let the waves attack with the map of the sea from the routing. Points that had risen out of the sea since then still counted as sea and received debris. Fixed by drawing the sea anew before every attack, in short steps too. The run on 321492 was stopped in stage 1. Both seeds start again. **Guess 36 was wrong for this version** and is judged again on the corrected one.
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
