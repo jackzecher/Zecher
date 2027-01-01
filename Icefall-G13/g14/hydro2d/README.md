@@ -35,3 +35,55 @@ Assemble the offline page first as in [the terrain trial](../mesh/README.md). Us
     done
 
 Extracted beds are keyed by SHA-256 of the viewer and a location manifest. Each integration records its code and input hashes. The solver raises an error for loss of positivity beyond roundoff, unbalanced volume, nonfinite values or exhaustion of its step budget. It reports any smaller volume corrections separately.
+
+## Paired results · January 1
+
+The [complete 96 observations](evidence/measurements.csv) include 8 missing inlets (the same two random locations on both floors at both resolutions). The remaining 88 had no volume repairs. The largest residual over a six-second window was 3.55 × 10⁻¹³ of inflow or less. Conservation can hold even when the water goes in the wrong direction.
+
+For each of the 22 working inlets, compare the last six seconds of a 24-second discharge from dry. Original means the G13 interpolated ground. Native samples the triangles on the original curved route. Both include incision and the same clast algorithm. They use the old water surfaces to set **upstream** wetted areas. Incoming discharge is matched but energy need not be. Outflow is an observation over a fixed 6 m reach. It cannot distinguish ultimate escape from return downstream.
+
+| Bed | Grid | >90% downstream, random 16 | >90% downstream, failures 6 | >50% lateral, all 22 | >10% storage increase | >10 points downstream change since preceding window |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 10 cm | 6 | 3 | 3 | 3 | 4 |
+| Native | 10 cm | 9 | 2 | 1 | 3 | 6 |
+| Original | 5 cm | 5 | 3 | 3 | 3 | 4 |
+| Native | 5 cm | 9 | 2 | 1 | 2 | 6 |
+
+These are descriptive splits. Of 22 measured pairs, 11 frames crossed at least one reach knot. The median absolute effect on downstream delivery of halving grid spacing was 1.27 percentage points (original) and 1.50 (native). One native case changed by over ten points. Nine cases at 5 cm changed by over ten points when changing the bed. 13 of 22 native inlet Froude numbers exceeded one at 5 cm. The sampled channel and imposed velocities cannot be assumed accurate, particularly on steep steps. See [distributions and both directions of change](evidence/counts.json). Fixing spacing did not remove all bed sensitivity.
+
+### Moving around an obstruction
+
+![Two transient calculations around the same exposed stone](evidence/281115-2.jpg)
+
+The calculation can occupy the flank of a large obstacle even when the displayed section ends at it. At this selected failure, more water is transferred to the downstream edge on native faces but 13.9% of input is still accumulating. Neither result demonstrates a stable route.
+
+### Largest increase at 5 cm
+
+![The last segment curves toward the bank in a cut through the surrounding flat water plane](evidence/321492-3.jpg)
+
+The strong apparent increase here occurs adjacent to standing water. The prescribed dry start and open edges omit back pressure from that water. The interval cannot validate a lake connection.
+
+### Largest decrease at 5 cm, shown at the paired coarser spacing
+
+![A narrow steep chute changes direction when released to the full native bed](evidence/321492-6.jpg)
+
+For site 8197 on 321492, the original inlet at 10 cm has an inferred speed of 11.63 m/s. For a sensitivity control, minimize specific energy H = h + Q²/(2 g A(h)²) over every stage interval of the sampled inlet within the nominal banks, with a single mean velocity. Here h is the absolute water elevation. Include each kink because the width can jump. This is a boundary test even when wet strips are disconnected. It does not prescribe a physically achieved upstream state. See the [HEC-RAS reference manual, chapter 2](https://www.hec.usace.army.mil/software/hec-ras/documentation/hec-ras%205.0%20reference%20manual.pdf#page=36).
+
+The minimum-energy inlet reduces the original speed to 0.606 m/s at this spacing. On the original bed delivery changes only from 99.67% to 99.65%. On native faces the downstream fraction moves from 53.06% to 64.33%, lateral from 41.97% to 34.92%. With the original inlet 10.94% of the stored volume in the native test remains 24 seconds after supply stops. The extreme slope (0.853) puts the hydrostatic approximation at risk. These are falsification tests for the prescribed strip, unsuitable as a jet solution.
+
+### Separate check on the bed
+
+Sampling the same sites after a water-table change (20×24 raster, 5×24 native) revealed [95,600 different heights over 1,357,200 points](evidence/same-domain.json) with maximum 0.1221 mm despite unchanged grain identity. The original shader obtains its bottom by subtracting two numbers to which a water correction has already been added. The extra component in fixedbed.py carries the original bottom separately. This arithmetic experiment is independent of the 96 trials reported above.
+
+Reproduce after the earlier extraction steps. Preserve the exact folder structure. To compare two versions with domain.py place the second extraction under runs/g14-hydro/same, keeping the same bed and seed directories. For the shader control, use fixedbed.py INPUT.html OUTPUT.html on each member before extraction into a separate root.
+
+    python g14/hydro2d/test_energy.py
+    root=runs/g14-hydro
+    python g14/hydro2d/analyse.py "$root" "$root/primary"
+    python g14/hydro2d/plate.py "$root" 321492 3 "$root/321492-3.jpg" --dx 5
+    python g14/hydro2d/domain.py "$root" same
+    for g in ref curve; do
+      for opt in '' '--cut'; do
+        python g14/hydro2d/energy.py "$root/$g/321492" "$root/inlet/$g/321492/10" --dx 10 --ids 6 $opt
+      done
+    done
