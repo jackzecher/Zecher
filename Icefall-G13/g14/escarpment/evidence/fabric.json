@@ -1,0 +1,1108 @@
+{
+  "281115": {
+    "engine": {
+      "n": 4200,
+      "alpha": 0.8799999999999999,
+      "excess_over_m": [
+        500.0,
+        1000.0,
+        2000.0,
+        5000.0,
+        10000.0
+      ],
+      "observed_excess": [
+        2218,
+        1122,
+        535,
+        141,
+        23
+      ],
+      "expected_excess": [
+        2216.3826346738397,
+        1138.549562267826,
+        552.8901743842321,
+        167.14859970248986,
+        25.06252862867154
+      ],
+      "average_chord_m": 1087.5689028902232,
+      "length_km": 4567.789392138938,
+      "mean_corr": 0.16227868024587783,
+      "corr_over_half_share": 0.1328399658203125,
+      "max_deviation_from_engine": 2.220446049250313e-16,
+      "sampled_m": [
+        60,
+        120,
+        240,
+        480,
+        960,
+        1920,
+        3840
+      ],
+      "boxes": [
+        77447,
+        33744,
+        13453,
+        4780,
+        1478,
+        398,
+        100
+      ],
+      "adjacent_exponents": [
+        1.1985783553755276,
+        1.3267030726290088,
+        1.4928454042965722,
+        1.6933643487219605,
+        1.8928059336025012,
+        1.9927684307689253
+      ],
+      "fitted_dimension": 1.5996015681322175,
+      "clipped_arc_km_per_km2": 3.0286750551889927
+    },
+    "cumulative": {
+      "n": 4200,
+      "alpha": 1.88,
+      "excess_over_m": [
+        500.0,
+        1000.0,
+        2000.0,
+        5000.0,
+        10000.0
+      ],
+      "observed_excess": [
+        1122,
+        288,
+        74,
+        11,
+        0
+      ],
+      "expected_excess": [
+        1138.9574554477472,
+        307.32204323764546,
+        81.38024439765879,
+        12.149858306051929,
+        1.186768444370906
+      ],
+      "average_chord_m": 506.7703075448975,
+      "length_km": 2128.4352916885696,
+      "mean_corr": 0.029591349487546922,
+      "corr_over_half_share": 0.0174017333984375,
+      "max_deviation_from_engine": 1.4998070654053612,
+      "sampled_m": [
+        60,
+        120,
+        240,
+        480,
+        960,
+        1920,
+        3840
+      ],
+      "boxes": [
+        41924,
+        20062,
+        9056,
+        3775,
+        1353,
+        394,
+        100
+      ],
+      "adjacent_exponents": [
+        1.0633109352781922,
+        1.1475195734878678,
+        1.2623973137320785,
+        1.4803148051232675,
+        1.7798943045201607,
+        1.9781956296816512
+      ],
+      "fitted_dimension": 1.436352207073276,
+      "clipped_arc_km_per_km2": 1.4355879420227713
+    },
+    "peak_mib": 310.45703125
+  },
+  "281115-engine": {
+    "seed": 281115,
+    "hypothesis": "engine",
+    "eligible": {
+      "n": 452126,
+      "km": 9033.475261,
+      "q_km_m3s": 66.31415604
+    },
+    "crossed": {
+      "crossings": 25168,
+      "links": {
+        "n": 23912,
+        "km": 489.713923,
+        "q_km_m3s": 3.7613527
+      },
+      "over_008": 1171,
+      "donor_008": 1124,
+      "over_03": 531,
+      "donor_03": 513
+    },
+    "aligned": {
+      "crossings": 4482,
+      "links": {
+        "n": 4233,
+        "km": 87.278927,
+        "q_km_m3s": 1.12254721
+      },
+      "over_008": 240,
+      "donor_008": 235,
+      "over_03": 128,
+      "donor_03": 125
+    },
+    "eligible_rear": {
+      "crossings": 4420,
+      "links": {
+        "n": 4176,
+        "km": 86.089407,
+        "q_km_m3s": 1.109624
+      },
+      "over_008": 231,
+      "donor_008": 226,
+      "over_03": 124,
+      "donor_03": 121
+    },
+    "daylight": {
+      "crossings": 64,
+      "links": {
+        "n": 64,
+        "km": 1.361412,
+        "q_km_m3s": 0.00067237
+      },
+      "over_008": 0,
+      "donor_008": 0,
+      "over_03": 0,
+      "donor_03": 0
+    },
+    "weakplanes": {
+      "weak": {
+        "raw": {
+          "crossings": 64,
+          "links": {
+            "n": 64,
+            "km": 1.361412,
+            "q_km_m3s": 0.00067237
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 59,
+          "links": {
+            "n": 59,
+            "km": 1.258239,
+            "q_km_m3s": 0.00065444
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "smooth": {
+        "raw": {
+          "crossings": 53,
+          "links": {
+            "n": 53,
+            "km": 1.136274,
+            "q_km_m3s": 0.0004479
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 48,
+          "links": {
+            "n": 48,
+            "km": 1.033101,
+            "q_km_m3s": 0.00042998
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "nominal": {
+        "raw": {
+          "crossings": 24,
+          "links": {
+            "n": 24,
+            "km": 0.509052,
+            "q_km_m3s": 0.00022217
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 21,
+          "links": {
+            "n": 21,
+            "km": 0.449252,
+            "q_km_m3s": 0.00020874
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "bridged": {
+        "raw": {
+          "crossings": 6,
+          "links": {
+            "n": 6,
+            "km": 0.127091,
+            "q_km_m3s": 5.108e-05
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 6,
+          "links": {
+            "n": 6,
+            "km": 0.127091,
+            "q_km_m3s": 5.108e-05
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "corridor": {
+        "raw": {
+          "crossings": 34,
+          "links": {
+            "n": 34,
+            "km": 0.74816,
+            "q_km_m3s": 0.00030423
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 34,
+          "links": {
+            "n": 34,
+            "km": 0.74816,
+            "q_km_m3s": 0.00030423
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "intact": {
+        "raw": {
+          "crossings": 12,
+          "links": {
+            "n": 12,
+            "km": 0.261813,
+            "q_km_m3s": 7.499e-05
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 12,
+          "links": {
+            "n": 12,
+            "km": 0.261813,
+            "q_km_m3s": 7.499e-05
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      }
+    },
+    "input_sha256": "67edb4ab1f6096f1ea3e6e88ff60c40cf0087136e9775d78902705217f2e2f6d",
+    "maxrss_mib": 291.4296875
+  },
+  "281115-cumulative": {
+    "seed": 281115,
+    "hypothesis": "cumulative",
+    "eligible": {
+      "n": 452126,
+      "km": 9033.475261,
+      "q_km_m3s": 66.31415604
+    },
+    "crossed": {
+      "crossings": 12099,
+      "links": {
+        "n": 11732,
+        "km": 240.610933,
+        "q_km_m3s": 1.80328712
+      },
+      "over_008": 504,
+      "donor_008": 483,
+      "over_03": 243,
+      "donor_03": 237
+    },
+    "aligned": {
+      "crossings": 2165,
+      "links": {
+        "n": 2091,
+        "km": 43.314222,
+        "q_km_m3s": 0.43506975
+      },
+      "over_008": 105,
+      "donor_008": 98,
+      "over_03": 53,
+      "donor_03": 51
+    },
+    "eligible_rear": {
+      "crossings": 2129,
+      "links": {
+        "n": 2056,
+        "km": 42.54791,
+        "q_km_m3s": 0.43262776
+      },
+      "over_008": 104,
+      "donor_008": 97,
+      "over_03": 52,
+      "donor_03": 50
+    },
+    "daylight": {
+      "crossings": 33,
+      "links": {
+        "n": 32,
+        "km": 0.665372,
+        "q_km_m3s": 0.00025762
+      },
+      "over_008": 0,
+      "donor_008": 0,
+      "over_03": 0,
+      "donor_03": 0
+    },
+    "weakplanes": {
+      "weak": {
+        "raw": {
+          "crossings": 33,
+          "links": {
+            "n": 32,
+            "km": 0.665372,
+            "q_km_m3s": 0.00025762
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 32,
+          "links": {
+            "n": 31,
+            "km": 0.643419,
+            "q_km_m3s": 0.00024681
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "smooth": {
+        "raw": {
+          "crossings": 29,
+          "links": {
+            "n": 28,
+            "km": 0.592194,
+            "q_km_m3s": 0.00023148
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 28,
+          "links": {
+            "n": 27,
+            "km": 0.57024,
+            "q_km_m3s": 0.00022067
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "nominal": {
+        "raw": {
+          "crossings": 13,
+          "links": {
+            "n": 13,
+            "km": 0.281281,
+            "q_km_m3s": 0.0001459
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 13,
+          "links": {
+            "n": 13,
+            "km": 0.281281,
+            "q_km_m3s": 0.0001459
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "bridged": {
+        "raw": {
+          "crossings": 6,
+          "links": {
+            "n": 6,
+            "km": 0.131734,
+            "q_km_m3s": 0.00012562
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 6,
+          "links": {
+            "n": 6,
+            "km": 0.131734,
+            "q_km_m3s": 0.00012562
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "corridor": {
+        "raw": {
+          "crossings": 23,
+          "links": {
+            "n": 22,
+            "km": 0.459689,
+            "q_km_m3s": 0.000193
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 23,
+          "links": {
+            "n": 22,
+            "km": 0.459689,
+            "q_km_m3s": 0.000193
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "intact": {
+        "raw": {
+          "crossings": 14,
+          "links": {
+            "n": 13,
+            "km": 0.272605,
+            "q_km_m3s": 6.399e-05
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 14,
+          "links": {
+            "n": 13,
+            "km": 0.272605,
+            "q_km_m3s": 6.399e-05
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      }
+    },
+    "input_sha256": "67edb4ab1f6096f1ea3e6e88ff60c40cf0087136e9775d78902705217f2e2f6d",
+    "maxrss_mib": 291.4296875
+  },
+  "321492": {
+    "engine": {
+      "n": 4200,
+      "alpha": 0.8799999999999999,
+      "excess_over_m": [
+        500.0,
+        1000.0,
+        2000.0,
+        5000.0,
+        10000.0
+      ],
+      "observed_excess": [
+        2193,
+        1131,
+        547,
+        155,
+        18
+      ],
+      "expected_excess": [
+        2216.3826346738397,
+        1138.549562267826,
+        552.8901743842321,
+        167.14859970248986,
+        25.06252862867154
+      ],
+      "average_chord_m": 1101.57545419407,
+      "length_km": 4626.6169076150945,
+      "mean_corr": 0.1696261756564435,
+      "corr_over_half_share": 0.1390521240234375,
+      "max_deviation_from_engine": 2.220446049250313e-16,
+      "sampled_m": [
+        60,
+        120,
+        240,
+        480,
+        960,
+        1920,
+        3840
+      ],
+      "boxes": [
+        80577,
+        35405,
+        14076,
+        4915,
+        1498,
+        396,
+        100
+      ],
+      "adjacent_exponents": [
+        1.186414976427045,
+        1.3307156972048428,
+        1.5179740975217229,
+        1.714153792769192,
+        1.9194652883791399,
+        1.985500430304886
+      ],
+      "fitted_dimension": 1.6128363746378984,
+      "clipped_arc_km_per_km2": 3.08433546370392
+    },
+    "cumulative": {
+      "n": 4200,
+      "alpha": 1.88,
+      "excess_over_m": [
+        500.0,
+        1000.0,
+        2000.0,
+        5000.0,
+        10000.0
+      ],
+      "observed_excess": [
+        1132,
+        276,
+        84,
+        9,
+        3
+      ],
+      "expected_excess": [
+        1138.9574554477472,
+        307.32204323764546,
+        81.38024439765879,
+        12.149858306051929,
+        1.186768444370906
+      ],
+      "average_chord_m": 511.5947479536227,
+      "length_km": 2148.6979414052153,
+      "mean_corr": 0.032102446681581444,
+      "corr_over_half_share": 0.019561767578125,
+      "max_deviation_from_engine": 1.4999835415047844,
+      "sampled_m": [
+        60,
+        120,
+        240,
+        480,
+        960,
+        1920,
+        3840
+      ],
+      "boxes": [
+        42995,
+        20848,
+        9557,
+        3938,
+        1384,
+        392,
+        100
+      ],
+      "adjacent_exponents": [
+        1.0442599058047701,
+        1.1252792653190227,
+        1.279094707347559,
+        1.5086191682648273,
+        1.819918383521518,
+        1.970853654340483
+      ],
+      "fitted_dimension": 1.4463432920825974,
+      "clipped_arc_km_per_km2": 1.4521077205656774
+    },
+    "peak_mib": 314.16796875
+  },
+  "321492-engine": {
+    "seed": 321492,
+    "hypothesis": "engine",
+    "eligible": {
+      "n": 293572,
+      "km": 5860.268337,
+      "q_km_m3s": 21.7157249
+    },
+    "crossed": {
+      "crossings": 17218,
+      "links": {
+        "n": 16522,
+        "km": 337.514293,
+        "q_km_m3s": 1.59789076
+      },
+      "over_008": 733,
+      "donor_008": 699,
+      "over_03": 345,
+      "donor_03": 339
+    },
+    "aligned": {
+      "crossings": 3789,
+      "links": {
+        "n": 3578,
+        "km": 73.251445,
+        "q_km_m3s": 0.44004
+      },
+      "over_008": 180,
+      "donor_008": 173,
+      "over_03": 91,
+      "donor_03": 90
+    },
+    "eligible_rear": {
+      "crossings": 3407,
+      "links": {
+        "n": 3227,
+        "km": 66.149293,
+        "q_km_m3s": 0.40497688
+      },
+      "over_008": 167,
+      "donor_008": 161,
+      "over_03": 84,
+      "donor_03": 83
+    },
+    "daylight": {
+      "crossings": 275,
+      "links": {
+        "n": 268,
+        "km": 5.505155,
+        "q_km_m3s": 0.00608592
+      },
+      "over_008": 9,
+      "donor_008": 9,
+      "over_03": 0,
+      "donor_03": 0
+    },
+    "weakplanes": {
+      "weak": {
+        "raw": {
+          "crossings": 275,
+          "links": {
+            "n": 268,
+            "km": 5.505155,
+            "q_km_m3s": 0.00608592
+          },
+          "over_008": 9,
+          "donor_008": 9,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 272,
+          "links": {
+            "n": 265,
+            "km": 5.438319,
+            "q_km_m3s": 0.00596678
+          },
+          "over_008": 9,
+          "donor_008": 9,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "smooth": {
+        "raw": {
+          "crossings": 217,
+          "links": {
+            "n": 210,
+            "km": 4.327202,
+            "q_km_m3s": 0.00519843
+          },
+          "over_008": 7,
+          "donor_008": 7,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 214,
+          "links": {
+            "n": 207,
+            "km": 4.260367,
+            "q_km_m3s": 0.00507929
+          },
+          "over_008": 7,
+          "donor_008": 7,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "nominal": {
+        "raw": {
+          "crossings": 81,
+          "links": {
+            "n": 78,
+            "km": 1.626552,
+            "q_km_m3s": 0.00187224
+          },
+          "over_008": 4,
+          "donor_008": 4,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 81,
+          "links": {
+            "n": 78,
+            "km": 1.626552,
+            "q_km_m3s": 0.00187224
+          },
+          "over_008": 4,
+          "donor_008": 4,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "bridged": {
+        "raw": {
+          "crossings": 21,
+          "links": {
+            "n": 20,
+            "km": 0.41389,
+            "q_km_m3s": 0.00013787
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 21,
+          "links": {
+            "n": 20,
+            "km": 0.41389,
+            "q_km_m3s": 0.00013787
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "corridor": {
+        "raw": {
+          "crossings": 70,
+          "links": {
+            "n": 68,
+            "km": 1.385446,
+            "q_km_m3s": 0.00140406
+          },
+          "over_008": 3,
+          "donor_008": 3,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 70,
+          "links": {
+            "n": 68,
+            "km": 1.385446,
+            "q_km_m3s": 0.00140406
+          },
+          "over_008": 3,
+          "donor_008": 3,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "intact": {
+        "raw": {
+          "crossings": 4,
+          "links": {
+            "n": 4,
+            "km": 0.089013,
+            "q_km_m3s": 1.288e-05
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 4,
+          "links": {
+            "n": 4,
+            "km": 0.089013,
+            "q_km_m3s": 1.288e-05
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      }
+    },
+    "input_sha256": "a2c58b2dc65f1bb9b0e48d4eb160f6f8be3843c4d606a2e86cf4b283204b07d0",
+    "maxrss_mib": 291.4296875
+  },
+  "321492-cumulative": {
+    "seed": 321492,
+    "hypothesis": "cumulative",
+    "eligible": {
+      "n": 293572,
+      "km": 5860.268337,
+      "q_km_m3s": 21.7157249
+    },
+    "crossed": {
+      "crossings": 7602,
+      "links": {
+        "n": 7419,
+        "km": 151.560528,
+        "q_km_m3s": 0.65414671
+      },
+      "over_008": 292,
+      "donor_008": 275,
+      "over_03": 123,
+      "donor_03": 120
+    },
+    "aligned": {
+      "crossings": 1647,
+      "links": {
+        "n": 1598,
+        "km": 32.843771,
+        "q_km_m3s": 0.14848192
+      },
+      "over_008": 59,
+      "donor_008": 58,
+      "over_03": 27,
+      "donor_03": 26
+    },
+    "eligible_rear": {
+      "crossings": 1468,
+      "links": {
+        "n": 1427,
+        "km": 29.432139,
+        "q_km_m3s": 0.1190965
+      },
+      "over_008": 51,
+      "donor_008": 50,
+      "over_03": 21,
+      "donor_03": 20
+    },
+    "daylight": {
+      "crossings": 125,
+      "links": {
+        "n": 125,
+        "km": 2.582066,
+        "q_km_m3s": 0.00096104
+      },
+      "over_008": 0,
+      "donor_008": 0,
+      "over_03": 0,
+      "donor_03": 0
+    },
+    "weakplanes": {
+      "weak": {
+        "raw": {
+          "crossings": 125,
+          "links": {
+            "n": 125,
+            "km": 2.582066,
+            "q_km_m3s": 0.00096104
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 125,
+          "links": {
+            "n": 125,
+            "km": 2.582066,
+            "q_km_m3s": 0.00096104
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "smooth": {
+        "raw": {
+          "crossings": 82,
+          "links": {
+            "n": 82,
+            "km": 1.687028,
+            "q_km_m3s": 0.00071671
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 82,
+          "links": {
+            "n": 82,
+            "km": 1.687028,
+            "q_km_m3s": 0.00071671
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "nominal": {
+        "raw": {
+          "crossings": 24,
+          "links": {
+            "n": 24,
+            "km": 0.488486,
+            "q_km_m3s": 0.00011841
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 24,
+          "links": {
+            "n": 24,
+            "km": 0.488486,
+            "q_km_m3s": 0.00011841
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "bridged": {
+        "raw": {
+          "crossings": 8,
+          "links": {
+            "n": 8,
+            "km": 0.167583,
+            "q_km_m3s": 5.797e-05
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 8,
+          "links": {
+            "n": 8,
+            "km": 0.167583,
+            "q_km_m3s": 5.797e-05
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "corridor": {
+        "raw": {
+          "crossings": 28,
+          "links": {
+            "n": 28,
+            "km": 0.579056,
+            "q_km_m3s": 0.00020901
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 28,
+          "links": {
+            "n": 28,
+            "km": 0.579056,
+            "q_km_m3s": 0.00020901
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      },
+      "intact": {
+        "raw": {
+          "crossings": 1,
+          "links": {
+            "n": 1,
+            "km": 0.023021,
+            "q_km_m3s": 6e-07
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        },
+        "uncensored": {
+          "crossings": 1,
+          "links": {
+            "n": 1,
+            "km": 0.023021,
+            "q_km_m3s": 6e-07
+          },
+          "over_008": 0,
+          "donor_008": 0,
+          "over_03": 0,
+          "donor_03": 0
+        }
+      }
+    },
+    "input_sha256": "a2c58b2dc65f1bb9b0e48d4eb160f6f8be3843c4d606a2e86cf4b283204b07d0",
+    "maxrss_mib": 291.4296875
+  }
+}
