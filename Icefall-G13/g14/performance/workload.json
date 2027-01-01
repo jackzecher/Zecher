@@ -1,0 +1,188 @@
+{
+ "281115": {
+  "stages": [
+   {
+    "stage": 1,
+    "elapsed_s": 174.67104172706604,
+    "outside_kernel_timers_s": 113.46741183801714,
+    "median_degree": 5.353688004409585,
+    "active_times_iterations": 152431364
+   },
+   {
+    "stage": 2,
+    "elapsed_s": 86.6208188533783,
+    "outside_kernel_timers_s": 43.213836097333115,
+    "median_degree": 4.749683467198602,
+    "active_times_iterations": 76174498
+   },
+   {
+    "stage": 3,
+    "elapsed_s": 353.81276774406433,
+    "outside_kernel_timers_s": 140.9067084751514,
+    "median_degree": 4.4940825456981,
+    "active_times_iterations": 630750462
+   },
+   {
+    "stage": 4,
+    "elapsed_s": 420.983895778656,
+    "outside_kernel_timers_s": 148.5279973875895,
+    "median_degree": 3.1393142940581344,
+    "active_times_iterations": 809928746
+   },
+   {
+    "stage": 5,
+    "elapsed_s": 217.9473752975464,
+    "outside_kernel_timers_s": 52.1744714365268,
+    "median_degree": 2.4941615920647875,
+    "active_times_iterations": 250503679
+   },
+   {
+    "stage": 6,
+    "elapsed_s": 929.2533564567566,
+    "outside_kernel_timers_s": 271.4568445907771,
+    "median_degree": 3.487697156781743,
+    "active_times_iterations": 788006328
+   }
+  ],
+  "elapsed_s": 2183.2892558574677,
+  "kernel_s": {
+   "drift": 360.5490664350018,
+   "spread_pc": 308.2295800070315,
+   "slides": 154.43026358002135,
+   "fluvial13": 92.55351319400506,
+   "glacier": 73.926756372015,
+   "route": 67.19205149104346,
+   "creep": 66.7894610089661,
+   "repose": 65.71421974698933,
+   "mouths13": 58.077286671021284,
+   "fetch": 44.036027703024956,
+   "chutes": 37.239789238987214,
+   "shed": 23.076109679028377,
+   "sample": 14.28187355690352,
+   "yield13": 9.302558985998985,
+   "accum": 7.204211262967874,
+   "curvature13": 6.914181904026918,
+   "coast13": 6.82430761698015,
+   "lateral": 5.128719220016137,
+   "dump": 3.704864635019476,
+   "slips": 2.9722147030279302,
+   "evac": 2.640107163999346,
+   "raster": 1.353270159001113,
+   "dunes": 1.1805458029975853,
+   "head13": 0.22100589399815362
+  },
+  "outside_kernel_timers_s": 769.747269825395,
+  "excluding_top_three_s": 1360.080345835413,
+  "stage4_continuation_graph": {
+   "assigned": 223593,
+   "isolated": 40261,
+   "remaining": 183332,
+   "directed": 559124,
+   "forward": {
+    "count": 1188,
+    "maximum_width": 30028,
+    "median_width": 14.0,
+    "rows_at_width_ge_64": 169367
+   },
+   "backward": {
+    "count": 1188,
+    "maximum_width": 47430,
+    "median_width": 14.0,
+    "rows_at_width_ge_64": 167209
+   }
+  }
+ },
+ "321492": {
+  "stages": [
+   {
+    "stage": 1,
+    "elapsed_s": 191.24013662338257,
+    "outside_kernel_timers_s": 104.39657601038743,
+    "median_degree": 5.279969518102819,
+    "active_times_iterations": 140147507
+   },
+   {
+    "stage": 2,
+    "elapsed_s": 70.15801668167114,
+    "outside_kernel_timers_s": 35.242439374695095,
+    "median_degree": 4.9000764037004405,
+    "active_times_iterations": 72571405
+   },
+   {
+    "stage": 3,
+    "elapsed_s": 379.0296165943146,
+    "outside_kernel_timers_s": 151.1254728422391,
+    "median_degree": 4.572672188136094,
+    "active_times_iterations": 559123518
+   },
+   {
+    "stage": 4,
+    "elapsed_s": 360.54805517196655,
+    "outside_kernel_timers_s": 136.17878228493646,
+    "median_degree": 3.1592175985775723,
+    "active_times_iterations": 612582277
+   },
+   {
+    "stage": 5,
+    "elapsed_s": 155.3417673110962,
+    "outside_kernel_timers_s": 44.036496476079265,
+    "median_degree": 2.555746863909484,
+    "active_times_iterations": 145317308
+   },
+   {
+    "stage": 6,
+    "elapsed_s": 847.2645635604858,
+    "outside_kernel_timers_s": 223.2690784855149,
+    "median_degree": 3.752872059476464,
+    "active_times_iterations": 661990935
+   }
+  ],
+  "elapsed_s": 2003.5821559429169,
+  "kernel_s": {
+   "drift": 328.0263551170119,
+   "spread_pc": 284.81583732098807,
+   "slides": 124.2005295000381,
+   "repose": 85.96461157301019,
+   "fluvial13": 84.26375906304384,
+   "mouths13": 64.26662434597347,
+   "glacier": 60.568664522998006,
+   "route": 57.17440974103374,
+   "creep": 55.74527031800062,
+   "fetch": 55.03515677303585,
+   "chutes": 28.93775169597575,
+   "shed": 24.32870302399715,
+   "sample": 13.768337363992032,
+   "yield13": 9.150464220994763,
+   "coast13": 6.4312884130285966,
+   "accum": 6.233853088922842,
+   "curvature13": 5.99258440097401,
+   "lateral": 4.618759219014464,
+   "dump": 3.045909823002148,
+   "slips": 2.5290284940128913,
+   "evac": 2.075680485017074,
+   "dunes": 1.0357397249990754,
+   "raster": 0.9174919339984626,
+   "head13": 0.20650030600154423
+  },
+  "outside_kernel_timers_s": 694.2488454738523,
+  "excluding_top_three_s": 1266.5394340048788,
+  "stage4_continuation_graph": {
+   "assigned": 163128,
+   "isolated": 30513,
+   "remaining": 132615,
+   "directed": 414744,
+   "forward": {
+    "count": 728,
+    "maximum_width": 20478,
+    "median_width": 16.0,
+    "rows_at_width_ge_64": 122928
+   },
+   "backward": {
+    "count": 728,
+    "maximum_width": 35214,
+    "median_width": 16.0,
+    "rows_at_width_ge_64": 122777
+   }
+  }
+ }
+}
