@@ -1,0 +1,37 @@
+# Task 12: why does ice dig a deep hole on 281115?
+
+January 1, 2027. With F1 the rock floor at about (21.6, 17.2) km drops to 479 m below sea level between 60,000 and 22,000 years ago. Stock stays near sea level. Is this the ice, the time step, or a limit in the code?
+
+## Plan, before any shorter-step result was read
+
+**What the code does at each step** ([`form.py`](https://github.com/jackzecher/Zecher/blob/222915cb21a4b95d6cd90063a5ec392e26ffba4a/Icefall-G13/engine/form.py), glacier part of `advance`):
+
+- Ice cuts rock at a rate set by sliding speed squared times erodibility, **but at most 30 m per step**. That is a limit per step, not per year.
+- Ice flow is followed for 200 to 400 years per step, whatever the step. At 750 years that is 53% of the time, at 375 years 100%, at 187.5 years 107%.
+- Random draws for slides depend on the step number. Other steps mean other slides.
+
+So shorter steps change three things besides accuracy. The runs separate them. All restart stage 5 from the saved stage 4, for stock and F1, with [`hole.py`](hole.py).
+
+| Runs, each for stock and F1 | Step, years | Rock limit | Ice flow followed | Purpose |
+|---|---|---|---|---|
+| As shipped | 750, 375, 187.5 | 30 m per step | 200 to 400 years per step | what refinement does today |
+| **Held** | 375, 187.5 | 30 m per 750 years | 53% | accuracy alone |
+| Limit only | 750 | 60 m, 120 m per step | as shipped | same yearly limit as the shorter shipped steps |
+| Ice only | 750 | 30 m | 100% | ice flow alone |
+| Cross | 375 | held, shipped | shipped, held | both halves of the change at 375 |
+| Other draws | 750 | 30 m | as shipped | three other sets of random draws: the noise |
+
+Two full histories with all steps halved, stock and F1, show whether the hole depends on earlier stages.
+
+**Places:** the footprint (4.3 km² that sank over 100 m in the original F1 run), a control site 1.5 km around (20.0, 20.75) km, and the whole domain. The control was picked from saved states: at least 3 km away, among the four largest ice cuts in both rocks, and its lowest rock moved less than 5 m in both.
+
+**Guesses**
+
+1. As shipped, shorter steps dig deeper.
+2. Held runs stay closer to the 750-year run than shipped ones do.
+3. F1 keeps a hole below −100 m in every run. Stock gets none.
+4. The control's lowest rock stays within 20 m in all runs.
+
+No limit will be tuned to a wanted depth. 60 and 120 m only repeat the yearly limit of the shorter shipped steps.
+
+**Already seen:** the 750-year runs, stock and F1, including the hole's depth over time. **Exact replay:** from stage 4 both repeat the saved stage 5 bit for bit in ground, loose rock, uplift, ice cut, slides, rivers, debris on ice, and ice, with the measuring code switched on.
