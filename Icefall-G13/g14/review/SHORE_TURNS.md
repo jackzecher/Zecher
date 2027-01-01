@@ -190,6 +190,21 @@ Registered 19:02 UTC. Known: two early dates on 281115, where the pause was 3,90
 
 **Guess 37 right,** on all four dates and both seeds.
 
+**A cheaper way that does not pay off.** `innerK` splits every turn into K inner turns of attack and debris that share one map of exposure, and the river load comes only with the outer turns. `local` also redraws the sea between outer turns only next to what was sea. Same four dates, rock broken by waves relative to 128 plain turns, lowest and highest of the four dates, and mean seconds per step under load:
+
+| Turns | 281115 | Seconds | 321492 | Seconds |
+|---|---:|---:|---:|---:|
+| 8 | 2.28–2.99 | 0.33 | 2.00–4.27 | 0.30 |
+| 16 | 1.49–1.82 | 0.66 | 1.30–2.30 | 0.65 |
+| 32 | 1.24–1.42 | 1.21 | 1.18–1.57 | 1.19 |
+| 64 | 1.04–1.17 | 2.46 | 1.02–1.20 | 2.46 |
+| 8 outer × 8 inner | 1.14–1.38 | 1.25 | 1.22–1.36 | 1.47 |
+| 16 outer × 8 inner | 1.04–1.15 | 2.54 | 1.02–1.14 | 2.64 |
+| 8 outer × 16 inner | 1.10–1.29 | 2.25 | 1.08–1.26 | 2.70 |
+| 8 outer × 16 inner, `local` | 1.32–2.77 | 1.77 | 1.48–2.90 | 2.37 |
+
+Inner turns come about as close as plain turns that take the same time. Redrawing the sea only next to the old sea is much worse and saves little. No guess was registered for this. It was a search for a faster way, and it found none.
+
 ## Piles at river mouths that fell dry
 
 GPT found a pile of almost 1,000 m on one point at the shore in its build. The river mouth code can only send on what lies under water at the tide and is connected to the open sea. If a mouth is raised above that within the step, its whole load of the step stays on that one point. `mouth_piles.py` looks for this in stage 1 and separates river load from wave debris.
