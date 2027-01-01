@@ -1,0 +1,29 @@
+# Does the length of the time step change the island?
+
+January 1, 2027. Found while checking the [glacial hole](HOLE.md). Open item G03 in [SPEC.md](../../SPEC.md): convergence.
+
+## What raised the question
+
+Five full histories with all steps halved (stock once, F1 four times, all on 281115) differ from the standard ones in the same way. Seen before anything below was run:
+
+| Today, 281115 | Stock, standard (4) | Stock, half steps (1) | F1, standard (4) | F1, half steps (4) |
+|---|---:|---:|---:|---:|
+| Land, km² | 158.0 to 158.5 | 166.6 | 158.9 to 160.0 | 167.8 to 169.1 |
+| Mean height of land, m | 260 to 262 | 247 | 271 to 278 | 273 to 279 |
+| Net lowering by rivers in stage 1, km³ | 60.7 to 61.5 | 111.1 | 63.1 to 64.2 | 109.3 to 109.6 |
+
+The number of histories is in brackets. The standard and F1 half-step groups differ only in rounding.
+
+The sea levels and ice-age cold that the steps sample have the same average and spread at every step length, so that is not the cause.
+
+## Plan, registered 13:08 UTC before these runs
+
+Stage 1 only (11 to 2.7 million years ago, 120 m mesh), from nothing, original rock, both development seeds, steps of 50,000, 25,000 (standard), 12,500, 6,250 and 3,125 years, plus two other sets of random draws at 25,000. [`steps.py`](steps.py) books what each process moves.
+
+**Guesses**
+
+1. Land area after stage 1 keeps growing as steps shorten, on both seeds, and the change from 6,250 to 3,125 is smaller than from 25,000 to 12,500.
+2. The other random draws change land area by less than a tenth of the change from 25,000 to 12,500.
+3. The river routine carries most of the difference.
+
+No step length will be picked because its island looks better.
