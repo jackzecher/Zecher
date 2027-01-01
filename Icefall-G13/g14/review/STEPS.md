@@ -2,6 +2,78 @@
 
 January 1, 2027. Found while checking the [glacial hole](HOLE.md). Open item G03 in [SPEC.md](../../SPEC.md): convergence.
 
+## Answer
+
+**Yes, a lot, and two causes explain most of it.** Both are in how a long step is applied, not in the physics the model intends.
+
+1. **Waves cut too much in long steps.** When a cliff starts to retreat, it runs inland for the whole step on its first wave strength. The shallow platform it leaves behind should weaken the waves, but the exposure map is made only once per step. At the standard 25,000 years waves remove 172 km³ of rock on 281115, at 3,125 years 59.
+2. **Soil shields rock for too long.** Soil is made once per step and then protects the rock for the whole step, also where rivers and slides would carry it off. Rock turned to soil rises from 22 to 117 km³, and it is still rising at the shortest step.
+
+Waves decide how much land survives. Soil decides how high it stands.
+
+![Rock removed by waves falls and rock turned to soil rises as steps get shorter](evidence/steps/steps.png)
+
+**The wave part has a cheap repair to test.** Splitting only the wave attack into 4 to 8 parts, each with a fresh exposure map, closes 72 to 86% of the gap at the standard step. It adds about 25 to 55 seconds in stage 1. Full histories with it are running. The soil part has no cheap repair yet.
+
+## Stage 1 by step length
+
+| 281115, original rock | 50,000 | **25,000, standard** | 12,500 | 6,250 | 3,125 |
+|---|---:|---:|---:|---:|---:|
+| Land, km² | 147.9 | **139.6** | 183.2 | 206.3 | 215.0 |
+| Mean height of land, m | 82 | **222** | 235 | 213 | 189 |
+| Rock removed by waves, km³ | 245 | **172** | 105 | 72 | 59 |
+| Rock turned to soil, km³ | 8 | **22** | 50 | 85 | 117 |
+| Ground lowered by rivers, km³ | 14 | **46** | 85 | 113 | 129 |
+| Time, s | 24 | **42** | 75 | 164 | 280 |
+
+| 321492, original rock | 50,000 | **25,000, standard** | 12,500 | 6,250 | 3,125 |
+|---|---:|---:|---:|---:|---:|
+| Land, km² | 116.7 | **107.3** | 140.9 | 163.3 | 167.6 |
+| Mean height of land, m | 83 | **179** | 238 | 235 | 214 |
+| Rock removed by waves, km³ | 201 | **168** | 110 | 73 | 60 |
+| Rock turned to soil, km³ | 6 | **12** | 32 | 62 | 90 |
+| Ground lowered by rivers, km³ | 14 | **29** | 61 | 90 | 105 |
+
+Two other sets of random draws at the standard step change land by 1.0 and 1.2 km² on 281115 and by 2.5 twice on 321492.
+
+## One process at a time
+
+"Gap closed" is how far a run moves from the 25,000 to the 3,125 result. The first number is 281115, the second 321492.
+
+| Run | Gap closed in waves | in soil | in land area |
+|---|---:|---:|---:|
+| 25,000, new wave map each step, attack not split | 5%, 2% | 1%, 0% | −2%, −4% |
+| 25,000, wave attack in 4 parts | 80%, 72% | 18%, 18% | 65%, 78% |
+| **25,000, wave attack in 8 parts** | **86%, 78%** | 19%, 21% | **75%, 83%** |
+| 25,000, wave attack in 16 parts | 88%, 81% | 20%, 22% | 77%, 85% |
+| 25,000, 8 parts that also follow the sea level | 81%, 71% | 17%, 17% | 89%, 89% |
+| 25,000, soil and creep in 8 parts | 1%, 0% | 8%, 5% | 0%, 2% |
+| 3,125, but waves once per 25,000 years | 12%, 9% | 38%, 24% | 39%, 42% |
+| 3,125, but soil made once per 25,000 years | 98%, 97% | 24%, 27% | 101%, 101% |
+
+## Guesses against results
+
+| | Guess | Result |
+|---|---|---|
+| 1 | Land keeps growing as steps shorten, by less each time | True from 25,000 on. At 50,000 there is more land than at 25,000 |
+| 2 | Other draws change land by less than a tenth of the first step change | True, 3% and 7% |
+| 3 | Rivers carry most of the difference | **False.** Waves and soil do |
+| 4 | Coarse waves alone restore two thirds of the wave gap | True, 88% and 91% |
+| 5 | Moving sea level closes two thirds, still sea level less than a third | **Half wrong.** Still sea level closes even more, 86% and 78% |
+| 6 | Coarse soil alone restores two thirds of the soil gap | True, 76% and 73% |
+| 7 | A fresh map without splitting closes less than a third | True, 5% and 2% |
+| 8 | 16 parts differ from 8 by less than 10% in waves | True, 2% and 4% |
+| 9 | Splitting soil and creep alone closes less than a third of the soil gap | True, 8% and 5% |
+
+## Limits
+
+- **Shorter steps are closer to the model's own equations, not proven closer to nature.** Wave, soil and river rates in G13 were chosen with the standard steps. Changing the step without looking at them again changes the balance.
+- **Soil has not settled at 3,125 years.** The land is still getting lower with every halving.
+- **One run per point**, so rounding adds about 2 km² to land area after stage 1 (139.4 to 141.0 in four F1 variants).
+- **Stage 1 only.** Stages 2 to 6 use shorter steps, so each effect should be smaller there.
+- Stage 1 ends exactly when the sea level formula changes, so its last step stands at −78 m whatever its length. Land is counted above present sea level and not affected directly.
+- Worst mass error in any run 1.5e-9, relative. Evidence: [stage 1 runs](evidence/steps/stage1.json).
+
 ## What raised the question
 
 Five full histories with all steps halved (stock once, F1 four times, all on 281115) differ from the standard ones in the same way. Seen before anything below was run:
@@ -59,3 +131,13 @@ All at 25,000 years, both seeds: `coast=1:fresh` (new map each step, attack not 
 7. `coast=1:fresh` closes less than one third of the gap in waves. The front runs inland on its first exposure value, and that is what counts.
 8. From 8 to 16 parts, rock removed by waves changes by less than 10%.
 9. `weather=8` closes less than one third of the gap in soil production, because rivers and slides still take the soil away only once per step.
+
+## Full histories with the split wave attack, registered 13:53 UTC
+
+[`coast_split.py`](coast_split.py) writes an experimental copy of the model in which waves attack in parts of at most 3,125 years with a fresh exposure map for each. That touches stages 1 to 3 only. Original rock, sea level held during the step as before.
+
+Runs: both seeds with standard steps and with all steps halved, each with the split attack. 321492 with halved steps and the original attack is missing so far and is added. Measured with the same frozen tools as before.
+
+10. On both seeds the split attack at standard steps moves today's land area at least half of the way from the standard to the half-step history.
+11. With the split attack, halving all steps changes today's land area less than half as much as without it.
+12. Mean loose material and bare ground still change when steps are halved, because soil production is not repaired.
