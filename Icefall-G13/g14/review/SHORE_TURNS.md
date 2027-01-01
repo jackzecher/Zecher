@@ -409,6 +409,35 @@ The loss starts small, grows until about 500,000 years ago and then stays, at 7 
 53. Half steps make at least 2% less rock into soil in these 150,000 years too, on both seeds.
 54. Of `creep=2`, `slides=2` and `river=2` in full steps, none brings more than half of that difference, on both seeds. Then the cause is the soil making itself.
 
+**Result.** Half steps make 2.7 and 3.3% less rock into soil in the short runs. `river=2` changes it by −0.3 and +0.2%, `slides=2` by +0.6 and +0.3%, `creep=2` by +1.9 and +1.7%. **Guess 53 right. Guess 54 right.**
+
+**Where the soil is missing.** `soilbook=1` books soil making by point. It leaves the runs unchanged. Soil made in the short runs, km³, full / half steps:
+
+| Ground when its step makes soil | 281115 | 321492 |
+|---|---:|---:|
+| Less than 5 cm of soil, last taken by rivers and wash | 0.539 / 0.400 | 0.527 / 0.398 |
+| Less than 5 cm, last taken by settling slopes | 0.783 / 0.795 | 0.827 / 0.838 |
+| Less than 5 cm, last taken by anything else | 0.286 / 0.213 | 0.266 / 0.205 |
+| All other ground | 1.893 / 1.999 | 1.372 / 1.453 |
+
+So ground that rivers and wash had stripped makes the difference. It accounts for more than the whole deficit. Rivers and wash take the same volume from the land in both, 2.6 and 2.3 km³.
+
+**Likely cause, added 20:47 UTC: my own soil repair.** `soil_follow.py` carries the loss of the last step over as a share of the soil. If a point lost all of it, the share is 1, and the next step treats the point as bare from its first year to its last. But the soil may have gone only late in that step. The longer the step, the more soil this makes too much. `loss=rate` carries the loss over in metres per year instead, `loss=stripped` only where less than 5% was left.
+
+55. With `loss=rate` in both, half steps make less soil than full steps by less than half of the percentage above, on both seeds.
+56. With `loss=stripped` too.
+
+| Seed | Loss carried over | Soil made with full steps, km³ | With half steps, km³ | Difference |
+|---|---|---:|---:|---:|
+| 281115 | as a share, as now | 3.501 | 3.407 | −2.7% |
+| 281115 | `loss=rate` | 3.828 | 3.517 | −8.1% |
+| 281115 | `loss=stripped` | 3.627 | 3.430 | −5.4% |
+| 321492 | as a share, as now | 2.993 | 2.894 | −3.3% |
+| 321492 | `loss=rate` | 3.278 | 2.998 | −8.5% |
+| 321492 | `loss=stripped` | 3.091 | 2.912 | −5.8% |
+
+**Guess 55 wrong. Guess 56 wrong.** Both changes make the difference larger. So this was not the cause, and neither is a repair. `soil_follow.py` stays as it is. What is known is only where the soil is missing: on ground that rivers and wash had stripped.
+
 ## GPT's sand bar rule on this engine
 
 GPT asked for an independent test of its note T6. In the attack of the model a layer of debris gives the full pause however thin it is. The rule changes that for one kind of point: loose ground at or above the sea whose rock lies below the sea. Such a bar is cleared by volume, with a band of H = 1.1 m, and a part of it goes if the time runs out. `bar_rule.py` compiles GPT's `bar.hpp` of commit 383f356 next to my unchanged `shore.hpp`. H = 0 is the control.
@@ -484,6 +513,17 @@ Registered 19:53 UTC. Known: one step at 9 million years ago on 281115, where `o
 Area next to the open sea, summed over 2,656 attacks without the rule. The bars are from the runs with the rule. None of this ground touches the sea when an attack begins. It is reached only after something in front of it has been cleared.
 
 **Guess 42 right. Guess 43 right.** Both waits are rare and do not cause the dependence on the number of turns. What remains is the delay of the debris itself: within a turn a cliff retreats without the debris that this retreat makes.
+
+## GPT's debris rule on this engine
+
+`coast_debris` in GPT's note T12 (commit `e31f7a0`) leaves a fraction F of every fallen cliff lying on its place within the same attack. The next cliff can only be attacked when the waves have cleared that pile, at the rate of the sand bar rule. `bar_rule.py … debris` compiles it unchanged next to my unchanged `shore.hpp`, `steps.py bar=1.1 debris=F` uses it.
+
+Registered 20:50 UTC. Known: a short trial to 8.5 million years ago on 281115. There F = 0 equals the sand bar rule in all 57 arrays, and F = 1 takes 2.6 instead of 7.7 km³ of wave rock.
+
+57. F = 0 gives the same wave rock as the sand bar rule on all four dates, to the last digit, on both seeds.
+58. With F = 1, 8 turns take less than 1.5 times the wave rock of 256 turns, on at least three of the four dates, on both seeds.
+59. Over stage 1 with F = 1, 8 and 16 turns differ by less than 3 km³ of wave rock, on both seeds.
+60. Over stage 1 with F = 1 and 8 turns, waves take less than 25 km³, on both seeds.
 
 ## What is known about cliff debris
 
