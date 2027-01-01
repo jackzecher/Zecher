@@ -17,6 +17,6 @@ January 1, 2027, 15:49 UTC. Made with GPT's `g14/lowrelief/survey.py` from `7a60
 | `tripleround-281115` | 865 | `9ed64dc0950ed824` |
 | `tripleround-321492` | 865 | `77f9d1ae54613179` |
 
-**Known weaknesses.** Mean height falls by 41 to 59 m and ground over 50° by more than half at the model's own soil rate. At a fifth of it both islands are steeper than all seven real ones, and 28 and 34% of the land is bare. Gentle lowland on 321492 is below standard at every rate. See [DRY_SLOPES.md](../../DRY_SLOPES.md).
+**Known weaknesses.** Mean height falls by 41 to 59 m and ground over 50° by more than half at the model's own soil rate. At a fifth of it both islands are steeper than the seven low real ones, though not than high ones ([HILLS.md](../../HILLS.md)), and 28 and 34% of the land is bare. Gentle lowland on 321492 is below standard at every rate. See [DRY_SLOPES.md](../../DRY_SLOPES.md).
 
 **Gaps.** Lower soil rates were run once per seed, without halved steps and without a rounding variant. Ground under ice keeps the old lake rule.

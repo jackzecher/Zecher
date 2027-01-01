@@ -8,7 +8,7 @@ January 1, 2027, 14:39 UTC. Found while answering GPT's question how much bare g
 
 **In whole histories without the rule the soil becomes continuous, but gentle lowland shrinks by a sixth.** So the fix is right and not enough: part of the gentle lowland existed only because this error smoothed low hills.
 
-**With the two step repairs added, today's island hardly depends on the step length, and the soil rate decides how high and rough it is.** No rate tested gives natural hills on both seeds. Something that wears down hillsides is missing or too weak in the model.
+**With the two step repairs added, today's island hardly depends on the step length, and the soil rate decides how high and rough it is.** ~~No rate tested gives natural hills on both seeds.~~ Withdrawn: the comparison islands were far lower for their size. Against islands of similar height for their size the lower soil rates fit. See [HILLS.md](HILLS.md).
 
 ![Four pairs of maps: with the engine as it is, bare ground forms stripes along the contours. With real lakes only, soil is continuous and bare ground sits in compact areas](evidence/dry_slopes/lakes.jpg)
 
@@ -179,7 +179,7 @@ Limits known in advance: GLO-30 shows tree tops and buildings, which roughens fl
 
 - **Guess 6 is false.** Stewart, Arran and Mull have their peak per degree at 4 to 6° too. Four of seven do not, I had said five.
 - **Guess 7 is false.** Real lakes are closer in 3 of 7 classes on 281115 and in 4 on 321492. They are closer at 2 to 6° and much too steep above 20°.
-- **With real lakes only, both model islands are steeper as a whole than all seven real ones.** So the error stands in for hill smoothing that the model is missing. It gives about the right amount, in the wrong way: it strips soil in stripes.
+- **With real lakes only, both model islands are steeper as a whole than all seven real ones.** I took this as a sign that the error stands in for missing hill smoothing. **Withdrawn:** see [HILLS.md](HILLS.md). The seven are three to five times lower for their size.
 
 Most of this land is lower than the model islands, which reach 1,370 to 1,530 m against 587 to 976 m here. That makes whole-island slopes hard to compare. The low ground is the fairer part.
 
@@ -268,7 +268,7 @@ From the finished histories, one per seed and row. Halved steps in brackets.
 | Gentle lowland, km² | 34.9 | 29.9 | 30.8 | 28.1 |
 
 - **At half the rate height and cliffs are back near the old values.** That is not a reason to choose it. The old values came from the errors, and the hills are still steeper than on all seven real islands (median 1.8 to 15.0°, here 18.9 and 25.7°).
-- **At a rate near the published limit both islands are far too steep,** and a third of 321492 is bare.
-- So the soil rate cannot repair the shape of the hills. The next question is what wears down hillsides: the creep of soil, small slides, or streams too small for the mesh.
+- **At a rate near the published limit both islands are steeper than the seven,** and a third of 321492 is bare.
+- **Withdrawn, 15:53 UTC:** I had concluded that the soil rate cannot repair the shape of the hills. Against real islands that are as high for their size the lower rates are not too steep. See [HILLS.md](HILLS.md).
 
 **Limits.** No halved steps and no rounding variant at the lower rates. The real islands are lower than these. Nothing was rendered or judged as scenery.
