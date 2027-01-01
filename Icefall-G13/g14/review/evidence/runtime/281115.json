@@ -1,0 +1,129 @@
+{
+ "seed": "281115",
+ "rehearsal": false,
+ "completed": true,
+ "start_utc": "2027-01-01T10:17:43Z",
+ "total_wall_s": 627.1,
+ "to_finished_file_wall_s": 618.9,
+ "total_cpu_s": 625.9,
+ "peak_memory_mib": 1876,
+ "other_cpu_s": 9.2,
+ "steps": [
+  {
+   "step": "build v4 engine",
+   "exit": 0,
+   "wall_s": 6.13,
+   "cpu_s": 6.12,
+   "peak_memory_mib": 282,
+   "other_cpu_s": 0.1
+  },
+  {
+   "step": "build original engine for the export",
+   "exit": 0,
+   "wall_s": 5.3,
+   "cpu_s": 5.3,
+   "peak_memory_mib": 250,
+   "other_cpu_s": 0.0
+  },
+  {
+   "step": "six-stage history",
+   "exit": 0,
+   "wall_s": 565.7,
+   "cpu_s": 565.45,
+   "peak_memory_mib": 1743,
+   "other_cpu_s": 7.8
+  },
+  {
+   "step": "viewer/export.py",
+   "exit": 0,
+   "wall_s": 19.28,
+   "cpu_s": 19.25,
+   "peak_memory_mib": 1876,
+   "other_cpu_s": 0.2
+  },
+  {
+   "step": "controls/prepare.py",
+   "exit": 0,
+   "wall_s": 1.97,
+   "cpu_s": 1.97,
+   "peak_memory_mib": 438,
+   "other_cpu_s": 0.0
+  },
+  {
+   "step": "connected/convey.py",
+   "exit": 0,
+   "wall_s": 7.37,
+   "cpu_s": 6.97,
+   "peak_memory_mib": 1603,
+   "other_cpu_s": 0.4
+  },
+  {
+   "step": "connected/build.py",
+   "exit": 0,
+   "wall_s": 0.13,
+   "cpu_s": 0.13,
+   "peak_memory_mib": 69,
+   "other_cpu_s": 0.0
+  },
+  {
+   "step": "controls/capacity.py",
+   "exit": 0,
+   "wall_s": 12.45,
+   "cpu_s": 12.2,
+   "peak_memory_mib": 1763,
+   "other_cpu_s": 0.4
+  },
+  {
+   "step": "controls/validate_tables.py",
+   "exit": 0,
+   "wall_s": 0.36,
+   "cpu_s": 0.36,
+   "peak_memory_mib": 182,
+   "other_cpu_s": 0.0
+  },
+  {
+   "step": "controls/build.py",
+   "exit": 0,
+   "wall_s": 0.15,
+   "cpu_s": 0.15,
+   "peak_memory_mib": 80,
+   "other_cpu_s": 0.0
+  },
+  {
+   "step": "open in a browser",
+   "exit": 0,
+   "wall_s": 8.25,
+   "cpu_s": 7.97,
+   "peak_memory_mib": 1509,
+   "other_cpu_s": 0.3
+  }
+ ],
+ "browser_check": {
+  "viewer_ready_s": 5.47,
+  "first_frame_s": 7.68,
+  "loaded": "281115",
+  "channel": {
+   "segment": 1416,
+   "mean_flow_m3s": 3.682732105255127,
+   "half_width_m": 6.679375648498535,
+   "wet_samples": 89,
+   "deepest_m": 0.3887697160243988,
+   "mean_wet_depth_m": 0.19134859422619424
+  },
+  "browser": "159.0.8154.112"
+ },
+ "sha256": {
+  "stage6": "b6b0e0eafcffdfbcf07c31a907ef92e1fcd48501fecddaf51ee6c937a352483d",
+  "viewer": "0aac82c34c896f44dda8792591cf4a5fa3a7c183869363667b4272ccc78657c3"
+ },
+ "viewer_mb": 14.36,
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "processors": 4,
+  "python": "3.12.3",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "core": 0,
+  "numba_cache": "empty",
+  "graphics": "software (SwiftShader)"
+ }
+}

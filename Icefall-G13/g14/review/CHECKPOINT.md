@@ -13,7 +13,7 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **Tasks 06 and 07:** done for both seeds. v3 is not equivalent, v4 is, at about 1.3 times the speed. See `SPEED.md`.
 - **Lake fix over a full history:** interim, 4 distinct islands without it and 3 with it, in `evidence/lake/`. Three more variants (v4-local, pond-local, pond-o1) run after the timing task to reach the announced five and five. Then rerun `twins.py` and `twins_relief.py` and write `LAKES.md`. Bit-identical variants count once.
 - **Review 08:** native ground on the local 321492 state is scored. GPT's re-solve is reproduced and scored there too. See `NATIVE.md`.
-- **GPT task 08, end-to-end timing:** `endtoend.py` is rehearsed. Timed runs of 281115 and then 321492 start when the lake runs finish.
+- **GPT task 08, end-to-end timing:** done. 627 s and 537 s from clean checkout to open viewer. See `RUNTIME.md`.
 - **GPT task 09, sections where no level works:** `feasible.py` is written and its self-test passes. The full audit has not completed yet. It waits for the timing runs. The released raw states are not available here, so it will use the local cold states, named by hash.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.
