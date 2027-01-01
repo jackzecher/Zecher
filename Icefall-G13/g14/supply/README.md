@@ -48,3 +48,7 @@ done
 ```
 
 This is a modern still-state experiment. No groundwater result is being counted as an evolved landscape, a seasonal waterfall, a hydraulic contact test or a qualification pass.
+
+### Check on stopping tolerance
+
+The two tenfold-transmissivity sensitivity runs reached the original 5,000-sweep cap. Recomputing with a tighter fixed point and a 30,000-sweep limit took 7,605 sweeps on [281115](evidence/281115-limit.json) and 6,240 on [321492](evidence/321492-limit.json). The absolute shift in direct marine return was below 0.026 m³/year and the shift in gross boundary transfer below 0.102 m³/year. Total visible link count and length were unchanged. Those aggregate comparisons do not rule out individual changes. The atlas uses the central run, independent of these extremes.
