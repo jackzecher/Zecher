@@ -23,7 +23,7 @@ One run after the other on the same machine, one thread each. Both builds pass t
 
 ## The same seed is not the same island on another machine
 
-Stock G13 here differs from the released 321492 history. The first difference is in the first active shoreline solve, at 9.625 million years, in the fifth significant digit of a residual. The final mesh has 702,684 nodes against 700,298, and the highest point is 1,425 m against 1,431 m. SPEC G02 asks for repeatability on the same platform, so this is not a failure. It does mean that a seed alone does not identify an island. Record the state hash, compiler, flags and processor.
+Stock G13 here differs from the released 321492 history. The first 18 active shoreline solves match in every ledger column. The first difference is at 9.625 million years, in the fifth significant digit of a residual. The final mesh has 702,684 nodes against 700,298, and the highest point is 1,425 m against 1,431 m. SPEC G02 asks for repeatability on the same platform, so this is not a failure. It does mean that a seed alone does not identify an island. Record the state hash, compiler, flags and processor.
 
 ## Which change does it
 
