@@ -68,6 +68,7 @@ Two other sets of random draws at the standard step change land by 1.0 and 1.2 k
 ## Limits
 
 - **Shorter steps are closer to the model's own equations, not proven closer to nature.** Wave, soil and river rates in G13 were chosen with the standard steps. Changing the step without looking at them again changes the balance.
+- **The wave map itself is coarse.** GPT showed on test cliffs that the first two map cells in front of a cliff are never sampled ([W1](https://github.com/jackzecher/Zecher/blob/3e95cacd90d7f04e71e9c04c7a5a6c1268856989/Icefall-G13/g14/platform/README.md)). In stage 1 that is 480 m. So waves settle here at a value that still depends on the map.
 - **Soil has not settled at 3,125 years.** The land is still getting lower with every halving.
 - **One run per point**, so rounding adds about 2 km² to land area after stage 1 (139.4 to 141.0 in four F1 variants).
 - **Stage 1 only.** Stages 2 to 6 use shorter steps, so each effect should be smaller there.
@@ -162,3 +163,9 @@ Unchanged model, 281115, stage 1, at 1,562.5 and 781.25 years. Both repairs at 1
 15. At 781.25 years the unchanged model makes 140 to 170 km³ of soil, and its mean height is 130 to 160 m. If it settles outside both ranges, the soil repair is wrong.
 16. In full histories with both repairs, halving the steps changes today's land area, mean height and mean loose material by less than a third of what it changes in the unchanged model.
 17. With both repairs today's island is lower than G13 on both seeds. That is a cost, because the rates were set with long steps.
+
+## Does the wave map matter on a whole island? Registered 14:05 UTC
+
+GPT's W1 shows on straight test cliffs that a finer wave map stops a cliff sooner. Here the same on 281115, stage 1, standard step: `coast=8:shared` with a wave map of 120 m (`map=2`) and 60 m (`map=4`) instead of 240 m. Ground stays at 120 m spacing.
+
+18. Each halving of the map spacing lowers the rock removed by waves by at least 5 km³ (75 km³ at 240 m). Land grows.
