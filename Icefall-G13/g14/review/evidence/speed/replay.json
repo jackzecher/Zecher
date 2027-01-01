@@ -1,0 +1,79 @@
+{
+ "step": 70,
+ "nodes": 37914,
+ "nodes_moved_by_this_call": 2368,
+ "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+ "flags": "-std=c++17 -O3 -march=native -fno-math-errno -fopenmp -shared -fPIC",
+ "iterations": {
+  "stock": 18,
+  "candidate": 18,
+  "inert": 18,
+  "stock-nofuse": 18,
+  "candidate-nofuse": 18,
+  "stock-local": 18,
+  "candidate-local": 18
+ },
+ "best_seconds": {
+  "stock": 0.00191,
+  "candidate": 0.0016,
+  "inert": 0.0018,
+  "stock-nofuse": 0.00183,
+  "candidate-nofuse": 0.0018,
+  "stock-local": 0.00179,
+  "candidate-local": 0.00188
+ },
+ "solver_report_stock": [
+  2373.0,
+  13348.0,
+  0.0,
+  0.005956617087125637,
+  0.015,
+  0.0,
+  1213.6399984430143,
+  18.0
+ ],
+ "pairs": {
+  "stock vs candidate": {
+   "nodes_different": 1034,
+   "largest_bed_difference_m": 3.516475999276736e-11,
+   "largest_sediment_difference_m": 3.5165426126582133e-11,
+   "same_report": true
+  },
+  "stock vs inert": {
+   "nodes_different": 0,
+   "largest_bed_difference_m": 0.0,
+   "largest_sediment_difference_m": 0.0,
+   "same_report": true
+  },
+  "inert vs candidate": {
+   "nodes_different": 1034,
+   "largest_bed_difference_m": 3.516475999276736e-11,
+   "largest_sediment_difference_m": 3.5165426126582133e-11,
+   "same_report": true
+  },
+  "stock-nofuse vs candidate-nofuse": {
+   "nodes_different": 0,
+   "largest_bed_difference_m": 0.0,
+   "largest_sediment_difference_m": 0.0,
+   "same_report": true
+  },
+  "stock-local vs candidate-local": {
+   "nodes_different": 0,
+   "largest_bed_difference_m": 0.0,
+   "largest_sediment_difference_m": 0.0,
+   "same_report": true
+  },
+  "stock vs stock-nofuse": {
+   "nodes_different": 1512,
+   "largest_bed_difference_m": 4.175859658062109e-11,
+   "largest_sediment_difference_m": 4.175726431299154e-11,
+   "same_report": false
+  },
+  "stock vs stock-local": {
+   "nodes_different": 1512,
+   "largest_bed_difference_m": 4.175859658062109e-11,
+   "largest_sediment_difference_m": 4.175726431299154e-11,
+   "same_report": false
+  }
+ }
+}

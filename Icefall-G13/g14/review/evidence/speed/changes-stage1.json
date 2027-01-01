@@ -1,0 +1,78 @@
+{
+ "stockA vs timed stock": {
+  "stage1.npz": "57/57",
+  "stage1-hist.npz": "5/5",
+  "first_ledger_row": null
+ },
+ "stockB vs timed stock": {
+  "stage1.npz": "57/57",
+  "stage1-hist.npz": "5/5",
+  "first_ledger_row": null
+ },
+ "allA vs timed stock": {
+  "stage1.npz": "16/57",
+  "diff.npz": [
+   "H.npy",
+   "R.npy",
+   "expo.npy",
+   "f_bank.npy",
+   "f_bed.npy",
+   "f_chute.npy"
+  ],
+  "stage1-hist.npz": "2/5",
+  "diff-hist.npz": [
+   "bed.npy",
+   "ice.npy",
+   "pond.npy"
+  ],
+  "first_ledger_row": 72
+ },
+ "shore vs timed stock": {
+  "stage1.npz": "57/57",
+  "stage1-hist.npz": "5/5",
+  "first_ledger_row": null
+ },
+ "grid vs timed stock": {
+  "stage1.npz": "57/57",
+  "stage1-hist.npz": "5/5",
+  "first_ledger_row": null
+ },
+ "edges vs timed stock": {
+  "stage1.npz": "57/57",
+  "stage1-hist.npz": "5/5",
+  "first_ledger_row": null
+ },
+ "slides vs timed stock": {
+  "stage1.npz": "57/57",
+  "stage1-hist.npz": "5/5",
+  "first_ledger_row": null
+ },
+ "drift vs timed stock": {
+  "stage1.npz": "57/57",
+  "stage1-hist.npz": "5/5",
+  "first_ledger_row": null
+ },
+ "solver vs timed stock": {
+  "stage1.npz": "16/57",
+  "diff.npz": [
+   "H.npy",
+   "R.npy",
+   "expo.npy",
+   "f_bank.npy",
+   "f_bed.npy",
+   "f_chute.npy"
+  ],
+  "stage1-hist.npz": "2/5",
+  "diff-hist.npz": [
+   "bed.npy",
+   "ice.npy",
+   "pond.npy"
+  ],
+  "first_ledger_row": 72
+ },
+ "allA vs timed candidate": {
+  "stage1.npz": "57/57",
+  "stage1-hist.npz": "5/5",
+  "first_ledger_row": null
+ }
+}

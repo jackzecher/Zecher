@@ -1,0 +1,22 @@
+{
+ "a": "build-stockA",
+ "b": "build-solver",
+ "shared_calls": 1969,
+ "only_in_one": [],
+ "first": {
+  "call": 1725,
+  "step": 70,
+  "operation": "spread_pc",
+  "other_operation": "spread_pc",
+  "occurrence_in_step": 1,
+  "returned": [
+   "18",
+   "18"
+  ],
+  "arrays_already_different": [],
+  "arrays_computed_differently": [
+   7,
+   8
+  ]
+ }
+}
