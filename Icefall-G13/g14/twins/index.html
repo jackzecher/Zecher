@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icefall · Formation replay</title>
+<style>@STYLE@</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 48 42" width="44" height="38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 34 14 12 20 17 29 2 46 34Z"/><path d="M10 34 20 17M18 34 29 14 40 34M26 34 29 27 33 34M2 40H46"/></g></svg><b>ICEFALL</b><i>Formation lab</i></div><span>G14 &nbsp; / &nbsp; DEVELOPMENT</span></header>
+<section class="intro"><div><h1>One island, two histories</h1><p id="lede">How far can a change in arithmetic move a mountain?</p></div>
+<div id="selects"><label>Island <select id="seed"><option>281115</option><option>321492</option></select></label>
+<label>Comparison <select id="pair"><optgroup label="Same physics, two builds"><option value="0.1">Reference build pair</option><option value="2.3">Finite cover pair</option><option value="4.5">Layer model pair</option></optgroup>
+<optgroup label="Same build, two models"><option value="0.2">Change the cover model</option><option value="2.4">Change rock exposure</option></optgroup></select></label></div></section>
+<section class="toolbar"><button id="run" aria-label="Play or pause">▶︎ Play</button><button id="prev" aria-label="Earlier">‹</button>
+<input type="range" min="0" max="40" value="40" step="1" id="frame" aria-label="Saved date">
+<button id="next" aria-label="Later">›</button><div class="epoch"><b id="age">2.700 Ma</b><small id="meta">Reading archive</small></div></section>
+<section id="sheets">
+<article><div class="label"><span id="aTitle"></span><b id="aZ"></b></div><canvas id="a" width="700" height="700" aria-label="First bed surface"></canvas></article>
+<article><div class="label"><span id="bTitle"></span><b id="bZ"></b></div><canvas id="b" width="700" height="700" aria-label="Second bed surface or change"></canvas></article>
+</section>
+<div class="tools">
+<div id="legend"></div>
+<div class="modes"><button id="rel" aria-pressed="true">Relief</button><button id="diff" aria-pressed="false">B − A</button><button id="scale">Fit island</button></div></div>
+<section id="data"><div class="stats">
+<div><label>Peak shift</label><b id="peak">—</b></div>
+<div><label>Mean |shift|</label><b id="avg">—</b></div>
+<div><label>Nodes &gt; 1 m</label><b id="count">—</b></div>
+<div><label>First &gt; 1 m</label><b id="first">—</b></div>
+</div>
+<div class="trace"><div class="label"><span>Peak shift · all 332 steps</span><span id="here"></span></div>
+<canvas id="chart" width="1200" height="148" aria-label="Maximum absolute bed change by step on a logarithmic scale"></canvas></div></section>
+<div id="probe"><div><b id="dz"></b><span id="where"></span></div><button id="pin">Find largest change</button></div>
+<p id="caption">Pick a location on either map to follow the nearest mesh point through time. Select the chart to visit the closest saved map. Ma means million years ago.</p>
+<details><summary>Reading the experiment</summary>
+<div class="notes"><section><h2>What changes</h2><p>Build pairs start on identical terrain and use identical physical rules. A uses native compilation and B uses portable arithmetic. Their initially tiny numerical differences can amplify. The other comparisons keep the native build and change one physical law.</p><p>The reference is F1, a fracture experiment made from G13. Finite cover (C2) limits transport by solving for available loose sediment at the end of each step. The layer model (C2 + C7) also accounts for work spent removing cover before cutting rock.</p></section>
+<section><h2>What the map measures</h2><p>Each saved date comes from the first stage, 120 m nominal spacing. The center view spans 32 km and the full square spans 38.4 km. +y is up. Sea blue means bed below the sea datum, including enclosed lows. Colors describe elevation only. Shading comes from the surface triangles. No climate, vegetation, ice thickness or river surface is inferred.</p><p>Map heights are rounded to 0.1 m per surface before linear interpolation. Point readouts use the nearest native vertex. Summary metrics use the original double precision over the entire mesh, offshore included. The graph plots log₁₀(1 + peak in metres). The plotted dates end at 2.7 Ma. Later stages are absent.</p></section>
+<section><h2>What this cannot establish</h2><p>Smaller disagreements can coexist with a wrong landscape. No field criterion is passed by stabilizing a computation. These are development seeds, two compilation settings on one host and a coarse interval of formation. Material availability, changing sea level, flow paths and update timing remain under investigation.</p></section></div></details>
+<footer>ICE­FALL &nbsp; / &nbsp; 01 JAN 2027 <span>STAGE 01 &nbsp; · &nbsp; 25 000 YEARS / STEP</span></footer>
+<div id="error" role="alert"></div>
+</main><script type="application/json" id="payload">@DATA@</script>
+<script>@APP@</script></html>
