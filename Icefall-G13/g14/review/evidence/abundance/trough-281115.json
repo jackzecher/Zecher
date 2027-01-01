@@ -53,6 +53,19 @@
    "thickest_loose_m": 60.7,
    "loose_million_m3": 9.8,
    "icemax_field_m": 172.3
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21878,
+     15860
+    ],
+    "rock_before_m": 17.8,
+    "rock_after_m": 6.6,
+    "ice_m": 111.0,
+    "slides_m": 0.0,
+    "rivers_m": 0.0
+   }
   }
  ],
  "stock-nofuse": [
@@ -109,6 +122,19 @@
    "thickest_loose_m": 87.5,
    "loose_million_m3": 16.9,
    "icemax_field_m": 202.2
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21958,
+     15875
+    ],
+    "rock_before_m": 4.2,
+    "rock_after_m": -11.4,
+    "ice_m": 102.6,
+    "slides_m": 0.0,
+    "rivers_m": -0.2
+   }
   }
  ],
  "stock-o2": [
@@ -165,6 +191,19 @@
    "thickest_loose_m": 73.6,
    "loose_million_m3": 9.4,
    "icemax_field_m": 186.2
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21957,
+     15882
+    ],
+    "rock_before_m": 11.9,
+    "rock_after_m": -4.0,
+    "ice_m": 131.6,
+    "slides_m": 0.0,
+    "rivers_m": 55.2
+   }
   }
  ],
  "stock-local": [
@@ -221,6 +260,19 @@
    "thickest_loose_m": 73.8,
    "loose_million_m3": 13.0,
    "icemax_field_m": 176.2
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21879,
+     15860
+    ],
+    "rock_before_m": 2.0,
+    "rock_after_m": -6.6,
+    "ice_m": 123.6,
+    "slides_m": 0.0,
+    "rivers_m": 1.6
+   }
   }
  ],
  "f1-same": [
@@ -277,6 +329,19 @@
    "thickest_loose_m": 631.4,
    "loose_million_m3": 339.8,
    "icemax_field_m": 454.1
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21637,
+     17165
+    ],
+    "rock_before_m": 54.4,
+    "rock_after_m": -479.4,
+    "ice_m": 910.1,
+    "slides_m": 0.0,
+    "rivers_m": 0.0
+   }
   }
  ],
  "f1-nofuse": [
@@ -333,6 +398,19 @@
    "thickest_loose_m": 638.9,
    "loose_million_m3": 276.2,
    "icemax_field_m": 354.8
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21637,
+     17074
+    ],
+    "rock_before_m": -11.3,
+    "rock_after_m": -351.4,
+    "ice_m": 1034.9,
+    "slides_m": 0.0,
+    "rivers_m": 0.0
+   }
   }
  ],
  "f1-o2": [
@@ -389,6 +467,19 @@
    "thickest_loose_m": 695.0,
    "loose_million_m3": 342.0,
    "icemax_field_m": 393.7
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21559,
+     17318
+    ],
+    "rock_before_m": 176.2,
+    "rock_after_m": -356.9,
+    "ice_m": 1086.7,
+    "slides_m": 156.3,
+    "rivers_m": 0.0
+   }
   }
  ],
  "f1-local": [
@@ -445,6 +536,19 @@
    "thickest_loose_m": 516.1,
    "loose_million_m3": 403.8,
    "icemax_field_m": 320.7
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21589,
+     17157
+    ],
+    "rock_before_m": -229.7,
+    "rock_after_m": -284.7,
+    "ice_m": 490.6,
+    "slides_m": 0.0,
+    "rivers_m": 14.3
+   }
   }
  ],
  "f2-same": [
@@ -501,6 +605,19 @@
    "thickest_loose_m": 250.5,
    "loose_million_m3": 42.9,
    "icemax_field_m": 198.6
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21906,
+     15856
+    ],
+    "rock_before_m": 23.2,
+    "rock_after_m": 12.5,
+    "ice_m": 64.3,
+    "slides_m": 0.0,
+    "rivers_m": 8.9
+   }
   }
  ],
  "f2-nofuse": [
@@ -557,6 +674,19 @@
    "thickest_loose_m": 206.6,
    "loose_million_m3": 15.5,
    "icemax_field_m": 188.6
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21885,
+     15851
+    ],
+    "rock_before_m": 18.4,
+    "rock_after_m": 9.3,
+    "ice_m": 98.8,
+    "slides_m": 0.0,
+    "rivers_m": 0.6
+   }
   }
  ],
  "f2-o2": [
@@ -613,6 +743,19 @@
    "thickest_loose_m": 309.1,
    "loose_million_m3": 71.3,
    "icemax_field_m": 212.9
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     21890,
+     15862
+    ],
+    "rock_before_m": 0.4,
+    "rock_after_m": -7.6,
+    "ice_m": 93.0,
+    "slides_m": 0.0,
+    "rivers_m": -0.2
+   }
   }
  ],
  "f2-local": [
@@ -669,6 +812,19 @@
    "thickest_loose_m": 95.6,
    "loose_million_m3": 13.1,
    "icemax_field_m": 174.9
+  },
+  {
+   "lowest_point": {
+    "xy_m": [
+     22783,
+     16678
+    ],
+    "rock_before_m": 109.5,
+    "rock_after_m": 86.8,
+    "ice_m": 31.2,
+    "slides_m": 0.0,
+    "rivers_m": 0.0
+   }
   }
  ]
 }

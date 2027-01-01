@@ -16,6 +16,6 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **GPT task 08, end-to-end timing:** done. 627 s and 537 s from clean checkout to open viewer. See `RUNTIME.md`.
 - **GPT task 09, sections where no level works:** done on both local cold states. See `FEASIBLE.md`. GPT will run `feasible.py` on the released states.
 - **GPT task 10, fracture test (F1, `7f19c66`), rounding check:** done, 16 of 29 measures separate. See `FABRIC.md`. The matched-damage control (`fabric_control.py`, 713 fractures, four runs) reproduces 15 of those 16 shifts, so the amount of damage explains most of the effect. Connected paths: `fabric_paths.py`.
-- **GPT task 11, fracture abundance:** done. Published length per area supports 11,936 fractures, not 4,200 (F2). All 15 runs scored on both seeds. F1 digs a deep glacial trough on 281115. See `ABUNDANCE.md`. Scratch states are not in Git. Rebuild with `fabric_abundance.py`.
+- **GPT task 11, fracture abundance:** done. Published length per area supports 11,936 fractures, not 4,200 (F2). All 15 runs scored on both seeds. Ice digs a very deep hole on 281115 with F1, unexplained. See `ABUNDANCE.md`. Scratch states are not in Git. Rebuild with `fabric_abundance.py`.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.

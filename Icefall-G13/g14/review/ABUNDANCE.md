@@ -2,7 +2,7 @@
 
 January 1, 2027. Which published measurements fix the number of fractures and the damage around them, and what follows for G13, F1 and the matched-damage control. Parts 1 to 4 were written before any F2 island was grown, part 5 after all 15.
 
-**F1 corrects the lengths but leaves too few fractures. The same published fit gives both numbers. Used together, they call for 11,936 fractures in the 38.4 km square. G13 assumes 4,200. With that number, both seeds grow higher, steeper islands than stock, with steeper streams, and without the huge lake that F1 puts on 281115.**
+**F1 corrects the lengths but leaves too few fractures. The same published fit gives both numbers. Used together, they call for 11,936 fractures in the 38.4 km square. G13 assumes 4,200. With that number, both seeds grow islands that are higher on average and steeper than stock. F1 goes further the same way, but its ice digs a hole down to 600 m below sea level on 281115.**
 
 ## 1. Length per area: three regions agree
 
@@ -111,7 +111,7 @@ On 281115, F2's steep stream share overlaps stock, so that one shift is not esta
 - **Solid on both seeds, for F1 and for F2:** mean and median height, land above 600 m, median slope, land over 35°, 50° and 60°, nearly bare land, steep links of 10 m or more, and flow to the sea. That is 10 of 43 measures. None moves one way on one seed and the other way on the other.
 - **F2 alone adds gentle lowland on both seeds,** by 0.8 and 0.2 km². The second separates only just.
 - **Nulls:** T/L in all three bands, the valley rise by 240 m for F2, outlet counts, the share of the largest outlets, and steep slopes below 100 m. On 281115 the valley rise does not move for F1 either, so its shift on 321492 did not repeat.
-- **Still short of Fiordland:** steep streams are 26 to 28% there by the same measure. T/L and the valley rise stay far outside the Fiordland range in every group.
+- **Still short of Fiordland.** GPT measured 25.8 to 27.6% steep streams there in three windows by the same rule. T/L at 20 to 35° is 0.96 there and 1.4 to 1.5 in every group here. The valley rise is 17 to 27% there. F1 on 321492 comes closest, at 27 to 37%, but not on 281115.
 
 ![Stock, F1 and F2 on 321492](evidence/abundance/maps-321492.jpg)
 ![Stock, F1 and F2 on 281115](evidence/abundance/maps-281115.jpg)
@@ -126,14 +126,18 @@ All four F1 islands get a large mountain lake and more than twice the loose rock
 | F1, four runs | −244 to −27 | **−479 to −285** | **−605 to −448** | **516 to 695** |
 | F2, four runs | 0 to 106 | −8 to 87 | −155 to 70 | 96 to 309 |
 
-In three of the four F1 runs the lowest rock drops 305 to 358 m between 60,000 and 22,000 years ago, or 8 to 9 mm a year for 38,000 years. The loose rock fills the hole afterwards. Deep glacial troughs exist in Fiordland. But this one appears on an island of 160 km², and GPT is already checking G13's ice and debris accounting. Until that is settled, part of F1's extra relief on this seed may come from a glacier fault and not from the rock. Two of the four F2 runs show a weaker version.
+In three of the four F1 runs the lowest rock drops 305 to 358 m between 60,000 and 22,000 years ago. **Ice did this.** At the deepest point it cuts through 491 to 1,087 m of rock and loose material in those 38,000 years, against 103 to 132 m at the deepest point of the four stock runs. In the F1 runs slides add 0 to 156 m there and rivers at most 14 m. Loose rock fills most of the hole later.
+
+- **Two of the four F2 runs** show a weaker, later version: rock down to −118 and −155 m, under 250 and 309 m of loose rock.
+- **Open:** whether this is real behaviour or a fault in the glacier step. Fiordland does have deep glacial troughs. But this hole sits on an island of 160 km², and crushed rock should be easier for ice to cut, not harder. F1 has less of it. I have not found the reason.
+- **Consequence:** F1's lakes, loose rock and part of its relief on this seed should not be credited to the rock until that is settled.
 
 ### What to use
 
 1. **Do not keep 4,200.** It has no source, and results depend on it.
-2. **Treat F1 and F2 as low and high bounds.** F2 has the observed number of lines. But only some lines are crushed zones. At Tromm, mapped faults are 1.4 of 3.4 km per km², or 41%. The same share of 4.2 is 1.7 km per km², close to F1's 1.8. So F1 has too few lines, but its amount of weak rock cannot be ruled out.
-3. **Rely on what both bounds agree on:** the ten measures above.
-4. **Check the trough before choosing.** The glacier result depends strongly on rock strength.
+2. **Use F2 as the reference and F1 as the check with less weak rock.** F2 has the observed number of lines. But only some lines are crushed zones. At Tromm, mapped faults have 41% of the length of the mapped lines. If that share held for Bømlo, 1.7 of 4.2 km per km² would be crushed, close to F1's 1.8. So F1 has too few lines, but its amount of weak rock cannot be ruled out. These two are a bracket, not strict limits.
+3. **Rely on what both agree on:** the ten measures above.
+4. **Settle the glacial hole first.** A change to the rock should not go into production before that.
 
 ## Limits
 
