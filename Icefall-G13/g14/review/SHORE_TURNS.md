@@ -690,6 +690,8 @@ Numbers in `evidence/shore_turns/sea-switch.json`. The ground before the last st
 
 Neither level stands for this step. The curve averages -4.8 m over it, between -19 and +2 m. Nor is the low level false in itself: the curve stays below -75 m for the next 8,000 years. The fault is charging it to the 25,000 years before. A step should not contain a jump of the curve at its end. One run per cell.
 
+**GPT's own run of the same question** (`BOUNDARY_RESULTS.md`, `6850002`) agrees on the amount. In its fully coupled engine with updates of 3,125 years the low level adds 0.399 and 0.236 km³ of wave rock, here 0.336 and 0.229 km³. Its ratios are far larger, 26 and 17, because its last update is 3,125 years long and not 25,000. It also finds a little ice, 0.029 and 0.022 km³, where there is none here. Here the highest ground misses the start of ice by 1.9 and 0.25 °C of cooling at the low level, so on 321492 a small difference in rain or height decides it. Why 281115 has ice there is not known.
+
 Registered 21:51 UTC: does it last? Stages 2 and 3, without the debris rule, from both end states (`build-river2` in `later_steps.py`, steps of 10,000 and 5,000 years).
 
 73. 200,000 years ago the two islands differ by less than 2 km² of land and 2 m of mean height, on both seeds.
