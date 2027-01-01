@@ -224,3 +224,13 @@ So the long steps seem to hide a rate that is about four times too high for ordi
 
 19. Rock turned to soil then lies between 20 and 70 km³ on 281115, and changes by less than 15% between the two steps.
 20. Mean height is above 222 m, the value of the unchanged model.
+
+## Full histories with both repairs and a soil rate from measurements, registered 14:32 UTC
+
+Seen before this: in stage 1 both repairs with the rate times 0.2 make 66 and 77 km³ of soil on 281115 at 25,000 and 6,250 years, mean height 256 and 229 m. So guess 19 is false (more than 70, and 16% between the two), guess 20 true. 321492: 46 and 55 km³, 245 and 249 m. Also seen: with both repairs and the model's own rate today's 321492 has a mean height of 200 m instead of 262.
+
+Standard and halved steps, both seeds, both repairs, soil rate times 0.2. Limits: the factor also scales frost weathering of bare rock, for which G13 cites 0.25 to 0.5 mm a year on alpine rock walls. Where it is wettest, New Zealand measurements allow much more soil than this. So this brackets the rate, it does not set it.
+
+21. Today's mean height lies between 230 and 300 m on both seeds (standard about 261).
+22. Bare ground is above the standard 22 and 24%. That would be a cost for grassland.
+23. Halving the steps changes today's mean height by less than 15 m, against 26 and 28 m with the split wave attack alone.

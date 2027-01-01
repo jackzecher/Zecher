@@ -2,7 +2,7 @@
 G13 makes soil once per step as if none of it left during the step, so in long steps a soil cover shields rock that rivers and slides keep clearing. Here each place remembers which share of its soil
 was gone by the next step. That gives a steady rate of loss k, and the soil made in the step follows dz/dt = P exp(-z/h) - k z with the model's own P and h (0.45 m). Without loss, or for very short steps,
 this is the formula of the model. The soil stays in place until the other processes move it, as before. After a change of mesh the first step uses the old formula. See STEPS.md.
-Run:  python soil_follow.py BUILD NEW_BUILD      NEW_BUILD is an untouched copy of BUILD, which may already hold coast_split.py.
+Run:  python soil_follow.py BUILD NEW_BUILD [RATE]      NEW_BUILD is an untouched copy of BUILD, which may already hold coast_split.py. RATE multiplies the model's own soil rate of 0.35 mm a year, for sensitivity tests.
 """
 import hashlib, json, sys
 from pathlib import Path
@@ -21,9 +21,11 @@ METHOD = '''    def follow(s,skip,prod,dt,h0=.45):
 '''
 
 
-def main(build, new):
+def main(build, new, rate='1'):
     a, b = Path(build) / 'engine/form.py', Path(new) / 'engine/form.py'; t = a.read_text(); assert t == b.read_text(), 'NEW_BUILD must be an untouched copy'; assert t.count(OLD) == 1 and t.count(AT) == 1
-    b.write_text(t.replace(OLD, NEW).replace(AT, METHOD + AT)); print(json.dumps(dict(form_sha256=hashlib.sha256(b.read_bytes()).hexdigest())))
+    t = t.replace(OLD, NEW).replace(AT, METHOD + AT)
+    if float(rate) != 1: assert t.count('prod=3.5e-4,') == 1; t = t.replace('prod=3.5e-4,', f'prod={3.5e-4 * float(rate):.6g},')
+    b.write_text(t); print(json.dumps(dict(form_sha256=hashlib.sha256(b.read_bytes()).hexdigest())))
 
 
 if __name__ == '__main__':
