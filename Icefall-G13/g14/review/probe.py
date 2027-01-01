@@ -80,6 +80,8 @@ def main(seed, target, viewer=ROOT / 'demo/Icefall-G13.html'):
             for k in tot:
                 tot[k] += r[k]
             found += r['n129']
+        if os.environ.get('REVIEW_TEST_ZERO_BREAKS'):  # exercises the empty case only, never a result
+            found, rep['test_only_breaks_discarded'] = [], True
         # Neighbouring dry sections of one segment are a single break.
         breaks = []
         for i, j, t in found:
@@ -87,16 +89,16 @@ def main(seed, target, viewer=ROOT / 'demo/Icefall-G13.html'):
                 breaks[-1][2], breaks[-1][4] = j, t
             else:
                 breaks.append([i, j, j, t, t])
-        n = np.array([a['n'][row[x[0]]] for x in found])
+        n = np.array([a['n'][row[x[0]]] for x in found], float)
         phase = (np.array([x[2] for x in found]) * n) % 1
         hit = sorted({x[0] for x in breaks})
-        qb = np.array([a['q'][row[x[0]]] for x in breaks])
+        qb = np.array([a['q'][row[x[0]]] for x in breaks], float)
         km = a['d'].sum() / 1000
         rep['census'] = dict(**tot, dry129=len(found), breaks=len(breaks), segments=len(segs), segments_with_a_break=len(hit),
                              network_km=round(km, 2), breaks_per_km=len(breaks) / km, dry_rate=len(found) / tot['sites'],
                              breaks_at_mean_flow_over_30_Ls=int((qb >= .03).sum()), km_over_30_Ls=round(a['d'][a['q'] >= .03].sum() / 1000, 2),
                              largest_flow_with_a_break_m3s=float(qb.max(initial=0)),
-                             break_length_m=[round(float(v), 3) for v in np.percentile([(x[2] - x[1] + 1) * STEP for x in breaks], [50, 90, 100])],
+                             break_length_m=[round(float(v), 3) for v in np.percentile([(x[2] - x[1] + 1) * STEP for x in breaks], [50, 90, 100])] if breaks else None,
                              dry_sections_by_tenth_of_control_interval=np.histogram(phase, np.linspace(0, 1, 11))[0].tolist())
         mid = [[x[0], (x[3] + x[4]) / 2] for x in breaks]
         pos = np.sort(np.random.default_rng(RNG).uniform(0, a['d'].sum(), RANDOM_SITES))
