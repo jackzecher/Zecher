@@ -1,0 +1,45 @@
+{
+  "fields": {
+    "Clinton": {
+      "clipped_sha256": "3eb1709971738eb942b1647abbe80454dba53bb5ad5d98bf1ae06d931037c719"
+    },
+    "Doubtful": {
+      "clipped_sha256": "13b706f1fd23b2a13bec4b949d8b6a6c8d78b124086c0f6c446a12d04c21cd62"
+    },
+    "F1-281115": {
+      "projected_sha256": "b0e11857617ae3376e65f994134ee6cf35cfdd84678f0f15c2d214726533a0dc",
+      "scored_world_sha256": "81ab0dd94b45faba705c3f3b2f9c327e928d2af14cb7cb1e65b118c2a48d4555",
+      "stage_sha256": "0a761163c5ec38dcd27cd5641a1d9cb11c2f09b7745af83414477fd66eda50bf",
+      "support_sha256": "7097a6ed951188a58c4def698e3f85fe6d45af5390a6809ba17ad64025b1bb61"
+    },
+    "F1-321492": {
+      "projected_sha256": "afa5721dab89eebcde5768f87c6e53b3128fb7657d3e876d38153015e79a8b28",
+      "scored_world_sha256": "81ab0dd94b45faba705c3f3b2f9c327e928d2af14cb7cb1e65b118c2a48d4555",
+      "stage_sha256": "822d120c3396bc5cbace175dc6f5070088218c157b393b2931f3274a66a26458",
+      "support_sha256": "3b84099755fb4d135518e8c96fd048c8efd652fbab41faecadc2e04816e84aff"
+    },
+    "G13-281115": {
+      "projected_sha256": "82028e451b9792974eb6a95fa75e4382c31e2680042dabccfaec4e101f69f7e3",
+      "scored_world_sha256": "f3edaf5db63050ca9e0707c09eae27d5ab46c49bf52e6d53254ef0a41e1081ff",
+      "stage_sha256": "67edb4ab1f6096f1ea3e6e88ff60c40cf0087136e9775d78902705217f2e2f6d",
+      "support_sha256": "b69b4fd563c6a7b602135ef13c8636567b2866bc100bc5f201b97700ec387789"
+    },
+    "G13-321492": {
+      "projected_sha256": "0d2a4f966f3656f39b699d08e53cd3394f14d0a281e341309fbdff6bdcf4411e",
+      "scored_world_sha256": "f3edaf5db63050ca9e0707c09eae27d5ab46c49bf52e6d53254ef0a41e1081ff",
+      "stage_sha256": "a2c58b2dc65f1bb9b0e48d4eb160f6f8be3843c4d606a2e86cf4b283204b07d0",
+      "support_sha256": "5c1a7cbfb14dd27cba2e708f9aeb07cccdf327591b3c99aac853aab829874f3c"
+    },
+    "Haast": {
+      "clipped_sha256": "3a08c4bddd99c61a2a6b49b48cf0ccd69e4a9b63f2307a8276d1d56f116a19ee"
+    },
+    "Milford": {
+      "clipped_sha256": "e8344e8976f8a1efead7c91a5ab8917470f1be51014cfe1194d2c7b5f31a2c3e"
+    }
+  },
+  "plans_sha256": {
+    "FOLLOWUP.md": "be33294e9de1922f5784198c4658941a73d6c8061e2fc40d62e70f560d7e4511",
+    "LENGTH.md": "72dfd81bd2f77d7f47f75f8a1113a43157ed718b3a396e31ce90644366998621",
+    "PLAN.md": "9dad7e4131533fe0b9f15026179f69bfc8fe319330ae0dd5af9489491094b5c5"
+  }
+}

@@ -1,0 +1,5 @@
+# Could longer mainland profiles explain the apparent shortage of deep cuts?
+
+Exploratory, 2027-01-01 UTC after observing 321492. At the 240 m vertical threshold, the raw axial cut densities of 0.083 and 0.052 per km on G13 and F1 are well below the three mountain references (0.169–0.254). Unbounded prominence has more room to accumulate on consistently high mainland surfaces.
+
+Repeat the four vertical screens for unsmoothed 60 m terrain using only the first 720 m on either side, then 1,440 m on either side. For each row or column direction count exposure only if **the whole specified segment** lies above 60 m. Still require center >200 m and the same 960 m minimum setback. Keep the per-direction sample length and axial rates, including the original denominator and counts. A 240 m climb within 720 m implies at least 1:3 mean grade on either side. Compare each model to all controls again without tuning the segment length or changing grades. Boundary selection and relief can still confound this conditional comparison. It does not measure the number or depth of distinct valleys.
