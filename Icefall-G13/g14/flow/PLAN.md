@@ -35,3 +35,20 @@ done
 ```
 
 The bundled demo has SHA-256 ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6fe678bb3ad03c. Both cmp checks passed with Chromium 158.0.8127.0 using SwiftShader. The two reference outputs have SHA-256 values 1777c6548c0c690908daefeac7056a4350e580a0d70a633806e35b676f1de04e and e9fd1e86a850842213f7d1f6e0efab2ce6d7b4b21aed69dad275a656c51f7815. A broken system Chromium path failed to start on the first attempt. The explicit path to the compatible headless build resolved it.
+
+## Solver and controls
+
+```sh
+python g14/flow/test_hydraulics.py
+for n in 1 5 10 20; do
+  for m in 24 12; do
+    python g14/flow/grid.py --factor "$n" --panels "$m" 281115 321492
+    dest="runs/g14-water/solve-$n-$m-receiver"
+    FLOW_DIR="$dest" python validation/continuity.py "$dest/candidate.html" 281115 321492
+  done
+done
+```
+
+On 1 January all 10 synthetic and implementation controls passed. The comparison with the independent bisection routine uses 480 generated profiles. This initial result makes no claim about a real river. The full surveys and browser observations are separate.
+
+The Newton solve uses the same normalized strip rule as the baseline and a reference-level lower bound. It does not remove sediment or add discharge. Geometric volume is estimated by integrating over the same sampled nominal sections before and after changing head. This measure double-counts any overlapping interior footprints at bends and omits all water beyond the nominal edges. The overtopping counters compare both stages at the same grid positions. A positive change in stored volume requires a filling transient and source account before this approximation can be promoted. Flow along the axis inherits the original piecewise constant segment discharge. Repeated junction knots use the receiving section. Comparisons of stage, area and discharge are independent of any wet-pixel classification.
