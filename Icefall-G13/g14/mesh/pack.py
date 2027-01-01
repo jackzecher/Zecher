@@ -6,12 +6,14 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(HERE.parent/'flow'))
 import survey
+import pairing
 
 
 def write_binary(original,path,state,seed,route):
     hd,body,a=survey.load(original,seed,path.parent/'base')
     with np.load(state,allow_pickle=False) as z:
         if int(z['seed'])!=seed or float(z['t'])!=0.:raise ValueError('unexpected state')
+        print("paired links",pairing.check(hd,a,z),flush=True)
         xyz=np.column_stack([z['xy']-hd['origin'],z['f_bed']]).astype('<f4')
         tri=z['tri']
     # Keep whole original triangles which touch the export square.

@@ -71,3 +71,10 @@ Run a paired solve at five longitudinal subdivisions and 24 transverse intervals
       python /path/to/review/surface.py "$dst/surface.json" "$dst/solution.html" "$s"
     done
     python g14/mesh/score.py runs/mesh runs/mesh/coupled.json --coupled
+
+## A seed is insufficient to pair an archive with the viewer
+
+A collaborator's independent 321492 run produced different routing on another machine. As a result the packer now rejects a mismatch at any original donor or receiver coordinate, receiver identity, or donor discharge, including the midpoint carrying that same flow. The original arrays were assembled before this check was introduced. Replaying the check on the actual inputs verified 15,830 donor links with at most 1.375 mm of position error on 281115, and 10,730 with at most 1.371 mm on 321492. All receiver links and float32 discharges matched. This is a river identity check. Keep the full archive digest as well for the state outside the mapped network.
+
+    python g14/mesh/test_pairing.py
+    python g14/mesh/test_pairing.py release ../standalone/Icefall-G13.html
