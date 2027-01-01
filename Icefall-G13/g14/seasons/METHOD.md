@@ -30,3 +30,18 @@ Use the two G13 archives corresponding to the annual experiment. From Icefall-G1
     done
 
 Use separate destinations for changed settings. Ten controls check hydrostatic rest, paired direction, drainage, storage, root and temperature limits, a two-outlet graph and the weather marginal law. The first survey uses only the last three April–March years. All five are persisted. Days and years share meteorology and evolving storage and cannot be counted as independent islands. The observed station maximum comparison is a failure of the first weather specification, regardless of favorable river outcomes.
+
+## Storm persistence test
+
+[Raw 2,000-year comparisons](evidence/memory.json) and [the snow-transport experiment](ICE.md) retain both seasons and failed tests. The wet-day sequence and temperatures are identical within each pairing. Within wet spells this test models consecutive standardized gamma amounts by retaining a beta-distributed proportion of the previous amount and adding a gamma innovation. See the [beta–gamma autoregressive construction](https://www.tandfonline.com/doi/abs/10.1080/15326348908807096). For shape a, retention has shapes ρa and (1−ρ)a, innovation shape is (1−ρ)a. New spells draw the full marginal independently. Common ranks come from S1. Within each month the lag-k covariance of excess amounts has the factor ρ^k times the probability that all k+1 days were wet. Account for that when estimating monthly spread.
+
+Mean absolute relative deviation across five return periods, 2–50 years, against Southland Table 11 at Milford Sound. Model blocks are daily, not subdaily sliding windows. Disagreement is a diagnostic. Joint uncertainty and observational period mismatch prevent a formal gauge test.
+
+| Wet-day memory ρ | One day | Two days | Three days | Monthly relative decile RMSE |
+|---|---:|---:|---:|---:|
+| S1, 0 | 21.42% | 7.26% | 2.65% | 0.064 |
+| 0.25 | 6.32% | 8.38% | 8.71% | 0.071 |
+| 0.50 | 27.85% | 7.77% | 3.11% | 0.067 |
+| 0.75 | 45.98% | 25.42% | 13.15% | 0.071 |
+
+The apparent one-day gain at 0.25 comes with worse two- and three-day estimates and a lower 24-hour two-year estimate of 292 mm, compared with 326.5 mm in the reference and 369 mm in S1. We keep S1 in the primary trial and 0.25 only as a weather sensitivity. There is no new calibration against the river outcomes.
