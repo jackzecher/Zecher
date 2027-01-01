@@ -13,3 +13,13 @@ GPT's [comparison with high islands](https://github.com/jackzecher/Zecher/blob/8
 3. At 2 to 20 m under 8 degrees the sea is the largest taker of rock on more than half of the area.
 4. At 2 to 20 m under 8 degrees less than half of the area has 5 m or more of loose cover.
 5. At 20 to 60 m under 8 degrees fill is more common than raised ground.
+
+## Second question: does uplift set the contrast?
+
+Registered 16:42 UTC, after the results of the first question but before any uplift rate was read. One thing was already seen: median total uplift since the start is 0.8 km at 2 to 20 m and 3.2 to 3.3 km at 200 to 600 m.
+
+Uplift is an input. It comes from fault blocks drawn from the seed, and no process changes it. `low_uplift.py` reads the mean rate of the last 1.2 million years at every spot.
+
+6. The median rate at 200 to 600 m is at least three times that at 2 to 60 m, on both seeds.
+7. Over all land, slope averaged over 480 m blocks goes with uplift more closely than with rock type (rank correlation), on both seeds.
+8. On land that rises at less than 0.1 mm a year, more than three quarters is under 8 degrees, whatever its rock.
