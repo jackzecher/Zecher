@@ -35,20 +35,20 @@ Rock broken by waves in stage 1, km³ over the whole model area. Each number is 
 | Seed | Shore | Full steps | Half | Quarter | Full minus half |
 |---|---|---:|---:|---:|---:|
 | 281115 | as now | 77.4 | 59.0 | 58.7 | 18.4 |
-| 281115 | turns, sea of each date | 59.6 | 58.9 | 59.0 | 0.7 |
-| 281115 | turns, still sea | 39.6 | 43.2 | 50.9 | −3.6 |
-| 321492 | as now | 80.8 | 62.2 | 63.8 | 18.6 |
-| 321492 | turns, sea of each date | 61.2 | 62.3 | 63.9 | −1.1 |
+| 281115 | turns, sea of each date | 59.6 | 58.9 | 59.1 | 0.7 |
+| 281115 | turns, still sea | 39.7 | 43.2 | 50.9 | −3.6 |
+| 321492 | as now | 80.8 | 62.1 | 63.8 | 18.6 |
+| 321492 | turns, sea of each date | 61.1 | 62.3 | 63.9 | −1.1 |
 | 321492 | turns, still sea | 35.3 | 41.4 | 54.4 | −6.1 |
 
 Same table for mean height of the land, m, at the end of stage 1:
 
 | Seed | Shore | Full steps | Half | Quarter |
 |---|---|---:|---:|---:|
-| 281115 | as now | 162.0 | 167.5 | 168.1 |
-| 281115 | turns, sea of each date | 170.7 | 167.0 | 167.7 |
-| 321492 | as now | 156.9 | 169.1 | 169.3 |
-| 321492 | turns, sea of each date | 168.5 | 167.7 | 168.2 |
+| 281115 | as now | 162.0 | 167.6 | 168.1 |
+| 281115 | turns, sea of each date | 170.7 | 167.0 | 167.8 |
+| 321492 | as now | 156.9 | 169.0 | 169.3 |
+| 321492 | turns, sea of each date | 168.5 | 167.7 | 168.1 |
 
 - With turns at the sea of each date, 332 long steps give the wave rock of 1,328 short ones.
 - Turns alone are not enough. With a still sea they overshoot, because the debris protects a cliff that the sea would have left or passed in the meantime.
@@ -82,6 +82,55 @@ Registered 18:29 UTC. A short trial to 8.5 million years ago with the three repa
 
 25. Without the links that end under the sea, the water-weighted uphill share at the end of a step is below 2% over stage 1, on both seeds, with the three repairs.
 26. Turns at the sea of each date lower the uphill share at the end of a step by at least a fifth.
+
+## Result of the controls
+
+**How short does a turn have to be?** Rock broken by waves, km³, full steps, by length of a turn in years:
+
+| Seed | Sea | 25,000 | 12,500 | 6,250 | 3,125 | 1,563 | 781 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 281115 | sea of each date | 164.6 | 108.1 | 74.8 | 59.6 | 52.6 | 47.9 |
+| 281115 | still sea | – | 89.1 | 52.1 | 39.7 | 34.8 | – |
+| 321492 | sea of each date | 164.8 | 113.7 | 78.9 | 61.1 | 53.3 | 47.2 |
+| 321492 | still sea | – | 90.9 | 50.3 | 35.3 | 30.0 | – |
+
+Mean height of the land, m, sea of each date:
+
+| Seed | 25,000 | 12,500 | 6,250 | 3,125 | 1,563 | 781 |
+|---|---:|---:|---:|---:|---:|---:|
+| 281115 | 119.0 | 149.9 | 165.3 | 170.7 | 168.5 | 168.7 |
+| 321492 | 115.0 | 149.7 | 166.6 | 168.5 | 167.1 | 167.3 |
+
+Rock broken by all processes together, km³, sea of each date:
+
+| Seed | 25,000 | 12,500 | 6,250 | 3,125 | 1,563 | 781 |
+|---|---:|---:|---:|---:|---:|---:|
+| 281115 | 256.2 | 245.5 | 239.9 | 237.1 | 236.5 | 235.7 |
+| 321492 | 220.5 | 210.5 | 205.6 | 204.1 | 203.2 | 202.7 |
+
+- Wave rock still falls by 5 and 6 km³ from 1,563 to 781 years. It has not settled. Mean height and total rock hardly change any more below 3,125 years. What waves do not break, soil making does.
+- A likely reason, not tested: in this model waves clear fresh debris quickly and then cut rock again. Debris that is laid down more often protects more often. That would end only when a turn is shorter than the life of a beach.
+- One run with 32 turns took 400 s for stage 1, with five programs on four cores, against 90 s as now. That is too slow for use.
+
+**Order or sea level?** Rock broken by waves, km³, 8 turns in full steps:
+
+| Seed | After every turn, sea of each date | All at the end, sea of each date | After every turn, still sea | All at the end, still sea | After every turn, still sea, first sea map kept |
+|---|---:|---:|---:|---:|---:|
+| 281115 | 59.6 | 78.5 | 39.7 | 50.8 | 34.7 |
+| 321492 | 61.1 | 84.0 | 35.3 | 41.3 | 25.7 |
+
+Wave debris that found no way to the sea and stayed on its point, km³:
+
+| Seed | After every turn, sea of each date | All at the end, sea of each date | After every turn, still sea | All at the end, still sea | After every turn, still sea, first sea map kept |
+|---|---:|---:|---:|---:|---:|
+| 281115 | 0.0 | 7.2 | 0.0 | 118.9 | 93.5 |
+| 321492 | 0.0 | 8.3 | 0.0 | 97.9 | 71.9 |
+
+- With the sea of each date, laying debris down after every turn takes 18.9 and 22.9 km³ off. With debris after every turn, the sea of each date adds 20.0 and 25.8 km³. The two are about equally strong and work against each other.
+- `end` still draws the sea and the exposure anew before each batch, so it is order including that feedback, as GPT points out. With a still sea it is not usable as a control: a hundred km³ stay lying on ground that earlier batches had filled.
+- Keeping the first sea map does the same. That was the failed first version.
+
+**Guess 23 wrong,** order does not matter more than timing. **Guess 24 wrong,** 16 turns take 7.0 and 7.8 km³ less than 8.
 
 ## Piles at river mouths that fell dry
 
