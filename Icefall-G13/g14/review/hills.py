@@ -4,7 +4,12 @@ Uses the tiles that real_islands.py put into CACHE.   Run:  python hills.py G13_
 import json, os, sys
 from pathlib import Path
 import numpy as np
+import real_islands
 from real_islands import ISLANDS, real
+
+HIGH = {   # second set: high for their size. Point, half width of the window in km, UTM zone. Registered in HILLS.md before measuring.
+    'Secretary': (-45.24, 166.93, 14, 32758), 'Resolution': (-45.68, 166.63, 18, 32758), 'Rum': (57.00, -6.34, 12, 32629), 'Moskenesoya': (67.97, 13.00, 24, 32633),
+    'Arnoya': (70.13, 20.55, 20, 32634), 'Uloya': (69.83, 20.60, 14, 32634), 'Kagen': (70.00, 20.90, 12, 32634), 'Yakushima': (30.34, 130.51, 18, 32652)}
 
 STEPS = (1, 2, 4, 8, 16); BANDS = dict(all=(0, 1e9), low=(0, 200), middle=(200, 600))
 
@@ -24,8 +29,10 @@ def table(z, land):
 def main(root, cache, target, *runs):
     os.environ.setdefault('NUMBA_CACHE_DIR', str(Path(cache).resolve() / 'numba')); sys.path[:0] = [str(Path(root).resolve() / 'validation')]
     from measure import Field, avg
-    R = {}
-    for n in ISLANDS: z, land, _ = real(n, cache); R[n] = table(z, land)
+    R = {}; real_islands.ISLANDS = {**ISLANDS, **HIGH}
+    for n in real_islands.ISLANDS:
+        z, land, _ = real(n, cache); A, top, edge = float(land.sum() * .0036), float(z[land].max()), int(land[[0, -1]].sum() + land[:, [0, -1]].sum()); R[n] = dict(table(z, land), size=[round(A, 1), round(top), round(top / A ** .5, 1), edge])
+        print('%-16s km2 %7.1f  highest %5d m  per km %5.1f  cells on the frame %d' % (n, A, top, top / A ** .5, edge), flush=True)
     M = {}
     for g in runs:
         n, path = g.split('=')
