@@ -6,7 +6,7 @@ A new free 365-day S2 replay matched **all 15,426,725 station-days** at stored f
 
 For the last 335 dates we retain 24,853 and 16,447 ordinary dry-land channel gauges. Of these, 4,531 and 3,216 are downstream of a basin before the next reservoir. Reservoir outlet differences propagate on the native graph and stop at the next reservoir. Each subsequent outlet has already integrated its own inputs. Independent direct propagation checked gauges and terminal changes on five dates per treatment and island. Inside-reservoir and other nonordinary gauges are excluded consistently, including from the reference. Each station represents a point on a graph. Counting successive gauges on the same river does not estimate the number of separate rivers.
 
-| Supply and storage | Gauges ≥30 L/s on all 335 days, 281115 | Same, 321492 | Gauge-days crossing 30 L/s vs S2, both | Largest local Δ in m³/s |
+| Supply and storage | Gauges ≥30 L/s on all 335 days, 281115 | Same, 321492 | Gauge-days crossing 30 L/s vs S2, both | Largest local Δ across both islands in m³/s |
 |---|---:|---:|---:|---:|
 | S1, sequential seepage | 1,377 | 250 | 292,532 | 1.0340 |
 | S2, simultaneous seepage | 2,017 | 654 | — | — |
@@ -18,6 +18,8 @@ For the last 335 dates we retain 24,853 and 16,447 ordinary dry-land channel gau
 Each threshold comparison uses 13,835,500 ordinary gauge-days. The S1 comparison changes the groundwater solution. Comparing storage variations to S2 then isolates the additional response on that supply. Changes in counts can cancel. On 321492, joint groups remove four always-above stations and add none. The saddle adds one and removes none. On 281115, clipped storage changes duration at 268 gauges, shortening it by as much as 19 days. No 8 or 30 L/s threshold straddles the tracked subtraction uncertainty. There are 6,294 and 5,534 negative roundoff values in the difference between total and upstream release. They passed the predeclared numerical bound before clipping and are kept in the zero uncertainty interval.
 
 **Important limitations.** The steady ideal ratings are capacity stress tests. The release head, alternate outlets and actual multidimensional flow remain unresolved. Storage geometry also changes the starting stock. For instance, the initial clipped-storage adjustments are −95,204 and −91,434 m³. The first 30 days are excluded but that is no proof of equilibration. Rainfall, evaporation and material properties have not been field calibrated. Sustained supply alone cannot demonstrate a persistent free fall, valid wet width, hydraulic contact or a safe gameplay channel.
+
+The 1,044 newly steady gauges form 43 connected stretches on the two native graphs. See the [component, annual budget and threshold audit](STRETCHES.md).
 
 ## Reproduce
 

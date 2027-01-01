@@ -1,0 +1,287 @@
+{
+ "seed": 321492,
+ "stations": 16447,
+ "sha256": "673699a91ffbeec693cea907cc284cf8a3bbfaa888117d741ed8a6b6e8a2e351",
+ "parts": 1,
+ "storage": {
+  "s1_full": {
+   "precip_m3": 372965930.297619,
+   "recharge_m3": 65597447.1762194,
+   "seepage_m3": 64579552.26938234,
+   "groundwater_delta_m3": 1017894.9068371207,
+   "pond_delta_m3": 17351.344119683057,
+   "ocean_m3": 326071608.4489886,
+   "lake_evap_m3": 184769.79612297958
+  },
+  "s1_scored": {
+   "precip_m3": 351108493.6513158,
+   "recharge_m3": 61632897.5983494,
+   "seepage_m3": 59873084.61795108,
+   "groundwater_delta_m3": 1759812.9803988226,
+   "pond_delta_m3": 22601.976199379544,
+   "ocean_m3": 305368232.9451398,
+   "lake_evap_m3": 174090.33265594344
+  },
+  "s2_full": {
+   "precip_m3": 372965930.297619,
+   "recharge_m3": 65597447.1762194,
+   "seepage_m3": 62284070.09950387,
+   "groundwater_delta_m3": 3313377.076715703,
+   "pond_delta_m3": 17144.158685174345,
+   "ocean_m3": 323776333.46454465,
+   "lake_evap_m3": 184769.79612297958
+  },
+  "s2_scored": {
+   "precip_m3": 351108493.6513158,
+   "recharge_m3": 61632897.5983494,
+   "seepage_m3": 58906030.148782715,
+   "groundwater_delta_m3": 2726867.4495668737,
+   "pond_delta_m3": 21965.30967488237,
+   "ocean_m3": 304401815.14249563,
+   "lake_evap_m3": 174090.33265594344
+  }
+ },
+ "thresholds": {
+  "29": {
+   "S1": 267,
+   "S2": 673,
+   "gained": 406,
+   "lost": 0,
+   "stretches": 22,
+   "touches": 4,
+   "extends": 174,
+   "first_marine": 9,
+   "internal_link_m": 7820.430938899581,
+   "including_exits_m": 8273.485475138305,
+   "days_before": [
+    291.0,
+    306.0,
+    334.0
+   ],
+   "station_days": [
+    1202511,
+    1204645
+   ]
+  },
+  "30": {
+   "S1": 250,
+   "S2": 654,
+   "gained": 404,
+   "lost": 0,
+   "stretches": 22,
+   "touches": 3,
+   "extends": 121,
+   "first_marine": 9,
+   "internal_link_m": 7804.172036818512,
+   "including_exits_m": 8254.35189490493,
+   "days_before": [
+    291.0,
+    305.0,
+    334.0
+   ],
+   "station_days": [
+    1178494,
+    1181053
+   ],
+   "components": [
+    {
+     "end": 182471,
+     "marine_vertex": 101066,
+     "n": 33,
+     "internal_m": 656.2309402313208,
+     "exit_m": 20.96392358357272,
+     "touches_S1": true
+    },
+    {
+     "end": 228029,
+     "marine_vertex": 186938,
+     "n": 51,
+     "internal_m": 1056.215182250891,
+     "exit_m": 21.54649227668217,
+     "touches_S1": true
+    },
+    {
+     "end": 248465,
+     "marine_vertex": 248455,
+     "n": 62,
+     "internal_m": 1259.776281046062,
+     "exit_m": 20.181177045521686,
+     "touches_S1": false
+    },
+    {
+     "end": 296709,
+     "marine_vertex": 311954,
+     "n": 16,
+     "internal_m": 283.8527789212317,
+     "exit_m": 25.65262389827747,
+     "touches_S1": false
+    },
+    {
+     "end": 430766,
+     "marine_vertex": 486265,
+     "n": 60,
+     "internal_m": 1187.1449548481705,
+     "exit_m": 19.310083022909858,
+     "touches_S1": false
+    },
+    {
+     "end": 442472,
+     "marine_vertex": 462629,
+     "n": 37,
+     "internal_m": 716.3647250149195,
+     "exit_m": 16.207864473384266,
+     "touches_S1": true
+    },
+    {
+     "end": 452140,
+     "marine_vertex": 486265,
+     "n": 47,
+     "internal_m": 892.6857726801416,
+     "exit_m": 20.27961331897823,
+     "touches_S1": false
+    },
+    {
+     "end": 465867,
+     "marine_vertex": 486265,
+     "n": 1,
+     "internal_m": 0.0,
+     "exit_m": 19.066280028661694,
+     "touches_S1": false
+    },
+    {
+     "end": 465869,
+     "marine_vertex": 486265,
+     "n": 10,
+     "internal_m": 183.39746369116511,
+     "exit_m": 24.14132408964294,
+     "touches_S1": false
+    },
+    {
+     "end": 472700,
+     "marine_vertex": 486265,
+     "n": 2,
+     "internal_m": 22.09571720198375,
+     "exit_m": 14.359014868894814,
+     "touches_S1": false
+    },
+    {
+     "end": 486201,
+     "marine_vertex": 486265,
+     "n": 22,
+     "internal_m": 440.93252315836753,
+     "exit_m": 23.330279052010358,
+     "touches_S1": false
+    },
+    {
+     "end": 486262,
+     "marine_vertex": 486265,
+     "n": 3,
+     "internal_m": 41.70771080476664,
+     "exit_m": 18.46169856836741,
+     "touches_S1": false
+    },
+    {
+     "end": 492775,
+     "marine_vertex": 499412,
+     "n": 18,
+     "internal_m": 339.26239280604403,
+     "exit_m": 14.827894948795544,
+     "touches_S1": false
+    },
+    {
+     "end": 499406,
+     "marine_vertex": 499412,
+     "n": 3,
+     "internal_m": 42.445844612642745,
+     "exit_m": 19.5449788899217,
+     "touches_S1": false
+    },
+    {
+     "end": 509345,
+     "marine_vertex": 509339,
+     "n": 1,
+     "internal_m": 0.0,
+     "exit_m": 19.5952967147276,
+     "touches_S1": false
+    },
+    {
+     "end": 509358,
+     "marine_vertex": 509339,
+     "n": 2,
+     "internal_m": 17.30160091514412,
+     "exit_m": 22.13930410007046,
+     "touches_S1": false
+    },
+    {
+     "end": 509396,
+     "marine_vertex": 509339,
+     "n": 1,
+     "internal_m": 0.0,
+     "exit_m": 22.662351279503472,
+     "touches_S1": false
+    },
+    {
+     "end": 515935,
+     "marine_vertex": 509339,
+     "n": 8,
+     "internal_m": 146.9442446986004,
+     "exit_m": 24.181111221362137,
+     "touches_S1": false
+    },
+    {
+     "end": 560066,
+     "marine_vertex": 560179,
+     "n": 20,
+     "internal_m": 421.3855924172644,
+     "exit_m": 22.409396832139706,
+     "touches_S1": false
+    },
+    {
+     "end": 560095,
+     "marine_vertex": 560179,
+     "n": 2,
+     "internal_m": 25.863442069026974,
+     "exit_m": 17.915175999293048,
+     "touches_S1": false
+    },
+    {
+     "end": 560131,
+     "marine_vertex": 560179,
+     "n": 2,
+     "internal_m": 25.45257199400614,
+     "exit_m": 20.732653419663556,
+     "touches_S1": false
+    },
+    {
+     "end": 560168,
+     "marine_vertex": 560179,
+     "n": 3,
+     "internal_m": 45.11229745676313,
+     "exit_m": 22.67132045403805,
+     "touches_S1": false
+    }
+   ]
+  },
+  "31": {
+   "S1": 244,
+   "S2": 606,
+   "gained": 362,
+   "lost": 0,
+   "stretches": 21,
+   "touches": 3,
+   "extends": 116,
+   "first_marine": 8,
+   "internal_link_m": 7003.170047158361,
+   "including_exits_m": 7424.242102936536,
+   "days_before": [
+    290.0,
+    305.0,
+    334.0
+   ],
+   "station_days": [
+    1155519,
+    1158385
+   ]
+  }
+ }
+}

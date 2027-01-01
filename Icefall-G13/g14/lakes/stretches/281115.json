@@ -1,0 +1,279 @@
+{
+ "seed": 281115,
+ "stations": 24853,
+ "sha256": "9f6a937eed76b3ed627b15be61d45f2c57afe3d83d570d356b5a08b8fe602f5e",
+ "parts": 2,
+ "storage": {
+  "s1_full": {
+   "precip_m3": 553616255.0491042,
+   "recharge_m3": 99499598.92606236,
+   "seepage_m3": 98348572.16297843,
+   "groundwater_delta_m3": 1151026.7630839683,
+   "pond_delta_m3": 14083.712245774897,
+   "ocean_m3": 484008147.71519065,
+   "lake_evap_m3": 234915.8459097529
+  },
+  "s1_scored": {
+   "precip_m3": 520944028.6697844,
+   "recharge_m3": 93308967.34027843,
+   "seepage_m3": 90960453.8614367,
+   "groundwater_delta_m3": 2348513.4788416177,
+   "pond_delta_m3": 17363.645249108216,
+   "ocean_m3": 452975734.5709324,
+   "lake_evap_m3": 221338.00338969447
+  },
+  "s2_full": {
+   "precip_m3": 553616255.0491042,
+   "recharge_m3": 99499598.92606236,
+   "seepage_m3": 95384312.42317453,
+   "groundwater_delta_m3": 4115286.502887515,
+   "pond_delta_m3": 14165.78871212285,
+   "ocean_m3": 481043805.8989207,
+   "lake_evap_m3": 234915.8459097529
+  },
+  "s2_scored": {
+   "precip_m3": 520944028.6697844,
+   "recharge_m3": 93308967.34027843,
+   "seepage_m3": 89758303.74431646,
+   "groundwater_delta_m3": 3550663.5959616136,
+   "pond_delta_m3": 17474.612491973065,
+   "ocean_m3": 451773473.48656946,
+   "lake_evap_m3": 221338.00338969447
+  }
+ },
+ "thresholds": {
+  "29": {
+   "S1": 1415,
+   "S2": 2080,
+   "gained": 665,
+   "lost": 0,
+   "stretches": 22,
+   "touches": 12,
+   "extends": 526,
+   "first_marine": 10,
+   "internal_link_m": 13145.485367083596,
+   "including_exits_m": 13591.083064114302,
+   "days_before": [
+    277.0,
+    318.0,
+    334.0
+   ],
+   "station_days": [
+    1954350,
+    1956570
+   ]
+  },
+  "30": {
+   "S1": 1377,
+   "S2": 2017,
+   "gained": 640,
+   "lost": 0,
+   "stretches": 21,
+   "touches": 10,
+   "extends": 470,
+   "first_marine": 9,
+   "internal_link_m": 12610.522826027616,
+   "including_exits_m": 13042.759549557635,
+   "days_before": [
+    274.0,
+    318.0,
+    334.0
+   ],
+   "station_days": [
+    1921223,
+    1923954
+   ],
+   "components": [
+    {
+     "end": 171734,
+     "marine_vertex": 126420,
+     "n": 23,
+     "internal_m": 432.7043007782888,
+     "exit_m": 16.480785312875877,
+     "touches_S1": true
+    },
+    {
+     "end": 178984,
+     "marine_vertex": 170685,
+     "n": 2,
+     "internal_m": 18.44824107316175,
+     "exit_m": 22.91292970761764,
+     "touches_S1": false
+    },
+    {
+     "end": 179008,
+     "marine_vertex": 170685,
+     "n": 64,
+     "internal_m": 1322.177388787072,
+     "exit_m": 21.06142070023046,
+     "touches_S1": false
+    },
+    {
+     "end": 284187,
+     "marine_vertex": 86897,
+     "n": 47,
+     "internal_m": 916.5182842934769,
+     "exit_m": 21.69032686216336,
+     "touches_S1": true
+    },
+    {
+     "end": 291495,
+     "marine_vertex": 86897,
+     "n": 29,
+     "internal_m": 534.7301260614532,
+     "exit_m": 22.802641761431648,
+     "touches_S1": true
+    },
+    {
+     "end": 310293,
+     "marine_vertex": 86897,
+     "n": 36,
+     "internal_m": 733.6883035848571,
+     "exit_m": 23.01508528828662,
+     "touches_S1": true
+    },
+    {
+     "end": 424634,
+     "marine_vertex": 86897,
+     "n": 4,
+     "internal_m": 64.71502094957816,
+     "exit_m": 17.617540727141584,
+     "touches_S1": false
+    },
+    {
+     "end": 426269,
+     "marine_vertex": 523190,
+     "n": 50,
+     "internal_m": 986.9096796400685,
+     "exit_m": 19.570976006762507,
+     "touches_S1": true
+    },
+    {
+     "end": 433935,
+     "marine_vertex": 523190,
+     "n": 14,
+     "internal_m": 267.838099057119,
+     "exit_m": 19.982880765705115,
+     "touches_S1": false
+    },
+    {
+     "end": 517481,
+     "marine_vertex": 517476,
+     "n": 2,
+     "internal_m": 17.315803366024788,
+     "exit_m": 17.95528621251773,
+     "touches_S1": false
+    },
+    {
+     "end": 517507,
+     "marine_vertex": 517476,
+     "n": 34,
+     "internal_m": 633.1547502292946,
+     "exit_m": 21.40659767267143,
+     "touches_S1": false
+    },
+    {
+     "end": 521182,
+     "marine_vertex": 523190,
+     "n": 102,
+     "internal_m": 2103.9732701057656,
+     "exit_m": 22.76613461317202,
+     "touches_S1": true
+    },
+    {
+     "end": 545287,
+     "marine_vertex": 523190,
+     "n": 98,
+     "internal_m": 1902.193903176915,
+     "exit_m": 19.95466053274406,
+     "touches_S1": true
+    },
+    {
+     "end": 639989,
+     "marine_vertex": 654156,
+     "n": 64,
+     "internal_m": 1342.8520315593846,
+     "exit_m": 22.420494712105512,
+     "touches_S1": true
+    },
+    {
+     "end": 676860,
+     "marine_vertex": 749068,
+     "n": 10,
+     "internal_m": 184.43713951794948,
+     "exit_m": 23.32075617984227,
+     "touches_S1": false
+    },
+    {
+     "end": 678836,
+     "marine_vertex": 726628,
+     "n": 9,
+     "internal_m": 168.37460222717564,
+     "exit_m": 13.94241434683173,
+     "touches_S1": true
+    },
+    {
+     "end": 683866,
+     "marine_vertex": 749068,
+     "n": 12,
+     "internal_m": 201.31736183875353,
+     "exit_m": 19.183155062018727,
+     "touches_S1": true
+    },
+    {
+     "end": 738750,
+     "marine_vertex": 757686,
+     "n": 18,
+     "internal_m": 365.33753579240255,
+     "exit_m": 22.187849823050396,
+     "touches_S1": false
+    },
+    {
+     "end": 745046,
+     "marine_vertex": 757686,
+     "n": 2,
+     "internal_m": 19.427502940050893,
+     "exit_m": 21.20178363659457,
+     "touches_S1": false
+    },
+    {
+     "end": 745051,
+     "marine_vertex": 757686,
+     "n": 2,
+     "internal_m": 19.320298175021048,
+     "exit_m": 23.211027719762097,
+     "touches_S1": false
+    },
+    {
+     "end": 757699,
+     "marine_vertex": 757686,
+     "n": 18,
+     "internal_m": 375.0891828738033,
+     "exit_m": 19.55197588649359,
+     "touches_S1": false
+    }
+   ]
+  },
+  "31": {
+   "S1": 1344,
+   "S2": 1974,
+   "gained": 630,
+   "lost": 0,
+   "stretches": 26,
+   "touches": 12,
+   "extends": 461,
+   "first_marine": 9,
+   "internal_link_m": 12306.522609096803,
+   "including_exits_m": 12844.53370665363,
+   "days_before": [
+    270.0,
+    318.0,
+    334.0
+   ],
+   "station_days": [
+    1889758,
+    1892623
+   ]
+  }
+ }
+}
