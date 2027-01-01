@@ -12,13 +12,23 @@ DIAG = ('attempts','area_m2','initial_m3','through','partial','stripped_m3',
 def arm(so,band):
     hit = Attack(so,band)
     def run(form,M,x,b,s,notch,wear,stock,start,n,clock,rule,attack=None,period=25000.):
-        if np.any(x['H']>0):
-            raise ValueError('T6 applies to ice-free ground only')
         hit.rows.clear()
-        result = turns.cycle(form,M,x,b,s,notch,wear,stock,start,n,clock,rule,hit,period)
+        # Keep ice in the hydrologic state. A separate final-date stress test
+        # may use the bar kernel only on a demonstrably ice-free shore.
+        ice = np.flatnonzero(x['H']>0.)
+        if len(ice):
+            from fringe import Separated
+            guarded = Separated(M,ice,hit)
+        else:
+            guarded = hit
+        result = turns.cycle(form,M,x,b,s,notch,wear,stock,start,n,clock,rule,guarded,period)
         info = result[2]
         assert len(hit.rows)==n
         info['bar'] = dict(band_m=band,**dict(zip(DIAG,np.sum(hit.rows,axis=0).tolist())))
+        if len(ice):
+            assert guarded.calls==n
+            info['separate_ice'] = dict(vertices=len(ice),height_m=float(x['H'].max()),
+                                        ring=len(guarded.ring),checked=guarded.calls)
         return result
     return run
 

@@ -65,7 +65,8 @@ def bench(work,seed,dates,maximum):
             if clock=='fixed' or rule=='carry':
                 info['vs_dated'] = compare(M,bed,previous['dated'])
             if clock=='dated' and count==1:
-                info['vs_inherited'] = compare(M,bed,previous['inherited'])
+                if 'inherited' in previous:
+                    info['vs_inherited'] = compare(M,bed,previous['inherited'])
                 previous['fixed'] = bed
             if rule=='water':
                 previous[clock] = bed
