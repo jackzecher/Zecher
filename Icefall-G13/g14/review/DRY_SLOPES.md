@@ -272,3 +272,11 @@ From the finished histories, one per seed and row. Halved steps in brackets.
 - **Withdrawn, 15:53 UTC:** I had concluded that the soil rate cannot repair the shape of the hills. Against real islands that are as high for their size the lower rates are not too steep. See [HILLS.md](HILLS.md).
 
 **Limits.** No halved steps and no rounding variant at the lower rates. The real islands are lower than these. Nothing was rendered or judged as scenery.
+
+## Do the lower soil rates hold still with halved steps? Registered 15:53 UTC
+
+Three repairs at 0.5 and 0.2 of the soil rate, both seeds, all steps halved, against the runs above.
+
+15. Land changes by less than 3 km² in all four pairs.
+16. Mean height changes by less than 10 m in all four pairs, as it did at the full rate.
+17. Bare ground changes by less than 3 points in all four pairs.
