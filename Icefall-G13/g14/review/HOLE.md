@@ -83,7 +83,7 @@ Ice cut here means rock and loose debris together, before the model splits it 90
 | Half steps, mine, same four variants | **0 of 4** |
 | Stock, mine: standard steps 5 (4 distinct), half steps 1 | 0 |
 
-- **Likely tied to step length, not proven.** Counting GPT's history, 4 of 5 against 0 of 4 has a chance of about 5% if step length did not matter (Fisher's exact test, two-sided). The four variants share one machine and all their code.
+- **Likely tied to step length, not proven.** Counting GPT's history, 4 of 5 against 0 of 4 has a chance of about 5% if step length did not matter (Fisher's exact test, two-sided). The four variants share one machine and all their code. The reason GPT's history differs is its compiler version. Built with the same one, this machine repeats it exactly. See [PORTABLE.md](PORTABLE.md).
 - **The difference begins early.** After stage 1, ground within 1.2 km of the site averages 807 to 838 m in the standard F1 histories and 709 to 770 m in the half-step ones, because rivers cut 30 to 41% more there, variant by variant. Stock shows the same, about 40%. See [STEPS.md](STEPS.md).
 - **Later history of the hole:** in the four standard F1 histories the lowest rock today is −448 to −605 m, mostly filled. Lakes 37 to 237 m deep remain there.
 

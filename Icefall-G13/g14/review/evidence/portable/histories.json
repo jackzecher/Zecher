@@ -1,0 +1,34 @@
+{
+ "f1-g14": [
+  "b73b4021677813bf",
+  "2c64e7b23b68b6d6",
+  "4fc1733231a99419",
+  "51f1d737ae25c8ff",
+  "1fc1fe461169b640",
+  "fbd913c258bcd4f2"
+ ],
+ "stock-g14": [
+  "ebc18ac5a938d74e",
+  "a57924cc087fe85c",
+  "325e74d1fd340365",
+  "813403341d781c2a",
+  "6203df4fa3285b89",
+  "0a0658e46e1ca0fa"
+ ],
+ "f1-nofuse-g14": [
+  "49aea8e4f0091f07",
+  "f6dbc6f7fd61e2b9",
+  "8664bdaef37e5ad4",
+  "cac2a0b212049034",
+  "cfc3d73f50cbd819",
+  "b6a772e89d8fb20e"
+ ],
+ "f1-nofuse-g13": [
+  "49aea8e4f0091f07",
+  "f6dbc6f7fd61e2b9",
+  "8664bdaef37e5ad4",
+  "cac2a0b212049034",
+  "cfc3d73f50cbd819",
+  "b6a772e89d8fb20e"
+ ]
+}
