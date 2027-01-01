@@ -1,0 +1,1091 @@
+{
+ "seed": 321492,
+ "driver": {
+  "stage6_sha256": "a2c58b2dc65f1bb9b0e48d4eb160f6f8be3843c4d606a2e86cf4b283204b07d0",
+  "v1_sha256": "e6676ebdb8909c151dbe359c1f0694c0786a0d4cb81d924ad7e9cd5d47879fd2",
+  "counts": {
+   "barer": 715,
+   "vegetated": 184,
+   "barer_ring": 3924,
+   "vegetated_ring": 987,
+   "barer_end": 82968,
+   "vegetated_end": 82968
+  }
+ },
+ "expected": {
+  "input_sha256": "1a9dabc311c67630c2cca8fb0f91b762193a37b17e614cd6bbabd95545cafdf6",
+  "bed_sha256": "9b078b440e5b26f94d4347f8824d54fa050f7dd0f963b329ffe29dc7261515e5",
+  "soil_sha256": "ba67d6754236edcee9f1ca3f23b211550c6ecb7a3d559e2f8012e210fef9e1a9"
+ },
+ "initial": {
+  "groups": {
+   "barer": {
+    "n": 715,
+    "thin": 1,
+    "mean_m": 1.236632121473589,
+    "median_m": 1.0859745496469289
+   },
+   "vegetated": {
+    "n": 184,
+    "thin": 7,
+    "mean_m": 0.6327352032538158,
+    "median_m": 0.4340254661205002
+   },
+   "barer_ring": {
+    "n": 3924,
+    "thin": 30,
+    "mean_m": 0.900087728672577,
+    "median_m": 0.4911735600639634
+   },
+   "vegetated_ring": {
+    "n": 987,
+    "thin": 389,
+    "mean_m": 0.3180242687106655,
+    "median_m": 0.1997694328729557
+   },
+   "barer_end": {
+    "n": 82968,
+    "thin": 10096,
+    "mean_m": 0.7421462306645581,
+    "median_m": 0.5525697819028259
+   },
+   "vegetated_end": {
+    "n": 82968,
+    "thin": 3465,
+    "mean_m": 0.661852026100981,
+    "median_m": 0.3939890925175376
+   }
+  },
+  "bands": {
+   "under200": {
+    "nodes": 180644,
+    "directed_degree_mean": 5.999894820752419,
+    "edges": 533454,
+    "sharp": 2723,
+    "jump": 4623,
+    "full": 171876,
+    "higher": 18,
+    "lower": 7,
+    "thin_nodes": 2165,
+    "thick_nodes": 172650,
+    "median_m": 1.2116270214034253,
+    "area_km2": 61.56603105805791,
+    "cover_m3": 146733176.12911955,
+    "thin_km2": 0.7429372080508958,
+    "thick_km2": 58.763631676549196,
+    "empty_km2": 0.587782829585576
+   },
+   "hills": {
+    "nodes": 90007,
+    "directed_degree_mean": 5.999511149132846,
+    "edges": 263948,
+    "sharp": 15161,
+    "jump": 19187,
+    "full": 83858,
+    "higher": 58,
+    "lower": 128,
+    "thin_nodes": 21370,
+    "thick_nodes": 63350,
+    "median_m": 0.35581282667871705,
+    "area_km2": 30.673376078897903,
+    "cover_m3": 26310392.976261873,
+    "thin_km2": 7.328390511316176,
+    "thick_km2": 21.471352193405714,
+    "empty_km2": 6.865788812356601
+   },
+   "mountains": {
+    "nodes": 36800,
+    "directed_degree_mean": 5.999836956521739,
+    "edges": 107117,
+    "sharp": 7712,
+    "jump": 10569,
+    "full": 33501,
+    "higher": 30,
+    "lower": 139,
+    "thin_nodes": 14833,
+    "thick_nodes": 18429,
+    "median_m": 0.1506766104619098,
+    "area_km2": 12.545029374170799,
+    "cover_m3": 3736714.110507924,
+    "thin_km2": 5.084106038973439,
+    "thick_km2": 6.211483614901984,
+    "empty_km2": 4.72868410554681
+   },
+   "high": {
+    "nodes": 9292,
+    "directed_degree_mean": 6.0,
+    "edges": 27098,
+    "sharp": 1803,
+    "jump": 2757,
+    "full": 8528,
+    "higher": 10,
+    "lower": 56,
+    "thin_nodes": 3881,
+    "thick_nodes": 3958,
+    "median_m": 0.10711494200713267,
+    "area_km2": 3.165376255885661,
+    "cover_m3": 642048.3964410168,
+    "thin_km2": 1.3319369475909477,
+    "thick_km2": 1.322281279499283,
+    "empty_km2": 1.2051226053006383
+   }
+  },
+  "gross_m3": 0.0,
+  "max_change_m": 0.0
+ },
+ "unchanged": {
+  "groups": {
+   "barer": {
+    "n": 715,
+    "thin": 702,
+    "mean_m": 0.002691428665871412,
+    "median_m": 0.0013431188375949699
+   },
+   "vegetated": {
+    "n": 184,
+    "thin": 0,
+    "mean_m": 1.0067025872132904,
+    "median_m": 0.7013732556848409
+   },
+   "barer_ring": {
+    "n": 3924,
+    "thin": 0,
+    "mean_m": 1.3046526910889618,
+    "median_m": 0.8347494373694657
+   },
+   "vegetated_ring": {
+    "n": 987,
+    "thin": 964,
+    "mean_m": 0.0068372775199840915,
+    "median_m": 0.00038578494929730756
+   },
+   "barer_end": {
+    "n": 82968,
+    "thin": 81600,
+    "mean_m": 0.014362763225996694,
+    "median_m": 0.0008753308315767594
+   },
+   "vegetated_end": {
+    "n": 82968,
+    "thin": 0,
+    "mean_m": 1.218901403145272,
+    "median_m": 0.8369246851718704
+   }
+  },
+  "bands": {
+   "under200": {
+    "nodes": 180644,
+    "directed_degree_mean": 5.999894820752419,
+    "edges": 533454,
+    "sharp": 34521,
+    "jump": 38369,
+    "full": 171876,
+    "higher": 1449,
+    "lower": 24,
+    "thin_nodes": 10354,
+    "thick_nodes": 164829,
+    "median_m": 1.225020465442317,
+    "area_km2": 61.56603105805791,
+    "cover_m3": 146820173.270486,
+    "thin_km2": 3.4390103695525314,
+    "thick_km2": 56.2110808781074,
+    "empty_km2": 0.5382103004575777
+   },
+   "hills": {
+    "nodes": 90007,
+    "directed_degree_mean": 5.999511149132846,
+    "edges": 263948,
+    "sharp": 81536,
+    "jump": 88239,
+    "full": 83858,
+    "higher": 753,
+    "lower": 282,
+    "thin_nodes": 39461,
+    "thick_nodes": 45718,
+    "median_m": 0.1645573071078733,
+    "area_km2": 30.673376078897903,
+    "cover_m3": 26181140.220014654,
+    "thin_km2": 13.40597294891851,
+    "thick_km2": 15.562202451129247,
+    "empty_km2": 6.092268792976423
+   },
+   "mountains": {
+    "nodes": 36800,
+    "directed_degree_mean": 5.999836956521739,
+    "edges": 107117,
+    "sharp": 29046,
+    "jump": 33266,
+    "full": 33501,
+    "higher": 157,
+    "lower": 186,
+    "thin_nodes": 20903,
+    "thick_nodes": 12889,
+    "median_m": 0.001559386420386999,
+    "area_km2": 12.545029374170799,
+    "cover_m3": 3650969.145321136,
+    "thin_km2": 7.136973908002275,
+    "thick_km2": 4.3468088507181,
+    "empty_km2": 4.135727213477067
+   },
+   "high": {
+    "nodes": 9292,
+    "directed_degree_mean": 6.0,
+    "edges": 27098,
+    "sharp": 7523,
+    "jump": 9268,
+    "full": 8528,
+    "higher": 61,
+    "lower": 72,
+    "thin_nodes": 5466,
+    "thick_nodes": 2948,
+    "median_m": 0.0008196893670760763,
+    "area_km2": 3.165376255885661,
+    "cover_m3": 629075.1779307262,
+    "thin_km2": 1.8589300911382465,
+    "thick_km2": 0.9963936467953604,
+    "empty_km2": 1.0390730091925497
+   }
+  },
+  "gross_m3": 44372835.285015285,
+  "max_change_m": 67.78221407263143
+ },
+ "arms": {
+  "dynamic1": {
+   "calls": [
+    {
+     "steps": 11,
+     "backtracks": 0,
+     "active": 428788,
+     "edges": 1135814,
+     "seconds": 143.72590930200386,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 1.8917489796876907e-10,
+     "absolute_volume_m3": 41146518.57810842,
+     "residual_m": 3.792038829370032e-12,
+     "min_s_m": 0.0,
+     "dissip_m4": 386748037.2039332,
+     "energy_err_m4": 5.960464477539063e-08,
+     "max_change_m": 65.33204525260973,
+     "exchange_m3": 186484156.66149595,
+     "iterations": 576
+    }
+   ],
+   "groups": {
+    "barer": {
+     "n": 715,
+     "thin": 130,
+     "mean_m": 0.13041332029610428,
+     "median_m": 0.09889074933411356
+    },
+    "vegetated": {
+     "n": 184,
+     "thin": 3,
+     "mean_m": 1.0247159965694748,
+     "median_m": 0.7275790736621899
+    },
+    "barer_ring": {
+     "n": 3924,
+     "thin": 11,
+     "mean_m": 1.25544718515043,
+     "median_m": 0.7931499179391821
+    },
+    "vegetated_ring": {
+     "n": 987,
+     "thin": 603,
+     "mean_m": 0.08706175075401676,
+     "median_m": 0.017336645580276883
+    },
+    "barer_end": {
+     "n": 82968,
+     "thin": 36087,
+     "mean_m": 0.1128982279035792,
+     "median_m": 0.03878798309951504
+    },
+    "vegetated_end": {
+     "n": 82968,
+     "thin": 1464,
+     "mean_m": 1.1459234712001294,
+     "median_m": 0.79908072050347
+    }
+   },
+   "bands": {
+    "under200": {
+     "nodes": 180644,
+     "directed_degree_mean": 5.999894820752419,
+     "edges": 533454,
+     "sharp": 7774,
+     "jump": 14722,
+     "full": 171876,
+     "higher": 321,
+     "lower": 7,
+     "thin_nodes": 3803,
+     "thick_nodes": 168559,
+     "median_m": 1.2167142031399485,
+     "area_km2": 61.56603105805791,
+     "cover_m3": 146769613.9464836,
+     "thin_km2": 1.2622646452061432,
+     "thick_km2": 57.46295937472227,
+     "empty_km2": 0.5166259447839097
+    },
+    "hills": {
+     "nodes": 90007,
+     "directed_degree_mean": 5.999511149132846,
+     "edges": 263948,
+     "sharp": 39115,
+     "jump": 59321,
+     "full": 83858,
+     "higher": 554,
+     "lower": 224,
+     "thin_nodes": 28191,
+     "thick_nodes": 49200,
+     "median_m": 0.2147659253125286,
+     "area_km2": 30.673376078897903,
+     "cover_m3": 26188997.029191293,
+     "thin_km2": 9.511669434110793,
+     "thick_km2": 16.770910046819814,
+     "empty_km2": 5.828660350767665
+    },
+    "mountains": {
+     "nodes": 36800,
+     "directed_degree_mean": 5.999836956521739,
+     "edges": 107117,
+     "sharp": 17164,
+     "jump": 25535,
+     "full": 33501,
+     "higher": 161,
+     "lower": 206,
+     "thin_nodes": 17705,
+     "thick_nodes": 13403,
+     "median_m": 0.03794908516005077,
+     "area_km2": 12.545029374170799,
+     "cover_m3": 3667726.348360682,
+     "thin_km2": 6.008943279231017,
+     "thick_km2": 4.5266421996345505,
+     "empty_km2": 3.9704539494477435
+    },
+    "high": {
+     "nodes": 9292,
+     "directed_degree_mean": 6.0,
+     "edges": 27098,
+     "sharp": 4836,
+     "jump": 7608,
+     "full": 8528,
+     "higher": 52,
+     "lower": 72,
+     "thin_nodes": 4767,
+     "thick_nodes": 3053,
+     "median_m": 0.025940708789425667,
+     "area_km2": 3.165376255885661,
+     "cover_m3": 632064.9745253087,
+     "thin_km2": 1.6164560454436905,
+     "thick_km2": 1.0342222829539625,
+     "empty_km2": 1.017140165505456
+    }
+   },
+   "gross_m3": 41146518.57810841,
+   "max_change_m": 65.33204525260973,
+   "delta_stock_m3": -3.7834979593753815e-10,
+   "peak_vs_stock_m": 10.425206019885563,
+   "peak_rock_err_m": 2.2737367544323206e-13,
+   "peak_vs_single_m": 0.0,
+   "moved_vs_single_m3": 0.0
+  },
+  "dynamic2": {
+   "calls": [
+    {
+     "steps": 10,
+     "backtracks": 0,
+     "active": 414069,
+     "edges": 1092239,
+     "seconds": 98.01712009900075,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 2.1827872842550278e-11,
+     "absolute_volume_m3": 33633143.799633324,
+     "residual_m": 2.1782917987527512e-12,
+     "min_s_m": 0.0,
+     "dissip_m4": 302306457.51950043,
+     "energy_err_m4": 5.960464477539063e-08,
+     "max_change_m": 64.22843535928568,
+     "exchange_m3": 106542141.78940293,
+     "iterations": 397
+    },
+    {
+     "steps": 8,
+     "backtracks": 0,
+     "active": 416837,
+     "edges": 1098898,
+     "seconds": 59.523189628002,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 1.382431946694851e-10,
+     "absolute_volume_m3": 11505525.103086993,
+     "residual_m": 7.267386478039014e-13,
+     "min_s_m": 0.0,
+     "dissip_m4": 102599365.19859919,
+     "energy_err_m4": 2.2351741790771484e-07,
+     "max_change_m": 3.6437943139933964,
+     "exchange_m3": 85594729.28884485,
+     "iterations": 323
+    }
+   ],
+   "groups": {
+    "barer": {
+     "n": 715,
+     "thin": 342,
+     "mean_m": 0.0625626925613526,
+     "median_m": 0.032916058855999505
+    },
+    "vegetated": {
+     "n": 184,
+     "thin": 4,
+     "mean_m": 1.054886759821073,
+     "median_m": 0.7641854290567377
+    },
+    "barer_ring": {
+     "n": 3924,
+     "thin": 26,
+     "mean_m": 1.280490023137905,
+     "median_m": 0.803373280798558
+    },
+    "vegetated_ring": {
+     "n": 987,
+     "thin": 763,
+     "mean_m": 0.07309403322749326,
+     "median_m": 0.00554379635817476
+    },
+    "barer_end": {
+     "n": 82968,
+     "thin": 57785,
+     "mean_m": 0.07740308586999671,
+     "median_m": 0.010212202800184996
+    },
+    "vegetated_end": {
+     "n": 82968,
+     "thin": 2427,
+     "mean_m": 1.1723417623011796,
+     "median_m": 0.8214942020103583
+    }
+   },
+   "bands": {
+    "under200": {
+     "nodes": 180644,
+     "directed_degree_mean": 5.999894820752419,
+     "edges": 533454,
+     "sharp": 15584,
+     "jump": 23807,
+     "full": 171876,
+     "higher": 689,
+     "lower": 10,
+     "thin_nodes": 5800,
+     "thick_nodes": 166509,
+     "median_m": 1.2155388454069338,
+     "area_km2": 61.56603105805791,
+     "cover_m3": 146763994.03595388,
+     "thin_km2": 1.9005524077058327,
+     "thick_km2": 56.78896988539472,
+     "empty_km2": 0.48599850939512046
+    },
+    "hills": {
+     "nodes": 90007,
+     "directed_degree_mean": 5.999511149132846,
+     "edges": 263948,
+     "sharp": 61399,
+     "jump": 75489,
+     "full": 83858,
+     "higher": 762,
+     "lower": 301,
+     "thin_nodes": 33932,
+     "thick_nodes": 47292,
+     "median_m": 0.19104957642901743,
+     "area_km2": 30.673376078897903,
+     "cover_m3": 26185652.939799093,
+     "thin_km2": 11.473868708252985,
+     "thick_km2": 16.08787965073848,
+     "empty_km2": 5.140167344576386
+    },
+    "mountains": {
+     "nodes": 36800,
+     "directed_degree_mean": 5.999836956521739,
+     "edges": 107117,
+     "sharp": 23783,
+     "jump": 29557,
+     "full": 33501,
+     "higher": 187,
+     "lower": 228,
+     "thin_nodes": 19607,
+     "thick_nodes": 13067,
+     "median_m": 0.01814028868626809,
+     "area_km2": 12.545029374170799,
+     "cover_m3": 3661035.723205232,
+     "thin_km2": 6.675011254366956,
+     "thick_km2": 4.404340514048814,
+     "empty_km2": 3.5066405848587214
+    },
+    "high": {
+     "nodes": 9292,
+     "directed_degree_mean": 6.0,
+     "edges": 27098,
+     "sharp": 6659,
+     "jump": 8742,
+     "full": 8528,
+     "higher": 71,
+     "lower": 83,
+     "thin_nodes": 5222,
+     "thick_nodes": 3000,
+     "median_m": 0.014796970490758348,
+     "area_km2": 3.165376255885661,
+     "cover_m3": 631068.9984887836,
+     "thin_km2": 1.775956472144579,
+     "thick_km2": 1.0137502047431863,
+     "empty_km2": 0.9220233662192816
+    }
+   },
+   "gross_m3": 44140051.50982776,
+   "max_change_m": 66.10884391565656,
+   "delta_stock_m3": 2.6193447411060333e-10,
+   "peak_vs_stock_m": 11.45516715794515,
+   "peak_rock_err_m": 2.2737367544323206e-13,
+   "peak_vs_single_m": 2.9556769261430573,
+   "moved_vs_single_m3": 1791208.7977118439
+  },
+  "dynamic4": {
+   "calls": [
+    {
+     "steps": 10,
+     "backtracks": 0,
+     "active": 396661,
+     "edges": 1046437,
+     "seconds": 68.09660847899795,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 2.1827872842550278e-11,
+     "absolute_volume_m3": 26422676.455308832,
+     "residual_m": 8.663459497811683e-13,
+     "min_s_m": 0.0,
+     "dissip_m4": 232871143.9676796,
+     "energy_err_m4": 1.7881393432617188e-07,
+     "max_change_m": 62.7830638478972,
+     "exchange_m3": 61357573.15348923,
+     "iterations": 285
+    },
+    {
+     "steps": 9,
+     "backtracks": 0,
+     "active": 399804,
+     "edges": 1055059,
+     "seconds": 72.68771711100271,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 1.4551915228366852e-11,
+     "absolute_volume_m3": 10366952.470486648,
+     "residual_m": 5.311666709648915e-13,
+     "min_s_m": 0.0,
+     "dissip_m4": 85872099.44037017,
+     "energy_err_m4": 1.4901161193847656e-08,
+     "max_change_m": 5.046438302212069,
+     "exchange_m3": 48462020.71992324,
+     "iterations": 261
+    },
+    {
+     "steps": 6,
+     "backtracks": 0,
+     "active": 398908,
+     "edges": 1050202,
+     "seconds": 57.06128253899806,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 1.709850039333105e-10,
+     "absolute_volume_m3": 6191312.41852177,
+     "residual_m": 7.202394790778937e-11,
+     "min_s_m": 0.0,
+     "dissip_m4": 53121473.788614884,
+     "energy_err_m4": 8.940696716308594e-08,
+     "max_change_m": 1.9847583889706968,
+     "exchange_m3": 43880198.59193969,
+     "iterations": 179
+    },
+    {
+     "steps": 7,
+     "backtracks": 0,
+     "active": 395198,
+     "edges": 1037614,
+     "seconds": 45.05001435700251,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 2.1827872842550278e-11,
+     "absolute_volume_m3": 4425690.067457974,
+     "residual_m": 3.0560383643845517e-13,
+     "min_s_m": 0.0,
+     "dissip_m4": 39892158.10507919,
+     "energy_err_m4": 2.9802322387695312e-08,
+     "max_change_m": 1.7324465014642811,
+     "exchange_m3": 41260281.76117762,
+     "iterations": 176
+    }
+   ],
+   "groups": {
+    "barer": {
+     "n": 715,
+     "thin": 445,
+     "mean_m": 0.05090891788751185,
+     "median_m": 0.013071134350120975
+    },
+    "vegetated": {
+     "n": 184,
+     "thin": 4,
+     "mean_m": 1.0729959991910465,
+     "median_m": 0.7835462596271996
+    },
+    "barer_ring": {
+     "n": 3924,
+     "thin": 34,
+     "mean_m": 1.2881721648925637,
+     "median_m": 0.8012937241256014
+    },
+    "vegetated_ring": {
+     "n": 987,
+     "thin": 835,
+     "mean_m": 0.06727530939051612,
+     "median_m": 0.0013872742336138103
+    },
+    "barer_end": {
+     "n": 82968,
+     "thin": 67065,
+     "mean_m": 0.06649819437254408,
+     "median_m": 0.0020617862052275298
+    },
+    "vegetated_end": {
+     "n": 82968,
+     "thin": 2739,
+     "mean_m": 1.182851739124877,
+     "median_m": 0.8314527899426625
+    }
+   },
+   "bands": {
+    "under200": {
+     "nodes": 180644,
+     "directed_degree_mean": 5.999894820752419,
+     "edges": 533454,
+     "sharp": 21460,
+     "jump": 29115,
+     "full": 171876,
+     "higher": 975,
+     "lower": 12,
+     "thin_nodes": 7229,
+     "thick_nodes": 165544,
+     "median_m": 1.214740173591089,
+     "area_km2": 61.56603105805791,
+     "cover_m3": 146759779.960658,
+     "thin_km2": 2.36803487265894,
+     "thick_km2": 56.474431688321744,
+     "empty_km2": 0.4723015793962538
+    },
+    "hills": {
+     "nodes": 90007,
+     "directed_degree_mean": 5.999511149132846,
+     "edges": 263948,
+     "sharp": 70364,
+     "jump": 80394,
+     "full": 83858,
+     "higher": 801,
+     "lower": 301,
+     "thin_nodes": 36388,
+     "thick_nodes": 46719,
+     "median_m": 0.18130027578697785,
+     "area_km2": 30.673376078897903,
+     "cover_m3": 26184893.699985337,
+     "thin_km2": 12.33346561497961,
+     "thick_km2": 15.891090549565423,
+     "empty_km2": 4.624724038322953
+    },
+    "mountains": {
+     "nodes": 36800,
+     "directed_degree_mean": 5.999836956521739,
+     "edges": 107117,
+     "sharp": 25850,
+     "jump": 30243,
+     "full": 33501,
+     "higher": 183,
+     "lower": 231,
+     "thin_nodes": 20377,
+     "thick_nodes": 12969,
+     "median_m": 0.010900348897127828,
+     "area_km2": 12.545029374170799,
+     "cover_m3": 3657298.413568265,
+     "thin_km2": 6.945762732611299,
+     "thick_km2": 4.370649199265759,
+     "empty_km2": 3.1614073168236865
+    },
+    "high": {
+     "nodes": 9292,
+     "directed_degree_mean": 6.0,
+     "edges": 27098,
+     "sharp": 7271,
+     "jump": 8992,
+     "full": 8528,
+     "higher": 74,
+     "lower": 86,
+     "thin_nodes": 5376,
+     "thick_nodes": 2993,
+     "median_m": 0.009021909112600052,
+     "area_km2": 3.165376255885661,
+     "cover_m3": 630752.7140714362,
+     "thin_km2": 1.8284198359172457,
+     "thick_km2": 1.0123140516232538,
+     "empty_km2": 0.918017576706405
+    }
+   },
+   "gross_m3": 45451379.585019544,
+   "max_change_m": 66.30009913532443,
+   "delta_stock_m3": 1.0186340659856796e-10,
+   "peak_vs_stock_m": 12.30210667002788,
+   "peak_rock_err_m": 4.547473508864641e-13,
+   "peak_vs_single_m": 3.300539848032532,
+   "moved_vs_single_m3": 2812146.1434263885
+  },
+  "fixed2": {
+   "calls": [
+    {
+     "steps": 10,
+     "backtracks": 0,
+     "active": 428788,
+     "edges": 1135814,
+     "seconds": 108.93425286000274,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 1.4551915228366852e-11,
+     "absolute_volume_m3": 33640234.29490231,
+     "residual_m": 2.1679462947329054e-12,
+     "min_s_m": 0.0,
+     "dissip_m4": 302808533.42420816,
+     "energy_err_m4": 2.384185791015625e-07,
+     "max_change_m": 64.22843535928568,
+     "exchange_m3": 106798955.71887769,
+     "iterations": 395
+    },
+    {
+     "steps": 8,
+     "backtracks": 0,
+     "active": 428788,
+     "edges": 1135814,
+     "seconds": 76.88669361099892,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 2.764863893389702e-10,
+     "absolute_volume_m3": 11414370.852472372,
+     "residual_m": 7.614664312607584e-13,
+     "min_s_m": 0.0,
+     "dissip_m4": 98464921.68489467,
+     "energy_err_m4": 1.6391277313232422e-07,
+     "max_change_m": 3.6458457439470866,
+     "exchange_m3": 85711071.89920424,
+     "iterations": 318
+    }
+   ],
+   "groups": {
+    "barer": {
+     "n": 715,
+     "thin": 341,
+     "mean_m": 0.06257345912157587,
+     "median_m": 0.033288433420098684
+    },
+    "vegetated": {
+     "n": 184,
+     "thin": 4,
+     "mean_m": 1.0507299749873766,
+     "median_m": 0.75791121089807
+    },
+    "barer_ring": {
+     "n": 3924,
+     "thin": 16,
+     "mean_m": 1.2810612116049354,
+     "median_m": 0.8038702574554966
+    },
+    "vegetated_ring": {
+     "n": 987,
+     "thin": 771,
+     "mean_m": 0.07230016646187083,
+     "median_m": 0.004460062336074933
+    },
+    "barer_end": {
+     "n": 82968,
+     "thin": 58236,
+     "mean_m": 0.07660011115231055,
+     "median_m": 0.009567841336166486
+    },
+    "vegetated_end": {
+     "n": 82968,
+     "thin": 1729,
+     "mean_m": 1.1742854729232577,
+     "median_m": 0.8217362061106737
+    }
+   },
+   "bands": {
+    "under200": {
+     "nodes": 180644,
+     "directed_degree_mean": 5.999894820752419,
+     "edges": 533454,
+     "sharp": 15589,
+     "jump": 23791,
+     "full": 171876,
+     "higher": 689,
+     "lower": 10,
+     "thin_nodes": 5818,
+     "thick_nodes": 166506,
+     "median_m": 1.21551582708036,
+     "area_km2": 61.56603105805791,
+     "cover_m3": 146763540.40530553,
+     "thin_km2": 1.90712008648108,
+     "thick_km2": 56.78827111207013,
+     "empty_km2": 0.5166259447839097
+    },
+    "hills": {
+     "nodes": 90007,
+     "directed_degree_mean": 5.999511149132846,
+     "edges": 263948,
+     "sharp": 61727,
+     "jump": 75723,
+     "full": 83858,
+     "higher": 765,
+     "lower": 287,
+     "thin_nodes": 34125,
+     "thick_nodes": 47336,
+     "median_m": 0.19192973699490362,
+     "area_km2": 30.673376078897903,
+     "cover_m3": 26183484.483292498,
+     "thin_km2": 11.531897604252029,
+     "thick_km2": 16.109105444851487,
+     "empty_km2": 5.827503645972722
+    },
+    "mountains": {
+     "nodes": 36800,
+     "directed_degree_mean": 5.999836956521739,
+     "edges": 107117,
+     "sharp": 23965,
+     "jump": 29744,
+     "full": 33501,
+     "higher": 192,
+     "lower": 235,
+     "thin_nodes": 19680,
+     "thick_nodes": 13112,
+     "median_m": 0.017067738069071477,
+     "area_km2": 12.545029374170799,
+     "cover_m3": 3664087.637667962,
+     "thin_km2": 6.696812224072581,
+     "thick_km2": 4.42219046569061,
+     "empty_km2": 3.9704539494477435
+    },
+    "high": {
+     "nodes": 9292,
+     "directed_degree_mean": 6.0,
+     "edges": 27098,
+     "sharp": 6702,
+     "jump": 8753,
+     "full": 8528,
+     "higher": 73,
+     "lower": 82,
+     "thin_nodes": 5256,
+     "thick_nodes": 3013,
+     "median_m": 0.013880117220716831,
+     "area_km2": 3.165376255885661,
+     "cover_m3": 631483.5504582913,
+     "thin_km2": 1.7845128610254144,
+     "thick_km2": 1.019771324639,
+     "empty_km2": 1.0167789432987273
+    }
+   },
+   "gross_m3": 44155132.60754164,
+   "max_change_m": 66.10884391565656,
+   "delta_stock_m3": 3.4924596548080444e-10,
+   "peak_vs_stock_m": 11.456436815925953,
+   "peak_rock_err_m": 2.2737367544323206e-13,
+   "peak_vs_single_m": 1.651805343925501,
+   "moved_vs_single_m3": 1629533.2452213792
+  },
+  "fixed4": {
+   "calls": [
+    {
+     "steps": 10,
+     "backtracks": 0,
+     "active": 428788,
+     "edges": 1135814,
+     "seconds": 67.15598359599971,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 3.474269760772586e-10,
+     "absolute_volume_m3": 26518295.80667662,
+     "residual_m": 5.503427140003324e-13,
+     "min_s_m": 0.0,
+     "dissip_m4": 234263415.22746497,
+     "energy_err_m4": 1.7881393432617188e-07,
+     "max_change_m": 62.7830638478972,
+     "exchange_m3": 61732257.01149875,
+     "iterations": 286
+    },
+    {
+     "steps": 8,
+     "backtracks": 0,
+     "active": 428788,
+     "edges": 1135814,
+     "seconds": 44.478915149004024,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 5.4569682106375694e-11,
+     "absolute_volume_m3": 10351017.760510301,
+     "residual_m": 3.3233766720490204e-13,
+     "min_s_m": 0.0,
+     "dissip_m4": 83079575.43486282,
+     "energy_err_m4": 4.470348358154297e-08,
+     "max_change_m": 5.046438302212069,
+     "exchange_m3": 48705064.35146968,
+     "iterations": 235
+    },
+    {
+     "steps": 6,
+     "backtracks": 0,
+     "active": 428788,
+     "edges": 1135814,
+     "seconds": 45.145593943001586,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 1.3460521586239338e-10,
+     "absolute_volume_m3": 6189385.765670773,
+     "residual_m": 7.32043031110753e-11,
+     "min_s_m": 0.0,
+     "dissip_m4": 50812586.441383794,
+     "energy_err_m4": 2.2351741790771484e-08,
+     "max_change_m": 1.986170597944982,
+     "exchange_m3": 44136452.65269932,
+     "iterations": 181
+    },
+    {
+     "steps": 7,
+     "backtracks": 0,
+     "active": 428788,
+     "edges": 1135814,
+     "seconds": 47.91307767100079,
+     "rock_err_m": 2.2737367544323206e-13,
+     "balance_m3": 3.2741809263825417e-11,
+     "absolute_volume_m3": 4433902.78857197,
+     "residual_m": 4.4806129661200584e-13,
+     "min_s_m": 0.0,
+     "dissip_m4": 38522957.45589587,
+     "energy_err_m4": 7.450580596923828e-09,
+     "max_change_m": 1.7335034954985975,
+     "exchange_m3": 41539490.23348914,
+     "iterations": 199
+    }
+   ],
+   "groups": {
+    "barer": {
+     "n": 715,
+     "thin": 460,
+     "mean_m": 0.037759509434144585,
+     "median_m": 0.012846221542332517
+    },
+    "vegetated": {
+     "n": 184,
+     "thin": 4,
+     "mean_m": 1.0628673171279548,
+     "median_m": 0.7686242460330772
+    },
+    "barer_ring": {
+     "n": 3924,
+     "thin": 21,
+     "mean_m": 1.2918046974299378,
+     "median_m": 0.803445920682605
+    },
+    "vegetated_ring": {
+     "n": 987,
+     "thin": 839,
+     "mean_m": 0.06636995748503113,
+     "median_m": 0.0009266536873240765
+    },
+    "barer_end": {
+     "n": 82968,
+     "thin": 67739,
+     "mean_m": 0.06373166168499766,
+     "median_m": 0.0017543197410246562
+    },
+    "vegetated_end": {
+     "n": 82968,
+     "thin": 1888,
+     "mean_m": 1.1850263737186848,
+     "median_m": 0.8298446982924038
+    }
+   },
+   "bands": {
+    "under200": {
+     "nodes": 180644,
+     "directed_degree_mean": 5.999894820752419,
+     "edges": 533454,
+     "sharp": 21572,
+     "jump": 29296,
+     "full": 171876,
+     "higher": 975,
+     "lower": 13,
+     "thin_nodes": 7288,
+     "thick_nodes": 165522,
+     "median_m": 1.2149643878283773,
+     "area_km2": 61.56603105805791,
+     "cover_m3": 146758179.39693072,
+     "thin_km2": 2.389808350681711,
+     "thick_km2": 56.46520879731865,
+     "empty_km2": 0.5166259447839097
+    },
+    "hills": {
+     "nodes": 90007,
+     "directed_degree_mean": 5.999511149132846,
+     "edges": 263948,
+     "sharp": 71190,
+     "jump": 81290,
+     "full": 83858,
+     "higher": 812,
+     "lower": 324,
+     "thin_nodes": 36548,
+     "thick_nodes": 46731,
+     "median_m": 0.1824165784253012,
+     "area_km2": 30.673376078897903,
+     "cover_m3": 26181466.35690935,
+     "thin_km2": 12.3884024064093,
+     "thick_km2": 15.89601426401151,
+     "empty_km2": 5.82597370706756
+    },
+    "mountains": {
+     "nodes": 36800,
+     "directed_degree_mean": 5.999836956521739,
+     "edges": 107117,
+     "sharp": 26426,
+     "jump": 30949,
+     "full": 33501,
+     "higher": 194,
+     "lower": 252,
+     "thin_nodes": 20397,
+     "thick_nodes": 13040,
+     "median_m": 0.009609562974476252,
+     "area_km2": 12.545029374170799,
+     "cover_m3": 3663032.1274251314,
+     "thin_km2": 6.953753033788524,
+     "thick_km2": 4.39482027591914,
+     "empty_km2": 3.9696161825455167
+    },
+    "high": {
+     "nodes": 9292,
+     "directed_degree_mean": 6.0,
+     "edges": 27098,
+     "sharp": 7384,
+     "jump": 9041,
+     "full": 8528,
+     "higher": 75,
+     "lower": 85,
+     "thin_nodes": 5423,
+     "thick_nodes": 3013,
+     "median_m": 0.00747033256877826,
+     "area_km2": 3.165376255885661,
+     "cover_m3": 631245.7897019804,
+     "thin_km2": 1.8437411264991415,
+     "thick_km2": 1.0195433898828132,
+     "empty_km2": 1.0167789432987273
+    }
+   },
+   "gross_m3": 45706734.8229531,
+   "max_change_m": 66.30009913532442,
+   "delta_stock_m3": 6.693881005048752e-10,
+   "peak_vs_stock_m": 12.304563798248346,
+   "peak_rock_err_m": 4.547473508864641e-13,
+   "peak_vs_single_m": 2.5528726915192514,
+   "moved_vs_single_m3": 2497270.235347212
+  }
+ },
+ "seconds": 964.1510387329981
+}
