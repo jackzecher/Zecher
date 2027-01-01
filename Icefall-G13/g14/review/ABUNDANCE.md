@@ -112,7 +112,7 @@ On 281115, F2's steep stream share overlaps stock, so that one shift is not esta
 |---|---|---:|---:|---:|
 | Over 50°, % of land | 321492 | 5.8 (5.5–5.9) | 7.0 (6.7–7.3) | 6.2 (6.1–6.5) |
 | | 281115 | 3.9 (3.9–4.2) | 5.2 (5.0–5.5) | 4.5 (4.3–4.7) |
-| Gentle lowland, km² | 321492 | 18.6 (18.3–18.8) | 18.8 (17.8–19.6) | 19.4 (19.1–19.7) |
+| Low gentle nodes, my rule, km² | 321492 | 18.6 (18.3–18.8) | 18.8 (17.8–19.6) | 19.4 (19.1–19.7) |
 | | 281115 | 22.5 (22.3–22.5) | 22.5 (21.0–23.5) | 22.7 (22.6–23.6) |
 | Lake volume, million m³ | 321492 | 0.13 (0.10–0.18) | 1.35 (0.96–1.57) | 0.63 (0.31–1.44) |
 | | 281115 | 0.5 (0.3–1.2) | **70 (14–323)** | 0.6 (0.4–0.6) |
@@ -126,12 +126,25 @@ On 281115, F2's steep stream share overlaps stock, so that one shift is not esta
 | | 281115 | 622 (611–709) | 637 (629–643) | 614 (608–616) |
 
 - **Solid on both seeds, for F1 and for F2:** mean and median height, land above 600 m, median slope, land over 35°, 50° and 60°, nearly bare land, steep links of 10 m or more, and flow to the sea. That is 10 of 43 measures. None moves one way on one seed and the other way on the other.
-- **F2 alone adds gentle lowland on both seeds,** by 0.8 and 0.2 km². The second separates only just.
+- **Lowland shrinks by the original rule.** See the correction below.
 - **Nulls:** T/L in all three bands, the valley rise by 240 m for F2, outlet counts, the share of the largest outlets, and steep slopes below 100 m. On 281115 the valley rise does not move for F1 either, so its shift on 321492 did not repeat.
 - **Still short of Fiordland.** GPT measured 25.8 to 27.6% steep streams there in three windows by the same rule. T/L at 20 to 35° is 0.96 there and 1.4 to 1.5 in every group here. The valley rise is 17 to 27% there. F1 on 321492 comes closest, at 27 to 37%, but not on 281115.
 
 ![Stock, F1 and F2 on 321492](evidence/abundance/maps-321492.jpg)
 ![Stock, F1 and F2 on 281115](evidence/abundance/maps-281115.jpg)
+
+### Correction: gentle lowland by the original rule
+
+My first version said that F2 adds gentle lowland. That was my own rule: mesh nodes below 60 m with a slope under 5°. By that rule it still does, by 0.8 and 0.2 km². GPT pointed to the original one in `validation/measure.py`: dry ground below 200 m with a slope under 8°. By that rule lowland shrinks ([`lowland.py`](lowland.py), measured after all islands were grown).
+
+| Median (range) | | Stock | F1 | F2 |
+|---|---|---:|---:|---:|
+| Share of dry land, 60 m cells, % | 321492 | 31.9 (31.5–32.5) | **29.9 (29.4–30.1)** | **30.8 (30.6–31.3)** |
+| | 281115 | 36.5 (36.3–36.9) | **34.5 (34.2–35.2)** | **35.4 (34.6–36.0)** |
+| Area, 20 m cells, km² | 321492 | 32.2 (32.0–33.1) | **30.5 (29.8–31.0)** | 31.7 (31.4–32.1) |
+| | 281115 | 54.6 (54.3–55.4) | **51.0 (50.3–52.4)** | **53.1 (51.6–54.2)** |
+
+Bold separates from stock. GPT's own islands on another machine show the same: 32.2 to 29.6 km² with F1 on 321492. **This is a cost.** The project asks to keep mature lowlands. F1 loses 5 to 7% of them, F2 1 to 3%.
 
 ### A warning for F1 on 281115
 
