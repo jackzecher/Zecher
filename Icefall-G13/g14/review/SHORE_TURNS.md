@@ -264,6 +264,28 @@ Registered 18:33 UTC, before these runs. The results of stage 1 above were known
 
 **First version of the patch failed, 19:14 UTC.** On 281115 nothing got stuck in stages 1 to 3, but 0.044 km³ did in stages 4 to 6, up to 357 m thick and 188 m at the end of a step. In steps of 3,125 years or less the patch let the waves attack with the map of the sea from the routing. Points that had risen out of the sea since then still counted as sea and could receive debris. This cause is read from the code. The tracer does not separate river load from wave debris in a full build, so the corrected run is the test of it. Fixed by drawing the sea anew before every attack, in short steps too. The run on 321492 was stopped in stage 1. Both seeds start again. **Guess 36 was wrong for this version** and is judged again on the corrected one.
 
+**Corrected version.** No load got stuck in any of the six stages, on either seed. Stage 1 of the full build equals the experiment with `steps.py` bit for bit. The whole history took 885 and 766 s, with four to five programs on four cores. Today, with full steps:
+
+| Seed | Engine | Mean height, m | Land, km² | Gentle lowland, km² |
+|---|---|---:|---:|---:|
+| 281115 | Three repairs | 202.4 | 167.6 | 56.3 |
+| 281115 | Three repairs, turns, `river` | 205.4 | 167.5 | 54.6 |
+| 321492 | Three repairs | 221.6 | 114.5 | 26.3 |
+| 321492 | Three repairs, turns, `river` | 220.2 | 116.5 | 26.0 |
+
+**Guess 28 wrong,** the land is 3.0 m higher and 1.4 m lower instead of at least 5 m higher. **Guess 29 right,** gentle lowland changes by 1.7 and 0.3 km². **Guess 36 right** for the corrected version.
+
+## GPT's sand bar rule on this engine
+
+GPT asked for an independent test of its note T6. In the attack of the model a layer of debris gives the full pause however thin it is. The rule changes that for one kind of point: loose ground at or above the sea whose rock lies below the sea. Such a bar is cleared by volume, with a band of H = 1.1 m, and a part of it goes if the time runs out. `bar_rule.py` compiles GPT's `bar.hpp` of commit 383f356 next to my unchanged `shore.hpp`. H = 0 is the control.
+
+Registered 19:36 UTC, before any run with the rule. GPT's results with H = 1.1 were not known.
+
+38. H = 0 repeats the whole of stage 1 on 281115 bit for bit, with `shore=8:own:river`.
+39. With H = 1.1, a single step with 8 turns takes less than 1.5 times the wave rock of 256 turns, on at least three of the four dates, on both seeds. Without the rule it is more than twice as much on all of them.
+40. At 256 turns waves take more rock with the rule than without, on all four dates and both seeds, because thin layers protect less.
+41. Over the whole of stage 1 with the rule, 16 turns change wave rock by less than 4 km³ against 8 turns, on both seeds. Without it the change is 7.7 and 9.9 km³.
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
