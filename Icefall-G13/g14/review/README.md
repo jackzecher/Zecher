@@ -49,9 +49,24 @@ Coordinates are viewer metres, `i` is the segment and `t` the fraction along it.
 
 25 per seed are in `evidence/probe-*.json` with every break position.
 
+## Can the wet sections carry their flow?
+
+`flow.py` compares each delivered section with its clear design section using G13's own friction rule. A ratio of 1 carries the assigned mean flow at the local design slope. Sections at solved controls act as the check on the method, and sit near or above 1 as they should. Each row uses 40,000 sections per seed.
+
+| Share of sections | 281115 solved | 281115 random | 321492 solved | 321492 random |
+|---|---:|---:|---:|---:|
+| Below 90% of assigned flow | 2.11% | 5.47% | 2.34% | 5.93% |
+| Below 50% | 0.03% | 0.77% | 0.05% | 0.88% |
+| Below 10% | 0.00% | 0.14% | 0.00% | 0.16% |
+| Dry | 0.00% | 0.05% | 0.00% | 0.07% |
+
+So undersized wet sections are more widespread than dry ones: sections under half capacity are over ten times as common as dry sections. At 30 L/s and above, 0.8% are under half capacity on both seeds, so this is not confined to the smallest streams.
+
+The sum counts all water between the nominal banks, connected or not, so it is a favourable estimate. It leaves out water beyond the banks and any extra head that would build up behind a constriction. A low ratio means the drawn stage is too low for the stones there. It does not mean water is lost from the flow budget. The 2% below 90% at solved controls is the error floor from comparing 129 samples with the solver's 11.
+
 ## What this does not show
 
-- A wet path is geometry only. None of these paths has been shown to carry its assigned flow.
+- A wet path is geometry only. The capacity test above is per section and has not been run along individual connected paths.
 - Breaks narrower than 5 cm along the channel can be missed. The transverse search stops at the nominal banks, as in G13.
 - Results use software WebGL (SwiftShader, Chromium 159). Other GPUs may differ near the 4 mm threshold.
 - Neither seed is held out, so this says nothing about population frequency.
@@ -73,6 +88,8 @@ export ICE_CHROMIUM=/path/to/chromium
 python Icefall-G13/g14/review/masks.py masks.json
 python Icefall-G13/g14/review/probe.py 281115 probe-281115.json
 python Icefall-G13/g14/review/probe.py 321492 probe-321492.json
+python Icefall-G13/g14/review/flow.py 281115 flow-281115.json
+python Icefall-G13/g14/review/flow.py 321492 flow-321492.json
 ```
 
-Masks take 3 s. The two probes took 58 s and 47 s running together on 4 CPU cores. The random positions come from NumPy seed 20270101 and channel length only. No depth reading influences them.
+Masks take 3 s. The two probes took 58 s and 47 s running together on 4 CPU cores. The flow test takes about 10 s per seed. The random positions come from NumPy seed 20270101 and channel length only. No depth reading influences them.
