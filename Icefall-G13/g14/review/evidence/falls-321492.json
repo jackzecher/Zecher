@@ -1,0 +1,223 @@
+{
+ "viewer": "Icefall-G13.html",
+ "analytic": {
+  "known_answers": {
+   "vertical_40m_ledge": {
+    "expected": 40.0,
+    "got": 40.0
+   },
+   "plane_slope_2": {
+    "expected": 5.0986,
+    "got": 5.0986
+   },
+   "flat": {
+    "expected": 0.0,
+    "got": 0.0
+   },
+   "shelf_10m_down_then_40": {
+    "expected": 10.0,
+    "got": 10.0
+   }
+  },
+  "true_vertical_cliff_as_represented": {
+   "20m": {
+    "cliff_40m_at_2m_s": 4.41,
+    "cliff_40m_at_3m_s": 9.62,
+    "cliff_100m_at_2m_s": 26.49,
+    "cliff_100m_at_3m_s": 58.06,
+    "cliff_52.5m_at_2.65m_s": 12.91,
+    "lowest_cliff_reading_as_30m_at_2.65m_s": 84
+   },
+   "10m": {
+    "cliff_40m_at_2m_s": 19.14,
+    "cliff_40m_at_3m_s": 34.89,
+    "cliff_100m_at_2m_s": 92.03,
+    "cliff_100m_at_3m_s": 113.42
+   }
+  }
+ },
+ "321492": {
+  "launches": 118789,
+  "launches_wet": 109973,
+  "channel_km": 113.3,
+  "speed_percentiles_50_99_100": [
+   0.59,
+   2.03,
+   4.87
+  ],
+  "height_speed_x1": {
+   "max": 10.01,
+   "over_5m": 24,
+   "over_10m": 1,
+   "over_30m": 0,
+   "airborne_at_15m": 0
+  },
+  "height_speed_x2": {
+   "max": 26.17,
+   "over_5m": 135,
+   "over_10m": 46,
+   "over_30m": 0,
+   "airborne_at_15m": 0
+  },
+  "height_speed_x3": {
+   "max": 26.12,
+   "over_5m": 458,
+   "over_10m": 121,
+   "over_30m": 0,
+   "airborne_at_15m": 20
+  },
+  "height_any_direction": {
+   "max": 10.01,
+   "over_5m": 27,
+   "over_10m": 1,
+   "over_30m": 0,
+   "airborne_at_15m": null
+  },
+  "height_any_direction_2m_s": {
+   "max": 5.69,
+   "over_5m": 8,
+   "over_10m": 0,
+   "over_30m": 0,
+   "airborne_at_15m": null
+  },
+  "height_any_direction_3m_s": {
+   "max": 12.8,
+   "over_5m": 120,
+   "over_10m": 11,
+   "over_30m": 0,
+   "airborne_at_15m": null
+  },
+  "height_any_direction_5m_s": {
+   "max": 27.55,
+   "over_5m": 1576,
+   "over_10m": 156,
+   "over_30m": 0,
+   "airborne_at_15m": null
+  },
+  "drop_within_5m_plan": {
+   "max": 13.2,
+   "over_5m": 1646,
+   "over_10m": 44,
+   "over_30m": 0,
+   "airborne_at_15m": null
+  },
+  "ranking": {
+   "windows": 28,
+   "ranked_best": 10.26,
+   "unranked_best_inside": 10.01,
+   "unranked_best_outside": 0.98,
+   "launches_outside_windows": 113265,
+   "outside_beating_ranked_best": 0
+  },
+  "best_sites": [
+   {
+    "x": 11926.33,
+    "y": 15222.09,
+    "i": 17697,
+    "t": 0.05556,
+    "height": 10.01,
+    "speed": 2.65,
+    "mean_flow": 0.0884,
+    "in_ranked_window": true
+   },
+   {
+    "x": 11783.93,
+    "y": 15192.77,
+    "i": 17713,
+    "t": 0.05556,
+    "height": 6.47,
+    "speed": 2.65,
+    "mean_flow": 0.0946,
+    "in_ranked_window": true
+   },
+   {
+    "x": 11842.54,
+    "y": 15180.44,
+    "i": 17707,
+    "t": 0.04167,
+    "height": 2.71,
+    "speed": 2.39,
+    "mean_flow": 0.0926,
+    "in_ranked_window": true
+   },
+   {
+    "x": 11974.44,
+    "y": 15182.1,
+    "i": 17320,
+    "t": 0.05556,
+    "height": 2.4,
+    "speed": 2.16,
+    "mean_flow": 0.0611,
+    "in_ranked_window": true
+   },
+   {
+    "x": 14019.36,
+    "y": 15330.27,
+    "i": 17392,
+    "t": 0.25,
+    "height": 1.58,
+    "speed": 2.2,
+    "mean_flow": 0.0692,
+    "in_ranked_window": true
+   },
+   {
+    "x": 13634.66,
+    "y": 12599.03,
+    "i": 11555,
+    "t": 0.20833,
+    "height": 1.37,
+    "speed": 2.45,
+    "mean_flow": 0.0603,
+    "in_ranked_window": true
+   },
+   {
+    "x": 13598.15,
+    "y": 11264.7,
+    "i": 8580,
+    "t": 0.38889,
+    "height": 1.3,
+    "speed": 2.1,
+    "mean_flow": 0.0554,
+    "in_ranked_window": true
+   },
+   {
+    "x": 12122.44,
+    "y": 15053.26,
+    "i": 17326,
+    "t": 0.86364,
+    "height": 1.29,
+    "speed": 1.72,
+    "mean_flow": 0.0414,
+    "in_ranked_window": true
+   },
+   {
+    "x": 12028.02,
+    "y": 14197.36,
+    "i": 15541,
+    "t": 0.22727,
+    "height": 1.13,
+    "speed": 1.86,
+    "mean_flow": 0.0303,
+    "in_ranked_window": true
+   },
+   {
+    "x": 13284.41,
+    "y": 15439.26,
+    "i": 17959,
+    "t": 0.6875,
+    "height": 1.09,
+    "speed": 1.94,
+    "mean_flow": 0.0424,
+    "in_ranked_window": true
+   }
+  ],
+  "ground_10m_neighbours": {
+   "pairs_on_land": 2173301,
+   "largest_drop_m": 124.15,
+   "steepest_deg": 85.4,
+   "drops_over_30m": 2266,
+   "drops_over_48m": 391
+  },
+  "runtime_s": 24.8
+ }
+}

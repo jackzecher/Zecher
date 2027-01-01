@@ -1,0 +1,88 @@
+{
+ "281115": {
+  "pairs": 781,
+  "separate_cliffs": 133,
+  "foot_below_10m": 1,
+  "foot_below_sea": 0,
+  "drop_percentiles_50_90_100": [
+   34.1,
+   43.2,
+   64.0
+  ],
+  "distance_to_any_channel": {
+   "within_10m": 28,
+   "within_20m": 99,
+   "median_m": 40.4,
+   "nearest_m": 1.9
+  },
+  "distance_to_over_30_Ls": {
+   "within_10m": 14,
+   "within_20m": 48,
+   "median_m": 59.0,
+   "nearest_m": 6.4
+  },
+  "streams_8_to_30_Ls": {
+   "launches": 172903,
+   "best_height": 4.87,
+   "at": {
+    "i": 23645,
+    "t": 0.11538,
+    "x": 12312.51,
+    "y": 14854.94,
+    "mean_flow": 0.0112,
+    "speed": 1.72
+   },
+   "over_10m": 0,
+   "best_height_at_3m_s": 16.09
+  },
+  "largest_single_segment_fall": {
+   "i": 23645,
+   "fall_m": 36.6,
+   "length_m": 12.87,
+   "mean_flow": 0.0112
+  },
+  "largest": [
+   {
+    "x": 9935.0,
+    "y": 14140.0,
+    "drop": 64.0,
+    "foot": 372.4,
+    "top": 436.4,
+    "to_channel_m": 20.8
+   },
+   {
+    "x": 9925.0,
+    "y": 14140.0,
+    "drop": 63.3,
+    "foot": 368.0,
+    "top": 431.4,
+    "to_channel_m": 24.7
+   },
+   {
+    "x": 8975.0,
+    "y": 13070.0,
+    "drop": 61.9,
+    "foot": 182.0,
+    "top": 243.9,
+    "to_channel_m": 50.1
+   },
+   {
+    "x": 9945.0,
+    "y": 14150.0,
+    "drop": 58.4,
+    "foot": 327.5,
+    "top": 385.9,
+    "to_channel_m": 9.8
+   },
+   {
+    "x": 9955.0,
+    "y": 14150.0,
+    "drop": 57.1,
+    "foot": 337.5,
+    "top": 394.5,
+    "to_channel_m": 10.4
+   }
+  ],
+  "runtime_s": 39.6
+ }
+}
