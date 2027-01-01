@@ -1,0 +1,2735 @@
+{
+ "seed": 321492,
+ "domain": {
+  "seed": 321492,
+  "first": 457263,
+  "sites": 754,
+  "incoming": 938,
+  "front": 71,
+  "ice": 26,
+  "sha": "a2c58b2dc65f1bb9b0e48d4eb160f6f8be3843c4d606a2e86cf4b283204b07d0",
+  "mesh": "b1a81014929fab4db8e02ab78a3bb055b0378e9fa87a6511c739f32e33a6c748",
+  "years": [
+   {
+    "year": 1,
+    "archive": "d3c85874f3f8ecc7a3ef72ab00b5ee76a90d86be5004111e1d10ef96d976d1fe",
+    "baseline": "80339401f55d861fd5922a13bf4ddc6998fb2f776cf8b82a78094132cb16d823"
+   },
+   {
+    "year": 2,
+    "archive": "624ef8d7a6295996e857cdb95b17a5dd14365437f7a1828899875871348eacfe",
+    "baseline": "554216313717fcdffa0791859e0752b30f0f90e4135eb17de540dd24b8a1a3f1"
+   },
+   {
+    "year": 3,
+    "archive": "539cec6276e8f3488905cba5542aa85fc80d8a85a4a401b46ca002036e090b16",
+    "baseline": "c0ed290ce0add1ced57b7448fe2782bfb5db63f077d9282584119517f53b8b60"
+   },
+   {
+    "year": 4,
+    "archive": "562e041cb5fa3879110e5651a7f273b7bc03ae4036a9ab18caf6479cbe45236f",
+    "baseline": "c3ed6387a2cf01b1576af19b7183f81b5ced296566dacca2da7664434d599320"
+   },
+   {
+    "year": 5,
+    "archive": "026b619cff637294e42e7cbb20ce70270c07493cd0e08b7108dae210a211b382",
+    "baseline": "999d03d0cfe538c5846a5cf18aec54ae176d58f92ebf664754948e3c859a632c"
+   }
+  ]
+ },
+ "days": 1825,
+ "results": {
+  "frozen-closing-stored": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.024004230440945712,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.1572617863997436e-10,
+    "visible_start_days": 931,
+    "days_from_hidden_donor": 1782,
+    "hidden_share": 0.9973750030176564,
+    "visible_donor_days": 0,
+    "largest_domain_start_m3s": [
+     0.008008719934743657,
+     0.008222278468130862,
+     0.012391337160439057,
+     0.10921309417536139,
+     0.5370738498278729
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 8.387041816604324e-08,
+    "ocean_net_difference_m3": 3.821241989498958e-09,
+    "qualifying_mouth_max_abs_difference_m3s": 1.347399558182116e-14,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 0,
+    "max_routes_changed": 0,
+    "max_ledger_m3": 2.6921043172478676e-09,
+    "days_adjusted": 0,
+    "paired_days_without_hidden_ice": 1547,
+    "legacy_start_days_postmelt": 767,
+    "moving_start_days_postmelt": 767,
+    "moved_at_8_station_days": 0,
+    "moved_at_30_station_days": 0,
+    "postmelt_max_change_m3s": 1.347399558182116e-14,
+    "peak_station_change_m3s": 1.347399558182116e-14,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 5.551115123125783e-17,
+    "absolute_start_change_m3": 6.083258896616428e-11,
+    "visible_start_days": 554,
+    "days_from_hidden_donor": 1072,
+    "hidden_share": 0.9974570324926364,
+    "visible_donor_days": 0,
+    "largest_domain_start_m3s": [
+     0.008023628068604063,
+     0.008204329874732323,
+     0.011961153730987814,
+     0.12210257927511924,
+     0.5370738498278729
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 5.362744559533894e-08,
+    "ocean_net_difference_m3": 2.838532964233309e-09,
+    "qualifying_mouth_max_abs_difference_m3s": 1.347399558182116e-14,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 0,
+    "max_routes_changed": 0,
+    "max_ledger_m3": 2.6921043172478676e-09,
+    "days_adjusted": 0,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 554,
+    "moved_at_8_station_days": 0,
+    "moved_at_30_station_days": 0,
+    "postmelt_max_change_m3s": 1.347399558182116e-14,
+    "peak_station_change_m3s": 1.347399558182116e-14,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 3.720773689153134e-11,
+    "visible_start_days": 189,
+    "days_from_hidden_donor": 354,
+    "hidden_share": 0.9973536295322476,
+    "visible_donor_days": 0,
+    "largest_domain_start_m3s": [
+     0.00801819110465635,
+     0.008229210050970603,
+     0.012813596164779794,
+     0.08134981464248245,
+     0.5019395984486776
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 1.6166723071364686e-08,
+    "ocean_net_difference_m3": 4.042703949380666e-10,
+    "qualifying_mouth_max_abs_difference_m3s": 8.084397349092695e-15,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 0,
+    "max_routes_changed": 0,
+    "max_ledger_m3": 1.2150849215686321e-09,
+    "days_adjusted": 0,
+    "paired_days_without_hidden_ice": 87,
+    "legacy_start_days_postmelt": 25,
+    "moving_start_days_postmelt": 25,
+    "moved_at_8_station_days": 0,
+    "moved_at_30_station_days": 0,
+    "postmelt_max_change_m3s": 5.389598232728463e-15,
+    "peak_station_change_m3s": 8.084397349092695e-15,
+    "terminal_count": 3
+   },
+   "affected_links": [],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "overburden-closing-stored": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.7202946926291327e-10,
+    "visible_start_days": 83,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.051726292004122286,
+    "visible_donor_days": 848,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008083459677265932,
+     0.010385138639556812,
+     0.01585301699389153,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 7871.434983882411,
+    "ocean_net_difference_m3": -2323.225448858395,
+    "qualifying_mouth_max_abs_difference_m3s": 0.0037378959439191323,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1824,
+    "paired_days_without_hidden_ice": 1547,
+    "legacy_start_days_postmelt": 767,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 3742,
+    "moved_at_30_station_days": 1373,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008057055937680722,
+     0.010064314826828265,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3639.2173294049703,
+    "ocean_net_difference_m3": 3.8704665000364002,
+    "qualifying_mouth_max_abs_difference_m3s": 0.00040401982641654927,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2504,
+    "moved_at_30_station_days": 917,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 5.4443949348836895e-11,
+    "visible_start_days": 81,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.2759971211309491,
+    "visible_donor_days": 108,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.00816337188444756,
+     0.011789555633125386,
+     0.053772234900850806,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3184.803824291831,
+    "ocean_net_difference_m3": -2324.0995339512456,
+    "qualifying_mouth_max_abs_difference_m3s": 0.0037378959439191323,
+    "peak_inventory_m3": 2349.51258261795,
+    "closing_inventory_m3": 2323.7924389300297,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 1.1714291758835316e-09,
+    "days_adjusted": 364,
+    "paired_days_without_hidden_ice": 87,
+    "legacy_start_days_postmelt": 25,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 405,
+    "moved_at_30_station_days": 204,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324915,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "overburden-opening-stored": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.7262898969621085e-10,
+    "visible_start_days": 84,
+    "days_from_hidden_donor": 157,
+    "hidden_share": 0.05205909846652405,
+    "visible_donor_days": 847,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008083459677265932,
+     0.010386002687834366,
+     0.015858997991447008,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 7887.177495537622,
+    "ocean_net_difference_m3": -2323.225448858255,
+    "qualifying_mouth_max_abs_difference_m3s": 0.0037378959439191323,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1823,
+    "paired_days_without_hidden_ice": 1546,
+    "legacy_start_days_postmelt": 766,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 3732,
+    "moved_at_30_station_days": 1369,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008057055937680722,
+     0.010064314826828265,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3639.2173294049703,
+    "ocean_net_difference_m3": 3.8704665000364002,
+    "qualifying_mouth_max_abs_difference_m3s": 0.00040401982641654927,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2504,
+    "moved_at_30_station_days": 917,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 5.504346978213448e-11,
+    "visible_start_days": 82,
+    "days_from_hidden_donor": 157,
+    "hidden_share": 0.2777728839385623,
+    "visible_donor_days": 107,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008156924656296949,
+     0.011801056967751817,
+     0.056004525583252036,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3200.546335947043,
+    "ocean_net_difference_m3": -2324.0995339511055,
+    "qualifying_mouth_max_abs_difference_m3s": 0.0037378959439191323,
+    "peak_inventory_m3": 2349.51258261795,
+    "closing_inventory_m3": 2323.7924389300297,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 1.1714291758835316e-09,
+    "days_adjusted": 363,
+    "paired_days_without_hidden_ice": 86,
+    "legacy_start_days_postmelt": 24,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 395,
+    "moved_at_30_station_days": 200,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324915,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "overburden-closing-bypass": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.7202946926291327e-10,
+    "visible_start_days": 83,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.051726292004122286,
+    "visible_donor_days": 848,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008083480297052071,
+     0.010386002687834366,
+     0.01585301699389153,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 1271.7541904289847,
+    "ocean_net_difference_m3": -0.009426419115243334,
+    "qualifying_mouth_max_abs_difference_m3s": 9.460466867932593e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 2.9103830456733704e-09,
+    "days_adjusted": 1824,
+    "paired_days_without_hidden_ice": 1547,
+    "legacy_start_days_postmelt": 767,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 3589,
+    "moved_at_30_station_days": 1303,
+    "postmelt_max_change_m3s": 0.32023020938194435,
+    "peak_station_change_m3s": 0.32023020938194435,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008058297351193181,
+     0.010075737761722624,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 855.5413771655053,
+    "ocean_net_difference_m3": 0.8948742956818023,
+    "qualifying_mouth_max_abs_difference_m3s": 9.460466867932593e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.9103830456733704e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2446,
+    "moved_at_30_station_days": 898,
+    "postmelt_max_change_m3s": 0.32023020938194435,
+    "peak_station_change_m3s": 0.32023020938194435,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 5.4443949348836895e-11,
+    "visible_start_days": 81,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.2759971211309491,
+    "visible_donor_days": 108,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008165391840202747,
+     0.011789555633125386,
+     0.053772234900850806,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 171.30432045457655,
+    "ocean_net_difference_m3": -0.21871262364038557,
+    "qualifying_mouth_max_abs_difference_m3s": 9.085178304097233e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 1.2150849215686321e-09,
+    "days_adjusted": 364,
+    "paired_days_without_hidden_ice": 87,
+    "legacy_start_days_postmelt": 25,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 330,
+    "moved_at_30_station_days": 164,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324915,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "surface-closing-stored": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.7262898969621085e-10,
+    "visible_start_days": 83,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.051726292004122286,
+    "visible_donor_days": 848,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008083459677265932,
+     0.010385138639556812,
+     0.01585301699389153,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 7870.028883881518,
+    "ocean_net_difference_m3": -2323.2254488580356,
+    "qualifying_mouth_max_abs_difference_m3s": 0.0037378959439191323,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1814,
+    "paired_days_without_hidden_ice": 1547,
+    "legacy_start_days_postmelt": 767,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 3742,
+    "moved_at_30_station_days": 1369,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008057055937680722,
+     0.010064314826828265,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3639.2173294049703,
+    "ocean_net_difference_m3": 3.8704665000364002,
+    "qualifying_mouth_max_abs_difference_m3s": 0.00040401982641654927,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2504,
+    "moved_at_30_station_days": 917,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 5.504346978213448e-11,
+    "visible_start_days": 81,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.2759971211309491,
+    "visible_donor_days": 108,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008162732793997731,
+     0.011789555633125386,
+     0.053772234900850806,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3183.397724290938,
+    "ocean_net_difference_m3": -2324.0995339508863,
+    "qualifying_mouth_max_abs_difference_m3s": 0.0037378959439191323,
+    "peak_inventory_m3": 2349.51258261795,
+    "closing_inventory_m3": 2323.7924389300297,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 9.74978320300579e-10,
+    "days_adjusted": 354,
+    "paired_days_without_hidden_ice": 87,
+    "legacy_start_days_postmelt": 25,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 405,
+    "moved_at_30_station_days": 200,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324915,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "surface-opening-stored": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.7262898969621085e-10,
+    "visible_start_days": 84,
+    "days_from_hidden_donor": 157,
+    "hidden_share": 0.05205909846652405,
+    "visible_donor_days": 847,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008083459677265932,
+     0.010386002687834366,
+     0.015858984771052714,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 7903.684887295496,
+    "ocean_net_difference_m3": -2323.22544885802,
+    "qualifying_mouth_max_abs_difference_m3s": 0.0037378959439191323,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1813,
+    "paired_days_without_hidden_ice": 1546,
+    "legacy_start_days_postmelt": 766,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 3739,
+    "moved_at_30_station_days": 1367,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008057055937680722,
+     0.010064314826828265,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3639.2173294049703,
+    "ocean_net_difference_m3": 3.8704665000364002,
+    "qualifying_mouth_max_abs_difference_m3s": 0.00040401982641654927,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2504,
+    "moved_at_30_station_days": 917,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 5.504346978213448e-11,
+    "visible_start_days": 82,
+    "days_from_hidden_donor": 157,
+    "hidden_share": 0.2777728839385623,
+    "visible_donor_days": 107,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008153849905195288,
+     0.011801035997869054,
+     0.056004525583252036,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3217.053727704917,
+    "ocean_net_difference_m3": -2324.099533950871,
+    "qualifying_mouth_max_abs_difference_m3s": 0.0037378959439191323,
+    "peak_inventory_m3": 2349.51258261795,
+    "closing_inventory_m3": 2323.7924389300297,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 9.74978320300579e-10,
+    "days_adjusted": 353,
+    "paired_days_without_hidden_ice": 86,
+    "legacy_start_days_postmelt": 24,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 402,
+    "moved_at_30_station_days": 198,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324915,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "surface-closing-bypass": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.7262898969621085e-10,
+    "visible_start_days": 83,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.051726292004122286,
+    "visible_donor_days": 848,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008083480297052071,
+     0.010386002687834366,
+     0.01585301699389153,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 1270.2827957716167,
+    "ocean_net_difference_m3": -0.009426419112060103,
+    "qualifying_mouth_max_abs_difference_m3s": 9.460466867932593e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 2.9103830456733704e-09,
+    "days_adjusted": 1814,
+    "paired_days_without_hidden_ice": 1547,
+    "legacy_start_days_postmelt": 767,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 3578,
+    "moved_at_30_station_days": 1297,
+    "postmelt_max_change_m3s": 0.32023020938194435,
+    "peak_station_change_m3s": 0.32023020938194435,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008058297351193181,
+     0.010075737761722624,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 855.5413771655053,
+    "ocean_net_difference_m3": 0.8948742956818023,
+    "qualifying_mouth_max_abs_difference_m3s": 9.460466867932593e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.9103830456733704e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2446,
+    "moved_at_30_station_days": 898,
+    "postmelt_max_change_m3s": 0.32023020938194435,
+    "peak_station_change_m3s": 0.32023020938194435,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 5.504346978213448e-11,
+    "visible_start_days": 81,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.2759971211309491,
+    "visible_donor_days": 108,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008165391840202747,
+     0.011789555633125386,
+     0.053772234900850806,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 169.83292579720865,
+    "ocean_net_difference_m3": -0.21871262363720234,
+    "qualifying_mouth_max_abs_difference_m3s": 9.085178304097233e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 1.2150849215686321e-09,
+    "days_adjusted": 354,
+    "paired_days_without_hidden_ice": 87,
+    "legacy_start_days_postmelt": 25,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 319,
+    "moved_at_30_station_days": 158,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324915,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "half-closing-stored": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.024004230440945712,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.7615117224183416e-10,
+    "visible_start_days": 83,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.05172629200412228,
+    "visible_donor_days": 848,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008080240894389065,
+     0.01037375650943071,
+     0.01585301699389153,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 8015.129515833012,
+    "ocean_net_difference_m3": -2323.2254488582084,
+    "qualifying_mouth_max_abs_difference_m3s": 0.006804202837866224,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1825,
+    "paired_days_without_hidden_ice": 1547,
+    "legacy_start_days_postmelt": 767,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 3880,
+    "moved_at_30_station_days": 1424,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008057055937680722,
+     0.010064314826828265,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3639.2173294049703,
+    "ocean_net_difference_m3": 3.8704665000364002,
+    "qualifying_mouth_max_abs_difference_m3s": 0.00040401982641654927,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2504,
+    "moved_at_30_station_days": 917,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 5.856565232775779e-11,
+    "visible_start_days": 81,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.2759971211309491,
+    "visible_donor_days": 108,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008190180116109847,
+     0.011936466703274702,
+     0.0537722349008508,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3328.498356242433,
+    "ocean_net_difference_m3": -2324.099533951059,
+    "qualifying_mouth_max_abs_difference_m3s": 0.006804202837866224,
+    "peak_inventory_m3": 2349.51258261795,
+    "closing_inventory_m3": 2323.7924389300297,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 1.0477378964424133e-09,
+    "days_adjusted": 365,
+    "paired_days_without_hidden_ice": 87,
+    "legacy_start_days_postmelt": 25,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 543,
+    "moved_at_30_station_days": 255,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324915,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "half-opening-stored": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.024004230440945712,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.761418047350639e-10,
+    "visible_start_days": 84,
+    "days_from_hidden_donor": 157,
+    "hidden_share": 0.05205909846652404,
+    "visible_donor_days": 847,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008082899113863194,
+     0.010386002687834366,
+     0.015859057483214888,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 7987.016241009067,
+    "ocean_net_difference_m3": -2323.2254488582066,
+    "qualifying_mouth_max_abs_difference_m3s": 0.006747602838267826,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1825,
+    "paired_days_without_hidden_ice": 1546,
+    "legacy_start_days_postmelt": 766,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 3883,
+    "moved_at_30_station_days": 1422,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008057055937680722,
+     0.010064314826828265,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3639.2173294049703,
+    "ocean_net_difference_m3": 3.8704665000364002,
+    "qualifying_mouth_max_abs_difference_m3s": 0.00040401982641654927,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2504,
+    "moved_at_30_station_days": 917,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 5.855628482098751e-11,
+    "visible_start_days": 82,
+    "days_from_hidden_donor": 157,
+    "hidden_share": 0.2777728839385623,
+    "visible_donor_days": 107,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008163090780531844,
+     0.012012463890996382,
+     0.056004525583252036,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3300.385081418488,
+    "ocean_net_difference_m3": -2324.0995339510573,
+    "qualifying_mouth_max_abs_difference_m3s": 0.006747602838267826,
+    "peak_inventory_m3": 2349.51258261795,
+    "closing_inventory_m3": 2323.7924389300297,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 8.003553375601768e-10,
+    "days_adjusted": 365,
+    "paired_days_without_hidden_ice": 86,
+    "legacy_start_days_postmelt": 24,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 546,
+    "moved_at_30_station_days": 253,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324915,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "half-closing-bypass": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.024004230440945712,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.7615117224183416e-10,
+    "visible_start_days": 83,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.05172629200412228,
+    "visible_donor_days": 848,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008083480297052071,
+     0.010386002687834366,
+     0.01585301699389153,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 1334.830454025483,
+    "ocean_net_difference_m3": -0.009426419212559267,
+    "qualifying_mouth_max_abs_difference_m3s": 9.460466867932593e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 2.9103830456733704e-09,
+    "days_adjusted": 1825,
+    "paired_days_without_hidden_ice": 1547,
+    "legacy_start_days_postmelt": 767,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 3761,
+    "moved_at_30_station_days": 1354,
+    "postmelt_max_change_m3s": 0.32023020938194435,
+    "peak_station_change_m3s": 0.32023020938194435,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008058297351193181,
+     0.010075737761722624,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 855.5413771655053,
+    "ocean_net_difference_m3": 0.8948742956818023,
+    "qualifying_mouth_max_abs_difference_m3s": 9.460466867932593e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.9103830456733704e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2446,
+    "moved_at_30_station_days": 898,
+    "postmelt_max_change_m3s": 0.32023020938194435,
+    "peak_station_change_m3s": 0.32023020938194435,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 5.856565232775779e-11,
+    "visible_start_days": 81,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.2759971211309491,
+    "visible_donor_days": 108,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008166324241901923,
+     0.011931564805844798,
+     0.0537722349008508,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 234.38058405107495,
+    "ocean_net_difference_m3": -0.2187126237377015,
+    "qualifying_mouth_max_abs_difference_m3s": 9.085178304097233e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 8,
+    "max_ledger_m3": 9.89530235528946e-10,
+    "days_adjusted": 365,
+    "paired_days_without_hidden_ice": 87,
+    "legacy_start_days_postmelt": 25,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 502,
+    "moved_at_30_station_days": 215,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324915,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "bed-closing-stored": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.8009489259211984e-10,
+    "visible_start_days": 83,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.051726292004122286,
+    "visible_donor_days": 848,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008082899113863194,
+     0.01037375650943071,
+     0.01585301699389153,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 8105.464787346034,
+    "ocean_net_difference_m3": -2323.225448858492,
+    "qualifying_mouth_max_abs_difference_m3s": 0.014832483497959351,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1825,
+    "paired_days_without_hidden_ice": 1547,
+    "legacy_start_days_postmelt": 767,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 4261,
+    "moved_at_30_station_days": 1500,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008057055937680722,
+     0.010064314826828265,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3639.2173294049703,
+    "ocean_net_difference_m3": 3.8704665000364002,
+    "qualifying_mouth_max_abs_difference_m3s": 0.00040401982641654927,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2504,
+    "moved_at_30_station_days": 917,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677304,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 6.250937267804346e-11,
+    "visible_start_days": 81,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.2759971211309491,
+    "visible_donor_days": 108,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008156924656296949,
+     0.011936466703274702,
+     0.0537722349008508,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3418.8336277554554,
+    "ocean_net_difference_m3": -2324.099533951343,
+    "qualifying_mouth_max_abs_difference_m3s": 0.014832483497959351,
+    "peak_inventory_m3": 2350.7103625630343,
+    "closing_inventory_m3": 2323.7924389300297,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 1.0186340659856796e-09,
+    "days_adjusted": 365,
+    "paired_days_without_hidden_ice": 87,
+    "legacy_start_days_postmelt": 25,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 924,
+    "moved_at_30_station_days": 331,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "bed-opening-stored": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.8009489259211984e-10,
+    "visible_start_days": 84,
+    "days_from_hidden_donor": 157,
+    "hidden_share": 0.05205909846652405,
+    "visible_donor_days": 847,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008082899113863194,
+     0.010385138639556812,
+     0.015881694559564306,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 8105.464787346034,
+    "ocean_net_difference_m3": -2323.225448858492,
+    "qualifying_mouth_max_abs_difference_m3s": 0.014832483497959351,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1825,
+    "paired_days_without_hidden_ice": 1546,
+    "legacy_start_days_postmelt": 766,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 4261,
+    "moved_at_30_station_days": 1500,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008057055937680722,
+     0.010064314826828265,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3639.2173294049703,
+    "ocean_net_difference_m3": 3.8704665000364002,
+    "qualifying_mouth_max_abs_difference_m3s": 0.00040401982641654927,
+    "peak_inventory_m3": 2350.999013843327,
+    "closing_inventory_m3": 2323.2111260837714,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.5902409106492996e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2504,
+    "moved_at_30_station_days": 917,
+    "postmelt_max_change_m3s": 0.3202302093819443,
+    "peak_station_change_m3s": 0.3202302093819443,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677304,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 6.250937267804346e-11,
+    "visible_start_days": 82,
+    "days_from_hidden_donor": 157,
+    "hidden_share": 0.2777728839385623,
+    "visible_donor_days": 107,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008156924656296949,
+     0.012012463890996382,
+     0.056004525583252036,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 3418.8336277554554,
+    "ocean_net_difference_m3": -2324.099533951343,
+    "qualifying_mouth_max_abs_difference_m3s": 0.014832483497959351,
+    "peak_inventory_m3": 2350.7103625630343,
+    "closing_inventory_m3": 2323.7924389300297,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 1.0186340659856796e-09,
+    "days_adjusted": 365,
+    "paired_days_without_hidden_ice": 86,
+    "legacy_start_days_postmelt": 24,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 924,
+    "moved_at_30_station_days": 331,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  },
+  "bed-closing-bypass": {
+   "complete": {
+    "days": 1825,
+    "start": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 42,
+     "below8": 894,
+     "below30": 1483,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02400423044094571,
+     "quantiles": [
+      0.0,
+      2.7884870825823458e-05,
+      0.008300234095268609,
+      0.10921309417536139,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 2.8009489259211984e-10,
+    "visible_start_days": 83,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.051726292004122286,
+    "visible_donor_days": 848,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008083480297052071,
+     0.010386002687834366,
+     0.01585301699389153,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 376643234.50619256,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 1362.0119536189704,
+    "ocean_net_difference_m3": -0.009426419225292193,
+    "qualifying_mouth_max_abs_difference_m3s": 9.460466867932593e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.9103830456733704e-09,
+    "days_adjusted": 1825,
+    "paired_days_without_hidden_ice": 1547,
+    "legacy_start_days_postmelt": 767,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 4145,
+    "moved_at_30_station_days": 1442,
+    "postmelt_max_change_m3s": 0.32023020938194435,
+    "peak_station_change_m3s": 0.32023020938194435,
+    "terminal_count": 3
+   },
+   "observed": {
+    "days": 1095,
+    "start": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640087,
+      0.12210257927511922,
+      0.5370738498278728
+     ]
+    },
+    "prior": {
+     "zero": 22,
+     "below8": 541,
+     "below30": 880,
+     "min7": 0.00010230348907358722,
+     "mean": 0.02576088285840243,
+     "quantiles": [
+      0.0,
+      3.530999354152575e-05,
+      0.008176730481640089,
+      0.12210257927511924,
+      0.5370738498278729
+     ]
+    },
+    "maximum_start_error_m3s": 1.1102230246251565e-16,
+    "absolute_start_change_m3": 1.791570797965436e-10,
+    "visible_start_days": 2,
+    "days_from_hidden_donor": 0,
+    "hidden_share": 0.0,
+    "visible_donor_days": 552,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008058297351193181,
+     0.010075737761722624,
+     0.0143182778772467,
+     0.018079388412269467
+    ],
+    "sum_input_m3": 243621805.8394117,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 855.5413771655053,
+    "ocean_net_difference_m3": 0.8948742956818023,
+    "qualifying_mouth_max_abs_difference_m3s": 9.460466867932593e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 2.9103830456733704e-09,
+    "days_adjusted": 1095,
+    "paired_days_without_hidden_ice": 1095,
+    "legacy_start_days_postmelt": 554,
+    "moving_start_days_postmelt": 2,
+    "moved_at_8_station_days": 2446,
+    "moved_at_30_station_days": 898,
+    "postmelt_max_change_m3s": 0.32023020938194435,
+    "peak_station_change_m3s": 0.32023020938194435,
+    "terminal_count": 3
+   },
+   "first_year": {
+    "days": 365,
+    "start": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677304,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "prior": {
+     "zero": 11,
+     "below8": 176,
+     "below30": 304,
+     "min7": 0.00013666695228734617,
+     "mean": 0.02249389102383948,
+     "quantiles": [
+      0.0,
+      1.7247150723694728e-05,
+      0.008830100798677305,
+      0.08134981464248245,
+      0.5019395984486776
+     ]
+    },
+    "maximum_start_error_m3s": 1.6653345369377348e-16,
+    "absolute_start_change_m3": 6.250937267804346e-11,
+    "visible_start_days": 81,
+    "days_from_hidden_donor": 156,
+    "hidden_share": 0.2759971211309491,
+    "visible_donor_days": 108,
+    "largest_domain_start_m3s": [
+     0.0,
+     0.008166324241901923,
+     0.011936466703274702,
+     0.0537722349008508,
+     0.5010480606600757
+    ],
+    "sum_input_m3": 69577969.54534133,
+    "gross_displaced_supply_m3": 0.0,
+    "ocean_gross_abs_difference_m3": 261.56208364456234,
+    "ocean_net_difference_m3": -0.21871262375043443,
+    "qualifying_mouth_max_abs_difference_m3s": 9.085178304097233e-05,
+    "peak_inventory_m3": 0.0,
+    "closing_inventory_m3": 0.0,
+    "max_ponds": 2,
+    "max_routes_changed": 7,
+    "max_ledger_m3": 9.89530235528946e-10,
+    "days_adjusted": 365,
+    "paired_days_without_hidden_ice": 87,
+    "legacy_start_days_postmelt": 25,
+    "moving_start_days_postmelt": 0,
+    "moved_at_8_station_days": 886,
+    "moved_at_30_station_days": 303,
+    "postmelt_max_change_m3s": 0.2951158099843424,
+    "peak_station_change_m3s": 0.3120280846851237,
+    "terminal_count": 3
+   },
+   "affected_links": [
+    324911,
+    324920,
+    332460,
+    457275,
+    497559,
+    497560,
+    497569
+   ],
+   "alternate_terminals": [],
+   "repeat_error_m3": 1.1641532182693481e-09,
+   "selected_mouths": [
+    186932,
+    462639,
+    509345
+   ]
+  }
+ }
+}

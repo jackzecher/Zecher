@@ -1,0 +1,45 @@
+[
+ {
+  "seed": 281115,
+  "site": 510681,
+  "mode": "overburden",
+  "first_days": []
+ },
+ {
+  "seed": 321492,
+  "site": 457263,
+  "mode": "overburden",
+  "first_days": [
+   {
+    "year": 3,
+    "day": 320,
+    "donors": [
+     {
+      "node": 457265,
+      "hidden": false,
+      "litres_s": 7.969362661242485
+     }
+    ],
+    "local_litres_s": 0.20736754547409722,
+    "drawdown_litres_s": 0.0,
+    "output_litres_s": 8.176730481640089,
+    "residual_litres_s": -2.7492350618274486e-07
+   },
+   {
+    "year": 4,
+    "day": 145,
+    "donors": [
+     {
+      "node": 457265,
+      "hidden": false,
+      "litres_s": 7.88606982678175
+     }
+    ],
+    "local_litres_s": 0.2088915229131003,
+    "drawdown_litres_s": 0.0,
+    "output_litres_s": 8.094960980125693,
+    "residual_litres_s": 3.6956915749897234e-07
+   }
+  ]
+ }
+]
