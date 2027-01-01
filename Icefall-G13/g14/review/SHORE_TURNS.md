@@ -688,7 +688,11 @@ Numbers in `evidence/shore_turns/sea-switch.json`. The ground before the last st
 
 **Guess 71 wrong,** there is no ice in any step of stage 1, with either level, although the cold index is 0.625 against 0.152. **Guess 72 wrong,** waves break 64 and 55% less rock with the earlier level, and 44 and 38% less with the debris rule. One of eight attacks at the low level is enough, because it meets ground that was under water until then. Rivers cut about 1.4 to 1.6 times as much with the low level.
 
-Neither level stands for this step. The curve averages -4.8 m over it, between -19 and +2 m. Nor is the low level false in itself: the curve stays below -75 m for the next 8,000 years. The fault is charging it to the 25,000 years before. A step should not contain a jump of the curve at its end. One run per cell, and the effect on the island of today was not tested.
+Neither level stands for this step. The curve averages -4.8 m over it, between -19 and +2 m. Nor is the low level false in itself: the curve stays below -75 m for the next 8,000 years. The fault is charging it to the 25,000 years before. A step should not contain a jump of the curve at its end. One run per cell.
+
+Registered 21:51 UTC: does it last? Stages 2 and 3, without the debris rule, from both end states (`build-river2` in `later_steps.py`, steps of 10,000 and 5,000 years).
+
+73. 200,000 years ago the two islands differ by less than 2 km² of land and 2 m of mean height, on both seeds.
 
 ## What is known about cliff debris
 
