@@ -1,0 +1,44 @@
+{
+ "sha256": "38054f57348ba6bec1795c632e409c54af3dfbf43268a8595747d3654502add7",
+ "seed": 281115,
+ "file": "Icefall-Divides-281115.html",
+ "checks": [
+  {
+   "width": 1380,
+   "height": 915,
+   "controls": {
+    "peakDepth": 0.0004990464676073447,
+    "peakLength": 0.009714187690406106,
+    "peakEnd": 0.0007326379905059355,
+    "paths": 136,
+    "common": 464849,
+    "shifted": 14384
+   }
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "controls": {
+    "peakDepth": 0.0004990464676073447,
+    "peakLength": 0.009714187690406106,
+    "peakEnd": 0.0007326379905059355,
+    "paths": 136,
+    "common": 464849,
+    "shifted": 14384
+   }
+  },
+  {
+   "width": 320,
+   "height": 720,
+   "controls": {
+    "peakDepth": 0.0004990464676073447,
+    "peakLength": 0.009714187690406106,
+    "peakEnd": 0.0007326379905059355,
+    "paths": 136,
+    "common": 464849,
+    "shifted": 14384
+   }
+  }
+ ],
+ "browser": "158.0.8127.0"
+}

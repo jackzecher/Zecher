@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icefall • Changing divides</title>
+<style>@@CSS@@</style>
+<header><div class="identity"><svg viewBox="0 0 42 40" height="36" width="40" stroke="#9adcc7" stroke-width="1.7" fill="none"><path d="M2 27L15 7 22 18 28 10 41 27M1 32H41 M15 7L14 21 19 24 16 28 19 33 14 39 M14 21L10 19M19 24L26 21 28 17"/></svg><b>Icefall</b><span>Formation lab &nbsp; / &nbsp; G14</span></div><div class="small">Island <b id="seed"></b> &nbsp; · &nbsp; 22,000 year replay</div></header>
+<div id="load" role="status">Unpacking the stream network…</div>
+<main hidden id="all">
+<section class="viewer">
+<div class="plot" id="plot">
+ <canvas id="map" aria-label="Two maps on the same coordinates. Tap on land to follow both downstream routes." tabindex="0"></canvas>
+ <div class="top"><span id="west" class="tag">G13 · Original</span><span id="east" class="tag">R1 · Revised</span></div>
+ <div class="zoom"><button id="up" title="Zoom in" aria-label="Zoom in">+</button><button id="minus" title="Zoom out" aria-label="Zoom out">−</button><button id="home" title="Whole island" aria-label="Whole island">⌂</button></div>
+ <div id="drag" role="slider" aria-valuemin="0" aria-valuemax="100" aria-label="Comparison divider" tabindex="0"><b>‹ ›</b></div>
+ <div id="guide" role="status">Pick any point on land to trace both paths</div>
+ <div id="depth" hidden>Loose cover <span></span> 0 · 0.15 · 0.5 · 3 · 10+ m</div>
+</div>
+<div id="tools">
+ <div class="cluster"><button id="relief" class="on">Relief</button><button id="mantle">Loose cover</button></div>
+ <div class="flags"><label><input type="checkbox" id="rivers" checked> Network</label><label><input type="checkbox" id="shift"> Changed outlets</label></div>
+ <div class="cluster"><button id="left">G13</button><button id="split" class="on">Split</button><button id="right">R1</button></div>
+</div>
+</section>
+<aside>
+<div class="kicker">Drainage comparison <span id="smallseed"></span></div>
+<h1>Changing divides</h1>
+<p id="intro"></p>
+<label for="watch" class="kicker">Explore a change</label>
+<select id="watch"><option value="1">Farthest change of outlet</option><option value="0">Largest shared flow that changed outlet</option><option value="2">Largest change in bed elevation</option><option value="4">Strongest common flow</option><option value="-1" disabled>Selected on map</option></select>
+<div class="pair"><button id="fit">Fit both paths</button><button id="inspect">Inspect source</button></div>
+<div class="readout"><div class="kicker" id="site"></div><div id="distance"></div><p id="sub"></p></div>
+<table><thead><tr><th>At selection</th><th><i></i> G13</th><th><i></i> R1</th></tr></thead><tbody id="metrics"></tbody></table>
+<h2>Bed profile to the sea</h2>
+<canvas id="profile" aria-label="Both bed profiles from the selected point to their marine endpoints"></canvas>
+<p class="note" id="status"></p>
+<details><summary>What changed?</summary><p>Both simulations start at the same stage-five checkpoint. R1 refreshes the water surface before spreading sediment and blocks movement across grounded ice in that step. The terrain, sediments and drainage then evolve together for 52 advances. This isolates a proposed correction. It does not establish that either final river path is real.</p>
+<p>Map selection snaps to the closest shared land vertex. Both colored paths follow actual receivers from there to the first marine vertex, even across the divider. Where they overlap, the orange route is dashed. The faint blue network uses model discharge of at least 30 L/s. It can cross ice and still water. A route is a drainage connection, not evidence of an open channel, a permanent stream or a waterfall.</p>
+<p>Changed outlets marks shared land nodes whose terminal positions differ by more than 250 m, measured before packing. A moving coastline can contribute. Elevations and sediment depths on the map are interpolated on the original faces at 10 m image spacing. Colors show the ground under the model water and ice on land. The ocean is masked from the marine flag. The profiles join actual graph vertices without smoothing. Terminal discharge is omitted. No vertical lifelike scale is implied.</p>
+<p>Drag to pan. Pinch or scroll to zoom. Use the divider or arrow keys on its handle. With the map focused, arrows pan and Enter selects its center.</p>
+<a href="https://github.com/jackzecher/Zecher/tree/a7906e67ba57a25c5bec20fbdaaf6783cbd783f0/Icefall-G13/g14/regolith">Methods and limits ↗</a></details>
+</aside>
+</main>
+<script id="graph" type="application/octet-stream">@@GRAPH@@</script>
+<script id="pictures" type="application/json">@@IMGS@@</script>
+<script>const meta=@@META@@;
+@@JS@@</script></html>
