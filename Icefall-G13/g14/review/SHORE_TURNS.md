@@ -165,7 +165,7 @@ Wave debris that found no way to the sea and stayed on its point, km³:
 
 **Guess 30 wrong,** 64 turns take 4.7 and 4.1 km³ less than 32. The change no longer halves with every doubling.
 
-**Why it does not settle.** In `coast13` a loose point that lies just above the sea needs 1 / (0.25 · exposure / spacing) years of attack before it falls, however thin the layer on it is. Each new layer of debris therefore buys the cliff behind it the same pause. Turns would have to be much shorter than that pause. `turn_probe.py` repeats single steps from the same state with 1 to 512 turns and measures the pause where rock is lost. The island runs on unchanged.
+**Why it does not settle, first explanation, incomplete.** The test of GPT's sand bar rule further down takes the pause of thin layers away, and the dependence on the number of turns stays. So this is not the main cause. In `coast13` a loose point that lies just above the sea needs 1 / (0.25 · exposure / spacing) years of attack before it falls, however thin the layer on it is. Each new layer of debris therefore buys the cliff behind it the same pause. Turns would have to be much shorter than that pause. `turn_probe.py` repeats single steps from the same state with 1 to 512 turns and measures the pause where rock is lost. The island runs on unchanged.
 
 Registered 19:02 UTC. Known: two early dates on 281115, where the pause was 3,900 and 1,400 years in the median and wave rock still fell by about half from 16 to 64 turns.
 
@@ -273,7 +273,18 @@ Registered 18:33 UTC, before these runs. The results of stage 1 above were known
 | 321492 | Three repairs | 221.6 | 114.5 | 26.3 |
 | 321492 | Three repairs, turns, `river` | 220.2 | 116.5 | 26.0 |
 
-**Guess 28 wrong,** the land is 3.0 m higher and 1.4 m lower instead of at least 5 m higher. **Guess 29 right,** gentle lowland changes by 1.7 and 0.3 km². **Guess 36 right** for the corrected version.
+Mean height of the land, half steps minus full steps, m:
+
+| Seed | Engine | 2.7 million years ago | 200,000 years ago | Today |
+|---|---|---:|---:|---:|
+| 281115 | Three repairs | 5.5 | 7.9 | 9.5 |
+| 281115 | Three repairs, turns, `river` | −3.3 | 5.3 | 6.8 |
+| 321492 | Three repairs | 12.2 | 7.2 | 8.8 |
+| 321492 | Three repairs, turns, `river` | −1.2 | 8.2 | 10.9 |
+
+The gap is closed at the end of stage 1 and opens again in stages 2 and 3, with their steps of 10,000 and 5,000 years. So something else than the shore depends on the step there. Half steps took 1,442 and 1,210 s.
+
+**Guess 27 wrong** on both seeds, 6.8 and 10.9 m instead of less than 4.3 and 4.5 m. **Guess 28 wrong,** the land is 3.0 m higher and 1.4 m lower instead of at least 5 m higher. **Guess 29 right,** gentle lowland changes by 1.7 and 0.3 km². **Guess 36 right** for the corrected version.
 
 ## GPT's sand bar rule on this engine
 
@@ -285,6 +296,41 @@ Registered 19:36 UTC, before any run with the rule. GPT's results with H = 1.1 w
 39. With H = 1.1, a single step with 8 turns takes less than 1.5 times the wave rock of 256 turns, on at least three of the four dates, on both seeds. Without the rule it is more than twice as much on all of them.
 40. At 256 turns waves take more rock with the rule than without, on all four dates and both seeds, because thin layers protect less.
 41. Over the whole of stage 1 with the rule, 16 turns change wave rock by less than 4 km³ against 8 turns, on both seeds. Without it the change is 7.7 and 9.9 km³.
+
+**Single steps.** Rock broken by waves in one step, km³, each time from the same state:
+
+| Seed | Date, million years ago | Rule | 8 | 16 | 32 | 64 | 128 | 256 | 8 over 256 |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 281115 | 7.25 | none | 0.119 | 0.086 | 0.066 | 0.058 | 0.052 | 0.050 | 2.4 |
+| 281115 | 7.25 | H = 1.1 m | 0.093 | 0.066 | 0.052 | 0.044 | 0.042 | 0.040 | 2.3 |
+| 281115 | 5.08 | none | 0.142 | 0.089 | 0.077 | 0.063 | 0.060 | 0.057 | 2.5 |
+| 281115 | 5.08 | H = 1.1 m | 0.116 | 0.077 | 0.060 | 0.051 | 0.049 | 0.046 | 2.5 |
+| 281115 | 3.80 | none | 0.054 | 0.040 | 0.029 | 0.024 | 0.023 | 0.022 | 2.4 |
+| 281115 | 3.80 | H = 1.1 m | 0.030 | 0.022 | 0.018 | 0.014 | 0.014 | 0.014 | 2.2 |
+| 281115 | 3.00 | none | 0.308 | 0.188 | 0.146 | 0.120 | 0.103 | 0.098 | 3.2 |
+| 281115 | 3.00 | H = 1.1 m | 0.213 | 0.152 | 0.120 | 0.102 | 0.089 | 0.085 | 2.5 |
+| 321492 | 7.25 | none | 0.128 | 0.088 | 0.075 | 0.061 | 0.060 | 0.057 | 2.2 |
+| 321492 | 7.25 | H = 1.1 m | 0.117 | 0.080 | 0.063 | 0.055 | 0.051 | 0.049 | 2.4 |
+| 321492 | 5.08 | none | 0.124 | 0.081 | 0.065 | 0.059 | 0.055 | 0.053 | 2.4 |
+| 321492 | 5.08 | H = 1.1 m | 0.102 | 0.067 | 0.048 | 0.044 | 0.040 | 0.039 | 2.6 |
+| 321492 | 3.80 | none | 0.054 | 0.035 | 0.033 | 0.028 | 0.027 | 0.026 | 2.1 |
+| 321492 | 3.80 | H = 1.1 m | 0.043 | 0.025 | 0.018 | 0.015 | 0.013 | 0.012 | 3.6 |
+| 321492 | 3.00 | none | 0.381 | 0.205 | 0.140 | 0.107 | 0.089 | 0.083 | 4.6 |
+| 321492 | 3.00 | H = 1.1 m | 0.233 | 0.151 | 0.109 | 0.086 | 0.073 | 0.068 | 3.4 |
+
+Share of the rock at 128 turns for other bands: H = 0.55 m takes 0.87 to 1.06 times as much as 1.1 m, H = 2.2 m takes 1.10 to 1.28 times.
+
+- The rule does not make the result less dependent on the number of turns.
+- It does not shorten the wait either. With 8 turns the bars are 2.1 to 2.6 m high on average, more than the band, so the rule holds the waves for 1,770 to 2,000 years on average where the old one would hold them for 1,280 to 1,680 years. Only with many turns and thin layers is it a little faster, 79 to 89 instead of 88 to 93 years.
+
+**Guess 38 right,** all 57 arrays at the end of stage 1 are equal. **Guess 39 wrong** on all dates and both seeds, 2.2 to 3.6 times instead of below 1.5. **Guess 40 wrong** on all dates and both seeds, waves take less rock with the rule, 0.46 to 0.87 times.
+
+**Two waits that the rule leaves in place.** Found by reading the code. GPT does not count them in T6. A point below the sea that is not connected to it waits for a full crossing if it lies less than 0.6 m below, and is passed over until the next map of the sea if it lies deeper. `count=1` counts them. `bar=H:open` is my own change for a test: such ground joins the sea at once when a neighbour opens.
+
+Registered 19:53 UTC. Known: one step at 9 million years ago on 281115, where `open` changed wave rock by 2 to 10% and not its dependence on turns.
+
+42. With `open` and H = 1.1 m, 8 turns still take more than 1.5 times the wave rock of 256 turns, on at least three of the four dates, on both seeds. These waits are then not the main cause either.
+43. Over stage 1 with 8 turns, the deep ground that stays shut covers more area, summed over all attacks, than the ground less than 0.6 m below the sea, on both seeds.
 
 ## What is known about cliff debris
 

@@ -1,5 +1,5 @@
 """Does the length of the time step change the island? Form stage 1 (11 to 2.7 million years ago) from nothing with a chosen step and book every process.
-Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N] [river=N] [rain=1] [sea=YEARS] [slides=N] [upliftevery=N] [sandevery=N] [waves=own|parent] [shore=N:still|own[:end][:keep][:river][:innerK][:local]] [bar=H]      STEP in years, 25000 is the standard. Engine files are not changed.
+Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N] [river=N] [rain=1] [sea=YEARS] [slides=N] [upliftevery=N] [sandevery=N] [waves=own|parent] [shore=N:still|own[:end][:keep][:river][:innerK][:local]] [bar=H[:open]] [count=1]      STEP in years, 25000 is the standard. Engine files are not changed.
 draw shifts every random seed. coast splits only the wave attack into N parts, each with a fresh wave exposure map, at the sea level of the step (still) or of its own time (moving).
 shared is still, and the river mouths also get the last map, as in coast_split.py. With still and moving they keep the map of the step.
 coast=1:fresh makes a fresh exposure map in every step but does not split the attack. weather splits soil production and creep into N parts that take turns.
@@ -15,7 +15,8 @@ shore=N makes N turns of wave attack and laying down what it broke off, by the r
   end lays the debris of every turn down only after the last attack, still at the level of its own turn. keep draws the map of the sea only in the first turn, which is how the first version failed.
   river lays down an equal part of the river load in every turn. Where the old mouth has fallen dry or lost its way to the sea, the load follows the freshly drawn route to the first point of connected sea. Nothing settles on the way. Where the sea has risen, the load still enters at the old mouth.
   innerK divides every turn into K inner ones of attack and debris, each at the sea level of its own date. Exposure and river load stay with the N outer turns. local redraws the sea between outer turns only next to what was sea: points below the level with a sea neighbour become sea, points above it land.
-bar=H, only with shore=N, attacks with GPT's finite sand bar rule and a swash band of H metres, see bar_rule.py. bar=0 is its control and must repeat the model's own attack exactly.
+bar=H, only with shore=N, attacks with GPT's finite sand bar rule and a swash band of H metres, see bar_rule.py. bar=0 is its control and must repeat the model's own attack exactly. open also lets ground below the sea join it at once, see bar_rule.py.
+count=1, only with shore=N, counts after every attack the ground below the sea next to it that was not connected when the attack began. band: less than 0.6 m below. deep: lower, and still shut off at the end. body: everything below the sea that hangs together with deep.
 Per process, in km3 over the whole domain: rock removed, ground lowered (sum over places that went down in the call) and ground raised. Ends with land area, mean and highest land, and the sea level used. common_times holds the same and the running books every 500,000 years, heights above the sea of that date (movers: rock removed, lowered, raised).
 """
 import ctypes as ct, json, os, sys, time
@@ -83,10 +84,17 @@ class Split:
         for z, part in wait: o = s.connected(z); b = lay(z, o, np.ascontiguousarray(s.exposure(z)).copy(), part); s.wet[-1][8] += float(b[0]); s.wet[-1][9] += float(b[4])
         if wait: o = s.connected(sea); e = np.ascontiguousarray(s.exposure(sea)).copy()
         ocean[:] = o; expo[:] = e; return tot
-    band = None; bars = None
+    band = None; bars = None; opened = False; counts = None
     def attack(s, *a):
+        if s.counts is not None:
+            N, M = a[0], s.isl.mesh; get = lambda x, c=ct.c_double: np.ctypeslib.as_array(ct.cast(x, ct.POINTER(c)), (N,)); o, b, z = get(a[5], ct.c_uint8), get(a[11]), a[8].value; was, h = o == 1, z - b; h = h.copy(); q = s.strike(*a); now = o == 1; i, j = s.edge[1], M.nb; by = np.zeros(N, bool); by[i[now[j]]] = True; first = np.zeros(N, bool); first[i[was[j]]] = True
+            band, deep = (h > 0) & (h < .6) & ~was & by, (h >= .6) & ~was & ~now & by; body = np.zeros(N, bool)
+            if deep.any(): from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components; u = (h > 0) & ~was & ~now; e = u[i] & u[j]; lab = connected_components(coo_matrix((np.ones(e.sum(), 'i1'), (i[e], j[e])), (N, N)), directed=False)[1]; w = np.zeros(N, bool); w[lab[deep]] = True; body = u & w[lab]
+            A = M.area; s.counts.append([float(s.isl.t), float(z), float(a[9].value), int(band.sum()), float(A[band].sum()), int((band & now).sum()), int((band & first).sum()), int(deep.sum()), float(A[deep].sum()), int((deep & first).sum()), float(A[body].sum())]); return q
+        return s.strike(*a)
+    def strike(s, *a):
         if s.band is None: return s.lib.coast13(*a)
-        import bar_rule; g = np.zeros(10); f = s.__dict__.get('rule') or s.__dict__.setdefault('rule', bar_rule.load()); q = f(*a, s.form.d(s.band), s.form.v(g)); s.bars = g if s.bars is None else s.bars + g; return q
+        import bar_rule; g = np.zeros(10); k = 'BAR_OPEN_LIB' if s.opened else 'BAR_LIB'; f = s.__dict__.get(k) or s.__dict__.setdefault(k, bar_rule.load(k)); q = f(*a, s.form.d(s.band), s.form.v(g)); s.bars = g if s.bars is None else s.bars + g; return q
     def mouths13(s, *a):
         if s.turns and s.turns[4] and s.net: a = (*a[:10], s.form.v(s.net[0]), s.form.v(s.net[1]), *a[12:])
         r = s.lib.mouths13(*a)
@@ -159,7 +167,7 @@ def main(build, seed, out, step, *opt):
     sys.path.insert(0, str(Path(build).resolve() / 'engine')); import form
     out = Path(out); out.mkdir(parents=True); o = dict(x.split('=') for x in opt); lib = form.lib
     if o.get('lakes') == 'real': from dry_lakes import Lakes; lib = Lakes(lib, True)
-    sp = Split(lib, form, o); sp.band = float(o['bar']) if 'bar' in o else None; assert sp.band is None or sp.turns, 'bar needs shore=N'; bk = form.lib = Books(sp, int(o.get('draw', 0))); I = form.Island(int(seed), out); bk.isl = sp.isl = I; I.shot = lambda: None; I.snap = {}; t = time.time(); err = []; go = I.advance; trace = []; common = []; world_sea = form.world.sealevel
+    sp = Split(lib, form, o); w_ = o.get('bar', '').split(':'); sp.band = float(w_[0]) if w_[0] else None; sp.opened = 'open' in w_; sp.counts = [] if 'count' in o else None; assert sp.band is None or sp.turns, 'bar needs shore=N'; bk = form.lib = Books(sp, int(o.get('draw', 0))); I = form.Island(int(seed), out); bk.isl = sp.isl = I; I.shot = lambda: None; I.snap = {}; t = time.time(); err = []; go = I.advance; trace = []; common = []; world_sea = form.world.sealevel
     def advance(dt):
         sp.isl_dt = dt; r = go(dt); err.append(abs(r[6])); b, A = I.f['bed'], I.mesh.area; L = b > 0
         if len(err) % max(1, round(500000 / float(step))) == 0: trace.append([float(I.t), round(float(A[L].sum() / 1e6), 2), round(float((b * A)[L].sum() / A[L].sum()), 1), round(float(b.max()), 1)]); S = world_sea(float(I.t)); wet = b > S; lk = I.last['mode'] == 2; L = wet & ~lk; T = A[L].sum(); common.append(dict(year=float(I.t), sea=round(S, 1), land_km2=float(T / 1e6), mean_height=float(((b - S) * A)[L].sum() / max(T, 1)), rock_above_sea_km3=float((np.maximum(b - I.f['sed'] - S, 0) * A)[L].sum() / 1e9), loose_mean=float((I.f['sed'] * A)[L].sum() / max(T, 1)), movers={k: [round(x, 4) for x in v] for k, v in bk.sum.items()}, worst_mass_error=max(err)))
@@ -173,6 +181,7 @@ def main(build, seed, out, step, *opt):
         land_above_200m_km2=float(A[b > 200].sum() / 1e6), loose_km3=float((f['sed'] * A).sum() / 1e9), loose_on_land_km3=float((f['sed'] * A)[L].sum() / 1e9), exported_km3=float(np.array(I.led)[:, 4].sum() / 1e9), loose_below_sea_km3=float((f['sed'] * A)[b <= world_sea(float(I.t))].sum() / 1e9), uplift_km3=float((f['cum'] * A).sum() / 1e9), movers={k: dict(zip(('rock_removed', 'lowered', 'raised'), (round(x, 3) for x in v))) for k, v in bk.sum.items()}, trace_year_land_mean_max=trace, common_times=common)
     if sp.ws: q = np.array(sp.attacks); (out / 'attacks.json').write_text(json.dumps(sp.attacks)); rep['attacks'] = dict(count=len(q), years=q[:, 2].sum(), cut_km3=q[:, 4].sum() / 1e9, front_km2_myr=q[:, 5].sum() / 1e12, reach_km2=q[:, 6].sum() / 1e6, sea_km2_myr=q[:, 7].sum() / 1e12, debris_moved_to_sea_km3=sp.moved / 1e9)
     if sp.turns: q = np.array(sp.wet); (out / 'turns.json').write_text(json.dumps(sp.wet)); rep['turns'] = dict(turns=sp.turns[0], inner=sp.turns[5], local=sp.turns[6], sea='own' if sp.turns[1] else 'still', laid='end' if sp.turns[2] else 'each', sea_map='first' if sp.turns[3] else 'every turn', river='every turn' if sp.turns[4] else 'last turn', river_carried_on_km3=sum(x[0] for x in sp.carried) / 1e9, river_without_way_km3=sum(x[1] for x in sp.carried) / 1e9, longest_way_points=max([x[2] for x in sp.carried] or [0]), attacks=len(q), years=q[:, 3].sum(), mean_sea_m=(q[:, 1] * q[:, 3]).sum() / q[:, 3].sum(), front_km2_myr=(q[:, 4] * q[:, 3]).sum() / 1e12, reach_km2=(q[:, 5] * q[:, 3]).sum() / 1e6, mean_sea_km2=(q[:, 6] * q[:, 3]).sum() / q[:, 3].sum() / 1e6, cut_km3=q[:, 7].sum() / 1e9, exported_in_turns_km3=q[:, 8].sum() / 1e9, left_in_place_km3=q[:, 9].sum() / 1e9)
+    if sp.counts is not None: (out / 'counts.json').write_text(json.dumps(sp.counts))
     if sp.bars is not None: rep['bars'] = dict(zip('attempts area_m2 loose_m3 cleared not_cleared removed_m3 years_m2 under_1_cm old_years_m2 level_with_sea'.split(), map(float, sp.bars)))
     (out / 'run.json').write_text(json.dumps(rep, indent=1)); I.save('stage1'); (out / 'stage1-hist.npz').unlink(missing_ok=True)
     print(seed, step, *opt, 'land %.1f km2 mean %.0f m max %.0f m | rivers lower %.1f raise %.1f' % (rep['land_km2'], rep['mean_height'], rep['highest'], rep['movers']['fluvial13']['lowered'], rep['movers']['fluvial13']['raised']), 'err %.0e' % rep['worst_mass_error'], '%.0f s' % rep['seconds'])
