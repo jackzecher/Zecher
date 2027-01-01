@@ -4,7 +4,7 @@ Same surface query, 5 cm footprint and 4 mm wet threshold as validation/continui
   replicate  the original quarter-point test
   census     every exported segment, one transverse section every 5 cm along the channel
   plan       connectivity in the original 2.4 m window and a 4.8 m window, at every census break
-             and at random river positions drawn by length before looking at any depth
+             and at random river positions drawn by channel length with a fixed seed, never by depth
 Run from the repository root:  python Icefall-G13/g14/review/probe.py SEED OUTPUT.json [VIEWER.html]
 """
 import json, os, shutil, sys, time

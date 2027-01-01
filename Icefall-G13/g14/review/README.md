@@ -6,7 +6,7 @@ Independent audit of `island-skeleton` at `222915cb21a4b95d6cd90063a5ec392e26ffb
 
 1. **The stored evidence reproduces.** A separately written breadth-first search agrees with every stored bypass verdict (80 masks, 4 rules, 2 path definitions, 0 disagreements). Rerunning the quarter-point test gives exactly 49 and 31 dry sections.
 2. **80 is a count of failed samples, and should not be read as a count of river breaks.** One section every 5 cm along every exported segment finds 1,006 dry breaks. All 80 original flags fall inside them.
-3. **A third of the quarter-point tests could not fail in practice.** Controls sit at equal fractions of a segment, so 1/4, 1/2 and 3/4 often land on a section whose stage was already solved around its stones. 52,216 of 159,360 tests did, with 0 failures. All 80 failures are among the other 107,144.
+3. **A third of the quarter-point tests landed on sections already solved, and none of those failed.** Controls sit at equal fractions of a segment, so 1/4, 1/2 and 3/4 often land on a section whose stage was already solved around its stones. 52,216 of 159,360 tests did, with 0 failures. All 80 failures are among the other 107,144.
 4. **The overall dry rate was still about right.** 80/159,360 = 0.050% against 0.050% in the full scan. The quarter points hit solved sections too often and mid-interval positions too often, and the two effects roughly cancel. A future candidate with a different control spacing could lose that balance, so the quarter test should not be used to compare candidates.
 5. **Most breaks have no local way around.** 615 of 1,006 have no wet path in the original 2.4 m window under any of the four rules.
 6. **Fully dry sections are a good detector of blocked windows.** At 3,000 random positions, 15 windows had no path, and none of those had water in every row between the banks.
@@ -75,4 +75,4 @@ python Icefall-G13/g14/review/probe.py 281115 probe-281115.json
 python Icefall-G13/g14/review/probe.py 321492 probe-321492.json
 ```
 
-Masks take 3 s. The two probes took 58 s and 47 s running together on 4 CPU cores. The random positions use NumPy seed 20270101 and were drawn before any depth was read.
+Masks take 3 s. The two probes took 58 s and 47 s running together on 4 CPU cores. The random positions come from NumPy seed 20270101 and channel length only. No depth reading influences them.
