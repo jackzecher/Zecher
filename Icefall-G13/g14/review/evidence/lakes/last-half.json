@@ -1,0 +1,1131 @@
+{
+ "half281": {
+  "step_years": 200.0,
+  "land_km2": 166.64,
+  "saved": {
+   "bare": 13.55,
+   "lone": 2707
+  },
+  "steps": [
+   {
+    "number": 1728,
+    "before": {
+     "bare": 13.55,
+     "lone": 2707
+    },
+    "processes": {
+     "fluvial13": {
+      "made": 2.689,
+      "lost": 0.017,
+      "made_inland": 2.67,
+      "lost_inland": 0.017
+     },
+     "lateral": {
+      "made": 0.177,
+      "lost": 0.0,
+      "made_inland": 0.177,
+      "lost_inland": 0.0
+     },
+     "chutes": {
+      "made": 0.104,
+      "lost": 0.0,
+      "made_inland": 0.102,
+      "lost_inland": 0.0
+     },
+     "slips": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "creep": {
+      "made": 0.054,
+      "lost": 12.421,
+      "made_inland": 0.052,
+      "lost_inland": 12.178
+     },
+     "slides": {
+      "made": 0.046,
+      "lost": 0.001,
+      "made_inland": 0.046,
+      "lost_inland": 0.001
+     },
+     "coast13": {
+      "made": 0.121,
+      "lost": 0.0,
+      "made_inland": 0.015,
+      "lost_inland": 0.0
+     },
+     "mouths13": {
+      "made": 0.0,
+      "lost": 0.022,
+      "made_inland": 0.0,
+      "lost_inland": 0.004
+     },
+     "drift": {
+      "made": 0.064,
+      "lost": 0.065,
+      "made_inland": 0.005,
+      "lost_inland": 0.01
+     },
+     "dunes": {
+      "made": 0.0,
+      "lost": 0.001,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     }
+    },
+    "sequence": [
+     {
+      "call": "fluvial13",
+      "bare_after": 15.16,
+      "lone_after": 2485
+     },
+     {
+      "call": "lateral",
+      "bare_after": 15.26,
+      "lone_after": 2555
+     },
+     {
+      "call": "chutes",
+      "bare_after": 15.33,
+      "lone_after": 2530
+     },
+     {
+      "call": "slips",
+      "bare_after": 15.33,
+      "lone_after": 2530
+     },
+     {
+      "call": "creep",
+      "bare_after": 7.9,
+      "lone_after": 667
+     },
+     {
+      "call": "slides",
+      "bare_after": 7.93,
+      "lone_after": 665
+     },
+     {
+      "call": "coast13",
+      "bare_after": 8.0,
+      "lone_after": 670
+     },
+     {
+      "call": "mouths13",
+      "bare_after": 7.99,
+      "lone_after": 684
+     },
+     {
+      "call": "drift",
+      "bare_after": 7.99,
+      "lone_after": 666
+     },
+     {
+      "call": "dunes",
+      "bare_after": 7.99,
+      "lone_after": 666
+     }
+    ]
+   },
+   {
+    "number": 1729,
+    "before": {
+     "bare": 7.99,
+     "lone": 666
+    },
+    "processes": {
+     "fluvial13": {
+      "made": 3.344,
+      "lost": 0.009,
+      "made_inland": 3.317,
+      "lost_inland": 0.008
+     },
+     "dump": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "lateral": {
+      "made": 0.178,
+      "lost": 0.0,
+      "made_inland": 0.178,
+      "lost_inland": 0.0
+     },
+     "chutes": {
+      "made": 0.2,
+      "lost": 0.0,
+      "made_inland": 0.195,
+      "lost_inland": 0.0
+     },
+     "slips": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "creep": {
+      "made": 0.023,
+      "lost": 7.384,
+      "made_inland": 0.023,
+      "lost_inland": 7.258
+     },
+     "slides": {
+      "made": 0.011,
+      "lost": 0.0,
+      "made_inland": 0.011,
+      "lost_inland": 0.0
+     },
+     "repose": {
+      "made": 9.585,
+      "lost": 0.215,
+      "made_inland": 9.452,
+      "lost_inland": 0.214
+     },
+     "coast13": {
+      "made": 0.078,
+      "lost": 0.0,
+      "made_inland": 0.019,
+      "lost_inland": 0.0
+     },
+     "mouths13": {
+      "made": 0.0,
+      "lost": 0.035,
+      "made_inland": 0.0,
+      "lost_inland": 0.007
+     },
+     "drift": {
+      "made": 0.101,
+      "lost": 0.04,
+      "made_inland": 0.008,
+      "lost_inland": 0.013
+     },
+     "dunes": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "spread_pc": {
+      "made": 4.04,
+      "lost": 0.623,
+      "made_inland": 3.876,
+      "lost_inland": 0.538
+     }
+    },
+    "sequence": [
+     {
+      "call": "fluvial13",
+      "bare_after": 9.99,
+      "lone_after": 769
+     },
+     {
+      "call": "dump",
+      "bare_after": 9.99,
+      "lone_after": 769
+     },
+     {
+      "call": "lateral",
+      "bare_after": 10.1,
+      "lone_after": 866
+     },
+     {
+      "call": "chutes",
+      "bare_after": 10.22,
+      "lone_after": 851
+     },
+     {
+      "call": "slips",
+      "bare_after": 10.22,
+      "lone_after": 851
+     },
+     {
+      "call": "creep",
+      "bare_after": 5.8,
+      "lone_after": 636
+     },
+     {
+      "call": "slides",
+      "bare_after": 5.81,
+      "lone_after": 636
+     },
+     {
+      "call": "repose",
+      "bare_after": 11.43,
+      "lone_after": 534
+     },
+     {
+      "call": "coast13",
+      "bare_after": 11.48,
+      "lone_after": 552
+     },
+     {
+      "call": "mouths13",
+      "bare_after": 11.46,
+      "lone_after": 556
+     },
+     {
+      "call": "drift",
+      "bare_after": 11.49,
+      "lone_after": 529
+     },
+     {
+      "call": "dunes",
+      "bare_after": 11.49,
+      "lone_after": 529
+     },
+     {
+      "call": "spread_pc",
+      "bare_after": 13.54,
+      "lone_after": 2609
+     }
+    ]
+   }
+  ]
+ },
+ "half321": {
+  "step_years": 200.0,
+  "land_km2": 118.54,
+  "saved": {
+   "bare": 17.18,
+   "lone": 2306
+  },
+  "steps": [
+   {
+    "number": 1728,
+    "before": {
+     "bare": 17.18,
+     "lone": 2306
+    },
+    "processes": {
+     "fluvial13": {
+      "made": 2.248,
+      "lost": 0.011,
+      "made_inland": 2.234,
+      "lost_inland": 0.011
+     },
+     "lateral": {
+      "made": 0.168,
+      "lost": 0.0,
+      "made_inland": 0.168,
+      "lost_inland": 0.0
+     },
+     "chutes": {
+      "made": 0.09,
+      "lost": 0.0,
+      "made_inland": 0.09,
+      "lost_inland": 0.0
+     },
+     "slips": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "creep": {
+      "made": 0.029,
+      "lost": 11.869,
+      "made_inland": 0.028,
+      "lost_inland": 11.691
+     },
+     "slides": {
+      "made": 0.014,
+      "lost": 0.0,
+      "made_inland": 0.013,
+      "lost_inland": 0.0
+     },
+     "coast13": {
+      "made": 0.112,
+      "lost": 0.0,
+      "made_inland": 0.018,
+      "lost_inland": 0.0
+     },
+     "mouths13": {
+      "made": 0.0,
+      "lost": 0.034,
+      "made_inland": 0.0,
+      "lost_inland": 0.007
+     },
+     "drift": {
+      "made": 0.047,
+      "lost": 0.052,
+      "made_inland": 0.006,
+      "lost_inland": 0.01
+     },
+     "dunes": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     }
+    },
+    "sequence": [
+     {
+      "call": "fluvial13",
+      "bare_after": 19.07,
+      "lone_after": 2091
+     },
+     {
+      "call": "lateral",
+      "bare_after": 19.21,
+      "lone_after": 2117
+     },
+     {
+      "call": "chutes",
+      "bare_after": 19.28,
+      "lone_after": 2098
+     },
+     {
+      "call": "slips",
+      "bare_after": 19.28,
+      "lone_after": 2098
+     },
+     {
+      "call": "creep",
+      "bare_after": 9.29,
+      "lone_after": 479
+     },
+     {
+      "call": "slides",
+      "bare_after": 9.3,
+      "lone_after": 479
+     },
+     {
+      "call": "coast13",
+      "bare_after": 9.4,
+      "lone_after": 478
+     },
+     {
+      "call": "mouths13",
+      "bare_after": 9.37,
+      "lone_after": 500
+     },
+     {
+      "call": "drift",
+      "bare_after": 9.37,
+      "lone_after": 479
+     },
+     {
+      "call": "dunes",
+      "bare_after": 9.37,
+      "lone_after": 479
+     }
+    ]
+   },
+   {
+    "number": 1729,
+    "before": {
+     "bare": 9.37,
+     "lone": 479
+    },
+    "processes": {
+     "fluvial13": {
+      "made": 2.894,
+      "lost": 0.006,
+      "made_inland": 2.875,
+      "lost_inland": 0.005
+     },
+     "lateral": {
+      "made": 0.159,
+      "lost": 0.0,
+      "made_inland": 0.159,
+      "lost_inland": 0.0
+     },
+     "chutes": {
+      "made": 0.173,
+      "lost": 0.0,
+      "made_inland": 0.172,
+      "lost_inland": 0.0
+     },
+     "slips": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "creep": {
+      "made": 0.026,
+      "lost": 6.092,
+      "made_inland": 0.025,
+      "lost_inland": 6.006
+     },
+     "slides": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "repose": {
+      "made": 8.651,
+      "lost": 0.169,
+      "made_inland": 8.614,
+      "lost_inland": 0.168
+     },
+     "coast13": {
+      "made": 0.088,
+      "lost": 0.0,
+      "made_inland": 0.024,
+      "lost_inland": 0.0
+     },
+     "mouths13": {
+      "made": 0.0,
+      "lost": 0.037,
+      "made_inland": 0.0,
+      "lost_inland": 0.011
+     },
+     "drift": {
+      "made": 0.073,
+      "lost": 0.043,
+      "made_inland": 0.006,
+      "lost_inland": 0.012
+     },
+     "dunes": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "spread_pc": {
+      "made": 4.102,
+      "lost": 0.54,
+      "made_inland": 3.932,
+      "lost_inland": 0.495
+     }
+    },
+    "sequence": [
+     {
+      "call": "fluvial13",
+      "bare_after": 11.8,
+      "lone_after": 616
+     },
+     {
+      "call": "lateral",
+      "bare_after": 11.94,
+      "lone_after": 669
+     },
+     {
+      "call": "chutes",
+      "bare_after": 12.08,
+      "lone_after": 661
+     },
+     {
+      "call": "slips",
+      "bare_after": 12.08,
+      "lone_after": 661
+     },
+     {
+      "call": "creep",
+      "bare_after": 6.97,
+      "lone_after": 453
+     },
+     {
+      "call": "slides",
+      "bare_after": 6.97,
+      "lone_after": 454
+     },
+     {
+      "call": "repose",
+      "bare_after": 14.12,
+      "lone_after": 413
+     },
+     {
+      "call": "coast13",
+      "bare_after": 14.2,
+      "lone_after": 424
+     },
+     {
+      "call": "mouths13",
+      "bare_after": 14.16,
+      "lone_after": 437
+     },
+     {
+      "call": "drift",
+      "bare_after": 14.19,
+      "lone_after": 410
+     },
+     {
+      "call": "dunes",
+      "bare_after": 14.19,
+      "lone_after": 410
+     },
+     {
+      "call": "spread_pc",
+      "bare_after": 17.2,
+      "lone_after": 2365
+     }
+    ]
+   }
+  ]
+ },
+ "splithalf281": {
+  "step_years": 200.0,
+  "land_km2": 168.19,
+  "saved": {
+   "bare": 13.33,
+   "lone": 2610
+  },
+  "steps": [
+   {
+    "number": 1728,
+    "before": {
+     "bare": 13.33,
+     "lone": 2610
+    },
+    "processes": {
+     "fluvial13": {
+      "made": 2.711,
+      "lost": 0.015,
+      "made_inland": 2.691,
+      "lost_inland": 0.015
+     },
+     "dump": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "lateral": {
+      "made": 0.205,
+      "lost": 0.0,
+      "made_inland": 0.205,
+      "lost_inland": 0.0
+     },
+     "chutes": {
+      "made": 0.096,
+      "lost": 0.0,
+      "made_inland": 0.095,
+      "lost_inland": 0.0
+     },
+     "slips": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "creep": {
+      "made": 0.055,
+      "lost": 12.807,
+      "made_inland": 0.055,
+      "lost_inland": 12.571
+     },
+     "slides": {
+      "made": 0.001,
+      "lost": 0.0,
+      "made_inland": 0.001,
+      "lost_inland": 0.0
+     },
+     "coast13": {
+      "made": 0.128,
+      "lost": 0.0,
+      "made_inland": 0.011,
+      "lost_inland": 0.0
+     },
+     "mouths13": {
+      "made": 0.0,
+      "lost": 0.031,
+      "made_inland": 0.0,
+      "lost_inland": 0.003
+     },
+     "drift": {
+      "made": 0.088,
+      "lost": 0.055,
+      "made_inland": 0.014,
+      "lost_inland": 0.007
+     },
+     "dunes": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     }
+    },
+    "sequence": [
+     {
+      "call": "fluvial13",
+      "bare_after": 14.94,
+      "lone_after": 2433
+     },
+     {
+      "call": "dump",
+      "bare_after": 14.94,
+      "lone_after": 2433
+     },
+     {
+      "call": "lateral",
+      "bare_after": 15.06,
+      "lone_after": 2524
+     },
+     {
+      "call": "chutes",
+      "bare_after": 15.11,
+      "lone_after": 2514
+     },
+     {
+      "call": "slips",
+      "bare_after": 15.11,
+      "lone_after": 2514
+     },
+     {
+      "call": "creep",
+      "bare_after": 7.53,
+      "lone_after": 618
+     },
+     {
+      "call": "slides",
+      "bare_after": 7.53,
+      "lone_after": 620
+     },
+     {
+      "call": "coast13",
+      "bare_after": 7.61,
+      "lone_after": 625
+     },
+     {
+      "call": "mouths13",
+      "bare_after": 7.59,
+      "lone_after": 635
+     },
+     {
+      "call": "drift",
+      "bare_after": 7.61,
+      "lone_after": 620
+     },
+     {
+      "call": "dunes",
+      "bare_after": 7.61,
+      "lone_after": 620
+     }
+    ]
+   },
+   {
+    "number": 1729,
+    "before": {
+     "bare": 7.61,
+     "lone": 620
+    },
+    "processes": {
+     "fluvial13": {
+      "made": 3.37,
+      "lost": 0.009,
+      "made_inland": 3.344,
+      "lost_inland": 0.009
+     },
+     "dump": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "lateral": {
+      "made": 0.198,
+      "lost": 0.0,
+      "made_inland": 0.198,
+      "lost_inland": 0.0
+     },
+     "chutes": {
+      "made": 0.188,
+      "lost": 0.0,
+      "made_inland": 0.183,
+      "lost_inland": 0.0
+     },
+     "slips": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "creep": {
+      "made": 0.035,
+      "lost": 7.125,
+      "made_inland": 0.034,
+      "lost_inland": 6.982
+     },
+     "slides": {
+      "made": 0.142,
+      "lost": 0.002,
+      "made_inland": 0.142,
+      "lost_inland": 0.002
+     },
+     "repose": {
+      "made": 9.684,
+      "lost": 0.229,
+      "made_inland": 9.572,
+      "lost_inland": 0.228
+     },
+     "coast13": {
+      "made": 0.091,
+      "lost": 0.0,
+      "made_inland": 0.019,
+      "lost_inland": 0.0
+     },
+     "mouths13": {
+      "made": 0.0,
+      "lost": 0.039,
+      "made_inland": 0.0,
+      "lost_inland": 0.01
+     },
+     "drift": {
+      "made": 0.139,
+      "lost": 0.043,
+      "made_inland": 0.021,
+      "lost_inland": 0.01
+     },
+     "dunes": {
+      "made": 0.0,
+      "lost": 0.001,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "spread_pc": {
+      "made": 3.967,
+      "lost": 0.673,
+      "made_inland": 3.811,
+      "lost_inland": 0.577
+     }
+    },
+    "sequence": [
+     {
+      "call": "fluvial13",
+      "bare_after": 9.61,
+      "lone_after": 747
+     },
+     {
+      "call": "dump",
+      "bare_after": 9.61,
+      "lone_after": 747
+     },
+     {
+      "call": "lateral",
+      "bare_after": 9.73,
+      "lone_after": 851
+     },
+     {
+      "call": "chutes",
+      "bare_after": 9.84,
+      "lone_after": 855
+     },
+     {
+      "call": "slips",
+      "bare_after": 9.84,
+      "lone_after": 855
+     },
+     {
+      "call": "creep",
+      "bare_after": 5.62,
+      "lone_after": 572
+     },
+     {
+      "call": "slides",
+      "bare_after": 5.71,
+      "lone_after": 573
+     },
+     {
+      "call": "repose",
+      "bare_after": 11.33,
+      "lone_after": 525
+     },
+     {
+      "call": "coast13",
+      "bare_after": 11.38,
+      "lone_after": 541
+     },
+     {
+      "call": "mouths13",
+      "bare_after": 11.36,
+      "lone_after": 550
+     },
+     {
+      "call": "drift",
+      "bare_after": 11.42,
+      "lone_after": 525
+     },
+     {
+      "call": "dunes",
+      "bare_after": 11.42,
+      "lone_after": 526
+     },
+     {
+      "call": "spread_pc",
+      "bare_after": 13.37,
+      "lone_after": 2692
+     }
+    ]
+   }
+  ]
+ },
+ "splithalf321": {
+  "step_years": 200.0,
+  "land_km2": 119.82,
+  "saved": {
+   "bare": 19.14,
+   "lone": 2515
+  },
+  "steps": [
+   {
+    "number": 1728,
+    "before": {
+     "bare": 19.14,
+     "lone": 2515
+    },
+    "processes": {
+     "fluvial13": {
+      "made": 1.895,
+      "lost": 0.017,
+      "made_inland": 1.885,
+      "lost_inland": 0.017
+     },
+     "lateral": {
+      "made": 0.155,
+      "lost": 0.0,
+      "made_inland": 0.155,
+      "lost_inland": 0.0
+     },
+     "chutes": {
+      "made": 0.102,
+      "lost": 0.0,
+      "made_inland": 0.102,
+      "lost_inland": 0.0
+     },
+     "slips": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "creep": {
+      "made": 0.042,
+      "lost": 12.786,
+      "made_inland": 0.042,
+      "lost_inland": 12.604
+     },
+     "slides": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "coast13": {
+      "made": 0.096,
+      "lost": 0.0,
+      "made_inland": 0.011,
+      "lost_inland": 0.0
+     },
+     "mouths13": {
+      "made": 0.0,
+      "lost": 0.019,
+      "made_inland": 0.0,
+      "lost_inland": 0.003
+     },
+     "drift": {
+      "made": 0.05,
+      "lost": 0.053,
+      "made_inland": 0.006,
+      "lost_inland": 0.006
+     },
+     "dunes": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     }
+    },
+    "sequence": [
+     {
+      "call": "fluvial13",
+      "bare_after": 20.7,
+      "lone_after": 2362
+     },
+     {
+      "call": "lateral",
+      "bare_after": 20.83,
+      "lone_after": 2375
+     },
+     {
+      "call": "chutes",
+      "bare_after": 20.92,
+      "lone_after": 2351
+     },
+     {
+      "call": "slips",
+      "bare_after": 20.92,
+      "lone_after": 2351
+     },
+     {
+      "call": "creep",
+      "bare_after": 10.28,
+      "lone_after": 510
+     },
+     {
+      "call": "slides",
+      "bare_after": 10.28,
+      "lone_after": 510
+     },
+     {
+      "call": "coast13",
+      "bare_after": 10.36,
+      "lone_after": 517
+     },
+     {
+      "call": "mouths13",
+      "bare_after": 10.35,
+      "lone_after": 527
+     },
+     {
+      "call": "drift",
+      "bare_after": 10.35,
+      "lone_after": 511
+     },
+     {
+      "call": "dunes",
+      "bare_after": 10.35,
+      "lone_after": 511
+     }
+    ]
+   },
+   {
+    "number": 1729,
+    "before": {
+     "bare": 10.35,
+     "lone": 511
+    },
+    "processes": {
+     "fluvial13": {
+      "made": 2.642,
+      "lost": 0.006,
+      "made_inland": 2.625,
+      "lost_inland": 0.005
+     },
+     "lateral": {
+      "made": 0.153,
+      "lost": 0.0,
+      "made_inland": 0.153,
+      "lost_inland": 0.0
+     },
+     "chutes": {
+      "made": 0.185,
+      "lost": 0.0,
+      "made_inland": 0.183,
+      "lost_inland": 0.0
+     },
+     "slips": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "creep": {
+      "made": 0.029,
+      "lost": 6.298,
+      "made_inland": 0.027,
+      "lost_inland": 6.213
+     },
+     "slides": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "repose": {
+      "made": 10.051,
+      "lost": 0.198,
+      "made_inland": 10.0,
+      "lost_inland": 0.197
+     },
+     "coast13": {
+      "made": 0.077,
+      "lost": 0.0,
+      "made_inland": 0.016,
+      "lost_inland": 0.0
+     },
+     "mouths13": {
+      "made": 0.0,
+      "lost": 0.035,
+      "made_inland": 0.0,
+      "lost_inland": 0.007
+     },
+     "drift": {
+      "made": 0.09,
+      "lost": 0.04,
+      "made_inland": 0.013,
+      "lost_inland": 0.01
+     },
+     "dunes": {
+      "made": 0.0,
+      "lost": 0.0,
+      "made_inland": 0.0,
+      "lost_inland": 0.0
+     },
+     "spread_pc": {
+      "made": 4.38,
+      "lost": 0.635,
+      "made_inland": 4.223,
+      "lost_inland": 0.581
+     }
+    },
+    "sequence": [
+     {
+      "call": "fluvial13",
+      "bare_after": 12.55,
+      "lone_after": 651
+     },
+     {
+      "call": "lateral",
+      "bare_after": 12.67,
+      "lone_after": 710
+     },
+     {
+      "call": "chutes",
+      "bare_after": 12.83,
+      "lone_after": 711
+     },
+     {
+      "call": "slips",
+      "bare_after": 12.83,
+      "lone_after": 711
+     },
+     {
+      "call": "creep",
+      "bare_after": 7.59,
+      "lone_after": 445
+     },
+     {
+      "call": "slides",
+      "bare_after": 7.59,
+      "lone_after": 445
+     },
+     {
+      "call": "repose",
+      "bare_after": 15.82,
+      "lone_after": 381
+     },
+     {
+      "call": "coast13",
+      "bare_after": 15.88,
+      "lone_after": 401
+     },
+     {
+      "call": "mouths13",
+      "bare_after": 15.85,
+      "lone_after": 403
+     },
+     {
+      "call": "drift",
+      "bare_after": 15.89,
+      "lone_after": 378
+     },
+     {
+      "call": "dunes",
+      "bare_after": 15.89,
+      "lone_after": 378
+     },
+     {
+      "call": "spread_pc",
+      "bare_after": 19.02,
+      "lone_after": 2527
+     }
+    ]
+   }
+  ]
+ }
+}
