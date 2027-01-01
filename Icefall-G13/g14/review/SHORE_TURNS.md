@@ -525,6 +525,29 @@ Registered 20:50 UTC. Known: a short trial to 8.5 million years ago on 281115. T
 59. Over stage 1 with F = 1, 8 and 16 turns differ by less than 3 km³ of wave rock, on both seeds.
 60. Over stage 1 with F = 1 and 8 turns, waves take less than 25 km³, on both seeds.
 
+**What single steps show.** Rock broken by waves in one step of 25,000 years, km³, with 8 / 32 / 256 turns, each time from the same state:
+
+| Seed | Date, million years ago | F = 0, the sand bar rule | F = 0.5 | F = 1 | 8 against 256 turns, F = 0 | F = 0.5 | F = 1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 281115 | 7.25 | 0.093 / 0.052 / 0.040 | 0.036 / 0.026 / 0.023 | 0.033 / 0.023 / 0.020 | 2.30 | 1.56 | 1.60 |
+| 281115 | 5.08 | 0.116 / 0.060 / 0.046 | 0.036 / 0.027 / 0.024 | 0.033 / 0.024 / 0.021 | 2.54 | 1.49 | 1.59 |
+| 281115 | 3.80 | 0.030 / 0.018 / 0.014 | 0.019 / 0.015 / 0.013 | 0.019 / 0.016 / 0.013 | 2.15 | 1.49 | 1.46 |
+| 281115 | 3.00 | 0.213 / 0.120 / 0.085 | 0.113 / 0.075 / 0.057 | 0.106 / 0.067 / 0.051 | 2.51 | 1.96 | 2.07 |
+| 321492 | 7.25 | 0.117 / 0.063 / 0.049 | 0.044 / 0.032 / 0.029 | 0.039 / 0.027 / 0.024 | 2.40 | 1.52 | 1.60 |
+| 321492 | 5.08 | 0.102 / 0.048 / 0.039 | 0.038 / 0.027 / 0.024 | 0.035 / 0.025 / 0.023 | 2.62 | 1.56 | 1.51 |
+| 321492 | 3.80 | 0.043 / 0.018 / 0.012 | 0.022 / 0.015 / 0.011 | 0.021 / 0.015 / 0.012 | 3.59 | 1.90 | 1.75 |
+| 321492 | 3.00 | 0.233 / 0.109 / 0.068 | 0.099 / 0.062 / 0.045 | 0.093 / 0.058 / 0.042 | 3.44 | 2.20 | 2.22 |
+
+- The dependence on the number of turns gets weaker. 8 turns with F = 1 are about as close to their own limit as 16 turns of the sand bar rule, 32 turns about as close as 64. It does not go away.
+- The limit itself moves. With 256 turns, F = 1 takes only 46 to 62% of the rock of the sand bar rule on six of the eight rows, and about the same on the two at 3.80 million years. So the rule does not only repair the order within a turn. It slows the waves down, because a pile now lies on the place of every cliff that falls, however short the turn.
+
+**Guess 57 right. Guess 58 wrong,** the ratio is 1.46 to 2.22 and falls below 1.5 on only one date.
+
+Registered 20:57 UTC, for links that turn uphill, 8 turns, pooled over stage 1. GPT's results with the sand bar rule in its own engine were known, those with the debris rule were not.
+
+61. With F = 1 the uphill share is lower than with the sand bar rule, on both seeds.
+62. It stays above the share of the three repairs alone, 4.8 and 5.1%, on both seeds.
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
