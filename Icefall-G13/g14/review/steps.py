@@ -1,5 +1,5 @@
 """Does the length of the time step change the island? Form stage 1 (11 to 2.7 million years ago) from nothing with a chosen step and book every process.
-Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N] [river=N] [rain=1] [sea=YEARS]      STEP in years, 25000 is the standard. Engine files are not changed.
+Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N] [river=N] [rain=1] [sea=YEARS] [slides=N]      STEP in years, 25000 is the standard. Engine files are not changed.
 draw shifts every random seed. coast splits only the wave attack into N parts, each with a fresh wave exposure map, at the sea level of the step (still) or of its own time (moving).
 shared is still, and the river mouths also get the last map, as in coast_split.py. With still and moving they keep the map of the step.
 coast=1:fresh makes a fresh exposure map in every step but does not split the attack. weather splits soil production and creep into N parts that take turns.
@@ -7,7 +7,7 @@ map=K makes the wave map of the split attack K times finer than the 240 m of sta
 lakes=real gives lake mobility only to ground where water stood at routing, as in real_lakes.py. See DRY_SLOPES.md.
 rate=F multiplies the soil production rate of the model by F.
 creep=N divides only the downhill movement of soil within a step into N times as many parts. Soil is still made once, at the start. See SLOPE_BUDGET.md.
-river=N calls river erosion and transport N times with a step N times shorter, on the same flow routes. rain=1 makes the rain map new in every step instead of every fourth. sea=YEARS holds the sea level that a run with that step would use. See EARLY_STEPS.md.
+river=N calls river erosion and transport N times with a step N times shorter, on the same flow routes. slides=N calls the landslide test N times with a step N times shorter and new random numbers. rain=1 makes the rain map new in every step instead of every fourth. sea=YEARS holds the sea level that a run with that step would use. See EARLY_STEPS.md.
 soil=follow lets soil form while it is being carried off, at the rate at which the same place lost soil since the last step. With no loss, or very short steps, it is the formula of the model.
 coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step.
 Per process, in km3 over the whole domain: rock removed, ground lowered (sum over places that went down in the call) and ground raised. Ends with land area, mean and highest land, and the sea level used.
@@ -22,7 +22,7 @@ MOVERS = 'fluvial13 dump lateral chutes slips creep slides repose coast13 mouths
 
 class Split:
     """Stands between the model and its library and changes only how wave attack and soil production are divided in time."""
-    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None; s.fine = int(o.get('map', 1)); s.rate = float(o.get('rate', 1)); s.cn = int(o.get('creep', 1)); s.rn = int(o.get('river', 1))
+    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None; s.fine = int(o.get('map', 1)); s.rate = float(o.get('rate', 1)); s.cn = int(o.get('creep', 1)); s.rn = int(o.get('river', 1)); s.ln = int(o.get('slides', 1))
     def __getattr__(s, k): return getattr(s.lib, k)
     def exposure(s, sea):   # the same sums as in form.advance
         from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
@@ -62,6 +62,11 @@ class Split:
         a = list(a); get = lambda q, n: np.ctypeslib.as_array(ct.cast(q, ct.POINTER(ct.c_double)), (n,)); v, d = s.form.v, s.form.d; load, bk, gl, dt = get(a[19], N), get(a[20], 8), get(a[14], N) / s.rn, a[13].value; L, B, r = np.zeros(N), np.zeros(8), 0.
         for _ in range(s.rn): l, b = np.zeros(N), np.zeros(8); a[13], a[14], a[19], a[20] = d(dt / s.rn), v(gl), v(l), v(b); r = s.lib.fluvial13(N, *a); L += l; B += b
         load += L; bk += B; return r
+    def slides(s, *a):
+        if s.ln == 1: return s.lib.slides(*a)
+        a = list(a); dt, seed = a[11].value, a[14].value; assert dt == s.isl_dt
+        for k in range(s.ln): a[11], a[14] = s.form.d(dt / s.ln), ct.c_uint64(seed + k * 10 ** 15); r = s.lib.slides(*a)
+        return r
     def route(s, *a): s.ice = np.ctypeslib.as_array(ct.cast(a[5], ct.POINTER(ct.c_double)), (a[0],)).copy(); return s.lib.route(*a)
 
 
@@ -83,7 +88,7 @@ def main(build, seed, out, step, *opt):
     if o.get('lakes') == 'real': from dry_lakes import Lakes; lib = Lakes(lib, True)
     sp = Split(lib, form, o); bk = form.lib = Books(sp, int(o.get('draw', 0))); I = form.Island(int(seed), out); bk.isl = sp.isl = I; I.shot = lambda: None; I.snap = {}; t = time.time(); err = []; go = I.advance; trace = []
     def advance(dt):
-        r = go(dt); err.append(abs(r[6])); b, A = I.f['bed'], I.mesh.area; L = b > 0
+        sp.isl_dt = dt; r = go(dt); err.append(abs(r[6])); b, A = I.f['bed'], I.mesh.area; L = b > 0
         if len(err) % max(1, round(500000 / float(step))) == 0: trace.append([float(I.t), round(float(A[L].sum() / 1e6), 2), round(float((b * A)[L].sum() / A[L].sum()), 1), round(float(b.max()), 1)])
         return r
     I.advance = advance

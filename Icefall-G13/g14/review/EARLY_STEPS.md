@@ -105,3 +105,15 @@ Registered 17:07 UTC, before the runs. Stage 1 only, both seeds, three repairs. 
 7. Rivers in 4 parts give at least half of the gain in height, on both seeds.
 8. None of the other four changes moves the height by a third of that gain.
 9. Rivers in 4 parts also give at least half of the thinner loose cover.
+
+**Second round.** Registered 17:14 UTC, after seeing the ten runs above. Two flaws in them: the wave repair already uses parts of 3,125 years at any step, so "12,500 years, waves in 4 parts" is the half-step run itself, bit for bit. And the run with the held sea had waves in 8 parts, so it changed two things.
+
+| Run | Change |
+|---|---|
+| 12,500 years, held sea, waves in 4 parts | the clean version |
+| 6,250 years, held sea, waves in 2 parts | does the effect of the processes alone settle? |
+| 25,000 years, slides in 4 parts | landslides |
+
+10. The clean held sea run lies within 3 m of the first one, on both seeds.
+11. From 12,500 to 6,250 years with the held sea, height rises by less than half of the first gain.
+12. Slides in 4 parts raise the land by at least 3 m on both seeds.
