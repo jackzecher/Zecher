@@ -286,6 +286,8 @@ The gap is closed at the end of stage 1 and opens again in stages 2 and 3, with 
 
 **Guess 27 wrong** on both seeds, 6.8 and 10.9 m instead of less than 4.3 and 4.5 m. **Guess 28 wrong,** the land is 3.0 m higher and 1.4 m lower instead of at least 5 m higher. **Guess 29 right,** gentle lowland changes by 1.7 and 0.3 km². **Guess 36 right** for the corrected version.
 
+**Turns without `river`, for comparison.** Today's mean height is 207.4 and 221.5 m, land 165.6 and 116.8 km², gentle lowland 53.2 and 26.8 km². Loads over 10 m get stuck in all six stages, up to 29,469 and 12,343 m thick. In stages 1 to 3 all of it is river load, in stages 5 and 6 more than half is wave debris, except in stage 5 on 321492.
+
 **Three repairs alone, for comparison.** Both runs equal the earlier histories of that build in every array. Stuck load by stage:
 
 | Seed | Stage | Stuck, km³ | Loads over 10 m thick | Thickest, m | Highest left at the end of its step, m |
@@ -355,6 +357,21 @@ Share of the rock at 128 turns for other bands: H = 0.55 m takes 0.87 to 1.06 ti
 - It does not shorten the wait either. With 8 turns the bars are 2.1 to 2.6 m high on average, more than the band, so the rule holds the waves for 1,770 to 2,000 years on average where the old one would hold them for 1,280 to 1,680 years. Only with many turns and thin layers is it a little faster, 79 to 89 instead of 88 to 93 years.
 
 **Guess 38 right,** all 57 arrays at the end of stage 1 are equal. **Guess 39 wrong** on all dates and both seeds, 2.2 to 3.6 times instead of below 1.5. **Guess 40 wrong** on all dates and both seeds, waves take less rock with the rule, 0.46 to 0.87 times.
+
+Whole of stage 1, full steps, with `river`, one run each. Height, land and gentle ground count from the sea level of 2.7 million years ago:
+
+| Seed | Rule and turns | Wave rock, km³ | All rock, km³ | Mean height, m | Land, km² | Gentle ground, km² |
+|---|---|---:|---:|---:|---:|---:|
+| 281115 | none, 8 turns | 56.0 | 236.7 | 170.7 | 325.8 | 218.7 |
+| 281115 | none, 16 turns | 48.3 | 235.8 | 170.6 | 331.5 | 220.5 |
+| 281115 | H = 1.1 m, 8 turns | 42.6 | 235.0 | 173.5 | 332.9 | 218.0 |
+| 281115 | H = 1.1 m, 16 turns | 35.7 | 234.5 | 172.3 | 338.5 | 223.0 |
+| 321492 | none, 8 turns | 56.8 | 203.5 | 170.5 | 275.7 | 181.5 |
+| 321492 | none, 16 turns | 46.9 | 202.6 | 168.9 | 286.0 | 189.5 |
+| 321492 | H = 1.1 m, 8 turns | 38.3 | 202.4 | 169.9 | 287.4 | 188.0 |
+| 321492 | H = 1.1 m, 16 turns | 30.1 | 201.3 | 170.9 | 292.6 | 190.6 |
+
+**Guess 41 wrong** on both seeds, 16 turns take 6.9 and 8.2 km³ less than 8.
 
 **Two waits that the rule leaves in place.** Found by reading the code. GPT does not count them in T6. A point below the sea that is not connected to it waits for a full crossing if it lies less than 0.6 m below, and is passed over until the next map of the sea if it lies deeper. `count=1` counts them. `bar=H:open` is my own change for a test: such ground joins the sea at once when a neighbour opens.
 
