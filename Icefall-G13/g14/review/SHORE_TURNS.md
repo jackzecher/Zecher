@@ -136,6 +136,22 @@ Wave debris that found no way to the sea and stayed on its point, km³:
 
 GPT found a pile of almost 1,000 m on one point at the shore in its build. The river mouth code can only send on what lies under water at the tide and is connected to the open sea. If a mouth is raised above that within the step, its whole load of the step stays on that one point. `mouth_piles.py` looks for this in stage 1 and separates river load from wave debris.
 
+**What the tracer found.** Whole of stage 1, full steps, volumes in km³:
+
+| Seed | Engine | River load | Stuck river load | Stuck wave debris | Loads over 100 m thick | Thickest, m | Highest left at the end of its step, m |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 281115 | Stock | 52.4 | 0.51 | 0.17 | 91 | 4,183 | 747 |
+| 281115 | Three repairs | 159.1 | 4.42 | 0.30 | 170 | 17,666 | 2,475 |
+| 281115 | Three repairs, turns | 166.0 | 7.95 | 0.00 | 305 | 15,263 | 1,341 |
+| 321492 | Stock | 31.8 | 0.82 | 0.22 | 132 | 3,583 | 285 |
+| 321492 | Three repairs | 123.5 | 3.24 | 0.34 | 244 | 11,675 | 2,616 |
+| 321492 | Three repairs, turns | 133.4 | 4.70 | 0.00 | 336 | 9,552 | 1,605 |
+
+- The fault is already in the stock engine. The three repairs make it worse, because they bring three to four times as much river load to the mouths. They should not be used without a repair of the mouths.
+- Almost every stuck point was sea when the step opened and above the tide when its load arrived. Shore sand then carries most of the pile away within the same step, but not all.
+- With turns, wave debris no longer gets stuck. More river load does, because debris of the earlier turns fills the mouths before the load arrives.
+- The sum agrees with book 4 of the mouth code to rounding in every step.
+
 **River load in turns.** `shore=N:own:river` lays down an equal part of the river load in every turn. Where the old mouth is no longer connected sea, the load follows the freshly drawn route to the first point that is. Nothing settles on the way.
 
 Registered 18:50 UTC. Short trials to 8.5 million years ago on 281115 were known. Turns without `river`: 62 stuck loads, all river load, the thickest 215 m, none left at the end of its step. With `river`: none.

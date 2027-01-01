@@ -1,0 +1,200 @@
+{
+ "seed": 281115,
+ "step": 25000.0,
+ "options": [
+  "soil=follow",
+  "lakes=real",
+  "coast=8:shared"
+ ],
+ "load_km3": 289.946,
+ "river_km3": 159.095,
+ "wave_km3": 130.851,
+ "stuck_km3": 4.72847,
+ "stuck_river_km3": 4.42452,
+ "stuck_wave_km3": 0.303941,
+ "stuck_river_on_opening_sea_km3": 4.42452,
+ "stuck_wave_on_opening_sea_km3": 0.303941,
+ "steps_with_any": 178,
+ "points": 1016,
+ "above_tide": 1016,
+ "over_10_m": 871,
+ "over_100_m": 170,
+ "over_10_m_km3": 4.71749,
+ "over_10_m_river_km3": 4.42235,
+ "thickest_m": 17665.6,
+ "most_left_at_end_of_step_m": 2474.56,
+ "left_at_end_of_step_km3": 0.202837,
+ "worst_difference_to_book": 3.4946e-17,
+ "largest": [
+  {
+   "year": -2750000.0,
+   "vertex": 3315,
+   "xy": [
+    19363,
+    9080
+   ],
+   "opening_sea": true,
+   "tide": -4.049,
+   "before": -3.856,
+   "after": 17661.7,
+   "end_of_step": 712.352,
+   "thickness": 17665.6,
+   "river_km3": 0.264395,
+   "wave_km3": 0.0,
+   "wave_share": 0.0
+  },
+  {
+   "year": -4550000.0,
+   "vertex": 4635,
+   "xy": [
+    22169,
+    9986
+   ],
+   "opening_sea": true,
+   "tide": -3.351,
+   "before": -3.238,
+   "after": 15257.1,
+   "end_of_step": 145.725,
+   "thickness": 15260.3,
+   "river_km3": 0.08938,
+   "wave_km3": 0.000167213,
+   "wave_share": 0.00186732
+  },
+  {
+   "year": -2875000.0,
+   "vertex": 4565,
+   "xy": [
+    21069,
+    10144
+   ],
+   "opening_sea": true,
+   "tide": 5.147,
+   "before": 5.161,
+   "after": 12641.8,
+   "end_of_step": 385.822,
+   "thickness": 12636.7,
+   "river_km3": 0.118251,
+   "wave_km3": 9.14289e-05,
+   "wave_share": 0.000772578
+  },
+  {
+   "year": -3125000.0,
+   "vertex": 4581,
+   "xy": [
+    21307,
+    10362
+   ],
+   "opening_sea": true,
+   "tide": 2.371,
+   "before": 2.547,
+   "after": 9627.41,
+   "end_of_step": 91.631,
+   "thickness": 9624.86,
+   "river_km3": 0.106715,
+   "wave_km3": 0.000339743,
+   "wave_share": 0.00317355
+  },
+  {
+   "year": -3625000.0,
+   "vertex": 4615,
+   "xy": [
+    21882,
+    10283
+   ],
+   "opening_sea": true,
+   "tide": -0.589,
+   "before": -0.248,
+   "after": 9134.96,
+   "end_of_step": 266.736,
+   "thickness": 9135.21,
+   "river_km3": 0.101391,
+   "wave_km3": 0.000291937,
+   "wave_share": 0.00287105
+  },
+  {
+   "year": -3125000.0,
+   "vertex": 4426,
+   "xy": [
+    19004,
+    10011
+   ],
+   "opening_sea": true,
+   "tide": 2.371,
+   "before": 2.395,
+   "after": 8597.43,
+   "end_of_step": 994.501,
+   "thickness": 8595.04,
+   "river_km3": 0.133851,
+   "wave_km3": 6.17139e-05,
+   "wave_share": 0.000460853
+  },
+  {
+   "year": -3650000.0,
+   "vertex": 17134,
+   "xy": [
+    27646,
+    18087
+   ],
+   "opening_sea": true,
+   "tide": -3.358,
+   "before": -3.068,
+   "after": 7957.96,
+   "end_of_step": 2471.49,
+   "thickness": 7961.03,
+   "river_km3": 0.164737,
+   "wave_km3": 0.000168449,
+   "wave_share": 0.00102149
+  },
+  {
+   "year": -7050000.0,
+   "vertex": 20436,
+   "xy": [
+    26683,
+    19283
+   ],
+   "opening_sea": true,
+   "tide": -6.923,
+   "before": -5.673,
+   "after": 7950.4,
+   "end_of_step": 298.751,
+   "thickness": 7956.08,
+   "river_km3": 0.0858817,
+   "wave_km3": 0.000398572,
+   "wave_share": 0.0046195
+  },
+  {
+   "year": -3625000.0,
+   "vertex": 20521,
+   "xy": [
+    28012,
+    19698
+   ],
+   "opening_sea": true,
+   "tide": -0.589,
+   "before": 0.114,
+   "after": 7833.0,
+   "end_of_step": 198.035,
+   "thickness": 7832.88,
+   "river_km3": 0.0987566,
+   "wave_km3": 0.000520362,
+   "wave_share": 0.00524152
+  },
+  {
+   "year": -3700000.0,
+   "vertex": 5858,
+   "xy": [
+    21660,
+    11435
+   ],
+   "opening_sea": true,
+   "tide": 9.505,
+   "before": 9.689,
+   "after": 7764.67,
+   "end_of_step": 309.901,
+   "thickness": 7754.98,
+   "river_km3": 0.103645,
+   "wave_km3": 0.000198811,
+   "wave_share": 0.00191452
+  }
+ ]
+}
