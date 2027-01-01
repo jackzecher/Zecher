@@ -1,9 +1,10 @@
 """Does the length of the time step change the island? Form stage 1 (11 to 2.7 million years ago) from nothing with a chosen step and book every process.
-Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K]      STEP in years, 25000 is the standard. Engine files are not changed.
+Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real]      STEP in years, 25000 is the standard. Engine files are not changed.
 draw shifts every random seed. coast splits only the wave attack into N parts, each with a fresh wave exposure map, at the sea level of the step (still) or of its own time (moving).
 shared is still, and the river mouths also get the last map, as in coast_split.py. With still and moving they keep the map of the step.
 coast=1:fresh makes a fresh exposure map in every step but does not split the attack. weather splits soil production and creep into N parts that take turns.
 map=K makes the wave map of the split attack K times finer than the 240 m of stage 1.
+lakes=real gives lake mobility only to ground where water stood at routing, as in real_lakes.py. See LAKES.md.
 rate=F multiplies the soil production rate of the model by F.
 soil=follow lets soil form while it is being carried off, at the rate at which the same place lost soil since the last step. With no loss, or very short steps, it is the formula of the model.
 coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step.
@@ -70,7 +71,9 @@ class Books:
 
 def main(build, seed, out, step, *opt):
     sys.path.insert(0, str(Path(build).resolve() / 'engine')); import form
-    out = Path(out); out.mkdir(parents=True); o = dict(x.split('=') for x in opt); sp = Split(form.lib, form, o); bk = form.lib = Books(sp, int(o.get('draw', 0))); I = form.Island(int(seed), out); bk.isl = sp.isl = I; I.shot = lambda: None; I.snap = {}; t = time.time(); err = []; go = I.advance; trace = []
+    out = Path(out); out.mkdir(parents=True); o = dict(x.split('=') for x in opt); lib = form.lib
+    if o.get('lakes') == 'real': from dry_lakes import Lakes; lib = Lakes(lib, True)
+    sp = Split(lib, form, o); bk = form.lib = Books(sp, int(o.get('draw', 0))); I = form.Island(int(seed), out); bk.isl = sp.isl = I; I.shot = lambda: None; I.snap = {}; t = time.time(); err = []; go = I.advance; trace = []
     def advance(dt):
         r = go(dt); err.append(abs(r[6])); b, A = I.f['bed'], I.mesh.area; L = b > 0
         if len(err) % max(1, round(500000 / float(step))) == 0: trace.append([float(I.t), round(float(A[L].sum() / 1e6), 2), round(float((b * A)[L].sum() / A[L].sum()), 1), round(float(b.max()), 1)])

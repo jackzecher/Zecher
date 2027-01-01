@@ -38,3 +38,15 @@ The replay with the engine unchanged gives back the saved values, 21.8, 24.4 and
 - This shows what one step does on finished islands. The rule acts in all 865 steps of a history. What the whole history looks like without it is not known yet.
 - Isolated bare spot here means a point with under 5 cm of cover whose neighbours all have more, at least two points from the sea.
 - No engine file is changed.
+
+## Whole histories without the rule, registered 14:39 UTC
+
+Stage 1 with `steps.py`, option `lakes=real`, original rock, both seeds: at 25,000, 6,250 and 3,125 years, and together with both repairs of STEPS.md at 25,000 and 6,250. Full histories with [`real_lakes.py`](real_lakes.py), which changes only this rule in an experimental copy: both seeds, standard steps and half steps.
+
+**Guesses**
+
+1. Less rock turns to soil in stage 1 at every step length, because soil stays longer, and the land stands higher.
+2. In full histories bare ground today falls below 16% on both seeds and the isolated bare spots fall by more than 80%.
+3. Loose cover on land today gets thicker by more than a quarter.
+4. Gentle lowland does not shrink by more than 3 km² on either seed. If it does, that is a cost to report.
+5. Halving the steps changes today's bare ground by less than 4 points, against 8 and 7 in the engine as it is.
