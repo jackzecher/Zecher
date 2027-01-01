@@ -66,7 +66,7 @@ def validate(rows,seed,group,archive):
         level, = [a for a in archive if a['step']==k and a['clock']=='dated']
         assert row['cold_series']==[max(0.,-t['ledger'][1]/125.) for t in level['records']]
         assert row['records'][-1]['ledger'][1]==level['records'][-1]['ledger'][1]
-        assert row['vs_fixed']['max_m']>=0.
+        assert min(row['vs_fixed']['max_m'],row['vs_dated']['max_m'])>=0.
     assert not seen
     print(seed,group,len(rows),'fixed sea, dated cold')
 
@@ -86,6 +86,8 @@ def pack(dest,group,source=None):
                 z = record9.direct(source,seed,group,row)
                 b = record9.direct(source,seed,control,fixed)
                 row['vs_fixed'] = compare(M,z,b)
+                dated, = [x for x in archive if x['clock']=='dated' and x['step']==k]
+                row['vs_dated'] = compare(M,z,record9.direct(source,seed,control,dated))
             validate(a,seed,group,archive)
             frozen(dest,name,a)
         validate(read(dest,name),seed,group,archive)

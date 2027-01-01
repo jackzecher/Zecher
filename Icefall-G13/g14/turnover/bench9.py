@@ -110,7 +110,9 @@ def trial(folder,seed,group,dates):
                 assert t['sha256']==row['sha256']
             if clock in previous:
                 row['previous'] = compare(s.mesh,bed,previous[clock])
-            if clock=='fixed':
+            # Temperature-only trials compare to archived dated and fixed
+            # controls during packing, without repeating the dated advance.
+            if clock=='fixed' and group not in ('thermal','thermalheld'):
                 row['vs_dated'] = compare(s.mesh,bed,previous['dated'])
             previous[clock] = bed
             with (dest/f'{k}_{n}_{clock}.npz').open('xb') as file:
