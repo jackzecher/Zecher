@@ -6,7 +6,8 @@
 
 - Today's islands stand 8 to 12 m higher and have 1 to 7 km² less gentle lowland. Both seeds and both roundings agree.
 - At quarter steps the height 200,000 years ago still rises, by a bit more than a third of the first gain. On 281115 half of the lost gentle lowland comes back.
-- I would not adopt it yet. Finding the process behind the rest is worth more.
+- **The main cause is found: waves act in one long bunch per step.** With half steps but waves bunched as before, the height gain is gone. See [the last section](#results-what-depends-on-the-step).
+- So I would not adopt halving. Letting waves take turns with the other processes more often looks like the better repair. That is not built or tested yet.
 
 GPT task 19. Registered 1 January 2027, 16:37 UTC, before the runs. Three repairs at the soil rate of the model, seeds 281115 and 321492.
 
@@ -123,3 +124,52 @@ Registered 17:07 UTC, before the runs. Stage 1 only, both seeds, three repairs. 
 **Last test.** Registered 17:23 UTC, after the rounds above. 12,500 years, but waves act only in every second step, for both steps at once, in 8 parts. So the wave attack is as in the full-step run: same dates, same sea, same parts. Everything else keeps half steps.
 
 13. This brings back at least half of the rock that waves no longer take at half steps, on both seeds. Then the bunching of the waves against the other processes is the cause.
+
+## Results: what depends on the step
+
+Stage 1, 11 to 2.7 million years ago. All numbers are changes against the full-step run, 281115 / 321492. Rock in km³ over the whole model area. In the full-step run soil making takes 128 / 95, waves 77 / 81, rivers with their banks 24 / 21. Three sets of draws differ by at most 0.8 in any of them. Height and gentle lowland count from the sea of the last date, 78 m below today, against the mean of four full-step runs.
+
+| One change | Soil making, rock | Waves, rock | Rivers, rock | Mean height, m | Gentle lowland, km² |
+|---|---:|---:|---:|---:|---:|
+| Half steps, 664 | +21.6 / +20.0 | −18.4 / −18.6 | −4.8 / −3.7 | +6.5 / +12.1 | −0.1 / −9.5 |
+| Quarter steps, 1,328 | +22.6 / +18.5 | −18.7 / −17.0 | −7.4 / −6.2 | +7.1 / +12.4 | +9.6 / −3.7 |
+| Half steps, sea of the full-step run | +22.3 / +23.2 | −19.4 / −22.5 | −4.1 / −3.2 | +10.0 / +16.6 | −9.2 / −19.0 |
+| Quarter steps, sea of the full-step run | +27.6 / +28.6 | −22.9 / −27.2 | −6.8 / −5.3 | +15.1 / +23.0 | −13.1 / −26.7 |
+| **Half steps, waves bunched as in the full-step run** | +11.9 / +9.4 | −5.3 / −5.2 | −5.2 / −4.2 | −1.4 / +2.1 | +1.0 / −2.0 |
+| Full steps, waves in twice as many parts, each with a fresh exposure map | +2.0 / +1.7 | −2.0 / −2.5 | +0.3 / +0.0 | −0.6 / +1.1 | +2.6 / −1.2 |
+| Full steps, slides in 4 parts, four times the draws | +0.5 / −0.3 | −0.6 / +0.0 | +0.0 / −0.1 | +0.9 / +0.0 | −0.4 / +1.5 |
+| Full steps, rivers in 4 parts on the same routes | +3.6 / +1.7 | −1.3 / −0.2 | −3.4 / −2.9 | +3.1 / +3.2 | +0.3 / −0.2 |
+| Full steps, soil movement in 16 parts | +2.5 / +1.5 | +0.0 / +0.4 | +0.0 / +0.0 | −3.9 / −3.6 | +2.0 / +2.0 |
+| Full steps, new rain map every step | +0.8 / −0.7 | −0.1 / +0.8 | −0.2 / −0.4 | −0.7 / −1.3 | +0.7 / +1.1 |
+
+1. **Bunched waves are the main cause of the height gain.** Each step first lifts the land, then lets rivers and slopes work, and then waves for the whole step at once. At half steps waves take 18.4 / 18.6 km³ less, although each wave part is as long as before. Bunch them again and 71 / 72% of that comes back, with about half of the extra soil making and nearly all of the height. My wave repair split the attack inside the bunch. It did not break up the bunch. Tested in stage 1 only, one run per seed.
+2. **The sampling of the sea works the other way.** A step uses one sea level, and 25,000 years samples a 41,000 year cycle thinly. With the sea of the full-step run held, finer steps raise the land more, and it has not settled at quarter steps. Finer sampling takes back part of the height and restores gentle lowland. So "half steps" mixes two opposite effects.
+3. **Rivers have not settled.** They take less rock with each halving. Rivers in 4 parts alone give about 3 m of height.
+4. **Fresher exposure maps, more random draws for slides and a fresher rain map** change little. Draws for banks and small slips were not tested apart.
+5. Finer soil movement lowers the land, as in [SLOPE_BUDGET.md](SLOPE_BUDGET.md).
+
+**When they part**, half against full steps:
+
+| Million years ago | Land, km² | Rock above the sea, km³ | Soil making | Waves | Rivers |
+|---:|---:|---:|---:|---:|---:|
+| 9.0 | −1.3 / +0.0 | −0.0 / +0.0 | −0.1 / −0.0 | +0.2 / +0.1 | +0.0 / +0.0 |
+| 8.5 | −3.6 / −1.1 | +0.7 / +0.0 | +0.1 / −0.1 | −0.8 / +0.3 | −0.0 / +0.0 |
+| 8.0 | +6.1 / +11.1 | +1.2 / +1.2 | +0.7 / +0.2 | −2.1 / −1.5 | −0.1 / −0.1 |
+| 7.5 | +5.1 / −5.3 | +1.0 / +0.3 | +1.9 / +0.9 | −2.7 / −1.1 | −0.3 / −0.2 |
+| 7.0 | +3.4 / −8.8 | +1.1 / +1.1 | +3.3 / +1.9 | −3.8 / −2.6 | −0.7 / −0.4 |
+| 6.0 | +7.8 / −3.8 | +1.6 / +1.4 | +6.7 / +4.8 | −6.5 / −5.2 | −1.6 / −1.1 |
+| 5.0 | +10.1 / +9.2 | +1.1 / +1.3 | +10.4 / +8.0 | −8.8 / −7.2 | −2.6 / −1.9 |
+| 4.0 | −2.3 / −7.3 | +1.6 / +2.0 | +14.9 / +12.6 | −11.7 / −11.1 | −3.6 / −2.7 |
+| 3.0 | −2.5 / +2.5 | +2.2 / +2.6 | +20.1 / +18.0 | −16.0 / −16.2 | −4.5 / −3.5 |
+
+By the rule fixed before, land area parts at the first date with land: 9.0 million years ago on 281115 and 8.5 on 321492. The draws do not differ at all yet at that moment, so the rule is easy to meet there. The first large change in the books is the waves, by 8.0 million years ago. Soil making follows half a million to a million years later and overtakes them by 6 or 5 million years ago. Land area swings in sign with the sea level of the date. Rock above the sea stays higher from 8.5 or 8.0 million years ago on.
+
+**Closure.** Largest sediment error of any step in these runs 1·10⁻¹⁰. The full-step and half-step runs repeat the earlier ones exactly. Lowered and raised ground per process, so net and gross, is in the books.
+
+**Measured above today's sea instead**, half steps give +29 / +19 km² more land at the end of stage 1, and a mean height −14 / −4 m, because the land that is saved lies low. So mean height alone is a poor measure. Rock above the sea is better.
+
+**Guesses 7 to 13:** 7 false, rivers give 60 / 28% of the mean gain of the two half-step runs. 8 false, the sea level matters. 9 false. 10 false, 3.6 m on 281115 and 0.2 m on 321492. 11 false, the second gain is 0.51 / 0.38 of the first. 12 false, 0.9 / 0.0 m. **13 true.**
+
+**What I would try next, not done:** break the wave attack into bunches of at most 12,500 or 6,250 years that take turns with uplift, rivers, soil and shore sand, and let each use the sea level of its own time. Which of these has to come in between is not known. Then test a whole history.
+
+Numbers: [books by date](evidence/early_steps/books/281115.json) for [both seeds](evidence/early_steps/books/321492.json), [one change at a time](evidence/early_steps/one-change.json). Made with `steps.py` and `step_books.py`.

@@ -25,6 +25,8 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **GPT task 17, what lowers the hillsides:** done. See `SLOPE_BUDGET.md`. `hill_ledger.py` replays a history with books and matches the saved stages bit for bit. Open and worth fixing: creep is moved in one part per step at 120 and 60 m.
 - **GPT task 18, eight more real islands:** done. Output in `evidence/L1f`.
 - **Halved steps at the lower soil rates:** done, last section of `DRY_SLOPES.md`. Finer steps always raise the land. Proposal: halve only stages 1 to 3.
-- **What the low flat ground is made of:** `LOW_GROUND.md`, started 16:31 UTC. Replay with `low_ground.py`, both seeds, about 10 minutes.
+- **What the low flat ground is made of:** done. See `LOW_GROUND.md`. Raised seabed is no gentler than old land, and slope follows the uplift, which is an input.
+- **GPT task 19, halving stages 1 to 3 only:** done. See `EARLY_STEPS.md`. Nearly all of the effect of full halving for 1.3 times the work, but not settled. Not proposed for use.
+- **GPT task 20, what still depends on the step in stage 1:** done, same file. Main cause: waves act in one bunch per step. Next idea, not built: let waves take turns with the other processes every 12,500 years or less, each time with its own sea level, then run a whole history.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.

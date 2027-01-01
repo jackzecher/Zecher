@@ -21,9 +21,9 @@
      {
       "year": -10500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN,
+      "draws_height": null,
       "rock_above_sea": 0.0,
       "books": {
        "fluvial13": [
@@ -81,9 +81,9 @@
      {
       "year": -10000000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN,
+      "draws_height": null,
       "rock_above_sea": 0.0,
       "books": {
        "fluvial13": [
@@ -141,9 +141,9 @@
      {
       "year": -9500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN,
+      "draws_height": null,
       "rock_above_sea": 0.0,
       "books": {
        "fluvial13": [
@@ -201,7 +201,7 @@
      {
       "year": -9000000,
       "land": -1.28,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
       "draws_height": 0.0,
       "rock_above_sea": -0.0,
@@ -1052,9 +1052,9 @@
      {
       "year": -10500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN,
+      "draws_height": null,
       "rock_above_sea": 0.0,
       "books": {
        "fluvial13": [
@@ -1112,9 +1112,9 @@
      {
       "year": -10000000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN,
+      "draws_height": null,
       "rock_above_sea": 0.0,
       "books": {
        "fluvial13": [
@@ -1172,9 +1172,9 @@
      {
       "year": -9500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN,
+      "draws_height": null,
       "rock_above_sea": 0.0,
       "books": {
        "fluvial13": [
@@ -1232,7 +1232,7 @@
      {
       "year": -9000000,
       "land": -1.28,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
       "draws_height": 0.0,
       "rock_above_sea": -0.0,
@@ -2083,9 +2083,9 @@
      {
       "year": -10500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN,
+      "draws_height": null,
       "rock_above_sea": 0.0,
       "books": {
        "fluvial13": [
@@ -2143,9 +2143,9 @@
      {
       "year": -10000000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN,
+      "draws_height": null,
       "rock_above_sea": 0.0,
       "books": {
        "fluvial13": [
@@ -2203,9 +2203,9 @@
      {
       "year": -9500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN,
+      "draws_height": null,
       "rock_above_sea": 0.0,
       "books": {
        "fluvial13": [
@@ -3114,28 +3114,28 @@
      {
       "year": -10500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -10000000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9000000,
       "land": -1.28,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
       "draws_height": 0.0
      },
@@ -3297,23 +3297,23 @@
      {
       "year": -10500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -10000000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9000000,
@@ -3480,23 +3480,23 @@
      {
       "year": -10500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -10000000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9000000,
@@ -3663,23 +3663,23 @@
      {
       "year": -10500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -10000000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9000000,
@@ -3846,23 +3846,23 @@
      {
       "year": -10500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -10000000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9000000,
@@ -4029,23 +4029,23 @@
      {
       "year": -10500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -10000000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9500000,
       "land": 0.0,
-      "mean_height": NaN,
+      "mean_height": null,
       "draws_land": 0.0,
-      "draws_height": NaN
+      "draws_height": null
      },
      {
       "year": -9000000,
@@ -4189,6 +4189,1037 @@
       "rock": 0.0,
       "net": 0.0,
       "gross": -1.67
+     }
+    }
+   }
+  },
+  "bunched": {
+   "bunched": {
+    "steps": 664,
+    "seconds": 117.3,
+    "worst_mass_error": 5.8189768599578264e-11,
+    "final": {
+     "land_km2": 8.952,
+     "mean_height": -6.213,
+     "loose_on_land_km3": -0.55,
+     "loose_km3": 0.519
+    },
+    "first_departure": {
+     "land_km2": -6000000,
+     "mean_height_m": null
+    },
+    "by_date": [
+     {
+      "year": -10500000,
+      "land": 0.0,
+      "mean_height": null,
+      "draws_land": 0.0,
+      "draws_height": null,
+      "rock_above_sea": 0.0,
+      "books": {
+       "fluvial13": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "lateral": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "chutes": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "creep": [
+        -0.0,
+        0.0,
+        0.0
+       ],
+       "slides": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "repose": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "coast13": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "spread_pc": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     {
+      "year": -10000000,
+      "land": 0.0,
+      "mean_height": null,
+      "draws_land": 0.0,
+      "draws_height": null,
+      "rock_above_sea": 0.0,
+      "books": {
+       "fluvial13": [
+        -0.0,
+        -0.0,
+        0.0
+       ],
+       "lateral": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "chutes": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "creep": [
+        -0.0,
+        -0.0,
+        -0.0
+       ],
+       "slides": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "repose": [
+        0.0,
+        0.01,
+        0.01
+       ],
+       "coast13": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.01
+       ],
+       "spread_pc": [
+        0.0,
+        0.06,
+        0.06
+       ]
+      }
+     },
+     {
+      "year": -9500000,
+      "land": 0.0,
+      "mean_height": null,
+      "draws_land": 0.0,
+      "draws_height": null,
+      "rock_above_sea": 0.0,
+      "books": {
+       "fluvial13": [
+        -0.0,
+        -0.0,
+        0.0
+       ],
+       "lateral": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "chutes": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "creep": [
+        0.0,
+        -0.0,
+        -0.0
+       ],
+       "slides": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "repose": [
+        0.0,
+        0.03,
+        0.03
+       ],
+       "coast13": [
+        -0.01,
+        -0.02,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.02
+       ],
+       "spread_pc": [
+        0.0,
+        0.12,
+        0.12
+       ]
+      }
+     },
+     {
+      "year": -9000000,
+      "land": -1.24,
+      "mean_height": 0.1,
+      "draws_land": 0.0,
+      "draws_height": 0.0,
+      "rock_above_sea": -0.0,
+      "books": {
+       "fluvial13": [
+        -0.0,
+        -0.0,
+        -0.0
+       ],
+       "lateral": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "chutes": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "creep": [
+        0.02,
+        -0.0,
+        -0.0
+       ],
+       "slides": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "repose": [
+        0.0,
+        0.1,
+        0.1
+       ],
+       "coast13": [
+        -0.01,
+        -0.05,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.04
+       ],
+       "spread_pc": [
+        0.0,
+        0.23,
+        0.23
+       ]
+      }
+     },
+     {
+      "year": -8500000,
+      "land": -0.19,
+      "mean_height": 1.0,
+      "draws_land": 0.63,
+      "draws_height": 1.0,
+      "rock_above_sea": 0.06,
+      "books": {
+       "fluvial13": [
+        -0.02,
+        -0.02,
+        0.01
+       ],
+       "lateral": [
+        0.0,
+        -0.0,
+        0.0
+       ],
+       "chutes": [
+        -0.0,
+        -0.0,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "creep": [
+        -0.05,
+        -0.04,
+        -0.04
+       ],
+       "slides": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "repose": [
+        0.0,
+        0.31,
+        0.31
+       ],
+       "coast13": [
+        0.02,
+        -0.22,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.2
+       ],
+       "spread_pc": [
+        0.0,
+        0.87,
+        0.87
+       ]
+      }
+     },
+     {
+      "year": -8000000,
+      "land": -4.28,
+      "mean_height": 11.5,
+      "draws_land": 2.03,
+      "draws_height": 3.9,
+      "rock_above_sea": 0.44,
+      "books": {
+       "fluvial13": [
+        -0.19,
+        0.19,
+        0.08
+       ],
+       "lateral": [
+        0.01,
+        0.06,
+        0.0
+       ],
+       "chutes": [
+        -0.0,
+        -0.01,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.01,
+        0.0
+       ],
+       "creep": [
+        0.11,
+        -0.09,
+        -0.09
+       ],
+       "slides": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "repose": [
+        0.0,
+        0.53,
+        0.53
+       ],
+       "coast13": [
+        -0.29,
+        -0.76,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.42
+       ],
+       "spread_pc": [
+        0.0,
+        1.49,
+        1.49
+       ]
+      }
+     },
+     {
+      "year": -7500000,
+      "land": 2.38,
+      "mean_height": 0.1,
+      "draws_land": 2.81,
+      "draws_height": 2.4,
+      "rock_above_sea": 0.45,
+      "books": {
+       "fluvial13": [
+        -0.48,
+        0.61,
+        0.19
+       ],
+       "lateral": [
+        0.04,
+        0.21,
+        0.0
+       ],
+       "chutes": [
+        -0.01,
+        -0.01,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.06,
+        0.0
+       ],
+       "creep": [
+        0.75,
+        -0.18,
+        -0.18
+       ],
+       "slides": [
+        0.01,
+        0.02,
+        0.02
+       ],
+       "repose": [
+        0.0,
+        1.11,
+        1.11
+       ],
+       "coast13": [
+        -0.77,
+        -1.35,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.43
+       ],
+       "spread_pc": [
+        0.0,
+        2.37,
+        2.37
+       ]
+      }
+     },
+     {
+      "year": -7000000,
+      "land": 2.39,
+      "mean_height": -0.8,
+      "draws_land": 1.86,
+      "draws_height": 1.7,
+      "rock_above_sea": 0.39,
+      "books": {
+       "fluvial13": [
+        -0.89,
+        0.74,
+        0.31
+       ],
+       "lateral": [
+        0.05,
+        0.4,
+        0.0
+       ],
+       "chutes": [
+        -0.01,
+        -0.01,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.16,
+        0.0
+       ],
+       "creep": [
+        1.33,
+        -0.45,
+        -0.45
+       ],
+       "slides": [
+        0.02,
+        0.03,
+        0.03
+       ],
+       "repose": [
+        0.0,
+        2.28,
+        2.28
+       ],
+       "coast13": [
+        -0.86,
+        -1.51,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.34
+       ],
+       "spread_pc": [
+        0.0,
+        3.31,
+        3.31
+       ]
+      }
+     },
+     {
+      "year": -6500000,
+      "land": 1.36,
+      "mean_height": 0.8,
+      "draws_land": 1.5,
+      "draws_height": 0.6,
+      "rock_above_sea": 0.53,
+      "books": {
+       "fluvial13": [
+        -1.4,
+        0.76,
+        0.41
+       ],
+       "lateral": [
+        0.1,
+        0.72,
+        0.0
+       ],
+       "chutes": [
+        -0.03,
+        0.03,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.31,
+        0.0
+       ],
+       "creep": [
+        2.01,
+        -0.91,
+        -0.91
+       ],
+       "slides": [
+        0.04,
+        0.05,
+        0.05
+       ],
+       "repose": [
+        0.0,
+        3.52,
+        3.52
+       ],
+       "coast13": [
+        -1.2,
+        -1.98,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.21
+       ],
+       "spread_pc": [
+        0.0,
+        4.26,
+        4.26
+       ]
+      }
+     },
+     {
+      "year": -6000000,
+      "land": 10.76,
+      "mean_height": -6.7,
+      "draws_land": 2.67,
+      "draws_height": 1.5,
+      "rock_above_sea": 0.85,
+      "books": {
+       "fluvial13": [
+        -1.9,
+        0.88,
+        0.54
+       ],
+       "lateral": [
+        0.11,
+        1.04,
+        0.0
+       ],
+       "chutes": [
+        -0.09,
+        0.06,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.52,
+        0.0
+       ],
+       "creep": [
+        2.99,
+        -1.53,
+        -1.53
+       ],
+       "slides": [
+        -0.04,
+        -0.03,
+        -0.03
+       ],
+       "repose": [
+        0.0,
+        5.25,
+        5.25
+       ],
+       "coast13": [
+        -1.94,
+        -2.85,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.28
+       ],
+       "spread_pc": [
+        0.0,
+        5.24,
+        5.24
+       ]
+      }
+     },
+     {
+      "year": -5500000,
+      "land": 6.22,
+      "mean_height": -2.6,
+      "draws_land": 1.98,
+      "draws_height": 2.7,
+      "rock_above_sea": 0.79,
+      "books": {
+       "fluvial13": [
+        -2.36,
+        0.95,
+        0.67
+       ],
+       "lateral": [
+        0.16,
+        1.4,
+        0.0
+       ],
+       "chutes": [
+        -0.14,
+        0.12,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        0.78,
+        0.0
+       ],
+       "creep": [
+        4.15,
+        -2.31,
+        -2.31
+       ],
+       "slides": [
+        -0.18,
+        -0.19,
+        -0.19
+       ],
+       "repose": [
+        0.0,
+        7.39,
+        7.39
+       ],
+       "coast13": [
+        -2.36,
+        -3.56,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.37
+       ],
+       "spread_pc": [
+        0.0,
+        6.02,
+        6.02
+       ]
+      }
+     },
+     {
+      "year": -5000000,
+      "land": 6.92,
+      "mean_height": -4.9,
+      "draws_land": 2.24,
+      "draws_height": 3.4,
+      "rock_above_sea": 0.58,
+      "books": {
+       "fluvial13": [
+        -2.85,
+        1.07,
+        0.79
+       ],
+       "lateral": [
+        0.15,
+        1.79,
+        0.0
+       ],
+       "chutes": [
+        -0.16,
+        0.2,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        1.05,
+        0.0
+       ],
+       "creep": [
+        5.24,
+        -3.14,
+        -3.14
+       ],
+       "slides": [
+        -0.11,
+        -0.12,
+        -0.12
+       ],
+       "repose": [
+        0.0,
+        9.82,
+        9.82
+       ],
+       "coast13": [
+        -2.89,
+        -4.2,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.26
+       ],
+       "spread_pc": [
+        0.0,
+        7.08,
+        7.08
+       ]
+      }
+     },
+     {
+      "year": -4500000,
+      "land": -1.43,
+      "mean_height": 0.9,
+      "draws_land": 10.22,
+      "draws_height": 6.0,
+      "rock_above_sea": 0.47,
+      "books": {
+       "fluvial13": [
+        -3.36,
+        1.18,
+        0.92
+       ],
+       "lateral": [
+        0.2,
+        2.19,
+        0.0
+       ],
+       "chutes": [
+        -0.23,
+        0.3,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        1.34,
+        0.0
+       ],
+       "creep": [
+        6.52,
+        -4.1,
+        -4.1
+       ],
+       "slides": [
+        -0.25,
+        -0.28,
+        -0.28
+       ],
+       "repose": [
+        0.0,
+        12.6,
+        12.6
+       ],
+       "coast13": [
+        -3.23,
+        -4.8,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.11
+       ],
+       "spread_pc": [
+        0.0,
+        7.99,
+        7.99
+       ]
+      }
+     },
+     {
+      "year": -4000000,
+      "land": 0.19,
+      "mean_height": 0.0,
+      "draws_land": 3.8,
+      "draws_height": 4.5,
+      "rock_above_sea": 0.55,
+      "books": {
+       "fluvial13": [
+        -3.87,
+        1.33,
+        1.07
+       ],
+       "lateral": [
+        0.15,
+        2.48,
+        0.0
+       ],
+       "chutes": [
+        -0.3,
+        0.5,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        1.66,
+        0.0
+       ],
+       "creep": [
+        8.17,
+        -5.09,
+        -5.09
+       ],
+       "slides": [
+        -0.73,
+        -0.82,
+        -0.82
+       ],
+       "repose": [
+        0.0,
+        15.79,
+        15.79
+       ],
+       "coast13": [
+        -3.85,
+        -5.68,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        0.03
+       ],
+       "spread_pc": [
+        0.0,
+        8.71,
+        8.71
+       ]
+      }
+     },
+     {
+      "year": -3500000,
+      "land": 8.87,
+      "mean_height": -6.4,
+      "draws_land": 3.88,
+      "draws_height": 3.2,
+      "rock_above_sea": 0.6,
+      "books": {
+       "fluvial13": [
+        -4.4,
+        1.23,
+        1.2
+       ],
+       "lateral": [
+        0.12,
+        2.69,
+        0.0
+       ],
+       "chutes": [
+        -0.45,
+        0.68,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        2.0,
+        0.0
+       ],
+       "creep": [
+        9.71,
+        -6.15,
+        -6.15
+       ],
+       "slides": [
+        -1.07,
+        -1.26,
+        -1.26
+       ],
+       "repose": [
+        0.0,
+        18.7,
+        18.7
+       ],
+       "coast13": [
+        -4.53,
+        -6.78,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.35
+       ],
+       "spread_pc": [
+        0.0,
+        9.32,
+        9.32
+       ]
+      }
+     },
+     {
+      "year": -3000000,
+      "land": 0.62,
+      "mean_height": 1.2,
+      "draws_land": 2.52,
+      "draws_height": 2.3,
+      "rock_above_sea": 0.74,
+      "books": {
+       "fluvial13": [
+        -4.96,
+        0.9,
+        1.3
+       ],
+       "lateral": [
+        0.16,
+        3.05,
+        0.0
+       ],
+       "chutes": [
+        -0.58,
+        0.88,
+        0.0
+       ],
+       "slips": [
+        0.0,
+        2.35,
+        0.0
+       ],
+       "creep": [
+        10.99,
+        -7.19,
+        -7.19
+       ],
+       "slides": [
+        -1.27,
+        -1.52,
+        -1.52
+       ],
+       "repose": [
+        0.0,
+        21.48,
+        21.48
+       ],
+       "coast13": [
+        -5.17,
+        -7.93,
+        0.0
+       ],
+       "mouths13": [
+        0.0,
+        0.0,
+        -0.82
+       ],
+       "spread_pc": [
+        0.0,
+        9.71,
+        9.71
+       ]
+      }
+     }
+    ],
+    "final_books": {
+     "fluvial13": {
+      "rock": -5.33,
+      "net": 0.69,
+      "gross": 2.06
+     },
+     "lateral": {
+      "rock": 0.14,
+      "net": -3.23,
+      "gross": 3.23
+     },
+     "chutes": {
+      "rock": -0.69,
+      "net": -1.02,
+      "gross": 1.02
+     },
+     "slips": {
+      "rock": 0.0,
+      "net": -2.56,
+      "gross": 2.56
+     },
+     "creep": {
+      "rock": 11.91,
+      "net": 0.0,
+      "gross": -15.9
+     },
+     "slides": {
+      "rock": -1.45,
+      "net": 0.0,
+      "gross": -3.52
+     },
+     "repose": {
+      "rock": 0.0,
+      "net": 0.0,
+      "gross": 47.74
+     },
+     "coast13": {
+      "rock": -5.28,
+      "net": 8.28,
+      "gross": -8.28
+     },
+     "mouths13": {
+      "rock": 0.0,
+      "net": -0.94,
+      "gross": -0.94
+     },
+     "spread_pc": {
+      "rock": 0.0,
+      "net": 0.0,
+      "gross": 19.73
      }
     }
    }
