@@ -1,0 +1,242 @@
+{
+ "meta": {
+  "legacy0": {
+   "seed": 281115,
+   "draw": 0,
+   "method": "control",
+   "initial_bed": "298caae5fb46738f",
+   "last": "b73b4021677813bf",
+   "max_m": 1502.3827017931483,
+   "above_zero_km2": 138.35169915623143,
+   "binary": "90799e0b38a5eeb1"
+  },
+  "C20": {
+   "seed": 281115,
+   "draw": 0,
+   "method": "C2",
+   "initial_bed": "298caae5fb46738f",
+   "last": "aaa7ed26ecb4d133",
+   "max_m": 1434.9946838915628,
+   "above_zero_km2": 136.1170092527755,
+   "binary": "90799e0b38a5eeb1",
+   "seconds": 2086.824262975999,
+   "max_ledger_ratio": 7.782765826928456e-12,
+   "last_model_year": -2700000.0,
+   "sea_datum_m": -78.11102543516228,
+   "max_net_m3": 2.2351741790771484e-08,
+   "peak_rock_m": 3.410605131648481e-13,
+   "min_cover_m": 0.0,
+   "max_residual_m": 1.933715868189173e-09,
+   "peak_iterations": 3030,
+   "calls": 332,
+   "solver_seconds": 1772.5843011640027
+  },
+  "legacy1": {
+   "seed": 281115,
+   "draw": 1,
+   "method": "control",
+   "initial_bed": "298caae5fb46738f",
+   "last": "49aea8e4f0091f07",
+   "max_m": 1486.689333244626,
+   "above_zero_km2": 139.93774172607266,
+   "binary": "14137905d0279289"
+  },
+  "C21": {
+   "seed": 281115,
+   "draw": 1,
+   "method": "C2",
+   "initial_bed": "298caae5fb46738f",
+   "last": "6562e7e7cfa3d936",
+   "max_m": 1447.6179548405173,
+   "above_zero_km2": 136.03960476044531,
+   "binary": "14137905d0279289",
+   "seconds": 2029.5879239979986,
+   "max_ledger_ratio": 7.782777466884824e-12,
+   "last_model_year": -2700000.0,
+   "sea_datum_m": -78.11102543516228,
+   "max_net_m3": 3.725290298461914e-08,
+   "peak_rock_m": 7.389644451905042e-13,
+   "min_cover_m": 0.0,
+   "max_residual_m": 1.9125202882199083e-09,
+   "peak_iterations": 3063,
+   "calls": 332,
+   "solver_seconds": 1735.4221084210076
+  },
+  "legacy2": {
+   "seed": 281115,
+   "draw": 2,
+   "method": "control",
+   "initial_bed": "cf8a27d81119373b",
+   "last": "1e94c7b85fabe7ad",
+   "max_m": 1509.0334500462236,
+   "above_zero_km2": 139.1275930159834,
+   "binary": "90799e0b38a5eeb1"
+  },
+  "C22": {
+   "seed": 281115,
+   "draw": 2,
+   "method": "C2",
+   "initial_bed": "cf8a27d81119373b",
+   "last": "2993567a8ccd5f9c",
+   "max_m": 1489.1029944953311,
+   "above_zero_km2": 138.84922313786848,
+   "binary": "90799e0b38a5eeb1",
+   "seconds": 2377.8538061329964,
+   "max_ledger_ratio": 7.784241191398181e-12,
+   "last_model_year": -2700000.0,
+   "sea_datum_m": -78.11102543516228,
+   "max_net_m3": 1.6763806343078613e-08,
+   "peak_rock_m": 2.2737367544323206e-13,
+   "min_cover_m": 0.0,
+   "max_residual_m": 1.868389390578077e-09,
+   "peak_iterations": 4042,
+   "calls": 332,
+   "solver_seconds": 2022.183847270935
+  },
+  "legacy3": {
+   "seed": 281115,
+   "draw": 3,
+   "method": "control",
+   "initial_bed": "cf8a27d81119373b",
+   "last": "c589f08f97f6212f",
+   "max_m": 1535.683375909658,
+   "above_zero_km2": 141.19081998836862,
+   "binary": "14137905d0279289"
+  },
+  "C23": {
+   "seed": 281115,
+   "draw": 3,
+   "method": "C2",
+   "initial_bed": "cf8a27d81119373b",
+   "last": "d59b8cb19e541926",
+   "max_m": 1436.2420425252774,
+   "above_zero_km2": 136.8070641567687,
+   "binary": "14137905d0279289",
+   "seconds": 3842.815373614998,
+   "max_ledger_ratio": 7.784249921365458e-12,
+   "last_model_year": -2700000.0,
+   "sea_datum_m": -78.11102543516228,
+   "max_net_m3": 2.2351741790771484e-08,
+   "peak_rock_m": 9.094947017729282e-13,
+   "min_cover_m": 0.0,
+   "max_residual_m": 1.855912341077533e-09,
+   "peak_iterations": 3042,
+   "calls": 332,
+   "solver_seconds": 3288.881472868008
+  }
+ },
+ "compare": {
+  "legacy0_C20": {
+   "first_over_m": {
+    "0": 6,
+    "0.001": 6,
+    "0.01": 6,
+    "0.1": 6,
+    "1.0": 9,
+    "10.0": 37,
+    "100.0": 96
+   },
+   "end_mean_abs_m": 20.614519452577873,
+   "end_peak_m": 786.9248672228331,
+   "end_signed_m": -6.537905905106587,
+   "peak_over_run_m": 1740.5325339768315,
+   "end_count_over_m": 22010
+  },
+  "legacy0_legacy1": {
+   "first_over_m": {
+    "0": 6,
+    "0.001": 50,
+    "0.01": 73,
+    "0.1": 73,
+    "1.0": 73,
+    "10.0": 81,
+    "100.0": 104
+   },
+   "end_mean_abs_m": 15.975331607544229,
+   "end_peak_m": 627.061801926717,
+   "end_signed_m": -0.034182969580391076,
+   "peak_over_run_m": 1735.0612792415968,
+   "end_count_over_m": 19818
+  },
+  "legacy0_legacy2": {
+   "first_over_m": {
+    "0": 0,
+    "0.001": 73,
+    "0.01": 73,
+    "0.1": 73,
+    "1.0": 73,
+    "10.0": 81,
+    "100.0": 104
+   },
+   "end_mean_abs_m": 14.94744285466051,
+   "end_peak_m": 523.1510464474558,
+   "end_signed_m": 0.032429139256764036,
+   "peak_over_run_m": 1733.7496481442686,
+   "end_count_over_m": 18971
+  },
+  "legacy0_legacy3": {
+   "first_over_m": {
+    "0": 0,
+    "0.001": 73,
+    "0.01": 73,
+    "0.1": 73,
+    "1.0": 74,
+    "10.0": 81,
+    "100.0": 96
+   },
+   "end_mean_abs_m": 15.435568556288795,
+   "end_peak_m": 597.1927043112934,
+   "end_signed_m": 0.42859362025154646,
+   "peak_over_run_m": 1738.7982923957902,
+   "end_count_over_m": 18906
+  },
+  "C20_C21": {
+   "first_over_m": {
+    "0": 6,
+    "0.001": 230,
+    "0.01": 237,
+    "0.1": 237,
+    "1.0": 238,
+    "10.0": 240,
+    "100.0": 245
+   },
+   "end_mean_abs_m": 9.863566574331944,
+   "end_peak_m": 569.4589476535298,
+   "end_signed_m": 0.07823102108315756,
+   "peak_over_run_m": 1399.5286752876389,
+   "end_count_over_m": 17447
+  },
+  "C20_C22": {
+   "first_over_m": {
+    "0": 0,
+    "0.001": 230,
+    "0.01": 237,
+    "0.1": 237,
+    "1.0": 238,
+    "10.0": 240,
+    "100.0": 245
+   },
+   "end_mean_abs_m": 10.543874178794466,
+   "end_peak_m": 525.989330983233,
+   "end_signed_m": 0.13817163249239262,
+   "peak_over_run_m": 1397.3783309859652,
+   "end_count_over_m": 17325
+  },
+  "C20_C23": {
+   "first_over_m": {
+    "0": 0,
+    "0.001": 230,
+    "0.01": 237,
+    "0.1": 237,
+    "1.0": 238,
+    "10.0": 240,
+    "100.0": 245
+   },
+   "end_mean_abs_m": 9.869554592873312,
+   "end_peak_m": 482.145476471972,
+   "end_signed_m": -0.8104084366318918,
+   "peak_over_run_m": 3121.9009913661826,
+   "end_count_over_m": 17382
+  }
+ }
+}

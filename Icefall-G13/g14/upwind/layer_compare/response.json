@@ -1,0 +1,149 @@
+{
+ "steps": 332,
+ "final_year": -2700000,
+ "complete": true,
+ "meta": {
+  "C20": {
+   "source": {
+    "draw": 0,
+    "binary": "90799e0b38a5eeb1",
+    "footprint": "original",
+    "seed": 281115,
+    "steps": 332,
+    "division": 1,
+    "initial": "298caae5fb46738f"
+   },
+   "terminal": "aaa7ed26ecb4d133",
+   "completed_records": 332,
+   "seconds": 2086.824262975999,
+   "peak_land_km2": 350.49101748014533,
+   "terminal_land_km2": 350.49101748014533,
+   "ledger_max_ratio": 7.782765826928456e-12
+  },
+  "C21": {
+   "source": {
+    "draw": 1,
+    "binary": "14137905d0279289",
+    "footprint": "original",
+    "seed": 281115,
+    "steps": 332,
+    "division": 1,
+    "initial": "298caae5fb46738f"
+   },
+   "terminal": "6562e7e7cfa3d936",
+   "completed_records": 332,
+   "seconds": 2029.5879239979986,
+   "peak_land_km2": 350.99042781951374,
+   "terminal_land_km2": 350.99042781951374,
+   "ledger_max_ratio": 7.782777466884824e-12
+  },
+  "C70": {
+   "source": {
+    "draw": 0,
+    "binary": "90799e0b38a5eeb1",
+    "footprint": "original",
+    "seed": 281115,
+    "steps": 332,
+    "division": 1,
+    "initial": "298caae5fb46738f",
+    "column": "4f845ba2965a34b6d61194ef139e7404c5b90a7845f50daf14c65519b9fabed1",
+    "operator": "C7"
+   },
+   "terminal": "6468b45c6a5bf079",
+   "completed_records": 332,
+   "seconds": 3327.8161608740047,
+   "peak_land_km2": 350.5500209656121,
+   "terminal_land_km2": 350.5500209656121,
+   "ledger_max_ratio": 6.317969131468397e-12,
+   "max_pass_index": 4,
+   "limiter_total_m3": 941875.503633132
+  },
+  "C71": {
+   "source": {
+    "draw": 1,
+    "binary": "14137905d0279289",
+    "footprint": "original",
+    "seed": 281115,
+    "steps": 332,
+    "division": 1,
+    "initial": "298caae5fb46738f",
+    "column": "74e61eb90739682cc11950333d49c5c6eb94b73b7f4dc38efde7de37607b6658",
+    "operator": "C7"
+   },
+   "terminal": "a0cd35c2ec38efc4",
+   "completed_records": 332,
+   "seconds": 3323.8599754140014,
+   "peak_land_km2": 350.75173331724216,
+   "terminal_land_km2": 350.75173331724216,
+   "ledger_max_ratio": 6.317957491600214e-12,
+   "max_pass_index": 5,
+   "limiter_total_m3": 1113946.2507751554
+  }
+ },
+ "compare": {
+  "C70_C71": {
+   "first_over_m": {
+    "0": 6,
+    "0.001": 238,
+    "0.01": 250,
+    "0.1": 250,
+    "1.0": 250,
+    "10.0": 251,
+    "100.0": 264
+   },
+   "end_mean_abs_m": 8.69860350016011,
+   "end_peak_m": 492.6565259840395,
+   "end_signed_m": -0.010943783035085941,
+   "peak_over_run_m": 776.4160762132667,
+   "end_count_over_m": 16588
+  },
+  "C20_C70": {
+   "first_over_m": {
+    "0": 19,
+    "0.001": 37,
+    "0.01": 37,
+    "0.1": 48,
+    "1.0": 50,
+    "10.0": 77,
+    "100.0": 104
+   },
+   "end_mean_abs_m": 17.425128737347176,
+   "end_peak_m": 636.2030610828838,
+   "end_signed_m": 1.8580586849534266,
+   "peak_over_run_m": 1392.3500472660808,
+   "end_count_over_m": 18334
+  },
+  "C21_C71": {
+   "first_over_m": {
+    "0": 19,
+    "0.001": 37,
+    "0.01": 37,
+    "0.1": 48,
+    "1.0": 50,
+    "10.0": 77,
+    "100.0": 104
+   },
+   "end_mean_abs_m": 17.52999663779771,
+   "end_peak_m": 617.7104146936863,
+   "end_signed_m": 1.768883880835183,
+   "peak_over_run_m": 837.0182831156169,
+   "end_count_over_m": 17769
+  },
+  "C20_C21": {
+   "first_over_m": {
+    "0": 6,
+    "0.001": 230,
+    "0.01": 237,
+    "0.1": 237,
+    "1.0": 238,
+    "10.0": 240,
+    "100.0": 245
+   },
+   "end_mean_abs_m": 9.863566574331944,
+   "end_peak_m": 569.4589476535298,
+   "end_signed_m": 0.07823102108315756,
+   "peak_over_run_m": 1399.5286752876389,
+   "end_count_over_m": 17447
+  }
+ }
+}

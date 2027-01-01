@@ -5,7 +5,7 @@ import history
 from capture import KEYS
 
 
-def run(build,ref,linear,changed,work,draw,steps=332):
+def run(build,ref,linear,changed,work,draw,steps=332,seed=281115):
     old=history.setup
     lib=changed/f'column{draw}.so'
     records=[]
@@ -21,7 +21,7 @@ def run(build,ref,linear,changed,work,draw,steps=332):
         form.lib.fluvial13=fluv
         return np,form,folder
     history.setup=adjust
-    try:history.run(build,ref,work,linear,draw,281115,'original',1,steps)
+    try:history.run(build,ref,work,linear,draw,seed,'original',1,steps)
     finally:
         history.setup=old
         if (work/'setup.json').exists():
