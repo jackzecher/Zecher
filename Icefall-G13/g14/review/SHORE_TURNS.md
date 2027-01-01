@@ -54,7 +54,9 @@ Same table for mean height of the land, m, at the end of stage 1:
 - Turns alone are not enough. With a still sea they overshoot, because the debris protects a cliff that the sea would have left or passed in the meantime.
 - Soil still depends on step length: half steps make 8.5 and 4.7 km³ more rock into soil than full steps, 21.6 and 20.0 before. Rivers cut 5.5 km³ less with half steps on both seeds, 4.8 and 3.7 before. Those two are separate and remain open.
 
-**Guesses 19 to 22.** 19 right, 17.8 and 19.6 km³ less. 20 right, 0.7 and 1.1 km³ are left. **21 wrong on 281115:** 3.7 m are left, just over half of 6.5, and with the other sign. Right on 321492, 0.8 of 12.1 m. 22 right, 20.0 and 25.9 km³.
+**Guesses 19 to 22.** 19 right, 17.8 and 19.6 km³ less. 20 right, 0.7 and 1.1 km³ are left. **21 wrong on 281115**, right on 321492: 3.7 and 0.8 m are left. 22 right, 20.0 and 25.9 km³.
+
+**Correction on the height gap, found by GPT.** The guess names 6.5 and 12.1 m. That was one half-step run minus the mean of four full-step runs. The single runs in the table give 5.5 and 12.2 m. The means of all runs, four full and two half, give 5.1 and 11.5 m. The two half-step runs on 281115 differ by 2.7 m, so 3.7 m from one pair of runs is not a firm number. Repeats with other draws are queued. The guess stays wrong as it was written.
 
 ## Controls for GPT task 23
 

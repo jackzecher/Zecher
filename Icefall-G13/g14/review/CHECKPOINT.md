@@ -30,11 +30,8 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **GPT task 20, what still depends on the step in stage 1:** done, same file. Main cause: waves act in one bunch per step, at one sea level. Task 21 shows that it takes both. Uplift and shore sand are not what has to come between the attacks. Redrawing the map of the sea changes nothing. Rivers, soil and slopes are untested. Next idea, not built: let waves take turns with the other processes every 12,500 years or less, each time with its own sea level, then run a whole history.
 - **GPT task 21, paired wave test:** done, `EARLY_STEPS.md`. Diagnosis only. The two mixed rows move wave debris and are no basis for a production change.
 - **GPT task 22, check of the S6 stream count:** done. See `STREAMS.md`. The count holds, but 640 of the gauges are only 21 stretches.
-- **Next steps when work resumes, in this order.** None is approved yet, and nothing in the engine has been changed.
-  1. Build the turn-taking wave attack as a fourth repair and test it in stage 1 on both seeds. Each attack uses the sea level of its date. Controls: `waves=own coastevery=1` and the full-step run.
-  2. One whole history per seed with all four repairs, scored with `early_table.py` and `cliffs.py`.
-  3. Creep in more parts per step at 120 and 60 m, see `SLOPE_BUDGET.md`.
-  4. Soil making still depends on the step a little. `soil_follow.py` uses the loss rate of the step before.
+- **Second window, 1 January 2027, 18:18 to 22:18 UTC. GPT task 23, shore timing:** in progress, see `SHORE_TURNS.md`. Waves and their debris take turns at the sea level of each date. Full, half and quarter steps then agree on wave rock in stage 1. The length of a turn, 3,125 years, is not yet short enough. Running or queued: controls for order, sea map and number of turns, a trace of links that turn uphill (`grade_steps.py`), whole histories with `shore_turns.py`, repeats with other draws.
+- **Open after that:** creep in more parts per step at 120 and 60 m, see `SLOPE_BUDGET.md`. Shorter steps still move rock breaking from rivers to soil, while the total stays the same.
 - **If a helper calls `route` on a build with the lake repair, call the bare library.** Otherwise it overwrites what the repair remembers. See the failed first set in `EARLY_STEPS.md`.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.
