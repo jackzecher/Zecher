@@ -2,7 +2,7 @@
 
 January 1, 2027. GPT's F1 build (`g14/fabric`, `7f19c66`) changes how fracture lengths are drawn: the published exponent of 1.88 is read as cumulative, where G13 reads it as a density. Seed 321492, all six stages. Registered on the pull request before any run. Evidence: [`evidence/fabric`](evidence/fabric).
 
-**Yes, clearly. The island grows higher and steeper, keeps more lakes, and one valley measure moves toward Fiordland. What causes it is still open, because F1 also removes 81% of the rock damage.**
+**Yes, clearly. The island grows higher and steeper and keeps more lakes. But most of this also happens when the same amount of fracture damage is removed without changing the lengths. The result supports "less damaged rock" as the main cause on this seed. It does not show that the corrected length mix itself builds better terrain.**
 
 ![Stock, the lake and ice change, and the fracture change, as hillshades with the same light and scale](evidence/fabric/islands.jpg)
 
@@ -43,7 +43,7 @@ The three bold height rows are the ones registered as evidence for GPT's hypothe
 - **Inputs:** the compiler settings do not change them. Geology, first mesh and starting ground have identical hashes in all four F1 builds and in the four stock builds I checked. Between stock and F1, only the fracture field differs. Later meshes depend on the evolving ground, so they can differ.
 - **Limits of these controls:** the runs share one seed, one rock structure and one climate. Their spread is rounding only. It says nothing about how another seed would respond. The five stock islands were also the baseline of the lake test, so an unusual baseline would affect both results.
 
-## The open question
+## Was it the lengths or the amount?
 
 F1 changes two things at once: the mix of lengths, and the amount of damaged rock. Mean damage falls from 0.170 to 0.032, and the share of the grid with damage above 0.5 falls from 13.9% to 2.0%. Stronger rock alone could make a higher, steeper island.
 
@@ -69,6 +69,33 @@ In stock, nearly all damaged rock is one connected network. Both reduced builds 
 
 With four runs on each side, chance separates one measure 2.9% of the time. This is a diagnostic. It is not a proposal to use fewer fractures.
 
+### Control result
+
+All four control islands are distinct. Control against stock: 17 of 29 measures separate. **Of the 16 that F1 moved, the control also moves 15, all in the same direction.**
+
+| Median of runs (range) | Stock (5) | F1 (4) | Control (4) | Control and F1 |
+|---|---:|---:|---:|---|
+| Mean height, m | 262 (261–264) | 286 (285–290) | 293 (291–294) | separate, by 0.7 m |
+| Highest point, m | 1,425 (1,402–1,429) | 1,591 (1,532–1,611) | 1,746 (1,703–1,777) | separate, by 91 m |
+| Land above 600 m, % | 14.4 (13.9–14.5) | 16.5 (16.3–16.7) | 16.8 (16.7–17.0) | overlap |
+| Median slope, ° | 14.6 (14.4–14.7) | 16.1 (15.7–16.5) | 16.4 (16.4–16.6) | overlap |
+| Over 35°, % of land | 21.1 (21.0–21.9) | 24.3 (23.7–25.2) | 25.5 (25.0–25.9) | overlap |
+| Under 5 cm of loose material, % | 24.4 (24.1–24.6) | 26.7 (26.5–27.2) | 27.3 (27.2–28.0) | separate, by 0.02 points |
+| Lake area, km² | 0.30 (0.29–0.40) | 0.97 (0.69–1.34) | 1.20 (0.89–1.56) | overlap |
+| Deep lake area, km² | 0.00 (0.00–0.00) | 0.08 (0.04–0.11) | 0.16 (0.13–0.26) | separate, by 0.02 km² |
+| Valley rise reached by 240 m, % | 44.2 (38.4–46.7) | 34.0 (27.1–37.0) | 35.4 (34.2–49.1) | overlap |
+| T/L at 8–20° | 1.38 (1.31–1.41) | 1.38 (1.22–1.41) | 1.22 (1.09–1.23) | overlap |
+
+- **The amount is enough for most of it.** Slopes, high ground, lakes and land area change about as much with the control as with F1, often slightly more.
+- **The highest point is not explained by the amount alone.** The control's is about 150 m above F1's. Mean height, bare ground and deep lake area also separate, but only just. I guessed that the heights would follow the amount. That holds for the direction and for land above 600 m, and fails for the size of the change at the highest point.
+- **Overlap is not proof of equality.** With four runs a side, a real difference smaller than the spread would be missed. The control's medians are higher than F1's for most height, slope and lake measures.
+- **The valley share is unresolved.** One of the four control islands is at 49.1%, above every stock run, and the others are at 34.2–35.4%. The control overlaps both groups.
+- **Not counted:** the thinned valley share is marked as separate in the file, but it rests on two control islands and one F1 island. That is no comparison.
+
+**One more limit.** The control uses a single set of 713 fractures. Rounding variants do not test a different set. The highest point may depend on whether a large fracture happens to cross the summit, and this test cannot tell.
+
+**Suggestion.** The corrected exponent stands or falls on the field data, and nothing here argues against it. But 4,200 is an assumed number, kept fixed for attribution, and the landscape responds strongly to how much damage it produces. Before F1 is used for more than attribution, the number of fractures needs its own source, such as measured fracture length per area in crystalline rock. It should not be chosen by how the islands look.
+
 ## Limits
 
-One seed, one machine. No ground view, channel or naturalness review was done on these islands. The maps are for orientation, not measurement.
+One seed, one machine. No ground view, channel or naturalness review was done on these islands. The maps are for orientation, not measurement. Control runs took place on the same machine, 11:05 to 11:15 UTC.
