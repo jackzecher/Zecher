@@ -46,27 +46,30 @@ Same 20,000 random positions before and after, not aligned with solved sections 
 - **I expected the friction rule to raise water too much. It does not:** over 5 cm too high at only 0.2% and 0.5% of G13's breaks.
 - **It can be too low.** At breaks carrying 30 L/s or more it falls over 5 cm short at 22% and 21%, even when the approaching water's speed is counted. Water there would have to spread beyond the nominal banks.
 
-## G13's streams run too fast
+## Corrected: G13's streams are not shown to run too fast
 
-| Froude number at mean flow, slopes 0.02 to 0.21 | 5% | Median | 95% | Above 1 |
-|---|---:|---:|---:|---:|
-| G13, 281115 | 0.76 | 1.21 | 1.82 | 72% |
-| G13, 321492 | 0.77 | 1.30 | 1.83 | 78% |
-| 175 field measurements, five datasets | | | | **none, range 0.01 to 0.96** |
+**An earlier version of this report said they were. That was wrong.** It compared single clear sections of G13, without the slow water ponded behind stones, with field averages over whole reaches. GPT questioned the comparison, and redoing it on the field's own terms reverses the result.
 
-Above 1 means faster than waves can travel upstream. The field data are reach averages in step-pool streams from [Comiti and others 2007, Table 2](https://www.umt.edu/wilcox/documents/publications/comiti-etal2007-jhydrol.pdf). The USGS also says flow in high-gradient, cobble- and boulder-bed mountain streams [generally is subcritical](https://www.usgs.gov/publications/determination-roughness-coefficients-streams-colorado).
+`reach_speed.py` follows the method in [Comiti and others 2007](https://www.umt.edu/wilcox/documents/publications/comiti-etal2007-jhydrol.pdf): travel speed over a reach, and depth from flow, speed and width. Slopes 0.02 to 0.21, seeds 281115 / 321492.
 
-G13 uses one roughness, 0.043, everywhere. Where it is too fast, roughness would need to be about 1.8 to 1.9 times higher just to reach a Froude number of 1.
+| Averaged over | Median Froude number | 95th percentile | Above 0.96, the highest of 175 field values |
+|---|---:|---:|---:|
+| Single clear sections (the earlier, unfair comparison) | 1.21 / 1.30 | 1.82 / 1.83 | not comparable |
+| 20 m | 0.46 / 0.49 | 1.45 / 1.55 | 17% / 21% |
+| 50 m | 0.38 / 0.40 | 1.02 / 1.17 | 7% / 10% |
+| 100 m | 0.35 / 0.36 | 0.87 / 0.97 | 2% / 5% |
 
-**This is not the cure for dry breaks.** The added depth is only a few centimetres, and 68 to 82% of break sections would still be dry. It matters for speeds, waterfall launches and sediment transport.
+At the flows and slopes of the Rio Cordon, where the field team measured 0.2 to 1.4 m/s, G13's 50 m reaches have median speeds of 0.55 and 0.57 m/s. Only 2 to 3% are faster than 1.4 m/s.
 
-Limits: G13's values are for single sections and the field values are reach averages. Most of the field data were taken at low to intermediate flow, which also lowers the Froude number, though G13's are at mean flow and not in flood. The two caps I tested are a sensitivity range, not a calibration.
+- **What is left:** short, steep reaches at the fast end. The answer depends on reach length, and I do not have the field reach lengths.
+- **Agreement on speed does not prove the cause is right.** Much of G13's slowness comes from water ponded level behind stones, and some of that water has no bank to hold it ([BANKS.md](BANKS.md)). Repeat this after the ground is fixed.
+- **Roughness is not the cure for dry breaks either way.** Slowing the clear flow to a Froude number of 1 or 0.5 would still leave 68 to 82% of break sections dry.
 
 ## Suggested order
 
 1. Restore the ground near rivers from the original mesh. See [BANKS.md](BANKS.md).
 2. Re-solve on that ground with the finer spacing.
-3. Test roughness that depends on slope and depth as its own experiment, against measured streams.
+3. Repeat the reach-average speed check. Change the roughness only if it then falls outside the measurements.
 4. Report unheld water beside every dry-break count.
 
 ## Reproduce
