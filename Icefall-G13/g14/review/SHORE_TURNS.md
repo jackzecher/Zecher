@@ -591,23 +591,26 @@ What waves no longer take, soil making mostly takes instead. Rock broken by all 
 65. No load gets stuck at a river mouth in any stage, on both seeds.
 66. With F = 1 less of the shore today has ground over 30 m within 150 m, on both seeds.
 
-**The islands today,** standard steps, one run each. The last three columns give the share of the shore that has ground of at least that height within 150 m, in %.
+**The islands today,** standard steps, one run each. The runs with F = 0 came last, as the control for F = 1. No guess was registered for them. The last three columns give the share of the shore that has ground of at least that height within 150 m, in %.
 
 | Seed | Engine | Mean height, m | Land, km² | Gentle lowland, km² | Above 600 m, km² | Shore 10 m | Shore 30 m | Shore 60 m |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | 281115 | Three repairs | 202.4 | 167.6 | 56.3 | 11.4 | 85 | 42 | 21 |
 | 281115 | Three repairs, turns, `river` | 205.4 | 167.5 | 54.6 | 11.6 | 86 | 46 | 25 |
+| 281115 | The same with F = 0, the sand bar rule | 199.6 | 176.6 | 57.1 | 11.7 | 84 | 42 | 23 |
 | 281115 | The same with F = 1 | 187.2 | 207.5 | 74.7 | 12.3 | 92 | 54 | 21 |
 | 321492 | Three repairs | 221.6 | 114.5 | 26.3 | 9.3 | 78 | 22 | 11 |
 | 321492 | Three repairs, turns, `river` | 220.2 | 116.5 | 26.0 | 8.9 | 82 | 24 | 12 |
+| 321492 | The same with F = 0, the sand bar rule | 206.5 | 128.0 | 33.2 | 9.4 | 78 | 22 | 14 |
 | 321492 | The same with F = 1 | 181.6 | 157.8 | 46.9 | 9.9 | 90 | 43 | 11 |
 
 ![The two islands today without and with the debris rule](evidence/shore_turns/debris-maps.png)
 
-- The islands get 40.0 and 41.3 km² larger, by 24 and 35%. Half of that is gentle lowland. The mountains stay: ground above 600 m grows by 0.7 and 1.0 km².
+- With F = 1 the islands get 40.0 and 41.3 km² larger, by 24 and 35%. Half of that is gentle lowland. The mountains stay: ground above 600 m grows by 0.7 and 1.0 km².
+- The sand bar rule alone, F = 0, adds 9.0 and 11.5 km². So about three quarters of the growth comes from the debris that stays. F = 0 leaves the shore much as it was.
 - The mean height falls because of the added low land, not because the hills are lower.
 - More of the shore is backed by ground over 30 m. The share with ground over 60 m falls a little, by 4 and 1 points.
-- The formation took 1,071 and 958 s, with two to three other programs on four cores. Without the rule it was 885 and 766 s, under a similar load.
+- The formation took 1,071 and 958 s, with two to three other programs on four cores. With F = 0 it took 979 and 847 s, without the rule 885 and 766 s, all under a similar load.
 
 **Guess 63 wrong,** the land is 18.2 and 38.6 m lower on average, not higher. **Guess 64 wrong,** gentle lowland grows by 20.1 and 20.8 km². **Guess 65 right,** nothing got stuck in any stage. **Guess 66 wrong,** the share with ground over 30 m rises from 46 to 54% and from 24 to 43%.
 
