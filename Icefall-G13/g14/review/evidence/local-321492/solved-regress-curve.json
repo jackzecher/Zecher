@@ -1,0 +1,133 @@
+{
+ "rng": 20270107,
+ "sections": 20000,
+ "321492": {
+  "level_raised_over_1cm": 0.1968,
+  "level_raised_over_10cm": 0.0095,
+  "level_lowered_over_1cm": 0.0255,
+  "level_change_percentiles_1_50_99_100": [
+   -0.018,
+   0.0,
+   0.098,
+   0.887
+  ],
+  "wall_over_5cm": {
+   "before": 0.1691,
+   "after": 0.1868,
+   "new": 0.0202,
+   "cured": 0.0024
+  },
+  "wall_grew_over_1cm": 0.0587,
+  "wall_shrank_over_1cm": 0.0111,
+  "over_design_bank": {
+   "before": 0.0131,
+   "after": 0.0279,
+   "new": 0.0176,
+   "cured": 0.0028
+  },
+  "worst_wall_growth": [
+   {
+    "i": 10077,
+    "t": 0.05232,
+    "x": 13314.94,
+    "y": 11804.99,
+    "mean_flow": 0.0103,
+    "level_change": 0.584,
+    "wall_before": 0.0,
+    "wall_after": 3.204
+   },
+   {
+    "i": 5008,
+    "t": 0.08884,
+    "x": 15778.99,
+    "y": 9575.28,
+    "mean_flow": 0.0228,
+    "level_change": 0.09,
+    "wall_before": 0.044,
+    "wall_after": 0.964
+   },
+   {
+    "i": 5625,
+    "t": 0.82545,
+    "x": 14482.63,
+    "y": 10165.36,
+    "mean_flow": 0.0081,
+    "level_change": 0.035,
+    "wall_before": 0.003,
+    "wall_after": 0.889
+   },
+   {
+    "i": 7428,
+    "t": 0.13139,
+    "x": 11738.75,
+    "y": 10745.32,
+    "mean_flow": 0.2884,
+    "level_change": 0.751,
+    "wall_before": 0.1,
+    "wall_after": 0.959
+   },
+   {
+    "i": 14399,
+    "t": 0.53482,
+    "x": 13453.56,
+    "y": 13421.84,
+    "mean_flow": 0.0755,
+    "level_change": 0.389,
+    "wall_before": 0.0,
+    "wall_after": 0.852
+   }
+  ],
+  "largest_level_rise": [
+   {
+    "i": 14512,
+    "t": 0.27633,
+    "x": 15033.99,
+    "y": 13369.61,
+    "mean_flow": 0.0267,
+    "level_change": 0.887,
+    "wall_before": 0.0,
+    "wall_after": 0.817
+   },
+   {
+    "i": 7428,
+    "t": 0.13139,
+    "x": 11738.75,
+    "y": 10745.32,
+    "mean_flow": 0.2884,
+    "level_change": 0.751,
+    "wall_before": 0.1,
+    "wall_after": 0.959
+   },
+   {
+    "i": 4241,
+    "t": 0.66641,
+    "x": 13520.41,
+    "y": 9307.12,
+    "mean_flow": 0.1182,
+    "level_change": 0.608,
+    "wall_before": 0.002,
+    "wall_after": 0.643
+   },
+   {
+    "i": 16719,
+    "t": 0.17225,
+    "x": 15261.8,
+    "y": 14478.18,
+    "mean_flow": 0.0107,
+    "level_change": 0.599,
+    "wall_before": 0.217,
+    "wall_after": 0.815
+   },
+   {
+    "i": 13188,
+    "t": 0.22811,
+    "x": 11924.58,
+    "y": 13040.65,
+    "mean_flow": 0.0718,
+    "level_change": 0.594,
+    "wall_before": 0.026,
+    "wall_after": 0.593
+   }
+  ]
+ }
+}

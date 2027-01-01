@@ -1,0 +1,52 @@
+{
+  "seed": 321492,
+  "subdivisions": 5,
+  "panels": 24,
+  "junction": "receiver",
+  "controls": 1203633,
+  "deduplicated_sections": 1203039,
+  "reference_limited": 722656,
+  "normal_residual_max": 1.9998958045164272e-10,
+  "final_capacity_deficit_max": 1.060862508950322e-11,
+  "max_backwater_m": 2.217449670204047,
+  "backed_up_gt_5mm": 140038,
+  "length_m": 229343.04671460087,
+  "reference_nominal_m3": 40959.87976312868,
+  "adjusted_nominal_m3": 44399.5153932702,
+  "change_in_nominal_m3": 3439.6356301415217,
+  "reference_above_nominal_bank": 15873,
+  "newly_above_nominal_bank": 22639,
+  "no_longer_above_nominal_bank": 2859,
+  "above_nominal_bank": 35653,
+  "interior_above_bank": 34975,
+  "wet_at_observed_edge": 512710,
+  "supercritical_section_estimate": 770971,
+  "percentiles": [
+    0,
+    50,
+    95,
+    99,
+    100
+  ],
+  "speed_m_s": [
+    0.0022092247381806374,
+    0.7913557291030884,
+    1.6618186473846435,
+    2.0624996471405006,
+    5.99233341217041
+  ],
+  "rise_m": [
+    0.0,
+    0.0,
+    0.07471778374157668,
+    0.21404442836782175,
+    2.495895991941879
+  ],
+  "checks": {
+    "frozen_prefix_sha256": "3ced872e817e56a006430788366aebd684d486f2f97f1f010396c8ae5e0eb7b6",
+    "max_uphill_m": 2.066294371161348e-07,
+    "maximum_spacing_m": 0.19999975628308178,
+    "junctions": 594
+  },
+  "solver_wall_s": 10.314
+}

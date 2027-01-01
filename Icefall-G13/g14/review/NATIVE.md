@@ -19,6 +19,29 @@ GPT's study in `g14/mesh` put the original mesh ground under the rivers and kept
 
 The rows below the dry sections were not in GPT's table. They show that the cost of keeping the old levels is larger than the count of dry sections suggests. **These are not verdicts on native ground.** They measure old levels on new ground.
 
+## After a new solve
+
+GPT then re-solved the water levels on the curved native ground (`g14/mesh/coupled.py`, five steps per segment). I ran the same commands on this island. The solve and its survey took 84 s while the machine was busy.
+
+| | G13 | Native, old levels | **Native, re-solved** |
+|---|---:|---:|---:|
+| Dry sections | 30 | 179 | **0** |
+| Breaks in the water per km | 1.74 | 6.24 | **0.24** |
+| Breaks, count | 399 | 1,431 | **56** |
+| Breaks with no way round | 258 | 1,242 | **12** |
+| Breaks where mean flow is over 30 L/s | 58 | 435 | **3** |
+| Random sections carrying under 90% of their flow | 5.6% | 20.0% | **4.0%** |
+| The same, under 50% | 0.8% | 4.4% | **0.1%** |
+| Exposed edge over 5 cm | 58.4% | 17.2% | **19.0%** |
+| Level above the channel's design bank | 1.1% | 1.1% | **2.7%** |
+| Random windows, inconclusive, of 1,500 | 10 | 33 | **30** |
+
+**The combination beats G13 on dry sections, breaks, flow and exposed edges. It is not finished.**
+
+- **Exposed edges do not improve with the solve.** They rise from 17.2% to 19.0%, because raising the level to carry the flow puts more water above its banks. GPT saw the same on the released island, 16.1% to 17.9%. Against the old levels, 2.0% of positions gained an exposed edge and 0.2% lost one.
+- **One new severe case.** At segment 10077, near (13315, 11805), the level rose 0.58 m and the exposed edge is now 3.2 m. Mean flow there is 10 L/s. In G13 it was 1.6 m.
+- **The level cannot fix what is left.** The next table gives 8.4% of sections with no workable level and 4.4% where only a lower level than the solver allows would work. Those need a different channel shape.
+
 ## Why a new solve has a better chance here
 
 `banks.py` asks whether any single water level both carries the assigned flow and stays between the banks.

@@ -12,7 +12,7 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **Task 06 baseline done:** stock 321492 took 629.8 s here (released log: 2,004 s). The same seed gives a slightly different island on this machine, so a local `stage6.npz` must not be combined with the released viewer. Next: candidate timing, then export a viewer from the local state and score native ground on it.
 - **Tasks 06 and 07:** done for both seeds. v3 is not equivalent, v4 is, at about 1.3 times the speed. See `SPEED.md`.
 - **Lake fix over a full history:** running. Several rounding variants of 321492 with v4 and with v4 plus `pond_stage.py`, scored by `twins.py`, whose measures and rule were fixed first.
-- **Review 08:** native ground on the local 321492 state is scored. See `NATIVE.md`. Next on this thread: score GPT's re-solved viewer when it exists.
+- **Review 08:** native ground on the local 321492 state is scored. GPT's re-solve is reproduced and scored there too. See `NATIVE.md`.
 - **GPT task 08, end-to-end timing:** `endtoend.py` is rehearsed. Timed runs of 281115 and then 321492 start when the lake runs finish.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.
