@@ -1,0 +1,33 @@
+{
+ "build": "4151e3840a73c94abc0c21eb67cd756702546bb008742302bfa315f8a1410339",
+ "sources": {
+  "PLAN.md": "922e6e2d9d49a7934a719386c84788935715cd554cebcb92d0506011b6f1835c",
+  "CONTROL.md": "89866d20e903b3fdc2651fbf7588235054767ba76364c22c0b713e885f839dc2",
+  "controls.py": "0b4b0242e79fe158ff2cbc643a8ba42b7a966cf90d945587f99c2f4fc7ab7bf5",
+  "measure.py": "acf173394a60f3b78357e2fd34afaf0613979bca5e8392278361a8512a6b718e",
+  "model.py": "a073c2f550bab0e47011d513e77835509cbdba5a7b3114cba6081238629c650d"
+ },
+ "floor": {
+  "vertex": 7.528564360467782e-16,
+  "impulse": 8.060924232000198e-16,
+  "physical": 4.780352017408429e-16,
+  "physical_impulse": 0.8629851999999999
+ },
+ "rotations": [
+  {
+   "key": "angle",
+   "depth": 2.220446049250313e-16,
+   "velocity": 5.038287495540139e-16,
+   "section": 3.885780586188048e-16,
+   "flux": 3.885780586188048e-16
+  },
+  {
+   "key": "reverse",
+   "depth": 2.220446049250313e-16,
+   "velocity": 6.661338147750939e-16,
+   "section": 1.1102230246251565e-16,
+   "flux": 1.1102230246251565e-16
+  }
+ ],
+ "translation": 0.0
+}

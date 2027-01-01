@@ -1,0 +1,5 @@
+# Read the original donor only after the run
+
+After the frozen matrix, contact graphs and fixed partition, before measuring any new donor or bank depth. To fulfill the [original donor check](PLAN.md), use the historical vertex at the patch origin and the same three quarter points on its straight downstream edge as in the [bank survey](../transport/SURVEY.md). Use all five times. Keep the original labels, axes, ground, width and two bank elevations. Reuse the archived unmodified bank and crest samples from the same geometry. Mark incomplete coverage and dry stations. Do not project a level, impose a reference width, infer a water level in a dry cell or fill a missing station.
+
+Read the actual shared linear depth and velocity trace. Report the along-edge and transverse components, depth, elevation when wet, contact above 1 mm, and depth times velocity along the edge per unit width. Compare the surface with the original lower bank and with the lower of the two intervening crests. Retain the historical 5 cm exposure test and report modeled water levels only when wet. These observations do not allocate discharge to the route. No marks or widths enter the solver.
