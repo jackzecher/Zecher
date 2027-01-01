@@ -17,7 +17,7 @@ def main(runs, out):
         for s in ('top', 'right', 'left'): a.spines[s].set_visible(False)
         a.spines['bottom'].set_color('#bbbbbb'); a.set_title('Island ' + seed, loc='left', fontsize=11, color=INK); a.set_xlabel('Length of a turn, years')
     ax[0].set_ylabel('Rock taken by waves, km³'); ax[1].legend(frameon=False, loc='upper right', fontsize=9.5)
-    fig.suptitle('Shorter turns of waves and debris take less rock, and the change halves each time', x=.065, ha='left', fontsize=12.5, fontweight='bold'); fig.text(.065, .895, 'First 8.3 million years, steps of 25,000 years, one run per point', fontsize=10, color=SOFT); fig.tight_layout(rect=(0, 0, 1, .9)); fig.savefig(out, dpi=150)
+    fig.suptitle('The shorter the turns of waves and debris, the less rock waves take', x=.065, ha='left', fontsize=12.5, fontweight='bold'); fig.text(.065, .895, 'First 8.3 million years, steps of 25,000 years, one run per point', fontsize=10, color=SOFT); fig.tight_layout(rect=(0, 0, 1, .9)); fig.savefig(out, dpi=150)
 
 
 if __name__ == '__main__': main(*sys.argv[1:])

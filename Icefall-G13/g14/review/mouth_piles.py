@@ -1,9 +1,9 @@
 """Load that finds no way to the sea and is set down where it is: who brought it, how high does it pile up, and what is left at the end of the step? Forms stage 1 with steps.py. The island is not changed by looking.
 Run:  python mouth_piles.py BUILD SEED OUT STEP [options of steps.py]      writes piles.json into OUT
 Or:   python mouth_piles.py BUILD SEED OUT full [half]      runs the whole history of run.py in BUILD with the same looks and saves stages 1, 3 and 6. piles.json then has one part per stage.
-      In a build with shore_turns.py the volumes cover every turn, but points, heights and thickness only the last turn of a step. Who brought the load is not separated there: all of it is listed as waves.
+      In a build with shore_turns.py the volumes cover every turn, but points, heights and thickness only the last turn of a step.
 The river mouth code can only send on what lies under water at half a metre above the sea of the step and is connected to the open sea. Load on any other point stays on that point (its book 4).
-river: everything that was waiting at the mouths when the waves began. waves: what the attack added. tide: sea level plus 0.5 m. Thickness is load over the area of the point.
+waves: what the attack added to the load. river: everything else, so also what came with slides and ice. tide: sea level plus 0.5 m. Thickness is load over the area of the point.
 """
 import ctypes as ct, json, sys
 from pathlib import Path
@@ -15,7 +15,7 @@ import steps
 
 class Piles(steps.Books):
     last = None
-    def __init__(s, lib, draw): super().__init__(lib, draw); s.__dict__.update(river=None, rows=[], tot=np.zeros(8), now=None, opening=None, worst=0., first=True); Piles.last = s
+    def __init__(s, lib, draw): super().__init__(lib, draw); s.__dict__.update(brought=None, rows=[], tot=np.zeros(8), now=None, opening=None, worst=0., first=True); Piles.last = s
     def __getattr__(s, k):
         f = super().__getattr__(k); view = lambda q, n, c=ct.c_double: np.ctypeslib.as_array(ct.cast(q, ct.POINTER(c)), (n,))
         if k == 'route':
@@ -25,14 +25,13 @@ class Piles(steps.Books):
                 return r
         elif k == 'coast13':
             def call(*a):
-                if s.river is None: s.river = view(a[13], a[0]).copy()
-                return f(*a)
+                q = view(a[13], a[0]); b = q.copy(); r = f(*a); s.brought = np.maximum(q - b, 0.); return r
         elif k == 'mouths13':
             def call(*a):
                 n, M = a[0], s.isl.mesh; A, ocean, rim, H = M.area, view(a[7], n, ct.c_uint8), view(a[8], n, ct.c_uint8), view(a[9], n); load, sea, bed = view(a[13], n).copy(), a[15].value, view(a[16], n); tide = sea + .5
                 h = tide - bed; wet = (h > 0) & ~(H >= 1.12 * h); i = np.repeat(np.arange(n), np.diff(M.p)); j = np.asarray(M.nb); e = wet[i] & wet[j]; lab = connected_components(coo_matrix((np.ones(e.sum(), 'i1'), (i[e], j[e])), (n, n)), directed=False)[1]; open_ = np.zeros(n, bool); open_[lab[wet & (rim != 0) & (ocean != 0)]] = True; stuck = (load > 0) & ~(wet & open_[lab])
-                sp = s.lib; wave = sp.wave.copy() if getattr(sp, 'turns', None) else np.maximum(load - s.river, 0.); river = load - wave; before = bed.copy(); r = f(*a); book = view(a[18], 8); s.worst = max(s.worst, abs(load[stuck].sum() - book[4]) / max(load.sum(), 1.))
-                x = np.flatnonzero(stuck); s.river = None; s.now = x, river[x], wave[x], before[x], bed[x].copy(), tide
+                sp = s.lib; wave = sp.wave.copy() if getattr(sp, 'turns', None) else s.brought; river = load - wave; before = bed.copy(); r = f(*a); book = view(a[18], 8); s.worst = max(s.worst, abs(load[stuck].sum() - book[4]) / max(load.sum(), 1.))
+                x = np.flatnonzero(stuck); s.now = x, river[x], wave[x], before[x], bed[x].copy(), tide
                 s.tot += [load.sum(), river.sum(), wave.sum(), load[x].sum(), river[x].sum(), wave[x].sum(), river[x][s.opening[x] == 1].sum(), wave[x][s.opening[x] == 1].sum()]; return r
         else: return f
         return call

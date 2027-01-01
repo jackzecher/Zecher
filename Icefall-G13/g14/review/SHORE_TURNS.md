@@ -116,30 +116,32 @@ Which process turned the link uphill for the last time, % of all links that end 
 
 **How short does a turn have to be?** Rock broken by waves, km³, full steps, by length of a turn in years:
 
-| Seed | Sea | 25,000 | 12,500 | 6,250 | 3,125 | 1,563 | 781 |
-|---|---|---:|---:|---:|---:|---:|---:|
-| 281115 | sea of each date | 164.6 | 108.1 | 74.8 | 59.6 | 52.6 | 47.9 |
-| 281115 | still sea | – | 89.1 | 52.1 | 39.7 | 34.8 | – |
-| 321492 | sea of each date | 164.8 | 113.7 | 78.9 | 61.1 | 53.3 | 47.2 |
-| 321492 | still sea | – | 90.9 | 50.3 | 35.3 | 30.0 | – |
+| Seed | Sea | 25,000 | 12,500 | 6,250 | 3,125 | 1,563 | 781 | 391 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 281115 | sea of each date | 164.6 | 108.1 | 74.8 | 59.6 | 52.6 | 47.9 | 43.2 |
+| 281115 | still sea | – | 89.1 | 52.1 | 39.7 | 34.8 | – | – |
+| 321492 | sea of each date | 164.8 | 113.7 | 78.9 | 61.1 | 53.3 | 47.2 | 43.1 |
+| 321492 | still sea | – | 90.9 | 50.3 | 35.3 | 30.0 | – | – |
+
+![Rock taken by waves against the length of a turn](evidence/shore_turns/turns.png)
 
 Mean height of the land, m, sea of each date:
 
-| Seed | 25,000 | 12,500 | 6,250 | 3,125 | 1,563 | 781 |
-|---|---:|---:|---:|---:|---:|---:|
-| 281115 | 119.0 | 149.9 | 165.3 | 170.7 | 168.5 | 168.7 |
-| 321492 | 115.0 | 149.7 | 166.6 | 168.5 | 167.1 | 167.3 |
+| Seed | 25,000 | 12,500 | 6,250 | 3,125 | 1,563 | 781 | 391 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 281115 | 119.0 | 149.9 | 165.3 | 170.7 | 168.5 | 168.7 | 168.0 |
+| 321492 | 115.0 | 149.7 | 166.6 | 168.5 | 167.1 | 167.3 | 166.8 |
 
 Rock broken by all processes together, km³, sea of each date:
 
-| Seed | 25,000 | 12,500 | 6,250 | 3,125 | 1,563 | 781 |
-|---|---:|---:|---:|---:|---:|---:|
-| 281115 | 256.2 | 245.5 | 239.9 | 237.1 | 236.5 | 235.7 |
-| 321492 | 220.5 | 210.5 | 205.6 | 204.1 | 203.2 | 202.7 |
+| Seed | 25,000 | 12,500 | 6,250 | 3,125 | 1,563 | 781 | 391 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 281115 | 256.2 | 245.5 | 239.9 | 237.1 | 236.5 | 235.7 | 235.6 |
+| 321492 | 220.5 | 210.5 | 205.6 | 204.1 | 203.2 | 202.7 | 202.5 |
 
-- Wave rock still falls by 5 and 6 km³ from 1,563 to 781 years. It has not settled. Mean height and total rock hardly change any more below 3,125 years. What waves do not break, soil making does.
-- A likely reason, not tested: in this model waves clear fresh debris quickly and then cut rock again. Debris that is laid down more often protects more often. That would end only when a turn is shorter than the life of a beach.
-- One run with 32 turns took 400 s for stage 1, with five programs on four cores, against 90 s as now. That is too slow for use.
+- Over the whole of stage 1, wave rock still falls by 4.7 and 4.1 km³ from 781 to 391 years. It has not settled. Mean height and total rock hardly change any more below 3,125 years. What waves do not break, soil making does.
+- The area of land does go on growing, from 323.5 to 339.0 km² and from 277.0 to 291.2 km² between 3,125 and 391 years.
+- 64 turns took 814 and 765 s for stage 1, with about five programs on four cores, against about 90 s as now. That is too slow for use.
 
 **Order or sea level?** Rock broken by waves, km³, 8 turns in full steps:
 
@@ -161,7 +163,7 @@ Wave debris that found no way to the sea and stayed on its point, km³:
 
 **Guess 23 wrong,** order does not matter more than timing. **Guess 24 wrong,** 16 turns take 7.0 and 7.8 km³ less than 8.
 
-**Guess 30 wrong on 281115.** 64 turns take 43.2 km³, 4.7 less than 32. The change no longer halves. It stays the same from one doubling to the next.
+**Guess 30 wrong,** 64 turns take 4.7 and 4.1 km³ less than 32. The change no longer halves with every doubling.
 
 **Why it does not settle.** In `coast13` a loose point that lies just above the sea needs 1 / (0.25 · exposure / spacing) years of attack before it falls, however thin the layer on it is. Each new layer of debris therefore buys the cliff behind it the same pause. Turns would have to be much shorter than that pause. `turn_probe.py` repeats single steps from the same state with 1 to 512 turns and measures the pause where rock is lost. The island runs on unchanged.
 
@@ -219,7 +221,16 @@ Registered 18:50 UTC. Short trials to 8.5 million years ago on 281115 were known
 
 **Result in stage 1.** With `river` no load got stuck, on either seed. Two accounts say so: the tracer for the last turn of each step, and book 4 of the mouth code summed over the seven turns before it. 88 and 67 km³ of river load went on along the fresh route, and none of it was without a way to the sea.
 
-**Guess 32 right. Guess 33 right,** the mean uphill share goes from 7.9 to 8.3% and from 10.2 to 10.1%.
+Wave rock and mean height in stage 1 with `river`, one run each:
+
+| Seed | Full steps, km³ | Half | Quarter | Full, 16 turns | Full steps, m | Half | Quarter |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 281115 | 56.0 | 56.0 | 57.1 | 48.3 | 170.7 | 167.5 | 168.7 |
+| 321492 | 56.8 | 58.3 | 61.7 | 46.9 | 170.5 | 169.3 | 170.8 |
+
+Quarter steps on 321492 take 4.9 km³ more than full steps. The guess below did not cover them.
+
+**Guess 32 right. Guess 33 right,** the mean uphill share goes from 7.9 to 8.3% and from 10.2 to 10.1%. **Guess 34 right,** full and half steps differ by 0.0 and 1.5 km³.
 
 ## Whole histories
 
