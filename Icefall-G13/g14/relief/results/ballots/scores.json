@@ -1,0 +1,2062 @@
+{
+  "by_scale_m": {
+    "1020": {
+      "by_reviewer": {
+        "A.csv": {
+          "failed_metrics": [
+            "naturalness_median",
+            "quality_median"
+          ],
+          "generated": {
+            "correct_calls": 5,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              5,
+              3,
+              0
+            ],
+            "naturalness_mean": 3.375,
+            "naturalness_median": 3.0,
+            "quality_histogram_1_to_5": [
+              2,
+              3,
+              2,
+              1,
+              0
+            ],
+            "quality_mean": 2.25,
+            "quality_median": 2.0,
+            "ratings": 8,
+            "sites": 8
+          },
+          "naturalness_mean_gap": -0.25,
+          "pairs": {
+            "5": {
+              "generated": "R1020-15",
+              "naturalness_gap": 0,
+              "quality_gap": -1,
+              "real": "R1020-01"
+            },
+            "6": {
+              "generated": "R1020-09",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-12"
+            },
+            "7": {
+              "generated": "R1020-06",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-10"
+            },
+            "8": {
+              "generated": "R1020-03",
+              "naturalness_gap": -1,
+              "quality_gap": -1,
+              "real": "R1020-13"
+            },
+            "9": {
+              "generated": "R1020-14",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-04"
+            },
+            "10": {
+              "generated": "R1020-11",
+              "naturalness_gap": -1,
+              "quality_gap": 0,
+              "real": "R1020-02"
+            },
+            "11": {
+              "generated": "R1020-07",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-08"
+            },
+            "12": {
+              "generated": "R1020-16",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-05"
+            }
+          },
+          "quantitative_G07_screen": "FAIL",
+          "real": {
+            "correct_calls": 6,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              3,
+              5,
+              0
+            ],
+            "naturalness_mean": 3.625,
+            "naturalness_median": 4.0,
+            "quality_histogram_1_to_5": [
+              1,
+              3,
+              3,
+              1,
+              0
+            ],
+            "quality_mean": 2.5,
+            "quality_median": 2.5,
+            "ratings": 8,
+            "sites": 8
+          }
+        },
+        "B.csv": {
+          "failed_metrics": [
+            "naturalness_median",
+            "quality_median"
+          ],
+          "generated": {
+            "correct_calls": 5,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              5,
+              3,
+              0
+            ],
+            "naturalness_mean": 3.375,
+            "naturalness_median": 3.0,
+            "quality_histogram_1_to_5": [
+              2,
+              4,
+              1,
+              1,
+              0
+            ],
+            "quality_mean": 2.125,
+            "quality_median": 2.0,
+            "ratings": 8,
+            "sites": 8
+          },
+          "naturalness_mean_gap": -0.25,
+          "pairs": {
+            "5": {
+              "generated": "R1020-15",
+              "naturalness_gap": 0,
+              "quality_gap": -1,
+              "real": "R1020-01"
+            },
+            "6": {
+              "generated": "R1020-09",
+              "naturalness_gap": 1,
+              "quality_gap": -1,
+              "real": "R1020-12"
+            },
+            "7": {
+              "generated": "R1020-06",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-10"
+            },
+            "8": {
+              "generated": "R1020-03",
+              "naturalness_gap": -1,
+              "quality_gap": -1,
+              "real": "R1020-13"
+            },
+            "9": {
+              "generated": "R1020-14",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-04"
+            },
+            "10": {
+              "generated": "R1020-11",
+              "naturalness_gap": -1,
+              "quality_gap": 0,
+              "real": "R1020-02"
+            },
+            "11": {
+              "generated": "R1020-07",
+              "naturalness_gap": 0,
+              "quality_gap": -1,
+              "real": "R1020-08"
+            },
+            "12": {
+              "generated": "R1020-16",
+              "naturalness_gap": -1,
+              "quality_gap": 0,
+              "real": "R1020-05"
+            }
+          },
+          "quantitative_G07_screen": "FAIL",
+          "real": {
+            "correct_calls": 5,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              3,
+              5,
+              0
+            ],
+            "naturalness_mean": 3.625,
+            "naturalness_median": 4.0,
+            "quality_histogram_1_to_5": [
+              1,
+              3,
+              2,
+              2,
+              0
+            ],
+            "quality_mean": 2.625,
+            "quality_median": 2.5,
+            "ratings": 8,
+            "sites": 8
+          }
+        },
+        "C.csv": {
+          "failed_metrics": [
+            "naturalness_median",
+            "quality_median"
+          ],
+          "generated": {
+            "correct_calls": 5,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              5,
+              3,
+              0
+            ],
+            "naturalness_mean": 3.375,
+            "naturalness_median": 3.0,
+            "quality_histogram_1_to_5": [
+              2,
+              2,
+              3,
+              1,
+              0
+            ],
+            "quality_mean": 2.375,
+            "quality_median": 2.5,
+            "ratings": 8,
+            "sites": 8
+          },
+          "naturalness_mean_gap": -0.375,
+          "pairs": {
+            "5": {
+              "generated": "R1020-15",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-01"
+            },
+            "6": {
+              "generated": "R1020-09",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-12"
+            },
+            "7": {
+              "generated": "R1020-06",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-10"
+            },
+            "8": {
+              "generated": "R1020-03",
+              "naturalness_gap": -1,
+              "quality_gap": -1,
+              "real": "R1020-13"
+            },
+            "9": {
+              "generated": "R1020-14",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-04"
+            },
+            "10": {
+              "generated": "R1020-11",
+              "naturalness_gap": -1,
+              "quality_gap": 0,
+              "real": "R1020-02"
+            },
+            "11": {
+              "generated": "R1020-07",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R1020-08"
+            },
+            "12": {
+              "generated": "R1020-16",
+              "naturalness_gap": -1,
+              "quality_gap": 0,
+              "real": "R1020-05"
+            }
+          },
+          "quantitative_G07_screen": "FAIL",
+          "real": {
+            "correct_calls": 6,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              2,
+              6,
+              0
+            ],
+            "naturalness_mean": 3.75,
+            "naturalness_median": 4.0,
+            "quality_histogram_1_to_5": [
+              1,
+              3,
+              3,
+              1,
+              0
+            ],
+            "quality_mean": 2.5,
+            "quality_median": 2.5,
+            "ratings": 8,
+            "sites": 8
+          }
+        }
+      },
+      "failed_metrics": [
+        "naturalness_median",
+        "quality_median"
+      ],
+      "generated": {
+        "correct_calls": 15,
+        "naturalness_histogram_1_to_5": [
+          0,
+          0,
+          15,
+          9,
+          0
+        ],
+        "naturalness_mean": 3.375,
+        "naturalness_median": 3.0,
+        "quality_histogram_1_to_5": [
+          6,
+          9,
+          6,
+          3,
+          0
+        ],
+        "quality_mean": 2.25,
+        "quality_median": 2.0,
+        "ratings": 24,
+        "sites": 8
+      },
+      "leakage_checks": {
+        "groups": {
+          "generated": {
+            "mean_features": [
+              0.9325259515570934,
+              0.6551021192611128,
+              12.23868003094907,
+              3.2633718203113293
+            ],
+            "overlap_fraction": 0.24783737024221453,
+            "overlap_sites": 3,
+            "selected": 8
+          },
+          "real": {
+            "mean_features": [
+              0.9320934256055363,
+              0.6549713272907394,
+              12.30007310818993,
+              3.2372083480464626
+            ],
+            "overlap_fraction": 0.1444636678200692,
+            "overlap_sites": 2,
+            "selected": 8
+          }
+        },
+        "posthoc_best_single_threshold_accuracy": [
+          0.5625,
+          0.625,
+          0.5625,
+          0.5625
+        ],
+        "prior_indicator_accuracy": 0.5,
+        "warning": "Post-hoc thresholds overfit a small paired sample. No screening by these values."
+      },
+      "naturalness_mean_gap": -0.2916666666666667,
+      "pairs": {
+        "5": {
+          "generated": "R1020-15",
+          "naturalness_gap": 0,
+          "quality_gap": -0.6666666666666666,
+          "real": "R1020-01"
+        },
+        "6": {
+          "generated": "R1020-09",
+          "naturalness_gap": 0.3333333333333333,
+          "quality_gap": -0.3333333333333333,
+          "real": "R1020-12"
+        },
+        "7": {
+          "generated": "R1020-06",
+          "naturalness_gap": 0,
+          "quality_gap": 0,
+          "real": "R1020-10"
+        },
+        "8": {
+          "generated": "R1020-03",
+          "naturalness_gap": -1,
+          "quality_gap": -1,
+          "real": "R1020-13"
+        },
+        "9": {
+          "generated": "R1020-14",
+          "naturalness_gap": 0,
+          "quality_gap": 0,
+          "real": "R1020-04"
+        },
+        "10": {
+          "generated": "R1020-11",
+          "naturalness_gap": -1,
+          "quality_gap": 0,
+          "real": "R1020-02"
+        },
+        "11": {
+          "generated": "R1020-07",
+          "naturalness_gap": 0,
+          "quality_gap": -0.3333333333333333,
+          "real": "R1020-08"
+        },
+        "12": {
+          "generated": "R1020-16",
+          "naturalness_gap": -0.6666666666666666,
+          "quality_gap": 0,
+          "real": "R1020-05"
+        }
+      },
+      "quantitative_G07_screen": "FAIL",
+      "real": {
+        "correct_calls": 17,
+        "naturalness_histogram_1_to_5": [
+          0,
+          0,
+          8,
+          16,
+          0
+        ],
+        "naturalness_mean": 3.6666666666666665,
+        "naturalness_median": 4.0,
+        "quality_histogram_1_to_5": [
+          3,
+          9,
+          8,
+          4,
+          0
+        ],
+        "quality_mean": 2.5416666666666665,
+        "quality_median": 2.5,
+        "ratings": 24,
+        "sites": 8
+      }
+    },
+    "4980": {
+      "by_reviewer": {
+        "A.csv": {
+          "failed_metrics": [
+            "naturalness_median"
+          ],
+          "generated": {
+            "correct_calls": 2,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              2,
+              1,
+              1
+            ],
+            "naturalness_mean": 3.75,
+            "naturalness_median": 3.5,
+            "quality_histogram_1_to_5": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "quality_mean": 4,
+            "quality_median": 4.0,
+            "ratings": 4,
+            "sites": 4
+          },
+          "naturalness_mean_gap": -0.25,
+          "pairs": {
+            "1": {
+              "generated": "R4980-02",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R4980-07"
+            },
+            "2": {
+              "generated": "R4980-03",
+              "naturalness_gap": 1,
+              "quality_gap": 0,
+              "real": "R4980-01"
+            },
+            "3": {
+              "generated": "R4980-08",
+              "naturalness_gap": -2,
+              "quality_gap": 0,
+              "real": "R4980-06"
+            },
+            "4": {
+              "generated": "R4980-04",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R4980-05"
+            }
+          },
+          "quantitative_G07_screen": "FAIL",
+          "real": {
+            "correct_calls": 2,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              2,
+              0,
+              2
+            ],
+            "naturalness_mean": 4,
+            "naturalness_median": 4.0,
+            "quality_histogram_1_to_5": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "quality_mean": 4,
+            "quality_median": 4.0,
+            "ratings": 4,
+            "sites": 4
+          }
+        },
+        "B.csv": {
+          "failed_metrics": [],
+          "generated": {
+            "correct_calls": 2,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              2,
+              0,
+              2
+            ],
+            "naturalness_mean": 4,
+            "naturalness_median": 4.0,
+            "quality_histogram_1_to_5": [
+              0,
+              0,
+              0,
+              3,
+              1
+            ],
+            "quality_mean": 4.25,
+            "quality_median": 4.0,
+            "ratings": 4,
+            "sites": 4
+          },
+          "naturalness_mean_gap": -0.5,
+          "pairs": {
+            "1": {
+              "generated": "R4980-02",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R4980-07"
+            },
+            "2": {
+              "generated": "R4980-03",
+              "naturalness_gap": -1,
+              "quality_gap": 0,
+              "real": "R4980-01"
+            },
+            "3": {
+              "generated": "R4980-08",
+              "naturalness_gap": -2,
+              "quality_gap": 0,
+              "real": "R4980-06"
+            },
+            "4": {
+              "generated": "R4980-04",
+              "naturalness_gap": 1,
+              "quality_gap": 1,
+              "real": "R4980-05"
+            }
+          },
+          "quantitative_G07_screen": "thresholds met, manual review pending",
+          "real": {
+            "correct_calls": 2,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              0,
+              2,
+              2
+            ],
+            "naturalness_mean": 4.5,
+            "naturalness_median": 4.5,
+            "quality_histogram_1_to_5": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "quality_mean": 4,
+            "quality_median": 4.0,
+            "ratings": 4,
+            "sites": 4
+          }
+        },
+        "C.csv": {
+          "failed_metrics": [
+            "naturalness_median",
+            "naturalness_mean_gap"
+          ],
+          "generated": {
+            "correct_calls": 3,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              3,
+              0,
+              1
+            ],
+            "naturalness_mean": 3.5,
+            "naturalness_median": 3.0,
+            "quality_histogram_1_to_5": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "quality_mean": 4,
+            "quality_median": 4.0,
+            "ratings": 4,
+            "sites": 4
+          },
+          "naturalness_mean_gap": -0.75,
+          "pairs": {
+            "1": {
+              "generated": "R4980-02",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R4980-07"
+            },
+            "2": {
+              "generated": "R4980-03",
+              "naturalness_gap": 0,
+              "quality_gap": 0,
+              "real": "R4980-01"
+            },
+            "3": {
+              "generated": "R4980-08",
+              "naturalness_gap": -2,
+              "quality_gap": -1,
+              "real": "R4980-06"
+            },
+            "4": {
+              "generated": "R4980-04",
+              "naturalness_gap": -1,
+              "quality_gap": 0,
+              "real": "R4980-05"
+            }
+          },
+          "quantitative_G07_screen": "FAIL",
+          "real": {
+            "correct_calls": 3,
+            "naturalness_histogram_1_to_5": [
+              0,
+              0,
+              1,
+              1,
+              2
+            ],
+            "naturalness_mean": 4.25,
+            "naturalness_median": 4.5,
+            "quality_histogram_1_to_5": [
+              0,
+              0,
+              0,
+              3,
+              1
+            ],
+            "quality_mean": 4.25,
+            "quality_median": 4.0,
+            "ratings": 4,
+            "sites": 4
+          }
+        }
+      },
+      "failed_metrics": [
+        "naturalness_median"
+      ],
+      "generated": {
+        "correct_calls": 7,
+        "naturalness_histogram_1_to_5": [
+          0,
+          0,
+          7,
+          1,
+          4
+        ],
+        "naturalness_mean": 3.75,
+        "naturalness_median": 3.0,
+        "quality_histogram_1_to_5": [
+          0,
+          0,
+          0,
+          11,
+          1
+        ],
+        "quality_mean": 4.083333333333333,
+        "quality_median": 4.0,
+        "ratings": 12,
+        "sites": 4
+      },
+      "leakage_checks": {
+        "groups": {
+          "generated": {
+            "mean_features": [
+              0.910545797648425,
+              0.2145295321174843,
+              24.636299072978062,
+              5.585955817692305
+            ],
+            "overlap_fraction": 0.4226302801567716,
+            "overlap_sites": 4,
+            "selected": 4
+          },
+          "real": {
+            "mean_features": [
+              0.9171868195674263,
+              0.2136647768633555,
+              25.673919186459504,
+              5.68548290916487
+            ],
+            "overlap_fraction": 0.38655828131804326,
+            "overlap_sites": 3,
+            "selected": 4
+          }
+        },
+        "posthoc_best_single_threshold_accuracy": [
+          0.625,
+          0.625,
+          0.625,
+          0.75
+        ],
+        "prior_indicator_accuracy": 0.5,
+        "warning": "Post-hoc thresholds overfit a small paired sample. No screening by these values."
+      },
+      "naturalness_mean_gap": -0.5,
+      "pairs": {
+        "1": {
+          "generated": "R4980-02",
+          "naturalness_gap": 0,
+          "quality_gap": 0,
+          "real": "R4980-07"
+        },
+        "2": {
+          "generated": "R4980-03",
+          "naturalness_gap": 0,
+          "quality_gap": 0,
+          "real": "R4980-01"
+        },
+        "3": {
+          "generated": "R4980-08",
+          "naturalness_gap": -2,
+          "quality_gap": -0.3333333333333333,
+          "real": "R4980-06"
+        },
+        "4": {
+          "generated": "R4980-04",
+          "naturalness_gap": 0,
+          "quality_gap": 0.3333333333333333,
+          "real": "R4980-05"
+        }
+      },
+      "quantitative_G07_screen": "FAIL",
+      "real": {
+        "correct_calls": 7,
+        "naturalness_histogram_1_to_5": [
+          0,
+          0,
+          3,
+          3,
+          6
+        ],
+        "naturalness_mean": 4.25,
+        "naturalness_median": 4.5,
+        "quality_histogram_1_to_5": [
+          0,
+          0,
+          0,
+          11,
+          1
+        ],
+        "quality_mean": 4.083333333333333,
+        "quality_median": 4.0,
+        "ratings": 12,
+        "sites": 4
+      }
+    },
+    "19980": {
+      "quantitative_G07_screen": "UNVERIFIED, no matched sites"
+    }
+  },
+  "complete_G07": "UNVERIFIED",
+  "pending": "Replay findings, retain dissent and adjudicate recurrent tells, major defects and unresolved missing scales independently.",
+  "sites": {
+    "R1020-01": {
+      "center_en_m": [
+        1197018.0,
+        5041591.0
+      ],
+      "disagree_on_origin": true,
+      "features": [
+        0.5813148788927336,
+        0.8392857142857143,
+        6.413968100450889,
+        2.902151472773707
+      ],
+      "mirror": false,
+      "model": false,
+      "n": 17,
+      "pair": 5,
+      "prior_overlap_fraction": 1.0,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 54.0,
+          "naturalness": 3,
+          "observations": "The inlet at x41% y74% has unusually parallel sides and the detached navy square at x88% y76% looks abrupt. Both span only a few samples. Weak surrounding folds and a stronger slope at x92% y94% are plausible, but the threshold dominates.",
+          "quality": 3
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 63.0,
+          "naturalness": 3,
+          "observations": "The narrow navy extension at x41% y77% holds nearly constant width and ends squarely. The separate patch at x88% y76% is also square. The shapes together are suspicious, but each spans only about two samples across and the zero threshold may explain both.",
+          "quality": 3
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 58.0,
+          "naturalness": 3,
+          "observations": "The narrow navy extension at 40%/77% stays straight and ends squarely with little accompanying change in slope. The detached patch at 88%/77% is only about two samples wide, so its square shape has little weight.",
+          "quality": 3
+        }
+      },
+      "source": "Milford",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "7a66fbb08a424d8826ca1b8d96ab73c3f816cc018358b21c5459667fb09c127c",
+      "top_left_rc": [
+        228,
+        212
+      ],
+      "turns_ccw": 3
+    },
+    "R1020-02": {
+      "center_en_m": [
+        1292289.0,
+        5140739.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        1.0,
+        0.986159169550173,
+        4.014340839737135,
+        2.8966048485278737
+      ],
+      "mirror": false,
+      "model": false,
+      "n": 17,
+      "pair": 10,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 64.0,
+          "naturalness": 4,
+          "observations": "Low undulations at x35% y33% vary in width and direction, with a slightly stronger diagonal at x85% y89%. Plausible gentle relief, although the low contrast makes surface texture hard to separate from measurement noise.",
+          "quality": 2
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 59.0,
+          "naturalness": 4,
+          "observations": "Very gentle uneven relief with faint, broken diagonal undulations around x56% y51% and a stronger bend at x82% y90%. Their variation seems plausible. There is too little contrast to trace a continuous slope break.",
+          "quality": 2
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 57.0,
+          "naturalness": 4,
+          "observations": "Weak uneven undulations at 33%/44% fade into a broader tilt near 79%/92%. The texture varies in both directions but is too faint to trace any junctions reliably.",
+          "quality": 2
+        }
+      },
+      "source": "Haast",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "cdbad6cdee14a8b0dedc33817d428260b9f11d386ff78523e7ea2f278bb1ad9a",
+      "top_left_rc": [
+        68,
+        364
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-03": {
+      "center_en_m": [
+        21150.0,
+        13170.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        1.0,
+        1.0,
+        3.255361649624288,
+        2.5722240238186727
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 8,
+      "prior_overlap_fraction": 0.7058823529411765,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 63.0,
+          "naturalness": 3,
+          "observations": "The first view is nearly uniform at x47% y51%. Only the second shows a broad smooth diagonal change around x73% y42%. There is very little local variation even away from that change. A nearly planar surface could also explain this.",
+          "quality": 1
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 51.0,
+          "naturalness": 3,
+          "observations": "The broad change of tone around x68% y48% is almost the only visible form, clearest under the second light. A smooth slope is plausible, but neither light resolves much structure to judge.",
+          "quality": 1
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 55.0,
+          "naturalness": 3,
+          "observations": "An almost uniform surface at 40%/50% gives way to a diffuse oblique band near 76%/33% under the second light. The smoothness is striking but a shallow slope could look this blank at this spacing.",
+          "quality": 1
+        }
+      },
+      "source": "321492",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "4e635161dcee559d45fc8597ffe17ed6c9b4f216237e5dcf2b4f547051f5abd8",
+      "top_left_rc": [
+        284,
+        216
+      ],
+      "turns_ccw": 2
+    },
+    "R1020-04": {
+      "center_en_m": [
+        1128922.0,
+        4967088.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        0.889273356401384,
+        0.023346303501945526,
+        25.87055238903906,
+        4.631481153289547
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 17,
+      "pair": 9,
+      "prior_overlap_fraction": 0.15570934256055363,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 62.0,
+          "naturalness": 4,
+          "observations": "The broad inclined face at x47% y47% narrows toward a pronounced hollow or bend at x30% y67% by the water. The darker tapered feature at x88% y73% adds asymmetry. The little flat step at the shore is scarcely one sample deep.",
+          "quality": 4
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 62.0,
+          "naturalness": 4,
+          "observations": "A diagonal break broadens from x34% y65% toward x71% y32%, beside a more rounded flank at x64% y72%. The change of slope near the navy edge is coherent. The short straight steps at x43% y87% are on the sample grid.",
+          "quality": 4
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 64.0,
+          "naturalness": 4,
+          "observations": "The diagonal break from 73%/26% steepens into the coastal bend near 32%/70%. A second rounded face at 85%/68% is distinct under the other light. The stair steps along the navy edge match the grid.",
+          "quality": 4
+        }
+      },
+      "source": "Doubtful",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "37add4cc9b229f8ba1eaf5bde1f34db8f4ca53c2088fac38c8d1faf58bdc7e3c",
+      "top_left_rc": [
+        32,
+        44
+      ],
+      "turns_ccw": 1
+    },
+    "R1020-05": {
+      "center_en_m": [
+        1279089.0,
+        5135459.0
+      ],
+      "disagree_on_origin": true,
+      "features": [
+        0.9896193771626297,
+        1.0,
+        2.0206164194156195,
+        1.9743961224674302
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 17,
+      "pair": 12,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 58.0,
+          "naturalness": 3,
+          "observations": "Two faint diagonal ribs around x53% y35% fade rather abruptly into almost featureless ground near x51% y61%. That smooth apron is plausible near water, but the change in texture seems unusually uniform across the square.",
+          "quality": 2
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 57.0,
+          "naturalness": 4,
+          "observations": "Short oblique ribs around x56% y30% diminish into a smoother lower half at x44% y68%. They differ slightly in length and strength. Their barely visible ends and the small navy corner give little information about how the features connect.",
+          "quality": 2
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 60.0,
+          "naturalness": 4,
+          "observations": "Small uneven folds around 41%/34% soften into a broad smooth foreground at 43%/75%. Their varying lengths look plausible, though only the second light gives much definition.",
+          "quality": 2
+        }
+      },
+      "source": "Haast",
+      "spread": {
+        "naturalness": 1,
+        "quality": 0
+      },
+      "surface_sha256": "34c3d381e7657d630f907acb92f72b12ef1b3da73668fc0ca6083fd0672b5889",
+      "top_left_rc": [
+        156,
+        144
+      ],
+      "turns_ccw": 2
+    },
+    "R1020-06": {
+      "center_en_m": [
+        20190.0,
+        11490.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        0.9965397923875432,
+        1.0,
+        1.3849923953816363,
+        1.2484430616147477
+      ],
+      "mirror": false,
+      "model": true,
+      "n": 17,
+      "pair": 7,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 56.0,
+          "naturalness": 3,
+          "observations": "There is a very faint broad arc at x57% y64% and a little more shade near x24% y23%. The navy speck at x98% y98% gives almost no shoreline context. Little relief is legible, although such gentle ground is possible.",
+          "quality": 1
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 50.0,
+          "naturalness": 3,
+          "observations": "The faint broad turn at x69% y76% is compatible with a very gentle slope. A single navy corner at x97% y97% says little about its shape. The near-uniform gray prevents a meaningful source distinction.",
+          "quality": 1
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 52.0,
+          "naturalness": 3,
+          "observations": "A slight tonal roll across 57%/67% is almost all that distinguishes the interior. The navy corner at 97%/97% recurs on another plate but covers roughly one sample and could reflect framing.",
+          "quality": 1
+        }
+      },
+      "source": "281115",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "7f80e559e935ed308cdd764026b03881d493799b3fe1792b2e0eca5db723c567",
+      "top_left_rc": [
+        312,
+        200
+      ],
+      "turns_ccw": 1
+    },
+    "R1020-07": {
+      "center_en_m": [
+        17310.0,
+        21570.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        1.0,
+        0.010380622837370242,
+        43.00624143564726,
+        5.502074807543661
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 11,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 69.0,
+          "naturalness": 4,
+          "observations": "The steep diagonal edge bending at x63% y35% and the smaller hook at x34% y77% have distinct scales. A bright spot inside the latter could be a single sample. Much of the left view is lost in very deep shade.",
+          "quality": 3
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 64.0,
+          "naturalness": 4,
+          "observations": "The long slanted face near x64% y32% changes width and has a shorter irregular projection near x35% y77%. Their different orientations look plausible. Large dark areas obscure relief under the first light and the small bright knot spans few samples.",
+          "quality": 3
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 66.0,
+          "naturalness": 4,
+          "observations": "The diagonal steep face at 61%/30% widens toward the right. A short hooked break below at 34%/77% has a different orientation. Large areas near black or white obscure the connection between them.",
+          "quality": 3
+        }
+      },
+      "source": "321492",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "9534c0a7a715a25cab49d012c52d1cfba1d699b95e901e381b3befae009bf1ea",
+      "top_left_rc": [
+        144,
+        152
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-08": {
+      "center_en_m": [
+        1185864.0,
+        5018887.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        1.0,
+        0.006920415224913495,
+        42.87632504789679,
+        5.500872877968949
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 17,
+      "pair": 11,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 66.0,
+          "naturalness": 4,
+          "observations": "A strong sinuous break near x66% y57% separates two contrasting slope directions. Smaller rough facets near x34% y30% show up in the second light. The white expanse in the first view obscures their relationships.",
+          "quality": 3
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 63.0,
+          "naturalness": 4,
+          "observations": "A steep edge curving from x81% y47% to x57% y91% joins more irregular relief near x55% y36%. The second light shows subsidiary folds in the nearly white first view. The rounded edge could partly reflect enlargement.",
+          "quality": 4
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 63.0,
+          "naturalness": 4,
+          "observations": "A strong bend in the steep face at 68%/57% lines up with smaller irregular folds above it at 55%/32%. The broad pale area on the left loses nearly all its detail under the first light.",
+          "quality": 3
+        }
+      },
+      "source": "Clinton",
+      "spread": {
+        "naturalness": 0,
+        "quality": 1
+      },
+      "surface_sha256": "62643659a9b5f0fc780343e4b88053effea7d1957d936e77f5b784ba90b80b76",
+      "top_left_rc": [
+        140,
+        108
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-09": {
+      "center_en_m": [
+        24750.0,
+        14610.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        1.0,
+        0.3806228373702422,
+        12.76044464681441,
+        4.277715300050677
+      ],
+      "mirror": false,
+      "model": true,
+      "n": 17,
+      "pair": 6,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 56.0,
+          "naturalness": 4,
+          "observations": "The pronounced shoulder near x77% y14% eases into a broad low-contrast slope around x55% y47%. The faint oblique folds at x17% y50% differ in length. There is little detail to distinguish a smooth natural slope from an interpolated one.",
+          "quality": 3
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 54.0,
+          "naturalness": 4,
+          "observations": "The localized steeper patch at x78% y12% fades into a broad subdued center. Much weaker oblique swells near x24% y52% are plausible but too indistinct to follow across the square.",
+          "quality": 2
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 57.0,
+          "naturalness": 4,
+          "observations": "The steep patch at 72%/12% tapers unevenly into a much gentler surface. A faint diagonal fold at 20%/57% is only clear on the left. Little of the steep patch falls inside the square.",
+          "quality": 3
+        }
+      },
+      "source": "281115",
+      "spread": {
+        "naturalness": 0,
+        "quality": 1
+      },
+      "surface_sha256": "0242f0684e54d4fda1f79f6a050e72c201337a41bff7ecd2b1843b2441156159",
+      "top_left_rc": [
+        260,
+        276
+      ],
+      "turns_ccw": 1
+    },
+    "R1020-10": {
+      "center_en_m": [
+        1281969.0,
+        5137859.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        0.9965397923875432,
+        0.9930555555555556,
+        1.0532453221134677,
+        1.1999714118940155
+      ],
+      "mirror": false,
+      "model": false,
+      "n": 17,
+      "pair": 7,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 59.0,
+          "naturalness": 3,
+          "observations": "A very even central patch at x48% y51% is framed by faint edge gradients at x9% y72% and x87% y10%. The abrupt navy corner at x98% y98% is too small to establish a shape. The middle has almost no readable structure.",
+          "quality": 1
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 50.0,
+          "naturalness": 3,
+          "observations": "Very little relief is visible between x12% y72% and x86% y12%, where the second light reveals weak changes of slope. The navy corner at x97% y97% resembles R1020-06 but one thresholded sample is insufficient evidence of repetition.",
+          "quality": 1
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 53.0,
+          "naturalness": 3,
+          "observations": "At 50%/55% the interior is nearly featureless, with slight curvature near 10%/79%. The repeated single navy corner at 97%/97% gives too little shoreline to judge how the slope meets it.",
+          "quality": 1
+        }
+      },
+      "source": "Haast",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "093050e237c615a011248c6f585797d06568b4b80f704b577cd40172219c44b6",
+      "top_left_rc": [
+        116,
+        192
+      ],
+      "turns_ccw": 2
+    },
+    "R1020-11": {
+      "center_en_m": [
+        27390.0,
+        23250.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        1.0,
+        1.0,
+        4.533965426602524,
+        3.0225394378302073
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 10,
+      "prior_overlap_fraction": 0.2768166089965398,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 61.0,
+          "naturalness": 3,
+          "observations": "A broad soft bend at x44% y51% carries a few similarly blurred diagonal markings toward x76% y39%. The nearly constant shading in the right view leaves little evidence of how these features meet. Smooth terrain remains plausible.",
+          "quality": 2
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 54.0,
+          "naturalness": 3,
+          "observations": "A faint broad band at x43% y53% curves across an otherwise rather featureless slope. It looks very smooth, but there are few samples across the band and no clear physical inconsistency.",
+          "quality": 2
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 56.0,
+          "naturalness": 3,
+          "observations": "Soft, comparably broad bands pass through 23%/61% and 61%/51% with little local variation. They look unusually smooth but an unbroken gentle slope is possible within this small footprint.",
+          "quality": 2
+        }
+      },
+      "source": "281115",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "ac7af607982c0fedd242ce9ed43a835563333160897b4b9eeda980f143a0f9ee",
+      "top_left_rc": [
+        116,
+        320
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-12": {
+      "center_en_m": [
+        1271889.0,
+        5122979.0
+      ],
+      "disagree_on_origin": true,
+      "features": [
+        1.0,
+        0.39100346020761245,
+        12.95142863138891,
+        4.224999364922326
+      ],
+      "mirror": false,
+      "model": false,
+      "n": 17,
+      "pair": 6,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 58.0,
+          "naturalness": 4,
+          "observations": "The small folds at x40% y88% and x77% y80% differ in width and reach into a gentler upper slope. Their nearly parallel ends look a little repetitive, but the crop cuts through the steepest part and limits interpretation.",
+          "quality": 3
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 60.0,
+          "naturalness": 3,
+          "observations": "Several upright alternating light and dark fingers around x73% y84% emerge from the bottom edge and fade at similar heights. This resembles a repeated comb, though cropping and the few samples across each finger make their connections uncertain.",
+          "quality": 3
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 61.0,
+          "naturalness": 4,
+          "observations": "Several short tapering folds at 46%/91% and 78%/82% end at different heights against a gentler oblique slope. They are clearest on the right and are cut off by the frame.",
+          "quality": 3
+        }
+      },
+      "source": "Haast",
+      "spread": {
+        "naturalness": 1,
+        "quality": 0
+      },
+      "surface_sha256": "c92d73b873429fb4aab6e2ae70317a4df18187dc2032fd99d3735cfc09fd7906",
+      "top_left_rc": [
+        364,
+        24
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-13": {
+      "center_en_m": [
+        1287009.0,
+        5132819.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        1.0,
+        1.0,
+        3.20010811547757,
+        2.56718953252785
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 17,
+      "pair": 8,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 68.0,
+          "naturalness": 4,
+          "observations": "The subdued ridges around x45% y48% curve and diverge slightly, with a stronger tapered streak near x57% y81%. The uneven spacing is convincing. Low contrast and enlargement make the finest ripples ambiguous.",
+          "quality": 2
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 59.0,
+          "naturalness": 4,
+          "observations": "Small uneven oblique folds at x45% y58% and x73% y49% have varied orientations and do not all extend across the patch. They are barely separable from coarse shading texture at this contrast.",
+          "quality": 2
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 59.0,
+          "naturalness": 4,
+          "observations": "Fine waviness around 41%/42% changes direction toward 64%/71%. Some short streaks look evenly spaced, though the faint relief and few samples per streak make repetition difficult to establish.",
+          "quality": 2
+        }
+      },
+      "source": "Haast",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "768d9406d7a2e2cef49c5b652177045b1d23066aee1652e99f55152c042653a2",
+      "top_left_rc": [
+        200,
+        276
+      ],
+      "turns_ccw": 3
+    },
+    "R1020-14": {
+      "center_en_m": [
+        25710.0,
+        11970.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        0.8961937716262975,
+        0.019305019305019305,
+        25.87486879764445,
+        4.526157431828545
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 9,
+      "prior_overlap_fraction": 1.0,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 64.0,
+          "naturalness": 4,
+          "observations": "The steep upper slopes around x31% y27% and x64% y14% soften differently near the irregular coast. A narrow streak reaches the small projection at x26% y88%. The tip itself is roughly a sample wide and its shape is uncertain.",
+          "quality": 4
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 65.0,
+          "naturalness": 4,
+          "observations": "A distinct elongated slope at x30% y54% runs into the small projection at x26% y90%. The adjacent broad hollow and the steep right edge at x91% y38% are clearly differentiated. The angular waterline alone is consistent with grid spacing.",
+          "quality": 4
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 65.0,
+          "naturalness": 4,
+          "observations": "A narrow rib extends to the little point at 26%/91% beside a broader steep face at 60%/30%. These changes of width are readable under both lights. The angular notch at 56%/79% is about one cell.",
+          "quality": 4
+        }
+      },
+      "source": "281115",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "46f6a2d1b3c31e9120293d2bfd245243210d123c5f921b8267b2fa1fea8686b7",
+      "top_left_rc": [
+        304,
+        292
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-15": {
+      "center_en_m": [
+        18990.0,
+        13650.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        0.6124567474048442,
+        0.8305084745762712,
+        4.764535656843748,
+        2.7225182275645765
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 5,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 56.0,
+          "naturalness": 3,
+          "observations": "The gentle folds near x37% y19% weaken toward an almost blank coastal strip at x51% y58%. The right-angle shore at x82% y53% is conspicuous but likely exaggerated by the grid. Little inland relief remains to judge.",
+          "quality": 2
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 53.0,
+          "naturalness": 3,
+          "observations": "The shelf-like turn of the navy margin at x71% y53% is conspicuous, but straight segments here span only a few cells. The faint rounded rise at x36% y14% provides too little context to call the angular boundary a landform defect.",
+          "quality": 2
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 53.0,
+          "naturalness": 3,
+          "observations": "Shallow rounded relief near 34%/19% fades before the long angular shore at 70%/54%. The horizontal and vertical runs dominate the picture, but the shorter steps could easily come from thresholding a gentle slope.",
+          "quality": 3
+        }
+      },
+      "source": "321492",
+      "spread": {
+        "naturalness": 0,
+        "quality": 1
+      },
+      "surface_sha256": "05b14cd3d8f6ffec6910170a02968b7b67a728bdaca3001d39337ea9ae54eeb1",
+      "top_left_rc": [
+        276,
+        180
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-16": {
+      "center_en_m": [
+        23550.0,
+        16770.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        0.9550173010380623,
+        1.0,
+        2.329030239034235,
+        2.235302272239547
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 12,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 60.0,
+          "naturalness": 3,
+          "observations": "Very smooth broad shading at x46% y48% changes little toward the straight navy margin at x20% y88%. The weak vertical bands in the second view look unusually even. The two large shoreline steps are consistent with coarse sampling.",
+          "quality": 2
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 52.0,
+          "naturalness": 3,
+          "observations": "A weak nearly vertical belt at x57% y58% is visible under the second light. The broad smooth surface is possible, though almost no internal detail is legible. The flat navy boundary at x14% y88% could be a shallow slope cut by the zero threshold.",
+          "quality": 2
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 54.0,
+          "naturalness": 3,
+          "observations": "A broad faint bend near 52%/52% is barely distinguishable from the surrounding smooth surface. The straight navy margin at 17%/88% spans only a few samples, too few to establish an artificial edge.",
+          "quality": 2
+        }
+      },
+      "source": "321492",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "a55cd4201d84756a2b8374572eda2dc8635b71eaac0b3e3efa4a66b64e6c3798",
+      "top_left_rc": [
+        224,
+        256
+      ],
+      "turns_ccw": 1
+    },
+    "R4980-01": {
+      "center_en_m": [
+        1186758.0,
+        5048731.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        0.7186819567426331,
+        0.1371440113108463,
+        28.806569110340792,
+        5.634855171605869
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 83,
+      "pair": 2,
+      "prior_overlap_fraction": 0.7896646828276963,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 69.0,
+          "naturalness": 3,
+          "observations": "At x46% y58% the fan of short ribs is remarkably even in length and stops along a common diagonal. Near x74% y17% a straight cross-slope break cuts a smoother cap. The stepped water edge is expected at this spacing.",
+          "quality": 4
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 62.0,
+          "naturalness": 4,
+          "observations": "The ribs fan out as the ridge bends at x48% y56%, a good fit to the larger relief. Several have very similar widths and blunt tips around x69% y36%. The long straight margin at x10% y39% is odd, though the small shoreline steps are expected.",
+          "quality": 4
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 68.0,
+          "naturalness": 3,
+          "observations": "The flank bends around the inlet. Short ribs fan out at 48%/54% but recur with nearly the same width at 78%/34%. The opposite bank at 10%/35% stays unusually straight for much longer than a grid step.",
+          "quality": 4
+        }
+      },
+      "source": "Milford",
+      "spread": {
+        "naturalness": 1,
+        "quality": 0
+      },
+      "surface_sha256": "2a56bc607e73700a4096b1f028329838a4133ad40b1e095adabfb11b53d6c095",
+      "top_left_rc": [
+        76,
+        8
+      ],
+      "turns_ccw": 0
+    },
+    "R4980-02": {
+      "center_en_m": [
+        21210.0,
+        15030.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        1.0,
+        0.5102337059079692,
+        15.78783188543192,
+        5.503975031426744
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 83,
+      "pair": 1,
+      "prior_overlap_fraction": 0.08245028305995064,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 86.0,
+          "naturalness": 5,
+          "observations": "The sharp overlapping spurs at x24% y39% taper at different distances onto a broad gently textured slope. Faint parallel strokes around x78% y12% could be sampling texture. They are much clearer in the second view.",
+          "quality": 4
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 83.0,
+          "naturalness": 5,
+          "observations": "Sharp, interrupted spurs at x22% y36% give way to a much smoother expanse. The fine curving lines at x79% y64% and short parallel marks at x81% y13% have different scales and orientations. The second light helps separate these faint features.",
+          "quality": 4
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 81.0,
+          "naturalness": 5,
+          "observations": "Sharp, offset spurs at 22%/36% end at different distances across the gentler surface. Long faint threads bend and join near 63%/42%. One light almost loses the fine ripples at 80%/20%.",
+          "quality": 4
+        }
+      },
+      "source": "281115",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "7eddf5c3a080cb3a53c20bc2d1b7d0525ea194cef893bc6e1181cd92922737e3",
+      "top_left_rc": [
+        220,
+        184
+      ],
+      "turns_ccw": 1
+    },
+    "R4980-03": {
+      "center_en_m": [
+        16890.0,
+        25350.0
+      ],
+      "disagree_on_origin": true,
+      "features": [
+        0.7106982145449267,
+        0.13419117647058823,
+        24.311844782391685,
+        5.534486356140015
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 83,
+      "pair": 2,
+      "prior_overlap_fraction": 0.6731020467411816,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 60.0,
+          "naturalness": 4,
+          "observations": "The rough high point at x48% y7% gives way to uneven linked notches at x51% y39%. The remarkably straight steep flank at x69% y73% and evenly spaced short ribs give me some doubt. The broad opposite flank narrows convincingly toward the tip.",
+          "quality": 4
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 77.0,
+          "naturalness": 3,
+          "observations": "A narrow steep break at x62% y76% runs almost straight toward the bottom with repeated short crosswise notches. A second very straight boundary at x89% y80% cuts across the flank. Its fine staircase is sampling, but the sustained straight run and abrupt taper together look contrived.",
+          "quality": 4
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 63.0,
+          "naturalness": 3,
+          "observations": "The irregular crest at 49%/18% narrows convincingly to a single spine near 64%/78%. The lower right shore by 87%/82% cuts straight across the flank for an unusually long run, even allowing for the pixel steps.",
+          "quality": 4
+        }
+      },
+      "source": "321492",
+      "spread": {
+        "naturalness": 1,
+        "quality": 0
+      },
+      "surface_sha256": "1a98068adde57f979af0443bf60955147de54f0b8e2d6d21c792d6fd62be4719",
+      "top_left_rc": [
+        48,
+        112
+      ],
+      "turns_ccw": 2
+    },
+    "R4980-04": {
+      "center_en_m": [
+        20250.0,
+        17430.0
+      ],
+      "disagree_on_origin": true,
+      "features": [
+        1.0,
+        0.12019160981274496,
+        29.17995907511209,
+        5.715119792821148
+      ],
+      "mirror": false,
+      "model": true,
+      "n": 83,
+      "pair": 4,
+      "prior_overlap_fraction": 0.7513427202787052,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 73.0,
+          "naturalness": 3,
+          "observations": "At x48% y48% the abruptly bounded band of relief runs almost straight through several crosswise ribs, then makes a sharp elbow at x68% y45%. Similar blunt-ended ribs crowd x47% y68%. Clear major forms, but several of the junctions look forced.",
+          "quality": 4
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 80.0,
+          "naturalness": 5,
+          "observations": "The deeply cut flanks at x36% y27% and x69% y54% meet at different angles. Small irregular ribs vary in length and merge into broader shoulders around x44% y62%. Even where the first light obscures the junction, its relief is clear under the second.",
+          "quality": 5
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 73.0,
+          "naturalness": 3,
+          "observations": "At 45%/47% a nearly level-looking strip of steep relief with closely spaced upright ribs runs into another wall at 66%/46% in a blunt corner. Similar banding recurs lower down. The broken upper crests are more convincing.",
+          "quality": 4
+        }
+      },
+      "source": "321492",
+      "spread": {
+        "naturalness": 2,
+        "quality": 1
+      },
+      "surface_sha256": "2ab617a14862b8b0764a1da4b5331023bc129b21e1261bef649b776216afd877",
+      "top_left_rc": [
+        180,
+        168
+      ],
+      "turns_ccw": 3
+    },
+    "R4980-05": {
+      "center_en_m": [
+        1190724.0,
+        5008747.0
+      ],
+      "disagree_on_origin": true,
+      "features": [
+        1.0,
+        0.12106256350704021,
+        27.99001078511735,
+        5.7613709340009756
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 83,
+      "pair": 4,
+      "prior_overlap_fraction": 0.017419073885905065,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 63.0,
+          "naturalness": 3,
+          "observations": "A very smooth curved strip keeps a similar width from x57% y12% to x60% y50% before bending left. Short ribs appear almost perpendicular to the bend at x45% y66%. The varied smaller slopes on the right look more convincing.",
+          "quality": 4
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 56.0,
+          "naturalness": 4,
+          "observations": "The flanks turn together convincingly around x45% y55%. The broad stripe through x65% y39% has unusually even curvature and several short, similarly spaced crosswise grooves near the bend. They could be real side gullies. The lower left is less legible.",
+          "quality": 4
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 61.0,
+          "naturalness": 4,
+          "observations": "A broad curved face at 59%/48% changes width around the bend and smaller folds follow it into the turn near 40%/66%. A few abrupt changes of tone across the face are harder to read.",
+          "quality": 4
+        }
+      },
+      "source": "Clinton",
+      "spread": {
+        "naturalness": 1,
+        "quality": 0
+      },
+      "surface_sha256": "cdfdfc943d34328b24b38b205822b8a450b27480fed0f5b31cb57b7dd653cd85",
+      "top_left_rc": [
+        276,
+        156
+      ],
+      "turns_ccw": 1
+    },
+    "R4980-06": {
+      "center_en_m": [
+        1145302.0,
+        4966548.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        0.9500653215270721,
+        0.08128342245989305,
+        30.29285394450656,
+        5.795208870751325
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 83,
+      "pair": 3,
+      "prior_overlap_fraction": 0.0,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 84.0,
+          "naturalness": 5,
+          "observations": "Several differently sized spurs terminating near x35% y47% frame a widening low area that continues toward the inlet at x63% y70%. Fine curving lines follow that turn. The tiny detached navy mark at x64% y61% could be a threshold effect.",
+          "quality": 4
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 78.0,
+          "naturalness": 5,
+          "observations": "Short irregular spurs converge on the low, gently lined strip at x47% y58% leading toward the inlet. Relief differs substantially on its two sides. The tiny isolated navy mark at x64% y61% is too small to distinguish a depression from a threshold effect.",
+          "quality": 4
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 79.0,
+          "naturalness": 5,
+          "observations": "Unequal spurs come together above the smooth reach at 47%/54%. Faint curved lines continue toward the head of the inlet at 61%/69%. The tiny separate navy mark at 64%/61% is too small to diagnose.",
+          "quality": 5
+        }
+      },
+      "source": "Doubtful",
+      "spread": {
+        "naturalness": 0,
+        "quality": 1
+      },
+      "surface_sha256": "da00a7a1949b650fa88f176f8ab79fbfbaefa4796ce45506b1a908fb7f1e0097",
+      "top_left_rc": [
+        8,
+        284
+      ],
+      "turns_ccw": 0
+    },
+    "R4980-07": {
+      "center_en_m": [
+        1277949.0,
+        5125079.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        1.0,
+        0.5151691101756424,
+        15.60624290587331,
+        5.55049666030131
+      ],
+      "mirror": false,
+      "model": false,
+      "n": 83,
+      "pair": 1,
+      "prior_overlap_fraction": 0.7391493685585716,
+      "ratings": {
+        "A.csv": {
+          "call": "real",
+          "confidence": 91.0,
+          "naturalness": 5,
+          "observations": "The unevenly fluted face around x32% y30% and smaller isolated high ground at x62% y73% fit the intervening smooth surface. A thin sinuous trace at x73% y55% bends around the latter. The very faint upper-right texture is hard to resolve.",
+          "quality": 4
+        },
+        "B.csv": {
+          "call": "real",
+          "confidence": 87.0,
+          "naturalness": 5,
+          "observations": "A fine sinuous line at x73% y55% curves past the smaller steep outcrop at x57% y70%. The separation of that outcrop from the larger mass at x29% y31% and the subtler textures between them are convincing. Much of the fine relief is low contrast.",
+          "quality": 4
+        },
+        "C.csv": {
+          "call": "real",
+          "confidence": 84.0,
+          "naturalness": 5,
+          "observations": "The large steep mass tapers at 51%/38%, facing a smaller broken one at 56%/66%. A fine sinuous line curving past 78%/60% fits the surrounding low relief and is much clearer under the second light.",
+          "quality": 4
+        }
+      },
+      "source": "Haast",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "a879cdb328e5d8af8f24daaeba003f8a9cd8effd5760f56de530ed70e0e42879",
+      "top_left_rc": [
+        296,
+        92
+      ],
+      "turns_ccw": 3
+    },
+    "R4980-08": {
+      "center_en_m": [
+        21930.0,
+        22230.0
+      ],
+      "disagree_on_origin": false,
+      "features": [
+        0.9314849760487734,
+        0.09350163627863488,
+        29.265560548976556,
+        5.590242090381313
+      ],
+      "mirror": false,
+      "model": true,
+      "n": 83,
+      "pair": 3,
+      "prior_overlap_fraction": 0.18362607054724925,
+      "ratings": {
+        "A.csv": {
+          "call": "generated",
+          "confidence": 71.0,
+          "naturalness": 3,
+          "observations": "A narrow curved band at x51% y54% has a long unusually clean margin. Repeated pointed spurs around x43% y33% end well short of it. At x23% y76% a straight transverse break cuts across another broad band. Both lights make the larger bends very readable.",
+          "quality": 4
+        },
+        "B.csv": {
+          "call": "generated",
+          "confidence": 72.0,
+          "naturalness": 3,
+          "observations": "A remarkably smooth sweeping lip at x53% y55% separates the upper lobes from the lower slopes. Several blunt ribs along it at x46% y49% resemble the repeated ribs in R4980-01. The abrupt edges above them are readable under both lights. Shore steps at x80% y17% look like sampling.",
+          "quality": 4
+        },
+        "C.csv": {
+          "call": "generated",
+          "confidence": 69.0,
+          "naturalness": 3,
+          "observations": "The bowed wall across 49%/53% has a very even basal edge. Similar short blunt ribs recur along it and the band at 54%/84%, in contrast to the more varied forks near 42%/32%. The coastal steps look like sampling.",
+          "quality": 4
+        }
+      },
+      "source": "281115",
+      "spread": {
+        "naturalness": 0,
+        "quality": 0
+      },
+      "surface_sha256": "e0aa993d2798b02e4f512296c5571fe42720346399db1a1ef12ef9fb78d21940",
+      "top_left_rc": [
+        100,
+        196
+      ],
+      "turns_ccw": 3
+    }
+  }
+}
