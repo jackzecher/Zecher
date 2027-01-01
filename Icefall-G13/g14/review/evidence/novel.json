@@ -1,0 +1,51 @@
+{
+ "route": "curve",
+ "281115": {
+  "newly_dry": 164,
+  "wet_in_g13": 164,
+  "wet_samples": 11487,
+  "wet_samples_with_raster_below_design_floor": [
+   11487,
+   11487
+  ],
+  "deepest_water_m_5_50_95": [
+   0.033,
+   0.193,
+   1.269
+  ],
+  "raster_below_design_floor_there_m_5_50_95": [
+   0.11,
+   0.419,
+   1.497
+  ],
+  "mean_flow_m3s_5_50_95": [
+   0.0083,
+   0.0128,
+   0.13
+  ]
+ },
+ "321492": {
+  "newly_dry": 144,
+  "wet_in_g13": 144,
+  "wet_samples": 10066,
+  "wet_samples_with_raster_below_design_floor": [
+   10066,
+   10066
+  ],
+  "deepest_water_m_5_50_95": [
+   0.041,
+   0.28,
+   1.218
+  ],
+  "raster_below_design_floor_there_m_5_50_95": [
+   0.154,
+   0.474,
+   1.353
+  ],
+  "mean_flow_m3s_5_50_95": [
+   0.009,
+   0.0171,
+   0.154
+  ]
+ }
+}
