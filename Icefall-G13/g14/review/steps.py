@@ -1,5 +1,7 @@
 """Does the length of the time step change the island? Form stage 1 (11 to 2.7 million years ago) from nothing with a chosen step and book every process.
-Run:  python steps.py BUILD SEED OUT STEP [draw=N]      STEP in years, 25000 is the standard. draw shifts every random seed. Engine files are not changed.
+Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving] [coastevery=N] [weatherevery=N]      STEP in years, 25000 is the standard. Engine files are not changed.
+draw shifts every random seed. coast splits only the wave attack into N parts, each with a fresh wave exposure map, at the sea level of the step (still) or of its own time (moving).
+coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step.
 Per process, in km3 over the whole domain: rock removed, ground lowered (sum over places that went down in the call) and ground raised. Ends with land area, mean and highest land, and the sea level used.
 """
 import ctypes as ct, json, os, sys, time
@@ -8,6 +10,31 @@ for k in ('OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'OMP_NUM_THREADS', 'NUMEXPR
 import numpy as np
 
 MOVERS = 'fluvial13 dump lateral chutes slips creep slides repose coast13 mouths13 drift spread_pc'.split()
+
+
+class Split:
+    """Stands between the model and its library and changes only how wave attack and soil production are divided in time."""
+    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1))
+    def __getattr__(s, k): return getattr(s.lib, k)
+    def exposure(s, sea):   # the same sums as in form.advance
+        from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
+        I, M, W, v, d = s.isl, s.isl.mesh, s.form.W, s.form.v, s.form.d; assert I.pitch > 45; m = 160; dep = np.ascontiguousarray(sea - M.grid(m, I.f['bed'])); wet = (dep > 0).astype('u1').copy(); ld = edt(wet > 0) * W / m; wet[(wet > 0) & (ld > 700) & (dep > 30)] = 2
+        nd = 32; an = np.arange(nd) * 2 * np.pi / nd; ww = .12 + np.maximum(0, np.cos(an - (np.pi + np.deg2rad(22)))) ** 2; ww /= ww.sum(); E = [np.zeros((m, m)) for _ in range(4)]; s.lib.fetch(m, d(W / m), v(wet), nd, v(ww), v(an), d(9000.), v(dep), *(v(e) for e in E))
+        i = edt(wet != 1, return_indices=True, return_distances=False); near = (ld > 0) | (edt(wet == 0) * W / m < 2.5 * W / m); return np.maximum(M.node(gf(np.where(near, E[0][i[0], i[1]], 0.), .7)), 0)
+    def coast13(s, N, p, nb, L, A, oc, ex, rate, sea, dt, notch, bed, sed, load, wear):
+        I, v, d = s.isl, s.form.v, s.form.d
+        if s.ce > 1: return s.lib.coast13(N, p, nb, L, A, oc, ex, rate, sea, d(dt.value * s.ce), notch, bed, sed, load, wear) if (I.step + 1) % s.ce == 0 else 0.
+        if s.n == 1: return s.lib.coast13(N, p, nb, L, A, oc, ex, rate, sea, dt, notch, bed, sed, load, wear)
+        tot = 0.; M = I.mesh; h = dt.value / s.n
+        for k in range(1, s.n + 1):
+            z = s.form.world.sealevel(I.t + k * h) if s.sea == 'moving' else sea.value
+            if s.sea == 'moving': w, ln = np.empty(N), np.empty(N); rc, od = np.empty(N, 'i4'), np.empty(N, 'i4'); s.lib.route(N, v(M.p), v(M.nb), v(M.L), v(I.f['bed']), v(s.ice), v(M.rim), d(z), oc, v(w), v(rc), v(ln), v(od))
+            e = np.ascontiguousarray(s.exposure(z)).copy(); tot += s.lib.coast13(N, p, nb, L, A, oc, v(e), rate, d(z), d(h), notch, bed, sed, load, wear)
+        return tot
+    def creep(s, N, p, nb, L, fw, A, skip, prod, *a):
+        if s.we > 1: q = np.ctypeslib.as_array(ct.cast(prod, ct.POINTER(ct.c_double)), (N,)).copy() * (s.we if (s.isl.step + 1) % s.we == 0 else 0); prod = s.form.v(q)
+        return s.lib.creep(N, p, nb, L, fw, A, skip, prod, *a)
+    def route(s, *a): s.ice = np.ctypeslib.as_array(ct.cast(a[5], ct.POINTER(ct.c_double)), (a[0],)).copy(); return s.lib.route(*a)
 
 
 class Books:
@@ -24,7 +51,7 @@ class Books:
 
 def main(build, seed, out, step, *opt):
     sys.path.insert(0, str(Path(build).resolve() / 'engine')); import form
-    out = Path(out); out.mkdir(parents=True); bk = form.lib = Books(form.lib, int(dict(x.split('=') for x in opt).get('draw', 0))); I = form.Island(int(seed), out); bk.isl = I; I.shot = lambda: None; I.snap = {}; t = time.time(); err = []; go = I.advance; trace = []
+    out = Path(out); out.mkdir(parents=True); o = dict(x.split('=') for x in opt); sp = Split(form.lib, form, o); bk = form.lib = Books(sp, int(o.get('draw', 0))); I = form.Island(int(seed), out); bk.isl = sp.isl = I; I.shot = lambda: None; I.snap = {}; t = time.time(); err = []; go = I.advance; trace = []
     def advance(dt):
         r = go(dt); err.append(abs(r[6])); b, A = I.f['bed'], I.mesh.area; L = b > 0
         if len(err) % max(1, round(500000 / float(step))) == 0: trace.append([float(I.t), round(float(A[L].sum() / 1e6), 2), round(float((b * A)[L].sum() / A[L].sum()), 1), round(float(b.max()), 1)])

@@ -27,3 +27,25 @@ Stage 1 only (11 to 2.7 million years ago, 120 m mesh), from nothing, original r
 3. The river routine carries most of the difference.
 
 No step length will be picked because its island looks better.
+
+## Follow-up, registered 13:31 UTC after the runs above and before these
+
+The runs above point to the sea, not the rivers. From 25,000 to 3,125 years the rock removed by waves falls from 172 to 59 km³ on 281115 and from 168 to 60 on 321492. Soil production rises from 22 to 117 km³ and from 12 to 90. Reading the code gives one reason for each:
+
+- **Waves:** `coast13` attacks at one sea level for the whole step. The modelled sea goes through a cycle of 41,000 years, so at 25,000 years it is held still for more than half a cycle. The map of wave exposure is also made once, before the attack.
+- **Soil:** `creep` makes soil once per step, and that soil shields the rock for the whole step, also where rivers and slides would carry it off.
+
+Each is tested alone with `steps.py`, on both seeds, original rock:
+
+| Option | What changes |
+|---|---|
+| 25,000, `coast=8:still` | wave attack in 8 parts with fresh exposure, same sea level |
+| 25,000, `coast=8:moving` | the same, each part at the sea level of its own time |
+| 3,125, `coastevery=8` | wave attack once per 25,000 years, everything else short |
+| 3,125, `weatherevery=8` | soil production once per 25,000 years, everything else short |
+
+**Guesses.** "Gap" is the difference between the 25,000 and 3,125 runs.
+
+4. `coastevery=8` restores at least two thirds of the gap in rock removed by waves.
+5. `coast=8:moving` closes at least two thirds of that gap, `coast=8:still` less than one third.
+6. `weatherevery=8` restores at least two thirds of the gap in soil production.
