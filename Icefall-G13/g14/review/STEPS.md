@@ -13,7 +13,7 @@ Waves decide how much land survives. Soil decides how high it stands.
 
 ![Rock removed by waves falls and rock turned to soil rises as steps get shorter](evidence/steps/steps.png)
 
-**The wave part has a cheap repair to test.** Splitting only the wave attack into 4 to 8 parts, each with a fresh exposure map, closes 72 to 86% of the gap at the standard step. It adds about 25 to 55 seconds in stage 1. Full histories with it are running. The soil part has no cheap repair yet.
+**The wave part has a cheap repair, but it mostly moves the loss.** Splitting only the wave attack into 4 to 8 parts, each with a fresh exposure map, closes 72 to 86% of the gap at the standard step. In [full histories](#todays-island-with-the-split-wave-attack) it keeps 10 to 12 km² more land. Of the 25 km³ of rock it saves in stage 1 only 7 are still saved today. Rivers, slides and ice take the rest.
 
 ## Stage 1 by step length
 
@@ -51,6 +51,47 @@ Two other sets of random draws at the standard step change land by 1.0 and 1.2 k
 | 3,125, but waves once per 25,000 years | 12%, 9% | 38%, 24% | 39%, 42% |
 | 3,125, but soil made once per 25,000 years | 98%, 97% | 24%, 27% | 101%, 101% |
 
+## Today's island with the split wave attack
+
+Six new histories from nothing. The standard group has four histories that differ only in rounding, every other column has one.
+
+| 281115, today | Standard (4) | Half steps | Split attack | Split, half steps |
+|---|---:|---:|---:|---:|
+| Land, km² | 158.0 to 158.5 | 166.6 | 170.7 | 168.2 |
+| Mean height, m | 260 to 262 | 247 | 277 | 251 |
+| Median slope, ° | 13.1 to 13.3 | 15.0 | 15.3 | 15.3 |
+| Gentle lowland, km² | 57.6 to 58.6 | 61.3 | 57.9 | 61.0 |
+| Ground over 50°, % | 3.9 to 4.2 | 3.9 | 4.1 | 3.6 |
+| Bare ground, % | 21.7 to 22.1 | 13.6 | 24.4 | 13.3 |
+
+| 321492, today | Standard (4) | Half steps | Split attack | Split, half steps |
+|---|---:|---:|---:|---:|
+| Land, km² | 107.9 to 108.5 | 118.5 | 118.5 | 119.8 |
+| Mean height, m | 261 to 264 | 264 | 303 | 275 |
+| Median slope, ° | 14.4 to 14.7 | 18.7 | 20.2 | 20.7 |
+| **Gentle lowland, km²** | **34.5 to 35.5** | **34.6** | **31.3** | **31.9** |
+| Ground over 50°, % | 5.5 to 5.9 | 5.8 | 7.2 | 6.6 |
+| Bare ground, % | 24.1 to 24.6 | 17.2 | 30.3 | 19.1 |
+
+Gentle lowland is the original rule: dry, below 200 m, slope under 8°, on 60 m cells.
+
+**What the split costs.** On 321492 it takes about 3.7 km² of gentle lowland, a tenth, although the island gets larger. On 281115 lowland stays the same and its share of the land falls from 36 to 34%.
+
+**What the split only moves.** Change from the middle of the standard group, km³ over the whole model area ([`moved.py`](moved.py)):
+
+| | 281115, split | 281115, split, half steps | 321492, split | 321492, split, half steps |
+|---|---:|---:|---:|---:|
+| All rock removed after stage 1 | −25 | −25 | −22 | −28 |
+| **All rock removed by today** | **−7** | **−2** | **−8** | **−5** |
+| Net lowering by rivers by today | +95 | +124 | +86 | +114 |
+| by slides | +30 | +20 | +23 | +16 |
+| by ice | +6 | +2 | +4 | +2 |
+
+- Standard totals are 369 and 322 km³ of rock. River, slide and ice numbers count loose material too and count ground that is cut, filled and cut again more than once, so they do not add up to the rock.
+- Ice: ground that once had over 50 m of ice and is land today grows from 7.1 to 11.8 km² on 281115 with the split, and from 2.5 to 4.5 on 321492. With half steps as well it stays near the standard.
+- Rock type: on 281115 most of the extra land is on middling rock (5.4 km² with an erosion multiplier of 1 to 2, 3.9 with 2 to 4). On 321492 it is spread over all types. The split does not pick one rock.
+- Soil making is not booked in finished histories.
+
 ## Guesses against results
 
 | | Guess | Result |
@@ -64,6 +105,9 @@ Two other sets of random draws at the standard step change land by 1.0 and 1.2 k
 | 7 | A fresh map without splitting closes less than a third | True, 5% and 2% |
 | 8 | 16 parts differ from 8 by less than 10% in waves | True, 2% and 4% |
 | 9 | Splitting soil and creep alone closes less than a third of the soil gap | True, 8% and 5% |
+| 10 | The split attack moves today's land at least half of the way to the half-step history | True, 150% and 100%. On 281115 it overshoots |
+| 11 | With the split, halving the steps changes today's land less than half as much | True, −2.6 instead of +8.3 km², +1.3 instead of +10.2 |
+| 12 | Loose material and bare ground still change with the steps | **Half wrong.** Bare ground does, 24 to 13% and 30 to 19%. Mean loose material changes by 3% and 8% only |
 
 ## Limits
 
@@ -71,7 +115,7 @@ Two other sets of random draws at the standard step change land by 1.0 and 1.2 k
 - **The wave map itself is coarse.** GPT showed on test cliffs that the first two map cells in front of a cliff are never sampled ([W1](https://github.com/jackzecher/Zecher/blob/3e95cacd90d7f04e71e9c04c7a5a6c1268856989/Icefall-G13/g14/platform/README.md)). In stage 1 that is 480 m. So waves settle here at a value that still depends on the map.
 - **Soil has not settled at 3,125 years.** The land is still getting lower with every halving.
 - **One run per point**, so rounding adds about 2 km² to land area after stage 1 (139.4 to 141.0 in four F1 variants).
-- **Stage 1 only.** Stages 2 to 6 use shorter steps, so each effect should be smaller there.
+- **The step tests cover stage 1.** Later stages were not taken apart process by process.
 - Stage 1 ends exactly when the sea level formula changes, so its last step stands at −78 m whatever its length. Land is counted above present sea level and not affected directly.
 - Worst mass error in any run 1.5e-9, relative. Evidence: [stage 1 runs](evidence/steps/stage1.json).
 
