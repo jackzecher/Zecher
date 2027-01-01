@@ -1,0 +1,54 @@
+{
+ "build": "573084aacba02ac9265b3a569a2e5651dd76bd71b284645cea9e37707055c3bb",
+ "generated": {
+  "state.hpp": "dd1a075724f61c4aef93269a58212abcab07f9bd91b9c5787ed66027a12011c8",
+  "wet.hpp": "674c6ae1ab1c18dc7905fcb981e23de03fa760afb3cc36edde57bafb93642da1",
+  "flux.hpp": "d5f278dba3f1dda0c4ead3d0df0dce9898f163cb5519c9edc8e2d53184b15a35",
+  "step.cpp": "e4b264e20da2116823910695cf1383b6701f312e088cfc36f2828e6dad98ec80"
+ },
+ "base": {
+  "state.hpp": "1571c4bc1b3c8ed7e88256b09dfe40224ae251f274858093411b28d473a4c54b",
+  "step.cpp": "ec69fc8ab852d811da5bda46b52df6d22535ccd63b2ae61784a3567ef64f68b3",
+  "flux.hpp": "acc56d4ce24e43f3eaa45dc841ba3c1a3bade28dd06234cf070c120ab9017da6",
+  "energy.inc": "fb3eea88a0fd12d5ca9cf4d564250ba7e44edca93cf10b0f566c11302308d049",
+  "energy.py": "e130147cf03d5d0bc6cec427810e15296797e6cc22950d43cfeb39da93405167",
+  "extended.py": "6a4cdc3253e9b7aa0cd8aa96268d8698fad636e7b773959adc3c77b91e9be8cb",
+  "bridge.inc": "5c604e399b20fbdd57672bba4c1d3b7bf695d0975e1444ca06f7f0163f4efdad",
+  "model.py": "a073c2f550bab0e47011d513e77835509cbdba5a7b3114cba6081238629c650d",
+  "measure.py": "acf173394a60f3b78357e2fd34afaf0613979bca5e8392278361a8512a6b718e",
+  "controls.py": "0b4b0242e79fe158ff2cbc643a8ba42b7a966cf90d945587f99c2f4fc7ab7bf5",
+  "shore.py": "51ef85c76d0525ac28a66d8a149fb967565ee0af1a9c13f49eb0ffb1835a0fdf"
+ },
+ "sources": {
+  "build.py": "fed7aca978e67ad08642dbec6431c59bee815596ecc2099f48f4e10b24a67fde",
+  "plane.hpp": "f2e3e0ad820afabcd9372ad0a0f84a8dba877e1f71bc7ac6b77a323816467f17",
+  "support.hpp": "c11d2cb3803b4bb253693091bdd1d4561b7291334fe70c9c9d3b2ce5cca85d3d",
+  "suite.py": "b956a00583c371bf54ada8577e74d0ce5d4fadfae81e794a5c8a1aeb6a434c4e",
+  "PLAN.md": "8d780fa77ec151050ebc7d365d03ca39f782b8dc40bab00e3099b2a9c9e14207"
+ },
+ "floor": {
+  "vertex": 5.149960319306146e-19,
+  "impulse": 7.063142377787515e-18,
+  "physical": 4.521141526831992e-16,
+  "physical_impulse": 5.323371949514256e-16
+ },
+ "all_still_impulse": 0.7845320000000001,
+ "rotations": [
+  {
+   "key": "angle",
+   "depth": 6.719342963978914e-17,
+   "velocity": 2.296882302410541e-16,
+   "section": 3.4084605797513046e-16,
+   "flux": 2.9913137938875067e-16
+  },
+  {
+   "key": "reverse",
+   "depth": 1.0842021724855044e-19,
+   "velocity": 3.2526065174565133e-19,
+   "section": 1.0842021724855044e-19,
+   "flux": 1.1350241493207625e-19
+  }
+ ],
+ "translation": 0.0,
+ "first": "eed6e0fa84e8f23e72dfb78282f4aa59c1ab08f31d9d8b0551fa740c23526c78"
+}

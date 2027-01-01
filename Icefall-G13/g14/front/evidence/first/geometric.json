@@ -1,0 +1,13 @@
+{
+ "build": "573084aacba02ac9265b3a569a2e5651dd76bd71b284645cea9e37707055c3bb",
+ "sources": {
+  "facets.py": "fc1e9519c9f23deb25fea1c094311748c3c7fed677f99fae09bb91e2697f8ab8"
+ },
+ "tests": 300,
+ "maxima": {
+  "area_error": 0.7500000000000007,
+  "potential_error": 0.8561572214287444,
+  "storage_error": 0.6314714899250298,
+  "partition_error": 0.7500000000000007
+ }
+}
