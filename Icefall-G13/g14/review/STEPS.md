@@ -49,3 +49,13 @@ Each is tested alone with `steps.py`, on both seeds, original rock:
 4. `coastevery=8` restores at least two thirds of the gap in rock removed by waves.
 5. `coast=8:moving` closes at least two thirds of that gap, `coast=8:still` less than one third.
 6. `weatherevery=8` restores at least two thirds of the gap in soil production.
+
+## Second follow-up, registered 13:45 UTC
+
+Seen before this: `coast=8:still` closes 86% and 78% of the gap in waves, `coast=8:moving` 81% and 71%. So guess 5 is half wrong, and the exposure map matters more than the sea level. The `every=8` runs had not finished.
+
+All at 25,000 years, both seeds: `coast=1:fresh` (new map each step, attack not split), `coast=4:still` and `coast=16:still`, `weather=8` (soil and creep in 8 parts), and `coast=8:still` together with `weather=8`.
+
+7. `coast=1:fresh` closes less than one third of the gap in waves. The front runs inland on its first exposure value, and that is what counts.
+8. From 8 to 16 parts, rock removed by waves changes by less than 10%.
+9. `weather=8` closes less than one third of the gap in soil production, because rivers and slides still take the soil away only once per step.
