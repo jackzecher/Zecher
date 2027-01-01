@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Island Skeleton · Terrain review</title>
+<style>/*DESK_CSS*/</style>
+</head>
+<body>
+<header><div class="wrap topline"><strong><svg width="27" height="25" viewBox="0 0 34 30" aria-hidden="true"><path d="M1 26L14 3l6 11 4-6 9 18H1ZM6 26l8-13 6 10 4-6 5 9M20 14l-3 4" fill="none" stroke="currentColor" stroke-width="2.1"/></svg>Island Skeleton</strong><span>Icefall &nbsp; / &nbsp; G14</span><span class="date">1 January 2027</span></div></header>
+<main class="wrap">
+<section class="hero">
+ <div><p class="over">Development islands &nbsp; / &nbsp; 01</p>
+ <h1>Terrain review</h1>
+ <p class="dek">Explore the original requirements alongside observations from two islands. The experiments ran separately. No island has passed the full review.</p>
+ <div class="nav"><button id="inventory">Map inventory <b>184</b></button><button id="gates">Other criteria <b>64</b></button></div>
+ </div>
+ <div class="maps"><div id="strip"></div><div class="mapline"><button id="seed" title="Switch islands">281115 ⇆</button><button id="compare">Compare maps</button></div></div>
+</section>
+<section class="workspace">
+ <aside id="rail">
+ <div class="filters">
+ <label class="search"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input type="search" id="search" aria-label="Search entries" placeholder="Find a feature, ID or term"></label>
+ <div class="selects"><select id="family" aria-label="Family"></select><select id="kind" aria-label="Evidence"></select></div>
+ </div>
+ <div id="counts"><span role="status" id="total"></span><button id="reset">Clear filters</button></div>
+ <div id="list" role="navigation" aria-label="Filtered requirements"></div>
+ </aside>
+ <article id="detail" tabindex="-1"></article>
+</section>
+<footer><span>G13 baseline &nbsp; · &nbsp; F1 fracture experiment</span><a id="source" target="_blank" rel="noopener">Evidence guide</a></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dtitle"><div class="dhead"><h2 id="dtitle">Island comparison</h2><button id="close" aria-label="Close maps">Close ×</button></div><div id="pair"></div>
+<div class="dfoot"><button id="other"></button><p>North up · 25.6 km across · Present day · 80 m samples</p></div>
+<p>Colour shows elevation and water depth. The green tint does not identify grassland. The two histories differ in rock fabric. This view uses the stored final grids with relief shading and carries no measurements below their resolution.</p></dialog>
+<script type="application/json" id="d">/*DESK_DATA*/</script>
+<script>/*DESK_JS*/</script>
+</body></html>
