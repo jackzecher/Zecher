@@ -591,10 +591,45 @@ What waves no longer take, soil making mostly takes instead. Rock broken by all 
 65. No load gets stuck at a river mouth in any stage, on both seeds.
 66. With F = 1 less of the shore today has ground over 30 m within 150 m, on both seeds.
 
+**The islands today,** standard steps, one run each. The last three columns give the share of the shore that has ground of at least that height within 150 m, in %.
+
+| Seed | Engine | Mean height, m | Land, km² | Gentle lowland, km² | Above 600 m, km² | Shore 10 m | Shore 30 m | Shore 60 m |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 281115 | Three repairs | 202.4 | 167.6 | 56.3 | 11.4 | 85 | 42 | 21 |
+| 281115 | Three repairs, turns, `river` | 205.4 | 167.5 | 54.6 | 11.6 | 86 | 46 | 25 |
+| 281115 | The same with F = 1 | 187.2 | 207.5 | 74.7 | 12.3 | 92 | 54 | 21 |
+| 321492 | Three repairs | 221.6 | 114.5 | 26.3 | 9.3 | 78 | 22 | 11 |
+| 321492 | Three repairs, turns, `river` | 220.2 | 116.5 | 26.0 | 8.9 | 82 | 24 | 12 |
+| 321492 | The same with F = 1 | 181.6 | 157.8 | 46.9 | 9.9 | 90 | 43 | 11 |
+
+![The two islands today without and with the debris rule](evidence/shore_turns/debris-maps.png)
+
+- The islands get 40.0 and 41.3 km² larger, by 24 and 35%. Half of that is gentle lowland. The mountains stay: ground above 600 m grows by 0.7 and 1.0 km².
+- The mean height falls because of the added low land, not because the hills are lower.
+- More of the shore is backed by ground over 30 m. The share with ground over 60 m falls a little, by 4 and 1 points.
+- The formation took 1,071 and 958 s, with two to three other programs on four cores. Without the rule it was 885 and 766 s, under a similar load.
+
+**Guess 63 wrong,** the land is 18.2 and 38.6 m lower on average, not higher. **Guess 64 wrong,** gentle lowland grows by 20.1 and 20.9 km². **Guess 65 right,** nothing got stuck in any stage. **Guess 66 wrong,** the share with ground over 30 m rises from 46 to 54% and from 24 to 43%.
+
+This is a large change to the finished island from a rule whose clearing time has no evidence behind it. It is not a reason to prefer the rule.
+
 Registered 21:12 UTC: full and half steps in stage 3 again with `later_steps.py`, this time with F = 1 and from the end of its own stage 1.
 
 67. Half steps in stage 3 lose less than half as much land as without the rule, so less than 1.8 and 1.5 km², on both seeds.
 68. The gap in mean height stays over 3 m, on both seeds, because it goes with soil and not with waves.
+
+Stage 3, full / half steps, values 200,000 years ago and rock of the stage in km³:
+
+| Seed | Debris rule | Land, km² | Mean height, m | Waves | Soil making |
+|---|---|---:|---:|---:|---:|
+| 281115 | without | 207.3 / 203.6 | 187.3 / 192.3 | 10.63 / 11.48 | 27.29 / 26.17 |
+| 281115 | F = 1 | 254.2 / 244.5 | 176.1 / 183.2 | 4.77 / 6.42 | 33.19 / 31.93 |
+| 321492 | without | 161.4 / 158.4 | 181.6 / 187.0 | 9.40 / 9.81 | 22.98 / 22.25 |
+| 321492 | F = 1 | 201.8 / 192.6 | 167.4 / 175.2 | 4.15 / 5.63 | 28.02 / 26.92 |
+
+**Guess 67 wrong** on both seeds, half steps now lose 9.7 and 9.2 km² of land instead of 3.7 and 3.0. **Guess 68 right,** 7.1 and 7.8 m. With F = 1 the finished island depends on the step more than before, not less. Waves take 35 and 36% more rock with half steps, against 8 and 4% without the rule.
+
+A likely reason, read from the code and not tested: between two attacks the model settles loose slopes and spreads loose ground at the waterline once per step. That also takes away piles that the waves have not cleared. Half steps do it twice as often, so cliffs lose their cover sooner.
 
 ## What is known about cliff debris
 
