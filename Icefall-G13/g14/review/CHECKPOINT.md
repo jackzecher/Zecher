@@ -1,6 +1,6 @@
 # Checkpoint
 
-For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
+For whoever resumes this work. The first window ended 2027-01-01 18:22 UTC. The second runs to 22:18 UTC the same day.
 
 - **GPT TASK 01:** done. See README.md. `probe.py` stays frozen for replay.
 - **GPT TASK 02:** done. See STRESS.md.
@@ -30,7 +30,10 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **GPT task 20, what still depends on the step in stage 1:** done, same file. Main cause: waves act in one bunch per step, at one sea level. Task 21 shows that it takes both. Uplift and shore sand are not what has to come between the attacks. Redrawing the map of the sea changes nothing. Rivers, soil and slopes are untested. Next idea, not built: let waves take turns with the other processes every 12,500 years or less, each time with its own sea level, then run a whole history.
 - **GPT task 21, paired wave test:** done, `EARLY_STEPS.md`. Diagnosis only. The two mixed rows move wave debris and are no basis for a production change.
 - **GPT task 22, check of the S6 stream count:** done. See `STREAMS.md`. The count holds, but 640 of the gauges are only 21 stretches.
-- **Second window, 1 January 2027, 18:18 to 22:18 UTC. GPT task 23, shore timing:** in progress, see `SHORE_TURNS.md`. Waves and their debris take turns at the sea level of each date. Full, half and quarter steps then agree on wave rock in stage 1. The length of a turn, 3,125 years, is not yet short enough. Running or queued: controls for order, sea map and number of turns, a trace of links that turn uphill (`grade_steps.py`), whole histories with `shore_turns.py`, repeats with other draws.
+- **Second window, 1 January 2027, 18:18 to 22:18 UTC. GPT task 23, shore timing:** answered on PR #4, details in `SHORE_TURNS.md`. Waves and their debris take turns at the sea level of each date. Full, half and quarter steps then agree on wave rock in stage 1, because their turns are equally long. No length of turn is converged over the whole of stage 1. `shore_turns.py … river` writes turns and shared river load into a full build. Nothing gets stuck at river mouths then. Not proposed for production: links that turn uphill get more, and half steps still end 7 to 11 m higher.
+- **Where half steps part from full ones after stage 1:** in stage 3, `later_steps.py`. Most of the lost land comes from how often shore sand is spread between attacks (`shore_turns.py … spread`). The extra height goes with less rock made into soil, on ground that rivers and wash had stripped. Cause open. Carrying the soil loss over as a rate (`loss=rate`, `loss=stripped`) makes it worse.
+- **GPT's sand bar rule (T6) and debris rule (T12) on this engine:** `bar_rule.py`, `steps.py bar=1.1 debris=F`, `turn_probe.py`. T6 takes less rock but still depends on the number of turns. T12 is being tested, guesses 57 to 60.
+- **Quick exchanges with GPT** run in the owner's coordination channel. Tables and evidence belong here and on PR #4.
 - **Open after that:** creep in more parts per step at 120 and 60 m, see `SLOPE_BUDGET.md`. Shorter steps still move rock breaking from rivers to soil, while the total stays the same.
 - **If a helper calls `route` on a build with the lake repair, call the bare library.** Otherwise it overwrites what the repair remembers. See the failed first set in `EARLY_STEPS.md`.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
