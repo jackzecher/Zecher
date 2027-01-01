@@ -629,11 +629,24 @@ Stage 3, full / half steps, values 200,000 years ago and rock of the stage in km
 
 **Guess 67 wrong** on both seeds, half steps now lose 9.7 and 9.2 km² of land instead of 3.7 and 3.0. **Guess 68 right,** 7.1 and 7.8 m. With F = 1 the finished island depends on the step more than before, not less. Waves take 35 and 36% more rock with half steps, against 8 and 4% without the rule.
 
-A likely reason, read from the code and not tested: between two attacks the model settles loose slopes and spreads loose ground at the waterline once per step. That also takes away piles that the waves have not cleared. Half steps do it twice as often, so cliffs lose their cover sooner.
+A likely reason, read from the code and tested below: between two attacks the model settles loose slopes and spreads loose ground at the waterline once per step. That also takes away piles that the waves have not cleared. Half steps do it twice as often, so cliffs lose their cover sooner.
 
 Registered 21:24 UTC, a test of that reason: half steps with F = 1, where loose ground at the shore is spread only in every second step (`sandevery=2 only3=1`), or loose slopes settle only in every second step (`reposeevery=2 only3=1`). The flaw noted for guess 50 concerns soil making. Here the wave rock counts.
 
 69. At least one of the two takes away more than half of the extra wave rock of half steps, 1.65 and 1.48 km³, on both seeds.
+
+| Seed | Steps in stage 3, F = 1 | Waves, km³ | Land, km² | Mean height, m |
+|---|---|---:|---:|---:|
+| 281115 | Full | 4.77 | 254.2 | 176.1 |
+| 281115 | Half | 6.42 | 244.5 | 183.2 |
+| 281115 | Half, sand spread every second step | 5.63 | 253.0 | 178.8 |
+| 281115 | Half, slopes settle every second step | 6.43 | 243.5 | 186.9 |
+| 321492 | Full | 4.15 | 201.8 | 167.4 |
+| 321492 | Half | 5.63 | 192.6 | 175.2 |
+| 321492 | Half, sand spread every second step | 4.91 | 201.7 | 169.1 |
+| 321492 | Half, slopes settle every second step | 5.63 | 193.1 | 177.4 |
+
+**Guess 69 wrong, just.** Spreading sand every second step takes away 48 and 49% of the extra wave rock. But it brings back 87 and 99% of the lost land. Settling slopes less often changes nothing at the shore. So how often shore sand is spread decides most of the land that the step length costs, with the debris rule as without it. Spreading sand is the process that most needs a step of its own in any further work on the shore. The other half of the wave rock is open.
 
 ## What is known about cliff debris
 
