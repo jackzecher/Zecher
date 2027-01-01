@@ -30,9 +30,9 @@ def graph(c, dt, footprint):
     return nodes, loc[i], loc[j], dt*(w[keep]/L[keep])
 
 
-def solve(c, dt=25000., footprint='original', limit=100, linear=None):
+def solve(c, dt=25000., footprint='original', limit=100, linear=None, support=None):
     tic = perf_counter()
-    idx,i,j,g = graph(c,dt,footprint)
+    idx,i,j,g = graph(c,dt,footprint) if support is None else support
     n = len(idx)
     old, area, m, bed, pot = [np.asarray(c[k][idx],dtype=float) for k in 'sed area mob bed pot'.split()]
     # Compute each opening difference once. Retain that precision through Newton.
