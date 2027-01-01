@@ -20,7 +20,7 @@ CUTS, RADIUS = (.25, .5, 1.), 11800.
 
 def load(build, seed):
     text = (Path(build) / 'engine/world.py').read_text(); end = '        s.corr=1.5*C_\n'; assert text.count(end) == 1
-    m = text.split('for x0,y0,L,t,b in zip(cx')[1].split(')')[0]; used = int(m[2:m.index(']')]) if m.startswith('[:') else 4200
+    m = text.split('for x0,y0,L,t,b in zip(cx')[1].split(')')[0]; used = int(m[2:m.index(']')]) if m.startswith('[:') else ''
     with tempfile.TemporaryDirectory() as t:
         f = Path(t) / 'w.py'; f.write_text(text.replace(end, end + f'        s.raw=dict(x=cx[:{used}],y=cy[:{used}],L=ln[:{used}],t=th[:{used}],b=bend[:{used}])\n'))
         spec = importlib.util.spec_from_file_location('w_' + str(abs(hash(str(build)))), f); w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w); return w, w.Geology(seed)
@@ -48,6 +48,7 @@ def main(target, seed, *jobs):
     for job in jobs:
         name, build = job.split('=', 1); w, g = load(build, int(seed)); n = g.corr.shape[0]; dx = w.W / n; y, x = (np.indices((n, n)) + .5) * dx; disc = np.hypot(x - w.C, y - w.C) < RADIUS; F = g.raw; out = {}
         ins = np.hypot(F['x'] - w.C, F['y'] - w.C) < RADIUS; L = F['L'][ins]
+        area = np.pi * (RADIUS / 1e3) ** 2; out['per_km2'] = dict(fractures=round(float(len(L) / area), 2), length_km=round(float(L.sum() / 1e3 / area), 2), longer_than_2_km=round(float((L > 2000).sum() / area), 3), whole_grid_fractures=round(len(F['L']) / (w.W / 1e3) ** 2, 2), whole_grid_length_km=round(float(F['L'].sum() / 1e3 / (w.W / 1e3) ** 2), 2))
         out['fractures'] = dict(used=len(F['L']), centred_in_disc=int(ins.sum()), total_length_km=round(float(L.sum() / 1e3), 1), length_m_50_95_100=[round(float(v)) for v in np.percentile(L, [50, 95, 100])], longer_than_2_km=int((L > 2000).sum()))
         out['mean_damage_in_disc'] = round(float(g.corr[disc].mean()), 4)
         p = np.linspace(-.5, .5, 401)[None]; W_ = .01 * F['L']; own = 1.5 * np.minimum(1, W_ / np.maximum(W_, 24) * 1.15)[:, None] * np.clip(1 - (2 * p) ** 2, 0, 1) ** .7

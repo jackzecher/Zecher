@@ -1,0 +1,597 @@
+{
+ "groups": {
+  "stock": {
+   "release": {
+    "land_over_60deg_pct": 1.5681068269278378,
+    "cliffs_over_50deg_below_100m_km2": 0.08751703743251789,
+    "gentle_lowland_km2": 18.302273867489674,
+    "gentle_lowland_over_1m_loose_km2": 16.83913271598025,
+    "loose_volume_million_m3": 180.7348197058,
+    "steep_link_10m": 86.05234851201148,
+    "steep_link_30m": 0.7171029042667624,
+    "stream_steep_pct": 9.01014,
+    "stream_grade_p90": 0.490436,
+    "outlets_over_30lps": 44,
+    "outlets_over_100lps": 24,
+    "flow_to_sea_m3s": 11.19414236845101,
+    "five_largest_outlets_pct": 39.899280967819394,
+    "formation_s": 629.4992296695709,
+    "bed_sha256": "c2d6b294eef4295b2ab2367b22001cc43e79f561b983bb4a49bd9487354ebeb4"
+   },
+   "candidate": {
+    "land_over_60deg_pct": 1.5793107682827652,
+    "cliffs_over_50deg_below_100m_km2": 0.09353859111641973,
+    "gentle_lowland_km2": 18.772537844406614,
+    "gentle_lowland_over_1m_loose_km2": 17.284867207988285,
+    "loose_volume_million_m3": 181.9368014820172,
+    "steep_link_10m": 101.68559912055699,
+    "steep_link_30m": 1.099303774276292,
+    "stream_steep_pct": 12.0308,
+    "stream_grade_p90": 0.54448,
+    "outlets_over_30lps": 48,
+    "outlets_over_100lps": 25,
+    "flow_to_sea_m3s": 11.278070415397888,
+    "five_largest_outlets_pct": 41.52768067016755,
+    "formation_s": 525.363701581955,
+    "bed_sha256": "9df073937573df4cd77145fdbb9fe512dae2121c0f31700d55022fbebb0b5198"
+   },
+   "v4-nofuse": {
+    "land_over_60deg_pct": 1.6048185211739239,
+    "cliffs_over_50deg_below_100m_km2": 0.11328878585655591,
+    "gentle_lowland_km2": 18.57177711558657,
+    "gentle_lowland_over_1m_loose_km2": 16.92392805161794,
+    "loose_volume_million_m3": 190.04762177902634,
+    "steep_link_10m": 90.22693997071742,
+    "steep_link_30m": 0.36603221083455345,
+    "stream_steep_pct": 11.816089999999999,
+    "stream_grade_p90": 0.53666,
+    "outlets_over_30lps": 43,
+    "outlets_over_100lps": 24,
+    "flow_to_sea_m3s": 11.188965595997052,
+    "five_largest_outlets_pct": 43.763113650627666,
+    "formation_s": 663.9119305610657,
+    "bed_sha256": "49788f131b39d28778e32202344ed5a74fc46e773092e64a9a155cd0449297fb"
+   },
+   "v4-o2": {
+    "land_over_60deg_pct": 1.6504969949997046,
+    "cliffs_over_50deg_below_100m_km2": 0.0960507433851931,
+    "gentle_lowland_km2": 18.70262915083615,
+    "gentle_lowland_over_1m_loose_km2": 17.173786059537008,
+    "loose_volume_million_m3": 182.91742157793004,
+    "steep_link_10m": 87.01250919793966,
+    "steep_link_30m": 0.18395879323031641,
+    "stream_steep_pct": 10.90883,
+    "stream_grade_p90": 0.518482,
+    "outlets_over_30lps": 38,
+    "outlets_over_100lps": 22,
+    "flow_to_sea_m3s": 11.247075665967216,
+    "five_largest_outlets_pct": 37.23900829036945,
+    "formation_s": 543.7028632164001,
+    "bed_sha256": "11670c090d163653a4128306dd7907e8967f58c2829c8418dec2649b168c2e8d"
+   },
+   "v4-local": {
+    "land_over_60deg_pct": 1.5352212026828629,
+    "cliffs_over_50deg_below_100m_km2": 0.09075451540600511,
+    "gentle_lowland_km2": 18.585406191415444,
+    "gentle_lowland_over_1m_loose_km2": 17.098285883422925,
+    "loose_volume_million_m3": 188.01167178924513,
+    "steep_link_10m": 103.16888728844076,
+    "steep_link_30m": 0.9002520705797623,
+    "stream_steep_pct": 11.977210000000001,
+    "stream_grade_p90": 0.525235,
+    "outlets_over_30lps": 45,
+    "outlets_over_100lps": 25,
+    "flow_to_sea_m3s": 11.208091626197131,
+    "five_largest_outlets_pct": 45.705887773007305,
+    "formation_s": 503.92831349372864,
+    "bed_sha256": "e256521a8abb1ea2cb913f8ef4c8663d0eea057609d88f8f26d220a97c08ed1b"
+   }
+  },
+  "f1": {
+   "same": {
+    "land_over_60deg_pct": 2.0176018084808782,
+    "cliffs_over_50deg_below_100m_km2": 0.08103210816024997,
+    "gentle_lowland_km2": 19.004392950490132,
+    "gentle_lowland_over_1m_loose_km2": 17.430587798198108,
+    "loose_volume_million_m3": 237.86343185138082,
+    "steep_link_10m": 134.7057869995137,
+    "steep_link_30m": 0.648403306856865,
+    "stream_steep_pct": 21.008309999999998,
+    "stream_grade_p90": 0.645557,
+    "outlets_over_30lps": 46,
+    "outlets_over_100lps": 22,
+    "flow_to_sea_m3s": 12.365695634917264,
+    "five_largest_outlets_pct": 40.686228424666766,
+    "formation_s": 544.9682264328003,
+    "bed_sha256": "5d9d62a25e83341d92caa6b1e6e05e2391f3948249e1dca473175e7bf076a5e9"
+   },
+   "nofuse": {
+    "land_over_60deg_pct": 2.2201334187025927,
+    "cliffs_over_50deg_below_100m_km2": 0.084747900414447,
+    "gentle_lowland_km2": 17.80624988100446,
+    "gentle_lowland_over_1m_loose_km2": 16.262036599974568,
+    "loose_volume_million_m3": 210.2356202561719,
+    "steep_link_10m": 137.28549141965678,
+    "steep_link_30m": 3.9868261397122553,
+    "stream_steep_pct": 20.698620000000002,
+    "stream_grade_p90": 0.64646,
+    "outlets_over_30lps": 43,
+    "outlets_over_100lps": 27,
+    "flow_to_sea_m3s": 12.297328462832908,
+    "five_largest_outlets_pct": 40.41321082517838,
+    "formation_s": 551.8326425552368,
+    "bed_sha256": "3f3e098947c187cdd1e7997bf43eedaefaeb3766dc22a6a7aed069a15a633ee0"
+   },
+   "o2": {
+    "land_over_60deg_pct": 2.0722409241294906,
+    "cliffs_over_50deg_below_100m_km2": 0.09857498633087639,
+    "gentle_lowland_km2": 18.523894402157374,
+    "gentle_lowland_over_1m_loose_km2": 16.941856168650425,
+    "loose_volume_million_m3": 243.9171747952654,
+    "steep_link_10m": 146.59596305165925,
+    "steep_link_30m": 2.7369141293191923,
+    "stream_steep_pct": 22.940630000000002,
+    "stream_grade_p90": 0.654038,
+    "outlets_over_30lps": 38,
+    "outlets_over_100lps": 24,
+    "flow_to_sea_m3s": 12.284211912100943,
+    "five_largest_outlets_pct": 45.951390451801785,
+    "formation_s": 553.4225158691406,
+    "bed_sha256": "cd366e63996b28f02a3a7fa6bda957dc10aa5e8351854d2f463ceb7c698c0cb2"
+   },
+   "local": {
+    "land_over_60deg_pct": 1.9636282143216413,
+    "cliffs_over_50deg_below_100m_km2": 0.08222061639114592,
+    "gentle_lowland_km2": 19.604260139240928,
+    "gentle_lowland_over_1m_loose_km2": 17.93797637426173,
+    "loose_volume_million_m3": 311.7241555458019,
+    "steep_link_10m": 137.75593775593777,
+    "steep_link_30m": 2.9484029484029484,
+    "stream_steep_pct": 24.465529999999998,
+    "stream_grade_p90": 0.722271,
+    "outlets_over_30lps": 44,
+    "outlets_over_100lps": 23,
+    "flow_to_sea_m3s": 12.3725855082838,
+    "five_largest_outlets_pct": 43.069895690632926,
+    "formation_s": 540.8868498802185,
+    "bed_sha256": "c094745d2f663c60a6c2e643222e8bd80bdb11df8aaf61fa2c203c9a511786ce"
+   }
+  },
+  "control": {
+   "c-same": {
+    "land_over_60deg_pct": 2.206222986897076,
+    "cliffs_over_50deg_below_100m_km2": 0.06770762656493068,
+    "gentle_lowland_km2": 18.21472941308262,
+    "gentle_lowland_over_1m_loose_km2": 16.634583381236627,
+    "loose_volume_million_m3": 198.09885521454316,
+    "steep_link_10m": 144.00256574727388,
+    "steep_link_30m": 3.207184092366902,
+    "stream_steep_pct": 20.613519999999998,
+    "stream_grade_p90": 0.685945,
+    "outlets_over_30lps": 40,
+    "outlets_over_100lps": 20,
+    "flow_to_sea_m3s": 12.45425703417332,
+    "five_largest_outlets_pct": 40.174834408901525,
+    "formation_s": 553.0684261322021,
+    "bed_sha256": "0f6d6e2ec03e0d611cc05f5cea7e80993e761fb1495496cf0d2cc3294968e87b"
+   },
+   "c-nofuse": {
+    "land_over_60deg_pct": 2.329515499645043,
+    "cliffs_over_50deg_below_100m_km2": 0.07210752041633736,
+    "gentle_lowland_km2": 18.249825598419577,
+    "gentle_lowland_over_1m_loose_km2": 16.566641365550357,
+    "loose_volume_million_m3": 204.0393034072308,
+    "steep_link_10m": 148.32384566729917,
+    "steep_link_30m": 3.004427577482606,
+    "stream_steep_pct": 19.06518,
+    "stream_grade_p90": 0.674931,
+    "outlets_over_30lps": 38,
+    "outlets_over_100lps": 21,
+    "flow_to_sea_m3s": 12.493078563067137,
+    "five_largest_outlets_pct": 49.42890359865514,
+    "formation_s": 558.9900619983673,
+    "bed_sha256": "7081850bc8c924b72b7d997728f989dfda350cebc6cba9dac3b544cc4ac36cd1"
+   },
+   "c-o2": {
+    "land_over_60deg_pct": 2.320999310530829,
+    "cliffs_over_50deg_below_100m_km2": 0.05636196878672113,
+    "gentle_lowland_km2": 17.827588585017452,
+    "gentle_lowland_over_1m_loose_km2": 16.073260646165984,
+    "loose_volume_million_m3": 233.86030583219735,
+    "steep_link_10m": 138.58241390839186,
+    "steep_link_30m": 2.6746907388833163,
+    "stream_steep_pct": 19.40845,
+    "stream_grade_p90": 0.654392,
+    "outlets_over_30lps": 41,
+    "outlets_over_100lps": 25,
+    "flow_to_sea_m3s": 12.391302260044531,
+    "five_largest_outlets_pct": 43.42262126476957,
+    "formation_s": 578.8469996452332,
+    "bed_sha256": "c0401bfb89f32d83ef5f82e6fecce5e871999fbd76902314f665d2c17b3caf73"
+   },
+   "c-local": {
+    "land_over_60deg_pct": 2.1020755757576515,
+    "cliffs_over_50deg_below_100m_km2": 0.08180455429320822,
+    "gentle_lowland_km2": 18.627442210896902,
+    "gentle_lowland_over_1m_loose_km2": 17.073686340272086,
+    "loose_volume_million_m3": 239.17058520058447,
+    "steep_link_10m": 132.8164503623799,
+    "steep_link_30m": 1.0112927692566998,
+    "stream_steep_pct": 20.73726,
+    "stream_grade_p90": 0.65045,
+    "outlets_over_30lps": 40,
+    "outlets_over_100lps": 25,
+    "flow_to_sea_m3s": 12.483136728921652,
+    "five_largest_outlets_pct": 46.87036130228552,
+    "formation_s": 563.228616476059,
+    "bed_sha256": "b545dcc1f26254bf57b70a30c668a11f83a6a0d94a62e8536a9475d33b89c48f"
+   }
+  }
+ },
+ "table": {
+  "land_over_60deg_pct": {
+   "stock": {
+    "range": [
+     1.5352212026828629,
+     1.5793107682827652,
+     1.6504969949997046
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     1.9636282143216413,
+     2.0449213663051844,
+     2.2201334187025927
+    ],
+    "separate": true
+   },
+   "control": {
+    "range": [
+     2.1020755757576515,
+     2.2636111487139523,
+     2.329515499645043
+    ],
+    "separate": true
+   }
+  },
+  "cliffs_over_50deg_below_100m_km2": {
+   "stock": {
+    "range": [
+     0.08751703743251789,
+     0.09353859111641973,
+     0.11328878585655591
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     0.08103210816024997,
+     0.08348425840279647,
+     0.09857498633087639
+    ],
+    "separate": false
+   },
+   "control": {
+    "range": [
+     0.05636196878672113,
+     0.06990757349063402,
+     0.08180455429320822
+    ],
+    "separate": true
+   }
+  },
+  "gentle_lowland_km2": {
+   "stock": {
+    "range": [
+     18.302273867489674,
+     18.585406191415444,
+     18.772537844406614
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     17.80624988100446,
+     18.764143676323755,
+     19.604260139240928
+    ],
+    "separate": false
+   },
+   "control": {
+    "range": [
+     17.827588585017452,
+     18.2322775057511,
+     18.627442210896902
+    ],
+    "separate": false
+   }
+  },
+  "gentle_lowland_over_1m_loose_km2": {
+   "stock": {
+    "range": [
+     16.83913271598025,
+     17.098285883422925,
+     17.284867207988285
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     16.262036599974568,
+     17.186221983424268,
+     17.93797637426173
+    ],
+    "separate": false
+   },
+   "control": {
+    "range": [
+     16.073260646165984,
+     16.600612373393492,
+     17.073686340272086
+    ],
+    "separate": false
+   }
+  },
+  "loose_volume_million_m3": {
+   "stock": {
+    "range": [
+     180.7348197058,
+     182.91742157793004,
+     190.04762177902634
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     210.2356202561719,
+     240.8903033233231,
+     311.7241555458019
+    ],
+    "separate": true
+   },
+   "control": {
+    "range": [
+     198.09885521454316,
+     218.9498046197141,
+     239.17058520058447
+    ],
+    "separate": true
+   }
+  },
+  "steep_link_10m": {
+   "stock": {
+    "range": [
+     86.05234851201148,
+     90.22693997071742,
+     103.16888728844076
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     134.7057869995137,
+     137.52071458779727,
+     146.59596305165925
+    ],
+    "separate": true
+   },
+   "control": {
+    "range": [
+     132.8164503623799,
+     141.29248982783287,
+     148.32384566729917
+    ],
+    "separate": true
+   }
+  },
+  "steep_link_30m": {
+   "stock": {
+    "range": [
+     0.18395879323031641,
+     0.7171029042667624,
+     1.099303774276292
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     0.648403306856865,
+     2.8426585388610706,
+     3.9868261397122553
+    ],
+    "separate": false
+   },
+   "control": {
+    "range": [
+     1.0112927692566998,
+     2.8395591581829613,
+     3.207184092366902
+    ],
+    "separate": false
+   }
+  },
+  "stream_steep_pct": {
+   "stock": {
+    "range": [
+     9.01014,
+     11.816089999999999,
+     12.0308
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     20.698620000000002,
+     21.97447,
+     24.465529999999998
+    ],
+    "separate": true
+   },
+   "control": {
+    "range": [
+     19.06518,
+     20.010984999999998,
+     20.73726
+    ],
+    "separate": true
+   }
+  },
+  "stream_grade_p90": {
+   "stock": {
+    "range": [
+     0.490436,
+     0.525235,
+     0.54448
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     0.645557,
+     0.6502490000000001,
+     0.722271
+    ],
+    "separate": true
+   },
+   "control": {
+    "range": [
+     0.65045,
+     0.6646615,
+     0.685945
+    ],
+    "separate": true
+   }
+  },
+  "outlets_over_30lps": {
+   "stock": {
+    "range": [
+     38,
+     44.0,
+     48
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     38,
+     43.5,
+     46
+    ],
+    "separate": false
+   },
+   "control": {
+    "range": [
+     38,
+     40.0,
+     41
+    ],
+    "separate": false
+   }
+  },
+  "outlets_over_100lps": {
+   "stock": {
+    "range": [
+     22,
+     24.0,
+     25
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     22,
+     23.5,
+     27
+    ],
+    "separate": false
+   },
+   "control": {
+    "range": [
+     20,
+     23.0,
+     25
+    ],
+    "separate": false
+   }
+  },
+  "flow_to_sea_m3s": {
+   "stock": {
+    "range": [
+     11.188965595997052,
+     11.208091626197131,
+     11.278070415397888
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     12.284211912100943,
+     12.331512048875087,
+     12.3725855082838
+    ],
+    "separate": true
+   },
+   "control": {
+    "range": [
+     12.391302260044531,
+     12.468696881547487,
+     12.493078563067137
+    ],
+    "separate": true
+   }
+  },
+  "five_largest_outlets_pct": {
+   "stock": {
+    "range": [
+     37.23900829036945,
+     41.52768067016755,
+     45.705887773007305
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     40.41321082517838,
+     41.87806205764984,
+     45.951390451801785
+    ],
+    "separate": false
+   },
+   "control": {
+    "range": [
+     40.174834408901525,
+     45.14649128352754,
+     49.42890359865514
+    ],
+    "separate": false
+   }
+  },
+  "formation_s": {
+   "stock": {
+    "range": [
+     503.92831349372864,
+     543.7028632164001,
+     663.9119305610657
+    ],
+    "separate": false
+   },
+   "f1": {
+    "range": [
+     540.8868498802185,
+     548.4004344940186,
+     553.4225158691406
+    ],
+    "separate": false
+   },
+   "control": {
+    "range": [
+     553.0684261322021,
+     561.1093392372131,
+     578.8469996452332
+    ],
+    "separate": false
+   }
+  }
+ }
+}

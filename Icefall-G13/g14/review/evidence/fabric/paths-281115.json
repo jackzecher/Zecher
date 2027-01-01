@@ -1,0 +1,154 @@
+{
+ "seed": 281115,
+ "selftest": "straight and bent line pass",
+ "builds": {
+  "stock": {
+   "per_km2": {
+    "fractures": 3.42,
+    "length_km": 3.72,
+    "longer_than_2_km": 0.45,
+    "whole_grid_fractures": 2.85,
+    "whole_grid_length_km": 3.1
+   },
+   "fractures": {
+    "used": 4200,
+    "centred_in_disc": 1496,
+    "total_length_km": 1625.6,
+    "length_m_50_95_100": [
+     526,
+     3895,
+     11873
+    ],
+    "longer_than_2_km": 197
+   },
+   "mean_damage_in_disc": 0.2004,
+   "above_0.25": {
+    "area_pct": 23.66,
+    "axis_km": 1358.5,
+    "patches": 325,
+    "longest_path_km": 35.91,
+    "mean_path_km": 34.16,
+    "largest_patch_share_of_damage_pct": 94.9,
+    "area_on_first_mesh_pct": 24.42
+   },
+   "above_0.5": {
+    "area_pct": 16.48,
+    "axis_km": 1044.5,
+    "patches": 323,
+    "longest_path_km": 44.95,
+    "mean_path_km": 40.06,
+    "largest_patch_share_of_damage_pct": 87.6,
+    "area_on_first_mesh_pct": 16.63
+   },
+   "above_1": {
+    "area_pct": 7.08,
+    "axis_km": 631.7,
+    "patches": 635,
+    "longest_path_km": 19.55,
+    "mean_path_km": 13.92,
+    "largest_patch_share_of_damage_pct": 32.2,
+    "area_on_first_mesh_pct": 6.52
+   }
+  },
+  "f1": {
+   "per_km2": {
+    "fractures": 3.42,
+    "length_km": 1.74,
+    "longer_than_2_km": 0.053,
+    "whole_grid_fractures": 2.85,
+    "whole_grid_length_km": 1.44
+   },
+   "fractures": {
+    "used": 4200,
+    "centred_in_disc": 1496,
+    "total_length_km": 763.1,
+    "length_m_50_95_100": [
+     360,
+     1130,
+     9786
+    ],
+    "longer_than_2_km": 23
+   },
+   "mean_damage_in_disc": 0.0396,
+   "above_0.25": {
+    "area_pct": 4.79,
+    "axis_km": 411.1,
+    "patches": 661,
+    "longest_path_km": 12.63,
+    "mean_path_km": 5.34,
+    "largest_patch_share_of_damage_pct": 14.3,
+    "area_on_first_mesh_pct": 4.74
+   },
+   "above_0.5": {
+    "area_pct": 2.41,
+    "axis_km": 200.3,
+    "patches": 381,
+    "longest_path_km": 12.05,
+    "mean_path_km": 5.65,
+    "largest_patch_share_of_damage_pct": 18.8,
+    "area_on_first_mesh_pct": 2.27
+   },
+   "above_1": {
+    "area_pct": 0.81,
+    "axis_km": 78.0,
+    "patches": 182,
+    "longest_path_km": 6.9,
+    "mean_path_km": 3.99,
+    "largest_patch_share_of_damage_pct": 18.6,
+    "area_on_first_mesh_pct": 0.68
+   }
+  },
+  "f2": {
+   "per_km2": {
+    "fractures": 9.85,
+    "length_km": 5.19,
+    "longer_than_2_km": 0.208,
+    "whole_grid_fractures": 8.09,
+    "whole_grid_length_km": 4.14
+   },
+   "fractures": {
+    "used": 11936,
+    "centred_in_disc": 4307,
+    "total_length_km": 2269.1,
+    "length_m_50_95_100": [
+     360,
+     1222,
+     10184
+    ],
+    "longer_than_2_km": 91
+   },
+   "mean_damage_in_disc": 0.1157,
+   "above_0.25": {
+    "area_pct": 14.2,
+    "axis_km": 1246.9,
+    "patches": 1147,
+    "longest_path_km": 36.84,
+    "mean_path_km": 25.52,
+    "largest_patch_share_of_damage_pct": 65.3,
+    "area_on_first_mesh_pct": 14.4
+   },
+   "above_0.5": {
+    "area_pct": 7.82,
+    "axis_km": 649.4,
+    "patches": 768,
+    "longest_path_km": 31.8,
+    "mean_path_km": 19.61,
+    "largest_patch_share_of_damage_pct": 47.4,
+    "area_on_first_mesh_pct": 7.54
+   },
+   "above_1": {
+    "area_pct": 2.81,
+    "axis_km": 286.3,
+    "patches": 533,
+    "longest_path_km": 15.31,
+    "mean_path_km": 6.98,
+    "largest_patch_share_of_damage_pct": 23.0,
+    "area_on_first_mesh_pct": 2.38
+   }
+  }
+ },
+ "first_mesh": {
+  "nodes_in_disc": 30366,
+  "spacing_m": 120
+ }
+}

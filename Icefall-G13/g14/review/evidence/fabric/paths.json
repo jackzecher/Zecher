@@ -3,6 +3,13 @@
  "selftest": "straight and bent line pass",
  "builds": {
   "stock": {
+   "per_km2": {
+    "fractures": 3.54,
+    "length_km": 3.99,
+    "longer_than_2_km": 0.48,
+    "whole_grid_fractures": 2.85,
+    "whole_grid_length_km": 3.14
+   },
    "fractures": {
     "used": 4200,
     "centred_in_disc": 1550,
@@ -44,6 +51,13 @@
    }
   },
   "f1": {
+   "per_km2": {
+    "fractures": 3.54,
+    "length_km": 1.82,
+    "longer_than_2_km": 0.071,
+    "whole_grid_fractures": 2.85,
+    "whole_grid_length_km": 1.46
+   },
    "fractures": {
     "used": 4200,
     "centred_in_disc": 1550,
@@ -84,7 +98,62 @@
     "area_on_first_mesh_pct": 0.57
    }
   },
+  "f2": {
+   "per_km2": {
+    "fractures": 10.37,
+    "length_km": 5.31,
+    "longer_than_2_km": 0.197,
+    "whole_grid_fractures": 8.09,
+    "whole_grid_length_km": 4.21
+   },
+   "fractures": {
+    "used": 11936,
+    "centred_in_disc": 4537,
+    "total_length_km": 2321.6,
+    "length_m_50_95_100": [
+     361,
+     1212,
+     10579
+    ],
+    "longer_than_2_km": 86
+   },
+   "mean_damage_in_disc": 0.1011,
+   "above_0.25": {
+    "area_pct": 12.58,
+    "axis_km": 1255.6,
+    "patches": 1222,
+    "longest_path_km": 20.75,
+    "mean_path_km": 10.19,
+    "largest_patch_share_of_damage_pct": 24.4,
+    "area_on_first_mesh_pct": 12.97
+   },
+   "above_0.5": {
+    "area_pct": 6.41,
+    "axis_km": 627.9,
+    "patches": 874,
+    "longest_path_km": 17.53,
+    "mean_path_km": 8.36,
+    "largest_patch_share_of_damage_pct": 20.3,
+    "area_on_first_mesh_pct": 6.25
+   },
+   "above_1": {
+    "area_pct": 2.08,
+    "axis_km": 252.0,
+    "patches": 573,
+    "longest_path_km": 6.5,
+    "mean_path_km": 3.48,
+    "largest_patch_share_of_damage_pct": 6.7,
+    "area_on_first_mesh_pct": 1.66
+   }
+  },
   "control": {
+   "per_km2": {
+    "fractures": 0.63,
+    "length_km": 0.69,
+    "longer_than_2_km": 0.075,
+    "whole_grid_fractures": 0.48,
+    "whole_grid_length_km": 0.54
+   },
    "fractures": {
     "used": 713,
     "centred_in_disc": 274,
