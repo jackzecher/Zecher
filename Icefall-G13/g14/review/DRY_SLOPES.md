@@ -8,6 +8,8 @@ January 1, 2027, 14:39 UTC. Found while answering GPT's question how much bare g
 
 **In whole histories without the rule the soil becomes continuous, but gentle lowland shrinks by a sixth.** So the fix is right and not enough: part of the gentle lowland existed only because this error smoothed low hills.
 
+**With the two step repairs added, today's island hardly depends on the step length, and the soil rate decides how high and rough it is.** No rate tested gives natural hills on both seeds. Something that wears down hillsides is missing or too weak in the model.
+
 ![Four pairs of maps: with the engine as it is, bare ground forms stripes along the contours. With real lakes only, soil is continuous and bare ground sits in compact areas](evidence/dry_slopes/lakes.jpg)
 
 ## This was largely known
@@ -211,7 +213,17 @@ Full histories, both seeds, standard steps, original rock: split wave attack, so
 - **Cliffs are halved on both.** That speaks against adopting the three together as they are.
 - Share of low ground by slope, as in the table of real islands: 7, 17, 18, 15, 17, 11, 16% on 281115 and 7, 12, 14, 11, 14, 15, 27% on 321492. Both still have more low ground over 20° than the middle of the seven islands, 8%. Only Auckland and Great Barrier, at 24 and 23%, come near.
 
-Running: the same with halved steps and with a second rounding variant, both seeds.
+**Rounding and halved steps.** The second rounding variant gives nearly the same island: height within 1.5 m, cliffs within 0.1 points, gentle lowland within 2.3 km². Halved steps:
+
+| Standard (2) → halved | 281115 | 321492 |
+|---|---:|---:|
+| Land, km² | 167.3 to 167.8 → 165.1 | 114.9 to 115.0 → 115.1 |
+| Mean height, m | 202 to 204 → 211 | 221 → 230 |
+| Bare ground, % | 5.7 to 6.1 → 7.2 | 6.3 to 6.8 → 7.2 |
+| Ground over 50°, % | 1.9 → 2.2 | 2.4 to 2.5 → 2.9 |
+| Gentle lowland, km² | 64.1 to 66.4 → **57.6** | 29.7 to 29.9 → 28.7 |
+
+In the unchanged model halving moved land by 8 and 10 km² and bare ground by 8.4 and 7.3 points. Height still moves by 8 to 9 m and gentle lowland on 281115 by 12%. So the steps are not fully settled.
 
 ## Which repair costs the cliffs? 15:15 UTC
 
@@ -233,3 +245,30 @@ From the finished histories, one per seed and row. Halved steps in brackets.
 12. Mean height and ground over 50° rise with every cut in the rate, on both seeds.
 13. At 0.2 the median slope is above 20° on both seeds, steeper than all seven real islands. Then the measured soil rate alone does not give natural hills, and something else in the model must wear them down.
 14. Bare ground stays below 15% at 0.5 and rises above 20% at 0.2.
+
+**Result, 15:48 UTC.** One history per seed and rate. Guess 12 is true, 13 is true, **14 is half false**: 16.1% bare at 0.5 on 321492.
+
+![Eight shaded maps, two islands in four versions. With lower soil rates the islands get higher and break up into many steep small hills](evidence/dry_slopes/rates.jpg)
+
+| Today | Standard (middle of 4) | Three repairs | rate × 0.5 | rate × 0.2 |
+|---|---:|---:|---:|---:|
+| **281115** | | | | |
+| Mean height, m | 261 | 202 | 243 | 284 |
+| Ground over 50°, % | 3.9 | 1.9 | 3.5 | 6.1 |
+| Median slope, ° | 13.2 | 12.6 | 18.9 | **26.8** |
+| Bare ground, % | 22.0 | 5.7 | 12.9 | 28.0 |
+| Thin next to thick, % | 15.7 | 1.6 | 2.4 | 3.3 |
+| Gentle lowland, km² | 57.8 | 64.1 | 59.8 | 43.8 |
+| **321492** | | | | |
+| Mean height, m | 262 | 221 | 265 | 306 |
+| Ground over 50°, % | 5.8 | 2.4 | 5.4 | 10.3 |
+| Median slope, ° | 14.6 | 21.8 | 25.7 | **30.0** |
+| Bare ground, % | 24.4 | 6.3 | 16.1 | 33.6 |
+| Thin next to thick, % | 16.8 | 1.8 | 2.9 | 4.1 |
+| Gentle lowland, km² | 34.9 | 29.9 | 30.8 | 28.1 |
+
+- **At half the rate height and cliffs are back near the old values.** That is not a reason to choose it. The old values came from the errors, and the hills are still steeper than on all seven real islands (median 1.8 to 15.0°, here 18.9 and 25.7°).
+- **At a rate near the published limit both islands are far too steep,** and a third of 321492 is bare.
+- So the soil rate cannot repair the shape of the hills. The next question is what wears down hillsides: the creep of soil, small slides, or streams too small for the mesh.
+
+**Limits.** No halved steps and no rounding variant at the lower rates. The real islands are lower than these. Nothing was rendered or judged as scenery.

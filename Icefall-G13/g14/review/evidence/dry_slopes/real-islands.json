@@ -319,6 +319,74 @@
    "peak": "4 to 6",
    "gentle_share_of_land": 25.9,
    "median_slope": 20.9
+  },
+  "a05_281": {
+   "land_km2": 172.2,
+   "highest": 1641,
+   "low_km2": 102.0,
+   "classes": [
+    7.6,
+    20.3,
+    19.6,
+    11.2,
+    10.0,
+    11.0,
+    20.3
+   ],
+   "peak": "2 to 4",
+   "gentle_share_of_land": 34.7,
+   "median_slope": 18.5
+  },
+  "a02_281": {
+   "land_km2": 176.6,
+   "highest": 1715,
+   "low_km2": 91.8,
+   "classes": [
+    9.5,
+    17.4,
+    13.3,
+    7.6,
+    10.1,
+    15.6,
+    26.5
+   ],
+   "peak": "2 to 4",
+   "gentle_share_of_land": 24.8,
+   "median_slope": 25.7
+  },
+  "a05_321": {
+   "land_km2": 122.0,
+   "highest": 1340,
+   "low_km2": 64.8,
+   "classes": [
+    10.6,
+    14.1,
+    13.2,
+    9.6,
+    10.7,
+    12.6,
+    29.2
+   ],
+   "peak": "2 to 4",
+   "gentle_share_of_land": 25.2,
+   "median_slope": 25.2
+  },
+  "a02_321": {
+   "land_km2": 127.7,
+   "highest": 1438,
+   "low_km2": 61.6,
+   "classes": [
+    11.6,
+    13.8,
+    12.2,
+    8.0,
+    10.8,
+    13.8,
+    29.7
+   ],
+   "peak": "2 to 4",
+   "gentle_share_of_land": 22.0,
+   "median_slope": 29.0
   }
  },
  "middle_of_real": [
