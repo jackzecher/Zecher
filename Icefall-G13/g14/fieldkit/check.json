@@ -1,0 +1,102 @@
+{
+ "checksums": {
+  "Icefall-Deep-Time-281115.mp4": "bd75cfad1a48e33e9a6b632f33780086f03a529f8f27f5a8e4fbc99cc1c7dd67",
+  "Icefall-Deep-Time-321492.mp4": "3ad331b88350709b8773f76d411fa4967eb95bed70d6e1b3b8a8a9683ea5193e",
+  "Icefall-Divides-281115.html": "38054f57348ba6bec1795c632e409c54af3dfbf43268a8595747d3654502add7",
+  "Icefall-Divides-321492.html": "efeb21a220e9ea268d6101effb282769bbe335d2efd280d3f1b58e44b6b5c1b8",
+  "Icefall-Formation-Replay.html": "e5b327f5ae16cb53640dba5139236292be681f09fd08d0fe102f5f83e67f928a",
+  "Icefall-Outlets.html": "7927a55fb86e66cb26caa49526464c02a5a53d5fe04bbb455a9125d56d70d642",
+  "Icefall-Relief-281115.html": "413afb14d6cf4f5252e449c316f8fcf89aa1042eb6c33c9eac4872c3daa6fe82",
+  "Icefall-Relief-321492.html": "7749c3abc80b3ffa2ba9fa67a1188e8c05947774e732e92d6baadf7a90277578",
+  "Icefall-Review.html": "714fd675c9d64e54ebcde97c99807103537d03d13ddd78d363343e5ebdd3b422",
+  "Icefall-River-Mouths.html": "17f7516b314e0a2930ef7819c46821a287c479aba706c9a28218f026ea10217d",
+  "Icefall-River-Years-281115.html": "c935c36ebc1ee1c7872d8474e7f7187dab1e040cca652307596180e7774e8dac",
+  "Icefall-River-Years-321492.html": "1d8d54c09736363d7ad79f3ef4025576c9e344f268e779d00fbefb0c108b3585",
+  "Icefall-Watershed-281115.html": "f5eaf7ac6b8ebf9fea36d421ea8122cc06a9f94f0cfe4c04b21adf97104680b8",
+  "Icefall-Watershed-321492.html": "066af0ef825391b3ac91dcc8580f0591218a9c07e1f28f2fd701f5e154afc8bb",
+  "NOTES.txt": "be3a25bf0bc8a8ba68f631c192618ee739683284c1fc971e6558ea0bc8d2efb9",
+  "directions.png": "10a4940498c6823e594f1d9a1605fe420f50e785e953336d465b2ea0b4af875a",
+  "duration.svg": "3a87c4ebea1bbba3f022dd6959c00c8ef17677a09543420544d2aae1907d2446",
+  "index.html": "ca676234211132c32e7a48701809f84c14430e7a2f352314a50ecdec75081935",
+  "terrain.svg": "66c3577425112feeaeca21ddccd0e861b22889fda7de73040b92364402748c2e"
+ },
+ "layouts": [
+  {
+   "video": [
+    [
+     1680,
+     1080,
+     61.333333,
+     null
+    ],
+    [
+     1680,
+     1080,
+     61.333333,
+     null
+    ]
+   ],
+   "scroll": 1380,
+   "size": 1380,
+   "links": 19
+  },
+  {
+   "video": [
+    [
+     1680,
+     1080,
+     61.333333,
+     null
+    ],
+    [
+     1680,
+     1080,
+     61.333333,
+     null
+    ]
+   ],
+   "scroll": 768,
+   "size": 768,
+   "links": 19
+  },
+  {
+   "video": [
+    [
+     1680,
+     1080,
+     61.333333,
+     null
+    ],
+    [
+     1680,
+     1080,
+     61.333333,
+     null
+    ]
+   ],
+   "scroll": 390,
+   "size": 390,
+   "links": 19
+  },
+  {
+   "video": [
+    [
+     1680,
+     1080,
+     61.333333,
+     null
+    ],
+    [
+     1680,
+     1080,
+     61.333333,
+     null
+    ]
+   ],
+   "scroll": 320,
+   "size": 320,
+   "links": 19
+  }
+ ],
+ "browser": "158.0.8127.0"
+}
