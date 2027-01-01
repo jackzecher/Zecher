@@ -281,7 +281,7 @@ Three repairs at 0.5 and 0.2 of the soil rate, both seeds, all steps halved, aga
 16. Mean height changes by less than 10 m in all four pairs, as it did at the full rate.
 17. Bare ground changes by less than 3 points in all four pairs.
 
-### Result, 16:30 UTC
+### Result, 16:28 UTC
 
 | Standard steps → halved steps | 281115, × 0.5 | 281115, × 0.2 | 321492, × 0.5 | 321492, × 0.2 |
 |---|---:|---:|---:|---:|

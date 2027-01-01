@@ -23,7 +23,7 @@ class Tracers(Ledger):
     def around(s, k, f, *a):
         F = s.isl.f
         if 'x_dry' not in F: return f(*a)
-        b, d = F['bed'].copy(), F['sed'].copy(); r = f(*a); db = F['bed'] - b; rock = (d - b) - (F['sed'] - F['bed']); g = ROCK.get(k)   # rock = how far bed - sed came down
+        b, d = F['bed'].copy(), F['sed'].copy(); r = f(*a); db = F['bed'] - b; rock = (b - d) - (F['bed'] - F['sed']); g = ROCK.get(k)   # rock = how far bed - sed came down
         if g: q = rock; n = 'x_rk_' + g; F[n] += np.where(s.H, 0, q) if k == 'fluvial13' else q; F['x_rk_ice'] += np.where(s.H, q, 0) if k == 'fluvial13' else 0.
         if s.isl.t >= -200001: g = LIFT[k]; F['x_up_' + g] += np.where(s.H, 0, db) if k == 'fluvial13' else db; F['x_up_ice'] += np.where(s.H, db, 0) if k == 'fluvial13' else 0.
         return r

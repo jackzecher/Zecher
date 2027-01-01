@@ -22,5 +22,9 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **GPT task 13, step length:** done. Two causes, two repairs, full histories with standard and halved steps. See `STEPS.md`. Not run: a fifth of the soil rate on 281115 and with halved steps.
 - **Lake rule on dry slopes:** see `DRY_SLOPES.md`. Same cause as GPT's lake change in `LAKES.md`, now on both seeds and against real islands. All runs are done: real lakes with halved steps, three repairs with halved steps, a second rounding variant, and two lower soil rates. Slopes against real islands: see `HILLS.md`, which corrects a conclusion in `DRY_SLOPES.md`.
 - **GPT tasks 14, 15, 16, slope summaries:** done. Output in `evidence/L1`, `L1c`, `L1d`.
+- **GPT task 17, what lowers the hillsides:** done. See `SLOPE_BUDGET.md`. `hill_ledger.py` replays a history with books and matches the saved stages bit for bit. Open and worth fixing: creep is moved in one part per step at 120 and 60 m.
+- **GPT task 18, eight more real islands:** done. Output in `evidence/L1f`.
+- **Halved steps at the lower soil rates:** done, last section of `DRY_SLOPES.md`. Finer steps always raise the land. Proposal: halve only stages 1 to 3.
+- **What the low flat ground is made of:** `LOW_GROUND.md`, started 16:31 UTC. Replay with `low_ground.py`, both seeds, about 10 minutes.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.
