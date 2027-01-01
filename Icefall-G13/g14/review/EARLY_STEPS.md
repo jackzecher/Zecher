@@ -172,4 +172,11 @@ By the rule fixed before, land area parts at the first date with land: 9.0 milli
 
 **What I would try next, not done:** break the wave attack into bunches of at most 12,500 or 6,250 years that take turns with uplift, rivers, soil and shore sand, and let each use the sea level of its own time. Which of these has to come in between is not known. Then test a whole history.
 
+### Which process has to come between two wave attacks?
+
+Registered 17:27 UTC, before the runs. Half steps, waves in every step. Only one other thing is bunched into every second step: uplift, or the spreading of loose ground on shores and in lakes.
+
+14. Bunched spreading brings back at least a third of the missing wave erosion, on both seeds.
+15. Bunched uplift brings back less than a third, on both seeds.
+
 Numbers: [books by date](evidence/early_steps/books/281115.json) for [both seeds](evidence/early_steps/books/321492.json), [one change at a time](evidence/early_steps/one-change.json). Made with `steps.py` and `step_books.py`.

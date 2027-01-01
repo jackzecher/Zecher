@@ -1,5 +1,5 @@
 """Does the length of the time step change the island? Form stage 1 (11 to 2.7 million years ago) from nothing with a chosen step and book every process.
-Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N] [river=N] [rain=1] [sea=YEARS] [slides=N]      STEP in years, 25000 is the standard. Engine files are not changed.
+Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N] [river=N] [rain=1] [sea=YEARS] [slides=N] [upliftevery=N] [sandevery=N]      STEP in years, 25000 is the standard. Engine files are not changed.
 draw shifts every random seed. coast splits only the wave attack into N parts, each with a fresh wave exposure map, at the sea level of the step (still) or of its own time (moving).
 shared is still, and the river mouths also get the last map, as in coast_split.py. With still and moving they keep the map of the step.
 coast=1:fresh makes a fresh exposure map in every step but does not split the attack. weather splits soil production and creep into N parts that take turns.
@@ -9,7 +9,7 @@ rate=F multiplies the soil production rate of the model by F.
 creep=N divides only the downhill movement of soil within a step into N times as many parts. Soil is still made once, at the start. See SLOPE_BUDGET.md.
 river=N calls river erosion and transport N times with a step N times shorter, on the same flow routes. slides=N calls the landslide test N times with a step N times shorter and new random numbers. rain=1 makes the rain map new in every step instead of every fourth. sea=YEARS holds the sea level that a run with that step would use. See EARLY_STEPS.md.
 soil=follow lets soil form while it is being carried off, at the rate at which the same place lost soil since the last step. With no loss, or very short steps, it is the formula of the model.
-coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step. With coast=N the bunched wave attack is split into N parts.
+coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step. With coast=N the bunched wave attack is split into N parts. upliftevery and sandevery do the same to uplift and to the spreading of loose ground on shores and in lakes.
 Per process, in km3 over the whole domain: rock removed, ground lowered (sum over places that went down in the call) and ground raised. Ends with land area, mean and highest land, and the sea level used. common_times holds the same and the running books every 500,000 years, heights above the sea of that date (movers: rock removed, lowered, raised).
 """
 import ctypes as ct, json, os, sys, time
@@ -22,7 +22,7 @@ MOVERS = 'fluvial13 dump lateral chutes slips creep slides repose coast13 mouths
 
 class Split:
     """Stands between the model and its library and changes only how wave attack and soil production are divided in time."""
-    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None; s.fine = int(o.get('map', 1)); s.rate = float(o.get('rate', 1)); s.cn = int(o.get('creep', 1)); s.rn = int(o.get('river', 1)); s.ln = int(o.get('slides', 1))
+    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None; s.fine = int(o.get('map', 1)); s.rate = float(o.get('rate', 1)); s.cn = int(o.get('creep', 1)); s.rn = int(o.get('river', 1)); s.ln = int(o.get('slides', 1)); s.se = int(o.get('sandevery', 1))
     def __getattr__(s, k): return getattr(s.lib, k)
     def exposure(s, sea):   # the same sums as in form.advance
         from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
@@ -64,6 +64,10 @@ class Split:
         a = list(a); get = lambda q, n: np.ctypeslib.as_array(ct.cast(q, ct.POINTER(ct.c_double)), (n,)); v, d = s.form.v, s.form.d; load, bk, gl, dt = get(a[19], N), get(a[20], 8), get(a[14], N) / s.rn, a[13].value; L, B, r = np.zeros(N), np.zeros(8), 0.
         for _ in range(s.rn): l, b = np.zeros(N), np.zeros(8); a[13], a[14], a[19], a[20] = d(dt / s.rn), v(gl), v(l), v(b); r = s.lib.fluvial13(N, *a); L += l; B += b
         load += L; bk += B; return r
+    def spread_pc(s, *a):
+        if s.se == 1: return s.lib.spread_pc(*a)
+        if (s.isl.step + 1) % s.se: np.ctypeslib.as_array(ct.cast(a[13], ct.POINTER(ct.c_double)), (8,))[4] = 1.; return 0
+        a = list(a); a[8] = s.form.d(a[8].value * s.se); return s.lib.spread_pc(*a)
     def slides(s, *a):
         if s.ln == 1: return s.lib.slides(*a)
         a = list(a); dt, seed = a[11].value, a[14].value; assert dt == s.isl_dt
@@ -94,6 +98,7 @@ def main(build, seed, out, step, *opt):
         if len(err) % max(1, round(500000 / float(step))) == 0: trace.append([float(I.t), round(float(A[L].sum() / 1e6), 2), round(float((b * A)[L].sum() / A[L].sum()), 1), round(float(b.max()), 1)]); S = world_sea(float(I.t)); wet = b > S; lk = I.last['mode'] == 2; L = wet & ~lk; T = A[L].sum(); common.append(dict(year=float(I.t), sea=round(S, 1), land_km2=float(T / 1e6), mean_height=float(((b - S) * A)[L].sum() / max(T, 1)), rock_above_sea_km3=float((np.maximum(b - I.f['sed'] - S, 0) * A)[L].sum() / 1e9), loose_mean=float((I.f['sed'] * A)[L].sum() / max(T, 1)), movers={k: [round(x, 4) for x in v] for k, v in bk.sum.items()}, worst_mass_error=max(err)))
         return r
     I.advance = advance
+    if 'upliftevery' in o: n_, rate = int(o['upliftevery']), I.geo.rate; I.geo.rate = lambda g, a, b: np.zeros(len(g['z0'])) if (I.step + 1) % n_ else rate(g, b - n_ * (b - a), b) * n_
     if 'rain' in o: old = go; go = lambda dt: (setattr(I, 'rainN', None), old(dt))[1]
     if 'sea' in o: real, g = form.world.sealevel, float(o['sea']); form.world.sealevel = lambda t: real(min(-1.1e7 + g * np.ceil((t + 1.1e7) / g - 1e-6), -2.7e6))
     I.run([(120., -2.7e6, float(step), -1.1e7)]); b, A, f = I.f['bed'], I.mesh.area, I.f; L = b > 0
