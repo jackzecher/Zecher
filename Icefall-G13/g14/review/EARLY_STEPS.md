@@ -188,4 +188,18 @@ Registered 17:27 UTC, before the runs. Half steps, waves in every step. Only one
 
 **Guess 14 is false, 15 is true.** It is neither of the two. What is left: rivers, soil making and slopes, and the map of what is sea, which is drawn anew only once per step. Not tested. The uplift runs show a sediment error of 5·10⁻⁴, but only as a share of nothing: at most 0.0007 m³ in steps without uplift and export. In steps with uplift it is 5·10⁻¹² or less.
 
+## GPT task 21: the sea level of the waves, or their timing?
+
+Registered 17:31 UTC, before the runs. Half steps, 664, in stage 1, both seeds. Four runs each, in pairs: wave attack **in every step** or **back to back** in every second step, and at the sea level of **its own date** or of **the end of the pair**, as the full-step run has it. Everything else keeps its own dates.
+
+Changing only the sea level of the waves is not clean by itself, for three reasons. All four runs treat them alike:
+
+- The wave code needs a map of what is connected sea at its own level. It is drawn anew before each attack. Afterwards it is drawn again at the level of the step, for river mouths and shore sand.
+- Each part of 3,125 years gets a fresh exposure map at the level of its attack.
+- Wave debris that lies dry at the level of the step would be dropped on the spot by the river mouth code. It goes to the nearest connected sea instead. The volume is counted.
+
+16. The sea level of the waves alone brings back less than a third of the missing wave erosion, on both seeds.
+17. Back to back at their own dates, the attacks bring back at least half, on both seeds.
+18. Drawing the sea map anew before each attack changes wave erosion by less than 2 km³.
+
 Numbers: [books by date](evidence/early_steps/books/281115.json) for [both seeds](evidence/early_steps/books/321492.json), [one change at a time](evidence/early_steps/one-change.json). Made with `steps.py` and `step_books.py`.
