@@ -3,7 +3,8 @@ Before, all debris of a step was laid down only after the whole attack. What is 
 Steps of LIMIT years or less behave exactly as before. That is stages 4 to 6 with the standard clock.
 With river, every turn also lays down an equal part of the river load, and load from a mouth that is no longer connected sea follows the fresh route to the first point that is. This part acts in every step, however short. So does drawing the sea anew before the attack: without that, debris of the short steps landed on points that had risen out of the sea since the routing. That was the failed first version, see SHORE_TURNS.md.
 With fresh, only together with river, the map of wave exposure is drawn anew before every attack in short steps too. Otherwise a step with a single attack uses the map of the model, which is renewed every sixth step or when the sea has moved 10 m, 4 m on the fine meshes.
-Run:  python shore_turns.py BUILD NEW_BUILD [river] [fresh] [limit=YEARS]      NEW_BUILD is an untouched copy of BUILD, which must already hold coast_split.py. LIMIT is taken from there unless given.
+With spread, only together with river, every turn also spreads shore sand for its own share of the time, at its own sea level, instead of once at the end for the whole step. Steps with a single turn are not changed by it. spread=YEARS does so only in steps of at most that length.
+Run:  python shore_turns.py BUILD NEW_BUILD [river] [fresh] [spread[=YEARS]] [limit=YEARS]      NEW_BUILD is an untouched copy of BUILD, which must already hold coast_split.py. LIMIT is taken from there unless given.
 """
 import hashlib, json, re, sys
 from pathlib import Path
@@ -32,6 +33,13 @@ RIVER = '''        early=np.zeros(8); share=load/parts
             else:
                 mb=np.zeros(8);lib.mouths13(N,v(M.p),v(M.nb),v(M.xy),v(M.L),v(M.fw),v(A),v(oc2),v(M.rim),v(H),v(way),v(flow),v(ex2),v(own),d(q['coarse']),d(z_),v(f['bed']),v(f['sed']),v(mb)); early+=mb
 '''
+SAND = '''                if both and dt<=UPTO:
+                    dp_=np.maximum(z_-f['bed'],0); nb_=np.zeros(N,bool); lib.g14_adjacent(N,v(M.p),v(M.nb),v(oc2),v(nb_)); lk_=(ocean==0)&(oc2==0)&((w-bed_routed-H>.05)|(H>5)&(w-f['bed']>.08))
+                    mob_=np.where(oc2==1,q['Kw']*ex2*np.exp(-dp_/q['zw'])+.6*np.exp(-dp_/30.),np.where(lk_,6.*np.clip((w-f['bed'])/3.,0,1),0.)); mob_=np.where((oc2==0)&nb_&(f['bed']<z_+2.2)&(f['sed']>.8),.5*q['Kw']*ex2+4.,mob_); me_=np.zeros(8)
+                    it_=lib.spread_pc(N,v(M.p),v(M.nb),v(M.L),v(M.fw),v(A),v(mob_),v(shoreface(M,None,f['bed'],z_,((dp_<25)&(oc2==1)|nb_)&(f['bed']<z_+4),s.pitch)),d(dts/parts),900,v(f['bed']),v(f['sed']),d(1.),v(me_))
+                    if it_<0 or not np.isfinite(me_).all() or me_[3]>=me_[4]: raise ArithmeticError(f'Unconverged spreading within a step at {t1}, code {it_}, {me_}')
+'''
+DTS = ",s.pitch)),d(dts),900,"
 AT = '    def exposure(s,sea):\n'
 METHOD = '''    def wet_at(s,z,H):
         """What is connected sea at level z on the ground as it is now."""
@@ -52,9 +60,9 @@ METHOD_RIVER = METHOD.replace('return o\n', 'return o,rc\n') + '''    def carry(
 def main(build, new, *opt):
     a, b = Path(build) / 'engine/form.py', Path(new) / 'engine/form.py'; t = a.read_text(); assert t == b.read_text(), 'NEW_BUILD must be an untouched copy'; river = 'river' in opt; limit = [x[6:] for x in opt if x.startswith('limit=')]
     old = START + FRESH + CUT; assert t.count(old) == 1 and t.count(LAY) == 1 and t.count(AT) == 1, 'coast_split.py is missing or the engine has changed'
-    again = 'fresh' in opt; assert river or not again; mine = RIVER.replace('if parts>1: ex2=', 'ex2='); t = t.replace(old, (mine if again else RIVER) if river else NEW).replace(LAY, (LAY.replace('v(rec),v(Q)', 'v(way),v(flow)') if river else LAY)[:-1] + '; mb+=early\n').replace(AT, (METHOD_RIVER if river else METHOD) + AT); cut = re.compile(r'np\.ceil\(dt/([\d.]+)-1e-9\)')
+    again = 'fresh' in opt; sand = [x for x in opt if x.startswith('spread')]; upto = (sand[0].split('=') + ['1e9'])[1] if sand else '0'; assert river or not (again or sand); turn = RIVER + SAND.replace('UPTO', upto) if sand else RIVER; mine = turn.replace('if parts>1: ex2=', 'ex2='); t = t.replace(old, (mine if again else turn) if river else NEW); assert t.count(DTS) == 1 or not sand; t = t.replace(DTS, DTS.replace('dts', f'dts/(parts if dt<={upto} else 1)')) if sand else t; t = t.replace(LAY, (LAY.replace('v(rec),v(Q)', 'v(way),v(flow)') if river else LAY)[:-1] + '; mb+=early\n').replace(AT, (METHOD_RIVER if river else METHOD) + AT); cut = re.compile(r'np\.ceil\(dt/([\d.]+)-1e-9\)')
     if limit: t = cut.sub(f'np.ceil(dt/{float(limit[0])}-1e-9)', t, count=1)
-    b.write_text(t); print(json.dumps(dict(river=river, fresh=again, limit_years=float(cut.search(t).group(1)), form_sha256=hashlib.sha256(b.read_bytes()).hexdigest())))
+    b.write_text(t); print(json.dumps(dict(river=river, fresh=again, spread_up_to_years=float(upto), limit_years=float(cut.search(t).group(1)), form_sha256=hashlib.sha256(b.read_bytes()).hexdigest())))
 
 
 if __name__ == '__main__':

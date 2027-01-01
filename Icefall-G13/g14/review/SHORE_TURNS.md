@@ -249,7 +249,7 @@ Quarter steps on 321492 take 4.9 km³ more than full steps. The guess below did 
 
 ## Whole histories
 
-`shore_turns.py` writes the same change into a full build, next to the three repairs. Steps of 3,125 years or less stay as they are, which is stages 4 to 6 with the standard clock. Queued: both seeds, standard and half steps.
+`shore_turns.py` writes the same change into a full build, next to the three repairs. Steps of 3,125 years or less stay as they are, which is stages 4 to 6 with the standard clock. Run on both seeds with standard and half steps.
 
 Registered 18:33 UTC, before these runs. The results of stage 1 above were known.
 
@@ -360,6 +360,34 @@ In stage 3, full steps make two attacks of 2,500 years and draw the exposure ane
 **Guess 44 right,** 4.7 and 7.6 m. **Guess 45 wrong** on both seeds, stage 2 alone gives −1.0 and 2.4 m, stage 3 alone 5.0 and 5.4 m. **Guess 46 wrong** on both seeds, soil making differs most in stage 3, then waves. **Guess 47 wrong** on both seeds, 4.2 and 7.0 m are left with `fresh`. **Guess 48 right,** the gap is 4.4 and 6.1 m with a new rain map in every step. **Guess 49 wrong** on both seeds, 3.6 and 6.2 m are left.
 
 About two thirds of the gap is missing low land and not higher ground: the volume of land above the sea differs by only 0.3 km³, or 0.8 and 1.1%, while the area is 3.7 and 3.0 km² smaller.
+
+**Guess 50 right** on both seeds: with slopes settling only in every second half step the gap is 9.2 and 10.0 m, larger than before.
+
+**Where and when the land goes.** Mean difference, half minus full steps in stage 3, over the 200 dates that both runs share. Heights count from the sea of that date. `later_steps.py` records this as `trace`.
+
+| Seed | Million years ago | Land with full steps, km² | Difference | 0 to 10 m | 10 to 50 m | 50 to 200 m | Above 200 m |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 281115 | 1.2 to 1.0 | 254.7 | -2.3 | +1.4 | -0.6 | -0.3 | +0.0 |
+| 281115 | 1.0 to 0.8 | 259.4 | -2.9 | +0.9 | -1.3 | -0.2 | +0.3 |
+| 281115 | 0.8 to 0.6 | 270.3 | -6.4 | +0.0 | -2.7 | -1.6 | +0.9 |
+| 281115 | 0.6 to 0.4 | 269.6 | -9.1 | -0.6 | -3.9 | -3.5 | +1.4 |
+| 281115 | 0.4 to 0.2 | 271.7 | -8.9 | +0.5 | -2.2 | -5.9 | +1.6 |
+| 281115 | all, sea below −70 m | 335.8 | -8.5 | +0.4 | -1.3 | -5.0 | +1.1 |
+| 281115 | all, sea above −30 m | 190.2 | -3.0 | +0.3 | -0.8 | -0.6 | +0.6 |
+| 321492 | 1.2 to 1.0 | 204.8 | -2.1 | +0.4 | -0.7 | +0.3 | +0.2 |
+| 321492 | 1.0 to 0.8 | 207.9 | -1.8 | +0.5 | -0.9 | +0.4 | +0.4 |
+| 321492 | 0.8 to 0.6 | 218.1 | -4.9 | +0.2 | -2.3 | -0.3 | +0.7 |
+| 321492 | 0.6 to 0.4 | 216.3 | -7.3 | -0.4 | -2.8 | -2.2 | +1.0 |
+| 321492 | 0.4 to 0.2 | 218.5 | -7.5 | +0.4 | -1.8 | -4.0 | +1.1 |
+| 321492 | all, sea below −70 m | 278.7 | -7.6 | -0.4 | -1.4 | -3.1 | +0.7 |
+| 321492 | all, sea above −30 m | 142.5 | -2.1 | +0.3 | -0.5 | -0.0 | +0.6 |
+
+The loss starts small, grows until about 500,000 years ago and then stays, at 7 to 9 km². It is largest when the sea is low, and then it includes ground 50 to 200 m above that sea. That is the outer part of the land and the shelf, not the hills.
+
+**Added 20:31 UTC,** after the area by height of 281115 was in and before the next runs. With half steps the land is smaller at nearly all dates of stage 3, by about 10 km² at several dates with a low sea. So ground that is a shelf today is lowered too. Waves break 8% more rock there although their turns are equally long. What differs is what happens between two attacks: with half steps shore sand is spread after each of them, with full steps only after the second. `shore_turns.py … spread` spreads sand after every turn, for its share of the time and at its own sea level.
+
+51. Full steps in stage 3 with `spread` end closer to half steps than to full steps in mean height 200,000 years ago, on both seeds.
+52. With it, waves break more rock in stage 3 than full steps without it, by at least half of the difference between half and full steps, on both seeds.
 
 ## GPT's sand bar rule on this engine
 
