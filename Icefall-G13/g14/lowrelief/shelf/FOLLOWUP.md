@@ -1,0 +1,5 @@
+# Follow-up after inspecting G13 281115
+
+1 January 2027 at 16:38 UTC. The gentle 2–<20 m frame on G13 281115 has a 61% ocean intersection on one single earlier snapshot. Only 3.3% has at least two consecutive observations. There is a single positive highstand in the archived record at year −124,750 (about +4.08 m). Ask how much of “ever at sea” depends exclusively on that one observation. Remove it **from the union calculation only**, without changing any bed, sea level, eligibility, class or primary result. Also calculate connection to the present waterline at that date as a hypothetical datum comparison. Keep this separate from any estimate of residence time. Extend the split to all four records and under the original L1f weights.
+
+The native wave-wear replay first failed a 0.1 µm monotonicity check on G13 281115. One cell showed a 1.416 µm decrease. Withhold wear results separately for each history failing this check. Check all candidate near-edge triangles on the original mesh at the original barycentric tolerance. Preserve the stricter locator as the primary estimate. All conservative stock fields are computed independently of that locator.
