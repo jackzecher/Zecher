@@ -382,12 +382,32 @@ About two thirds of the gap is missing low land and not higher ground: the volum
 | 321492 | all, sea below −70 m | 278.7 | -7.6 | -0.4 | -1.4 | -3.1 | +0.7 |
 | 321492 | all, sea above −30 m | 142.5 | -2.1 | +0.3 | -0.5 | -0.0 | +0.6 |
 
-The loss starts small, grows until about 500,000 years ago and then stays, at 7 to 9 km². It is largest when the sea is low, and then it includes ground 50 to 200 m above that sea. That is the outer part of the land and the shelf, not the hills.
+The loss starts small, grows until about 500,000 years ago and then stays, at 7 to 9 km². It is largest when the sea is low, and then it includes ground 50 to 200 m above that sea. With the sea more than 70 m lower than now, that is ground near the height of the present coast, not the hills.
 
 **Added 20:31 UTC,** after the area by height of 281115 was in and before the next runs. With half steps the land is smaller at nearly all dates of stage 3, by about 10 km² at several dates with a low sea. So ground that is a shelf today is lowered too. Waves break 8% more rock there although their turns are equally long. What differs is what happens between two attacks: with half steps shore sand is spread after each of them, with full steps only after the second. `shore_turns.py … spread` spreads sand after every turn, for its share of the time and at its own sea level.
 
 51. Full steps in stage 3 with `spread` end closer to half steps than to full steps in mean height 200,000 years ago, on both seeds.
 52. With it, waves break more rock in stage 3 than full steps without it, by at least half of the difference between half and full steps, on both seeds.
+
+**Result.** `spread` in stage 3 only, full steps, next to full and half steps without it:
+
+| Seed | Steps in stage 3 | Waves, km³ | Soil making, km³ | Land, km² | Height 200,000 years ago, m |
+|---|---|---:|---:|---:|---:|
+| 281115 | full | 10.63 | 27.29 | 207.3 | 187.3 |
+| 281115 | full, `spread` | 11.19 | 27.29 | 204.9 | 187.8 |
+| 281115 | half | 11.48 | 26.17 | 203.6 | 192.3 |
+| 321492 | full | 9.40 | 22.98 | 161.4 | 181.6 |
+| 321492 | full, `spread` | 9.85 | 23.00 | 159.6 | 182.6 |
+| 321492 | half | 9.81 | 22.25 | 158.4 | 187.0 |
+
+**Guess 52 right,** `spread` brings 66% and 110% of the difference in wave rock, and 65 and 60% of the lost land. **Guess 51 wrong,** the height stays at 0.5 and 1.0 m above full steps. So the gap has two parts. The lost land comes mostly from how often sand is spread between attacks. The height comes mostly from something else. Half steps make 1.1 and 0.7 km³ less rock into soil. Spread over the land that is 5.5 and 4.6 m, about as much as the gap.
+
+**A flaw in the test of guess 50.** `soil_follow.py` estimates the loss of soil from the step before. If loose slopes settle only in every second step, that estimate is always from the wrong kind of step. The larger gap there may come from this and not from settling itself.
+
+**Added 20:35 UTC.** Short runs of stage 3, 1.2 to 1.05 million years ago, show which process changes the soil making. The land is still nearly the same in them.
+
+53. Half steps make at least 2% less rock into soil in these 150,000 years too, on both seeds.
+54. Of `creep=2`, `slides=2` and `river=2` in full steps, none brings more than half of that difference, on both seeds. Then the cause is the soil making itself.
 
 ## GPT's sand bar rule on this engine
 
