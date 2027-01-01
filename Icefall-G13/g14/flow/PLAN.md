@@ -23,14 +23,15 @@ For hydraulic interpretation see Nitsche et al., [Macroroughness and variations 
 
 ## First replay
 
-From Icefall-G13, set ICE_CHROMIUM to a browser with WebGL 2 support. Run the following in an environment with the project's pinned dependencies.
+The GitHub checkout has a split demo for web hosting. From the repository root, run `python standalone.py` first, then `cd Icefall-G13`. The scripts below use the resulting hash-verified standalone page. The archived offline package already has that exact page in ../demo and can use it there instead. Set ICE_CHROMIUM to a browser with WebGL 2 support. Run the following in an environment with the project's pinned dependencies.
 
 ```sh
+html=../standalone/Icefall-G13.html
 mkdir -p runs/g14-water/ref
-FLOW_DIR=runs/g14-water/ref python validation/continuity.py ../demo/Icefall-G13.html 281115 321492
+FLOW_DIR=runs/g14-water/ref python validation/continuity.py "$html" 281115 321492
 for s in 281115 321492; do
   cmp runs/g14-water/ref/$s-between.json evidence/controls/$s-between.json
-  python g14/flow/survey.py $s
+  python g14/flow/survey.py --html "$html" $s
 done
 ```
 
@@ -42,7 +43,7 @@ The bundled demo has SHA-256 ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6
 python g14/flow/test_hydraulics.py
 for n in 1 5 10 20; do
   for m in 24 12; do
-    python g14/flow/grid.py --factor "$n" --panels "$m" 281115 321492
+    python g14/flow/grid.py --html "$html" --factor "$n" --panels "$m" 281115 321492
     dest="runs/g14-water/solve-$n-$m-receiver"
     FLOW_DIR="$dest" python validation/continuity.py "$dest/candidate.html" 281115 321492
   done

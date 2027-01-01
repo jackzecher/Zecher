@@ -17,7 +17,7 @@ Rounding in the 5 cm vertical height encoding alone is bounded by half a step at
 
 ## Reproduction
 
-From Icefall-G13 after generating the unmodified G13 states at release/281115 and release/321492, run `python g14/flow/support.py release`. The script checks affine planes and exact interpolation of each measured straight edge, then emits complete local tables and the reports included in [evidence](evidence). The raw tables include indices for every chord, not only flagged ones.
+At the repository root run `python standalone.py` to reassemble the original file. From Icefall-G13 after generating the unmodified G13 states at release/281115 and release/321492, run `python g14/flow/support.py release --html ../standalone/Icefall-G13.html`. For the original offline archive, omit --html to use its embedded demo. The script checks affine planes and exact interpolation of each measured straight edge, then emits complete local tables and the reports included in [evidence](evidence). The raw tables include indices for every chord, not only flagged ones.
 
 ## Next controlled experiment
 

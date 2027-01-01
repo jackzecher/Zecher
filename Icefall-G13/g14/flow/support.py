@@ -91,8 +91,8 @@ def summarize(z,head,design):
         lower_bank_deficit_m=p(hi),center_deficit_m=p(vertical))
 
 
-def evaluate(path, seed, folder):
-    hd,body,A=load(DEMO,seed,WORK/'base')
+def evaluate(path, seed, folder, html=DEMO):
+    hd,body,A=load(html,seed,WORK/'base')
     field=terrain(hd,body)
     del body
     with np.load(path,allow_pickle=False) as state:
@@ -172,9 +172,10 @@ def unit():
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('states',type=Path)
+    parser.add_argument('--html',default=DEMO,type=Path)
     parser.add_argument('--out',default=WORK/'support',type=Path)
     args=parser.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)
     unit()
     for seed in (281115,321492):
-        evaluate(args.states/str(seed)/'stage6.npz',seed,args.out)
+        evaluate(args.states/str(seed)/'stage6.npz',seed,args.out,args.html)
