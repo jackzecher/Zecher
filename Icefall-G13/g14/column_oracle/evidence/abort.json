@@ -1,0 +1,2115 @@
+{
+ "library": "abort.so",
+ "sha256": "86cbe2e872733aece185904f3d1e3a07e9a7dedac2083ff5546cec389b0bd05a",
+ "panels": [
+  {
+   "panel": "reference",
+   "panel_sha256": "ec2c2302c68e46a78efaffdb4601ee44be022315b6245a3a89a1bc84d83f74ed",
+   "counts": {
+    "rejected": 120,
+    "passed": 30
+   },
+   "sentinel_calls": 120,
+   "atomicity_or_code_failures": 0,
+   "calls": [
+    {
+     "tree": "analytic",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "analytic",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "empty",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "empty",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "fed",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 1.973247953923618e-16,
+     "cover_m": 0.0,
+     "supply_m": 0.0,
+     "complement_m": 1.9696497132927e-16,
+     "export_m3": 3.637978807091713e-12,
+     "balance_m3": 2.8492763703980017e-12,
+     "adverse": 1,
+     "ledger4": 0.0,
+     "volume_tol_m3": 4.830179388840584e-07
+    },
+    {
+     "tree": "fed",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.060944289174806e-14,
+     "cover_m": 5.551115123125783e-17,
+     "supply_m": 0.0,
+     "complement_m": 5.813209195990025e-14,
+     "export_m3": 3.637978807091713e-12,
+     "balance_m3": 1.2023519957438111e-09,
+     "adverse": 1,
+     "ledger4": 0.0,
+     "volume_tol_m3": 4.830179388840596e-07
+    },
+    {
+     "tree": "r00",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r00",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r01",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r01",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r02",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r02",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r03",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r03",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r04",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r04",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r05",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r05",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r06",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 1.1102230246251565e-16,
+     "cover_m": 2.7755575615628914e-17,
+     "supply_m": 0.0,
+     "complement_m": 7.407460814247259e-17,
+     "export_m3": 9.094947017729282e-13,
+     "balance_m3": 6.252776074688882e-13,
+     "adverse": 1,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.8552732187395797e-07
+    },
+    {
+     "tree": "r06",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.3520742565306136e-14,
+     "cover_m": 7.494005416219807e-16,
+     "supply_m": 0.0,
+     "complement_m": 4.4228239107836326e-14,
+     "export_m3": 1.6825651982799172e-11,
+     "balance_m3": 2.1407231542980298e-10,
+     "adverse": 1,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.85527321873959e-07
+    },
+    {
+     "tree": "r07",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r07",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r08",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r08",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r09",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r09",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r10",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r10",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r11",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r11",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r12",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r12",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r13",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r13",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r14",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r14",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r15",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 8.881784197001252e-16,
+     "cover_m": 4.440892098500626e-16,
+     "supply_m": 0.0,
+     "complement_m": 5.886749288491334e-16,
+     "export_m3": 1.3642420526593924e-12,
+     "balance_m3": 5.684341886080801e-13,
+     "adverse": 1,
+     "ledger4": 0.0,
+     "volume_tol_m3": 3.930066116744022e-07
+    },
+    {
+     "tree": "r15",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.884981308350689e-14,
+     "cover_m": 4.440892098500626e-16,
+     "supply_m": 0.0,
+     "complement_m": 4.9161811611069445e-14,
+     "export_m3": 1.3642420526593924e-12,
+     "balance_m3": 4.5770320866722614e-10,
+     "adverse": 1,
+     "ledger4": 0.0,
+     "volume_tol_m3": 3.9300661167439994e-07
+    },
+    {
+     "tree": "r16",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r16",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r17",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 7.771561172376096e-16,
+     "cover_m": 4.440892098500626e-16,
+     "supply_m": 0.0,
+     "complement_m": 7.740242046202417e-16,
+     "export_m3": 3.637978807091713e-11,
+     "balance_m3": 3.8198777474462986e-11,
+     "adverse": 1,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.6392313767183745e-06
+    },
+    {
+     "tree": "r17",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.6629367034256575e-14,
+     "cover_m": 4.440892098500626e-16,
+     "supply_m": 0.0,
+     "complement_m": 5.997283454000731e-14,
+     "export_m3": 3.637978807091713e-11,
+     "balance_m3": 1.8953869584947824e-09,
+     "adverse": 1,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.639231376718365e-06
+    },
+    {
+     "tree": "r18",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 2.1163626406917047e-16,
+     "cover_m": 8.673617379884035e-19,
+     "supply_m": 0.0,
+     "complement_m": 2.1103318244394445e-16,
+     "export_m3": 0.0,
+     "balance_m3": 1.3358203432289883e-12,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 1.0280667293131164e-07
+    },
+    {
+     "tree": "r18",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 5.085862286868803e-14,
+     "cover_m": 3.9985376121265404e-16,
+     "supply_m": 0.0,
+     "complement_m": 5.088109775640133e-14,
+     "export_m3": 4.320099833421409e-12,
+     "balance_m3": 2.6405899689052603e-10,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 1.028066729313103e-07
+    },
+    {
+     "tree": "r19",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r19",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r20",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 1.1472756338698487e-15,
+     "cover_m": 0.0,
+     "supply_m": 0.0,
+     "complement_m": 1.1472555577251049e-15,
+     "export_m3": 0.0,
+     "balance_m3": 1.413658079485458e-11,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 1.0748874761716231e-07
+    },
+    {
+     "tree": "r20",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 5.454034982975073e-14,
+     "cover_m": 2.498001805406602e-16,
+     "supply_m": 0.0,
+     "complement_m": 5.4537456569339366e-14,
+     "export_m3": 1.8189894035458565e-12,
+     "balance_m3": 4.495998018327896e-11,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 1.0748874761716259e-07
+    },
+    {
+     "tree": "r21",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r21",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r22",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r22",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r23",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r23",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r24",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 3.1051550219984847e-16,
+     "cover_m": 8.673617379884035e-19,
+     "supply_m": 0.0,
+     "complement_m": 3.8678366701364445e-16,
+     "export_m3": 0.0,
+     "balance_m3": 1.7337242752546445e-11,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 3.995874936784012e-07
+    },
+    {
+     "tree": "r24",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 2.1005766570603157e-14,
+     "cover_m": 1.5543122344752192e-15,
+     "supply_m": 0.0,
+     "complement_m": 2.0992104057185288e-14,
+     "export_m3": 2.9103830456733704e-11,
+     "balance_m3": 6.098446192481788e-10,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 3.9958749367839806e-07
+    },
+    {
+     "tree": "r25",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r25",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r26",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r26",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r27",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r27",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r28",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r28",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r29",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r29",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r30",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r30",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r31",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r31",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r32",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r32",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r33",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r33",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r34",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.440892098500626e-16,
+     "cover_m": 2.220446049250313e-16,
+     "supply_m": 0.0,
+     "complement_m": 3.8238558762198264e-16,
+     "export_m3": 0.0,
+     "balance_m3": 1.5120349416974932e-11,
+     "adverse": 3,
+     "ledger4": 0.0,
+     "volume_tol_m3": 1.5568877366272764e-06
+    },
+    {
+     "tree": "r34",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 3.397282455352979e-14,
+     "cover_m": 2.220446049250313e-16,
+     "supply_m": 0.0,
+     "complement_m": 3.39424081129567e-14,
+     "export_m3": 0.0,
+     "balance_m3": 1.04046193882823e-09,
+     "adverse": 3,
+     "ledger4": 0.0,
+     "volume_tol_m3": 1.5568877366272815e-06
+    },
+    {
+     "tree": "r35",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r35",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r36",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r36",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r37",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r37",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r38",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r38",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r39",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r39",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r40",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r40",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r41",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 3.122502256758253e-17,
+     "cover_m": 0.0,
+     "supply_m": 0.0,
+     "complement_m": 3.1415093625120345e-17,
+     "export_m3": 3.637978807091713e-12,
+     "balance_m3": 1.6730779088536263e-13,
+     "adverse": 3,
+     "ledger4": 0.0,
+     "volume_tol_m3": 4.560019192414522e-07
+    },
+    {
+     "tree": "r41",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 5.325948015943993e-14,
+     "cover_m": 1.1102230246251565e-16,
+     "supply_m": 0.0,
+     "complement_m": 6.612015113696077e-14,
+     "export_m3": 3.637978807091713e-12,
+     "balance_m3": 2.955585931595575e-09,
+     "adverse": 3,
+     "ledger4": 0.0,
+     "volume_tol_m3": 4.560019192414368e-07
+    },
+    {
+     "tree": "r42",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r42",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r43",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r43",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r44",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.440892098500626e-16,
+     "cover_m": 4.440892098500626e-16,
+     "supply_m": 0.0,
+     "complement_m": 1.8395506177069243e-16,
+     "export_m3": 0.0,
+     "balance_m3": 2.5011104298755527e-11,
+     "adverse": 3,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.4328107691017217e-06
+    },
+    {
+     "tree": "r44",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.707345624410664e-14,
+     "cover_m": 4.440892098500626e-16,
+     "supply_m": 0.0,
+     "complement_m": 4.7111620886152067e-14,
+     "export_m3": 2.9103830456733704e-11,
+     "balance_m3": 5.802576197311282e-10,
+     "adverse": 3,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.4328107691017187e-06
+    },
+    {
+     "tree": "r45",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 9.969238976004213e-17,
+     "cover_m": 0.0,
+     "supply_m": 0.0,
+     "complement_m": 1.0394873005923905e-16,
+     "export_m3": 7.105427357601002e-15,
+     "balance_m3": 3.5723542179955103e-12,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 1.0056406210460685e-07
+    },
+    {
+     "tree": "r45",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.8283371658491836e-14,
+     "cover_m": 2.220446049250313e-16,
+     "supply_m": 0.0,
+     "complement_m": 4.826245960050522e-14,
+     "export_m3": 2.5721647034515627e-12,
+     "balance_m3": 1.49571887861355e-09,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 1.0056406210459942e-07
+    },
+    {
+     "tree": "r46",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r46",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r47",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r47",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r48",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r48",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r49",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r49",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r50",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r50",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r51",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r51",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r52",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r52",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r53",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r53",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r54",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r54",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r55",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r55",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r56",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r56",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r57",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r57",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r58",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r58",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r59",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r59",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r60",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 2.220446049250313e-16,
+     "cover_m": 1.1102230246251565e-16,
+     "supply_m": 0.0,
+     "complement_m": 2.813440549324602e-16,
+     "export_m3": 1.8189894035458565e-12,
+     "balance_m3": 2.8421709430404007e-12,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.9140954899261683e-07
+    },
+    {
+     "tree": "r60",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.241051954068098e-14,
+     "cover_m": 5.273559366969494e-16,
+     "supply_m": 0.0,
+     "complement_m": 4.246720629008099e-14,
+     "export_m3": 1.8189894035458565e-12,
+     "balance_m3": 1.715534381219186e-10,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.91409548992616e-07
+    },
+    {
+     "tree": "r61",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.440892098500626e-16,
+     "cover_m": 2.220446049250313e-16,
+     "supply_m": 0.0,
+     "complement_m": 3.3414129532023577e-16,
+     "export_m3": 3.637978807091713e-12,
+     "balance_m3": 3.637978807091713e-12,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 6.465872394633869e-07
+    },
+    {
+     "tree": "r61",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 5.10702591327572e-14,
+     "cover_m": 4.107825191113079e-15,
+     "supply_m": 0.0,
+     "complement_m": 3.91696158451998e-14,
+     "export_m3": 1.4551915228366852e-11,
+     "balance_m3": 1.2129248716519214e-09,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 6.465872394633911e-07
+    },
+    {
+     "tree": "r62",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 7.771561172376096e-16,
+     "cover_m": 6.661338147750939e-16,
+     "supply_m": 0.0,
+     "complement_m": 8.135301607521972e-16,
+     "export_m3": 1.4551915228366852e-11,
+     "balance_m3": 2.8194335754960775e-11,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.2737836011448035e-06
+    },
+    {
+     "tree": "r62",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 4.007905118896815e-14,
+     "cover_m": 4.440892098500626e-16,
+     "supply_m": 0.0,
+     "complement_m": 4.031204652559288e-14,
+     "export_m3": 1.4551915228366852e-11,
+     "balance_m3": 7.839844329282641e-10,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.2737836011448e-06
+    },
+    {
+     "tree": "r63",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r63",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r64",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r64",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r65",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r65",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r66",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r66",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r67",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r67",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r68",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r68",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r69",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r69",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r70",
+     "transformed": false,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 2.4424906541753444e-15,
+     "cover_m": 6.661338147750939e-16,
+     "supply_m": 0.0,
+     "complement_m": 2.082655941022054e-15,
+     "export_m3": 1.4551915228366852e-11,
+     "balance_m3": 3.456079866737127e-11,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.158462393441995e-06
+    },
+    {
+     "tree": "r70",
+     "transformed": true,
+     "status": "passed",
+     "code": 0,
+     "failures": [],
+     "cut_m": 3.6637359812630166e-14,
+     "cover_m": 1.9984014443252818e-15,
+     "supply_m": 0.0,
+     "complement_m": 4.139244389567452e-14,
+     "export_m3": 1.4551915228366852e-11,
+     "balance_m3": 2.419255906715989e-10,
+     "adverse": 0,
+     "ledger4": 0.0,
+     "volume_tol_m3": 2.1584623934419932e-06
+    },
+    {
+     "tree": "r71",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "r71",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    }
+   ]
+  },
+  {
+   "panel": "challenge",
+   "panel_sha256": "baa7534d009fbe706c9ece12b905975acd8ea994e5e2c28f637280493f479259",
+   "counts": {
+    "rejected": 26
+   },
+   "sentinel_calls": 26,
+   "atomicity_or_code_failures": 0,
+   "calls": [
+    {
+     "tree": "single",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "single",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin0",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin0",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin1",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin1",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin2",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin2",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin3",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin3",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin4",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin4",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin5",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin5",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin6",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "twin6",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "side0",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "side0",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "side1",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "side1",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "side2",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "side2",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "side3",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "side3",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "side4",
+     "transformed": false,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    },
+    {
+     "tree": "side4",
+     "transformed": true,
+     "status": "rejected",
+     "code": -1,
+     "changed": [],
+     "sentinel": {
+      "code": -1,
+      "changed": []
+     }
+    }
+   ]
+  }
+ ]
+}
