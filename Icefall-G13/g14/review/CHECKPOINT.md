@@ -30,7 +30,7 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **GPT task 20, what still depends on the step in stage 1:** done, same file. Main cause: waves act in one bunch per step, at one sea level. Task 21 shows that it takes both. Uplift and shore sand are not what has to come between the attacks. Redrawing the map of the sea changes nothing. Rivers, soil and slopes are untested. Next idea, not built: let waves take turns with the other processes every 12,500 years or less, each time with its own sea level, then run a whole history.
 - **Next steps when work resumes, in this order.** None is approved yet, and nothing in the engine has been changed.
   1. Build the turn-taking wave attack as a fourth repair and test it in stage 1 on both seeds. Each attack uses the sea level of its date. Controls: `waves=own coastevery=1` and the full-step run.
-  2. One whole history per seed with all four repairs, scored with `early_table.py` and `cliff_table.py`.
+  2. One whole history per seed with all four repairs, scored with `early_table.py` and `cliffs.py`.
   3. Creep in more parts per step at 120 and 60 m, see `SLOPE_BUDGET.md`.
   4. Soil making still depends on the step a little. `soil_follow.py` uses the loss rate of the step before.
 - **If a helper calls `route` on a build with the lake repair, call the bare library.** Otherwise it overwrites what the repair remembers. See the failed first set in `EARLY_STEPS.md`.
