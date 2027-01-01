@@ -15,6 +15,6 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **Review 08:** native ground on the local 321492 state is scored. GPT's re-solve is reproduced and scored there too. See `NATIVE.md`.
 - **GPT task 08, end-to-end timing:** done. 627 s and 537 s from clean checkout to open viewer. See `RUNTIME.md`.
 - **GPT task 09, sections where no level works:** done on both local cold states. See `FEASIBLE.md`. GPT will run `feasible.py` on the released states.
-- **Fracture test (GPT's F1, `7f19c66`), rounding check:** registered on the pull request before any run. Four variants of 321492 with the F1 build are growing, to be compared with the five stock islands by `twins.py` and `twins_relief.py`. No runs beyond these four.
+- **GPT task 10, fracture test (F1, `7f19c66`), rounding check:** done, 16 of 29 measures separate. See `FABRIC.md`. A matched-damage control (`fabric_control.py`, 713 fractures) is registered there. Four runs, same compiler settings, compared with stock and with F1.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.
