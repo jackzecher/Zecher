@@ -1,0 +1,10 @@
+# First loss of grade
+
+1 January 2027. Follow-up to the independent C9 oracle, recorded before subdivision runs. The pulse group was defined in that study. All 24 trees are retained. The one-call endpoints were already known. No tree is selected by the size of the result.
+
+Use unchanged water discharge, external sediment rates, receiver tree, outlet level, reach lengths, areas and erodibilities. Only height and cover advance. No ice, ponds, overbank transport or landscape history. The original C9 builds are identified by the independent oracle evidence. For each case and build use 1, 2, 4, 8, 16, 32 and 64 equal steps spanning the original duration. Stop a path on its first proposed endpoint with any nonpositive bed drop to an ordinary receiver. Count the stricter historical diagnostic below −0.08 m separately. Never continue from the failed endpoint.
+
+For a bracketed trial, bisect the proposed duration 40 times. Start every probe from the same last accepted state. Save the last strictly downhill and first nonpositive endpoints, first affected edge, and cumulative solid ledger up to the downhill bound. This brackets the first observed sign change of an implicit step. Endpoint probing alone cannot rule out earlier changes between samples. Record proposed penetration before cutting the step back. Use the predeclared numerical residual limits from the C9 oracle. Reject exhaustion, nonfinite fields, pending changes, violation of nonnegative stock or export, or failed ledgers.
+
+An early failure may precede even the first 1/64 step. A second, separately reported series therefore refines the shorter horizon min(original duration, twice the upper event bracket from the one-step call), with the same subdivision counts. No physical rate changes. Report whether this shorter interval actually covers the event. Compare event times across both sequences and, where feasible, against direct continuous-rate integration on the still-downhill interval. Distinguish the loss of a downhill route from any prediction of new flow paths, storage or sediment transfer after the event.
+
