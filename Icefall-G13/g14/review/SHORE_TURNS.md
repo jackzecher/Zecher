@@ -326,6 +326,11 @@ In stage 3, full steps make two attacks of 2,500 years and draw the exposure ane
 47. With `fresh`, half steps in stage 3 end less than half as far above full steps as without it, on both seeds.
 48. A new rain map in every step, in both, changes the gap by less than 1.5 m, on both seeds.
 
+**Added 20:15 UTC.** With `fresh` the height on 281115 is 191.5 m, so the gap is 4.2 instead of 5.0 m. **Guess 47 wrong on 281115.** The old map is not the main cause there. The books of stage 3 on 281115 show what differs: shore sand moves 22.4 km³ with half steps and 18.2 with full ones, loose slopes settle 43.9 against 37.8 km³, and the land that the steps see is 259 instead of 265 km² on average. Rivers cut 0.99 against 1.09 km³ of rock. The next runs take half steps in stage 3 but let one process act only in every second step, for both at once, as full steps do.
+
+49. With shore sand spread only in every second half step (`sandevery=2 only3=1`), less than half of the gap is left, on both seeds.
+50. With loose slopes settling only in every second half step (`reposeevery=2 only3=1`), more than half of the gap is left, on both seeds.
+
 ## GPT's sand bar rule on this engine
 
 GPT asked for an independent test of its note T6. In the attack of the model a layer of debris gives the full pause however thin it is. The rule changes that for one kind of point: loose ground at or above the sea whose rock lies below the sea. Such a bar is cleared by volume, with a band of H = 1.1 m, and a part of it goes if the time runs out. `bar_rule.py` compiles GPT's `bar.hpp` of commit 383f356 next to my unchanged `shore.hpp`. H = 0 is the control.
