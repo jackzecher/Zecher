@@ -36,7 +36,7 @@ No limit will be tuned to a wanted depth. 60 and 120 m only repeat the yearly li
 
 **Already seen:** the 750-year runs, stock and F1, including the hole's depth over time. **Exact replay:** from stage 4 both repeat the saved stage 5 bit for bit in ground, loose rock, uplift, ice cut, slides, rivers, debris on ice, and ice, with the measuring code switched on.
 
-## Follow-up, registered 12:55 UTC before any of it was run
+## Follow-up, registered 12:46 UTC before any of it was run
 
 **Seen so far:** all 26 runs above, and the two half-step histories. Every F1 restart forms the hole. The full F1 history with half steps does not. On a 250 m grid its only large rock loss is a small one elsewhere, and it keeps the mountain. So the state at −60,000 years may decide, and one history cannot tell the time step from luck.
 
