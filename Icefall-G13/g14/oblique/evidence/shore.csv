@@ -1,0 +1,5 @@
+name,mixed_triangles,dry_negative,linked_to_marine,marine_at_zero,negative_dry_face_linked_m2,negative_dry_face_other_m2,cutoff_loss_m2,max_cutoff_loss_m2,vertex_sea_display_bed_m2,vertex_inland_display_sea_m2,mixed_display_sea_m2
+G13-281115,8634,65,0,0,0.0,5569.5186,0.0,0.0,436012.46,75035.78,387835.23
+F1-281115,8575,131,0,0,0.0,30511.2464,0.0,0.0,447076.63,67954.99,359542.23
+G13-321492,7216,68,0,2,0.0,8460.7724,0.0013,0.0007,335713.32,69693.46,356638.13
+F1-321492,7549,74,0,3,0.0,8982.8618,0.0009,0.0002,356462.88,72616.88,366650.17
