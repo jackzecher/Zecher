@@ -27,7 +27,7 @@ def compare(a, b):
     A, B = [np.load(Path(x) / 'stage1.npz', allow_pickle=True) for x in (a, b)]; p, q = [np.load(Path(x) / 'before.npy') for x in (a, b)]; area = A['area']; out = dict(same_ground_before_the_last_step=bool(np.array_equal(p, q)), same_mesh=bool(np.array_equal(A['xy'], B['xy'])), books=[json.loads((Path(x) / 'last.json').read_text()) for x in (a, b)]); d = B['f_bed'] - A['f_bed']
     for name, s in (('-78.1', A), ('-19.0', B)):
         z = float(name); out[f'at_{name}_m'] = {k: dict(land_km2=round(float(area[x['f_bed'] > z].sum() / 1e6), 2), mean_height_m=round(float(np.average(x['f_bed'][x['f_bed'] > z] - z, weights=area[x['f_bed'] > z])), 2)) for k, x in (('end', A), ('before', B))}
-    for k, x in (('end', A), ('before', B)): h = x['H']; i = h > 5; out[f'ice_{k}'] = dict(area_km2=round(float(area[i].sum() / 1e6), 3), volume_km3=round(float((h * area)[i].sum() / 1e9), 4), thickest_m=round(float(h.max()), 1))
+    for k, x in (('end', A), ('before', B)): out[f'ice_{k}'] = dict(area_km2=round(float(x['led'][-1, 18]), 3), thickest_m=round(float(x['led'][-1, 17]), 2), most_km2_in_any_step=round(float(x['led'][:, 18].max()), 3))
     m = (A['f_bed'] > -78.2) | (B['f_bed'] > -78.2); w = np.abs(d[m]); out['ground_difference_m'] = dict(points=int(m.sum()), median=round(float(np.median(w)), 2), p95=round(float(np.percentile(w, 95)), 2), largest=round(float(w.max()), 1), volume_km3=round(float((np.abs(d) * area)[m].sum() / 1e9), 3)); return out
 
 

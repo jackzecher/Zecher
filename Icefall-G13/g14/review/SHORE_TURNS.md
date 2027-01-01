@@ -673,6 +673,23 @@ GPT's question of 21:44 UTC or shortly before: the sea curve falls from -19.0 to
 71. With the earlier level the last step makes less than a third of the ice volume, on both seeds.
 72. The rock broken by waves in the last step differs by less than 25%, because with turns only the last of eight attacks uses the level of the end.
 
+| Seed | Debris rule | Level of the last step | Waves, km³ | Rivers, km³ | Land above -19.0 m, km² | Land above -78.1 m, km² |
+|---|---|---|---:|---:|---:|---:|
+| 281115 | none | at 2.7 Ma, -78.1 m | 0.527 | 0.145 | 292.6 | 341.2 |
+| 281115 | none | one year earlier, -19.0 m | 0.192 | 0.093 | 283.3 | 352.9 |
+| 281115 | F = 1 | at 2.7 Ma, -78.1 m | 0.136 | 0.164 | 303.0 | 350.8 |
+| 281115 | F = 1 | one year earlier, -19.0 m | 0.076 | 0.106 | 299.1 | 353.4 |
+| 321492 | none | at 2.7 Ma, -78.1 m | 0.419 | 0.129 | 243.8 | 291.9 |
+| 321492 | none | one year earlier, -19.0 m | 0.190 | 0.093 | 235.7 | 304.0 |
+| 321492 | F = 1 | at 2.7 Ma, -78.1 m | 0.117 | 0.143 | 257.7 | 303.5 |
+| 321492 | F = 1 | one year earlier, -19.0 m | 0.072 | 0.102 | 254.8 | 305.5 |
+
+Numbers in `evidence/shore_turns/sea-switch.json`. The ground before the last step is identical within every pair.
+
+**Guess 71 wrong,** there is no ice in any step of stage 1, with either level, although the cold index is 0.625 against 0.152. **Guess 72 wrong,** waves break 64 and 55% less rock with the earlier level, and 44 and 38% less with the debris rule. One of eight attacks at the low level is enough, because it meets ground that was under water until then. Rivers cut about 1.4 to 1.6 times as much with the low level.
+
+Neither level stands for this step. The curve averages -4.8 m over it, between -19 and +2 m. Nor is the low level false in itself: the curve stays below -75 m for the next 8,000 years. The fault is charging it to the 25,000 years before. A step should not contain a jump of the curve at its end. One run per cell, and the effect on the island of today was not tested.
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
