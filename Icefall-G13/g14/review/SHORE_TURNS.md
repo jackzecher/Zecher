@@ -132,6 +132,14 @@ Wave debris that found no way to the sea and stayed on its point, km³:
 
 **Guess 23 wrong,** order does not matter more than timing. **Guess 24 wrong,** 16 turns take 7.0 and 7.8 km³ less than 8.
 
+**Guess 30 wrong on 281115.** 64 turns take 43.2 km³, 4.7 less than 32. The change no longer halves. It stays the same from one doubling to the next.
+
+**Why it does not settle.** In `coast13` a loose point that lies just above the sea needs 1 / (0.25 · exposure / spacing) years of attack before it falls, however thin the layer on it is. Each new layer of debris therefore buys the cliff behind it the same pause. Turns would have to be much shorter than that pause. `turn_probe.py` repeats single steps from the same state with 1 to 512 turns and measures the pause where rock is lost. The island runs on unchanged.
+
+Registered 19:02 UTC. Known: two early dates on 281115, where the pause was 3,900 and 1,400 years in the median and wave rock still fell by about half from 16 to 64 turns.
+
+37. Wave rock of a single step changes by less than 10% from 256 to 512 turns, on at least three of the four dates 150, 237, 288 and 320, on both seeds.
+
 ## Piles at river mouths that fell dry
 
 GPT found a pile of almost 1,000 m on one point at the shore in its build. The river mouth code can only send on what lies under water at the tide and is connected to the open sea. If a mouth is raised above that within the step, its whole load of the step stays on that one point. `mouth_piles.py` looks for this in stage 1 and separates river load from wave debris.
