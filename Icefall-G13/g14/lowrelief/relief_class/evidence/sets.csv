@@ -1,0 +1,18 @@
+group,n,members,min_60,max_60,min_120,max_120,min_240,max_240,min_480,max_480,min_960,max_960
+initial,7,Stewart Auckland Great Barrier Arran Mull Skye Flinders,1.76,14.99,1.26,13.12,0.9,11.89,0.8,9.36,0.88,6.32
+all15,15,Stewart Auckland Great Barrier Arran Mull Skye Flinders Secretary Resolution Rum Moskenesoya Arnoya Uloya Kagen Yakushima,1.76,30.16,1.26,28.76,0.9,25.59,0.8,20.67,0.88,13.6
+candidates,8,Secretary Resolution Rum Moskenesoya Arnoya Uloya Kagen Yakushima,12.47,30.16,11.99,28.76,10.96,25.59,8.9,20.67,6.23,13.6
+above60,8,Secretary Resolution Rum Moskenesoya Arnoya Uloya Kagen Yakushima,12.47,30.16,11.99,28.76,10.96,25.59,8.9,20.67,6.23,13.6
+above70,7,Secretary Resolution Rum Moskenesoya Uloya Kagen Yakushima,12.47,30.16,11.99,28.76,10.96,25.59,8.9,20.67,6.23,13.6
+above80,4,Secretary Uloya Kagen Yakushima,18.04,30.16,17.92,28.68,16.34,25.59,13.39,20.67,10.82,13.6
+above90,3,Secretary Uloya Kagen,18.04,30.16,17.92,28.68,17.52,25.59,15.96,20.67,12.04,13.6
+above100,3,Secretary Uloya Kagen,18.04,30.16,17.92,28.68,17.52,25.59,15.96,20.67,12.04,13.6
+above110,3,Secretary Uloya Kagen,18.04,30.16,17.92,28.68,17.52,25.59,15.96,20.67,12.04,13.6
+omit_Secretary,6,Resolution Rum Moskenesoya Uloya Kagen Yakushima,12.47,29.68,11.99,28.76,10.96,24.7,8.9,17.24,6.23,12.35
+omit_Resolution,6,Secretary Rum Moskenesoya Uloya Kagen Yakushima,12.47,30.16,11.99,28.76,10.96,25.59,8.9,20.67,6.23,13.6
+omit_Rum,6,Secretary Resolution Moskenesoya Uloya Kagen Yakushima,18.04,30.16,17.92,28.76,16.34,25.59,12.6,20.67,8.09,13.6
+omit_Moskenesoya,6,Secretary Resolution Rum Uloya Kagen Yakushima,12.47,30.16,11.99,28.68,10.96,25.59,8.9,20.67,6.23,13.6
+omit_Uloya,6,Secretary Resolution Rum Moskenesoya Kagen Yakushima,12.47,30.16,11.99,28.76,10.96,25.59,8.9,20.67,6.23,13.6
+omit_Kagen,6,Secretary Resolution Rum Moskenesoya Uloya Yakushima,12.47,30.16,11.99,28.76,10.96,25.59,8.9,20.67,6.23,13.6
+omit_Yakushima,6,Secretary Resolution Rum Moskenesoya Uloya Kagen,12.47,30.16,11.99,28.76,10.96,25.59,8.9,20.67,6.23,13.6
+p99_above70,4,Secretary Uloya Kagen Yakushima,18.04,30.16,17.92,28.68,16.34,25.59,13.39,20.67,10.82,13.6
