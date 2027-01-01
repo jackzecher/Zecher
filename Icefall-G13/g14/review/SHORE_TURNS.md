@@ -631,6 +631,10 @@ Stage 3, full / half steps, values 200,000 years ago and rock of the stage in km
 
 A likely reason, read from the code and not tested: between two attacks the model settles loose slopes and spreads loose ground at the waterline once per step. That also takes away piles that the waves have not cleared. Half steps do it twice as often, so cliffs lose their cover sooner.
 
+Registered 21:24 UTC, a test of that reason: half steps with F = 1, where loose ground at the shore is spread only in every second step (`sandevery=2 only3=1`), or loose slopes settle only in every second step (`reposeevery=2 only3=1`). The flaw noted for guess 50 concerns soil making. Here the wave rock counts.
+
+69. At least one of the two takes away more than half of the extra wave rock of half steps, 1.65 and 1.48 km³, on both seeds.
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
