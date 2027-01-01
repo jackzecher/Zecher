@@ -286,6 +286,27 @@ The gap is closed at the end of stage 1 and opens again in stages 2 and 3, with 
 
 **Guess 27 wrong** on both seeds, 6.8 and 10.9 m instead of less than 4.3 and 4.5 m. **Guess 28 wrong,** the land is 3.0 m higher and 1.4 m lower instead of at least 5 m higher. **Guess 29 right,** gentle lowland changes by 1.7 and 0.3 km². **Guess 36 right** for the corrected version.
 
+**Three repairs alone, for comparison.** Both runs equal the earlier histories of that build in every array. Stuck load by stage:
+
+| Seed | Stage | Stuck, km³ | Loads over 10 m thick | Thickest, m | Highest left at the end of its step, m |
+|---|---:|---:|---:|---:|---:|
+| 281115 | 1 | 4.728 | 871 | 17,666 | 2,475 |
+| 281115 | 2 | 0.783 | 217 | 5,511 | 708 |
+| 281115 | 3 | 1.474 | 1599 | 13,024 | 1,426 |
+| 281115 | 4 | 0.084 | 1278 | 24,399 | 327 |
+| 281115 | 5 | 0.015 | 357 | 4,100 | 214 |
+| 281115 | 6 | 0.015 | 1099 | 2,689 | 629 |
+| 321492 | 1 | 3.585 | 863 | 11,675 | 2,616 |
+| 321492 | 2 | 1.197 | 250 | 7,339 | 467 |
+| 321492 | 3 | 1.428 | 1632 | 8,097 | 935 |
+| 321492 | 4 | 0.074 | 852 | 6,613 | 544 |
+| 321492 | 5 | 0.003 | 22 | 338 | 64 |
+| 321492 | 6 | 0.006 | 560 | 561 | 114 |
+
+**Guess 35 right,** loads over 10 m get stuck in all of stages 4 to 6, on both seeds.
+
+**Mistake in the tracer, found here.** After I let it separate river and wave load in full builds, it counted only the last of several attacks in a step. That made the split wrong in stages 1 to 3 of these two runs, and it is set to null in the evidence. Totals are right. The runs with `river` are not affected, because there every attack is followed by its own delivery: waves brought 134.3 km³ in stage 1 on 281115 by both accounts.
+
 ## Where full and half steps part after stage 1
 
 `later_steps.py` starts both step lengths from the same state at 2.7 million years ago, the corrected build with turns and `river`, and books every process through stages 2 and 3. Runs with half steps in only one of the two stages show where the gap opens. A second set of random draws shows how much is chance.

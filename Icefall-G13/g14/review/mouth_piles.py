@@ -25,12 +25,12 @@ class Piles(steps.Books):
                 return r
         elif k == 'coast13':
             def call(*a):
-                q = view(a[13], a[0]); b = q.copy(); r = f(*a); s.brought = np.maximum(q - b, 0.); return r
+                q = view(a[13], a[0]); b = q.copy(); r = f(*a); s.brought = np.maximum(q - b, 0.) + (0. if s.brought is None else s.brought); return r   # several attacks can come before the load is laid down
         elif k == 'mouths13':
             def call(*a):
                 n, M = a[0], s.isl.mesh; A, ocean, rim, H = M.area, view(a[7], n, ct.c_uint8), view(a[8], n, ct.c_uint8), view(a[9], n); load, sea, bed = view(a[13], n).copy(), a[15].value, view(a[16], n); tide = sea + .5
                 h = tide - bed; wet = (h > 0) & ~(H >= 1.12 * h); i = np.repeat(np.arange(n), np.diff(M.p)); j = np.asarray(M.nb); e = wet[i] & wet[j]; lab = connected_components(coo_matrix((np.ones(e.sum(), 'i1'), (i[e], j[e])), (n, n)), directed=False)[1]; open_ = np.zeros(n, bool); open_[lab[wet & (rim != 0) & (ocean != 0)]] = True; stuck = (load > 0) & ~(wet & open_[lab])
-                sp = s.lib; wave = sp.wave.copy() if getattr(sp, 'turns', None) else s.brought; river = load - wave; before = bed.copy(); r = f(*a); book = view(a[18], 8); s.worst = max(s.worst, abs(load[stuck].sum() - book[4]) / max(load.sum(), 1.))
+                sp = s.lib; wave = sp.wave.copy() if getattr(sp, 'turns', None) else s.brought; s.brought = None; river = load - wave; before = bed.copy(); r = f(*a); book = view(a[18], 8); s.worst = max(s.worst, abs(load[stuck].sum() - book[4]) / max(load.sum(), 1.))
                 x = np.flatnonzero(stuck); s.now = x, river[x], wave[x], before[x], bed[x].copy(), tide
                 s.tot += [load.sum(), river.sum(), wave.sum(), load[x].sum(), river[x].sum(), wave[x].sum(), river[x][s.opening[x] == 1].sum(), wave[x][s.opening[x] == 1].sum()]; return r
         else: return f
