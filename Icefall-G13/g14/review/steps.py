@@ -1,5 +1,5 @@
 """Does the length of the time step change the island? Form stage 1 (11 to 2.7 million years ago) from nothing with a chosen step and book every process.
-Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N] [river=N] [rain=1] [sea=YEARS] [slides=N] [upliftevery=N] [sandevery=N] [waves=own|parent] [shore=N:still|own]      STEP in years, 25000 is the standard. Engine files are not changed.
+Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N] [river=N] [rain=1] [sea=YEARS] [slides=N] [upliftevery=N] [sandevery=N] [waves=own|parent] [shore=N:still|own[:end][:keep]]      STEP in years, 25000 is the standard. Engine files are not changed.
 draw shifts every random seed. coast splits only the wave attack into N parts, each with a fresh wave exposure map, at the sea level of the step (still) or of its own time (moving).
 shared is still, and the river mouths also get the last map, as in coast_split.py. With still and moving they keep the map of the step.
 coast=1:fresh makes a fresh exposure map in every step but does not split the attack. weather splits soil production and creep into N parts that take turns.
@@ -12,6 +12,7 @@ soil=follow lets soil form while it is being carried off, at the rate at which t
 coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step. With coast=N the bunched wave attack is split into N parts. upliftevery and sandevery do the same to uplift and to the spreading of loose ground on shores and in lakes.
 waves=own|parent is GPT task 21: every step has its own wave attack, at the sea level of its own date or of the end of the step pair it belongs to. With coastevery=2 both attacks of a pair run back to back in its second step. What is sea is drawn anew for each attack at its own level, and again at the level of the step for everything after it. Wave debris on ground that is dry at the level of the step goes to the nearest connected sea.
 shore=N makes N turns of wave attack and laying down what it broke off, by the river mouth code. Without it all debris of a step is laid down after the whole attack. still keeps the sea level of the step, own gives every turn the sea level of its end, for the attack, for what counts as sea and for the debris. What counts as sea is drawn anew in every turn, because debris can fill shallow water. What rivers bring is laid down once, in the last turn, which is at the level of the step.
+  end lays the debris of every turn down only after the last attack, still at the level of its own turn. keep draws the map of the sea only in the first turn, which is how the first version failed.
 Per process, in km3 over the whole domain: rock removed, ground lowered (sum over places that went down in the call) and ground raised. Ends with land area, mean and highest land, and the sea level used. common_times holds the same and the running books every 500,000 years, heights above the sea of that date (movers: rock removed, lowered, raised).
 """
 import ctypes as ct, json, os, sys, time
@@ -24,7 +25,7 @@ MOVERS = 'fluvial13 dump lateral chutes slips creep slides repose coast13 mouths
 
 class Split:
     """Stands between the model and its library and changes only how wave attack and soil production are divided in time."""
-    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None; s.fine = int(o.get('map', 1)); s.rate = float(o.get('rate', 1)); s.cn = int(o.get('creep', 1)); s.rn = int(o.get('river', 1)); s.ln = int(o.get('slides', 1)); s.se = int(o.get('sandevery', 1)); s.ws = o.get('waves'); w = o.get('shore'); s.turns = w and (int(w.split(':')[0]), w.endswith('own')); s.out, s.wet = None, []; s.edge, s.attacks, s.moved = None, [], 0.
+    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None; s.fine = int(o.get('map', 1)); s.rate = float(o.get('rate', 1)); s.cn = int(o.get('creep', 1)); s.rn = int(o.get('river', 1)); s.ln = int(o.get('slides', 1)); s.se = int(o.get('sandevery', 1)); s.ws = o.get('waves'); w = o.get('shore'); s.turns = w and (int(w.split(':')[0]), 'own' in w, 'end' in w, 'keep' in w); s.out, s.wet = None, []; s.edge, s.attacks, s.moved = None, [], 0.
     def __getattr__(s, k): return getattr(s.lib, k)
     def exposure(s, sea):   # the same sums as in form.advance
         from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
@@ -49,15 +50,23 @@ class Split:
     def connected(s, z):   # the bare library: through Lakes it would overwrite the ground that lakes=real remembers from the routing of the step
         M, v, N = s.isl.mesh, s.form.v, s.isl.mesh.N; o, w, ln = np.empty(N, 'u1'), np.empty(N), np.empty(N); rc, od = np.empty(N, 'i4'), np.empty(N, 'i4'); getattr(s.lib, 'lib', s.lib).route(N, v(M.p), v(M.nb), v(M.L), v(s.isl.f['bed']), v(s.ice), v(M.rim), s.form.d(z), v(o), v(w), v(rc), v(ln), v(od)); return o
     def shore(s, N, p, nb, L, A, oc, ex, rate, sea, dt, notch, bed, sed, load, wear):
-        I, v, d = s.isl, s.form.v, s.form.d; M = I.mesh; get = lambda x, c: np.ctypeslib.as_array(ct.cast(x, ct.POINTER(c)), (N,)); ocean, expo, ld = get(oc, ct.c_uint8), get(ex, ct.c_double), get(load, ct.c_double); tot = 0.; n, own = s.turns; s.out = np.zeros(8); none = np.zeros(N); self_ = np.arange(N, dtype='i4')
+        I, v, d = s.isl, s.form.v, s.form.d; M, B = I.mesh, I.f['bed']; get = lambda x, c: np.ctypeslib.as_array(ct.cast(x, ct.POINTER(c)), (N,)); ocean, expo, ld = get(oc, ct.c_uint8), get(ex, ct.c_double), get(load, ct.c_double); tot = 0.; n, own, end, keep = s.turns; s.out = np.zeros(8); none = np.zeros(N); self_ = np.arange(N, dtype='i4'); wait = []
+        if s.edge is None or s.edge[0] is not M: s.edge = M, np.repeat(np.arange(N), np.diff(M.p))
+        i = s.edge[1]; o = None
+        def lay(z, o, e, part): b = np.zeros(8); s.lib.mouths13(N, p, nb, v(M.xy), L, v(M.fw), A, v(o), v(M.rim), v(s.ice), v(self_), v(none), v(e), v(part), d(I.par['coarse']), d(z), bed, sed, v(b)); s.out += b; return b
         for k in range(1, n + 1):
-            z = s.form.world.sealevel(I.t + k * dt / n) if own else sea
-            if k == n: z = sea
-            o = s.connected(z); e = np.ascontiguousarray(s.exposure(z)).copy(); part = np.zeros(N)
-            tot += s.lib.coast13(N, p, nb, L, A, v(o), v(e), rate, d(z), d(dt / n), notch, bed, sed, v(part), wear)
-            if k < n: b = np.zeros(8); s.lib.mouths13(N, p, nb, v(M.xy), L, v(M.fw), A, v(o), v(M.rim), v(s.ice), v(self_), v(none), v(e), v(part), d(I.par['coarse']), d(z), bed, sed, v(b)); s.out += b; s.wet.append([float(z - sea), part.sum() / 1e9, b[0] / 1e9, b[4] / 1e9])
-            else: ld += part; ocean[:] = o; expo[:] = e
-        return tot
+            z = s.form.world.sealevel(I.t + k * dt / n) if own and k < n else sea
+            if o is None or not keep: o = s.connected(z)
+            e = np.ascontiguousarray(s.exposure(z)).copy(); part = np.zeros(N); j = (o[i] == 0) & (o[M.nb] == 1) & (B[i] > z - .6); reach = np.zeros(N); np.maximum.at(reach, i[j], e[M.nb[j]] / M.L[j])
+            row = [float(I.t + k * dt / n), float(z), float(sea), dt / n, float(M.area[reach > 0].sum()), float((M.area * reach).sum()), float(M.area[o == 1].sum())]
+            tot += s.lib.coast13(N, p, nb, L, A, v(o), v(e), rate, d(z), d(dt / n), notch, bed, sed, v(part), wear); b = np.zeros(8)
+            if k == n: ld += part
+            elif end: wait.append((z, part))
+            else: b = lay(z, o, e, part)
+            s.wet.append(row + [float(part.sum()), float(b[0]), float(b[4])])
+        for z, part in wait: o = s.connected(z); b = lay(z, o, np.ascontiguousarray(s.exposure(z)).copy(), part); s.wet[-1][8] += float(b[0]); s.wet[-1][9] += float(b[4])
+        if wait: o = s.connected(sea); e = np.ascontiguousarray(s.exposure(sea)).copy()
+        ocean[:] = o; expo[:] = e; return tot
     def mouths13(s, *a):
         r = s.lib.mouths13(*a)
         if s.out is not None: np.ctypeslib.as_array(ct.cast(a[-1], ct.POINTER(ct.c_double)), (8,))[:] += s.out; s.out = None
@@ -139,9 +148,9 @@ def main(build, seed, out, step, *opt):
     if 'sea' in o: real, g = form.world.sealevel, float(o['sea']); form.world.sealevel = lambda t: real(min(-1.1e7 + g * np.ceil((t + 1.1e7) / g - 1e-6), -2.7e6))
     I.run([(120., -2.7e6, float(step), -1.1e7)]); b, A, f = I.f['bed'], I.mesh.area, I.f; L = b > 0
     rep = dict(seed=int(seed), step=float(step), options=opt, steps=len(err), nodes=len(b), seconds=round(time.time() - t, 1), worst_mass_error=max(err), land_km2=float(A[L].sum() / 1e6), mean_height=float((b * A)[L].sum() / A[L].sum()), highest=float(b.max()),
-        land_above_200m_km2=float(A[b > 200].sum() / 1e6), loose_km3=float((f['sed'] * A).sum() / 1e9), loose_on_land_km3=float((f['sed'] * A)[L].sum() / 1e9), uplift_km3=float((f['cum'] * A).sum() / 1e9), movers={k: dict(zip(('rock_removed', 'lowered', 'raised'), (round(x, 3) for x in v))) for k, v in bk.sum.items()}, trace_year_land_mean_max=trace, common_times=common)
+        land_above_200m_km2=float(A[b > 200].sum() / 1e6), loose_km3=float((f['sed'] * A).sum() / 1e9), loose_on_land_km3=float((f['sed'] * A)[L].sum() / 1e9), exported_km3=float(np.array(I.led)[:, 4].sum() / 1e9), loose_below_sea_km3=float((f['sed'] * A)[b <= world_sea(float(I.t))].sum() / 1e9), uplift_km3=float((f['cum'] * A).sum() / 1e9), movers={k: dict(zip(('rock_removed', 'lowered', 'raised'), (round(x, 3) for x in v))) for k, v in bk.sum.items()}, trace_year_land_mean_max=trace, common_times=common)
     if sp.ws: q = np.array(sp.attacks); (out / 'attacks.json').write_text(json.dumps(sp.attacks)); rep['attacks'] = dict(count=len(q), years=q[:, 2].sum(), cut_km3=q[:, 4].sum() / 1e9, front_km2_myr=q[:, 5].sum() / 1e12, reach_km2=q[:, 6].sum() / 1e6, sea_km2_myr=q[:, 7].sum() / 1e12, debris_moved_to_sea_km3=sp.moved / 1e9)
-    if sp.turns: q = np.array(sp.wet).reshape(-1, 4); rep['turns'] = dict(turns=sp.turns[0], sea='own' if sp.turns[1] else 'still', debris_km3_before_last_turn=q[:, 1].sum(), exported_km3=q[:, 2].sum(), left_in_place_km3=q[:, 3].sum())
+    if sp.turns: q = np.array(sp.wet); (out / 'turns.json').write_text(json.dumps(sp.wet)); rep['turns'] = dict(turns=sp.turns[0], sea='own' if sp.turns[1] else 'still', laid='end' if sp.turns[2] else 'each', sea_map='first' if sp.turns[3] else 'every turn', attacks=len(q), years=q[:, 3].sum(), mean_sea_m=(q[:, 1] * q[:, 3]).sum() / q[:, 3].sum(), front_km2_myr=(q[:, 4] * q[:, 3]).sum() / 1e12, reach_km2=(q[:, 5] * q[:, 3]).sum() / 1e6, mean_sea_km2=(q[:, 6] * q[:, 3]).sum() / q[:, 3].sum() / 1e6, cut_km3=q[:, 7].sum() / 1e9, exported_in_turns_km3=q[:, 8].sum() / 1e9, left_in_place_km3=q[:, 9].sum() / 1e9)
     (out / 'run.json').write_text(json.dumps(rep, indent=1)); I.save('stage1'); (out / 'stage1-hist.npz').unlink(missing_ok=True)
     print(seed, step, *opt, 'land %.1f km2 mean %.0f m max %.0f m | rivers lower %.1f raise %.1f' % (rep['land_km2'], rep['mean_height'], rep['highest'], rep['movers']['fluvial13']['lowered'], rep['movers']['fluvial13']['raised']), 'err %.0e' % rep['worst_mass_error'], '%.0f s' % rep['seconds'])
 

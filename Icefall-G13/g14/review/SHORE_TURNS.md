@@ -27,3 +27,15 @@ Short trials to 8 million years ago on 281115 were known: 18.3 km³ of rock by w
 20. The gap in wave rock between full and half steps, 18.4 and 18.6 km³ now, falls below half of that, on both seeds.
 21. So does the gap in mean height, 6.5 and 12.1 m now.
 22. Turns at a still sea take at least 15 km³ less rock than turns at the sea of each date.
+
+## Controls for GPT task 23
+
+Registered 18:24 UTC, before these runs and before any result of the runs above was read.
+
+- **Order of operations:** `end` lays the debris of each turn down only after the last attack, still at its own sea level. Compared with laying it down after every turn, this shows the effect of the order alone. Compared between `own` and `still`, it shows the effect of the sea level alone.
+- **Sea map:** `keep` uses the map of the first turn for all turns. This is the failed first version.
+- **Splitting:** 1, 2, 4, 8 and 16 turns in the same step of 25,000 years.
+- Runs with the same step length use the same random draws for land processes. The years of attack are the same everywhere.
+
+23. Order matters more than timing: at 8 turns in the full-step run, laying debris down after every turn changes wave rock more than the sea level of each date does, on both seeds.
+24. With the sea of each date, 16 turns change wave rock by less than 3 km³ against 8 turns.
