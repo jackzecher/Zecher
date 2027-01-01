@@ -96,7 +96,7 @@ def main(target, viewer=ROOT / 'demo/Icefall-G13.html', *seeds):
             random = [[int(i[e]), float((np.floor(min(f, 1 - 1e-9) * n[e]) + .5) / n[e])] for e, f in zip(k, t)]
             k, t = draw(N_CONTROL)
             solved = [[int(i[e]), float(np.floor(min(f, 1 - 1e-9) * n[e]) / n[e])] for e, f in zip(k, t)]
-            old = json.loads((ROOT / f'Icefall-G13/g14/review/evidence/probe-{seed}.json').read_text())
+            old = json.loads(Path(os.environ.get('STRESS_BREAKS') or ROOT / f'Icefall-G13/g14/review/evidence/probe-{seed}.json').read_text())   # break list of the same island
             fixed = [[x[0], (x[1] + x[2]) / 2] for x in old['breaks']]
             out = {}
             for name, sites in (('random_mid_interval', random), ('centred_on_solved_control', solved), ('fixed_G13_breaks', fixed)):
