@@ -651,6 +651,10 @@ Registered 21:24 UTC, a test of that reason: half steps with F = 1, where loose 
 
 **Guess 69 wrong, just.** Spreading sand every second step takes away 48 and 49% of the extra wave rock. But it brings back 88 and 99% of the lost land. Settling slopes less often changes nothing at the shore. So with the debris rule, how often shore sand is spread decides most of the land that the step length costs. Without the rule the same test brought back 60 and 11%, and `spread` in full steps caused 65 and 60% of the loss. Spreading sand is the process that most needs a step of its own in any further work on the shore. The other half of the wave rock is open.
 
+Registered 21:40 UTC: the same from the other side. Full steps with F = 1 that spread sand after every turn (`debris=1 spread=5000`), so every 2,500 years, as half steps do.
+
+70. The land 200,000 years ago is then within 3 km² of half steps, on both seeds. Without `spread` the two differ by 9.7 and 9.2 km².
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
