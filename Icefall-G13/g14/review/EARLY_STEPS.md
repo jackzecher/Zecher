@@ -119,3 +119,7 @@ Registered 17:07 UTC, before the runs. Stage 1 only, both seeds, three repairs. 
 12. Slides in 4 parts raise the land by at least 3 m on both seeds.
 
 **GPT task 20, first departure and running books.** Rule fixed 17:15 UTC, before any time series was read. Full, half and quarter steps, each booked every 500,000 years. First departure: the first of those dates at which the land area or the mean height above 0 m differs from the full-step run by more than twice the range of its three sets of draws, and still does at the next date.
+
+**Last test.** Registered 17:23 UTC, after the rounds above. 12,500 years, but waves act only in every second step, for both steps at once, in 8 parts. So the wave attack is as in the full-step run: same dates, same sea, same parts. Everything else keeps half steps.
+
+13. This brings back at least half of the rock that waves no longer take at half steps, on both seeds. Then the bunching of the waves against the other processes is the cause.

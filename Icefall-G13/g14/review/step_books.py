@@ -21,7 +21,7 @@ def main(target, folder, seed, full, *groups):
                 for q, c in zip(o['by_date'], r['common_times']): b = B[round(c['year'])]; assert round(c['year']) == q['year']; q.update(rock_above_sea=round(c['rock_above_sea_km3'] - b['rock_above_sea_km3'], 2), books={k: [round(u - v, 2) for u, v in zip(c['movers'][k], b['movers'][k])] for k in c['movers'] if k in b['movers']})
             o['final_books'] = {k: dict(rock=round(v['rock_removed'] - ref['movers'][k]['rock_removed'], 2), net=round(v['raised'] - v['lowered'] - ref['movers'][k]['raised'] + ref['movers'][k]['lowered'], 2), gross=round(v['raised'] + v['lowered'] - ref['movers'][k]['raised'] - ref['movers'][k]['lowered'], 2)) for k, v in r['movers'].items() if k in ref['movers']}
     R['reference_books'] = {k: {a: round(b, 2) for a, b in v.items()} for k, v in ref['movers'].items()}; R['draw_range_books'] = {k: round(max(d['movers'][k]['rock_removed'] for d in D) - min(d['movers'][k]['rock_removed'] for d in D), 2) for k in ref['movers']}
-    Path(target).write_text(json.dumps(R, indent=1)); return R
+    Path(target).write_text(json.dumps(R, indent=1).replace('NaN', 'null')); return R
 
 
 def show(R):

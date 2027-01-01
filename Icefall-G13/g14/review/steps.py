@@ -9,7 +9,7 @@ rate=F multiplies the soil production rate of the model by F.
 creep=N divides only the downhill movement of soil within a step into N times as many parts. Soil is still made once, at the start. See SLOPE_BUDGET.md.
 river=N calls river erosion and transport N times with a step N times shorter, on the same flow routes. slides=N calls the landslide test N times with a step N times shorter and new random numbers. rain=1 makes the rain map new in every step instead of every fourth. sea=YEARS holds the sea level that a run with that step would use. See EARLY_STEPS.md.
 soil=follow lets soil form while it is being carried off, at the rate at which the same place lost soil since the last step. With no loss, or very short steps, it is the formula of the model.
-coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step.
+coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step. With coast=N the bunched wave attack is split into N parts.
 Per process, in km3 over the whole domain: rock removed, ground lowered (sum over places that went down in the call) and ground raised. Ends with land area, mean and highest land, and the sea level used. common_times holds the same and the running books every 500,000 years, heights above the sea of that date (movers: rock removed, lowered, raised).
 """
 import ctypes as ct, json, os, sys, time
@@ -31,7 +31,9 @@ class Split:
         i = edt(wet != 1, return_indices=True, return_distances=False); near = (ld > 0) | (edt(wet == 0) * W / m < 2.5 * W / m); return np.maximum(M.node(gf(np.where(near, E[0][i[0], i[1]], 0.), .7)), 0)
     def coast13(s, N, p, nb, L, A, oc, ex, rate, sea, dt, notch, bed, sed, load, wear):
         I, v, d = s.isl, s.form.v, s.form.d
-        if s.ce > 1: return s.lib.coast13(N, p, nb, L, A, oc, ex, rate, sea, d(dt.value * s.ce), notch, bed, sed, load, wear) if (I.step + 1) % s.ce == 0 else 0.
+        if s.ce > 1:
+            if (I.step + 1) % s.ce: return 0.
+            dt = d(dt.value * s.ce)
         if s.n == 1 and s.sea != 'fresh': return s.lib.coast13(N, p, nb, L, A, oc, ex, rate, sea, dt, notch, bed, sed, load, wear)
         tot = 0.; M = I.mesh; h = dt.value / s.n
         for k in range(1, s.n + 1):
