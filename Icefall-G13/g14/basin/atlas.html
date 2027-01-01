@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2932">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src blob: data:">
+<title>Watershed atlas · Island __SEED__</title>
+<style>/*STYLE*/</style></head>
+<body>
+<svg aria-hidden="true" style="display:none"><defs>
+<symbol id="mark" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><path d="M2 26 12 9 17 14 23 3 38 28"/><path d="M5 29c5-7 16-8 18-17l2-4M9 32c3-3 17-7 19-18M14 35c9-4 13-4 18-15M22 36c5-3 10-4 13-10"/></g></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v2"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M5 15H3V3h12v2M8 8h13v13H8z"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+</defs></svg>
+<header><div id="brand"><svg><use href="#mark"/></svg><span>Icefall</span></div>
+<div class="brandtitle">Watershed atlas</div><div class="fill"></div>
+<span id="badge">G14 · STUDY</span><span id="seed">__SEED__</span>
+<button id="about" title="About the model" aria-label="About the model"><svg><use href="#info"/></svg></button></header>
+<main>
+<section id="viewport" aria-label="Island map">
+<canvas id="map" tabindex="0" aria-label="Map. Choose a site by tapping. Arrow keys pan. Plus and minus zoom. Enter samples the center."></canvas>
+<div id="controls"><label><select id="layer" aria-label="Map layer">
+<option value="habitat">Land cover</option><option value="nw">Relief · NW light</option>
+<option value="ne">Relief · NE light</option><option value="sediment">Sediment</option></select></label>
+<button id="rivers" aria-pressed="true">Rivers</button><button id="origin" aria-pressed="true">Sources</button>
+</div>
+<div id="nav"><button id="in" title="Zoom in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+<button id="out" title="Zoom out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+<button id="focus" title="Center the selected reach" aria-label="Center selected reach"><svg><use href="#center"/></svg></button>
+<button id="fit" title="Whole island" aria-label="Whole island"><svg><use href="#home"/></svg></button></div>
+<div id="north">N<svg width="20" height="28" viewBox="0 0 20 28"><path fill="#f4f0e3" d="M10 1 2 26 10 20z"/><path fill="#89b7b8" d="M10 1 18 26 10 20z"/></svg></div>
+<div id="foot"><span id="scale"></span><span id="hint">Tap a river to trace its source</span></div>
+<div id="legend"></div><div id="toast" role="status"></div>
+<div id="loading" role="status"><svg><use href="#mark"/></svg><span>Reading the island…</span></div>
+</section>
+<aside>
+<div id="bar"><label><select id="gauge" aria-label="Choose a coastal outlet or current sample"></select></label>
+<button id="open" aria-expanded="false" aria-label="Expand or collapse observations"><svg><use href="#up"/></svg></button>
+<button id="bookmark" aria-label="Copy observation code" title="Copy observation code"><svg><use href="#copy"/></svg></button>
+</div>
+<div id="reading">
+<div id="headline"><div><small id="station">Annual mean flow</small>
+<h1 id="flow">—</h1></div><div class="end"><small>Surface basin</small><h2 id="area">—</h2></div></div>
+<div class="split"><div id="quick"></div></div>
+<div class="keyrow"><span class="dot a"></span>Quick runoff <b id="qPct"></b><div class="fill"></div>
+<span class="dot b"></span>Groundwater <b id="sPct"></b></div>
+<div class="rule"></div>
+<div class="row"><h3>Where the water starts</h3><button id="explain" aria-label="Source definitions"><svg><use href="#info"/></svg></button></div>
+<div class="kv"><span>Outside this catchment</span><strong id="extra"></strong></div>
+<div class="kv"><span>From another coastal basin</span><strong id="cross"></strong></div>
+<div class="kv" id="directrow"><span>Direct seepage to sea</span><strong id="direct"></strong></div>
+<div class="kv"><span>G13 mean flow</span><strong id="prior"></strong></div>
+<div class="rule"></div>
+<div class="row"><h3>Channel profile</h3><span class="mono" id="chain"></span></div>
+<div id="plotbox"><canvas id="plot" tabindex="0" aria-label="Bed elevation profile. Left and right move the selected site along the route."></canvas><div id="tip"></div></div>
+<div class="row small"><button id="high">← Farthest donor</button><button id="mouth">Coastal outlet →</button></div>
+<div class="rule"></div>
+<div class="row"><h3>Local ground</h3><span class="mono" id="address"></span></div>
+<div id="ground"></div>
+<div class="kv"><span>Bed elevation</span><strong id="bed"></strong></div>
+<div class="kv"><span>Deposited cover</span><strong id="sed"></strong></div>
+<div class="kv"><span>Depth to water table</span><strong id="table"></strong></div>
+<div id="notice"></div>
+<details><summary>Find an observation</summary>
+<form id="goto"><input id="jump" autocomplete="off" placeholder="Node ID or observation code" aria-label="Node ID or observation code"><button>Go</button></form>
+<label class="box"><input type="checkbox" id="snap" checked>Prefer nearby mapped rivers</label>
+</details>
+</div>
+</aside>
+</main>
+<dialog id="guide"><div class="row"><small>ICEFALL / G14</small><button id="close" aria-label="Close">×</button></div>
+<h2>How to read the atlas</h2>
+<p>Each observation uses annual mean supply on a fixed island surface. Select a river or land point, zoom in with two fingers or the wheel, and use the profile to travel along the same route. Turn off river preference in Find an observation for a precise ground sample.</p>
+<h3>Where the water starts</h3>
+<p>The <em>pale green tint</em> locates surface donors. <em>Amber</em> marks sources outside the surface catchment whose underground paths feed this point. Color intensity reflects how much of that cell's slow release reaches the selected location. <em>Another coastal basin</em> is the subset assigned to a different first sea cell by surface drainage. Neighboring beach cells can be separate outlets. These percentages use total flow and overlap.</p>
+<p>Quick runoff follows the terrain. The slow part moves down hydraulic head, can split between neighbors and returns at a seep, lake or the sea. Direct seepage belongs to the coastal observation, never to the channel upstream of it. The old and new flow comparisons both stop at the first marine cell. The chart follows the highest-flow donor and the downstream path. Farthest donor instead follows maximum channel distance. Vertical scale varies. Pond and ice links represent routed connectivity.</p>
+<h3>What is measured</h3>
+<p>Two G13 development landscapes support a G14 groundwater and storm experiment. The land cover uses simulated fractions. Sediment is present thickness, regardless of source. Relief uses two light directions with real elevations and no vertical exaggeration. River lines show routing at ≥8 L/s, with symbolic widths. The model uses roughly 20 m between interior samples. It cannot establish visible wet contact, waterfall flight, seasonal permanence or real-world accuracy.</p>
+<p>At desktop sizes, arrow keys pan the map, + and − zoom, Enter samples the center and Home shows the island. An observation code records the location, view and active layers. Use it in this same island file. All data are local.</p>
+<div id="fingerprint"></div></dialog>
+<script id="metadata" type="application/json">__METADATA__</script>
+<!--PACK-->
+<script>/*GRAPH*/
+/*APP*/</script>
+</body>
+</html>
