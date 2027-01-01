@@ -41,12 +41,12 @@ def panel(ax,z,h,d,q0=None,q1=None):
     ax.text(-2.24,-y+.42,'1 m',color=INK,fontsize=8,ha='center',weight='bold',
             bbox=dict(facecolor=BACKGROUND,edgecolor='none',pad=.9,alpha=.81))
 
-def render(root,seed,idx,dx,dest):
+def render(root,seed,idx,dx,dest,wide=False):
     item=f'{idx:02d}-{dx}'
     pairs=[]
     for group in ('ref','curve'):
-        bed=root/group/seed/(item+'.npz')
-        r=root/'trials'/group/seed/str(dx)
+        bed=(root/"wide" if wide else root)/group/seed/(item+'.npz')
+        r=root/('broad' if wide else 'trials')/group/seed/str(dx)
         j=json.loads((r/(item+'.json')).read_text())
         if j['source_sha256']!=hashlib.sha256(bed.read_bytes()).hexdigest():
             raise ValueError('wrong input grid')
@@ -70,6 +70,7 @@ def render(root,seed,idx,dx,dest):
     title(.43,.29,'ICEFALL     /     CHANNEL EXPERIMENTS                                          '+seed+'     •     '+str(int(a['i']))+'     /     '+str(dx)+' CM',9,BLUE,'bold')
     title(.41,.56,'How the same discharge moves over two beds',20,INK,'bold')
     title(.44,1.03,f'Inflow from the left at {1000*float(a["q"]):.1f} L/s    ·    6 m reach    ·    Open sides    ·    Bed grade {100*float(a["slope"]):.1f}%    ·    24 s from dry',10,TYPE)
+    if wide: title(10.9,.29,'DOUBLE SPAN',9,BLUE,'bold')
     for col,(source,j,state) in enumerate(pairs):
         x=.44+col*6.12
         title(x,1.49,('A   /   Raster bed' if col==0 else 'B   /   Native triangular bed'),12,INK,'bold')
@@ -101,5 +102,6 @@ if __name__=='__main__':
     p.add_argument('index',type=int)
     p.add_argument('dest',type=Path)
     p.add_argument('--dx',type=int,choices=(5,10),default=5)
+    p.add_argument('--wide',action='store_true')
     o=p.parse_args()
-    render(o.root,o.seed,o.index,o.dx,o.dest)
+    render(o.root,o.seed,o.index,o.dx,o.dest,o.wide)

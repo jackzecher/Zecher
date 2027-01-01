@@ -1,0 +1,130 @@
+{
+ "curve-281115": {
+  "reference": "e76c869d2632bc046d622c6e6510b063204cdc5f5bc57590afce997fdad4c9c3",
+  "other": "e76c869d2632bc046d622c6e6510b063204cdc5f5bc57590afce997fdad4c9c3",
+  "panels": {
+   "10": {
+    "pixels": 87480,
+    "differing": {
+     "z": 0,
+     "lead_clast": 0,
+     "display_depth": 0
+    },
+    "max": {
+     "z": 0.0,
+     "lead_clast": 0.0,
+     "display_depth": 0.0
+    }
+   },
+   "5": {
+    "pixels": 349920,
+    "differing": {
+     "z": 0,
+     "lead_clast": 0,
+     "display_depth": 0
+    },
+    "max": {
+     "z": 0.0,
+     "lead_clast": 0.0,
+     "display_depth": 0.0
+    }
+   }
+  }
+ },
+ "curve-321492": {
+  "reference": "a83b4b2039e1166edffe3ae94364e1e8455785460e32b830e1192ccfbcecd668",
+  "other": "a83b4b2039e1166edffe3ae94364e1e8455785460e32b830e1192ccfbcecd668",
+  "panels": {
+   "10": {
+    "pixels": 48240,
+    "differing": {
+     "z": 0,
+     "lead_clast": 0,
+     "display_depth": 0
+    },
+    "max": {
+     "z": 0.0,
+     "lead_clast": 0.0,
+     "display_depth": 0.0
+    }
+   },
+   "5": {
+    "pixels": 192960,
+    "differing": {
+     "z": 0,
+     "lead_clast": 0,
+     "display_depth": 0
+    },
+    "max": {
+     "z": 0.0,
+     "lead_clast": 0.0,
+     "display_depth": 0.0
+    }
+   }
+  }
+ },
+ "ref-281115": {
+  "reference": "ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6fe678bb3ad03c",
+  "other": "ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6fe678bb3ad03c",
+  "panels": {
+   "10": {
+    "pixels": 87480,
+    "differing": {
+     "z": 0,
+     "lead_clast": 0,
+     "display_depth": 0
+    },
+    "max": {
+     "z": 0.0,
+     "lead_clast": 0.0,
+     "display_depth": 0.0
+    }
+   },
+   "5": {
+    "pixels": 349920,
+    "differing": {
+     "z": 0,
+     "lead_clast": 0,
+     "display_depth": 0
+    },
+    "max": {
+     "z": 0.0,
+     "lead_clast": 0.0,
+     "display_depth": 0.0
+    }
+   }
+  }
+ },
+ "ref-321492": {
+  "reference": "ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6fe678bb3ad03c",
+  "other": "ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6fe678bb3ad03c",
+  "panels": {
+   "10": {
+    "pixels": 48240,
+    "differing": {
+     "z": 0,
+     "lead_clast": 0,
+     "display_depth": 0
+    },
+    "max": {
+     "z": 0.0,
+     "lead_clast": 0.0,
+     "display_depth": 0.0
+    }
+   },
+   "5": {
+    "pixels": 192960,
+    "differing": {
+     "z": 0,
+     "lead_clast": 0,
+     "display_depth": 0
+    },
+    "max": {
+     "z": 0.0,
+     "lead_clast": 0.0,
+     "display_depth": 0.0
+    }
+   }
+  }
+ }
+}

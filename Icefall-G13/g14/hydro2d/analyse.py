@@ -17,7 +17,7 @@ def one(root,group,seed,k,dx,test):
     r=load(folder/(name+'.json'))
     if meta['seed']!=int(seed) or meta['dx_cm']!=dx or meta['seconds']!=24 or len(meta['sites'])!=12:
         raise ValueError('unmatched experiment '+str(folder))
-    p=root/group/seed/(name+'.npz')
+    p=(root/'wide' if test=='broad' else root)/group/seed/(name+'.npz')
     if hashlib.sha256(p.read_bytes()).hexdigest()!=r['source_sha256']:
         raise ValueError('different observation')
     with np.load(p) as f:
