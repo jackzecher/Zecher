@@ -39,3 +39,12 @@ Registered 18:24 UTC, before these runs and before any result of the runs above 
 
 23. Order matters more than timing: at 8 turns in the full-step run, laying debris down after every turn changes wave rock more than the sea level of each date does, on both seeds.
 24. With the sea of each date, 16 turns change wave rock by less than 3 km³ against 8 turns.
+
+## Does this also touch the links that turn uphill?
+
+GPT's note T1 finds that many river links lose their downhill slope near the shore within one step. `grade_steps.py` looks after every process of stage 1, with the links, receivers and water of the routing at the start of the step. At the end it draws the routes anew at the same sea level. My engine is v4, not GPT's C2+C7, so the counts will differ.
+
+Registered 18:29 UTC. A short trial to 8.5 million years ago with the three repairs was known: waves and laying down debris make most of these links, and most of them end under the sea.
+
+25. Without the links that end under the sea, the water-weighted uphill share at the end of a step is below 2% over stage 1, on both seeds, with the three repairs.
+26. Turns at the sea of each date lower the uphill share at the end of a step by at least a fifth.
