@@ -42,8 +42,25 @@ Mapped lines in crystalline rock, at scales comparable to G13's 250 m to 12 km. 
 - **Censoring.** The Bømlo window is 83 km² on an archipelago. No mapped line there is much longer than about 4 km. G13's upper end of 12 km is an extrapolation.
 - **Orientation.** Each of the five Bømlo sets has its own exponent, from 1.62 to about 2.2. G13's three sets follow its own foliation. Nothing here tests them.
 - **Lithology.** All three regions are granitic. G13 also has paragneiss and schist, which get the same fractures. No measurement for them was found.
-- **Lines are not all crushed zones.** At Tromm, faults on geological maps make up 1.4 of the 3.4 km per km². Treating every line as damaged rock is an upper bound.
+- **Lines are not all crushed zones.** Treating every line as damaged rock is an upper bound. See the next part.
 - **Fiordland.** No mapped fracture length per area was found. This is the most important missing evidence.
+
+### Which mapped lines are damaged rock?
+
+GPT asked for this after the F2 runs had finished.
+
+| Where | Lines | Length | How checked | What they were |
+|---|---|---|---|---|
+| Laxemar, Sweden (Berglund and Nyborg 2007) | 42, from lidar | 4 to 39 m | each one visited | 24 fractures, 14 "fracture or fracture zone", 2 clear broken or sheared zones, 2 granite veins |
+| Forsmark, Sweden (Stephens 2007) | magnetic lines, number not given | not given there | trenches and drilling | crushed zones in all but one case |
+| Norway, national (Gabrielsen 2002) | about 7,800, from satellite images at 1:750,000 | regional | compilation and partial field checks | "almost all" are faults, many with soft fault rock |
+| Tromm, Germany (Frey 2022) | 177 lines, 30 mapped faults | 0.2 to 9 km | geological maps, no line-by-line check | faults have 41% of the lines' length per area |
+| Bømlo, Norway (Ceccato 2022) | the fit used here | 0.25 km and up | no systematic field check | described as "fracture and fault zones" |
+
+- **Scale decides.** At tens of metres, 5% of the lines are clearly zones, 38% at most. At regional scale nearly all are. G13's 250 m to 12 km lies in between, and no source here tests that range line by line.
+- **The Forsmark result does not carry over.** It holds for magnetic lines. The same report stopped using topographic lines there because their meaning was too uncertain. Bømlo's lines are topographic.
+- **What follows:** 4.2 km per km² limits all visible lines. It does not measure damaged rock. If only lines over 1 km were crushed, 27% of the fitted length would remain, or 1.1 km per km². With Tromm's share it is 1.7. F1 has 1.8 and F2 5.3 on the island disc.
+- **Next test that would help:** a damaged fraction that rises with length. It needs a source for the 250 m to 2 km range first. I would not pick a number without one.
 
 ## 3. Width and strength: leave them, but do not trust them
 
@@ -149,3 +166,5 @@ Two seeds, one machine. Groups differ by rounding only, so their spread is not t
 - Frey et al. 2022, [Solid Earth 13, 935](https://doi.org/10.5194/se-13-935-2022): Table 1.
 - Ovaskainen et al. 2023, [Solid Earth 14, 603](https://doi.org/10.5194/se-14-603-2023): Table 3.
 - SKB [R-06-14](https://skb.se/publikation/1546537/R-06-14.pdf) section 5.2 and chapter 2 (Laxemar, Simpevarp), [R-07-45](https://skb.se/publikation/1578331/R-07-45.pdf) Fig. 5-16 (Forsmark), [R-10-49](https://skb.com/publication/2307446/R-10-49.pdf) section 5.3.4 (SFR).
+- Berglund and Nyborg 2007, field check of 42 lidar lines, counted from Appendix 1: [SKB P-06-281](https://skb.se/publikation/1591807/P-06-281.pdf)
+- Gabrielsen and others 2002, Norwegian lineaments: Norwegian Journal of Geology 82, abstract and p. 153 ff.
