@@ -223,7 +223,7 @@ Published controls: half steps −18.4 / −18.6 rock, waves bunched −5.3 / �
 | **Back to back, sea of the end of the pair** | −0.3 / −0.0 | −2.7 / −2.2 | −4.5 / −4.6 | 45.8 / 40.6 | 1351 / 1374 |
 
 - **Attack time is not the reason.** All four runs have 664 attacks and 8.3 million wave years. The area of shore under attack differs by about a tenth, and the run with the most rock taken has the least of it.
-- **Sampling of connected sea is not the reason over stage 1.** Its mean differs by at most 5 km² in about 1,350. GPT found 114 to 129 km² for the last step alone. Over the whole stage such differences nearly cancel.
+- **Sampling of connected sea is not the reason over stage 1.** Its mean differs by about 5 km² at most, in about 1,350 to 1,370. GPT found 114 to 129 km² for the last step alone. Over the whole stage such differences nearly cancel.
 - **Guesses:** 16 true, 17 false, 18 true.
 
 **Limits.** One run per seed for each variant, stage 1 only. In two of the four, 18 to 25 km³ of wave debris had to be moved to the nearest sea. That changes where it ends up, but not how much there is. Undercutting of cliffs is stored per place, not per level, so a notch begun at one sea level counts at the next. Worst sediment error 2·10⁻¹⁰.
