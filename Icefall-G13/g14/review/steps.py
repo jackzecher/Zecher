@@ -1,11 +1,12 @@
 """Does the length of the time step change the island? Form stage 1 (11 to 2.7 million years ago) from nothing with a chosen step and book every process.
-Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real]      STEP in years, 25000 is the standard. Engine files are not changed.
+Run:  python steps.py BUILD SEED OUT STEP [draw=N] [coast=N:still|N:moving|N:shared] [coastevery=N] [weatherevery=N] [weather=N] [soil=follow] [rate=F] [map=K] [lakes=real] [creep=N]      STEP in years, 25000 is the standard. Engine files are not changed.
 draw shifts every random seed. coast splits only the wave attack into N parts, each with a fresh wave exposure map, at the sea level of the step (still) or of its own time (moving).
 shared is still, and the river mouths also get the last map, as in coast_split.py. With still and moving they keep the map of the step.
 coast=1:fresh makes a fresh exposure map in every step but does not split the attack. weather splits soil production and creep into N parts that take turns.
 map=K makes the wave map of the split attack K times finer than the 240 m of stage 1.
 lakes=real gives lake mobility only to ground where water stood at routing, as in real_lakes.py. See DRY_SLOPES.md.
 rate=F multiplies the soil production rate of the model by F.
+creep=N divides only the downhill movement of soil within a step into N times as many parts. Soil is still made once, at the start. See SLOPE_BUDGET.md.
 soil=follow lets soil form while it is being carried off, at the rate at which the same place lost soil since the last step. With no loss, or very short steps, it is the formula of the model.
 coastevery and weatherevery do the reverse: wave attack or soil production acts only in every Nth step, for N steps at once, while everything else keeps the short step.
 Per process, in km3 over the whole domain: rock removed, ground lowered (sum over places that went down in the call) and ground raised. Ends with land area, mean and highest land, and the sea level used.
@@ -20,7 +21,7 @@ MOVERS = 'fluvial13 dump lateral chutes slips creep slides repose coast13 mouths
 
 class Split:
     """Stands between the model and its library and changes only how wave attack and soil production are divided in time."""
-    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None; s.fine = int(o.get('map', 1)); s.rate = float(o.get('rate', 1))
+    def __init__(s, lib, form, o): s.lib, s.form, s.isl = lib, form, None; n, s.sea = (o.get('coast', '1:still') + ':').split(':')[:2]; s.n = int(n); s.ce = int(o.get('coastevery', 1)); s.we = int(o.get('weatherevery', 1)); s.wn = int(o.get('weather', 1)); s.follow = o.get('soil') == 'follow'; s.had = None; s.fine = int(o.get('map', 1)); s.rate = float(o.get('rate', 1)); s.cn = int(o.get('creep', 1))
     def __getattr__(s, k): return getattr(s.lib, k)
     def exposure(s, sea):   # the same sums as in form.advance
         from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
@@ -46,6 +47,7 @@ class Split:
         if s.we > 1: q = np.ctypeslib.as_array(ct.cast(prod, ct.POINTER(ct.c_double)), (N,)).copy() * (s.we if (s.isl.step + 1) % s.we == 0 else 0); prod = s.form.v(q)
         if s.rate != 1: scaled = np.ctypeslib.as_array(ct.cast(prod, ct.POINTER(ct.c_double)), (N,)) * s.rate; prod = s.form.v(scaled)
         if s.follow: prod = s.form.v(s.following(N, skip, prod, a[2].value))
+        if s.cn > 1: a = (*a[:3], a[3] * s.cn, *a[4:])
         return s.lib.creep(N, p, nb, L, fw, A, skip, prod, *a)
     def following(s, N, skip, prod, dt, h0=.45, parts=32):
         get = lambda q, c: np.ctypeslib.as_array(ct.cast(q, ct.POINTER(c)), (N,)); P = get(prod, ct.c_double).copy(); on = (get(skip, ct.c_uint8) == 0) & (P > 0); s0 = s.isl.f['sed'].copy(); k = np.zeros(N)
