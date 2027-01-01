@@ -1,10 +1,10 @@
 # Review 06 and 07: is the faster engine the same engine?
 
-Seed 321492 at the standard profile, both builds from `461395b`. The engine, the run plan and the original tests are unchanged.
+Both development seeds at the standard profile, all builds from `461395b`. The engine, the run plan and the original tests are unchanged.
 
-**v3, with six changes: no. v4, with five: yes, on this island and this machine.** v4 is 1.26 times faster and every stored number matches stock. The sixth change, `solver`, grows a different island through compiler rounding and not through a logic error.
+**v3, with six changes: no. v4, with five: yes, on both islands on this machine.** v4 is about 1.3 times faster and every stored number matches stock. The sixth change, `solver`, grows a different island through compiler rounding and not through a logic error.
 
-## Full history
+## Full history of 321492
 
 One run after the other on the same machine, one thread each. All builds pass the original tests first (61 of 61 in `tests.py`, and the other four scripts), which shows that those tests do not check equivalence between builds.
 
@@ -25,9 +25,24 @@ v4 was built and run here as five named modes. The committed v4 default at `3c95
 - **The v3 ratio is approximate.** After the split it works on different terrain, and the same untouched operations ran 14.5% slower.
 - **The machine was quiet.** Other processes used 14, 10 and 11 CPU-seconds.
 
+## Full history of 281115
+
+Stock and v4 ran side by side, each on its own core, while other jobs used the rest of the machine. That treats both alike but inflates the wall times. CPU time is the fairer measure here.
+
+| | Stock | v4 |
+|---|---:|---:|
+| Formation, CPU s | 808.2 | 607.7 |
+| Formation, wall s, machine shared | 913.4 | 708.9 |
+| Peak memory, MiB | 1,742 | 1,723 |
+| Final nodes | 856,610 | 856,610 |
+| Fields identical to stock | | **374 of 374** |
+| Solver ledger | | identical bytes |
+
+That is 1.33 times less CPU time. This is the larger island. Stock went over 900 s of wall time under this load and v4 did not. Neither has been timed alone on this seed.
+
 ## The same seed is not the same island on another machine
 
-Stock G13 here differs from the released 321492 history. The first 18 active shoreline solves match in every ledger column. The first difference is at 9.625 million years, in the fifth significant digit of a residual. The final mesh has 702,684 nodes against 700,298, and the highest point is 1,425 m against 1,431 m. SPEC G02 asks for repeatability on the same platform, so this is not a failure. It does mean that a seed alone does not identify an island. Record the state hash, compiler, flags and processor.
+Stock G13 here differs from the released 321492 history. The first 18 active shoreline solves match in every ledger column. The first difference is at 9.625 million years, in the fifth significant digit of a residual. The final mesh has 702,684 nodes against 700,298, and the highest point is 1,425 m against 1,431 m. SPEC G02 asks for repeatability on the same platform, so this is not a failure. 281115 also differs from its released history: the highest point is 1,531 m against 1,475 m, and land covers 158.1 km² against 159.3. A seed alone does not identify an island. Record the state hash, compiler, flags and processor.
 
 ## Which change does it
 
@@ -68,7 +83,7 @@ Also start one paired check from nothing. The existing pairs start from saved st
 
 ## Limits
 
-One full seed and one machine. A second seed, 281115, is running. Stage 1 equality does not prove full equality, and v4's full equality here does not certify another compiler or processor. `tail.py` shows the effect in a minimal loop built with the same flags. I did not trace it through the solver's own machine code.
+Two seeds and one machine. Stage 1 equality does not prove full equality, and v4's full equality here does not certify another compiler or processor. `tail.py` shows the effect in a minimal loop built with the same flags. I did not trace it through the solver's own machine code.
 
 ## Reproduce
 

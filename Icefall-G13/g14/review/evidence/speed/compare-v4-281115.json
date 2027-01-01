@@ -1,0 +1,82 @@
+{
+ "seed": 281115,
+ "totals": {
+  "fields": 374,
+  "matched": 374
+ },
+ "ledger_identical": true,
+ "archives": {
+  "stage1-hist.npz": {
+   "fields": 5,
+   "matched": 5,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage1.npz": {
+   "fields": 57,
+   "matched": 57,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage2-hist.npz": {
+   "fields": 5,
+   "matched": 5,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage2.npz": {
+   "fields": 57,
+   "matched": 57,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage3-hist.npz": {
+   "fields": 5,
+   "matched": 5,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage3.npz": {
+   "fields": 57,
+   "matched": 57,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage4-hist.npz": {
+   "fields": 5,
+   "matched": 5,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage4.npz": {
+   "fields": 57,
+   "matched": 57,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage5-hist.npz": {
+   "fields": 5,
+   "matched": 5,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage5.npz": {
+   "fields": 57,
+   "matched": 57,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage6-hist.npz": {
+   "fields": 5,
+   "matched": 5,
+   "nonfinite": [],
+   "different": []
+  },
+  "stage6.npz": {
+   "fields": 59,
+   "matched": 59,
+   "nonfinite": [],
+   "different": []
+  }
+ }
+}
