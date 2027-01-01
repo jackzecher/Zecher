@@ -1,0 +1,1753 @@
+{
+ "seed": 281115,
+ "witness_sha256": "a51f90e2a3cb4932ea645a5cab3c7686558b0a34a978c76cc02075128871ae53",
+ "source_sha256": "3525c62ae38d9d92a169384d8a6184919b2620a4f408b3030a0895397c87adf6",
+ "observer": {
+  "terminal_bytes_equal": true,
+  "moved_m3": 233925072.19382456,
+  "balance_m3": 0.0,
+  "max_column_error_m": 1.4210854715202004e-14,
+  "capped": 91720,
+  "metrics": [
+   480582.0,
+   2059504.0,
+   9.0,
+   0.006967744786888778,
+   0.008,
+   0.0,
+   56194.48127641443,
+   44.0
+  ]
+ },
+ "base": {
+  "barer": {
+   "n": 1167,
+   "incoming": {
+    "draining": 1167,
+    "positive_to_5cm": 0,
+    "fresh_over_5cm": 0,
+    "grounded": 0,
+    "marine": 0
+   },
+   "wave_zone": 0,
+   "mobile": {
+    "n": 1160,
+    "incoming": {
+     "draining": 1160,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 1160,
+    "sent_m3": 525684.0939161587,
+    "net_loss_m3": 410725.7124355067
+   },
+   "active": {
+    "n": 1154,
+    "incoming": {
+     "draining": 1154,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 1154,
+    "sent_m3": 525684.0939161587,
+    "net_loss_m3": 410726.20549989503
+   },
+   "loss": {
+    "n": 1155,
+    "incoming": {
+     "draining": 1155,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 1155,
+    "sent_m3": 526494.0489184494,
+    "net_loss_m3": 411536.16050218575
+   },
+   "sent": {
+    "n": 1155,
+    "incoming": {
+     "draining": 1155,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 1155,
+    "sent_m3": 526494.0489184494,
+    "net_loss_m3": 411536.16050218575
+   },
+   "capped": {
+    "n": 1104,
+    "incoming": {
+     "draining": 1104,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 1104,
+    "sent_m3": 494843.574420927,
+    "net_loss_m3": 385492.0234375132
+   },
+   "thick_to_thin": {
+    "n": 1118,
+    "incoming": {
+     "draining": 1118,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 1118,
+    "sent_m3": 511952.7966004083,
+    "net_loss_m3": 399710.4098164996
+   },
+   "active_loss": 1154,
+   "active_capped": 1103,
+   "capped_stripped": 1087,
+   "dry_active_capped": 1103,
+   "outside_active_sent": 1
+  },
+  "vegetated": {
+   "n": 210,
+   "incoming": {
+    "draining": 210,
+    "positive_to_5cm": 0,
+    "fresh_over_5cm": 0,
+    "grounded": 0,
+    "marine": 0
+   },
+   "wave_zone": 0,
+   "mobile": {
+    "n": 6,
+    "incoming": {
+     "draining": 6,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 6,
+    "sent_m3": 0.0,
+    "net_loss_m3": -2885.879443791833
+   },
+   "active": {
+    "n": 0,
+    "incoming": {
+     "draining": 0,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 0,
+    "sent_m3": 0.0,
+    "net_loss_m3": 0.0
+   },
+   "loss": {
+    "n": 5,
+    "incoming": {
+     "draining": 5,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 5,
+    "sent_m3": 1012.3819527440724,
+    "net_loss_m3": 478.0127066360113
+   },
+   "sent": {
+    "n": 24,
+    "incoming": {
+     "draining": 24,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 24,
+    "sent_m3": 1939.8505573703305,
+    "net_loss_m3": -1810.1403162803974
+   },
+   "capped": {
+    "n": 0,
+    "incoming": {
+     "draining": 0,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 0,
+    "sent_m3": 0.0,
+    "net_loss_m3": 0.0
+   },
+   "thick_to_thin": {
+    "n": 0,
+    "incoming": {
+     "draining": 0,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 0,
+    "sent_m3": 0.0,
+    "net_loss_m3": 0.0
+   },
+   "active_loss": 0,
+   "active_capped": 0,
+   "capped_stripped": 0,
+   "dry_active_capped": 0,
+   "outside_active_sent": 24
+  },
+  "barer_ring": {
+   "n": 6371,
+   "incoming": {
+    "draining": 6369,
+    "positive_to_5cm": 1,
+    "fresh_over_5cm": 1,
+    "grounded": 0,
+    "marine": 0
+   },
+   "wave_zone": 0,
+   "mobile": {
+    "n": 892,
+    "incoming": {
+     "draining": 890,
+     "positive_to_5cm": 1,
+     "fresh_over_5cm": 1,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 891,
+    "sent_m3": 681301.7408970844,
+    "net_loss_m3": 315332.9808395054
+   },
+   "active": {
+    "n": 857,
+    "incoming": {
+     "draining": 855,
+     "positive_to_5cm": 1,
+     "fresh_over_5cm": 1,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 856,
+    "sent_m3": 681226.6289445607,
+    "net_loss_m3": 321426.3271836703
+   },
+   "loss": {
+    "n": 1019,
+    "incoming": {
+     "draining": 1018,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 1,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 1018,
+    "sent_m3": 636390.417296997,
+    "net_loss_m3": 383087.3026135307
+   },
+   "sent": {
+    "n": 1722,
+    "incoming": {
+     "draining": 1721,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 1,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 1721,
+    "sent_m3": 800662.2948882319,
+    "net_loss_m3": 198201.93109852812
+   },
+   "capped": {
+    "n": 0,
+    "incoming": {
+     "draining": 0,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 0,
+    "sent_m3": 0.0,
+    "net_loss_m3": 0.0
+   },
+   "thick_to_thin": {
+    "n": 0,
+    "incoming": {
+     "draining": 0,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 0,
+    "sent_m3": 0.0,
+    "net_loss_m3": 0.0
+   },
+   "active_loss": 751,
+   "active_capped": 0,
+   "capped_stripped": 0,
+   "dry_active_capped": 0,
+   "outside_active_sent": 866
+  },
+  "vegetated_ring": {
+   "n": 1141,
+   "incoming": {
+    "draining": 1141,
+    "positive_to_5cm": 0,
+    "fresh_over_5cm": 0,
+    "grounded": 0,
+    "marine": 0
+   },
+   "wave_zone": 0,
+   "mobile": {
+    "n": 879,
+    "incoming": {
+     "draining": 879,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 879,
+    "sent_m3": 234071.4925103719,
+    "net_loss_m3": 137107.42527608003
+   },
+   "active": {
+    "n": 659,
+    "incoming": {
+     "draining": 659,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 659,
+    "sent_m3": 232975.26966078553,
+    "net_loss_m3": 137478.62344142343
+   },
+   "loss": {
+    "n": 701,
+    "incoming": {
+     "draining": 701,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 701,
+    "sent_m3": 245206.49197382876,
+    "net_loss_m3": 144214.94817324547
+   },
+   "sent": {
+    "n": 710,
+    "incoming": {
+     "draining": 710,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 710,
+    "sent_m3": 246699.1130049192,
+    "net_loss_m3": 144036.92924289394
+   },
+   "capped": {
+    "n": 711,
+    "incoming": {
+     "draining": 711,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 711,
+    "sent_m3": 245415.61573703767,
+    "net_loss_m3": 143829.74397003013
+   },
+   "thick_to_thin": {
+    "n": 621,
+    "incoming": {
+     "draining": 621,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 621,
+    "sent_m3": 239509.22785094308,
+    "net_loss_m3": 141214.3671063514
+   },
+   "active_loss": 659,
+   "active_capped": 658,
+   "capped_stripped": 619,
+   "dry_active_capped": 658,
+   "outside_active_sent": 51
+  },
+  "barer_end": {
+   "n": 117276,
+   "incoming": {
+    "draining": 117276,
+    "positive_to_5cm": 0,
+    "fresh_over_5cm": 0,
+    "grounded": 0,
+    "marine": 0
+   },
+   "wave_zone": 0,
+   "mobile": {
+    "n": 104601,
+    "incoming": {
+     "draining": 104601,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 104601,
+    "sent_m3": 40781536.59314449,
+    "net_loss_m3": 26618408.53637829
+   },
+   "active": {
+    "n": 97228,
+    "incoming": {
+     "draining": 97228,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 97228,
+    "sent_m3": 40767040.15796319,
+    "net_loss_m3": 26626525.08163982
+   },
+   "loss": {
+    "n": 101725,
+    "incoming": {
+     "draining": 101725,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 101725,
+    "sent_m3": 42018045.389783055,
+    "net_loss_m3": 27376222.572314218
+   },
+   "sent": {
+    "n": 101892,
+    "incoming": {
+     "draining": 101892,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 101892,
+    "sent_m3": 42040972.08026506,
+    "net_loss_m3": 27367868.38043583
+   },
+   "capped": {
+    "n": 100895,
+    "incoming": {
+     "draining": 100895,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 100895,
+    "sent_m3": 41175158.10981516,
+    "net_loss_m3": 26781939.701885488
+   },
+   "thick_to_thin": {
+    "n": 96949,
+    "incoming": {
+     "draining": 96949,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 96949,
+    "sent_m3": 41244712.02207304,
+    "net_loss_m3": 26898319.163254537
+   },
+   "active_loss": 97208,
+   "active_capped": 96090,
+   "capped_stripped": 96290,
+   "dry_active_capped": 96090,
+   "outside_active_sent": 4665
+  },
+  "vegetated_end": {
+   "n": 117276,
+   "incoming": {
+    "draining": 117271,
+    "positive_to_5cm": 2,
+    "fresh_over_5cm": 3,
+    "grounded": 0,
+    "marine": 0
+   },
+   "wave_zone": 0,
+   "mobile": {
+    "n": 6652,
+    "incoming": {
+     "draining": 6647,
+     "positive_to_5cm": 2,
+     "fresh_over_5cm": 3,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 6649,
+    "sent_m3": 3224394.5495215217,
+    "net_loss_m3": 681343.1802949383
+   },
+   "active": {
+    "n": 3332,
+    "incoming": {
+     "draining": 3327,
+     "positive_to_5cm": 2,
+     "fresh_over_5cm": 3,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 3329,
+    "sent_m3": 3216291.0542798378,
+    "net_loss_m3": 1209638.8290054528
+   },
+   "loss": {
+    "n": 6273,
+    "incoming": {
+     "draining": 6270,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 3,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 6270,
+    "sent_m3": 3392982.7968034004,
+    "net_loss_m3": 1807605.042671912
+   },
+   "sent": {
+    "n": 16255,
+    "incoming": {
+     "draining": 16252,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 3,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 16252,
+    "sent_m3": 4994632.135100669,
+    "net_loss_m3": -445089.46686925937
+   },
+   "capped": {
+    "n": 0,
+    "incoming": {
+     "draining": 0,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 0,
+    "sent_m3": 0.0,
+    "net_loss_m3": 0.0
+   },
+   "thick_to_thin": {
+    "n": 0,
+    "incoming": {
+     "draining": 0,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 0,
+    "sent_m3": 0.0,
+    "net_loss_m3": 0.0
+   },
+   "active_loss": 2627,
+   "active_capped": 0,
+   "capped_stripped": 0,
+   "dry_active_capped": 0,
+   "outside_active_sent": 12933
+  },
+  "hills": {
+   "n": 128667,
+   "incoming": {
+    "draining": 128664,
+    "positive_to_5cm": 1,
+    "fresh_over_5cm": 2,
+    "grounded": 0,
+    "marine": 0
+   },
+   "wave_zone": 0,
+   "mobile": {
+    "n": 44475,
+    "incoming": {
+     "draining": 44473,
+     "positive_to_5cm": 1,
+     "fresh_over_5cm": 1,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 44474,
+    "sent_m3": 17415977.258498497,
+    "net_loss_m3": 9445959.428064816
+   },
+   "active": {
+    "n": 33410,
+    "incoming": {
+     "draining": 33408,
+     "positive_to_5cm": 1,
+     "fresh_over_5cm": 1,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 33409,
+    "sent_m3": 17407413.779896744,
+    "net_loss_m3": 9625741.320780028
+   },
+   "loss": {
+    "n": 35584,
+    "incoming": {
+     "draining": 35582,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 2,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 35582,
+    "sent_m3": 17068884.56332895,
+    "net_loss_m3": 10456017.67816288
+   },
+   "sent": {
+    "n": 40714,
+    "incoming": {
+     "draining": 40712,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 2,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 40712,
+    "sent_m3": 18741439.824608095,
+    "net_loss_m3": 8903953.766000586
+   },
+   "capped": {
+    "n": 27566,
+    "incoming": {
+     "draining": 27566,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 27566,
+    "sent_m3": 10818696.574572727,
+    "net_loss_m3": 6739039.093565025
+   },
+   "thick_to_thin": {
+    "n": 25903,
+    "incoming": {
+     "draining": 25903,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 25903,
+    "sent_m3": 10783994.486007832,
+    "net_loss_m3": 6743293.486223169
+   },
+   "active_loss": 32287,
+   "active_capped": 25776,
+   "capped_stripped": 25742,
+   "dry_active_capped": 25776,
+   "outside_active_sent": 7309
+  },
+  "under200": {
+   "n": 274643,
+   "incoming": {
+    "draining": 273753,
+    "positive_to_5cm": 235,
+    "fresh_over_5cm": 222,
+    "grounded": 0,
+    "marine": 433
+   },
+   "wave_zone": 1900,
+   "mobile": {
+    "n": 31791,
+    "incoming": {
+     "draining": 31166,
+     "positive_to_5cm": 54,
+     "fresh_over_5cm": 190,
+     "grounded": 0,
+     "marine": 381
+    },
+    "wave_zone": 1604,
+    "dry_nonwave": 30142,
+    "sent_m3": 13438784.870391965,
+    "net_loss_m3": 7176451.892163273
+   },
+   "active": {
+    "n": 30852,
+    "incoming": {
+     "draining": 30410,
+     "positive_to_5cm": 42,
+     "fresh_over_5cm": 189,
+     "grounded": 0,
+     "marine": 211
+    },
+    "wave_zone": 1439,
+    "dry_nonwave": 29374,
+    "sent_m3": 13374934.512452086,
+    "net_loss_m3": 7362735.508120428
+   },
+   "loss": {
+    "n": 29449,
+    "incoming": {
+     "draining": 29399,
+     "positive_to_5cm": 14,
+     "fresh_over_5cm": 36,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 653,
+    "dry_nonwave": 28772,
+    "sent_m3": 12311548.152879275,
+    "net_loss_m3": 8273863.153789023
+   },
+   "sent": {
+    "n": 36570,
+    "incoming": {
+     "draining": 36103,
+     "positive_to_5cm": 40,
+     "fresh_over_5cm": 177,
+     "grounded": 0,
+     "marine": 250
+    },
+    "wave_zone": 1438,
+    "dry_nonwave": 35066,
+    "sent_m3": 13984818.101096336,
+    "net_loss_m3": 6609504.370718134
+   },
+   "capped": {
+    "n": 8926,
+    "incoming": {
+     "draining": 8925,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 1,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 126,
+    "dry_nonwave": 8800,
+    "sent_m3": 3077428.938658447,
+    "net_loss_m3": 2151260.142546743
+   },
+   "thick_to_thin": {
+    "n": 8219,
+    "incoming": {
+     "draining": 8218,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 1,
+     "grounded": 0,
+     "marine": 0
+    },
+    "wave_zone": 59,
+    "dry_nonwave": 8160,
+    "sent_m3": 3088941.87127358,
+    "net_loss_m3": 2176287.277639044
+   },
+   "active_loss": 27163,
+   "active_capped": 8571,
+   "capped_stripped": 8051,
+   "dry_active_capped": 8469,
+   "outside_active_sent": 5855
+  },
+  "upper": {
+   "n": 62327,
+   "incoming": {
+    "draining": 62231,
+    "positive_to_5cm": 0,
+    "fresh_over_5cm": 0,
+    "grounded": 96,
+    "marine": 0
+   },
+   "wave_zone": 0,
+   "mobile": {
+    "n": 22676,
+    "incoming": {
+     "draining": 22580,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 96,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 22580,
+    "sent_m3": 4538379.148131166,
+    "net_loss_m3": 2714626.8999549686
+   },
+   "active": {
+    "n": 14908,
+    "incoming": {
+     "draining": 14880,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 28,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 14880,
+    "sent_m3": 4534337.819895156,
+    "net_loss_m3": 2840527.7261062493
+   },
+   "loss": {
+    "n": 16219,
+    "incoming": {
+     "draining": 16192,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 27,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 16192,
+    "sent_m3": 4769913.395214183,
+    "net_loss_m3": 3006351.931068273
+   },
+   "sent": {
+    "n": 17551,
+    "incoming": {
+     "draining": 17523,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 28,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 17523,
+    "sent_m3": 4936030.019151483,
+    "net_loss_m3": 2781523.8073935458
+   },
+   "capped": {
+    "n": 15499,
+    "incoming": {
+     "draining": 15470,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 29,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 15470,
+    "sent_m3": 4359397.636981532,
+    "net_loss_m3": 2777624.4858989823
+   },
+   "thick_to_thin": {
+    "n": 13458,
+    "incoming": {
+     "draining": 13447,
+     "positive_to_5cm": 0,
+     "fresh_over_5cm": 0,
+     "grounded": 11,
+     "marine": 0
+    },
+    "wave_zone": 0,
+    "dry_nonwave": 13447,
+    "sent_m3": 4268455.994353869,
+    "net_loss_m3": 2726264.258892929
+   },
+   "active_loss": 14848,
+   "active_capped": 14555,
+   "capped_stripped": 13419,
+   "dry_active_capped": 14529,
+   "outside_active_sent": 2643
+  },
+  "all": {
+   "n": 857360,
+   "incoming": {
+    "draining": 466506,
+    "positive_to_5cm": 261,
+    "fresh_over_5cm": 1064,
+    "grounded": 247,
+    "marine": 389282
+   },
+   "wave_zone": 391863,
+   "mobile": {
+    "n": 490221,
+    "incoming": {
+     "draining": 99993,
+     "positive_to_5cm": 62,
+     "fresh_over_5cm": 829,
+     "grounded": 247,
+     "marine": 389090
+    },
+    "wave_zone": 391533,
+    "dry_nonwave": 97766,
+    "sent_m3": 231631226.11356086,
+    "net_loss_m3": 19180352.782482684
+   },
+   "active": {
+    "n": 339272,
+    "incoming": {
+     "draining": 80470,
+     "positive_to_5cm": 49,
+     "fresh_over_5cm": 754,
+     "grounded": 87,
+     "marine": 257912
+    },
+    "wave_zone": 260364,
+    "dry_nonwave": 78230,
+    "sent_m3": 230991626.28297085,
+    "net_loss_m3": 19840967.138522327
+   },
+   "loss": {
+    "n": 175546,
+    "incoming": {
+     "draining": 82916,
+     "positive_to_5cm": 17,
+     "fresh_over_5cm": 342,
+     "grounded": 79,
+     "marine": 92192
+    },
+    "wave_zone": 94051,
+    "dry_nonwave": 81090,
+    "sent_m3": 111411153.1467239,
+    "net_loss_m3": 27656787.138109773
+   },
+   "sent": {
+    "n": 363776,
+    "incoming": {
+     "draining": 96128,
+     "positive_to_5cm": 46,
+     "fresh_over_5cm": 704,
+     "grounded": 91,
+     "marine": 266807
+    },
+    "wave_zone": 269205,
+    "dry_nonwave": 93874,
+    "sent_m3": 233925072.1938246,
+    "net_loss_m3": 18239436.04103767
+   },
+   "capped": {
+    "n": 91720,
+    "incoming": {
+     "draining": 52417,
+     "positive_to_5cm": 1,
+     "fresh_over_5cm": 18,
+     "grounded": 83,
+     "marine": 39201
+    },
+    "wave_zone": 39689,
+    "dry_nonwave": 51938,
+    "sent_m3": 30430305.414542753,
+    "net_loss_m3": 13448305.22084592
+   },
+   "thick_to_thin": {
+    "n": 53323,
+    "incoming": {
+     "draining": 48010,
+     "positive_to_5cm": 1,
+     "fresh_over_5cm": 12,
+     "grounded": 34,
+     "marine": 5266
+    },
+    "wave_zone": 5675,
+    "dry_nonwave": 47605,
+    "sent_m3": 25960387.907855883,
+    "net_loss_m3": 13083509.026153892
+   },
+   "active_loss": 166784,
+   "active_capped": 86660,
+   "capped_stripped": 52830,
+   "dry_active_capped": 48874,
+   "outside_active_sent": 24899
+  }
+ },
+ "incoming": {
+  "groups": {
+   "barer": {
+    "mean_m": 1.2104162321650829,
+    "thin": 12,
+    "thick": 1138,
+    "zero": 11
+   },
+   "vegetated": {
+    "mean_m": 0.5771940254875828,
+    "thin": 9,
+    "thick": 192,
+    "zero": 9
+   },
+   "barer_ring": {
+    "mean_m": 0.9072420286120986,
+    "thin": 42,
+    "thick": 6052,
+    "zero": 41
+   },
+   "vegetated_ring": {
+    "mean_m": 0.3523121998390433,
+    "thin": 432,
+    "thick": 632,
+    "zero": 421
+   },
+   "barer_end": {
+    "mean_m": 0.6876619669979358,
+    "thin": 15172,
+    "thick": 98065,
+    "zero": 14577
+   },
+   "vegetated_end": {
+    "mean_m": 0.6006329490130667,
+    "thin": 4619,
+    "thick": 105874,
+    "zero": 4521
+   },
+   "hills": {
+    "mean_m": 0.8396476113390224,
+    "thin": 26126,
+    "thick": 94630,
+    "zero": 25009
+   }
+  },
+  "bands": {
+   "under200": {
+    "nodes": 274643,
+    "directed_degree_mean": 5.9994356309827666,
+    "edges": 813352,
+    "sharp": 5110,
+    "jump": 8559,
+    "full": 263691,
+    "higher": 33,
+    "lower": 13,
+    "thin_nodes": 3699,
+    "thick_nodes": 261154,
+    "median_m": 1.2126294028864006,
+    "area_km2": 93.58944989967146,
+    "cover_m3": 225139957.48357788,
+    "thin_km2": 1.2813434181897339,
+    "thick_km2": 88.8594330410584,
+    "empty_km2": 0.8766813986106677
+   },
+   "hills": {
+    "nodes": 128667,
+    "directed_degree_mean": 5.999930051994684,
+    "edges": 378007,
+    "sharp": 22144,
+    "jump": 28541,
+    "full": 120513,
+    "higher": 89,
+    "lower": 179,
+    "thin_nodes": 26126,
+    "thick_nodes": 94630,
+    "median_m": 0.3541410203205631,
+    "area_km2": 43.85494767232576,
+    "cover_m3": 36661230.96016379,
+    "thin_km2": 8.967074956069476,
+    "thick_km2": 32.06881990059007,
+    "empty_km2": 8.584552224282035
+   },
+   "mountains": {
+    "nodes": 53347,
+    "directed_degree_mean": 6.0001499615723475,
+    "edges": 155793,
+    "sharp": 12129,
+    "jump": 16487,
+    "full": 49096,
+    "higher": 46,
+    "lower": 197,
+    "thin_nodes": 17661,
+    "thick_nodes": 31082,
+    "median_m": 0.21155970166461122,
+    "area_km2": 18.181008002307962,
+    "cover_m3": 6477815.810881365,
+    "thin_km2": 6.071813023104507,
+    "thick_km2": 10.492624091212875,
+    "empty_km2": 5.81607367594944
+   },
+   "high": {
+    "nodes": 8980,
+    "directed_degree_mean": 5.998552338530067,
+    "edges": 26011,
+    "sharp": 1691,
+    "jump": 2751,
+    "full": 8074,
+    "higher": 7,
+    "lower": 60,
+    "thin_nodes": 3574,
+    "thick_nodes": 4051,
+    "median_m": 0.11954505290969855,
+    "area_km2": 3.0581067585593917,
+    "cover_m3": 614744.40556516,
+    "thin_km2": 1.2300290823218278,
+    "thick_km2": 1.3564857701836013,
+    "empty_km2": 1.168565578727273
+   }
+  },
+  "retained_signed_pairs": 13175,
+  "reversed_signed_pairs": 2238
+ },
+ "reference": {
+  "groups": {
+   "barer": {
+    "mean_m": 0.0026428414320916454,
+    "thin": 1147,
+    "thick": 0,
+    "zero": 10
+   },
+   "vegetated": {
+    "mean_m": 1.0331039935271658,
+    "thin": 0,
+    "thick": 209,
+    "zero": 0
+   },
+   "barer_ring": {
+    "mean_m": 1.3159205251227777,
+    "thin": 0,
+    "thick": 6167,
+    "zero": 0
+   },
+   "vegetated_ring": {
+    "mean_m": 0.009860335162028597,
+    "thin": 1104,
+    "thick": 12,
+    "zero": 367
+   },
+   "barer_end": {
+    "mean_m": 0.009100412571247074,
+    "thin": 115466,
+    "thick": 388,
+    "zero": 13405
+   },
+   "vegetated_end": {
+    "mean_m": 1.1025909902669073,
+    "thin": 0,
+    "thick": 113236,
+    "zero": 0
+   },
+   "hills": {
+    "mean_m": 0.8342380774994871,
+    "thin": 50894,
+    "thick": 70525,
+    "zero": 21834
+   }
+  },
+  "bands": {
+   "under200": {
+    "nodes": 274643,
+    "directed_degree_mean": 5.9994356309827666,
+    "edges": 813352,
+    "sharp": 38255,
+    "jump": 44039,
+    "full": 263691,
+    "higher": 1458,
+    "lower": 46,
+    "thin_nodes": 12255,
+    "thick_nodes": 253264,
+    "median_m": 1.2231711195889603,
+    "area_km2": 93.58944989967146,
+    "cover_m3": 225305151.6787033,
+    "thin_km2": 4.112591972895443,
+    "thick_km2": 86.28924141615617,
+    "empty_km2": 0.7676563504192606
+   },
+   "hills": {
+    "nodes": 128667,
+    "directed_degree_mean": 5.999930051994684,
+    "edges": 378007,
+    "sharp": 114651,
+    "jump": 125216,
+    "full": 120513,
+    "higher": 1244,
+    "lower": 377,
+    "thin_nodes": 50894,
+    "thick_nodes": 70525,
+    "median_m": 0.21808392078443398,
+    "area_km2": 43.85494767232576,
+    "cover_m3": 36449343.278104655,
+    "thin_km2": 17.297904093090704,
+    "thick_km2": 23.98799410410398,
+    "empty_km2": 7.44266958486831
+   },
+   "mountains": {
+    "nodes": 53347,
+    "directed_degree_mean": 6.0001499615723475,
+    "edges": 155793,
+    "sharp": 53085,
+    "jump": 59737,
+    "full": 49096,
+    "higher": 296,
+    "lower": 278,
+    "thin_nodes": 29058,
+    "thick_nodes": 20740,
+    "median_m": 0.0019174417752632067,
+    "area_km2": 18.181008002307962,
+    "cover_m3": 6376090.7409565635,
+    "thin_km2": 9.915653986201745,
+    "thick_km2": 7.0227129877868615,
+    "empty_km2": 4.944184735181561
+   },
+   "high": {
+    "nodes": 8980,
+    "directed_degree_mean": 5.998552338530067,
+    "edges": 26011,
+    "sharp": 6995,
+    "jump": 8678,
+    "full": 8074,
+    "higher": 54,
+    "lower": 81,
+    "thin_nodes": 5202,
+    "thick_nodes": 2918,
+    "median_m": 0.0008125508499285117,
+    "area_km2": 3.0581067585593917,
+    "cover_m3": 592695.767083293,
+    "thin_km2": 1.7764595514621604,
+    "thick_km2": 0.9823150453600682,
+    "empty_km2": 1.018370181632804
+   }
+  },
+  "retained_signed_pairs": 116623,
+  "reversed_signed_pairs": 0,
+  "budget": {
+   "net_surface_m3": 5.820766091346741e-11,
+   "net_stock_m3": 2.837623469531536e-10,
+   "net_cut_m3": 27656787.13813902,
+   "net_fill_m3": 27656787.138139024,
+   "relative": 1.026013417740205e-17,
+   "rock_interface_error_m": 1.1368683772161603e-13,
+   "min_stock_m": 0.0,
+   "min_change_m": -78.24598504620808,
+   "max_change_m": 12.415557107584883,
+   "potential_change_m4": -309039682.3424491
+  },
+  "metrics": [
+   480582.0,
+   2059504.0,
+   9.0,
+   0.006967744786888778,
+   0.008,
+   0.0,
+   56194.48127641443,
+   44.0
+  ],
+  "max_change_from_G13_m": 0.0,
+  "changed_terrestrial_m2": 0.0,
+  "dry_net_loss_m3": 1946561.582094194,
+  "covered_motion_m3": 27167.43495858371,
+  "bed_sha256": "0a0658e46e1ca0fa5e88d91e9d72e2bbe46103a6bcead595e28163317b45949d",
+  "stock_sha256": "f4869999eb77ba6310a5c34ee94d69e8b3da995103eb2aefcc645c23570e070c"
+ },
+ "dry": {
+  "groups": {
+   "barer": {
+    "mean_m": 1.2104162321650829,
+    "thin": 12,
+    "thick": 1138,
+    "zero": 11
+   },
+   "vegetated": {
+    "mean_m": 0.5771940254875828,
+    "thin": 9,
+    "thick": 192,
+    "zero": 9
+   },
+   "barer_ring": {
+    "mean_m": 0.9072420286120986,
+    "thin": 42,
+    "thick": 6052,
+    "zero": 41
+   },
+   "vegetated_ring": {
+    "mean_m": 0.3523121998390433,
+    "thin": 432,
+    "thick": 632,
+    "zero": 421
+   },
+   "barer_end": {
+    "mean_m": 0.6876619669979358,
+    "thin": 15172,
+    "thick": 98065,
+    "zero": 14577
+   },
+   "vegetated_end": {
+    "mean_m": 0.6006329490130667,
+    "thin": 4619,
+    "thick": 105874,
+    "zero": 4521
+   },
+   "hills": {
+    "mean_m": 0.8396476113390224,
+    "thin": 26126,
+    "thick": 94630,
+    "zero": 25009
+   }
+  },
+  "bands": {
+   "under200": {
+    "nodes": 274643,
+    "directed_degree_mean": 5.9994356309827666,
+    "edges": 813352,
+    "sharp": 5343,
+    "jump": 8824,
+    "full": 263691,
+    "higher": 34,
+    "lower": 11,
+    "thin_nodes": 3824,
+    "thick_nodes": 261082,
+    "median_m": 1.2123901846321983,
+    "area_km2": 93.58944989967146,
+    "cover_m3": 225085910.40364656,
+    "thin_km2": 1.322128999696039,
+    "thick_km2": 88.8359880410198,
+    "empty_km2": 0.8766813986106677
+   },
+   "hills": {
+    "nodes": 128667,
+    "directed_degree_mean": 5.999930051994684,
+    "edges": 378007,
+    "sharp": 22144,
+    "jump": 28541,
+    "full": 120513,
+    "higher": 89,
+    "lower": 179,
+    "thin_nodes": 26126,
+    "thick_nodes": 94630,
+    "median_m": 0.3541410203205631,
+    "area_km2": 43.85494767232576,
+    "cover_m3": 36661230.96016379,
+    "thin_km2": 8.967074956069476,
+    "thick_km2": 32.06881990059007,
+    "empty_km2": 8.584552224282035
+   },
+   "mountains": {
+    "nodes": 53347,
+    "directed_degree_mean": 6.0001499615723475,
+    "edges": 155793,
+    "sharp": 12141,
+    "jump": 16490,
+    "full": 49096,
+    "higher": 46,
+    "lower": 198,
+    "thin_nodes": 17666,
+    "thick_nodes": 31080,
+    "median_m": 0.2115591215969419,
+    "area_km2": 18.181008002307962,
+    "cover_m3": 6481027.301900512,
+    "thin_km2": 6.073481513129333,
+    "thick_km2": 10.492133781744343,
+    "empty_km2": 5.810906312477002
+   },
+   "high": {
+    "nodes": 8980,
+    "directed_degree_mean": 5.998552338530067,
+    "edges": 26011,
+    "sharp": 1675,
+    "jump": 2735,
+    "full": 8074,
+    "higher": 7,
+    "lower": 61,
+    "thin_nodes": 3578,
+    "thick_nodes": 4047,
+    "median_m": 0.11921619088612467,
+    "area_km2": 3.0581067585593917,
+    "cover_m3": 616591.438066523,
+    "thin_km2": 1.2314714487156022,
+    "thick_km2": 1.3550434037898267,
+    "empty_km2": 1.1679128799330527
+   }
+  },
+  "retained_signed_pairs": 13175,
+  "reversed_signed_pairs": 2238,
+  "budget": {
+   "net_surface_m3": 1.0186340659856796e-10,
+   "net_stock_m3": -2.4010660126805305e-10,
+   "net_cut_m3": 5480439.675175173,
+   "net_fill_m3": 5480439.675175173,
+   "relative": 4.3811558104665835e-17,
+   "rock_interface_error_m": 1.0327849686575519e-13,
+   "min_stock_m": 0.0,
+   "min_change_m": -10.740254136632549,
+   "max_change_m": 8.562216896598313,
+   "potential_change_m4": -78138065.95545012
+  },
+  "metrics": [
+   277690.0,
+   1594450.0,
+   9.0,
+   0.005316506410039281,
+   0.008,
+   0.0,
+   4113.999723896226,
+   43.0
+  ],
+  "max_change_from_G13_m": 78.24598504620808,
+  "changed_terrestrial_m2": 59202393.793133415,
+  "dry_net_loss_m3": -624.2354698227194,
+  "covered_motion_m3": 23968.493845433884,
+  "bed_sha256": "81b48725e08525a994d2e3ebabc4b59a0022c2703b46eb8bd1390d317ddf0afb",
+  "stock_sha256": "8f870b53afe97f3b0429b8bacd2f252bb97d4de795b2bc66b07f2c6c30591be3"
+ },
+ "ice": {
+  "groups": {
+   "barer": {
+    "mean_m": 0.002642841418207582,
+    "thin": 1147,
+    "thick": 0,
+    "zero": 10
+   },
+   "vegetated": {
+    "mean_m": 1.0331039935652027,
+    "thin": 0,
+    "thick": 209,
+    "zero": 0
+   },
+   "barer_ring": {
+    "mean_m": 1.315920525132809,
+    "thin": 0,
+    "thick": 6167,
+    "zero": 0
+   },
+   "vegetated_ring": {
+    "mean_m": 0.009860335163782794,
+    "thin": 1104,
+    "thick": 12,
+    "zero": 367
+   },
+   "barer_end": {
+    "mean_m": 0.009100412569781103,
+    "thin": 115466,
+    "thick": 388,
+    "zero": 13405
+   },
+   "vegetated_end": {
+    "mean_m": 1.1025909902749294,
+    "thin": 0,
+    "thick": 113236,
+    "zero": 0
+   },
+   "hills": {
+    "mean_m": 0.8342380775008766,
+    "thin": 50894,
+    "thick": 70525,
+    "zero": 21834
+   }
+  },
+  "bands": {
+   "under200": {
+    "nodes": 274643,
+    "directed_degree_mean": 5.9994356309827666,
+    "edges": 813352,
+    "sharp": 38255,
+    "jump": 44039,
+    "full": 263691,
+    "higher": 1458,
+    "lower": 46,
+    "thin_nodes": 12255,
+    "thick_nodes": 253264,
+    "median_m": 1.2231711195889603,
+    "area_km2": 93.58944989967146,
+    "cover_m3": 225305151.62488052,
+    "thin_km2": 4.112591972895443,
+    "thick_km2": 86.28924141615617,
+    "empty_km2": 0.7676563504192606
+   },
+   "hills": {
+    "nodes": 128667,
+    "directed_degree_mean": 5.999930051994684,
+    "edges": 378007,
+    "sharp": 114651,
+    "jump": 125216,
+    "full": 120513,
+    "higher": 1244,
+    "lower": 377,
+    "thin_nodes": 50894,
+    "thick_nodes": 70525,
+    "median_m": 0.21808392078443398,
+    "area_km2": 43.85494767232576,
+    "cover_m3": 36449343.27811155,
+    "thin_km2": 17.297904093090704,
+    "thick_km2": 23.98799410410398,
+    "empty_km2": 7.44266958486831
+   },
+   "mountains": {
+    "nodes": 53347,
+    "directed_degree_mean": 6.0001499615723475,
+    "edges": 155793,
+    "sharp": 53069,
+    "jump": 59731,
+    "full": 49096,
+    "higher": 296,
+    "lower": 276,
+    "thin_nodes": 29053,
+    "thick_nodes": 20741,
+    "median_m": 0.001921118249982312,
+    "area_km2": 18.181008002307962,
+    "cover_m3": 6371161.143145639,
+    "thin_km2": 9.914332169340991,
+    "thick_km2": 7.0225212959315595,
+    "empty_km2": 4.949078875235915
+   },
+   "high": {
+    "nodes": 8980,
+    "directed_degree_mean": 5.998552338530067,
+    "edges": 26011,
+    "sharp": 7003,
+    "jump": 8690,
+    "full": 8074,
+    "higher": 54,
+    "lower": 80,
+    "thin_nodes": 5202,
+    "thick_nodes": 2920,
+    "median_m": 0.0008068067341345242,
+    "area_km2": 3.0581067585593917,
+    "cover_m3": 590152.4845636236,
+    "thin_km2": 1.7766374366638888,
+    "thick_km2": 0.9829899613125335,
+    "empty_km2": 1.0206431320225273
+   }
+  },
+  "retained_signed_pairs": 116623,
+  "reversed_signed_pairs": 0,
+  "budget": {
+   "net_surface_m3": -7.8580342233181e-10,
+   "net_stock_m3": 1.6007106751203537e-10,
+   "net_cut_m3": 27640567.674392484,
+   "net_fill_m3": 27640567.674392484,
+   "relative": 5.791164255296128e-18,
+   "rock_interface_error_m": 1.1363132657038477e-13,
+   "min_stock_m": 0.0,
+   "min_change_m": -78.24598504620806,
+   "max_change_m": 12.41555711474337,
+   "potential_change_m4": -308708165.1459934
+  },
+  "metrics": [
+   480391.0,
+   2059050.0,
+   9.0,
+   0.006967656277365136,
+   0.008,
+   0.0,
+   56194.48127641443,
+   44.0
+  ],
+  "max_change_from_G13_m": 6.288834744839505,
+  "changed_terrestrial_m2": 167079.44741815847,
+  "dry_net_loss_m3": 1953415.089154045,
+  "covered_motion_m3": 0.0,
+  "bed_sha256": "da6c2be27da8dc164266efd45bd584497931d685e09a14d3eea6c2097679158e",
+  "stock_sha256": "1f3aa9c6c5fcb407bdd4472c00e956118e219e47d22018b5f85b01322f63cec6"
+ },
+ "both": {
+  "groups": {
+   "barer": {
+    "mean_m": 1.2104162321650829,
+    "thin": 12,
+    "thick": 1138,
+    "zero": 11
+   },
+   "vegetated": {
+    "mean_m": 0.5771940254875828,
+    "thin": 9,
+    "thick": 192,
+    "zero": 9
+   },
+   "barer_ring": {
+    "mean_m": 0.9072420286120986,
+    "thin": 42,
+    "thick": 6052,
+    "zero": 41
+   },
+   "vegetated_ring": {
+    "mean_m": 0.3523121998390433,
+    "thin": 432,
+    "thick": 632,
+    "zero": 421
+   },
+   "barer_end": {
+    "mean_m": 0.6876619669979358,
+    "thin": 15172,
+    "thick": 98065,
+    "zero": 14577
+   },
+   "vegetated_end": {
+    "mean_m": 0.6006329490130667,
+    "thin": 4619,
+    "thick": 105874,
+    "zero": 4521
+   },
+   "hills": {
+    "mean_m": 0.8396476113390224,
+    "thin": 26126,
+    "thick": 94630,
+    "zero": 25009
+   }
+  },
+  "bands": {
+   "under200": {
+    "nodes": 274643,
+    "directed_degree_mean": 5.9994356309827666,
+    "edges": 813352,
+    "sharp": 5343,
+    "jump": 8824,
+    "full": 263691,
+    "higher": 34,
+    "lower": 11,
+    "thin_nodes": 3824,
+    "thick_nodes": 261082,
+    "median_m": 1.2123901846321983,
+    "area_km2": 93.58944989967146,
+    "cover_m3": 225085910.3949781,
+    "thin_km2": 1.322128999696039,
+    "thick_km2": 88.8359880410198,
+    "empty_km2": 0.8766813986106677
+   },
+   "hills": {
+    "nodes": 128667,
+    "directed_degree_mean": 5.999930051994684,
+    "edges": 378007,
+    "sharp": 22144,
+    "jump": 28541,
+    "full": 120513,
+    "higher": 89,
+    "lower": 179,
+    "thin_nodes": 26126,
+    "thick_nodes": 94630,
+    "median_m": 0.3541410203205631,
+    "area_km2": 43.85494767232576,
+    "cover_m3": 36661230.96016379,
+    "thin_km2": 8.967074956069476,
+    "thick_km2": 32.06881990059007,
+    "empty_km2": 8.584552224282035
+   },
+   "mountains": {
+    "nodes": 53347,
+    "directed_degree_mean": 6.0001499615723475,
+    "edges": 155793,
+    "sharp": 12129,
+    "jump": 16487,
+    "full": 49096,
+    "higher": 46,
+    "lower": 197,
+    "thin_nodes": 17661,
+    "thick_nodes": 31082,
+    "median_m": 0.21155970166461122,
+    "area_km2": 18.181008002307962,
+    "cover_m3": 6477815.810881365,
+    "thin_km2": 6.071813023104507,
+    "thick_km2": 10.492624091212875,
+    "empty_km2": 5.81607367594944
+   },
+   "high": {
+    "nodes": 8980,
+    "directed_degree_mean": 5.998552338530067,
+    "edges": 26011,
+    "sharp": 1691,
+    "jump": 2751,
+    "full": 8074,
+    "higher": 7,
+    "lower": 60,
+    "thin_nodes": 3574,
+    "thick_nodes": 4051,
+    "median_m": 0.11954505290969855,
+    "area_km2": 3.0581067585593917,
+    "cover_m3": 614744.40556516,
+    "thin_km2": 1.2300290823218278,
+    "thick_km2": 1.3564857701836013,
+    "empty_km2": 1.168565578727273
+   }
+  },
+  "retained_signed_pairs": 13175,
+  "reversed_signed_pairs": 2238,
+  "budget": {
+   "net_surface_m3": 4.69299266114831e-10,
+   "net_stock_m3": -1.0186340659856796e-10,
+   "net_cut_m3": 5465360.433880516,
+   "net_fill_m3": 5465360.433880515,
+   "relative": 1.863800344568362e-17,
+   "rock_interface_error_m": 7.105427357601002e-15,
+   "min_stock_m": 0.0,
+   "min_change_m": -10.740254136584753,
+   "max_change_m": 8.562217203888311,
+   "potential_change_m4": -77935516.2165379
+  },
+  "metrics": [
+   277458.0,
+   1593996.0,
+   9.0,
+   0.005321504527070344,
+   0.008,
+   0.0,
+   4113.999723896226,
+   43.0
+  ],
+  "max_change_from_G13_m": 78.24598504620808,
+  "changed_terrestrial_m2": 59209841.96784985,
+  "dry_net_loss_m3": 5561.523198909195,
+  "covered_motion_m3": 0.0,
+  "bed_sha256": "56aad78397c0b6c6c2f13768da016ebedda6775f0b73b58589a1e253cfcc6a88",
+  "stock_sha256": "f5c150a381d526bca093e330630f82919845e9b1ad2454769060d7d7a9b8ff83"
+ },
+ "wall_s": 75.51527645000169,
+ "peak": {
+  "VmPeak": 580408,
+  "VmSize": 413884,
+  "VmHWM": 398556,
+  "VmRSS": 242252
+ }
+}
