@@ -212,3 +212,24 @@ Full histories, both seeds, standard steps, original rock: split wave attack, so
 - Share of low ground by slope, as in the table of real islands: 7, 17, 18, 15, 17, 11, 16% on 281115 and 7, 12, 14, 11, 14, 15, 27% on 321492. Both still have more low ground over 20° than the middle of the seven islands, 8%. Only Auckland and Great Barrier, at 24 and 23%, come near.
 
 Running: the same with halved steps and with a second rounding variant, both seeds.
+
+## Which repair costs the cliffs? 15:15 UTC
+
+From the finished histories, one per seed and row. Halved steps in brackets.
+
+| Ground over 50°, % of land | 281115 | 321492 | Mean height 281115, m | 321492, m |
+|---|---:|---:|---:|---:|
+| Standard (middle of 4) | 3.9 (3.9) | 5.8 (5.8) | 261 (247) | 262 (264) |
+| Real lakes only | 3.4 (4.0) | 5.6 (5.7) | 250 (251) | 259 (272) |
+| Split waves only | 4.1 (3.6) | 7.2 (6.6) | 277 (251) | 303 (275) |
+| Split waves and soil | **1.8 (2.2)** | **2.6 (3.0)** | **194 (191)** | **200 (199)** |
+| Split waves and soil, a fifth of the soil rate | not run | **9.4** | not run | **306** |
+| All three | 1.9 | 2.4 | 202 | 221 |
+
+**The soil repair alone costs cliffs and height, and only through the soil rate.** With a fifth of the rate cliffs grow to 9.4% and the island gets higher than standard. The model used to make very little soil in long steps, so this rate had almost no effect. Once the step is repaired, it decides both.
+
+**Test, registered 15:15 UTC before these builds were run.** All three repairs with 0.5 and with 0.2 of the soil rate, both seeds, standard steps. 0.2 puts the median near the limit of the measurements ([STEPS.md](STEPS.md)). 0.5 is only the point between. This shows how much hangs on the rate. It is not a search for the best-looking island, and no value is chosen from it.
+
+12. Mean height and ground over 50° rise with every cut in the rate, on both seeds.
+13. At 0.2 the median slope is above 20° on both seeds, steeper than all seven real islands. Then the measured soil rate alone does not give natural hills, and something else in the model must wear them down.
+14. Bare ground stays below 15% at 0.5 and rises above 20% at 0.2.
