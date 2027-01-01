@@ -83,6 +83,19 @@ Registered 18:29 UTC. A short trial to 8.5 million years ago with the three repa
 25. Without the links that end under the sea, the water-weighted uphill share at the end of a step is below 2% over stage 1, on both seeds, with the three repairs.
 26. Turns at the sea of each date lower the uphill share at the end of a step by at least a fifth.
 
+## Piles at river mouths that fell dry
+
+GPT found a pile of almost 1,000 m on one point at the shore in its build. The river mouth code can only send on what lies under water at the tide and is connected to the open sea. If a mouth is raised above that within the step, its whole load of the step stays on that one point. `mouth_piles.py` looks for this in stage 1 and separates river load from wave debris.
+
+**River load in turns.** `shore=N:own:river` lays down an equal part of the river load in every turn. Where the old mouth is no longer connected sea, the load follows the freshly drawn route to the first point that is. Nothing settles on the way.
+
+Registered 18:50 UTC. Short trials to 8.5 million years ago on 281115 were known. Turns without `river`: 62 stuck loads, all river load, the thickest 215 m, none left at the end of its step. With `river`: none.
+
+31. With turns but without `river`, all stuck load over the whole of stage 1 is river load, on both seeds.
+32. With `river` no stuck load is thicker than 10 m, on both seeds.
+33. `river` changes the uphill share at the end of a step by less than a fifth, because waves make most of these links when they take turns.
+34. With `river`, full and half steps still agree on wave rock to within 3 km³, on both seeds.
+
 ## Whole histories
 
 `shore_turns.py` writes the same change into a full build, next to the three repairs. Steps of 3,125 years or less stay as they are, which is stages 4 to 6 with the standard clock. Queued: both seeds, standard and half steps.
