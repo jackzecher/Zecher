@@ -1,0 +1,125 @@
+{
+ "rng": 20270104,
+ "viewer": "Icefall-G13.html",
+ "321492": {
+  "all": {
+   "sections": 20000,
+   "stage_above_design_bank": 0.0112,
+   "step_over_1cm": 0.0401,
+   "step_over_5cm": 0.0259,
+   "step_over_10cm": 0.014,
+   "wall_over_1cm": 0.6999,
+   "wall_over_5cm": 0.5838,
+   "wall_over_10cm": 0.4575,
+   "wall_between_nominal_banks_over_5cm": 0.0026,
+   "largest_step_m": 2.107,
+   "largest_wall_m": 4.255
+  },
+  "over_30_Ls": {
+   "sections": 10020,
+   "stage_above_design_bank": 0.0134,
+   "step_over_1cm": 0.0659,
+   "step_over_5cm": 0.0447,
+   "step_over_10cm": 0.023,
+   "wall_over_1cm": 0.7021,
+   "wall_over_5cm": 0.5888,
+   "wall_over_10cm": 0.4656,
+   "wall_between_nominal_banks_over_5cm": 0.0032,
+   "largest_step_m": 1.845,
+   "largest_wall_m": 4.255
+  },
+  "middle_of_segment": {
+   "sections": 8301,
+   "stage_above_design_bank": 0.0104,
+   "step_over_1cm": 0.0247,
+   "step_over_5cm": 0.0194,
+   "step_over_10cm": 0.01,
+   "wall_over_1cm": 0.6837,
+   "wall_over_5cm": 0.5766,
+   "wall_over_10cm": 0.455,
+   "wall_between_nominal_banks_over_5cm": 0.0016,
+   "largest_step_m": 2.107,
+   "largest_wall_m": 4.255
+  },
+  "within_1m_of_bend_over_30deg": {
+   "sections": 701,
+   "stage_above_design_bank": 0.01,
+   "step_over_1cm": 0.2596,
+   "step_over_5cm": 0.1441,
+   "step_over_10cm": 0.0756,
+   "wall_over_1cm": 0.786,
+   "wall_over_5cm": 0.622,
+   "wall_over_10cm": 0.4451,
+   "wall_between_nominal_banks_over_5cm": 0.0243,
+   "largest_step_m": 0.457,
+   "largest_wall_m": 1.683
+  },
+  "within_1m_of_bend_under_10deg": {
+   "sections": 1970,
+   "stage_above_design_bank": 0.0122,
+   "step_over_1cm": 0.0315,
+   "step_over_5cm": 0.0173,
+   "step_over_10cm": 0.0112,
+   "wall_over_1cm": 0.6929,
+   "wall_over_5cm": 0.5746,
+   "wall_over_10cm": 0.4635,
+   "wall_between_nominal_banks_over_5cm": 0.0005,
+   "largest_step_m": 1.845,
+   "largest_wall_m": 3.025
+  },
+  "within_1m_of_river_end_or_junction": {
+   "sections": 108,
+   "stage_above_design_bank": 0.0093,
+   "step_over_1cm": 0.4907,
+   "step_over_5cm": 0.2778,
+   "step_over_10cm": 0.1667,
+   "wall_over_1cm": 0.7593,
+   "wall_over_5cm": 0.6852,
+   "wall_over_10cm": 0.5463,
+   "wall_between_nominal_banks_over_5cm": 0.0093,
+   "largest_step_m": 0.572,
+   "largest_wall_m": 1.696
+  },
+  "position_of_walls_over_5cm_in_half_widths": [
+   1,
+   22,
+   10397,
+   1047,
+   47,
+   163
+  ],
+  "largest_steps_over_30_Ls": [
+   {
+    "i": 4236,
+    "t": 0.07472,
+    "step": 1.845,
+    "mean_flow": 0.11481945961713791
+   },
+   {
+    "i": 15157,
+    "t": 0.62328,
+    "step": 1.618,
+    "mean_flow": 0.041039250791072845
+   },
+   {
+    "i": 13435,
+    "t": 0.11247,
+    "step": 1.609,
+    "mean_flow": 0.4189597964286804
+   },
+   {
+    "i": 13435,
+    "t": 0.17994,
+    "step": 1.487,
+    "mean_flow": 0.4189597964286804
+   },
+   {
+    "i": 20824,
+    "t": 0.48055,
+    "step": 1.338,
+    "mean_flow": 0.03509729355573654
+   }
+  ],
+  "runtime_s": 5.7
+ }
+}
