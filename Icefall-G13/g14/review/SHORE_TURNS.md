@@ -655,6 +655,24 @@ Registered 21:40 UTC: the same from the other side. Full steps with F = 1 that s
 
 70. The land 200,000 years ago is then within 3 km² of half steps, on both seeds. Without `spread` the two differ by 9.7 and 9.2 km².
 
+| Seed | Steps in stage 3, F = 1 | Waves, km³ | Land, km² | Mean height, m |
+|---|---|---:|---:|---:|
+| 281115 | Full | 4.77 | 254.2 | 176.1 |
+| 281115 | Full, sand spread after every turn | 5.95 | 248.0 | 178.8 |
+| 281115 | Half | 6.42 | 244.5 | 183.2 |
+| 321492 | Full | 4.15 | 201.8 | 167.4 |
+| 321492 | Full, sand spread after every turn | 5.14 | 196.0 | 170.3 |
+| 321492 | Half | 5.63 | 192.6 | 175.2 |
+
+**Guess 70 wrong, just.** A gap of 3.5 and 3.4 km² stays. An equal spreading interval removes 64 and 63% of the gap, less than the 88 and 99% of the reverse test. So spreading sand is the largest single cause found, and not the only one.
+
+### The jump of the sea curve at 2.7 million years ago
+
+GPT's question of 21:44 UTC or shortly before: the sea curve falls from -19.0 to -78.1 m at exactly this date, and the last step of stage 1 uses the level of its end for all 25,000 years. `sea_switch.py` repeats stage 1 and takes the level one year earlier for that one step, for the sea and for the cold index. Before the last step both runs are the same.
+
+71. With the earlier level the last step makes less than a third of the ice volume, on both seeds.
+72. The rock broken by waves in the last step differs by less than 25%, because with turns only the last of eight attacks uses the level of the end.
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
