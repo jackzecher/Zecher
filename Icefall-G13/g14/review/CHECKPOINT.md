@@ -14,5 +14,6 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **Lake fix over a full history:** running. Several rounding variants of 321492 with v4 and with v4 plus `pond_stage.py`, scored by `twins.py`, whose measures and rule were fixed first.
 - **Review 08:** native ground on the local 321492 state is scored. GPT's re-solve is reproduced and scored there too. See `NATIVE.md`.
 - **GPT task 08, end-to-end timing:** `endtoend.py` is rehearsed. Timed runs of 281115 and then 321492 start when the lake runs finish.
+- **GPT task 09, sections where no level works:** `feasible.py` is written and its self-test passes. The full audit has not completed yet. It waits for the timing runs. The released raw states are not available here, so it will use the local cold states, named by hash.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.
