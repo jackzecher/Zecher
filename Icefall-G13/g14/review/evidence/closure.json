@@ -1,0 +1,722 @@
+{
+ "viewer": "Icefall-G13.html",
+ "rng": 20270105,
+ "selftest": {
+  "critical_depth": 0.18538,
+  "energy_rise": 0.37807
+ },
+ "281115": {
+  "at_g13_dry_breaks": {
+   "all": {
+    "sections": 583,
+    "friction_rise_m": [
+     0.097,
+     0.192,
+     0.407,
+     0.888
+    ],
+    "energy_rise_m": [
+     0.145,
+     0.242,
+     0.458,
+     0.973
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.093,
+     0.192,
+     0.406,
+     0.92
+    ],
+    "friction_over_energy_by_5cm": 0.0017,
+    "friction_over_energy_by_20cm": 0.0,
+    "friction_short_by_5cm_even_with_velocity_head": 0.06,
+    "friction_short_of_still_water_by_5cm": 0.4288,
+    "slope_percentiles": [
+     0.12,
+     0.249,
+     0.614,
+     0.785
+    ],
+    "froude_percentiles": [
+     1.451,
+     1.964,
+     2.938,
+     3.274
+    ]
+   },
+   "slow_reaches": {
+    "sections": 47,
+    "friction_rise_m": [
+     0.148,
+     0.243,
+     0.449,
+     0.827
+    ],
+    "energy_rise_m": [
+     0.156,
+     0.263,
+     0.466,
+     0.826
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.148,
+     0.249,
+     0.447,
+     0.825
+    ],
+    "friction_over_energy_by_5cm": 0.0213,
+    "friction_over_energy_by_20cm": 0.0,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0,
+    "friction_short_of_still_water_by_5cm": 0.0426,
+    "slope_percentiles": [
+     0.029,
+     0.042,
+     0.05,
+     0.058
+    ],
+    "froude_percentiles": [
+     0.733,
+     0.868,
+     0.938,
+     0.986
+    ]
+   },
+   "fast_reaches": {
+    "sections": 536,
+    "friction_rise_m": [
+     0.093,
+     0.19,
+     0.397,
+     0.909
+    ],
+    "energy_rise_m": [
+     0.144,
+     0.241,
+     0.456,
+     0.982
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.089,
+     0.188,
+     0.398,
+     0.932
+    ],
+    "friction_over_energy_by_5cm": 0.0,
+    "friction_over_energy_by_20cm": 0.0,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0653,
+    "friction_short_of_still_water_by_5cm": 0.4627,
+    "slope_percentiles": [
+     0.145,
+     0.278,
+     0.64,
+     0.792
+    ],
+    "froude_percentiles": [
+     1.553,
+     2.112,
+     2.97,
+     3.275
+    ]
+   },
+   "over_30_Ls": {
+    "sections": 91,
+    "friction_rise_m": [
+     0.238,
+     0.376,
+     0.625,
+     1.222
+    ],
+    "energy_rise_m": [
+     0.326,
+     0.491,
+     0.685,
+     1.355
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.256,
+     0.397,
+     0.608,
+     1.276
+    ],
+    "friction_over_energy_by_5cm": 0.0,
+    "friction_over_energy_by_20cm": 0.0,
+    "friction_short_by_5cm_even_with_velocity_head": 0.2198,
+    "friction_short_of_still_water_by_5cm": 0.8132,
+    "slope_percentiles": [
+     0.117,
+     0.187,
+     0.344,
+     0.588
+    ],
+    "froude_percentiles": [
+     1.521,
+     1.884,
+     2.42,
+     3.129
+    ]
+   },
+   "speed": {
+    "froude_over_1": 0.9194,
+    "froude_percentiles_5_50_95": [
+     0.92,
+     1.96,
+     3.27
+    ],
+    "roughness_times_for_froude_1_median_where_fast": 2.25,
+    "dry_now_ignoring_ponding": 0.9846,
+    "within_measured_slopes_0.02_to_0.21": {
+     "sections": 248,
+     "froude_over_1": 0.8427,
+     "froude_percentiles_5_50_95": [
+      0.85,
+      1.4,
+      1.81
+     ]
+    },
+    "froude_capped_at_1": {
+     "median_added_depth_m": 0.015,
+     "still_dry_from_depth_alone": 0.8199
+    },
+    "froude_capped_at_0.5": {
+     "median_added_depth_m": 0.033,
+     "still_dry_from_depth_alone": 0.7153
+    }
+   }
+  },
+  "at_random": {
+   "all": {
+    "sections": 20000,
+    "friction_rise_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.035
+    ],
+    "energy_rise_m": [
+     0.0,
+     0.0,
+     0.027,
+     0.088
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.016
+    ],
+    "friction_over_energy_by_5cm": 0.0056,
+    "friction_over_energy_by_20cm": 0.0001,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0014,
+    "friction_short_of_still_water_by_5cm": 0.0878,
+    "slope_percentiles": [
+     0.033,
+     0.091,
+     0.251,
+     0.72
+    ],
+    "froude_percentiles": [
+     0.839,
+     1.312,
+     2.054,
+     3.196
+    ]
+   },
+   "slow_reaches": {
+    "sections": 6706,
+    "friction_rise_m": [
+     0.0,
+     0.0,
+     0.012,
+     0.049
+    ],
+    "energy_rise_m": [
+     0.0,
+     0.0,
+     0.015,
+     0.066
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.021
+    ],
+    "friction_over_energy_by_5cm": 0.0169,
+    "friction_over_energy_by_20cm": 0.0004,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0001,
+    "friction_short_of_still_water_by_5cm": 0.0215,
+    "slope_percentiles": [
+     0.007,
+     0.017,
+     0.033,
+     0.05
+    ],
+    "froude_percentiles": [
+     0.449,
+     0.651,
+     0.841,
+     0.97
+    ]
+   },
+   "fast_reaches": {
+    "sections": 13294,
+    "friction_rise_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.022
+    ],
+    "energy_rise_m": [
+     0.0,
+     0.0,
+     0.032,
+     0.098
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.012
+    ],
+    "friction_over_energy_by_5cm": 0.0,
+    "friction_over_energy_by_20cm": 0.0,
+    "friction_short_by_5cm_even_with_velocity_head": 0.002,
+    "friction_short_of_still_water_by_5cm": 0.1213,
+    "slope_percentiles": [
+     0.091,
+     0.173,
+     0.39,
+     0.785
+    ],
+    "froude_percentiles": [
+     1.314,
+     1.745,
+     2.491,
+     3.329
+    ]
+   },
+   "over_30_Ls": {
+    "sections": 9762,
+    "friction_rise_m": [
+     0.0,
+     0.0,
+     0.013,
+     0.05
+    ],
+    "energy_rise_m": [
+     0.0,
+     0.005,
+     0.047,
+     0.113
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.032
+    ],
+    "friction_over_energy_by_5cm": 0.0114,
+    "friction_over_energy_by_20cm": 0.0003,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0026,
+    "friction_short_of_still_water_by_5cm": 0.1734,
+    "slope_percentiles": [
+     0.015,
+     0.057,
+     0.147,
+     0.469
+    ],
+    "froude_percentiles": [
+     0.639,
+     1.126,
+     1.722,
+     2.863
+    ]
+   },
+   "speed": {
+    "froude_over_1": 0.6647,
+    "froude_percentiles_5_50_95": [
+     0.23,
+     1.31,
+     3.2
+    ],
+    "roughness_times_for_froude_1_median_where_fast": 1.83,
+    "dry_now_ignoring_ponding": 0.0032,
+    "within_measured_slopes_0.02_to_0.21": {
+     "sections": 10476,
+     "froude_over_1": 0.7187,
+     "froude_percentiles_5_50_95": [
+      0.76,
+      1.21,
+      1.82
+     ]
+    },
+    "froude_capped_at_1": {
+     "median_added_depth_m": 0.009,
+     "still_dry_from_depth_alone": 0.0029
+    },
+    "froude_capped_at_0.5": {
+     "median_added_depth_m": 0.034,
+     "still_dry_from_depth_alone": 0.0027
+    }
+   }
+  },
+  "runtime_s": 15.7
+ },
+ "321492": {
+  "at_g13_dry_breaks": {
+   "all": {
+    "sections": 423,
+    "friction_rise_m": [
+     0.088,
+     0.182,
+     0.398,
+     0.807
+    ],
+    "energy_rise_m": [
+     0.138,
+     0.236,
+     0.449,
+     0.883
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.087,
+     0.18,
+     0.389,
+     0.833
+    ],
+    "friction_over_energy_by_5cm": 0.0047,
+    "friction_over_energy_by_20cm": 0.0,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0567,
+    "friction_short_of_still_water_by_5cm": 0.435,
+    "slope_percentiles": [
+     0.15,
+     0.332,
+     0.689,
+     0.874
+    ],
+    "froude_percentiles": [
+     1.574,
+     2.248,
+     3.062,
+     3.431
+    ]
+   },
+   "slow_reaches": {
+    "sections": 30,
+    "friction_rise_m": [
+     0.134,
+     0.349,
+     0.505,
+     0.77
+    ],
+    "energy_rise_m": [
+     0.138,
+     0.331,
+     0.507,
+     0.842
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.13,
+     0.321,
+     0.496,
+     0.826
+    ],
+    "friction_over_energy_by_5cm": 0.0667,
+    "friction_over_energy_by_20cm": 0.0,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0333,
+    "friction_short_of_still_water_by_5cm": 0.0333,
+    "slope_percentiles": [
+     0.016,
+     0.027,
+     0.043,
+     0.05
+    ],
+    "froude_percentiles": [
+     0.532,
+     0.702,
+     0.864,
+     0.945
+    ]
+   },
+   "fast_reaches": {
+    "sections": 393,
+    "friction_rise_m": [
+     0.083,
+     0.176,
+     0.382,
+     0.802
+    ],
+    "energy_rise_m": [
+     0.139,
+     0.233,
+     0.438,
+     0.877
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.083,
+     0.175,
+     0.375,
+     0.817
+    ],
+    "friction_over_energy_by_5cm": 0.0,
+    "friction_over_energy_by_20cm": 0.0,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0585,
+    "friction_short_of_still_water_by_5cm": 0.4656,
+    "slope_percentiles": [
+     0.177,
+     0.378,
+     0.701,
+     0.878
+    ],
+    "froude_percentiles": [
+     1.699,
+     2.341,
+     3.104,
+     3.444
+    ]
+   },
+   "over_30_Ls": {
+    "sections": 56,
+    "friction_rise_m": [
+     0.207,
+     0.449,
+     0.654,
+     1.041
+    ],
+    "energy_rise_m": [
+     0.31,
+     0.552,
+     0.74,
+     1.162
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.251,
+     0.434,
+     0.673,
+     1.103
+    ],
+    "friction_over_energy_by_5cm": 0.0,
+    "friction_over_energy_by_20cm": 0.0,
+    "friction_short_by_5cm_even_with_velocity_head": 0.2143,
+    "friction_short_of_still_water_by_5cm": 0.8929,
+    "slope_percentiles": [
+     0.122,
+     0.191,
+     0.322,
+     0.805
+    ],
+    "froude_percentiles": [
+     1.573,
+     1.889,
+     2.415,
+     3.538
+    ]
+   },
+   "speed": {
+    "froude_over_1": 0.9291,
+    "froude_percentiles_5_50_95": [
+     0.86,
+     2.25,
+     3.43
+    ],
+    "roughness_times_for_froude_1_median_where_fast": 2.51,
+    "dry_now_ignoring_ponding": 0.9905,
+    "within_measured_slopes_0.02_to_0.21": {
+     "sections": 144,
+     "froude_over_1": 0.8472,
+     "froude_percentiles_5_50_95": [
+      0.71,
+      1.46,
+      1.8
+     ]
+    },
+    "froude_capped_at_1": {
+     "median_added_depth_m": 0.016,
+     "still_dry_from_depth_alone": 0.8014
+    },
+    "froude_capped_at_0.5": {
+     "median_added_depth_m": 0.033,
+     "still_dry_from_depth_alone": 0.6809
+    }
+   }
+  },
+  "at_random": {
+   "all": {
+    "sections": 20000,
+    "friction_rise_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.026
+    ],
+    "energy_rise_m": [
+     0.0,
+     0.0,
+     0.032,
+     0.09
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.014
+    ],
+    "friction_over_energy_by_5cm": 0.0011,
+    "friction_over_energy_by_20cm": 0.0001,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0018,
+    "friction_short_of_still_water_by_5cm": 0.112,
+    "slope_percentiles": [
+     0.049,
+     0.123,
+     0.317,
+     0.798
+    ],
+    "froude_percentiles": [
+     1.007,
+     1.52,
+     2.276,
+     3.357
+    ]
+   },
+   "slow_reaches": {
+    "sections": 4931,
+    "friction_rise_m": [
+     0.0,
+     0.0,
+     0.006,
+     0.033
+    ],
+    "energy_rise_m": [
+     0.0,
+     0.0,
+     0.011,
+     0.058
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.017
+    ],
+    "friction_over_energy_by_5cm": 0.0045,
+    "friction_over_energy_by_20cm": 0.0002,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0002,
+    "friction_short_of_still_water_by_5cm": 0.0162,
+    "slope_percentiles": [
+     0.003,
+     0.019,
+     0.034,
+     0.049
+    ],
+    "froude_percentiles": [
+     0.306,
+     0.652,
+     0.85,
+     0.976
+    ]
+   },
+   "fast_reaches": {
+    "sections": 15069,
+    "friction_rise_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.022
+    ],
+    "energy_rise_m": [
+     0.0,
+     0.0,
+     0.036,
+     0.097
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.012
+    ],
+    "friction_over_energy_by_5cm": 0.0,
+    "friction_over_energy_by_20cm": 0.0,
+    "friction_short_by_5cm_even_with_velocity_head": 0.0023,
+    "friction_short_of_still_water_by_5cm": 0.1433,
+    "slope_percentiles": [
+     0.1,
+     0.187,
+     0.439,
+     0.836
+    ],
+    "froude_percentiles": [
+     1.382,
+     1.802,
+     2.619,
+     3.433
+    ]
+   },
+   "over_30_Ls": {
+    "sections": 10279,
+    "friction_rise_m": [
+     0.0,
+     0.0,
+     0.007,
+     0.038
+    ],
+    "energy_rise_m": [
+     0.0,
+     0.004,
+     0.05,
+     0.111
+    ],
+    "energy_rise_less_velocity_head_m": [
+     0.0,
+     0.0,
+     0.0,
+     0.029
+    ],
+    "friction_over_energy_by_5cm": 0.0019,
+    "friction_over_energy_by_20cm": 0.0001,
+    "friction_short_by_5cm_even_with_velocity_head": 0.003,
+    "friction_short_of_still_water_by_5cm": 0.2093,
+    "slope_percentiles": [
+     0.032,
+     0.085,
+     0.187,
+     0.571
+    ],
+    "froude_percentiles": [
+     0.876,
+     1.36,
+     1.894,
+     3.065
+    ]
+   },
+   "speed": {
+    "froude_over_1": 0.7534,
+    "froude_percentiles_5_50_95": [
+     0.22,
+     1.52,
+     3.36
+    ],
+    "roughness_times_for_froude_1_median_where_fast": 1.89,
+    "dry_now_ignoring_ponding": 0.003,
+    "within_measured_slopes_0.02_to_0.21": {
+     "sections": 10526,
+     "froude_over_1": 0.7776,
+     "froude_percentiles_5_50_95": [
+      0.77,
+      1.3,
+      1.83
+     ]
+    },
+    "froude_capped_at_1": {
+     "median_added_depth_m": 0.013,
+     "still_dry_from_depth_alone": 0.0026
+    },
+    "froude_capped_at_0.5": {
+     "median_added_depth_m": 0.037,
+     "still_dry_from_depth_alone": 0.0022
+    }
+   }
+  },
+  "runtime_s": 15.3
+ }
+}

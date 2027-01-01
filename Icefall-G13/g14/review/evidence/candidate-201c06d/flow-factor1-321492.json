@@ -1,0 +1,70 @@
+{
+ "seed": "321492",
+ "rng": 20270102,
+ "at_solved_controls": {
+  "sections": 40000,
+  "percentiles_1_5_25_50": [
+   0.942,
+   0.982,
+   1.004,
+   1.679
+  ],
+  "below_90pct": 0.0026,
+  "below_50pct": 0.0,
+  "below_10pct": 0.0,
+  "dry": 0.0
+ },
+ "at_random": {
+  "sections": 40000,
+  "percentiles_1_5_25_50": [
+   0.54,
+   0.874,
+   1.012,
+   1.779
+  ],
+  "below_90pct": 0.0577,
+  "below_50pct": 0.0082,
+  "below_10pct": 0.0015,
+  "dry": 0.0007
+ },
+ "random_mid_interval": {
+  "sections": 8161,
+  "percentiles_1_5_25_50": [
+   0.434,
+   0.815,
+   1.015,
+   1.778
+  ],
+  "below_90pct": 0.0692,
+  "below_50pct": 0.0131,
+  "below_10pct": 0.0025,
+  "dry": 0.00123
+ },
+ "random_over_30_Ls": {
+  "sections": 20581,
+  "percentiles_1_5_25_50": [
+   0.548,
+   0.821,
+   1.01,
+   1.371
+  ],
+  "below_90pct": 0.0817,
+  "below_50pct": 0.0072,
+  "below_10pct": 0.0008,
+  "dry": 0.00049
+ },
+ "random_under_30_Ls": {
+  "sections": 19419,
+  "percentiles_1_5_25_50": [
+   0.52,
+   0.995,
+   1.016,
+   4.241
+  ],
+  "below_90pct": 0.0323,
+  "below_50pct": 0.0093,
+  "below_10pct": 0.0024,
+  "dry": 0.00093
+ },
+ "runtime_s": 11.2
+}

@@ -1,0 +1,315 @@
+{
+ "viewer": "Icefall-G13.html",
+ "rng": 20270106,
+ "controlled": {
+  "half_width": 2.0,
+  "mean_depth": 0.2,
+  "bank_depth": 0.35,
+  "cases": {
+   "flat, level_at_node_ground": {
+    "lower_ground_minus_level_at_1_05_half_widths": 0.0,
+    "level_needed": -0.0,
+    "level_lower_bank_holds": 0.0,
+    "held": true
+   },
+   "flat, bank_top_at_node_ground": {
+    "lower_ground_minus_level_at_1_05_half_widths": 0.15,
+    "level_needed": -0.0,
+    "level_lower_bank_holds": 0.15,
+    "held": true
+   },
+   "sideways_slope_0.05, level_at_node_ground": {
+    "lower_ground_minus_level_at_1_05_half_widths": -0.105,
+    "level_needed": -0.0074,
+    "level_lower_bank_holds": -0.1,
+    "held": false
+   },
+   "sideways_slope_0.05, bank_top_at_node_ground": {
+    "lower_ground_minus_level_at_1_05_half_widths": 0.045,
+    "level_needed": -0.0,
+    "level_lower_bank_holds": 0.05,
+    "held": true
+   },
+   "sideways_slope_0.2, level_at_node_ground": {
+    "lower_ground_minus_level_at_1_05_half_widths": -0.42,
+    "level_needed": -0.0859,
+    "level_lower_bank_holds": -0.4,
+    "held": false
+   },
+   "sideways_slope_0.2, bank_top_at_node_ground": {
+    "lower_ground_minus_level_at_1_05_half_widths": -0.27,
+    "level_needed": -0.0278,
+    "level_lower_bank_holds": -0.25,
+    "held": false
+   },
+   "V_valley_slope_0.2, level_at_node_ground": {
+    "lower_ground_minus_level_at_1_05_half_widths": 0.42,
+    "level_needed": -0.0,
+    "level_lower_bank_holds": 0.8,
+    "held": true
+   },
+   "V_valley_slope_0.2, bank_top_at_node_ground": {
+    "lower_ground_minus_level_at_1_05_half_widths": 0.57,
+    "level_needed": -0.0,
+    "level_lower_bank_holds": 0.95,
+    "held": true
+   }
+  }
+ },
+ "trace_test": "hillside, trough and pit pass",
+ "321492": {
+  "sections": 20000,
+  "sides": {
+   "total": 0.525,
+   "attributed": {
+    "node": 0.2819,
+    "course": 0.1459,
+    "tilt": 0.0772,
+    "bowl": -0.0145,
+    "rise": 0.0346
+   },
+   "only_this": {
+    "node": 0.5052,
+    "course": 0.3462,
+    "tilt": 0.2306,
+    "bowl": 0.0038,
+    "rise": 0.0479
+   },
+   "without_this": {
+    "node": 0.3856,
+    "course": 0.502,
+    "tilt": 0.5236,
+    "bowl": 0.541,
+    "rise": 0.5008
+   },
+   "by_place": {
+    "interior": {
+     "length_share": 0.9415,
+     "total": 0.5186,
+     "attributed": {
+      "node": 0.2794,
+      "course": 0.1422,
+      "tilt": 0.0767,
+      "bowl": -0.0149,
+      "rise": 0.0353
+     },
+     "only_this": {
+      "node": 0.4995,
+      "course": 0.3397,
+      "tilt": 0.2275,
+      "bowl": 0.0038,
+      "rise": 0.0489
+     },
+     "without_this": {
+      "node": 0.38,
+      "course": 0.4978,
+      "tilt": 0.5165,
+      "bowl": 0.535,
+      "rise": 0.4938
+     }
+    },
+    "confluence": {
+     "length_share": 0.0384,
+     "total": 0.645,
+     "attributed": {
+      "node": 0.301,
+      "course": 0.2332,
+      "tilt": 0.0923,
+      "bowl": -0.0126,
+      "rise": 0.0312
+     },
+     "only_this": {
+      "node": 0.6047,
+      "course": 0.5046,
+      "tilt": 0.3166,
+      "bowl": 0.0052,
+      "rise": 0.0442
+     },
+     "without_this": {
+      "node": 0.5241,
+      "course": 0.5657,
+      "tilt": 0.6593,
+      "bowl": 0.6573,
+      "rise": 0.6281
+     }
+    },
+    "source": {
+     "length_share": 0.016,
+     "total": 0.528,
+     "attributed": {
+      "node": 0.2856,
+      "course": 0.1587,
+      "tilt": 0.0778,
+      "bowl": -0.0019,
+      "rise": 0.0078
+     },
+     "only_this": {
+      "node": 0.4922,
+      "course": 0.3427,
+      "tilt": 0.2181,
+      "bowl": 0.0,
+      "rise": 0.0093
+     },
+     "without_this": {
+      "node": 0.3847,
+      "course": 0.4922,
+      "tilt": 0.5234,
+      "bowl": 0.528,
+      "rise": 0.5218
+     }
+    },
+    "terminal": {
+     "length_share": 0.004,
+     "total": 0.8608,
+     "attributed": {
+      "node": 0.683,
+      "course": 0.1366,
+      "tilt": 0.0469,
+      "bowl": -0.0058,
+      "rise": 0.0
+     },
+     "only_this": {
+      "node": 0.9367,
+      "course": 0.3797,
+      "tilt": 0.1899,
+      "bowl": 0.0,
+      "rise": 0.0
+     },
+     "without_this": {
+      "node": 0.3671,
+      "course": 0.8987,
+      "tilt": 0.8861,
+      "bowl": 0.8671,
+      "rise": 0.8608
+     }
+    }
+   }
+  },
+  "either_side": 0.6482,
+  "both_sides": 0.4018,
+  "left": 0.5243,
+  "right": 0.5257,
+  "either_side_if_rise_were_zero": 0.6185,
+  "either_side_on_rendered_bed": 0.6191,
+  "either_side_by_tenth_between_nodes": [
+   0.6855,
+   0.6515,
+   0.6507,
+   0.6335,
+   0.619,
+   0.6109,
+   0.6087,
+   0.6331,
+   0.6698,
+   0.7197
+  ],
+  "at_strong_bends": {
+   "sections": 1157,
+   "side_toward_bend_displacement": 0.484,
+   "other_side": 0.4987
+  },
+  "size_of_terms_m": {
+   "node": [
+    -0.363,
+    -0.116,
+    -0.051,
+    -0.011,
+    0.11
+   ],
+   "course": [
+    -0.719,
+    -0.114,
+    -0.004,
+    0.07,
+    0.479
+   ],
+   "tilt": [
+    0.002,
+    0.014,
+    0.043,
+    0.116,
+    0.364
+   ],
+   "bowl": [
+    -0.005,
+    0.0,
+    0.002,
+    0.01,
+    0.064
+   ],
+   "rise": [
+    0.0,
+    0.0,
+    0.0,
+    0.001,
+    0.048
+   ],
+   "sideways_slope": [
+    0.003,
+    0.018,
+    0.054,
+    0.147,
+    0.49
+   ],
+   "bank_minus_mean_depth": [
+    0.02,
+    0.029,
+    0.042,
+    0.076,
+    0.229
+   ]
+  },
+  "could_a_level_alone_work": {
+   "without_stones_bank_within_2_half_widths": {
+    "no_level_works": 0.4405,
+    "works_only_below_the_g13_clear_level": 0.1611,
+    "works_at_or_above_it": 0.3983
+   },
+   "without_stones_bank_within_3_half_widths": {
+    "no_level_works": 0.4154,
+    "works_only_below_the_g13_clear_level": 0.1688,
+    "works_at_or_above_it": 0.4158
+   },
+   "with_stones_bank_within_2_half_widths": {
+    "no_level_works": 0.2875,
+    "works_only_below_the_g13_clear_level": 0.2097,
+    "works_at_or_above_it": 0.5028
+   },
+   "with_stones_bank_within_3_half_widths": {
+    "no_level_works": 0.2697,
+    "works_only_below_the_g13_clear_level": 0.2105,
+    "works_at_or_above_it": 0.5197
+   }
+  },
+  "what_if_bank_top_met_node_ground": {
+   "either_side": 0.4829,
+   "without_node_and_course_error": 0.2858
+  },
+  "what_if_no_node_or_course_error": 0.4819,
+  "plan": {
+   "grid_0.25m": {
+    "sites": 300,
+    "lower_dry_ground_beside_water": 0.5867,
+    "route_leads_over_2m_from_any_bank": 0.58,
+    "over_5m": 0.5767,
+    "over_10m": 0.55,
+    "only_a_local_hollow_within_half_a_metre": 0.0033,
+    "trace_gets_5m_clear": 0.29,
+    "trace_only_re_enters_a_channel": 0.2033,
+    "trace_only_unresolved": 0.0933
+   },
+   "grid_0.5m": {
+    "sites": 300,
+    "lower_dry_ground_beside_water": 0.61,
+    "route_leads_over_2m_from_any_bank": 0.6033,
+    "over_5m": 0.6,
+    "over_10m": 0.5767,
+    "only_a_local_hollow_within_half_a_metre": 0.0067,
+    "trace_gets_5m_clear": 0.3267,
+    "trace_only_re_enters_a_channel": 0.24,
+    "trace_only_unresolved": 0.0433
+   }
+  },
+  "runtime_s": 58.5
+ }
+}
