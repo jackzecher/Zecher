@@ -11,8 +11,9 @@ Each row compares the same operator and seed compiled in two ways on one host. D
 | 281115 | C2 and C7 | 250 | 8.699 | 492.66 |
 | 321492 | F1 | 96 | 11.560 | 798.13 |
 | 321492 | C2 | 259 | 6.661 | 562.95 |
+| 321492 | C2 and C7 | 276 | 5.998 | 441.03 |
 
-The mean is over all native vertices including the submarine frame. It is neither an area-weighted mean nor a mass loss. Each row has a downloadable CSV with the area integral of absolute change, unweighted signed and absolute changes, the worst node, and counts above 1 cm and 1 m for every date. **Reproducibility still fails.** Later first divergence alone is a poor metric. The C2 pair on 281115 diverges by up to 1,399.53 m during its run. The different update rules themselves also strongly affect relief. For native arithmetic, replacing F1 transport with C2 moves a bed point by up to 786.92 m on 281115 and 726.27 m on 321492 at the terminal time. Adding C7 on 281115 shifts the final bed relative to C2 alone by 17.43 m on average.
+The mean is over all native vertices including the submarine frame. It is neither an area-weighted mean nor a mass loss. Each row has a downloadable CSV with the area integral of absolute change, unweighted signed and absolute changes, the worst node, and counts above 1 cm and 1 m for every date. **Reproducibility still fails.** Later first divergence alone is a poor metric. The C2 pair on 281115 diverges by up to 1,399.53 m during its run. The different update rules themselves also strongly affect relief. For native arithmetic, replacing F1 transport with C2 moves a bed point by up to 786.92 m on 281115 and 726.27 m on 321492 at the terminal time. Adding C7 on 281115 shifts the final bed relative to C2 alone by 17.43 m on average. On 321492, adding C7 shifts it by 9.66 m on average and by up to 718.30 m.
 
 The second and third perturbations on 281115 change array-library dispatch, separately and in combination with compiler settings. Their initial floating-point values are not bitwise identical to draw 0. F1 first exceeds 1 m at steps 73 and 74. C2 first exceeds it at 238 in both. Neither these comparisons nor the two targeted development islands estimate a population probability.
 
@@ -20,7 +21,7 @@ The second and third perturbations on 281115 change array-library dispatch, sepa
 
 Six C2 histories supplied 1,992 standalone transfer solves. Minimum cover was zero. Worst final residual was 1.94×10⁻⁹ m or less. Worst absolute net transfer error was 3.73×10⁻⁸ m³ and worst bedrock discrepancy 9.10×10⁻¹³ m or less. Largest relative whole-history ledger error was 2.39×10⁻¹¹ or less. Up to 4,042 Krylov iterations in a single step and roughly 34–64 minutes per **first stage alone** on this shared host make these experiments unsuitable as the release configuration. C7 also retained a limiter, with 941,876 and 1,113,946 m³ accumulated clipping diagnostics on 281115. These are repeated correction volumes, not a volume of missing island.
 
-[281115 raw table index](compare/281115-stage.json) · [321492 raw table index](compare/321492-stage.json) · [Layer comparison](layer_compare/response.json)
+[281115 raw table index](compare/281115-stage.json) · [321492 raw table index](compare/321492-stage.json) · [281115 layers](layer_compare/response.json) · [321492 layers](second_layer/response.json)
 
 ## Replay
 
@@ -47,5 +48,11 @@ Use the completed F1 development outputs, all four original 281115 portability c
       python -B g14/upwind/layer_history.py "$b" "$p" "$d/acc.so" "$d/c7" "$d/c7/history$draw" "$draw" 332 281115
     done
     python -B g14/upwind/layer_compare.py runs/g14-fabric/output "$d" "$p" "$d/layer_compare" 281115
+
+    for draw in 0 1
+    do
+      python -B g14/upwind/layer_history.py "$b" "$p" "$d/acc.so" "$d/c7" "$d/c7/paired$draw" "$draw" 332 321492
+    done
+    python -B g14/upwind/layer_compare.py runs/g14-fabric/output "$d" "$p" "$d/second_layer" 321492
 
 The source control bed at the end of the first stage must match F1. The checker tests saved hashes at their recorded dates. C7 additionally requires the per-call ledger, column binary digest, complete iteration status, and matched starting bed. Early diagnostic trials are excluded.
