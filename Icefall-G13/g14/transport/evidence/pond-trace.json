@@ -1,0 +1,157 @@
+{
+ "signature": "a8eb46c9de8880907c6fc77536cce1a1659ade4f2b9c93fe732d45bf6634f7c5",
+ "sources": {
+  "POND_TRACE.md": "2a39150abcd72270096e19384c05cf51ab4ea533add54ecb132f054bf51b07f1",
+  "pond_trace.py": "cd70c2d6863bfd4f2cdf04986742e5c9c361141614b493a6b5a1df4b3a511ee5",
+  "pond_capacity.py": "00e9efe206221f8b23191a611dc20c6b9a442f3124f99396043a4e7019b7ebdc",
+  "pond_geometry.py": "ead9b3446b8d8d83819af57e5e2a3bc41efd2da4fb0514d4577e52f6fea5b07c",
+  "field.py": "4d241ca0babd05560ff002afa4b0610046eb55e01cee212954287db2506cb7b1",
+  "model.py": "c3cdb3634dcdb663619573ed8f43b08d86dbf28b71553873531d6777a5b5e789"
+ },
+ "cases": [
+  {
+   "key": "281115-lowSlope-r60-day268-d2-50-pond",
+   "original": "73e020d43b788c2943ac4cbab7c7ffcf184b7bdc5922b2d8ba2e53def1a05b49",
+   "replay": "73e020d43b788c2943ac4cbab7c7ffcf184b7bdc5922b2d8ba2e53def1a05b49",
+   "table": "pond-trace-01.csv.gz",
+   "status": "integrated",
+   "sha256": "5dedaa72577793a4be84d975122fea081b7d3e6044a30946e8d5680b8fe216ef"
+  },
+  {
+   "key": "321492-lowSlope-r60-day268-d2-50-pond",
+   "original": "6063721c689e9ec5b29af195099a593b0229f31028835f8ca2a01b00b92c3c01",
+   "replay": "6063721c689e9ec5b29af195099a593b0229f31028835f8ca2a01b00b92c3c01",
+   "table": "pond-trace-02.csv.gz",
+   "status": "integrated",
+   "sha256": "2a8c7a4a1fb2546e65e4bebb31938ea8576e93995bc202e08e053300ba3c7238"
+  },
+  {
+   "key": "321492-peakCross-r60-day268-d2-50-pond",
+   "original": "09599feb55471f2f1873a1711eb6acd07c3bc63e29acc230503e9860642d0227",
+   "replay": "09599feb55471f2f1873a1711eb6acd07c3bc63e29acc230503e9860642d0227",
+   "table": "pond-trace-03.csv.gz",
+   "status": "integrated",
+   "sha256": "4dd1282826240596a77cc8a37959fa8b30055dab7eff34bce256afb16a0467a4"
+  },
+  {
+   "key": "281115-peakQ-r60-day268-d2-50-pond",
+   "original": "73e020d43b788c2943ac4cbab7c7ffcf184b7bdc5922b2d8ba2e53def1a05b49",
+   "replay": "73e020d43b788c2943ac4cbab7c7ffcf184b7bdc5922b2d8ba2e53def1a05b49",
+   "table": "pond-trace-04.csv.gz",
+   "status": "integrated",
+   "sha256": "8f7040166c9699ca2fd570f3dd3da7222e023f2b6efad0a402e564bbb7016cd2"
+  },
+  {
+   "key": "321492-peakCross-r120-day268-d2-50-pond",
+   "original": "b9acf2850925b544d063abd7b9b3f477e0e326324617e484b4cb04f11ea34439",
+   "replay": "b9acf2850925b544d063abd7b9b3f477e0e326324617e484b4cb04f11ea34439",
+   "table": "pond-trace-05.csv.gz",
+   "status": "integrated",
+   "sha256": "4151685d3616041f6c989cad985230a60d11fe4167e44cf844cb1a20fb5c37b0"
+  },
+  {
+   "key": "281115-peakQ-r120-day268-d2-50-pond",
+   "original": "682323968a2505fa5608d1809167cb42a15c073e3883f23114679117356d8d3f",
+   "replay": "682323968a2505fa5608d1809167cb42a15c073e3883f23114679117356d8d3f",
+   "table": "pond-trace-06.csv.gz",
+   "status": "integrated",
+   "sha256": "6bc09a03cc198f5982db49b19cd1314adfc6a05afeee8b40073df58eff197197"
+  },
+  {
+   "key": "321492-peakQ-r120-day268-d2-50-pond",
+   "original": "43646af5bc36081d84f03cd51f53baaa0a027c52cf62d20c7e3a061712d0bc48",
+   "replay": "43646af5bc36081d84f03cd51f53baaa0a027c52cf62d20c7e3a061712d0bc48",
+   "table": "pond-trace-07.csv.gz",
+   "status": "integrated",
+   "sha256": "99d626465fcc08c1b0d51be28aab0095d2d462e8a663099602ad22e4fa3586d6"
+  },
+  {
+   "key": "281115-lowSlope-r60-day54-d2-50-pond",
+   "original": "b19cf8879e01da737bdce2da1290ea9c11ee9021e5f5147baabf48ed69b50494",
+   "replay": "b19cf8879e01da737bdce2da1290ea9c11ee9021e5f5147baabf48ed69b50494",
+   "table": "pond-trace-08.csv.gz",
+   "status": "integrated",
+   "sha256": "4bb8268540602b9db60bdf8fc887966f28f8a6651c20327a1c166652290e3d1a"
+  },
+  {
+   "key": "321492-lowSlope-r60-day54-d2-50-pond",
+   "original": "eb33c34d649495a871928c2defabec5a60e3c540458bedd9cd7c09f30f92028c",
+   "replay": "eb33c34d649495a871928c2defabec5a60e3c540458bedd9cd7c09f30f92028c",
+   "table": "pond-trace-09.csv.gz",
+   "status": "integrated",
+   "sha256": "046ce4cafc25fcc498ccb97b43213fc4bb8eaa2e7f4287aea9795dbb06b289e2"
+  },
+  {
+   "key": "321492-peakCross-r60-day54-d2-50-pond",
+   "original": "d1ea6c16863d2fa97a13e9bdedc2d925dae2bced0990ed9fbd35d8538f9014b0",
+   "replay": "d1ea6c16863d2fa97a13e9bdedc2d925dae2bced0990ed9fbd35d8538f9014b0",
+   "table": "pond-trace-10.csv.gz",
+   "status": "integrated",
+   "sha256": "19d0f5fd7564864c204562d206085f51472bbf3d7d6310630e0af96380067092"
+  },
+  {
+   "key": "281115-peakQ-r60-day54-d2-50-pond",
+   "original": "b19cf8879e01da737bdce2da1290ea9c11ee9021e5f5147baabf48ed69b50494",
+   "replay": "b19cf8879e01da737bdce2da1290ea9c11ee9021e5f5147baabf48ed69b50494",
+   "table": "pond-trace-11.csv.gz",
+   "status": "integrated",
+   "sha256": "4089c2a9d369f0c1704a45aa1238ae7e7ba536f82872e3912d7d860716fbbdcf"
+  },
+  {
+   "key": "321492-peakCross-r120-day54-d2-50-pond",
+   "original": "d818f5c73a7bc92b2599ba0e4b18b7254f0f10d40b6514a73b8c455ee66d8439",
+   "replay": "d818f5c73a7bc92b2599ba0e4b18b7254f0f10d40b6514a73b8c455ee66d8439",
+   "table": "pond-trace-12.csv.gz",
+   "status": "integrated",
+   "sha256": "386e163ff28cc4a4de7e62bc0b682c6b7724c069bdd0c3097a95a914631320ee"
+  },
+  {
+   "key": "281115-peakQ-r120-day54-d2-50-pond",
+   "original": "d97fa0512434e1583c79907f039d010ae215cfd607d27885ed81bac41a0eac71",
+   "replay": "d97fa0512434e1583c79907f039d010ae215cfd607d27885ed81bac41a0eac71",
+   "table": "pond-trace-13.csv.gz",
+   "status": "integrated",
+   "sha256": "e2d68d2410925129580246644a3e2f5a3d87722d04dbe5b924922f650207c459"
+  },
+  {
+   "key": "321492-peakQ-r120-day54-d2-50-pond",
+   "original": "673c6edcdc6cdadac1dd6cb7c9ab8dfd3ed564957410f0aafc0f5a56cababdc2",
+   "replay": "673c6edcdc6cdadac1dd6cb7c9ab8dfd3ed564957410f0aafc0f5a56cababdc2",
+   "table": "pond-trace-14.csv.gz",
+   "status": "integrated",
+   "sha256": "45c8ddd4906dd9bd5514e2655469e2fcc5df1546c407f954ec1e9bf2cd0b4b49"
+  },
+  {
+   "key": "281115-lowSlope-r60-day268-d2-25-pond",
+   "original": "162900aee5dc1ae7b9b4d594eb4dab1d295302d5e4f4bf5e1899915f3fd899a7",
+   "replay": "162900aee5dc1ae7b9b4d594eb4dab1d295302d5e4f4bf5e1899915f3fd899a7",
+   "table": "pond-trace-15.csv.gz",
+   "status": "integrated",
+   "sha256": "86a48246c05b79e380ba34ed16703b0a904c67f98623f1e27d6f213577ddda8b"
+  },
+  {
+   "key": "321492-lowSlope-r60-day268-d2-25-pond",
+   "original": "b78e60e2ad0172b23682d6e37941c29b8456debfa008dfc9ca41851c6f5bef0f",
+   "replay": "b78e60e2ad0172b23682d6e37941c29b8456debfa008dfc9ca41851c6f5bef0f",
+   "table": "pond-trace-16.csv.gz",
+   "status": "integrated",
+   "sha256": "1276337b7f143b9551827477176d0b41aed7542bf55d081246db06845d8d8577"
+  },
+  {
+   "key": "321492-peakCross-r60-day268-d2-25-pond",
+   "original": "9116df74cec57093c42affc4f64dcf88c17df439229fe91d58cc51746bf103f0",
+   "replay": "9116df74cec57093c42affc4f64dcf88c17df439229fe91d58cc51746bf103f0",
+   "table": "pond-trace-17.csv.gz",
+   "status": "integrated",
+   "sha256": "a0e848b5609c45db95f78ab347c3628440e2c628f97ca7b9da8f2264a33c99ca"
+  },
+  {
+   "key": "281115-peakQ-r60-day268-d2-25-pond",
+   "original": "162900aee5dc1ae7b9b4d594eb4dab1d295302d5e4f4bf5e1899915f3fd899a7",
+   "replay": "162900aee5dc1ae7b9b4d594eb4dab1d295302d5e4f4bf5e1899915f3fd899a7",
+   "table": "pond-trace-18.csv.gz",
+   "status": "integrated",
+   "sha256": "63bca468faec586c730c3ee967111cbb7d7962714bcf19eec3e7867095c5b600"
+  }
+ ]
+}

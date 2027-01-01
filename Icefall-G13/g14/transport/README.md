@@ -6,6 +6,8 @@ The experiment couples momentum, pressure, finite water, mobile sand and granule
 
 [Protocol](PLAN.md) · [Equations](METHOD.md) · [Controls](CONTROLS.md) · [Admission and tributaries](ADMISSION.md) · [Wet paths and transfer events](CONTACT.md) · [Numerical sensitivity](SENSITIVITY.md) · [Audit](AUDIT.md) · [Replay](REPLAY.md)
 
+The separate [pond outlet experiments](POND_RESULTS.md) use all three measured reservoir sources that the ordinary trials excluded. At 321492 low grade, a 60 m window admitted nearly 19 m³/s. The continuous wet route at shutoff could carry at most 0.529 m³/s in a steady flow at the available head. An observer inside each accepted update shows where the rest of the water went.
+
 ## What changed in the experiment
 
 The [native geometry survey](../valley/README.md) identified channels whose downhill edge lies beside a still steeper transverse slope. Water can leave that edge. The earlier pressure model allowed that escape but lost the arriving momentum. Here every accepted transfer carries both horizontal momentum components and each moving grain class. Integrated pressure, drag and changes of potential are recorded. Resistance supplies limited work for grain pickup. Settling returns material to the same local stock. The resulting change to the actual bed alters wet area, pressure and subsequent fluxes. The solver receives no guidance from the old polyline, nominal widths or bank elevations.

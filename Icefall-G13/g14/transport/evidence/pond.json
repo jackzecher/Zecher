@@ -1,0 +1,231 @@
+{
+ "sources": {
+  "POND.md": "17c11e47cfdf037fb834d86b4ac845b7f178ecb1fd990382fef307d34436e516",
+  "pond.py": "3972508a544cd0240b9f6654866122d81d8e65f2671f61759eb84d2937e638d6",
+  "fall.py": "33014ded1bbc235147b4f1d3f54f84ee181d8b36d4fb386c94cbd20a89f4051e",
+  "fall.inc": "bbcf3444f06e7251ef1ebd8cf68d331dbf14c981ada0f8cf36a5ee9c83d833c4",
+  "field.py": "4d241ca0babd05560ff002afa4b0610046eb55e01cee212954287db2506cb7b1",
+  "patches.py": "6056cb23317f856105a3a3744a1ca95064da3f0d1fa3f491039d227437868bb9"
+ },
+ "crossings": "a0547bdfa85bd0e1378e187a77bba67d82eeb23e5abbe1b2cefa091ec916f7bc",
+ "build": "820eaac6b2ff22729c87d106fd7cd3cb8f2487ffd3f4ecc07b1618b04350b231",
+ "windows": [
+  {
+   "seed": 281115,
+   "label": "peakQ",
+   "radius": 60,
+   "mesh": "b18c737c79814b68449f4dbb356477e3829a954fb423ae204dee84c2a151e208",
+   "upstream": 93178,
+   "raw": {
+    "upstream": 93178,
+    "vertex": 93183,
+    "sill": 0.7984582020668604,
+    "dual": 8.32745537537903,
+    "surface": 4331.486113308475,
+    "bottom_volume": 477.56744255124084,
+    "members": 11,
+    "axis_elevation": 0.7984582020668604,
+    "daily_q": [
+     0.7218392491340637,
+     81.2888412475586
+    ],
+    "axis_xy": [
+     -23.170539301769168,
+     45.16970588233016
+    ],
+    "leg_lengths": [
+     14.6796968818285,
+     19.19228402877856
+    ],
+    "origin_z": 0.01360312078722442,
+    "interface_legs": 2
+   }
+  },
+  {
+   "seed": 281115,
+   "label": "lowSlope",
+   "radius": 60,
+   "mesh": "b18c737c79814b68449f4dbb356477e3829a954fb423ae204dee84c2a151e208",
+   "upstream": 93178,
+   "raw": {
+    "upstream": 93178,
+    "vertex": 93183,
+    "sill": 0.7984582020668604,
+    "dual": 8.32745537537903,
+    "surface": 4331.486113308475,
+    "bottom_volume": 477.56744255124084,
+    "members": 11,
+    "axis_elevation": 0.7984582020668604,
+    "daily_q": [
+     0.7218392491340637,
+     81.2888412475586
+    ],
+    "axis_xy": [
+     -23.170539301769168,
+     45.16970588233016
+    ],
+    "leg_lengths": [
+     14.6796968818285,
+     19.19228402877856
+    ],
+    "origin_z": 0.01360312078722442,
+    "interface_legs": 2
+   }
+  },
+  {
+   "seed": 281115,
+   "label": "peakQ",
+   "radius": 120,
+   "mesh": "e14bd7ca80579168104d9639eef03665e58736eefc445e04dcdb04160fb8931a",
+   "upstream": 93178,
+   "raw": {
+    "upstream": 93178,
+    "vertex": 93183,
+    "sill": 0.7984582020668604,
+    "dual": 8.32745537537903,
+    "surface": 4331.486113308475,
+    "bottom_volume": 477.56744255124084,
+    "members": 11,
+    "axis_elevation": 0.7984582020668604,
+    "daily_q": [
+     0.7218392491340637,
+     81.2888412475586
+    ],
+    "axis_xy": [
+     -23.170539301769168,
+     45.16970588233016
+    ],
+    "leg_lengths": [
+     14.6796968818285,
+     19.19228402877856
+    ],
+    "origin_z": 0.01360312078722442,
+    "interface_legs": 2
+   }
+  },
+  {
+   "seed": 321492,
+   "label": "peakCross",
+   "radius": 60,
+   "mesh": "b360519aab4987ad1fc80bcdbcacccffb9cf2d78b501a072f990f3a01ac206a9",
+   "upstream": 594006,
+   "raw": {
+    "upstream": 594006,
+    "vertex": 594010,
+    "sill": 87.13484310786389,
+    "dual": 12.672782641511338,
+    "surface": 420.4153239532152,
+    "bottom_volume": 196.78125045654025,
+    "members": 1,
+    "axis_elevation": 87.13484310786389,
+    "daily_q": [
+     0.0009292952017858624,
+     0.06300469487905502
+    ],
+    "axis_xy": [
+     -24.691677698949206,
+     -7.619125016328326
+    ],
+    "leg_lengths": [
+     18.985487146594668,
+     19.874709362606232
+    ],
+    "origin_z": 55.62372584709912,
+    "interface_legs": 2
+   }
+  },
+  {
+   "seed": 321492,
+   "label": "lowSlope",
+   "radius": 60,
+   "mesh": "8defe7c73e29ee0206f5288db1458aa2f46f98eb7b3bc30b54d9f6debb715439",
+   "upstream": 193556,
+   "raw": {
+    "upstream": 193556,
+    "vertex": 193552,
+    "sill": 5.536703215419941,
+    "dual": 17.39674578434536,
+    "surface": 356.76177011568825,
+    "bottom_volume": 23.07688830387037,
+    "members": 1,
+    "axis_elevation": 5.536703215419941,
+    "daily_q": [
+     0.1547442227602005,
+     22.015933990478516
+    ],
+    "axis_xy": [
+     36.90329656153699,
+     4.481293060856842
+    ],
+    "leg_lengths": [
+     29.04608586938648,
+     18.11717159877369
+    ],
+    "origin_z": 2.789253150200432,
+    "interface_legs": 2
+   }
+  },
+  {
+   "seed": 321492,
+   "label": "peakQ",
+   "radius": 120,
+   "mesh": "f75d4a1bcf6fd732a8433c25b5eaadb9dfe91a2f3325e7b616549b2207be3e57",
+   "upstream": 193556,
+   "raw": {
+    "upstream": 193556,
+    "vertex": 193552,
+    "sill": 5.536703215419941,
+    "dual": 17.39674578434536,
+    "surface": 356.76177011568825,
+    "bottom_volume": 23.07688830387037,
+    "members": 1,
+    "axis_elevation": 5.536703215419941,
+    "daily_q": [
+     0.1547442227602005,
+     22.015933990478516
+    ],
+    "axis_xy": [
+     77.04209586777506,
+     56.274511972234905
+    ],
+    "leg_lengths": [
+     29.04608586938648,
+     18.11717159877369
+    ],
+    "origin_z": 0.05207913099200051,
+    "interface_legs": 2
+   }
+  },
+  {
+   "seed": 321492,
+   "label": "peakCross",
+   "radius": 120,
+   "mesh": "8c697fc6dac478ad5a5b7cf612eba97ea9f699e7eabae68e55e49e61c451ae7e",
+   "upstream": 594006,
+   "raw": {
+    "upstream": 594006,
+    "vertex": 594010,
+    "sill": 87.13484310786389,
+    "dual": 12.672782641511338,
+    "surface": 420.4153239532152,
+    "bottom_volume": 196.78125045654025,
+    "members": 1,
+    "axis_elevation": 87.13484310786389,
+    "daily_q": [
+     0.0009292952017858624,
+     0.06300469487905502
+    ],
+    "axis_xy": [
+     -24.691677698949206,
+     -7.619125016328326
+    ],
+    "leg_lengths": [
+     18.985487146594668,
+     19.874709362606232
+    ],
+    "origin_z": 43.480621819299536,
+    "interface_legs": 2
+   }
+  }
+ ]
+}

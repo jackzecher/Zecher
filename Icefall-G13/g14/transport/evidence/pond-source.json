@@ -1,0 +1,10 @@
+{
+ "files": {
+  "pond-links.csv.gz": "d1ffceaa5ea64e2c14cac8f11f3caa899e254cd7b2e94f71b30dce89487d9649",
+  "pond-triangles.csv.gz": "49ad6fd11c5f9e9de4091a364a6d106ceed1187d877924c692869537a2f6ed13",
+  "pond-routes.csv.gz": "0d0859dcda0eb12d428a432966c034c41585190ee9407da8d70abf9a0f40a103",
+  "pond-source.csv": "f78e97e3e95cd7dca49ad1de9cc2643ebf55f19e72cebee3d687e8c7c7aa66a9"
+ },
+ "protocol": "28e96b69b003ce82d5af0a7746a685e6d76ea0c636f0699bc78e883119ef5e0e",
+ "source": "e06858e06d1dfa28dbef460e123f480c3b6250dcd842c8fdadfd53c673dc69ee"
+}
