@@ -1,0 +1,3287 @@
+[
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 18,
+  "tilt": 56,
+  "request_m": 28900,
+  "actual_deg": 56,
+  "range_m": 28900
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 44.033547712567355,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 44.033547712567355,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 44.03354771256736,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 44.04367893305718,
+  "range_m": 175.00000000000003
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 44.04367893305718,
+  "range_m": 350.00000000000006
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 44.04367893305718,
+  "range_m": 1550.0000000000002
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 40.34312401719181,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 40.34312401719181,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 40.34312401719182,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 40.354510838828446,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 40.354510838828446,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 40.35451083882845,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 28.138660504349044,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 28.138660504349044,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 28.13866050434904,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 28.15390265875402,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 28.15390265875402,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 28.15390265875402,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9.852604333423068,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 20.675513158703627,
+  "range_m": 174.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 20.675513158703627,
+  "range_m": 349.9999999999999
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 22.456504766399274,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 20.692671920814806,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 20.692671920814806,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 22.473246880968496,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 34.999818208671066,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 34.999818208671066,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 34.99981820867107,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 35.012971074898715,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 35.012971074898715,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 35.012971074898715,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 40.22630378091185,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 41.058648387125714,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 41.058648387125714,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 40.23773002883616,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 41.06979317244456,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 0,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 41.06979317244456,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": -25,
+  "tilt": 39,
+  "request_m": 5600,
+  "actual_deg": 41.83389970130765,
+  "range_m": 5600
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 44.033547712567355,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 44.033547712567355,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 44.03354771256736,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 44.04367893305718,
+  "range_m": 175.00000000000003
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 44.04367893305718,
+  "range_m": 350.00000000000006
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 44.04367893305718,
+  "range_m": 1550.0000000000002
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 40.34312401719181,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 40.34312401719181,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 40.34312401719182,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 40.354510838828446,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 40.354510838828446,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 40.35451083882845,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 28.138660504349044,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 28.138660504349044,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 28.13866050434904,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 28.15390265875402,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 28.15390265875402,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 28.15390265875402,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9.852604333423068,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 20.675513158703627,
+  "range_m": 174.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 20.675513158703627,
+  "range_m": 349.9999999999999
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 22.456504766399274,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 20.692671920814806,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 20.692671920814806,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 22.473246880968496,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 34.999818208671066,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 34.999818208671066,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 34.99981820867107,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 35.012971074898715,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 35.012971074898715,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 35.012971074898715,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 40.22630378091185,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 41.058648387125714,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 41.058648387125714,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 40.23773002883616,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 41.06979317244456,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 1,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 41.06979317244456,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 25,
+  "tilt": 27,
+  "request_m": 3600,
+  "actual_deg": 27.198391894862468,
+  "range_m": 3599.9999999999995
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 30.53801214371247,
+  "range_m": 174.99999999999997
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 30.53801214371247,
+  "range_m": 349.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 30.53801214371247,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 30.552553178018698,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 30.552553178018698,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 30.552553178018698,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 43.41347988400178,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 43.41347988400178,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 43.41347988400178,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 43.423823021253504,
+  "range_m": 175.00000000000003
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 43.423823021253504,
+  "range_m": 350.00000000000006
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 43.423823021253504,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 47.54802112366024,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 47.54802112366024,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 47.548021123660256,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 47.55695123381888,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 47.55695123381888,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 47.55695123381888,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 44.398668953230285,
+  "range_m": 174.99999999999997
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 44.398668953230285,
+  "range_m": 349.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 44.39866895323029,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 44.408675310081115,
+  "range_m": 174.99999999999997
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 44.408675310081115,
+  "range_m": 349.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 44.408675310081115,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 39.69890684465589,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 39.69890684465589,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 39.69890684465589,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 39.710510741084995,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 39.710510741084995,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 39.71051074108499,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 22.633990914479185,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 22.633990914479185,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 22.633990914479185,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 22.65069001167142,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 22.65069001167142,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 22.65069001167142,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 11.084068554965178,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 2,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 42,
+  "tilt": 40,
+  "request_m": 4600,
+  "actual_deg": 40,
+  "range_m": 4600
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 11.865239438023947,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 9,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 9,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 9,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 14.999999999999998,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 14.999999999999998,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 3,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 15.000000000000002,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 18,
+  "tilt": 50,
+  "request_m": 1550,
+  "actual_deg": 77.27193318550451,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 76.25102495209173,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 76.25102495209173,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 0,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 76.25102495209173,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 76.25213225964139,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 76.25213225964139,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 0,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 76.25213225964139,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 74.88011900877224,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 74.88011900877224,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 30,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 74.88011900877223,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 74.88145274073791,
+  "range_m": 174.99999999999997
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 74.88145274073791,
+  "range_m": 349.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 30,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 74.88145274073791,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 52.87283558680135,
+  "range_m": 175.00000000000003
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 52.87283558680135,
+  "range_m": 350.00000000000006
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 60,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 52.87283558680135,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 52.87997670384271,
+  "range_m": 174.99999999999997
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 52.87997670384271,
+  "range_m": 349.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 60,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 52.87997670384271,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 66.29181488390617,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 66.29181488390617,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 90,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 66.29181488390617,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 66.2949839144907,
+  "range_m": 174.99999999999997
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 66.2949839144907,
+  "range_m": 349.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 90,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 66.2949839144907,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 73.67639008622656,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 73.67639008622656,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 120,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 73.67639008622656,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 73.67793863195841,
+  "range_m": 175.00000000000003
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 73.67793863195841,
+  "range_m": 350.00000000000006
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 120,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 73.67793863195843,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 78.79436872485739,
+  "range_m": 174.99999999999997
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 78.79436872485739,
+  "range_m": 349.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 150,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 78.79436872485739,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 78.79510903558096,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 78.79510903558096,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 150,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 78.79510903558096,
+  "range_m": 1550.0000000000002
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 80.99209292245668,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 80.99209292245668,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 180,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 80.99209292245668,
+  "range_m": 1549.9999999999998
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 80.9925734935524,
+  "range_m": 175.00000000000003
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 80.9925734935524,
+  "range_m": 350.00000000000006
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 180,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 80.9925734935524,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 81.00205919792324,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 81.00205919792324,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 210,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 81.00205919792324,
+  "range_m": 1550.0000000000002
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 81.0025387149862,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 81.0025387149862,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 210,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 81.0025387149862,
+  "range_m": 1550.0000000000002
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 76.91631102229292,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 76.91631102229292,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 240,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 76.91631102229292,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 76.91731559107879,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 76.91731559107879,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 240,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 76.91731559107879,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 52.21303528399488,
+  "range_m": 174.99999999999997
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 52.21303528399488,
+  "range_m": 349.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 270,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 52.213035283994884,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 52.22039433345321,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 52.22039433345321,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 270,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 52.2203943334532,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 58.05913089607019,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 58.05913089607019,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 300,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 58.05913089607019,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 58.064617148154476,
+  "range_m": 175
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 58.064617148154476,
+  "range_m": 350
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 300,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 58.064617148154476,
+  "range_m": 1550
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 175,
+  "actual_deg": 56.17739532200454,
+  "range_m": 174.99999999999997
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 350,
+  "actual_deg": 56.17739532200454,
+  "range_m": 349.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 330,
+  "tilt": 9,
+  "request_m": 1550,
+  "actual_deg": 56.17739532200455,
+  "range_m": 1550.0000000000002
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 175,
+  "actual_deg": 56.18346846475918,
+  "range_m": 174.99999999999997
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 350,
+  "actual_deg": 56.18346846475918,
+  "range_m": 349.99999999999994
+ },
+ {
+  "seed": 321492,
+  "site": 4,
+  "angle": 330,
+  "tilt": 15,
+  "request_m": 1550,
+  "actual_deg": 56.18346846475919,
+  "range_m": 1549.9999999999998
+ }
+]
