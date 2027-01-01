@@ -6,8 +6,8 @@
 
 - Today's islands stand 8 to 12 m higher and have 1 to 7 km² less gentle lowland. Both seeds and both roundings agree.
 - At quarter steps the height 200,000 years ago still rises, by a bit more than a third of the first gain. On 281115 half of the lost gentle lowland comes back.
-- **The main cause is found: waves act in one long bunch per step.** With half steps but waves bunched as before, the height gain is gone. See [the last section](#results-what-depends-on-the-step).
-- So I would not adopt halving. Letting waves take turns with the other processes more often looks like the better repair. That is not built or tested yet.
+- **The main cause is found: in a long step waves act for 25,000 years without a break, at one sea level.** With half steps but waves bunched as before, the height gain is gone. It takes both, the missing break and the still sea. See [what depends on the step](#results-what-depends-on-the-step) and [the paired test](#gpt-task-21-the-sea-level-of-the-waves-or-their-timing).
+- So I would not adopt halving. Letting waves take turns with the other processes more often, each time at the sea level of its date, looks like the better repair. That is not built or tested over a whole history.
 
 GPT task 19. Registered 1 January 2027, 16:37 UTC, before the runs. Three repairs at the soil rate of the model, seeds 281115 and 321492.
 
@@ -201,5 +201,35 @@ Changing only the sea level of the waves is not clean by itself, for three reaso
 16. The sea level of the waves alone brings back less than a third of the missing wave erosion, on both seeds.
 17. Back to back at their own dates, the attacks bring back at least half, on both seeds.
 18. Drawing the sea map anew before each attack changes wave erosion by less than 2 km³.
+
+**Result: it takes both.** Waves take as much as in the full-step run only when they act for 25,000 years without a break **and** at one sea level. The sea level alone does not do it. It makes the gap larger. Without a break but at two sea levels, under a third comes back. So a long step overstates wave erosion because it holds the sea still for 25,000 years with nothing in between.
+
+Changes against the full-step run, 281115 / 321492, rock and ground in km³:
+
+| Wave attack | Waves, rock | Share of the gap closed | Waves, all ground | Soil making | Mean height, m | Land, km² | Debris moved to the sea |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Every step, own dates | −18.1 / −18.2 | 1 / 2% | −19.6 / −18.5 | +21.2 / +19.4 | +5.8 / +10.7 | +8.0 / +0.7 | 0 / 0 |
+| Every step, **sea of the end of the pair** | −19.9 / −24.2 | −8 / −30% | −28.8 / −34.4 | +22.8 / +24.3 | +6.4 / +13.5 | +1.9 / −2.4 | 24 / 25 |
+| **Back to back**, own dates | −12.8 / −13.2 | 30 / 29% | −12.1 / −13.0 | +17.0 / +15.1 | +5.2 / +8.4 | +0.9 / −2.1 | 18 / 18 |
+| **Back to back, sea of the end of the pair** | −4.5 / −5.2 | 76 / 72% | −7.7 / −9.7 | +11.6 / +9.5 | −3.0 / +1.7 | +4.8 / +0.6 | 0 / 0 |
+
+Published controls: half steps −18.4 / −18.6 rock, waves bunched −5.3 / −5.2, which is 71 / 72% closed. The first and last row repeat them closely, so the added map drawing does no harm.
+
+| Wave attack | Waves, rock, by 8 million years ago | by 5 | by 3 | Shore under attack, km² times million years | Mean connected sea, km² |
+|---|---:|---:|---:|---:|---:|
+| Every step, own dates | −2.0 / −1.6 | −8.7 / −6.9 | −15.7 / −15.8 | 47.1 / 41.6 | 1346 / 1370 |
+| Every step, **sea of the end of the pair** | −4.7 / −2.6 | −11.3 / −11.6 | −17.7 / −21.5 | 51.1 / 45.2 | 1348 / 1371 |
+| **Back to back**, own dates | −1.1 / −0.2 | −5.4 / −3.1 | −10.6 / −11.0 | 48.2 / 42.1 | 1350 / 1375 |
+| **Back to back, sea of the end of the pair** | −0.3 / −0.0 | −2.7 / −2.2 | −4.5 / −4.6 | 45.8 / 40.6 | 1351 / 1374 |
+
+- **Attack time is not the reason.** All four runs have 664 attacks and 8.3 million wave years. The area of shore under attack differs by about a tenth, and the run with the most rock taken has the least of it.
+- **Sampling of connected sea is not the reason over stage 1.** Its mean differs by at most 5 km² in about 1,350. GPT found 114 to 129 km² for the last step alone. Over the whole stage such differences nearly cancel.
+- **Guesses:** 16 true, 17 false, 18 true.
+
+**Limits.** One run per seed for each variant, stage 1 only. In two of the four, 18 to 25 km³ of wave debris had to be moved to the nearest sea. That changes where it ends up, but not how much there is. Undercutting of cliffs is stored per place, not per level, so a notch begun at one sea level counts at the next. Worst sediment error 2·10⁻¹⁰.
+
+**Failed first set.** The first eight runs, with the code of commit `17a7f5e`, are not valid. My extra map drawing also overwrote the ground that the lake repair remembers from the routing of the step. Loose ground then spread on dry slopes, and bare rock rose to 21 to 26% of land instead of 8 to 10%. The run that should have changed nothing showed it. All eight were repeated.
+
+Commands, once per seed, `BUILD` is an untouched build of the fast engine: `python steps.py BUILD SEED OUT 12500 soil=follow lakes=real waves=own coastevery=1`, then with `waves=parent`, and both again with `coastevery=2`. Numbers: [the pairs](evidence/early_steps/paired-waves.json), by date for [281115](evidence/early_steps/books/281115-waves.json) and [321492](evidence/early_steps/books/321492-waves.json).
 
 Numbers: [books by date](evidence/early_steps/books/281115.json) for [both seeds](evidence/early_steps/books/321492.json), [one change at a time](evidence/early_steps/one-change.json). Made with `steps.py` and `step_books.py`.

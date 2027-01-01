@@ -44,10 +44,11 @@ class Split:
             e = np.ascontiguousarray(s.exposure(z)).copy(); tot += s.lib.coast13(N, p, nb, L, A, oc, v(e), rate, d(z), d(h), notch, bed, sed, load, wear)
         if s.sea == 'shared': np.ctypeslib.as_array(ct.cast(ex, ct.POINTER(ct.c_double)), (N,))[:] = e
         return tot
+    # connected() calls the bare library: through Lakes it would overwrite the ground that lakes=real remembers from the routing of the step
     def paired(s, N, p, nb, L, A, oc, ex, rate, sea, dt, notch, bed, sed, load, wear, parts=4):
         I, v, d = s.isl, s.form.v, s.form.d; M, odd = I.mesh, I.step % 2; get = lambda q, c: np.ctypeslib.as_array(ct.cast(q, ct.POINTER(c)), (N,)); ocean, expo, ld, b = get(oc, ct.c_uint8), get(ex, ct.c_double), get(load, ct.c_double), I.f['bed']; tot = 0.
         end = I.t + (1 if odd else 2) * dt; ends = [I.t + dt] if s.ce == 1 else [I.t, I.t + dt] if odd else []
-        def connected(z): o, w, ln = np.empty(N, 'u1'), np.empty(N), np.empty(N); rc, od = np.empty(N, 'i4'), np.empty(N, 'i4'); s.lib.route(N, v(M.p), v(M.nb), v(M.L), v(b), v(s.ice), v(M.rim), d(z), v(o), v(w), v(rc), v(ln), v(od)); return o
+        def connected(z): o, w, ln = np.empty(N, 'u1'), np.empty(N), np.empty(N); rc, od = np.empty(N, 'i4'), np.empty(N, 'i4'); getattr(s.lib, 'lib', s.lib).route(N, v(M.p), v(M.nb), v(M.L), v(b), v(s.ice), v(M.rim), d(z), v(o), v(w), v(rc), v(ln), v(od)); return o
         if s.edge is None or s.edge[0] is not M: s.edge = M, np.repeat(np.arange(N), np.diff(M.p))
         i = s.edge[1]
         for t in ends:
