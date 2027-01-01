@@ -1,0 +1,24 @@
+> validation/viewer_smoke.py out/Icefall-G13.html evidence/screens/3d
+warning [.WebGL-0x30b4003c1000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+281115 ['h', 'A', 'id', 'z', 'spatial', 'counts']
+281115 9 [0, False, 0, -1]
+281115 14 [0, False, 14, -1]
+bookmark ['Saved 1 (1473 m)', 0, 'Saved on this device']
+warning [.WebGL-0x30b4003c1000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x30b4003c1000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x30b4003c1000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+281115 summit [0, False, {'x': 11530, 'y': 13730, 'z': 1475.5397644364693, 'd': 1800, 'yaw': 0, 'pitch': 31}, 1]
+281115 river [0, False, {'x': 11748.333984375, 'y': 5417.03515625, 'z': 0.538482698111693, 'd': 205, 'yaw': 0, 'pitch': 46}, 1]
+281115 near [0, False, {'x': 11748.333984375, 'y': 5417.03515625, 'z': 0.538482698111693, 'd': 56, 'yaw': 0, 'pitch': 32}, 0]
+281115 valley [0, False, {'x': 11761.15234375, 'y': 5415.322265625, 'z': 0.538482698111693, 'd': 620, 'yaw': 0, 'pitch': 34}, 0]
+281115 random [0, False, {'x': 14250, 'y': 10730, 'z': 164.79745482191174, 'd': 175, 'yaw': 138, 'pitch': 29}, 1]
+321492 ['h', 'A', 'id', 'z', 'spatial', 'counts']
+321492 9 [0, False, 0, -1]
+321492 14 [0, False, 14, -1]
+bookmark ['Saved 2 (1430 m)', 0, 'Saved on this device']
+321492 summit [0, False, {'x': 12710, 'y': 14510, 'z': 1431.2267761365638, 'd': 1800, 'yaw': 0, 'pitch': 31}, 1]
+321492 river [0, False, {'x': 11180.955078125, 'y': 8355.2001953125, 'z': 4.2864685229342285, 'd': 205, 'yaw': 0, 'pitch': 46}, 1]
+321492 near [0, False, {'x': 11180.955078125, 'y': 8355.2001953125, 'z': 4.2864685229342285, 'd': 56, 'yaw': 0, 'pitch': 32}, 0]
+321492 valley [0, False, {'x': 11166.998046875, 'y': 8340.509765625, 'z': 3.4801330852587853, 'd': 620, 'yaw': 0, 'pitch': 34}, 0]
+321492 random [0, False, {'x': 16310, 'y': 9010, 'z': 518.1600646472016, 'd': 175, 'yaw': 145, 'pitch': 29}, 1]
+Page errors []

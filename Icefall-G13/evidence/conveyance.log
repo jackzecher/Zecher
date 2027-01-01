@@ -1,0 +1,3 @@
+PASS 3600 cross sections; maximum relative error in mean and bankfull discharge 5.327849272873664e-12 6.942668662190954e-12
+PASS area and perimeter against independent quadrature
+PASS bent sections, positive Jacobian and area, wet perimeter and conveyance 7.924216838262055e-12

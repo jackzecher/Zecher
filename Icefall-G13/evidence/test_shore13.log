@@ -1,0 +1,20 @@
+PASS barrier closed isolated m3 420.0 far side total m3 0.0
+PASS barrier open isolated m3 0.0 far side total m3 116.28827
+PASS barrier grounded isolated m3 420.0 far side total m3 0.0
+PASS tide cannot cross a dry sill
+PASS large-pulse volume & cap [ 3.91310320e+09  8.43607917e+07  2.53600834e+06  4.00000000e+09
+  0.00000000e+00  1.51563921e+09  2.39746399e+09 -9.53674316e-07] maximum elevation 0.5000000000000071
+PASS no source gives zero deposition
+PASS wave stirring reduces fine capture (quiet/open) [np.float64(47.88894496186723), np.float64(1.7835692236043574)]
+PASS channel inlet momentum [np.float64(-2.844610019668554), np.float64(2.844610019668555)]
+PASS soft retreat, dx dt actual 10 25 500.0
+PASS soft retreat, dx dt actual 10 250 500.0
+PASS soft retreat, dx dt actual 10 1000 500.0
+PASS soft retreat, dx dt actual 20 25 500.0
+PASS soft retreat, dx dt actual 20 250 500.0
+PASS soft retreat, dx dt actual 20 1000 500.0
+PASS soft retreat, dx dt actual 40 25 500.0
+PASS soft retreat, dx dt actual 40 250 500.0
+PASS soft retreat, dx dt actual 40 1000 500.0
+timing, regular all-water mesh seconds 25600 0.019095366499641386
+timing, regular all-water mesh seconds 102400 0.34189589400011755

@@ -1,0 +1,21 @@
+{
+  "lowered_by_substrate": 590822,
+  "head_restricted": 22488,
+  "seed": "281115",
+  "knots": 32716,
+  "panels": 32,
+  "spacing_m": 0.05,
+  "inversion_error": 2.07458494827506e-11,
+  "stage_minus_nominal_m": [
+    0.0,
+    0.0,
+    0.0,
+    0.03876458507786751,
+    0.13030785588015886,
+    2.5325927734375
+  ],
+  "ponded": 879,
+  "beyond_bank": 321,
+  "max_velocity": 4.239735852177491,
+  "original_fields_sha256": "9cc7e94081558b5e186545d8c102c77d9c37e134714e9d6caea0b22d3661c55c"
+}

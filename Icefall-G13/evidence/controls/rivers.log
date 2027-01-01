@@ -1,0 +1,58 @@
+{'seed': '281115', 'segments': 31660, 'zeroLength': 0, 'profiles': 94980, 'centerDry': 4373, 'profiles17Dry': 65, 'profiles129Dry': 49, 'disconnectedSamples': 3306, 'highestFlowDry': 0.14342935383319855}
+{'seed': '321492', 'segments': 21460, 'zeroLength': 0, 'profiles': 64380, 'centerDry': 3415, 'profiles17Dry': 36, 'profiles129Dry': 31, 'disconnectedSamples': 2642, 'highestFlowDry': 0.0901246890425682}
+281115 32716 {'step': 0.05, 'lag': 6534, 'dry': 1558, 'higherThanDatum': 1496, 'worstDryFlow': 4.052821159362793, 'worstIndex': 21092, 'maxClosure': 2.384185791015625e-07, 'wetChanges': 0, 'maxBedChange': 0, 'maxTopChange': 0} 2 0.0023193359375 0 True
+dense RGB24 vs float, dx 1.0 n 704 max difference m 0.0001220703125
+dense RGB24 vs float, dx 0.5 n 1471 max difference m 0.0001220703125
+dense RGB24 vs float, dx 0.25 n 3021 max difference m 0.0001220703125
+281115 1 drop 57.86 flight [1.55 1.47 1.47] below 30 m
+281115 2 drop 55.85 flight [1.27 1.2  1.2 ] below 30 m
+281115 3 drop 49.99 flight [1.49 1.49 1.49] below 30 m
+281115 4 drop 45.68 flight [0.83 0.79 0.79] below 30 m
+281115 5 drop 42.56 flight [1.01 0.75 0.75] below 30 m
+281115 6 drop 42.15 flight [3.54 3.54 3.53] below 30 m
+281115 7 drop 40.9 flight [0.88 0.89 0.89] below 30 m
+281115 8 drop 38.6 flight [1.55 1.67 1.57] below 30 m
+281115 9 drop 38.39 flight [0.71 0.72 0.72] below 30 m
+281115 10 drop 37.56 flight [0.62 0.51 0.51] below 30 m
+281115 11 drop 34.99 flight [0.55 0.48 0.48] below 30 m
+281115 12 drop 34.43 flight [0.8  1.28 0.63] below 30 m
+281115 13 drop 32.65 flight [0.9  0.79 0.79] below 30 m
+281115 14 drop 32.13 flight [0.44 0.36 0.36] below 30 m
+281115 15 drop 31.92 flight [0.67 0.68 0.69] below 30 m
+281115 16 drop 31.14 flight [0.38 0.4  0.38] below 30 m
+281115 17 drop 31.13 flight [0.68 0.51 0.51] below 30 m
+281115 18 drop 30.93 flight [1.22 1.16 1.14] below 30 m
+281115 19 drop 30.53 flight [0.65 0.6  0.64] below 30 m
+281115 20 drop 30.27 flight [0.92 0.8  0.72] below 30 m
+321492 22139 {'step': 0.05, 'lag': 4173, 'dry': 1209, 'higherThanDatum': 1154, 'worstDryFlow': 1.0714095830917358, 'worstIndex': 3615, 'maxClosure': 1.1920928955078125e-07, 'wetChanges': 0, 'maxBedChange': 0, 'maxTopChange': 0} 0 0.00201416015625 1 True
+dense RGB24 vs float, dx 1.0 n 1277 max difference m 0.0001220703125
+dense RGB24 vs float, dx 0.5 n 2745 max difference m 0.0001220703125
+dense RGB24 vs float, dx 0.25 n 5834 max difference m 0.0001220703125
+321492 1 drop 76.12 flight [6.46 6.47 6.47] below 30 m
+321492 2 drop 52.48 flight [ 9.9 10.1 10. ] below 30 m
+321492 3 drop 46.27 flight [1.43 1.2  1.23] below 30 m
+321492 4 drop 41.51 flight [2.01 2.09 2.03] below 30 m
+321492 5 drop 41.39 flight [1.53 1.47 1.41] below 30 m
+321492 6 drop 40.09 flight [0.67 0.63 0.63] below 30 m
+321492 7 drop 37.16 flight [0.77 0.94 0.08] below 30 m
+321492 8 drop 36.62 flight [1.19 1.41 0.95] below 30 m
+321492 9 drop 36.33 flight [1.34 1.31 1.35] below 30 m
+321492 10 drop 34.57 flight [1.08 0.83 0.84] below 30 m
+321492 11 drop 34.11 flight [1.47 1.35 1.49] below 30 m
+321492 12 drop 33.93 flight [1.81 0.   0.01] below 30 m
+321492 13 drop 33.5 flight [0.72 0.55 0.09] below 30 m
+321492 14 drop 33.28 flight [0.73 0.46 0.4 ] below 30 m
+321492 15 drop 33.23 flight [1.19 1.18 1.21] below 30 m
+321492 16 drop 32.75 flight [0.75 0.47 0.48] below 30 m
+321492 17 drop 32.57 flight [0.87 0.73 0.91] below 30 m
+321492 18 drop 32.56 flight [0.45 0.42 0.42] below 30 m
+321492 19 drop 32.51 flight [0.62 0.74 0.73] below 30 m
+321492 20 drop 31.9 flight [1.72 1.73 1.52] below 30 m
+321492 21 drop 31.83 flight [0.57 0.54 0.5 ] below 30 m
+321492 22 drop 31.63 flight [1.34 0.79 0.93] below 30 m
+321492 23 drop 31.62 flight [0.54 0.46 0.46] below 30 m
+321492 24 drop 31.09 flight [0.38 0.25 0.42] below 30 m
+321492 25 drop 30.85 flight [0.37 0.35 0.35] below 30 m
+321492 26 drop 30.79 flight [0.61 0.56 0.56] below 30 m
+321492 27 drop 30.57 flight [0.69 0.67 0.62] below 30 m
+321492 28 drop 30.32 flight [0.65 0.57 0.56] below 30 m

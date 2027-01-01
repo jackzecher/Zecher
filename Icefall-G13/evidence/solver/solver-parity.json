@@ -1,0 +1,178 @@
+{
+  "281115_120m": {
+    "legacy": {
+      "cpu_s": [
+        0.12004437800000001,
+        0.09312125500000001,
+        0.07901535699999995
+      ],
+      "median_cpu_s": 0.09312125500000001,
+      "iterations": 70,
+      "capped": false,
+      "true_residual_m": 0.009113219264661687,
+      "limit_m": 0.015,
+      "abs_sediment_volume_error_m3": 2.0954757928848267e-09,
+      "transport_m3": 159900701.22314906,
+      "difference_with_uninstrumented_legacy_m": 1.1670664434859646e-11,
+      "old_residual_if_face_symmetry_enforced_m": 7.885524507600564
+    },
+    "symmetric": {
+      "cpu_s": [
+        0.07124582200000007,
+        0.060328848999999796,
+        0.056534976999999875
+      ],
+      "median_cpu_s": 0.060328848999999796,
+      "iterations": 17,
+      "capped": false,
+      "true_residual_m": 0.005129089147744903,
+      "limit_m": 0.015,
+      "abs_sediment_volume_error_m3": 9.313225746154785e-10,
+      "transport_m3": 159612498.83566225,
+      "report": [
+        21415.0,
+        100294.0,
+        1401.0,
+        0.005129089146654982,
+        0.015,
+        0.0,
+        2530.900416460086,
+        17.0
+      ],
+      "max_change_compared_with_old_m": 9.233126258647324,
+      "speedup": 1.5435609421290357
+    }
+  },
+  "281115_60m": {
+    "legacy": {
+      "cpu_s": [
+        5.436271146,
+        3.9755725580000005,
+        2.681187372
+      ],
+      "median_cpu_s": 3.9755725580000005,
+      "iterations": 900,
+      "capped": true,
+      "true_residual_m": 0.4764735043485513,
+      "limit_m": 0.015,
+      "abs_sediment_volume_error_m3": 2.2118911147117615e-09,
+      "transport_m3": 163791229.676472,
+      "difference_with_uninstrumented_legacy_m": 7.397460421998403e-11,
+      "old_residual_if_face_symmetry_enforced_m": 22.615295196737467
+    },
+    "symmetric": {
+      "cpu_s": [
+        0.5978777859999997,
+        0.39180460800000105,
+        0.39362861299999885
+      ],
+      "median_cpu_s": 0.39362861299999885,
+      "iterations": 30,
+      "capped": false,
+      "true_residual_m": 0.008460061698848165,
+      "limit_m": 0.015,
+      "abs_sediment_volume_error_m3": 4.656612873077393e-10,
+      "transport_m3": 159173349.25334865,
+      "report": [
+        95995.0,
+        475860.0,
+        5548.0,
+        0.008460061699258123,
+        0.015,
+        0.0,
+        9731.618865171635,
+        30.0
+      ],
+      "max_change_compared_with_old_m": 27.193231301267048,
+      "speedup": 10.099805823821075
+    }
+  },
+  "321492_120m": {
+    "legacy": {
+      "cpu_s": [
+        0.06171488100000033,
+        0.06450992000000078,
+        0.07165691799999863
+      ],
+      "median_cpu_s": 0.06450992000000078,
+      "iterations": 67,
+      "capped": false,
+      "true_residual_m": 0.010649358293409072,
+      "limit_m": 0.015,
+      "abs_sediment_volume_error_m3": 1.0477378964424133e-09,
+      "transport_m3": 126515315.29048967,
+      "difference_with_uninstrumented_legacy_m": 8.846257060213247e-12,
+      "old_residual_if_face_symmetry_enforced_m": 16.614532441300987
+    },
+    "symmetric": {
+      "cpu_s": [
+        0.04320873900000066,
+        0.049560084000001225,
+        0.04331546399999908
+      ],
+      "median_cpu_s": 0.04331546399999908,
+      "iterations": 17,
+      "capped": false,
+      "true_residual_m": 0.013583309398075727,
+      "limit_m": 0.015,
+      "abs_sediment_volume_error_m3": 1.7462298274040222e-09,
+      "transport_m3": 125283402.29866153,
+      "report": [
+        18556.0,
+        90854.0,
+        1240.0,
+        0.013583309398531892,
+        0.015,
+        0.0,
+        2611.0397332037323,
+        17.0
+      ],
+      "max_change_compared_with_old_m": 31.407332056361824,
+      "speedup": 1.4893046049328282
+    }
+  },
+  "321492_60m": {
+    "legacy": {
+      "cpu_s": [
+        0.7002957529999989,
+        0.4054768309999979,
+        0.42889225799999764
+      ],
+      "median_cpu_s": 0.42889225799999764,
+      "iterations": 157,
+      "capped": false,
+      "true_residual_m": 0.01410195669445713,
+      "limit_m": 0.015,
+      "abs_sediment_volume_error_m3": 6.984919309616089e-10,
+      "transport_m3": 130321158.69382444,
+      "difference_with_uninstrumented_legacy_m": 6.252065531953122e-11,
+      "old_residual_if_face_symmetry_enforced_m": 16.781539509729065
+    },
+    "symmetric": {
+      "cpu_s": [
+        0.23718866000000105,
+        0.23898152400000328,
+        0.22447526999999923
+      ],
+      "median_cpu_s": 0.23718866000000105,
+      "iterations": 32,
+      "capped": false,
+      "true_residual_m": 0.013996813954740617,
+      "limit_m": 0.015,
+      "abs_sediment_volume_error_m3": 1.1641532182693481e-09,
+      "transport_m3": 125435276.15390134,
+      "report": [
+        81962.0,
+        422382.0,
+        5114.0,
+        0.013996813942490312,
+        0.015,
+        0.0,
+        17686.700359837043,
+        32.0
+      ],
+      "max_change_compared_with_old_m": 32.74321743080669,
+      "speedup": 1.80823256052796
+    }
+  }
+}

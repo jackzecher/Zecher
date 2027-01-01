@@ -1,0 +1,24 @@
+# Local environments, secrets and native builds
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.nbc
+*.nbi
+*.pem
+*.key
+.DS_Store
+.claude/settings.local.json
+# New run artifacts. Archived G13 snapshots already tracked stay visible.
+/Icefall-G13/runs/
+/Icefall-G13/release/
+/Icefall-G13/out/
+/Icefall-G13/evidence/
+/Icefall-G13/validation/reference/benchmark/cache/
+*.zip
+*.bundle
+/standalone/

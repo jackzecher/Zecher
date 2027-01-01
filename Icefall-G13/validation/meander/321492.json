@@ -1,0 +1,394 @@
+{
+  "arm_length_m": {
+    "10": {
+      "all": {
+        "matched_count": 9681,
+        "release": {
+          "median_deg": 22.705810410376127,
+          "p90_deg": 53.32026709711218,
+          "above45": 1648,
+          "mean_deg": 26.136901239090676
+        },
+        "candidate": {
+          "median_deg": 24.797696377880488,
+          "p90_deg": 58.115569135112985,
+          "above45": 2059,
+          "mean_deg": 28.203441283085795
+        }
+      },
+      "high_discharge": {
+        "matched_count": 489,
+        "release": {
+          "median_deg": 27.152387974329184,
+          "p90_deg": 57.07741949724335,
+          "above45": 96,
+          "mean_deg": 28.807541057740437
+        },
+        "candidate": {
+          "median_deg": 26.79666987547925,
+          "p90_deg": 59.49280156934255,
+          "above45": 116,
+          "mean_deg": 29.625793746420868
+        }
+      }
+    },
+    "20": {
+      "all": {
+        "matched_count": 9094,
+        "release": {
+          "median_deg": 24.831587813052167,
+          "p90_deg": 56.850686202024384,
+          "above45": 1829,
+          "mean_deg": 28.00715020786381
+        },
+        "candidate": {
+          "median_deg": 25.04260166225205,
+          "p90_deg": 57.63119589110027,
+          "above45": 1865,
+          "mean_deg": 28.30445197683175
+        }
+      },
+      "high_discharge": {
+        "matched_count": 457,
+        "release": {
+          "median_deg": 28.152744174900555,
+          "p90_deg": 64.96685232888699,
+          "above45": 123,
+          "mean_deg": 31.39261529275513
+        },
+        "candidate": {
+          "median_deg": 28.90816496058551,
+          "p90_deg": 65.8469048665133,
+          "above45": 125,
+          "mean_deg": 32.1911348246711
+        }
+      }
+    },
+    "40": {
+      "all": {
+        "matched_count": 7834,
+        "release": {
+          "median_deg": 18.160572269529467,
+          "p90_deg": 43.367290083527564,
+          "above45": 682,
+          "mean_deg": 21.20465044116238
+        },
+        "candidate": {
+          "median_deg": 18.071645044566914,
+          "p90_deg": 43.03047066116191,
+          "above45": 670,
+          "mean_deg": 21.104399419818687
+        }
+      },
+      "high_discharge": {
+        "matched_count": 383,
+        "release": {
+          "median_deg": 19.891962976996624,
+          "p90_deg": 50.86056431183992,
+          "above45": 55,
+          "mean_deg": 24.084141251863997
+        },
+        "candidate": {
+          "median_deg": 19.974413198862894,
+          "p90_deg": 50.85156368160227,
+          "above45": 55,
+          "mean_deg": 24.109579110529346
+        }
+      }
+    }
+  },
+  "focus": {
+    "node": 193516,
+    "position": [
+      16674.308944939858,
+      15374.304872996316
+    ],
+    "q": 1.1290764816017682,
+    "radius_m": 250,
+    "eligible": true
+  },
+  "seed": 321492,
+  "source": "a2c58b2dc65f1bb9b0e48d4eb160f6f8be3843c4d606a2e86cf4b283204b07d0",
+  "packed": "495dc0f08341e9ebd521628a191fa9f07377f7109bf6f0b1473afdde7a5b047f",
+  "nodes": 700298,
+  "chains": 773,
+  "outlet": [
+    16674.155650997232,
+    15352.434662850817
+  ],
+  "active_native_edges": 10454,
+  "native_subdivision_knots": 9681,
+  "max_packed_endpoint_precision_m": 0.0013703746400778687,
+  "chordwise_monotonic": true,
+  "q_donor_exact_f32": true,
+  "edge_adjacent_faces": 2,
+  "all_incident_endpoint_checks": true,
+  "centreline_nonincident_crossings": 0,
+  "subtriangle_violations": 0,
+  "new_rock_violations": 0,
+  "geometric_test_samples": 65,
+  "max_lateral_m": 2.363244026899338,
+  "time_s": 22.547942904999218,
+  "turns": {
+    "all": {
+      "release": {
+        "knots": 9681,
+        "edges": 10454,
+        "native_knot_turn_deg_p50_90_99_max": [
+          22.21335677451886,
+          52.42276360591481,
+          78.05259855836026,
+          116.59868904379853
+        ],
+        "native_above45": 1567,
+        "native_above60": 565,
+        "all_turns_above45": 1567,
+        "all_turns_above60": 565,
+        "arc_length_km": 214.1685308742539,
+        "absolute_turn_deg_per_km": 1474.8425914486584
+      },
+      "candidate": {
+        "knots": 9681,
+        "edges": 10454,
+        "native_knot_turn_deg_p50_90_99_max": [
+          19.68867196575322,
+          53.64911223073543,
+          80.13840315494404,
+          122.07628510417126
+        ],
+        "native_above45": 1596,
+        "native_above60": 607,
+        "all_turns_above45": 1596,
+        "all_turns_above60": 607,
+        "arc_length_km": 213.88012856255693,
+        "absolute_turn_deg_per_km": 1457.287743648683
+      },
+      "candidate_at_same_sample_count": {
+        "knots": 9681,
+        "edges": 10454,
+        "native_knot_turn_deg_p50_90_99_max": [
+          24.757044144829955,
+          58.11556913510324,
+          84.47493482375864,
+          122.07628510414483
+        ],
+        "native_above45": 2057,
+        "native_above60": 859,
+        "all_turns_above45": 2057,
+        "all_turns_above60": 859,
+        "arc_length_km": 213.71748426480775,
+        "absolute_turn_deg_per_km": 1355.695105264783
+      },
+      "moved_edges": 6640,
+      "eligible": 6662
+    },
+    "high_discharge": {
+      "release": {
+        "knots": 487,
+        "edges": 542,
+        "native_knot_turn_deg_p50_90_99_max": [
+          25.981212290967157,
+          56.71051568632554,
+          78.63342844792545,
+          82.36083272324235
+        ],
+        "native_above45": 92,
+        "native_above60": 37,
+        "all_turns_above45": 92,
+        "all_turns_above60": 37,
+        "arc_length_km": 11.24272513308007,
+        "absolute_turn_deg_per_km": 1559.9625168422697
+      },
+      "candidate": {
+        "knots": 487,
+        "edges": 542,
+        "native_knot_turn_deg_p50_90_99_max": [
+          10.91110796317591,
+          47.194796160407556,
+          73.92593592374122,
+          84.43719280524434
+        ],
+        "native_above45": 59,
+        "native_above60": 22,
+        "all_turns_above45": 59,
+        "all_turns_above60": 22,
+        "arc_length_km": 11.268210769764373,
+        "absolute_turn_deg_per_km": 1739.074707070166
+      },
+      "candidate_at_same_sample_count": {
+        "knots": 487,
+        "edges": 542,
+        "native_knot_turn_deg_p50_90_99_max": [
+          26.82999176874883,
+          61.14315401359932,
+          83.72907135670319,
+          86.92461823134923
+        ],
+        "native_above45": 115,
+        "native_above60": 51,
+        "all_turns_above45": 115,
+        "all_turns_above60": 51,
+        "arc_length_km": 11.227667122279765,
+        "absolute_turn_deg_per_km": 1505.94869225371
+      },
+      "moved_edges": 372,
+      "eligible": 374
+    },
+    "within_750m_of_largest_mouth": {
+      "release": {
+        "knots": 78,
+        "edges": 91,
+        "native_knot_turn_deg_p50_90_99_max": [
+          15.231238423237693,
+          45.85587621759877,
+          75.68562137903945,
+          75.96277236833319
+        ],
+        "native_above45": 8,
+        "native_above60": 4,
+        "all_turns_above45": 8,
+        "all_turns_above60": 4,
+        "arc_length_km": 1.9370733236758177,
+        "absolute_turn_deg_per_km": 1205.0830141569188
+      },
+      "candidate": {
+        "knots": 78,
+        "edges": 91,
+        "native_knot_turn_deg_p50_90_99_max": [
+          13.18529409361338,
+          39.71539452229619,
+          81.41984000234469,
+          82.28609040759932
+        ],
+        "native_above45": 7,
+        "native_above60": 4,
+        "all_turns_above45": 7,
+        "all_turns_above60": 4,
+        "arc_length_km": 1.9351668354913991,
+        "absolute_turn_deg_per_km": 1221.034899290728
+      },
+      "candidate_at_same_sample_count": {
+        "knots": 78,
+        "edges": 91,
+        "native_knot_turn_deg_p50_90_99_max": [
+          18.291458869607425,
+          52.86254201953769,
+          85.53012827539338,
+          86.73213850856938
+        ],
+        "native_above45": 11,
+        "native_above60": 5,
+        "all_turns_above45": 11,
+        "all_turns_above60": 5,
+        "arc_length_km": 1.9332259186554288,
+        "absolute_turn_deg_per_km": 1115.3795121599323
+      },
+      "moved_edges": 84,
+      "eligible": 84
+    },
+    "eligible": {
+      "release": {
+        "knots": 5584,
+        "edges": 6662,
+        "native_knot_turn_deg_p50_90_99_max": [
+          22.248537277034522,
+          52.757129966718985,
+          78.83579985067293,
+          111.91460220746713
+        ],
+        "native_above45": 922,
+        "native_above60": 337,
+        "all_turns_above45": 922,
+        "all_turns_above60": 337,
+        "arc_length_km": 137.08992586690374,
+        "absolute_turn_deg_per_km": 1480.09360995621
+      },
+      "candidate": {
+        "knots": 5584,
+        "edges": 6662,
+        "native_knot_turn_deg_p50_90_99_max": [
+          15.39019538229165,
+          50.16810273753463,
+          76.78968135307126,
+          104.3668146585436
+        ],
+        "native_above45": 749,
+        "native_above60": 279,
+        "all_turns_above45": 749,
+        "all_turns_above60": 279,
+        "arc_length_km": 136.99400779024208,
+        "absolute_turn_deg_per_km": 1550.9733124610027
+      },
+      "candidate_at_same_sample_count": {
+        "knots": 5584,
+        "edges": 6662,
+        "native_knot_turn_deg_p50_90_99_max": [
+          23.87904491249006,
+          58.055582063624804,
+          84.65902304675231,
+          113.84509412322366
+        ],
+        "native_above45": 1150,
+        "native_above60": 494,
+        "all_turns_above45": 1150,
+        "all_turns_above60": 494,
+        "arc_length_km": 136.8313634924929,
+        "absolute_turn_deg_per_km": 1376.02623506163
+      },
+      "moved_edges": 6640,
+      "eligible": 6662
+    },
+    "confined": {
+      "release": {
+        "knots": 2696,
+        "edges": 3586,
+        "native_knot_turn_deg_p50_90_99_max": [
+          21.6749259098219,
+          51.370050637349614,
+          75.95262609917823,
+          116.59868904379853
+        ],
+        "native_above45": 418,
+        "native_above60": 140,
+        "all_turns_above45": 418,
+        "all_turns_above60": 140,
+        "arc_length_km": 72.94507947498131,
+        "absolute_turn_deg_per_km": 1460.2087476727977
+      },
+      "candidate": {
+        "knots": 2696,
+        "edges": 3586,
+        "native_knot_turn_deg_p50_90_99_max": [
+          25.771946871304134,
+          57.73314461512676,
+          83.98787584278612,
+          122.07628510417126
+        ],
+        "native_above45": 591,
+        "native_above60": 224,
+        "all_turns_above45": 591,
+        "all_turns_above60": 224,
+        "arc_length_km": 72.7636682727618,
+        "absolute_turn_deg_per_km": 1286.8680306490846
+      },
+      "candidate_at_same_sample_count": {
+        "knots": 2696,
+        "edges": 3586,
+        "native_knot_turn_deg_p50_90_99_max": [
+          25.771946871326712,
+          57.73314461513043,
+          83.98787584275445,
+          122.07628510414483
+        ],
+        "native_above45": 591,
+        "native_above60": 224,
+        "all_turns_above45": 591,
+        "all_turns_above60": 224,
+        "arc_length_km": 72.7636682727618,
+        "absolute_turn_deg_per_km": 1310.8956804982981
+      },
+      "moved_edges": 0,
+      "eligible": 0
+    }
+  }
+}

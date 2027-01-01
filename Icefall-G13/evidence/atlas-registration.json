@@ -1,0 +1,26 @@
+{
+  "281115": {
+    "seed": "281115",
+    "three_and_atlas_origin_m": [
+      8560,
+      5280
+    ],
+    "survey_cells": 141696,
+    "land_omitted": 0,
+    "max_m": 0.11882899244702116,
+    "mean_absolute_m": 0.018685238270672897,
+    "above_half_quantization": 0
+  },
+  "321492": {
+    "seed": "321492",
+    "three_and_atlas_origin_m": [
+      5520,
+      7040
+    ],
+    "survey_cells": 147456,
+    "land_omitted": 0,
+    "max_m": 0.12246071445122197,
+    "mean_absolute_m": 0.018614667256288426,
+    "above_half_quantization": 0
+  }
+}

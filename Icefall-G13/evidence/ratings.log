@@ -1,0 +1,78 @@
+{
+  "9600": {
+    "status": "UNVERIFIED",
+    "observations": 0
+  },
+  "4800": {
+    "generated": {
+      "tiles": [
+        "4800A",
+        "4800B",
+        "4800E",
+        "4800H"
+      ],
+      "views": 4,
+      "ratings": 12,
+      "naturalness_median": 3.0,
+      "quality_median": 4.0,
+      "naturalness_mean": 3.25,
+      "quality_mean": 3.75
+    },
+    "real": {
+      "tiles": [
+        "4800C",
+        "4800D",
+        "4800F",
+        "4800G"
+      ],
+      "views": 4,
+      "ratings": 12,
+      "naturalness_median": 4.5,
+      "quality_median": 4.0,
+      "naturalness_mean": 4.5,
+      "quality_mean": 4.083333333333333
+    },
+    "failed_metrics": [
+      "naturalness_median",
+      "naturalness mean gap"
+    ],
+    "mean_delta": -1.25,
+    "status": "FAIL"
+  },
+  "2400": {
+    "generated": {
+      "tiles": [
+        "2400B",
+        "2400D",
+        "2400F",
+        "2400H"
+      ],
+      "views": 4,
+      "ratings": 12,
+      "naturalness_median": 3.0,
+      "quality_median": 3.0,
+      "naturalness_mean": 3.0833333333333335,
+      "quality_mean": 2.8333333333333335
+    },
+    "real": {
+      "tiles": [
+        "2400A",
+        "2400C",
+        "2400E",
+        "2400G"
+      ],
+      "views": 4,
+      "ratings": 12,
+      "naturalness_median": 4.0,
+      "quality_median": 3.0,
+      "naturalness_mean": 3.5833333333333335,
+      "quality_mean": 3.1666666666666665
+    },
+    "failed_metrics": [
+      "naturalness_median",
+      "quality_median"
+    ],
+    "mean_delta": -0.5,
+    "status": "FAIL"
+  }
+}

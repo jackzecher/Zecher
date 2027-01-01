@@ -1,0 +1,14 @@
+{
+  "seed": "281115",
+  "supports": 341048,
+  "camera_links": 31660,
+  "max_streamwise_spacing_m": 0.9999995422362234,
+  "max_uphill_m": 2.167441692790817e-07,
+  "adjacent_above_1mm": 0,
+  "section_speeds_p50_p95_max": [
+    0.46305345402134446,
+    1.4602428338482594,
+    5.532979343263026
+  ],
+  "native_pond_triangles": 4527
+}

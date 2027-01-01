@@ -1,0 +1,70 @@
+{
+  "seed": "281115",
+  "n": 15094,
+  "dx": [
+    1,
+    0.5,
+    0.25,
+    0.05
+  ],
+  "results": [
+    {
+      "step": 1,
+      "lag": 187,
+      "dry": 98,
+      "higherThanDatum": 98,
+      "worstDryFlow": 1.4130492210388184,
+      "worstIndex": 5148,
+      "maxClosure": 2.384185791015625e-07,
+      "wetChanges": null,
+      "maxBedChange": null,
+      "maxTopChange": null
+    },
+    {
+      "step": 0.5,
+      "lag": 584,
+      "dry": 288,
+      "higherThanDatum": 288,
+      "worstDryFlow": 1.4130492210388184,
+      "worstIndex": 5148,
+      "maxClosure": 3.5762786865234375e-07,
+      "wetChanges": 190,
+      "maxBedChange": 0.431793212890625,
+      "maxTopChange": 0.431793212890625
+    },
+    {
+      "step": 0.25,
+      "lag": 1168,
+      "dry": 477,
+      "higherThanDatum": 477,
+      "worstDryFlow": 1.4130492210388184,
+      "worstIndex": 5148,
+      "maxClosure": 4.76837158203125e-07,
+      "wetChanges": 189,
+      "maxBedChange": 0.245330810546875,
+      "maxTopChange": 0.245330810546875
+    },
+    {
+      "step": 0.05,
+      "lag": 2306,
+      "dry": 757,
+      "higherThanDatum": 748,
+      "worstDryFlow": 1.4130492210388184,
+      "worstIndex": 5148,
+      "maxClosure": 2.384185791015625e-07,
+      "wetChanges": 280,
+      "maxBedChange": 0.15932083129882812,
+      "maxTopChange": 0.1318817138671875
+    }
+  ],
+  "dryCenterInteriors": 609,
+  "dryProfiles": 0,
+  "largestDryProfiles": [],
+  "originShiftMaxBed": 0.0016565322875976562,
+  "originShiftWetChanges": 0,
+  "section": [
+    1012,
+    340
+  ],
+  "repeatExact": true
+}

@@ -1,0 +1,18 @@
+seed 281115 streamwise observations 308332 panels 10 spacing 1.0
+updated widths 0 potentially affected surveys 0
+16384 308332 0.0
+81920 308332 1e-11
+147456 308332 1e-11
+212992 308332 2e-11
+278528 308332 1e-11
+{'seed': '281115', 'max_spacing_m': 1.0, 'interior_panels': 10, 'original': 32716, 'additional': 308332, 'reused_substrate_samples': 308332, 'head_restricted_interior': 208298, 'lag_over_4mm': 157769, 'max_inverse_error': 2.1742607714259066e-11, 'rise_m_percentiles_0_50_95_99_100': [0.0, 0.0, 0.0660197398878423, 0.19243493842517725, 2.417265818950966], 'upstream_controls_over_5mm': 27571, 'additional_nodes_above_bank': 4656, 'max_speed_m_s': 5.532979224178262, 'original_sha256': 'abf289635be77626b892431b8c8567f25934a6e537a71bc549d7a0a09fb6adc3'}
+{'seed': '281115', 'supports': 341048, 'camera_links': 31660, 'max_streamwise_spacing_m': 0.9999995422362234, 'max_uphill_m': 2.167441692790817e-07, 'adjacent_above_1mm': 0, 'section_speeds_p50_p95_max': [0.46305345402134446, 1.4602428338482594, 5.532979343263026], 'native_pond_triangles': 4527}
+seed 321492 streamwise observations 209106 panels 10 spacing 1.0
+updated widths 0 potentially affected surveys 0
+16384 209106 0.0
+81920 209106 1e-11
+147456 209106 2e-11
+209106 209106 1e-11
+{'seed': '321492', 'max_spacing_m': 1.0, 'interior_panels': 10, 'original': 22139, 'additional': 209106, 'reused_substrate_samples': 192722, 'head_restricted_interior': 144729, 'lag_over_4mm': 104213, 'max_inverse_error': 2.287792177924075e-11, 'rise_m_percentiles_0_50_95_99_100': [0.0, 0.0, 0.05249418600506332, 0.20812757308618846, 2.4690311187347334], 'upstream_controls_over_5mm': 12613, 'additional_nodes_above_bank': 3683, 'max_speed_m_s': 5.6421766939952676, 'original_sha256': 'a425756b14e80457666ea7a5f51fe75534260afe83225afa9d167081a8c72602'}
+{'seed': '321492', 'supports': 231245, 'camera_links': 21460, 'max_streamwise_spacing_m': 0.9999989514442708, 'max_uphill_m': 7.152557657263969e-08, 'adjacent_above_1mm': 0, 'section_speeds_p50_p95_max': [0.43482870681900737, 1.5599254004293712, 5.6421766939952676], 'native_pond_triangles': 3572}
+out/controls/Icefall-G13.html 25410 kB

@@ -1,0 +1,60 @@
+> validation/measure.py --seeds 281115 321492 --runs release
+281115 macro 3/5, mixed PASS PASS
+321492 macro 5/5, mixed PASS PASS
+> validation/atlas.py release/281115/stage6.npz
+{
+  "seed": 281115,
+  "time": 0.0,
+  "outlet": 86892,
+  "n_nodes": 603,
+  "mouth_xy": [
+    20336.465062401367,
+    10676.228034210983
+  ],
+  "head_xy": [
+    20166.76735832386,
+    18743.594894010912
+  ],
+  "catchment_area_km2": 34.545764103282465,
+  "mean_annual_m3s": 4.40392385978614,
+  "drainage_path_km": 12.327224338674258,
+  "bed_at_head_m": 1328.646157090939,
+  "bed_at_last_node_m": 0.40767878833101984,
+  "water_supply_at_outlet_m3s": 4.40392385978614,
+  "observed_pond_nodes_on_track": 83,
+  "peak_surface_rise_m": 0.0,
+  "peak_bed_rise_outside_ponds_m": 0.04394984428801507,
+  "description": "Highest mean annual discharge nonmarine outlet. At each confluence follow the largest upstream donor by Q, then area, then lowest index. The uppermost path can carry too little to form a visible stream."
+}
+> validation/atlas.py release/321492/stage6.npz
+{
+  "seed": 321492,
+  "time": 0.0,
+  "outlet": 186932,
+  "n_nodes": 271,
+  "mouth_xy": [
+    16674.155650997232,
+    15352.434662850817
+  ],
+  "head_xy": [
+    19671.45944362285,
+    18059.017398816668
+  ],
+  "catchment_area_km2": 9.020892101836461,
+  "mean_annual_m3s": 1.129162448684819,
+  "drainage_path_km": 5.632638930472624,
+  "bed_at_head_m": 1365.2069826887066,
+  "bed_at_last_node_m": 1.3049175376422806,
+  "water_supply_at_outlet_m3s": 1.129162448684819,
+  "observed_pond_nodes_on_track": 40,
+  "peak_surface_rise_m": 0.0,
+  "peak_bed_rise_outside_ponds_m": 0.010940304620468133,
+  "description": "Highest mean annual discharge nonmarine outlet. At each confluence follow the largest upstream donor by Q, then area, then lowest index. The uppermost path can carry too little to form a visible stream."
+}
+> validation/compare.py --seeds 281115 321492
+> validation/blind.py --seeds 281115 321492
+Requested and obtained pairs at each side length
+9600 4 0
+4800 4 4
+2400 4 4
+Label leakage diagnostic {'gen12_leak_test': 0.5, 'best_posthoc_threshold_accuracy': [0.5625, 0.5625, 0.625, 0.625], 'generated_mean': [0.84466796875, 0.2682469267825738, 21.829237942325534, 5.199697746995849], 'observed_mean': [0.8423242187500001, 0.2656409155176227, 22.4589658941102, 5.221969972205504]}

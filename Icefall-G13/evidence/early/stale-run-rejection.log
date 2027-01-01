@@ -1,0 +1,8 @@
+281115 15094 {'step': 0.05, 'lag': 2306, 'dry': 757, 'higherThanDatum': 748, 'worstDryFlow': 1.4130492210388184, 'worstIndex': 5148, 'maxClosure': 2.384185791015625e-07, 'wetChanges': 0, 'maxBedChange': 0.09967613220214844, 'maxTopChange': 0} 0 0.0016565322875976562 0 True
+Traceback (most recent call last):
+  File "./viewer/falls.py", line 130, in <module>
+    if __name__=='__main__': main(*sys.argv[1:])
+                             ^^^^^^^^^^^^^^^^^^^
+  File "./viewer/falls.py", line 85, in main
+    raise ValueError('observer state and viewer inputs differ')
+ValueError: observer state and viewer inputs differ

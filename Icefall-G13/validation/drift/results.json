@@ -1,0 +1,171 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-march=native",
+    "-fno-math-errno",
+    "-fopenmp",
+    "-shared",
+    "-fPIC"
+  ],
+  "threads": 1,
+  "source_sha256": {
+    "land.cpp": "432a8f6732fcdd05f6fe022aedc792deb483919a442906fbf506c50fc09cdf2c",
+    "form.py": "3fc0d4710b11de8dd71d4f55f1a5dc2ecd0db893d1ebde974b8400d45881675e",
+    "cache.inc": "9d3febd3c5025d8a8545a651594e808ac777ae314624ec705baeaa8c78ea9822",
+    "reduce.inc": "2d4eade80039a410e2326aca3a049ef17957fa7c2209b3c40c95c640138df4b1"
+  },
+  "cases": [
+    {
+      "seed": 281115,
+      "N": 857360,
+      "pitch": 20,
+      "sea": 0,
+      "Kl": 50000,
+      "rng": 8715430,
+      "years": 400,
+      "dts": 0.26666666666666666,
+      "inputs_sha256": "c44e63cc3f9c9cc19b55aad6462acb63ba4c6aae41875ee8f1d0c727dfa8bc10",
+      "output_sha256": "af9c64f9042cd4cf813e3d1bde2452545470cbd6024d8bd3eaeda83a63370a3d",
+      "book": [
+        33416172.372526437,
+        4464,
+        536827.7145878351,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta_sed_m3": -1.4915713109076023e-09,
+      "abs_delta_sed_m3": 2318808.7445795094,
+      "records": [
+        {
+          "turn": 0,
+          "name": "drift",
+          "cpu_s": 25.573380936,
+          "wall_s": 69.00153998099995,
+          "unequal_bit_patterns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "turn": 0,
+          "name": "trial",
+          "cpu_s": 10.31559222,
+          "wall_s": 18.182816050000838,
+          "unequal_bit_patterns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "turn": 1,
+          "name": "trial",
+          "cpu_s": 14.231587426,
+          "wall_s": 17.11382220500127,
+          "unequal_bit_patterns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "turn": 1,
+          "name": "drift",
+          "cpu_s": 32.356934231,
+          "wall_s": 65.16409223600022,
+          "unequal_bit_patterns": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "median_cpu_s": {
+        "drift": 28.965157583499998,
+        "trial": 12.273589823
+      },
+      "speedup": 2.359958088970919
+    },
+    {
+      "seed": 321492,
+      "N": 700298,
+      "pitch": 20,
+      "sea": 0,
+      "Kl": 50000,
+      "rng": 9967117,
+      "years": 400,
+      "dts": 0.26666666666666666,
+      "inputs_sha256": "4840a4a894a4c046adc55e0cf159242bcb34303a505d0e5be4fe00387da51ca1",
+      "output_sha256": "2cb2f2ed2c4d09a2f9f1265cf46be74b067e8b7c961e2c4cf7a7bd044575bdae",
+      "book": [
+        27068837.910069462,
+        3654,
+        273464.56262357725,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta_sed_m3": 4.511093720793724e-10,
+      "abs_delta_sed_m3": 1679145.9180143976,
+      "records": [
+        {
+          "turn": 0,
+          "name": "drift",
+          "cpu_s": 21.639244876,
+          "wall_s": 31.20849622100104,
+          "unequal_bit_patterns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "turn": 0,
+          "name": "trial",
+          "cpu_s": 13.373389582999998,
+          "wall_s": 15.05741482600024,
+          "unequal_bit_patterns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "turn": 1,
+          "name": "trial",
+          "cpu_s": 13.091600657,
+          "wall_s": 22.3161823929986,
+          "unequal_bit_patterns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "turn": 1,
+          "name": "drift",
+          "cpu_s": 19.866852163000004,
+          "wall_s": 41.11947974100076,
+          "unequal_bit_patterns": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "median_cpu_s": {
+        "drift": 20.753048519500002,
+        "trial": 13.23249512
+      },
+      "speedup": 1.5683397825806267
+    }
+  ]
+}

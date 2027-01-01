@@ -1,0 +1,9 @@
+pond support 281115 wet nodes 1134 triangles 4527 thin ice pond channels 1
+281115 1056 32716 unchanged nonhydraulic arrays 674057a16a71b0cf37fdad4470e02150be04c2e1c43273605c1720cf049f4ef3
+pond support 321492 wet nodes 908 triangles 3572 thin ice pond channels 2
+321492 679 22139 unchanged nonhydraulic arrays ba18dbbb421fffcfb5e0cb7f028ebe2cfedced3c6f6afd84e5421b80eab54748
+/tmp/tmp0mnegszz/observer.html 12351 kB
+{'lowered_by_substrate': 590822, 'head_restricted': 22488, 'seed': '281115', 'knots': 32716, 'panels': 32, 'spacing_m': 0.05, 'inversion_error': 2.07458494827506e-11, 'stage_minus_nominal_m': [0.0, 0.0, 0.0, 0.03872583941971719, 0.1296463731968364, 2.4139106516212223], 'ponded': 877, 'beyond_bank': 319, 'max_velocity': 4.239735852177491, 'original_fields_sha256': '4f7a91916d0d51e0d914ecc8370ffa2745f4f6185fc850c28120f4504f1f7520'}
+/tmp/tmp3t3fndbn/observer.html 9815 kB
+{'lowered_by_substrate': 404962, 'head_restricted': 15553, 'seed': '321492', 'knots': 22139, 'panels': 32, 'spacing_m': 0.05, 'inversion_error': 2.2503998664546998e-11, 'stage_minus_nominal_m': [0.0, 0.0, 0.0, 0.03476722634665074, 0.0969293350534235, 2.0927346745966986], 'ponded': 602, 'beyond_bank': 208, 'max_velocity': 5.6421769032156925, 'original_fields_sha256': 'ed405ab3fe32973f7727b374ad14426ee1da796ee328feb23c42b1914cc3d282'}
+out/shore/Icefall-G13.html 21707 kB

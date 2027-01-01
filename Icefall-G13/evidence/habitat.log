@@ -1,0 +1,11 @@
+test_conditional_succession (__main__.TestCover.test_conditional_succession) ... ok
+test_mask_and_diagonals (__main__.TestCover.test_mask_and_diagonals) ... ok
+test_mesh_plane_and_observer_purity (__main__.TestCover.test_mesh_plane_and_observer_purity) ... ok
+test_moisture (__main__.TestCover.test_moisture) ... ok
+test_mountain (__main__.TestCover.test_mountain) ... ok
+test_partition (__main__.TestCover.test_partition) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.124s
+
+OK

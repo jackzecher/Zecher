@@ -1,0 +1,54 @@
+{
+  "281115": {
+    "stage1-hist.npz": {
+      "frames": 17,
+      "sha256": "e5161599845761a1a8327079343d4d8d6f1bf2acdd6f05843f8bdee874ec4228"
+    },
+    "stage2-hist.npz": {
+      "frames": 32,
+      "sha256": "d8995ebbf60900b57af3f9225ff3bfa61329ee10d627d9f5545750777275e32e"
+    },
+    "stage3-hist.npz": {
+      "frames": 72,
+      "sha256": "6ef307b6565487005e5f069fd8d5ba8d40885aa49d51e54554b6815f303d7d1f"
+    },
+    "stage4-hist.npz": {
+      "frames": 91,
+      "sha256": "30d52353fa6ba40875ee7d9c21cdecfe6bdc684fd230fd0e73121735d1820d13"
+    },
+    "stage5-hist.npz": {
+      "frames": 99,
+      "sha256": "4a061d1f144bea72e0dc7155b9e5ef121cb67df1fe9109d25fd9e84599712646"
+    },
+    "stage6-hist.npz": {
+      "frames": 121,
+      "sha256": "264e3bb53676a00bf33d48b962d777ce1adcfcd8e2f680b6cb209784167aaac4"
+    }
+  },
+  "321492": {
+    "stage1-hist.npz": {
+      "frames": 17,
+      "sha256": "922b98853d9b37a2586ca2850daaf8351fa3b3fd02a80c67cb8adc711462d753"
+    },
+    "stage2-hist.npz": {
+      "frames": 32,
+      "sha256": "60e0e6dd6c93371922835b8da041e6c0f3216ad9cd3ca43981b67a1e7a213c71"
+    },
+    "stage3-hist.npz": {
+      "frames": 72,
+      "sha256": "3e7f18d2f683cc20eaa6c9b1c91ccfb46051b1158df6df041b5ce391a24c1f18"
+    },
+    "stage4-hist.npz": {
+      "frames": 91,
+      "sha256": "bf401bf7561d624b2892c38675efe3b6a7fb89a491792b6f8eed7fa2837cb270"
+    },
+    "stage5-hist.npz": {
+      "frames": 99,
+      "sha256": "140c95d0e34d7d7aaca06a14565552d602c186f95a7500423d417b18c71bafa3"
+    },
+    "stage6-hist.npz": {
+      "frames": 121,
+      "sha256": "60291722bba7c3888e4a56d8fb209f599dd3e31ff7ed7cdadc6c0ed6f27c225c"
+    }
+  }
+}

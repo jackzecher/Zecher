@@ -1,0 +1,30 @@
+{"argv": ["viewer/export.py", "release/321492/stage6.npz", "out/nominal/321492.bin", "release/321492/stage6-hist.npz"], "exit": 0, "elapsed": 85.60162954400039}
+{"argv": ["viewer/convey.py", "out/nominal/321492.bin", "out/321492.bin", "evidence/flow/321492-stage.json"], "exit": 0, "elapsed": 23.7464033870001}
+{"argv": ["validation/measure.py", "--seeds", "281115", "321492", "--runs", "release"], "exit": 0, "elapsed": 45.33872412100027}
+{"argv": ["validation/atlas.py", "release/281115/stage6.npz"], "exit": 0, "elapsed": 22.344731491000857}
+{"argv": ["viewer/export.py", "release/281115/stage6.npz", "out/nominal/281115.bin", "release/281115/stage6-hist.npz"], "exit": 0, "elapsed": 94.85202814500008}
+{"argv": ["validation/atlas.py", "release/321492/stage6.npz"], "exit": 0, "elapsed": 28.64920430100028}
+{"argv": ["validation/compare.py", "--seeds", "281115", "321492"], "exit": 0, "elapsed": 0.2021931740000582}
+{"argv": ["validation/blind.py", "--seeds", "281115", "321492"], "exit": 0, "elapsed": 5.060252225999648}
+{"argv": ["viewer/convey.py", "out/nominal/281115.bin", "out/281115.bin", "evidence/flow/281115-stage.json"], "exit": 0, "elapsed": 25.87607005799873}
+{"argv": ["viewer/build.py", "out/Icefall-G13.html", "out/281115.bin", "out/321492.bin"], "exit": 0, "elapsed": 0.811450095001419}
+{"argv": ["viewer/atlas.py", "out/Icefall-G13-Atlas.html", "release/281115/stage6.npz", "release/321492/stage6.npz"], "exit": 0, "elapsed": 44.91622959899905}
+{"argv": ["validation/fine.py", "out/Icefall-G13.html", "release/281115/stage6.npz", "--samples", "evidence/validation"], "exit": 0, "elapsed": 49.42997836500035}
+{"argv": ["validation/atlas_smoke.py", "out/Icefall-G13-Atlas.html", "evidence/screens"], "exit": 0, "elapsed": 45.300680633999946}
+{"argv": ["validation/channel_audit.py", "out/Icefall-G13.html", "281115", "evidence/flow/281115-channels.json"], "exit": 0, "elapsed": 49.6420532580014}
+{"argv": ["validation/physics.py", "release/281115/stage6.npz", "--half"], "exit": 0, "elapsed": 109.2994043280014}
+{"argv": ["validation/physics.py", "release/321492/stage6.npz", "--half"], "exit": 0, "elapsed": 83.2950838300003}
+{"argv": ["validation/scale_survey.py", "out/Icefall-G13.html", "281115", "evidence/scales"], "exit": 0, "elapsed": 184.3938989519993}
+{"argv": ["validation/junctions.py", "release/281115/stage6.npz", "release/321492/stage6.npz"], "exit": 0, "elapsed": 160.15310173599937}
+{"argv": ["validation/scale_survey.py", "out/Icefall-G13.html", "321492", "evidence/scales"], "exit": 0, "elapsed": 186.59801540900116}
+{"argv": ["validation/history_audit.py", "281115", "321492"], "exit": 0, "elapsed": 74.94147520200022}
+{"argv": ["viewer/falls.py", "out/Icefall-G13.html", "281115", "release/281115/stage6.npz", "evidence/flow/281115-drops.json", "out/281115.bin"], "exit": 0, "elapsed": 583.1167020510002}
+{"argv": ["validation/maturity.py", "release/281115/stage6.npz", "release/321492/stage6.npz"], "exit": 0, "elapsed": 259.56418520600164}
+{"argv": ["validation/hydrograph.py", "release/281115/stage6.npz", "--falls", "evidence/flow/281115-drops.json", "--out", "evidence/hydrograph/281115-stage6"], "exit": 0, "elapsed": 110.09628492000047}
+{"argv": ["validation/fine.py", "out/Icefall-G13.html", "release/321492/stage6.npz", "--samples", "evidence/validation"], "exit": 0, "elapsed": 202.913205062001}
+{"argv": ["validation/viewer_smoke.py", "out/Icefall-G13.html", "evidence/screens/3d"], "exit": 0, "elapsed": 1043.253808458001}
+{"argv": ["validation/channel_audit.py", "out/Icefall-G13.html", "321492", "evidence/flow/321492-channels.json"], "exit": 0, "elapsed": 93.17431610700078}
+{"argv": ["viewer/falls.py", "out/Icefall-G13.html", "321492", "release/321492/stage6.npz", "evidence/flow/321492-drops.json", "out/321492.bin"], "exit": 0, "elapsed": 777.4831974019999}
+{"argv": ["validation/hydrograph.py", "release/321492/stage6.npz", "--falls", "evidence/flow/321492-drops.json", "--out", "evidence/hydrograph/321492-stage6"], "exit": 0, "elapsed": 141.29448188399874}
+{"argv": ["validation/compare.py", "--seeds", "281115", "321492"], "exit": 0, "elapsed": 0.7561170869994385}
+{"argv": ["engine/inventory.py", "--states", "release/281115/stage6.npz", "release/321492/stage6.npz", "--falls", "evidence/flow/281115-drops.json", "evidence/flow/321492-drops.json", "--out", "evidence/inventory.csv", "--summary", "evidence/inventory.md"], "exit": 0, "elapsed": 239.72725806699964}

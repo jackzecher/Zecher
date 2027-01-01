@@ -1,0 +1,35 @@
+-10500000 y sea    -1 land    0.0 max   -40 Q  0.00 ice    0 m   0.0 km2 | err/thr 2.6e-13 rev 0.0000 slides 0 big 0.0e+00 | 6s
+-10000000 y sea   -17 land    0.0 max   -25 Q  0.00 ice    0 m   0.0 km2 | err/thr -3.5e-13 rev 0.0000 slides 0 big 0.0e+00 | 10s
+ -9500000 y sea   -16 land    0.0 max   -24 Q  0.00 ice    0 m   0.0 km2 | err/thr -8.1e-13 rev 0.0000 slides 0 big 0.0e+00 | 13s
+ -9000000 y sea    -3 land    0.0 max   -13 Q  0.00 ice    0 m   0.0 km2 | err/thr 2.6e-13 rev 0.0000 slides 0 big 0.0e+00 | 16s
+ -8500000 y sea     5 land    8.1 max    52 Q  0.05 ice    0 m   0.0 km2 | err/thr 1.1e-12 rev 0.0000 slides 0 big 0.0e+00 | 21s
+ -8000000 y sea    -2 land   44.6 max   314 Q  0.18 ice    0 m   0.0 km2 | err/thr -4.8e-13 rev 0.0000 slides 24 big 1.1e+06 | 29s
+ -7500000 y sea   -12 land  129.9 max   469 Q  1.18 ice    0 m   0.0 km2 | err/thr 1.4e-13 rev 0.0015 slides 24 big 9.6e+05 | 39s
+ -7000000 y sea   -14 land  173.2 max   718 Q  1.92 ice    0 m   0.0 km2 | err/thr 2.0e-13 rev 0.0002 slides 75 big 1.8e+07 | 50s
+ -6500000 y sea    -8 land  133.9 max   907 Q  0.74 ice    0 m   0.0 km2 | err/thr -6.6e-14 rev 0.0006 slides 54 big 5.2e+06 | 62s
+ -6000000 y sea     0 land   98.9 max  1080 Q  0.47 ice    0 m   0.0 km2 | err/thr -9.7e-16 rev 0.0001 slides 71 big 2.4e+07 | 74s
+ -5500000 y sea     2 land  102.3 max  1252 Q  0.75 ice    0 m   0.0 km2 | err/thr 1.2e-13 rev 0.0001 slides 86 big 1.1e+07 | 86s
+ -5000000 y sea    -6 land  145.4 max  1274 Q  1.14 ice    0 m   0.0 km2 | err/thr -9.6e-13 rev 0.0058 slides 117 big 1.0e+07 | 97s
+ -4500000 y sea   -15 land  229.9 max  1406 Q  1.67 ice    0 m   0.0 km2 | err/thr -1.5e-13 rev 0.0004 slides 112 big 2.7e+07 | 108s
+ -4000000 y sea   -13 land  203.0 max  1461 Q  1.21 ice    0 m   0.0 km2 | err/thr -3.9e-13 rev 0.0028 slides 103 big 1.2e+07 | 122s
+ -3500000 y sea    -0 land  128.4 max  1350 Q  0.77 ice    0 m   0.0 km2 | err/thr -1.4e-13 rev 0.0001 slides 94 big 6.4e+06 | 138s
+ -3000000 y sea     7 land  106.4 max  1326 Q  0.60 ice    0 m   0.0 km2 | err/thr 1.5e-13 rev 0.0002 slides 96 big 1.9e+07 | 158s
+ -2700000 y sea   -78 land  301.5 max  1454 Q  3.40 ice   61 m   0.8 km2 | err/thr -9.5e-14 rev 0.0024 slides 115 big 9.5e+06 | 166s
+STAGE {"stage": 1, "nodes": 37914, "wall_s": 174.6428725719452, "cpu_s": 174.195702832, "kernel_times": {"raster": 0.03438608799933718, "sample": 0.8899346600173885, "route": 1.9572427560115102, "yield13": 0.26134919799460476, "accum": 0.2703005039593336, "fluvial13": 1.925374255009956, "lateral": 0.23609623400352575, "chutes": 0.27375176100576937, "slips": 0.10300559700499434, "curvature13": 0.43153242200151, "creep": 2.6860641219982426, "slides": 1.2622450790076982, "repose": 20.38712226799271, "fetch": 5.255192256004193, "coast13": 0.6769930790060243, "mouths13": 7.575533271991844, "spread": 58.768861473997276, "shed": 0.0141671999999744, "glacier": 0.01350739400004386, "evac": 7.11169996066019e-05, "dump": 0.00013824000052409247, "head13": 0.001021991000015987}}
+ -2620000 y sea   -73 land  275.5 max  1424 Q  2.30 ice  222 m   6.5 km2 | err/thr 5.9e-13 rev 0.0000 slides 62 big 8.4e+06 | 4s
+ -2420000 y sea   -48 land  189.1 max  1489 Q  2.16 ice  180 m   3.7 km2 | err/thr -8.9e-13 rev 0.0006 slides 68 big 1.9e+07 | 16s
+ -2220000 y sea   -24 land  133.7 max  1518 Q  0.93 ice   31 m   0.7 km2 | err/thr -3.1e-13 rev 0.0000 slides 55 big 5.5e+06 | 28s
+ -2020000 y sea   -13 land  107.3 max  1493 Q  0.88 ice    7 m   0.0 km2 | err/thr 1.1e-12 rev 0.0000 slides 46 big 8.2e+06 | 38s
+ -1820000 y sea   -20 land  109.5 max  1565 Q  1.46 ice   47 m   0.4 km2 | err/thr -5.9e-15 rev 0.0000 slides 53 big 3.7e+07 | 48s
+ -1620000 y sea   -40 land  144.7 max  1617 Q  1.76 ice   50 m   2.1 km2 | err/thr 2.8e-13 rev 0.0000 slides 59 big 4.9e+06 | 59s
+ -1420000 y sea   -60 land  182.0 max  1671 Q  1.11 ice  113 m   6.6 km2 | err/thr -5.9e-13 rev 0.0007 slides 64 big 6.6e+06 | 68s
+ -1220000 y sea   -68 land  244.7 max  1675 Q  1.99 ice  110 m   9.5 km2 | err/thr -6.2e-13 rev 0.0002 slides 61 big 5.5e+06 | 79s
+ -1200000 y sea   -10 land   96.2 max  1682 Q  0.85 ice    9 m   0.1 km2 | err/thr -9.6e-13 rev 0.0000 slides 68 big 6.5e+06 | 80s
+STAGE {"stage": 2, "nodes": 37914, "wall_s": 255.19658088684082, "cpu_s": 254.613581973, "kernel_times": {"sample": 0.613787179026076, "shed": 2.102141885002311, "glacier": 5.674728250000044, "route": 1.2058113570001296, "yield13": 0.18626655599473452, "accum": 0.10453753003366728, "evac": 0.03774125901145453, "fluvial13": 1.4027175269939107, "dump": 0.05585008699563332, "lateral": 0.22265845100082515, "chutes": 0.30812507499922503, "slips": 0.05367910400582332, "curvature13": 0.21051362400066864, "creep": 0.9036014729981616, "slides": 1.0469968800016431, "repose": 4.750466559004053, "fetch": 1.928418581996084, "coast13": 0.3074216190052539, "mouths13": 3.813272235999648, "spread": 22.270770046000507, "head13": 0.00029653900037374115}}
+remesh 60.0 115812 mean height change (m) 0.0
+ -1110000 y sea   -25 land  132.4 max  1611 Q  1.16 ice   84 m   1.4 km2 | err/thr -1.6e-12 rev 0.0002 slides 86 big 1.9e+07 | 39s
+ -1010000 y sea   -68 land  236.4 max  1544 Q  2.70 ice  120 m   8.8 km2 | err/thr -1.0e-12 rev 0.0022 slides 81 big 1.4e+07 | 128s
+  -910000 y sea   -13 land  114.9 max  1509 Q  1.80 ice   44 m   0.2 km2 | err/thr 1.4e-12 rev 0.0002 slides 79 big 2.0e+06 | 230s
+  -810000 y sea   -21 land  136.7 max  1440 Q  1.63 ice   35 m   0.2 km2 | err/thr 2.6e-13 rev 0.0024 slides 80 big 2.2e+06 | 348s
+  -710000 y sea   -34 land  162.2 max  1447 Q  1.98 ice   40 m   1.0 km2 | err/thr -1.1e-12 rev 0.0005 slides 56 big 2.0e+06 | 404s
+  -610000 y sea   -28 land  146.8 max  1432 Q  1.42 ice   11 m   0.3 km2 | err/thr 1.5e-12 rev 0.0001 slides 73 big 2.6e+06 | 451s

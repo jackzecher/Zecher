@@ -1,0 +1,32 @@
+Icefall-G13/release/281115/full.log: OK
+Icefall-G13/release/281115/littoral.csv: OK
+Icefall-G13/release/281115/run.log: OK
+Icefall-G13/release/281115/stage1.npz: OK
+Icefall-G13/release/281115/stage2.npz: OK
+Icefall-G13/release/281115/stage3.npz: OK
+Icefall-G13/release/281115/stage4.npz: OK
+Icefall-G13/release/281115/stage5.npz: OK
+Icefall-G13/release/281115/stage6-hist.npz: OK
+Icefall-G13/release/281115/stage6.npz: OK
+Icefall-G13/release/281115/timing.json: OK
+Icefall-G13/release/321492/full.log: OK
+Icefall-G13/release/321492/littoral.csv: OK
+Icefall-G13/release/321492/run.log: OK
+Icefall-G13/release/321492/stage1.npz: OK
+Icefall-G13/release/321492/stage2.npz: OK
+Icefall-G13/release/321492/stage3.npz: OK
+Icefall-G13/release/321492/stage4.npz: OK
+Icefall-G13/release/321492/stage5.npz: OK
+Icefall-G13/release/321492/stage6-hist.npz: OK
+Icefall-G13/release/321492/stage6.npz: OK
+Icefall-G13/release/321492/timing.json: OK
+/tmp/ice-test13/Icefall-G13/release/281115/stage1-hist.npz restored and verified
+/tmp/ice-test13/Icefall-G13/release/281115/stage2-hist.npz restored and verified
+/tmp/ice-test13/Icefall-G13/release/281115/stage3-hist.npz restored and verified
+/tmp/ice-test13/Icefall-G13/release/281115/stage4-hist.npz restored and verified
+/tmp/ice-test13/Icefall-G13/release/281115/stage5-hist.npz restored and verified
+/tmp/ice-test13/Icefall-G13/release/321492/stage1-hist.npz restored and verified
+/tmp/ice-test13/Icefall-G13/release/321492/stage2-hist.npz restored and verified
+/tmp/ice-test13/Icefall-G13/release/321492/stage3-hist.npz restored and verified
+/tmp/ice-test13/Icefall-G13/release/321492/stage4-hist.npz restored and verified
+/tmp/ice-test13/Icefall-G13/release/321492/stage5-hist.npz restored and verified

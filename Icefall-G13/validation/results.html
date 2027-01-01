@@ -1,0 +1,93 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Icefall · Generation 13 field review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163234;background:#f6f5ef;font:16px/1.52 system-ui,sans-serif}main,header{max-width:1130px;margin:auto;padding:0 26px}header{display:flex;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:19px;border-bottom:1px solid #bdc8be}strong{font-weight:650}b.logo{font:700 29px Georgia;letter-spacing:-1.4px}small,.eyebrow,summary em,button.tab{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:750;font-style:normal}header small{margin-left:14px;color:#426069}.fail{background:#f4e4d8;color:#863a24;padding:6px 12px;border-radius:4px;letter-spacing:1px}nav{display:flex;gap:23px;overflow:auto}button,input,select{font:inherit;color:inherit;padding:8px 14px;border:1px solid #a4b5af;background:#fffefa;border-radius:5px;min-height:42px}button,select,summary{cursor:pointer}button.tab{background:none;border:none;border-bottom:3px solid transparent;padding:16px 0;white-space:nowrap;border-radius:0;letter-spacing:1.1px}button.tab[aria-pressed=true]{color:#007769;border-color:#007769}button[aria-pressed=true]:not(.tab){color:white;background:#164544;border-color:#164544}section{padding:26px 0 64px}h1,h2,h3{font-family:Georgia,serif;line-height:1.12;font-weight:400;letter-spacing:-.025em;margin:12px 0}h1{font-size:clamp(32px,4vw,48px)}h2{font-size:31px;margin-top:36px}h3{font-size:23px;margin-top:30px}p{margin:9px 0 17px;max-width:84ch}.intro{color:#426069;max-width:870px}.line,.toolbar,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.tools{justify-content:flex-start;gap:6px}.toolbar{margin:19px 0 13px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}figure{margin:0}canvas,img{width:100%;height:auto;vertical-align:top;border-radius:6px}canvas{cursor:crosshair;background:#143341}figcaption{display:flex;justify-content:space-between;align-items:baseline;line-height:1.35;padding:9px 0 0;font-size:14px;gap:6px}figcaption span{font-size:13px;color:#4f6667}.note{font-size:14px;color:#4b6566}#sample{font-variant-numeric:tabular-nums;margin:12px 0 8px;font-size:14px;color:#204b49;min-height:25px}hr{border:0;border-top:1px solid #bfccc6;margin:24px 0}#report{max-width:890px}#report p,#report li{max-width:87ch}li{padding:4px}table{border-collapse:collapse;width:100%;background:#fffefa;font-size:14px}td,th{padding:11px 13px;vertical-align:top;text-align:left;border-bottom:1px solid #d8dfd7}th{background:#224745;color:#fff}td:first-child{font-weight:550}td:nth-child(2),td:nth-child(3){font-variant-numeric:tabular-nums}.table{overflow:auto;margin:18px 0 24px}#filter{flex:1;min-width:160px}#toolbar2{justify-content:flex-start}.stats{font-size:14px;color:#436666;margin:0 0 14px}details{border-top:1px solid #c5d0c8}summary{padding:14px 6px;display:grid;grid-template-columns:50px 1fr auto 14px;align-items:center;gap:12px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:18px}details[open] summary:after{content:'−'}details[open]{background:#fffefa}summary em{letter-spacing:.85px;color:#335e62;font-size:10px}summary .id{font-size:14px;color:#536c69;font-variant-numeric:tabular-nums}details .detail{padding:0 30px 7px 68px;font-size:15px}details p{margin-top:3px}.eyebrow{color:#31706c;font-size:10px}#ledger h3{font-size:22px}#ledger .row{padding-bottom:6px}
+@media(max-width:680px){main,header{padding-left:15px;padding-right:15px}header{padding-top:14px;padding-bottom:12px}header small:not(.fail){display:none}nav{gap:17px}button.tab{font-size:10px}section{padding-top:15px}.pair{gap:8px}figcaption{display:block;font-size:13px}figcaption span{display:block;font-size:12px}.fail{font-size:10px}button,select,input{padding:8px 11px;max-width:100%}summary{grid-template-columns:30px 1fr auto 10px;gap:6px;font-size:14px}summary em{font-size:9px}details .detail{padding:0 13px 6px 43px}.line{gap:6px}td,th{padding:8px 7px;font-size:13px}#photos{grid-template-columns:1fr}.intro{font-size:15px}#sample{font-size:13px}}
+@media print{nav,.toolbar,.tools{display:none}section[hidden]{display:block}details{break-inside:avoid}}
+.bar{display:grid;grid-template-columns:105px 1fr 79px;align-items:center;gap:8px;margin-bottom:5px;font-size:14px}.bar>div{background:#e3e7df}.bar strong{text-align:right;font-variant-numeric:tabular-nums}#strip{gap:22px;align-items:center;margin:22px 0}#strip canvas{display:block;width:100%;max-width:500px;margin:auto}#strip figcaption{justify-content:center}@media(max-width:680px){#strip{grid-template-columns:1fr}#strip canvas{max-width:300px}.bar{font-size:13px;grid-template-columns:90px 1fr 68px}#position{font-size:14px}#which{font-size:14px}}
+</style></head>
+<body><header><div><b class=logo>Icefall</b><small>Formation lab &nbsp; / &nbsp; G13</small></div><small class=fail>Acceptance failed</small></header>
+<main><nav><button class=tab aria-pressed=true data-page=maps>Compare maps</button><button class=tab aria-pressed=false data-page=items>184 criteria</button><button class=tab aria-pressed=false data-page=report>Findings</button></nav>
+<section id=maps><div class=eyebrow>Two development islands · 60 m cells</div>
+<h1>How the terrain changed</h1>
+<p class=intro id=blurb></p>
+<div class=toolbar><div class=tools id=seeds><button data-s=281115 aria-pressed=true>281115</button><button data-s=321492 aria-pressed=false>321492</button></div>
+<div class=tools><select aria-label="Terrain coloring" id=mode><option value=0>Elevation</option><option value=1>Bare relief</option><option value=2>Slope</option></select><button id=light>Turn light</button></div></div>
+<div class=pair><figure><canvas id=c0 width=768 height=768 aria-label="Earlier terrain"></canvas><figcaption><b>Generation 12</b><span id=m0></span></figcaption></figure><figure><canvas id=c1 width=768 height=768 aria-label="Updated terrain"></canvas><figcaption><b>Generation 13</b><span id=m1></span></figcaption></figure></div>
+<div id=sample>Move or tap on either map to compare heights at matching coordinates.</div>
+<p class=note id=legend></p><p class=note>Each panel shows the central 23.04 km square with north up and the same lighting. Both start from the same seed. Their land and drainage histories diverge, so individual valleys need not correspond. Land totals below the panels use the full 25.6 km grid at 20 m spacing.</p>
+<hr><div class=eyebrow>Fixed camera · Island 281115</div><h2>Where the channel meets a pond</h2>
+<p>The first reconstruction left a raised rim across the flow. The revised water surface now reaches the pond in this view. The bend remains conspicuously angular.</p>
+<div class=pair id=photos><figure><img src="[[screens/3d]]" alt="Earlier outlet with a blocked end"><figcaption>First G13 reconstruction</figcaption></figure><figure><img src="[[controls]]" alt="New outlet open to the upstream pond"><figcaption>Revised G13 reconstruction</figcaption></figure></div>
+<!--STREAMS-->
+</section>
+<section id=items hidden><h1>Geography inventory</h1><p class=intro>Expand a row to see the measurement and the original rule. A direct observation can establish a quantity on one island. All 184 capability verdicts remain unverified.</p><div class=tools id=pick><button data-s=281115 aria-pressed=true>281115</button><button data-s=321492 aria-pressed=false>321492</button></div>
+<div class=toolbar id=toolbar2><input id=filter type=search placeholder="Search" aria-label="Search observations"><select id=status aria-label="Evidence type"><option value="">All evidence</option></select><button id=reset>Reset</button></div><div class=stats id=tally></div><div id=ledger></div></section>
+<section id=report hidden><div class=eyebrow>Decision record · G13</div><h1>What passed and what failed</h1><!--BODY--></section>
+</main>
+<script>
+const maps=/*MAPS*/,all=/*ITEMS*/;
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const dims={'281115':[193.6456,158.9340,3,3],'321492':[144.0552,108.1112,3,5]};
+let seed='281115',angle=-2.36,pos=null;
+const img=[null,null],grid={};
+for(const [k,v] of Object.entries(maps))grid[k]=v.map(b=>new Uint16Array(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer));
+const scale=[[0,128,176,138],[110,158,185,128],[320,199,191,135],[600,204,169,121],[950,160,135,116],[1250,193,184,169],[1580,239,239,232],[4000,255,255,255]];
+function color(z){
+ let i=1;while(i<scale.length-1&&z>scale[i][0])i++;
+ const a=scale[i-1],b=scale[i],d=(z-a[0])/(b[0]-a[0]);return [1,2,3].map(k=>a[k]+d*(b[k]-a[k]));
+}
+function paint(){
+ const mode=+$('#mode').value,info=dims[seed];
+ $('#blurb').textContent=seed==='281115'?'The largest basin drains south across a broad plain. Both versions meet three of five mountain comparisons. Median highland slope fell from 25.5° to 23.3°.':'The updated range has stronger relief. It meets all five mountain comparisons, up from three. The largest patch of gentle lowland grew from 21.7 to 25.2 km² even as the island lost area.';
+ $('#legend').textContent=['Greens mark low elevations. Ochre and pale tones mark higher ground. These colors show height, independent of vegetation.','The gray light and shadow show relief. Shading uses the same unexaggerated slope on both islands.','Green slopes are under 8°. Sand marks 8–25°, orange 25–45° and red 45° or more.'][mode];
+ for(let k=0;k<2;k++){
+  $('#m'+k).textContent=info[k].toFixed(1)+' km² · '+info[2+k]+'/5 mountain tests';
+  const a=grid[seed][k],ctx=$('#c'+k).getContext('2d'),off=document.createElement('canvas');off.width=off.height=384;
+  const o=off.getContext('2d'),f=o.createImageData(384,384);
+  for(let j=0;j<a.length;j++){
+   const x=j%384,y=j/384|0,z=a[j]/10,dx=(a[j+(x<383)]-a[j-(x>0)])/1200,dy=(a[j+(y<383)*384]-a[j-(y>0)*384])/1200;
+   const slope=Math.atan(Math.hypot(dx,dy))*180/Math.PI;
+   const light=(.65-.76*(dx*Math.cos(angle)+dy*Math.sin(angle)))/Math.hypot(1,dx,dy);
+   const shade=mode===1?.48+.65*light:mode===2?.85+.22*light:.62+.47*light;
+   let rgb=z<=0?[16,49,65]:mode===1?[228,230,225]:mode===0?color(z):slope<8?[113,184,147]:slope<25?[224,204,146]:slope<45?[213,138,81]:[171,72,57];
+   for(let c=0;c<3;c++)f.data[4*j+c]=z<=0?rgb[c]:rgb[c]*shade;
+   f.data[4*j+3]=255;
+  }
+  o.putImageData(f,0,0);ctx.drawImage(off,0,0,768,768);
+  ctx.fillStyle='#fff';ctx.fillRect(27,736,2*2000/60,3);ctx.font='20px system-ui';ctx.fillText('2 km',26,725);
+  img[k]=ctx.getImageData(0,0,768,768);
+ }
+ mark()
+}
+function mark(){
+ for(let k=0;k<2;k++){
+  const ctx=$('#c'+k).getContext('2d');ctx.putImageData(img[k],0,0);if(!pos)continue;
+  const [x,y]=pos;ctx.beginPath();ctx.arc(2*x+1,2*y+1,9,0,2*Math.PI);
+  for(const [col,w] of [['#112e35',5],['#fff',3]]){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}
+ }
+ if(pos){
+  const [x,y]=pos,m=grid[seed].map(a=>{let v=a[384*y+x];return v?Math.round(v/10)+' m':'sea level or below'});
+  $('#sample').textContent='G12  '+m[0]+'   ·   G13  '+m[1]+'   ·   '+(Math.abs(x-191.5)*.06).toFixed(2)+(x>191.5?' km east, ':' km west, ')+(Math.abs(191.5-y)*.06).toFixed(2)+(y<191.5?' km north of centre':' km south of centre');
+ }
+}
+$$('#c0,#c1').forEach(c=>c.onpointermove=c.onpointerdown=e=>{const r=c.getBoundingClientRect();pos=[e.clientX-r.left,e.clientY-r.top].map(v=>Math.max(0,Math.min(383,Math.floor(384*v/r.width))));mark()});
+function row(tag,cls,t){let n=document.createElement(tag);n.className=cls;n.textContent=t;return n}
+function ledger(){
+ let q=$('#filter').value.trim().toLowerCase(),s=$('#status').value,ls=all.filter(r=>r.island===seed&&(!s||s===r.evidence_status)&&(!q||Object.values(r).join(' ').toLowerCase().includes(q)));
+ $('#ledger').replaceChildren();let last='';
+ for(const r of ls){
+  if(last!==r.section){last=r.section;$('#ledger').append(row('h3','',last))}
+  let d=row('details','',''),t=row('summary','',''),b=row('div','detail','');
+  t.append(row('span','id',r.id),row('strong','',r.requirement),row('em','',r.evidence_status));
+  b.append(row('p','',r.observation),row('div','eyebrow','Evaluation rule'),row('p','note',r.evidence_required));d.append(t,b);$('#ledger').append(d)
+ }
+ $('#tally').textContent=ls.length+' of 184 items on '+seed+' · '+ls.filter(r=>r.evidence_status==='OBSERVED').length+' direct observations in this view';
+}
+for(const s of new Set(all.map(r=>r.evidence_status)))$('#status').append(new Option(s,s));
+for(const b of $$('[data-s]'))b.onclick=()=>{seed=b.dataset.s;for(const v of $$('[data-s]'))v.setAttribute('aria-pressed',v.dataset.s===seed);paint();ledger();refreshRivers()};
+for(const b of $$('.tab'))b.onclick=()=>{for(const v of $$('.tab'))v.setAttribute('aria-pressed',v===b);for(const s of $$('section'))s.hidden=s.id!==b.dataset.page};
+$('#light').onclick=()=>{angle+=Math.PI/2;paint()};$('#mode').onchange=paint;
+$('#status').onchange=$('#filter').oninput=ledger;$('#reset').onclick=()=>{$('#status').value=$('#filter').value='';ledger()};
+paint();ledger()
+/*INSPECTOR*/
+</script></body></html>

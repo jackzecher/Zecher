@@ -1,0 +1,22 @@
+{
+  "seed": "321492",
+  "max_spacing_m": 1.0,
+  "interior_panels": 10,
+  "original": 22139,
+  "additional": 209106,
+  "reused_substrate_samples": 192722,
+  "head_restricted_interior": 144729,
+  "lag_over_4mm": 104213,
+  "max_inverse_error": 2.287792177924075e-11,
+  "rise_m_percentiles_0_50_95_99_100": [
+    0.0,
+    0.0,
+    0.05249418600506332,
+    0.20812757308618846,
+    2.4690311187347334
+  ],
+  "upstream_controls_over_5mm": 12613,
+  "additional_nodes_above_bank": 3683,
+  "max_speed_m_s": 5.6421766939952676,
+  "original_sha256": "a425756b14e80457666ea7a5f51fe75534260afe83225afa9d167081a8c72602"
+}

@@ -1,0 +1,194 @@
+{
+  "sites": [
+    {
+      "x": 17110,
+      "y": 11050,
+      "group": "area",
+      "cover": "fan / gravel",
+      "index": 707415
+    },
+    {
+      "x": 17150,
+      "y": 9030,
+      "group": "area",
+      "cover": "rock",
+      "index": 578137
+    },
+    {
+      "x": 17230,
+      "y": 14130,
+      "group": "area",
+      "cover": "wetland",
+      "index": 904541
+    },
+    {
+      "x": 16790,
+      "y": 16990,
+      "group": "area",
+      "cover": "rock",
+      "index": 1087559
+    },
+    {
+      "x": 16870,
+      "y": 17950,
+      "group": "area",
+      "cover": "rock",
+      "index": 1149003
+    },
+    {
+      "x": 15150,
+      "y": 10610,
+      "group": "area",
+      "cover": "rock",
+      "index": 679157
+    },
+    {
+      "x": 17170,
+      "y": 18710,
+      "group": "area",
+      "cover": "rock",
+      "index": 1197658
+    },
+    {
+      "x": 16490,
+      "y": 18630,
+      "group": "area",
+      "cover": "wetland",
+      "index": 1192504
+    },
+    {
+      "x": 12590,
+      "y": 8430,
+      "group": "area",
+      "cover": "fan / gravel",
+      "index": 539509
+    },
+    {
+      "x": 12170,
+      "y": 12630,
+      "group": "area",
+      "cover": "rock",
+      "index": 808288
+    },
+    {
+      "x": 17190,
+      "y": 9970,
+      "group": "area",
+      "cover": "rock",
+      "index": 638299
+    },
+    {
+      "x": 17110,
+      "y": 15430,
+      "group": "area",
+      "cover": "rock",
+      "index": 987735
+    },
+    {
+      "x": 11290,
+      "y": 7650,
+      "group": "class",
+      "cover": "lake / estuary",
+      "index": 489524
+    },
+    {
+      "x": 11090,
+      "y": 7430,
+      "group": "class",
+      "cover": "tidal",
+      "index": 475434
+    },
+    {
+      "x": 13030,
+      "y": 6250,
+      "group": "class",
+      "cover": "beach",
+      "index": 400011
+    },
+    {
+      "x": 13150,
+      "y": 10770,
+      "group": "class",
+      "cover": "river",
+      "index": 689297
+    },
+    {
+      "x": 13590,
+      "y": 7450,
+      "group": "class",
+      "cover": "floodplain",
+      "index": 476839
+    },
+    {
+      "x": 18130,
+      "y": 13430,
+      "group": "class",
+      "cover": "wetland",
+      "index": 859786
+    },
+    {
+      "x": 7830,
+      "y": 8550,
+      "group": "class",
+      "cover": "fan / gravel",
+      "index": 546951
+    },
+    {
+      "x": 8050,
+      "y": 10730,
+      "group": "class",
+      "cover": "forest",
+      "index": 686482
+    },
+    {
+      "x": 12950,
+      "y": 15070,
+      "group": "class",
+      "cover": "scrub",
+      "index": 964487
+    },
+    {
+      "x": 15150,
+      "y": 10370,
+      "group": "class",
+      "cover": "rock",
+      "index": 663797
+    },
+    {
+      "x": 15290,
+      "y": 15630,
+      "group": "class",
+      "cover": "grassland",
+      "index": 1000444
+    },
+    {
+      "x": 16630,
+      "y": 14510,
+      "group": "class",
+      "cover": "lake / estuary",
+      "index": 928831
+    },
+    {
+      "x": 19721.396484375,
+      "y": 14296.048828125,
+      "group": "stress",
+      "cover": "highest Q",
+      "index": -1
+    }
+  ],
+  "origin": [
+    8640,
+    5360
+  ],
+  "side_m": [
+    20000.0,
+    5000.0,
+    1000.0,
+    100.0,
+    10.0,
+    1.0,
+    0.1,
+    0.01
+  ],
+  "seed": "281115"
+}

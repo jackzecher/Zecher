@@ -1,0 +1,4 @@
+> validation/scale_survey.py out/Icefall-G13.html 281115 evidence/scales
+281115 {'center_count': 25, 'observations': 200, 'max_return_m': np.float64(0.0), 'max_origin_m': np.float64(0.00177001953125), 'wet_switches_origin': 0, 'max_center_range_m': 1.65789794921875, 'centers_wet_switches': 0, 'one_cm_distinct_x': [65]}
+> validation/scale_survey.py out/Icefall-G13.html 321492 evidence/scales
+321492 {'center_count': 25, 'observations': 200, 'max_return_m': np.float64(0.0), 'max_origin_m': np.float64(0.006378173828125), 'wet_switches_origin': 0, 'max_center_range_m': 1.2939453125, 'centers_wet_switches': 0, 'one_cm_distinct_x': [65]}

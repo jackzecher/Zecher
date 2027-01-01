@@ -1,0 +1,53 @@
+-10500000 y sea    -1 land    0.0 max   -17 Q  0.00 ice    0 m   0.0 km2 | err/thr -2.0e-13 rev 0.0000 slides 0 big 0.0e+00 | 16s
+-10000000 y sea   -17 land    0.0 max   -18 Q  0.00 ice    0 m   0.0 km2 | err/thr 2.0e-12 rev 0.0000 slides 0 big 0.0e+00 | 26s
+ -9500000 y sea   -16 land    0.0 max   -19 Q  0.00 ice    0 m   0.0 km2 | err/thr -1.2e-12 rev 0.0000 slides 0 big 0.0e+00 | 34s
+ -9000000 y sea    -3 land    0.6 max    -4 Q  0.00 ice    0 m   0.0 km2 | err/thr 4.1e-13 rev 0.0000 slides 0 big 0.0e+00 | 40s
+ -8500000 y sea     5 land   21.6 max    45 Q  0.07 ice    0 m   0.0 km2 | err/thr 7.0e-14 rev 0.0004 slides 0 big 0.0e+00 | 46s
+ -8000000 y sea    -2 land   68.0 max   291 Q  0.24 ice    0 m   0.0 km2 | err/thr -1.9e-13 rev 0.0000 slides 4 big 2.2e+05 | 55s
+ -7500000 y sea   -12 land  144.4 max   529 Q  0.92 ice    0 m   0.0 km2 | err/thr 2.0e-13 rev 0.0076 slides 10 big 1.1e+06 | 63s
+ -7000000 y sea   -14 land  196.2 max   762 Q  1.78 ice    0 m   0.0 km2 | err/thr -1.1e-13 rev 0.0002 slides 30 big 1.1e+07 | 72s
+ -6500000 y sea    -8 land  162.9 max   999 Q  1.51 ice    0 m   0.0 km2 | err/thr -1.0e-13 rev 0.0010 slides 39 big 5.9e+06 | 85s
+ -6000000 y sea     0 land  115.8 max  1142 Q  1.78 ice    0 m   0.0 km2 | err/thr -2.0e-14 rev 0.0000 slides 65 big 1.3e+07 | 95s
+ -5500000 y sea     2 land  117.9 max  1305 Q  1.32 ice    0 m   0.0 km2 | err/thr -9.0e-15 rev 0.0011 slides 81 big 9.2e+06 | 105s
+ -5000000 y sea    -6 land  133.0 max  1427 Q  1.34 ice    0 m   0.0 km2 | err/thr 2.1e-13 rev 0.0027 slides 96 big 2.1e+07 | 112s
+ -4500000 y sea   -15 land  265.7 max  1433 Q  2.47 ice    0 m   0.0 km2 | err/thr -1.6e-13 rev 0.0003 slides 107 big 1.1e+07 | 121s
+ -4000000 y sea   -13 land  230.9 max  1324 Q  2.17 ice    0 m   0.0 km2 | err/thr 2.7e-13 rev 0.0009 slides 106 big 1.8e+07 | 128s
+ -3500000 y sea    -0 land  163.1 max  1360 Q  1.88 ice    0 m   0.0 km2 | err/thr 1.8e-14 rev 0.0001 slides 109 big 1.1e+07 | 136s
+ -3000000 y sea     7 land  148.1 max  1474 Q  1.79 ice    0 m   0.0 km2 | err/thr 1.3e-13 rev 0.0001 slides 112 big 1.6e+07 | 144s
+ -2700000 y sea   -78 land  350.2 max  1448 Q  4.98 ice   89 m   1.4 km2 | err/thr -1.0e-13 rev 0.0058 slides 153 big 6.6e+06 | 149s
+ -2620000 y sea   -73 land  318.7 max  1447 Q  4.80 ice  107 m   9.1 km2 | err/thr -7.8e-15 rev 0.0010 slides 77 big 3.8e+06 | 4s
+ -2420000 y sea   -48 land  223.0 max  1488 Q  3.63 ice   94 m   3.7 km2 | err/thr -8.2e-13 rev 0.0001 slides 55 big 8.0e+06 | 19s
+ -2220000 y sea   -24 land  164.0 max  1510 Q  3.40 ice   66 m   0.5 km2 | err/thr -6.3e-13 rev 0.0000 slides 57 big 1.0e+07 | 31s
+ -2020000 y sea   -13 land  148.3 max  1555 Q  3.35 ice   12 m   0.0 km2 | err/thr 2.0e-13 rev 0.0023 slides 56 big 2.2e+07 | 40s
+ -1820000 y sea   -20 land  149.6 max  1482 Q  4.35 ice   83 m   0.1 km2 | err/thr -3.5e-13 rev 0.0000 slides 48 big 3.7e+06 | 52s
+ -1620000 y sea   -40 land  188.0 max  1459 Q  2.67 ice  102 m   0.5 km2 | err/thr 1.1e-13 rev 0.0001 slides 69 big 4.6e+07 | 64s
+ -1420000 y sea   -60 land  220.9 max  1449 Q  3.11 ice   86 m   3.7 km2 | err/thr -2.6e-13 rev 0.0000 slides 87 big 1.3e+07 | 75s
+ -1220000 y sea   -68 land  296.3 max  1442 Q  4.18 ice   69 m   7.8 km2 | err/thr -3.0e-13 rev 0.0017 slides 91 big 4.2e+06 | 85s
+ -1200000 y sea   -10 land  143.1 max  1447 Q  4.38 ice    0 m   0.0 km2 | err/thr 1.3e-13 rev 0.0000 slides 57 big 8.3e+06 | 86s
+remesh 60.0 131600 mean height change (m) 0.0
+ -1110000 y sea   -25 land  178.6 max  1405 Q  4.14 ice   50 m   0.4 km2 | err/thr 1.1e-12 rev 0.0016 slides 61 big 2.7e+06 | 44s
+ -1010000 y sea   -68 land  290.4 max  1387 Q  4.03 ice   85 m   5.9 km2 | err/thr -6.6e-13 rev 0.0019 slides 73 big 2.4e+06 | 73s
+  -910000 y sea   -13 land  162.5 max  1378 Q  4.49 ice   39 m   0.1 km2 | err/thr 8.9e-13 rev 0.0013 slides 45 big 2.7e+06 | 108s
+  -810000 y sea   -21 land  185.1 max  1397 Q  4.10 ice   49 m   0.2 km2 | err/thr 1.2e-12 rev 0.0036 slides 50 big 1.6e+06 | 138s
+  -710000 y sea   -34 land  210.4 max  1411 Q  3.97 ice   16 m   0.5 km2 | err/thr 9.0e-14 rev 0.0005 slides 48 big 1.7e+06 | 171s
+  -610000 y sea   -28 land  192.8 max  1405 Q  4.17 ice   29 m   0.4 km2 | err/thr 3.4e-13 rev 0.0004 slides 35 big 1.6e+06 | 204s
+  -510000 y sea   -32 land  206.1 max  1379 Q  3.94 ice   16 m   0.3 km2 | err/thr -3.7e-14 rev 0.0018 slides 46 big 4.2e+06 | 247s
+  -410000 y sea   -30 land  181.6 max  1390 Q  4.42 ice   27 m   0.2 km2 | err/thr -9.1e-13 rev 0.0009 slides 50 big 1.4e+06 | 279s
+  -310000 y sea   -26 land  197.1 max  1415 Q  4.30 ice  105 m   0.2 km2 | err/thr -1.3e-12 rev 0.0017 slides 51 big 1.2e+06 | 314s
+  -210000 y sea   -41 land  216.3 max  1440 Q  4.35 ice  142 m   1.0 km2 | err/thr -3.2e-13 rev 0.0005 slides 54 big 1.6e+06 | 348s
+  -200000 y sea   -36 land  195.2 max  1441 Q  4.78 ice  110 m   0.8 km2 | err/thr -1.8e-12 rev 0.0012 slides 62 big 2.4e+06 | 352s
+remesh 30.0 376024 mean height change (m) 1.655684577094184e-13
+  -168500 y sea   -88 land  332.0 max  1447 Q  4.94 ice  163 m  17.1 km2 | err/thr -4.1e-12 rev 0.0003 slides 43 big 4.7e+06 | 118s
+  -133500 y sea   -70 land  276.2 max  1457 Q  5.39 ice  112 m   9.8 km2 | err/thr -2.1e-12 rev 0.0002 slides 35 big 9.7e+05 | 216s
+   -98500 y sea   -28 land  192.1 max  1463 Q  4.60 ice   75 m   0.6 km2 | err/thr 8.6e-13 rev 0.0004 slides 30 big 5.5e+06 | 320s
+   -63500 y sea   -79 land  308.8 max  1465 Q  4.72 ice  108 m  11.9 km2 | err/thr 4.4e-12 rev 0.0001 slides 21 big 4.3e+06 | 412s
+   -60000 y sea   -65 land  278.1 max  1466 Q  4.88 ice  101 m   6.8 km2 | err/thr 3.6e-13 rev 0.0000 slides 31 big 9.5e+05 | 419s
+   -46500 y sea   -70 land  275.5 max  1471 Q  4.82 ice  104 m   8.4 km2 | err/thr -2.7e-12 rev 0.0000 slides 16 big 4.3e+05 | 86s
+   -31500 y sea   -88 land  324.2 max  1471 Q  4.88 ice  176 m  17.4 km2 | err/thr -4.3e-12 rev 0.0000 slides 15 big 3.1e+06 | 168s
+   -22000 y sea  -121 land  376.0 max  1474 Q  4.90 ice  278 m  39.2 km2 | err/thr 1.2e-13 rev 0.0003 slides 15 big 3.9e+05 | 217s
+remesh 20.0 857360 mean height change (m) 1.655684577094184e-13
+   -18500 y sea  -122 land  370.5 max  1475 Q  4.96 ice  285 m  40.5 km2 | err/thr 2.5e-12 rev 0.0004 slides 28 big 9.0e+04 | 202s
+   -16000 y sea  -104 land  348.2 max  1476 Q  4.93 ice  252 m  26.4 km2 | err/thr 1.3e-11 rev 0.0002 slides 18 big 1.5e+06 | 250s
+   -10000 y sea   -35 land  216.5 max  1477 Q  4.79 ice   70 m   1.3 km2 | err/thr -2.6e-12 rev 0.0006 slides 4 big 2.4e+05 | 504s
+    -2000 y sea     0 land  159.7 max  1476 Q  4.40 ice   40 m   0.0 km2 | err/thr 4.1e-12 rev 0.0002 slides 5 big 2.2e+03 | 847s
+        0 y sea     0 land  159.3 max  1475 Q  4.43 ice   38 m   0.1 km2 | err/thr 2.1e-12 rev 0.0000 slides 10 big 1.4e+05 | 925s

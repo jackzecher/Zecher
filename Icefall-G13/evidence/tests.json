@@ -1,0 +1,429 @@
+[
+ {
+  "test": "mesh area closes",
+  "value": 0.0,
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "plane has no diffusion (99th pct, 1/m)",
+  "value": "8.4e-06",
+  "reference": "<1e-5",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "steady river slope / analytic (median)",
+  "value": "1.0000",
+  "reference": 1,
+  "verdict": "PASS",
+  "note": "n=393"
+ },
+ {
+  "test": "river sediment closes",
+  "value": "9.3e-15",
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "no rain gives no discharge",
+  "value": 0.0,
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "no rain moves (m, max)",
+  "value": "6.8e-13",
+  "reference": "<1e-3",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "every node drains to sea without a cycle",
+  "value": true,
+  "reference": true,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "slope below friction angle never fails",
+  "value": 0,
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "weak 58 degree face fails",
+  "value": 163,
+  "reference": ">0",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "slide mass closes",
+  "value": "-1.8e-17",
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "strong 58 degree, 600 m face rarely fails (events)",
+  "value": 4,
+  "reference": "<5% of weak-rock events",
+  "verdict": "PASS",
+  "note": "face is 38% of its Culmann height; law is probabilistic. First draft of this test wrongly required 0 and failed with 1"
+ },
+ {
+  "test": "valley ice against a weak face reduces failures (slides)",
+  "value": "113 with ice, 163 without",
+  "reference": "fewer",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "slides on one face, 30 m grid / 60 m grid (events)",
+  "value": "1.23",
+  "reference": "0.75 to 1.33",
+  "verdict": "PASS",
+  "note": "322 and 262 events; volume ratio 1.24. Up to generation 11 the chance was set per node, about 5 times more slides on the finer grid"
+ },
+ {
+  "test": "60 m bluff at 60 degrees, slides in 150,000 yr: weak skin / uniform strong rock",
+  "value": "31 / 1",
+  "reference": "at least 10 times",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "700 m slope at 29 degrees with a weak skin",
+  "value": 0,
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "rot depth, one step against a hundred (m)",
+  "value": "4.4195 and 4.4195",
+  "reference": "equal",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "rot depth under steady wear (m)",
+  "value": "10.40",
+  "reference": "10.4",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "loose cone angle (tan, max)",
+  "value": "0.682",
+  "reference": "0.66 to 0.70",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "repose mass closes",
+  "value": "0.0e+00",
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "soil slip volume closes",
+  "value": "2.1e-16",
+  "reference": "<1e-9",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "share of 2 m soil on 37 degrees let go in 2,000 yr",
+  "value": "0.52",
+  "reference": "0.4 to 0.95",
+  "verdict": "PASS",
+  "note": "steepness varies a little from node to node"
+ },
+ {
+  "test": "same, 0.5 m of soil",
+  "value": "0.000",
+  "reference": "<0.02",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "same, 2 m on 24 degrees",
+  "value": "0.022",
+  "reference": "<0.03",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "delta volume closes",
+  "value": "2.2e-16",
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "delta builds to sea level and no higher (m)",
+  "value": "0.50",
+  "reference": "0 to 0.5",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "sand spreading smooths (rms after/before)",
+  "value": "0.157",
+  "reference": "<0.6",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "sand spreading makes no new high",
+  "value": "-6.30",
+  "reference": "<=0.01 m",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "sand spreading volume closes",
+  "value": "0.0e+00",
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "cliff retreat, 600 against 5000 yr steps (m)",
+  "value": "1948 and 1904",
+  "reference": "within 15%",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "river sand under waves square to the shore: sideways shift (m)",
+  "value": "-21",
+  "reference": "within 150",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "same under waves from the left",
+  "value": "335",
+  "reference": ">200",
+  "verdict": "PASS",
+  "note": "moves the way the waves run"
+ },
+ {
+  "test": "sand drift volume closes",
+  "value": "2.4e-13",
+  "reference": "<1e-9",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "straight beach under slanting waves for 500 yr: spread of shore (m)",
+  "value": "11",
+  "reference": "<25",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "spit built past a headland (km2)",
+  "value": "0.053",
+  "reference": ">0.03",
+  "verdict": "PASS",
+  "note": "none is drawn; it grows where the shore turns away from the waves"
+ },
+ {
+  "test": "moraine around a round dome: volume closes",
+  "value": "-3.3e-16",
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "same: spread between sectors / mean",
+  "value": "0.03",
+  "reference": "<0.25",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "same: debris under the ice or beyond 60 m of its edge",
+  "value": "0.0e+00",
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "dune sand volume closes",
+  "value": "0.0e+00",
+  "reference": "<1e-9",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "foredune on a sandy shore facing the wind (m)",
+  "value": "15",
+  "reference": "5 to 30",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "share of dune sand within 300 m of the shore",
+  "value": "0.90",
+  "reference": ">0.8 where plants hold it",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "no dunes without wind",
+  "value": 0.0,
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "no dunes without sand",
+  "value": 0.0,
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "Halfar dome centre error (m of 600)",
+  "value": "3.2",
+  "reference": "<20",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "Vialov dome centre (m)",
+  "value": "602.7 against 608.6",
+  "reference": "within 3%",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "ice from bare ground, chosen steps against 1 yr: volume (km3)",
+  "value": "15.24 and 15.28",
+  "reference": "within 3%",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "same, thickest (m)",
+  "value": "436 and 437",
+  "reference": "within 5%",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "same, cutting power (sum of speed squared)",
+  "value": "1.034",
+  "reference": "0.95 to 1.05",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "ice not accounted for (share)",
+  "value": "5.6e-05",
+  "reference": "<1e-4",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "steady debris-flow slope / analytic (median)",
+  "value": "1.0000",
+  "reference": 1,
+  "verdict": "PASS",
+  "note": "n=1133"
+ },
+ {
+  "test": "debris-flow mass closes",
+  "value": "1.8e-14",
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "depth of digging behind a snout / limit",
+  "value": "0.0000",
+  "reference": 0,
+  "verdict": "PASS",
+  "note": "and 50 m where the limit is not reached (50 asked)"
+ },
+ {
+  "test": "avalanched snow total / snowfall",
+  "value": "1.000000000000",
+  "reference": 1,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "snow left on a 58 degree face",
+  "value": "0.000",
+  "reference": 0,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "snow kept on a 22 degree slope away from the face",
+  "value": "1.000",
+  "reference": 1,
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "test island is mountain land with ice and landslides",
+  "value": "283 km2 land, 127 km2 ice, 4051 slides",
+  "reference": ">100, >10, >0",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "repeat history is identical",
+  "value": true,
+  "reference": true,
+  "verdict": "PASS",
+  "note": "09024f4426a8d8cb"
+ },
+ {
+  "test": "coupled solid budget, worst step",
+  "value": "1.0e-12",
+  "reference": "<1e-9",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "coupled ice budget, worst step",
+  "value": "2.3e-05",
+  "reference": "<1e-4",
+  "verdict": "PASS",
+  "note": ""
+ },
+ {
+  "test": "remesh volume change / export over 25 kyr",
+  "value": "0.000",
+  "reference": "reported",
+  "verdict": "PASS",
+  "note": "outside the step budget; no limit was set in advance"
+ },
+ {
+  "test": "uphill river flow after all processes, worst step",
+  "value": "0.0734",
+  "reference": "reported",
+  "verdict": "PASS",
+  "note": "re-routed or ponded at the next step"
+ },
+ {
+  "test": "uphill river flow on the finished map",
+  "value": "0.0e+00",
+  "reference": "<1e-3",
+  "verdict": "PASS",
+  "note": ""
+ }
+]

@@ -1,0 +1,74 @@
+{
+  "5": {
+    "orig": {
+      "vertices": 34,
+      "triangles": 42,
+      "areaMin": 0.0047963,
+      "flipped": 0,
+      "height": 0.800142,
+      "radius": 0.330549
+    },
+    "mesh": {
+      "vertices": 32,
+      "triangles": 40,
+      "areaMin": 0.0034801,
+      "flipped": 0,
+      "height": 0.994,
+      "radius": 0.311
+    }
+  },
+  "11": {
+    "orig": {
+      "vertices": 442,
+      "triangles": 778,
+      "areaMin": 0.0011796,
+      "flipped": 0,
+      "height": 0.951306,
+      "radius": 0.404566
+    },
+    "mesh": {
+      "vertices": 406,
+      "triangles": 636,
+      "areaMin": 0.0001,
+      "flipped": 0,
+      "height": 1.006608,
+      "radius": 0.363454
+    }
+  },
+  "23": {
+    "orig": {
+      "vertices": 442,
+      "triangles": 778,
+      "areaMin": 0.0013633,
+      "flipped": 0,
+      "height": 0.938675,
+      "radius": 0.361647
+    },
+    "mesh": {
+      "vertices": 406,
+      "triangles": 636,
+      "areaMin": 0.000104,
+      "flipped": 0,
+      "height": 0.999259,
+      "radius": 0.337233
+    }
+  },
+  "37": {
+    "orig": {
+      "vertices": 442,
+      "triangles": 778,
+      "areaMin": 0.0013184,
+      "flipped": 0,
+      "height": 1.010229,
+      "radius": 0.398912
+    },
+    "mesh": {
+      "vertices": 406,
+      "triangles": 636,
+      "areaMin": 0.000079068,
+      "flipped": 0,
+      "height": 1.014217,
+      "radius": 0.342497
+    }
+  }
+}

@@ -1,0 +1,70 @@
+PASS mesh area closes                               0.0  (reference 0) 
+PASS plane has no diffusion (99th pct, 1/m)         8.4e-06  (reference <1e-5) 
+PASS steady river slope / analytic (median)         1.0000  (reference 1) n=393
+PASS river sediment closes                          9.3e-15  (reference 0) 
+PASS no rain gives no discharge                     0.0  (reference 0) 
+PASS no rain moves (m, max)                         6.8e-13  (reference <1e-3) 
+PASS every node drains to sea without a cycle       True  (reference True) 
+PASS slope below friction angle never fails         0  (reference 0) 
+PASS weak 58 degree face fails                      163  (reference >0) 
+PASS slide mass closes                              -1.8e-17  (reference 0) 
+PASS strong 58 degree, 600 m face rarely fails (events) 4  (reference <5% of weak-rock events) face is 38% of its Culmann height; law is probabilistic. First draft of this test wrongly required 0 and failed with 1
+PASS valley ice against a weak face reduces failures (slides) 113 with ice, 163 without  (reference fewer) 
+PASS slides on one face, 30 m grid / 60 m grid (events) 1.23  (reference 0.75 to 1.33) 322 and 262 events; volume ratio 1.24. Up to generation 11 the chance was set per node, about 5 times more slides on the finer grid
+PASS 60 m bluff at 60 degrees, slides in 150,000 yr: weak skin / uniform strong rock 31 / 1  (reference at least 10 times) 
+PASS 700 m slope at 29 degrees with a weak skin     0  (reference 0) 
+PASS rot depth, one step against a hundred (m)      4.4195 and 4.4195  (reference equal) 
+PASS rot depth under steady wear (m)                10.40  (reference 10.4) 
+PASS loose cone angle (tan, max)                    0.682  (reference 0.66 to 0.70) 
+PASS repose mass closes                             0.0e+00  (reference 0) 
+PASS soil slip volume closes                        2.1e-16  (reference <1e-9) 
+PASS share of 2 m soil on 37 degrees let go in 2,000 yr 0.52  (reference 0.4 to 0.95) steepness varies a little from node to node
+PASS same, 0.5 m of soil                            0.000  (reference <0.02) 
+PASS same, 2 m on 24 degrees                        0.022  (reference <0.03) 
+PASS delta volume closes                            2.2e-16  (reference 0) 
+PASS delta builds to sea level and no higher (m)    0.50  (reference 0 to 0.5) 
+PASS sand spreading smooths (rms after/before)      0.157  (reference <0.6) 
+PASS sand spreading makes no new high               -6.30  (reference <=0.01 m) 
+PASS sand spreading volume closes                   0.0e+00  (reference 0) 
+PASS cliff retreat, 600 against 5000 yr steps (m)   1948 and 1904  (reference within 15%) 
+nodes 170180
+PASS river sand under waves square to the shore: sideways shift (m) -21  (reference within 150) 
+PASS same under waves from the left                 335  (reference >200) moves the way the waves run
+PASS sand drift volume closes                       2.4e-13  (reference <1e-9) 
+PASS straight beach under slanting waves for 500 yr: spread of shore (m) 11  (reference <25) 
+PASS spit built past a headland (km2)               0.053  (reference >0.03) none is drawn; it grows where the shore turns away from the waves
+PASS moraine around a round dome: volume closes     -3.3e-16  (reference 0) 
+PASS same: spread between sectors / mean            0.03  (reference <0.25) 
+PASS same: debris under the ice or beyond 60 m of its edge 0.0e+00  (reference 0) 
+PASS dune sand volume closes                        0.0e+00  (reference <1e-9) 
+PASS foredune on a sandy shore facing the wind (m)  15  (reference 5 to 30) 
+PASS share of dune sand within 300 m of the shore   0.90  (reference >0.8 where plants hold it) 
+PASS no dunes without wind                          0.0  (reference 0) 
+PASS no dunes without sand                          0.0  (reference 0) 
+Halfar t0 9 y dt 2: centre error -3.19 m, rms 3.36 m, volume error 1.65e-04
+Halfar t0 9 y dt 8: centre error -3.19 m, rms 3.36 m, volume error 1.73e-04
+Halfar t0 9 y dt 20: centre error -3.18 m, rms 3.35 m, volume error 1.72e-04
+Vialov radial: centre 602.7 vs 608.6 m, rms 8.73 m
+banding (second-difference sign flips / expected 0): 0
+PASS Halfar dome centre error (m of 600)            3.2  (reference <20) 
+PASS Vialov dome centre (m)                         602.7 against 608.6  (reference within 3%) 
+PASS ice from bare ground, chosen steps against 1 yr: volume (km3) 15.24 and 15.28  (reference within 3%) 
+PASS same, thickest (m)                             436 and 437  (reference within 5%) 
+PASS same, cutting power (sum of speed squared)     1.034  (reference 0.95 to 1.05) 
+PASS ice not accounted for (share)                  5.6e-05  (reference <1e-4) 
+PASS steady debris-flow slope / analytic (median)   1.0000  (reference 1) n=1133
+PASS debris-flow mass closes                        1.8e-14  (reference 0) 
+PASS depth of digging behind a snout / limit        0.0000  (reference 0) and 50 m where the limit is not reached (50 asked)
+PASS avalanched snow total / snowfall               1.000000000000  (reference 1) 
+PASS snow left on a 58 degree face                  0.000  (reference 0) 
+PASS snow kept on a 22 degree slope away from the face 1.000  (reference 1) 
+remesh 60.0 124540 mean height change (m) 0.0
+remesh 60.0 124540 mean height change (m) 0.0
+PASS test island is mountain land with ice and landslides 283 km2 land, 127 km2 ice, 4051 slides  (reference >100, >10, >0) 
+PASS repeat history is identical                    True  (reference True) 09024f4426a8d8cb
+PASS coupled solid budget, worst step               1.0e-12  (reference <1e-9) 
+PASS coupled ice budget, worst step                 2.3e-05  (reference <1e-4) 
+PASS remesh volume change / export over 25 kyr      0.000  (reference reported) outside the step budget; no limit was set in advance
+PASS uphill river flow after all processes, worst step 0.0734  (reference reported) re-routed or ponded at the next step
+PASS uphill river flow on the finished map          0.0e+00  (reference <1e-3) 
+61 of 61

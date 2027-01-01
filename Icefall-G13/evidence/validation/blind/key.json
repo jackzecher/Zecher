@@ -1,0 +1,517 @@
+{
+  "salt": 130917,
+  "calipers": [
+    0.035,
+    0.035,
+    4.5,
+    0.3
+  ],
+  "variables": [
+    "land",
+    "gentle_among_land",
+    "mean_land_slope_deg",
+    "log_land_sd_m"
+  ],
+  "key": {
+    "4800A": {
+      "source": "321492",
+      "model": true,
+      "top_left_rc": [
+        52,
+        152
+      ],
+      "features": [
+        0.618125,
+        0.08088978766430738,
+        24.529903588189274,
+        5.551676256800186
+      ],
+      "pair": 7,
+      "mirror": true,
+      "quarter_turns_ccw": 0,
+      "z_sha256_f64le": "7c71b35374108457f17378f19d962d549303b8c1e85984352e15296e5b444fd1"
+    },
+    "4800B": {
+      "source": "321492",
+      "model": true,
+      "top_left_rc": [
+        168,
+        160
+      ],
+      "features": [
+        1.0,
+        0.0459375,
+        32.528975581386646,
+        5.657627414102185
+      ],
+      "pair": 5,
+      "mirror": false,
+      "quarter_turns_ccw": 2,
+      "z_sha256_f64le": "d22be231c7e181a96e99f6046bec089fe27e318b914eeef84bf1a8b4274217bb"
+    },
+    "4800C": {
+      "source": "Doubtful",
+      "model": false,
+      "top_left_rc": [
+        172,
+        252
+      ],
+      "features": [
+        1.0,
+        0.0478125,
+        32.54026211922041,
+        5.675467820224762
+      ],
+      "pair": 5,
+      "mirror": false,
+      "quarter_turns_ccw": 1,
+      "z_sha256_f64le": "6b79d1f0dd7fb0cd023265dd39a2ff60fd8375e2d0d57294d869d1dd364ba60d"
+    },
+    "4800D": {
+      "source": "Milford",
+      "model": false,
+      "top_left_rc": [
+        64,
+        8
+      ],
+      "features": [
+        0.5634375,
+        0.10565723793677205,
+        27.634779209571082,
+        5.427254937722163
+      ],
+      "pair": 4,
+      "mirror": false,
+      "quarter_turns_ccw": 3,
+      "z_sha256_f64le": "6093884f21cd2560f8047d3d53e40c77770cbad83ace5c0f1ab0424a4a680f82"
+    },
+    "4800E": {
+      "source": "281115",
+      "model": true,
+      "top_left_rc": [
+        128,
+        256
+      ],
+      "features": [
+        1.0,
+        0.4821875,
+        16.421873964615784,
+        5.319377184144048
+      ],
+      "pair": 6,
+      "mirror": false,
+      "quarter_turns_ccw": 1,
+      "z_sha256_f64le": "b6b59c8bb92f7398af6c621b6acca234c363e31bba489ef1e2b7ad61c26904b8"
+    },
+    "4800F": {
+      "source": "Haast",
+      "model": false,
+      "top_left_rc": [
+        292,
+        108
+      ],
+      "features": [
+        1.0,
+        0.48484375,
+        15.905749649226385,
+        5.3689237822023825
+      ],
+      "pair": 6,
+      "mirror": true,
+      "quarter_turns_ccw": 0,
+      "z_sha256_f64le": "295a3f4d616e3eebbe5203ed8503c46d77ca764eba6286aa27a398e22ce68e1c"
+    },
+    "4800G": {
+      "source": "Doubtful",
+      "model": false,
+      "top_left_rc": [
+        40,
+        56
+      ],
+      "features": [
+        0.60390625,
+        0.050452781371280724,
+        25.967110761586152,
+        5.573460168520716
+      ],
+      "pair": 7,
+      "mirror": true,
+      "quarter_turns_ccw": 1,
+      "z_sha256_f64le": "946c0eee18dc1310998662c4f03e0ab14c7d191d62cef008d1f453c4931b9c0a"
+    },
+    "4800H": {
+      "source": "281115",
+      "model": true,
+      "top_left_rc": [
+        172,
+        108
+      ],
+      "features": [
+        0.56734375,
+        0.12365739465711925,
+        28.530442511472156,
+        5.678757118517327
+      ],
+      "pair": 4,
+      "mirror": true,
+      "quarter_turns_ccw": 0,
+      "z_sha256_f64le": "5bf4108edcf6679585ccbfd1f8e228cc50219e57702c40caf6ef6a30635797c7"
+    },
+    "2400A": {
+      "source": "Haast",
+      "model": false,
+      "top_left_rc": [
+        252,
+        172
+      ],
+      "features": [
+        1.0,
+        0.600625,
+        9.875544832202221,
+        4.258942477967406
+      ],
+      "pair": 10,
+      "mirror": true,
+      "quarter_turns_ccw": 1,
+      "z_sha256_f64le": "e1d301fe4a448e253b496a12ee3461ae5f83185a3ba9bdb15de72d4759a3b76d"
+    },
+    "2400B": {
+      "source": "321492",
+      "model": true,
+      "top_left_rc": [
+        256,
+        208
+      ],
+      "features": [
+        1.0,
+        0.503125,
+        12.726407870686963,
+        4.691632102489214
+      ],
+      "pair": 8,
+      "mirror": true,
+      "quarter_turns_ccw": 3,
+      "z_sha256_f64le": "686b00b65a402e04f6c1981a783bf259eac9dfb6232171b689ab5e276a8f807b"
+    },
+    "2400C": {
+      "source": "Clinton",
+      "model": false,
+      "top_left_rc": [
+        284,
+        236
+      ],
+      "features": [
+        1.0,
+        0.50625,
+        13.370316898312304,
+        4.752966399899704
+      ],
+      "pair": 8,
+      "mirror": true,
+      "quarter_turns_ccw": 1,
+      "z_sha256_f64le": "c7d5373a15e201f1dddd2dc53e4c06e21f0caf63704c8d229006698b1ae4ef0a"
+    },
+    "2400D": {
+      "source": "281115",
+      "model": true,
+      "top_left_rc": [
+        292,
+        272
+      ],
+      "features": [
+        0.821875,
+        0.022053231939163497,
+        27.576759688937134,
+        5.17172885946274
+      ],
+      "pair": 9,
+      "mirror": false,
+      "quarter_turns_ccw": 0,
+      "z_sha256_f64le": "3f6143d46b75ee9639d47b1843d5f4314a4e271cb0437ea97a3641f25d0ed45e"
+    },
+    "2400E": {
+      "source": "Milford",
+      "model": false,
+      "top_left_rc": [
+        208,
+        204
+      ],
+      "features": [
+        0.738125,
+        0.3039796782387807,
+        25.218732913914252,
+        5.499414876384726
+      ],
+      "pair": 11,
+      "mirror": false,
+      "quarter_turns_ccw": 3,
+      "z_sha256_f64le": "97be235cc8b75252a8f93fb241a3b5bb8c79ff121041bbb33f6bd6bd54b3a444"
+    },
+    "2400F": {
+      "source": "321492",
+      "model": true,
+      "top_left_rc": [
+        100,
+        112
+      ],
+      "features": [
+        0.75,
+        0.2875,
+        23.057293606981194,
+        5.320910981117176
+      ],
+      "pair": 11,
+      "mirror": false,
+      "quarter_turns_ccw": 3,
+      "z_sha256_f64le": "1573571ff328280681bfa929237ed060971b33936bb501ce232f90d1688503e6"
+    },
+    "2400G": {
+      "source": "Milford",
+      "model": false,
+      "top_left_rc": [
+        20,
+        76
+      ],
+      "features": [
+        0.833125,
+        0.025506376594148537,
+        29.159230768848776,
+        5.219329314722166
+      ],
+      "pair": 9,
+      "mirror": false,
+      "quarter_turns_ccw": 0,
+      "z_sha256_f64le": "1ce55d0d27e1da9ed5f49c92167dbe0114ce9c980fac864105831013a7e1023f"
+    },
+    "2400H": {
+      "source": "281115",
+      "model": true,
+      "top_left_rc": [
+        220,
+        256
+      ],
+      "features": [
+        1.0,
+        0.600625,
+        9.262246726335107,
+        4.205872059333917
+      ],
+      "pair": 10,
+      "mirror": true,
+      "quarter_turns_ccw": 2,
+      "z_sha256_f64le": "ef20d8c745c0ad6f8bcdb30d667d67325aa964b7c1786b1350b5918c4ac2a42a"
+    }
+  },
+  "all_requests": [
+    {
+      "model": "321492",
+      "scene": "inland",
+      "side_m": 9600,
+      "original_candidates": 0,
+      "nonoverlapping_models": 0,
+      "available_controls": 4131,
+      "matching_model_windows": 0,
+      "paired": false,
+      "id": 0
+    },
+    {
+      "model": "281115",
+      "scene": "coast",
+      "side_m": 9600,
+      "original_candidates": 1593,
+      "nonoverlapping_models": 1593,
+      "available_controls": 8161,
+      "matching_model_windows": 0,
+      "paired": false,
+      "id": 1
+    },
+    {
+      "model": "321492",
+      "scene": "coast",
+      "side_m": 9600,
+      "original_candidates": 1038,
+      "nonoverlapping_models": 1038,
+      "available_controls": 8161,
+      "matching_model_windows": 0,
+      "paired": false,
+      "id": 2
+    },
+    {
+      "model": "281115",
+      "scene": "inland",
+      "side_m": 9600,
+      "original_candidates": 0,
+      "nonoverlapping_models": 0,
+      "available_controls": 4131,
+      "matching_model_windows": 0,
+      "paired": false,
+      "id": 3
+    },
+    {
+      "model": "281115",
+      "scene": "coast",
+      "side_m": 4800,
+      "original_candidates": 1718,
+      "nonoverlapping_models": 1718,
+      "available_controls": 7821,
+      "matching_model_windows": 501,
+      "paired": true,
+      "difference": [
+        0.00390625,
+        0.018000156720347202,
+        0.8956633019010738,
+        0.25150218079516407
+      ],
+      "eligible_control_windows": 3,
+      "id": 4
+    },
+    {
+      "model": "321492",
+      "scene": "inland",
+      "side_m": 4800,
+      "original_candidates": 153,
+      "nonoverlapping_models": 153,
+      "available_controls": 13844,
+      "matching_model_windows": 153,
+      "paired": true,
+      "difference": [
+        0.0,
+        -0.0018750000000000017,
+        -0.011286537833761656,
+        -0.01784040612257698
+      ],
+      "eligible_control_windows": 3216,
+      "id": 5
+    },
+    {
+      "model": "281115",
+      "scene": "inland",
+      "side_m": 4800,
+      "original_candidates": 728,
+      "nonoverlapping_models": 582,
+      "available_controls": 13190,
+      "matching_model_windows": 582,
+      "paired": true,
+      "difference": [
+        0.0,
+        -0.0026562500000000266,
+        0.5161243153893995,
+        -0.04954659805833472
+      ],
+      "eligible_control_windows": 147,
+      "id": 6
+    },
+    {
+      "model": "321492",
+      "scene": "coast",
+      "side_m": 4800,
+      "original_candidates": 1444,
+      "nonoverlapping_models": 412,
+      "available_controls": 6565,
+      "matching_model_windows": 65,
+      "paired": true,
+      "difference": [
+        0.014218750000000058,
+        0.030437006293026654,
+        -1.437207173396878,
+        -0.02178391172053029
+      ],
+      "eligible_control_windows": 15,
+      "id": 7
+    },
+    {
+      "model": "321492",
+      "scene": "inland",
+      "side_m": 2400,
+      "original_candidates": 837,
+      "nonoverlapping_models": 98,
+      "available_controls": 20500,
+      "matching_model_windows": 86,
+      "paired": true,
+      "difference": [
+        0.0,
+        -0.0031249999999999334,
+        -0.643909027625341,
+        -0.06133429741049046
+      ],
+      "eligible_control_windows": 62,
+      "id": 8
+    },
+    {
+      "model": "281115",
+      "scene": "coast",
+      "side_m": 2400,
+      "original_candidates": 1063,
+      "nonoverlapping_models": 642,
+      "available_controls": 3943,
+      "matching_model_windows": 297,
+      "paired": true,
+      "difference": [
+        -0.011249999999999982,
+        -0.00345314465498504,
+        -1.5824710799116417,
+        -0.0476004552594258
+      ],
+      "eligible_control_windows": 17,
+      "id": 9
+    },
+    {
+      "model": "281115",
+      "scene": "inland",
+      "side_m": 2400,
+      "original_candidates": 1590,
+      "nonoverlapping_models": 667,
+      "available_controls": 20038,
+      "matching_model_windows": 665,
+      "paired": true,
+      "difference": [
+        0.0,
+        0.0,
+        -0.6132981058671145,
+        -0.0530704186334896
+      ],
+      "eligible_control_windows": 53,
+      "id": 10
+    },
+    {
+      "model": "321492",
+      "scene": "coast",
+      "side_m": 2400,
+      "original_candidates": 944,
+      "nonoverlapping_models": 301,
+      "available_controls": 3905,
+      "matching_model_windows": 10,
+      "paired": true,
+      "difference": [
+        0.011874999999999969,
+        -0.016479678238780715,
+        -2.161439306933058,
+        -0.17850389526754995
+      ],
+      "eligible_control_windows": 1,
+      "id": 11
+    }
+  ],
+  "feature_leakage": {
+    "gen12_leak_test": 0.5,
+    "best_posthoc_threshold_accuracy": [
+      0.5625,
+      0.5625,
+      0.625,
+      0.625
+    ],
+    "generated_mean": [
+      0.84466796875,
+      0.2682469267825738,
+      21.829237942325534,
+      5.199697746995849
+    ],
+    "observed_mean": [
+      0.8423242187500001,
+      0.2656409155176227,
+      22.4589658941102,
+      5.221969972205504
+    ]
+  },
+  "protocol": "Diagnostic, no matched fine-scale claims. Unsampled environments are missing evidence."
+}

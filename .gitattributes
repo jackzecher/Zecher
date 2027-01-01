@@ -1,0 +1,10 @@
+# Preserve exact byte hashes when a clone changes platforms.
+Icefall-G13/** -text
+docs/** -text
+demo/** -text
+*.npz binary
+*.npy binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.bin binary

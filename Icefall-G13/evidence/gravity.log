@@ -1,0 +1,7 @@
+PASS 40 m unobstructed ledge 1.0 -1.0
+PASS 40 m unobstructed ledge 1.0 1.0
+PASS 40 m unobstructed ledge 0.5 -1.0
+PASS 40 m unobstructed ledge 0.5 1.0
+PASS 40 m unobstructed ledge 0.25 -1.0
+PASS 40 m unobstructed ledge 0.25 1.0
+PASS flat bed, contact, domain exit, same-ledge controls and perturbations

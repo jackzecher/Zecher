@@ -1,0 +1,18 @@
+PASS empty catchment with no rain, total runoff 0.0
+PASS drying down, finite reservoir release 0.2
+PASS ice transfer with no net melt, spurious runoff 0.0
+PASS ice ablation into explicit stores, ET and runoff 9.0
+PASS rain partition residual -4.529709940470639e-14
+PASS impossible new ice creates visible unmet supply 1.8
+PASS tilted plane curvature, max absolute 9.450017744567699e-17
+PASS plane preserved on nonmatching mesh (m) 1.7644197214394808e-10
+PASS remap volume residual bed 9.164426468640439e-17
+PASS remap volume residual sed 1.6344194823957304e-16
+PASS nonnegative remapped stock 0.0
+PASS overflow exchanges material with inundated banks 0.19592524311006895
+PASS empty hydrograph cannot flood 0.0
+PASS retained volume does not exceed two hydrograph allocations [  68264.85124226 8615880.        ]
+PASS overbank plus remaining load minus delivered volume -1.1963763313360687e-12
+PASS deposition tracer equals settled volume 0.0
+FAIL same lake area and flow, same trapped share with protected banks [np.float64(0.0), np.float64(0.7054505122283928)]
+16 of 17

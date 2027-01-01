@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icefall G13 · Island feature checklist</title><style>:root{--ink:#192f33;--dark:#103d40;--sea:#155f5e;--paper:#fff;--muted:#4b6366;--line:#d5e1df;--pale:#eef5f3}
+*{box-sizing:border-box}body{color:var(--ink);background:#fafbf9;margin:0;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}.wrap{width:min(1232px,94%);margin:0 auto}.mast{background:var(--dark);color:#f8fffe;font-weight:650;font-size:12px;letter-spacing:.13em}.mast .wrap,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}.mast .wrap{padding:15px 0}.mast .wrap>span:last-of-type{color:#bfe7d7}.mast span span{opacity:.5;margin:0 5px}
+header{padding:29px 0 17px}h1{font:normal clamp(32px,4vw,48px)/1.12 Georgia,serif;margin:0 0 12px;letter-spacing:-.025em;color:#143c3e}p{margin:7px 0}.lead{font-size:17px}.note,.help{font-size:14px;color:var(--muted)}.help{margin:11px 0 0}.help p{max-width:98ch}.legend{margin:15px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:9px 24px}.legend b{color:var(--dark);display:block}
+summary,button,a{color:var(--sea);cursor:pointer}summary{font-weight:630;line-height:1.6}summary:hover,button:hover{text-decoration:underline}a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #ce7524;outline-offset:2px}
+#filters{padding:15px 0 10px;border-top:1px solid var(--line)}
+.fields{display:grid;grid-template-columns:1.25fr 1fr .8fr auto;gap:16px;align-items:end}label{font-weight:650;font-size:13px;color:var(--muted);min-width:0}input,select,button{font:inherit;color:var(--ink);border:1px solid #acc0bd;border-radius:6px;background:white;min-width:0}input,select{font-size:16px;font-weight:400;width:100%;display:block;margin-top:4px;padding:0 11px;height:43px}button{padding:0 15px;height:43px;font-weight:600;background:var(--dark);color:white;font-size:14px}
+.line{font-size:13px;margin-top:10px}.line button{height:auto;border:0;background:none;color:var(--sea);padding:5px 0}.line strong{color:var(--muted);font-weight:550}
+table{width:100%;background:white;border-spacing:0;table-layout:fixed;border:1px solid var(--line);border-radius:7px}.name{width:23%}.rate{width:20%}th,td{text-align:left;vertical-align:top;padding:16px 18px;overflow-wrap:anywhere}
+thead th{background:var(--dark);color:white;font-size:14px;letter-spacing:.015em;font-weight:650;padding-block:12px;position:sticky;top:0;z-index:1}thead th:first-child{border-top-left-radius:6px}thead th:last-child{border-top-right-radius:6px}
+.group th{background:#dfede9;font-size:17px;line-height:1.4;color:#164b4a;padding-block:10px}.group span{margin-left:12px;font-weight:490;color:#466966;font-size:13px;white-space:nowrap}
+.item{scroll-margin-top:55px}.item>*{border-bottom:1px solid var(--line);line-height:1.5}.item th{font-weight:640}.num{display:block;margin-bottom:5px;width:max-content;font:600 13px/1.4 ui-monospace,monospace;text-decoration:none;color:var(--sea)}.num:hover{text-decoration:underline}.num:before{content:'#'}.expect{color:var(--muted);font-size:15px}.item:target>*{background:#fff5db}.item:hover>*{background:#f7faf9}
+.tag{display:inline-block;font-size:12px;font-weight:680;border-radius:4px;padding:2px 7px;margin:0 4px 3px 0;background:#e8edef;color:#435157;vertical-align:1px}.t0{color:#065446;background:#dcf1e9}.t1{color:#2b527c;background:#e6eef9}.t3{background:#edeafa;color:#5b497a}.t4,.t5{background:#fbe9dc;color:#8d3816}.t6{background:#faf0ce;color:#744808}
+.how details{font-size:13px;margin-top:8px}.how dl{margin:7px 0 1px;padding:14px 15px;background:var(--pale);font-size:14px;border-radius:6px}dt{font-weight:700;color:var(--dark)}dd{margin:1px 0 10px}dd:last-child{margin-bottom:0}.src{font:13px/1.6 ui-monospace,monospace}.how summary{display:list-item;width:fit-content}footer{font-size:13px;color:var(--muted);padding:24px 0 48px}footer a{flex-shrink:0}#none{background:var(--pale);margin-bottom:15px;padding:16px}
+@media(max-width:820px){
+.wrap{width:92%}.mast{font-size:10px;letter-spacing:.08em}.mast .wrap{padding:13px 0}.mast span span{margin:0 1px}header{padding:20px 0 14px}.legend{grid-template-columns:1fr}.lead{font-size:16px}.fields{display:flex;gap:9px;flex-wrap:wrap}.fields label:first-child{width:calc(100% - 76px);order:-2}.fields button{order:-1;width:67px;padding:0}.fields label:not(:first-child){width:calc(50% - 4.5px)}select{padding:0 7px;text-overflow:ellipsis}
+table,tbody,tr,td,th{display:block}thead,colgroup{display:none}.item{scroll-margin-top:5px}.group th{display:flex;align-items:center;justify-content:space-between;font-size:16px;padding:11px 14px}.group span{font-size:12px}.item>*{padding:0 15px;border:0}.item th{display:flex;align-items:baseline;font-size:17px;line-height:1.35;gap:10px;padding-top:17px}.num{flex-shrink:0;margin-bottom:0}.expect{margin:6px 0 9px;font-size:14px}.expect:before{content:"Original expectation · ";font-weight:650}.how{border-bottom:1px solid var(--line);padding-bottom:15px;font-size:15px}.how:before{content:"How G13 handles it";font-size:13px;display:block;font-weight:700;color:var(--dark);margin-bottom:5px}.how summary{padding:3px 0}
+}
+@media print{
+@page{margin:12mm}body{font:10pt/1.3 sans-serif;background:#fff}.wrap{width:100%}h1{font-size:21pt}#filters,.mast,footer,.help:not([open]),.how details:not([open]){display:none!important}thead th,.group th{position:static;color:#000;background:#eee}th,td{padding:7px}.item{break-inside:avoid}.group{break-after:avoid}.expect,.note,.lead,.how dl,.how summary{font-size:9pt}summary{color:#000}.tag{color:#111;font-size:8pt}.src{font-size:8pt}table,tbody,tr,td,th{display:revert}table{table-layout:fixed}thead{display:table-header-group}colgroup{display:table-column-group}.expect:before,.how:before{display:none}}
+</style></head>
+<body id="top"><div class="mast"><div class="wrap"><span>ISLAND SKELETON <span aria-hidden="true">/</span> ICEFALL</span><span>GENERATION 13</span></div></div>
+<main class="wrap">
+<header><h1>How G13 handles each island feature</h1>
+<p class="lead">The 184 entries cover 176 geographic features and relationships plus eight inspection scales. Paired results always give island 281115 first and 321492 second.</p>
+<p class="note">Original ranges are provisional estimates. <b>No occurrence probabilities have been established.</b> All 184 entries remain unverified for full acceptance.</p>
+<details class="help"><summary>How to read the estimates and evidence labels</summary><p>The original estimates describe a mature, previously glaciated mountain island of about 250 km² with wet and dry regions. They are provisional. Even a positive lower bound allows natural absence. Shared totals overlap. Two development islands cannot establish occurrence probabilities. Frequent means recurring under suitable conditions. Local means concentrated where conditions coincide. Exceptional means unusual. No numerical probability was assigned to these terms.</p><p>G13 simulates landscape evolution on a mesh that reaches about 20 m spacing in the active region. The viewer reconstructs smaller shapes. The evidence labels describe what was checked. All 184 entries remain unverified for full acceptance.</p>
+<div class="legend"><div><b>Measured · 15</b> G13 measured a relevant quantity directly. A zero or a failed check still counts as a measurement.</div><div><b>Indirect · 69</b> The test measured an indicator that can have other explanations.</div><div><b>No detector · 75</b> G13 has no validated automated check for the full feature. The mechanism may still exist.</div><div><b>Viewer detail · 9</b> The viewer reconstructs this detail without a measured history of how it formed.</div><div><b>Unresolved · 7</b> The current surface or water geometry cannot establish the feature.</div><div><b>Missing evidence · 1</b> The origin of newly exposed sediment cannot be established from the saved records.</div><div><b>Review needed · 8</b> A scale was sampled, but the complete visual and consistency review is outstanding.</div></div><p>The feature names and expectations come from Island-Skeleton-Map-Checklist.md. Rows 2 and 65 include the secondary counts from its notes. Island-Skeleton-Map-Requirements.md defines acceptance. For entries with no numerical estimate, the middle column keeps the original setting or measurement. Code paths are relative to Icefall-G13-Source.zip. The evidence labels and observations use evidence/controls/inventory.csv for the two present-day snapshots. Rows 65 and 77 use the more complete three-resolution flight tests. Rows 158–165 report the saved scale surveys. RESULTS.md documents the other cross-checks. Each survey has its own spatial resolution and coverage.</p></details></header>
+<div id="filters" hidden>
+<div class="fields">
+<label>Find a feature<input id="q" type="search" placeholder="Try waterfalls, grassland or #65" autocomplete="off"></label>
+<label>Section<select id="sec"><option value="">All 13 sections</option><option value="Island and regions">Island and regions (12)</option><option value="Mountains, slopes and ice">Mountains, slopes and ice (16)</option><option value="Valley forms">Valley forms (12)</option><option value="Drainage networks">Drainage networks (16)</option><option value="Riverbeds and banks">Riverbeds and banks (20)</option><option value="Waterfalls">Waterfalls (16)</option><option value="Lakes and wetlands">Lakes and wetlands (14)</option><option value="Rock, debris and sediment">Rock, debris and sediment (18)</option><option value="Coasts and seabed">Coasts and seabed (21)</option><option value="Visible landscape history">Visible landscape history (12)</option><option value="Required inspection scales">Required inspection scales (8)</option><option value="Mature terrain">Mature terrain (3)</option><option value="Additional coverage">Additional coverage (16)</option></select></label>
+<label>Evidence<select id="ev"><option value="">All evidence</option><option value="OBSERVED">Measured (15)</option><option value="PROXY">Indirect (69)</option><option value="NO DETECTOR">No detector (75)</option><option value="DISPLAY ONLY">Viewer detail (9)</option><option value="UNRESOLVED">Unresolved (7)</option><option value="MISSING">Missing evidence (1)</option><option value="REVIEW REQUIRED">Review needed (8)</option></select></label>
+<button type="button" id="reset">Clear</button></div>
+<div class="line"><strong id="result" aria-live="polite">184 of 184 entries</strong><button type="button" id="expand" aria-expanded="false">Show all evidence</button></div>
+</div>
+<noscript><p>All entries are available below. Use Find in your browser to locate a feature.</p></noscript>
+<div id="none" hidden>No matching entries. Try a different term or clear the filters.</div>
+<table aria-label="Island features and evidence"><colgroup><col class="name"><col class="rate"><col></colgroup>
+<thead><tr><th scope="col">Feature</th><th scope="col">Original expectation</th><th scope="col">How G13 handles it</th></tr></thead><tbody data-section="Island and regions"><tr class="group"><th scope="rowgroup" colspan="3">Island and regions<span>12 entries</span></th></tr><tr class="item" id="row-1" data-key="1" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-1" aria-label="Go to item 1">1</a><span>Irregular, asymmetric outline</span></th>
+ <td class="expect">Island-wide</td>
+ <td class="how"><span class="tag t0">Measured</span> Uneven uplift raises parts of a submerged shelf. Erosion and sea level shape the shoreline, whose extent G13 measures in 72 directions.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Radial extent 5.61–9.94 km, coefficient of variation 0.130 in 72 sectors.</dd><dt>321492</dt><dd>Radial extent 4.05–9.32 km, coefficient of variation 0.252 in 72 sectors.</dd>
+ <dt>What to check</dt><dd>Compare asymmetry at the same coastline resolution.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-2" data-key="2" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-2" aria-label="Go to item 2">2</a><span>Dominant range and secondary branches</span></th>
+ <td class="expect">1 main range, sometimes 2, with 3–10 major branches</td>
+ <td class="how"><span class="tag t1">Indirect</span> Uplift along major and minor faults builds high ground. G13 counts branches in elevated drainage divides, which alone cannot establish a dominant mountain range.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>52.92 km of mapped divides between ≥1 km² outlet basins above 300 m. 22 branch vertices in 3 components. A dominant mountain range is unconfirmed.</dd><dt>321492</dt><dd>50.94 km of mapped divides between ≥1 km² outlet basins above 300 m. 20 branch vertices in 6 components. A dominant mountain range is unconfirmed.</dd>
+ <dt>What to check</dt><dd>Trace the main divide and measure length and branching of secondary divides.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology · engine/morphometry.py · crests</dd></dl></details></td></tr><tr class="item" id="row-3" data-key="3" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-3" aria-label="Go to item 3">3</a><span>Mountain groups separated by valleys</span></th>
+ <td class="expect">Regional</td>
+ <td class="how"><span class="tag t1">Indirect</span> Rivers and ice cut into uplifted blocks. G13 groups summits by the saddles connecting them, leaving the shape of intervening valleys untested.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>7 subordinate summits over 300 m with ≥150 m prominence. Linking col p10/50/90 344/627/804 m. Merge-tree groups need valley inspection.</dd><dt>321492</dt><dd>2 subordinate summits over 300 m with ≥150 m prominence. Linking col p10/50/90 752/770/788 m. Merge-tree groups need valley inspection.</dd>
+ <dt>What to check</dt><dd>Look for divides and saddles between separate mountain groups.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13, glacier · engine/morphometry.py · mountains</dd></dl></details></td></tr><tr class="item" id="row-4" data-key="4" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-4" aria-label="Go to item 4">4</a><span>Prominent peaks at different heights</span></th>
+ <td class="expect">5–20 prominent peaks</td>
+ <td class="how"><span class="tag t1">Indirect</span> Uneven uplift and erosion leave summits of different heights. On the smoothed 60 m grid, 8 and 3 peaks exceeded 300 m elevation with at least 150 m of prominence.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>8 local peaks above 300 m with at least 150 m prominence on the smoothed grid. Highest 1459.8 m. 60 m, eight neighbors, sea base. 8 summits above 300 m with ≥150 m prominence. Height p10/50/90 683/871/1222 m. 0 edge-censored maxima excluded. Equal heights use row-major order.</dd><dt>321492</dt><dd>3 local peaks above 300 m with at least 150 m prominence on the smoothed grid. Highest 1422.4 m. 60 m, eight neighbors, sea base. 3 summits above 300 m with ≥150 m prominence. Height p10/50/90 1047/1365/1414 m. 0 edge-censored maxima excluded. Equal heights use row-major order.</dd>
+ <dt>What to check</dt><dd>Define prominence before counting. Compare the height distribution.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology · engine/morphometry.py · mountains</dd></dl></details></td></tr><tr class="item" id="row-5" data-key="5" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-5" aria-label="Go to item 5">5</a><span>Broad lowlands and narrow coastal plains</span></th>
+ <td class="expect">1–4 broad lowlands</td>
+ <td class="how"><span class="tag t0">Measured</span> Subsidence and sediment buildup can create plains. The largest connected patches of gentle lowland measured 47.51 and 25.14 km² in the 20 m inventory. Narrow coastal plains were not counted separately.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>55.524 km² of gentle land at 20 m. Largest connected patch 47.513 km².</dd><dt>321492</dt><dd>32.056 km² of gentle land at 20 m. Largest connected patch 25.142 km².</dd>
+ <dt>What to check</dt><dd>Also record narrow strips between slopes and sea.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-6" data-key="6" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-6" aria-label="Go to item 6">6</a><span>Regional terrain contrasts</span></th>
+ <td class="expect">Regional</td>
+ <td class="how"><span class="tag t0">Measured</span> G13 calculates how mountains redistribute precipitation across five wind directions. Its regional comparison measures rainfall and water stress, covering only part of the terrain contrast.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Precipitation p5–p95 across above-water cells 1.96–6.93 m/yr. Native water stress p5–p95 0.000–0.553.</dd><dt>321492</dt><dd>Precipitation p5–p95 across above-water cells 1.78–6.35 m/yr. Native water stress p5–p95 0.000–0.553.</dd>
+ <dt>What to check</dt><dd>Compare wet and dry slopes, climate, soils and relief.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Climate.rain · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-7" data-key="7" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-7" aria-label="Go to item 7">7</a><span>Ranges reaching the ocean</span></th>
+ <td class="expect">2–8 large mountain headlands</td>
+ <td class="how"><span class="tag t1">Indirect</span> Coastal uplift and wave erosion can bring steep high ground to the sea. G13 checks for nearby terrain above 300 m without tracing a range to shore.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>11.00% of coastal cells within a 51-cell square of terrain over 300 m.</dd><dt>321492</dt><dd>4.51% of coastal cells within a 51-cell square of terrain over 300 m.</dd>
+ <dt>What to check</dt><dd>Check where the range itself reaches the shore.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13 · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-8" data-key="8" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-8" aria-label="Go to item 8">8</a><span>Peninsulas, offshore islands and exposed reefs</span></th>
+ <td class="expect">0–20 offshore islands or skerries</td>
+ <td class="how"><span class="tag t1">Indirect</span> Rising water can isolate highs or leave narrow land connections. G13 counts detached land patches without classifying peninsulas or exposed reefs.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>1 secondary land components over four 20 m cells. Reef and peninsula types unresolved.</dd>
+ <dt>What to check</dt><dd>Count peninsulas and exposed reef complexes separately.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · sealevel · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-9" data-key="9" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-9" aria-label="Go to item 9">9</a><span>Deep inlets and sheltered bays</span></th>
+ <td class="expect">5–25 bays and coves</td>
+ <td class="how"><span class="tag t1">Indirect</span> The sea can enter low valleys between uplifted blocks. G13 closes gaps in the shoreline to identify indentations, leaving water depth and wave shelter untested.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>8 coastal indentations over 0.1 km² in a morphological closing. Shelter not established.</dd><dt>321492</dt><dd>4 coastal indentations over 0.1 km² in a morphological closing. Shelter not established.</dd>
+ <dt>What to check</dt><dd>Measure sheltered and deeply incised shore separately.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-10" data-key="10" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-10" aria-label="Go to item 10">10</a><span>Distinct drainage basins</span></th>
+ <td class="expect">3–10 major coastal systems</td>
+ <td class="how"><span class="tag t0">Measured</span> Each point drains to a neighbor or follows a basin spill path. The largest outlet catchments measured 34.55 and 9.02 km². Several adjacent outlet links can belong to the same river system.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>24 sea outlets draining &gt;1 km². Largest observed outlet area 34.546 km².</dd><dt>321492</dt><dd>23 sea outlets draining &gt;1 km². Largest observed outlet area 9.021 km².</dd>
+ <dt>What to check</dt><dd>Also count small catchments and nested sub-basins.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · engine/inventory.py · nodes</dd></dl></details></td></tr><tr class="item" id="row-11" data-key="11" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-11" aria-label="Go to item 11">11</a><span>Wet and dry regions with different drainage density</span></th>
+ <td class="expect">Climate dependent</td>
+ <td class="how"><span class="tag t0">Measured</span> Rainfall and groundwater feed routed flows. G13 compares channel length per unit area above 0.05 m³/s in the wettest and driest rainfall quartiles.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Flow above 0.05 m³/s, 0.963 km/km² wettest node quartile and 0.402 driest, using mesh area.</dd><dt>321492</dt><dd>Flow above 0.05 m³/s, 0.787 km/km² wettest node quartile and 0.459 driest, using mesh area.</dd>
+ <dt>What to check</dt><dd>Compare channel length per square kilometer in wetter and drier sectors.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Climate.rain · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-12" data-key="12" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-12" aria-label="Go to item 12">12</a><span>Large areas without significant rivers</span></th>
+ <td class="expect">Climate and geology dependent</td>
+ <td class="how"><span class="tag t1">Indirect</span> Small catchments or low runoff can limit river size. G13 totals dry ground farther than 1.5 km from flows above 0.5 m³/s without testing whether it forms one region.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>64.386 km² more than 1.5 km from rasterized river links above 0.5 m³/s.</dd><dt>321492</dt><dd>53.532 km² more than 1.5 km from rasterized river links above 0.5 m³/s.</dd>
+ <dt>What to check</dt><dd>Record contiguous areas without a major stream.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · engine/inventory.py · measure</dd></dl></details></td></tr></tbody><tbody data-section="Mountains, slopes and ice"><tr class="group"><th scope="rowgroup" colspan="3">Mountains, slopes and ice<span>16 entries</span></th></tr><tr class="item" id="row-13" data-key="13" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-13" aria-label="Go to item 13">13</a><span>Jagged peaks</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t1">Indirect</span> Ice erosion and slope failures expose rock around summits. G13 measures relief and thin sediment cover, leaving fine fractures and peak sharpness unresolved.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>4/8 such summits are dry with &lt;10 cm sediment and ≥250 m local relief in 11×11 cells. Fracture and crest detail unresolved.</dd><dt>321492</dt><dd>2/3 such summits are dry with &lt;10 cm sediment and ≥250 m local relief in 11×11 cells. Fracture and crest detail unresolved.</dd>
+ <dt>What to check</dt><dd>Exposed, fractured summits with high relief.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier, slides · engine/morphometry.py · mountains</dd></dl></details></td></tr><tr class="item" id="row-14" data-key="14" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-14" aria-label="Go to item 14">14</a><span>Long continuous ridgelines</span></th>
+ <td class="expect">Regional</td>
+ <td class="how"><span class="tag t1">Indirect</span> Erosion on opposite sides leaves high drainage divides. G13 follows the longest mapped divide path, whose grid steps can exaggerate length and conceal breaks in the crest.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Longest two-sweep path on 60 m basin boundaries 18.66 km. Grid stair-stepping inflates path length. Summit continuity unverified.</dd><dt>321492</dt><dd>Longest two-sweep path on 60 m basin boundaries 18.48 km. Grid stair-stepping inflates path length. Summit continuity unverified.</dd>
+ <dt>What to check</dt><dd>Trace the lengths of intact crests and their branches.</dd>
+ <dt>Source</dt><dd class="src">engine/morphometry.py · crests</dd></dl></details></td></tr><tr class="item" id="row-15" data-key="15" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-15" aria-label="Go to item 15">15</a><span>Knife-edge ridges</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t1">Indirect</span> Incision on both flanks can narrow a divide. G13 checks for steep drops on either side of the longest divide but cannot resolve the exact crest width.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0 of 304 interior samples on the longest divide descend ≥120 m on both sides in 120 m. Subcell crest width unresolved.</dd><dt>321492</dt><dd>0 of 303 interior samples on the longest divide descend ≥120 m on both sides in 120 m. Subcell crest width unresolved.</dd>
+ <dt>What to check</dt><dd>Measure narrow divides between opposing steep slopes.</dd>
+ <dt>Source</dt><dd class="src">engine/morphometry.py · crests</dd></dl></details></td></tr><tr class="item" id="row-16" data-key="16" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-16" aria-label="Go to item 16">16</a><span>Passes and saddles</span></th>
+ <td class="expect">3–12 major passes</td>
+ <td class="how"><span class="tag t1">Indirect</span> Uneven erosion leaves low connections between summits. G13 checks whether terrain falls away on opposite sides of each saddle without tracing the descent into separate valleys.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>5/7 summit merges with opposing 60 m descents at 300 m radius. Crossing into distinct valleys needs inspection.</dd><dt>321492</dt><dd>2/2 summit merges with opposing 60 m descents at 300 m radius. Crossing into distinct valleys needs inspection.</dd>
+ <dt>What to check</dt><dd>Count saddles connecting distinct valleys.</dd>
+ <dt>Source</dt><dd class="src">engine/morphometry.py · mountains</dd></dl></details></td></tr><tr class="item" id="row-17" data-key="17" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-17" aria-label="Go to item 17">17</a><span>Broad mountain shoulders</span></th>
+ <td class="expect">Regional</td>
+ <td class="how"><span class="tag t1">Indirect</span> Tilted blocks and uneven erosion can preserve gentler slopes below peaks. G13 measures low gradients near prominent summits without confirming a continuous shoulder.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.230 km² of dry upland &gt;300 m sloping &lt;15° within 600 m of and 60–240 m below nearest prominent summit. Largest patch 0.068 km². Continuity unverified.</dd><dt>321492</dt><dd>0.025 km² of dry upland &gt;300 m sloping &lt;15° within 600 m of and 60–240 m below nearest prominent summit. Largest patch 0.011 km². Continuity unverified.</dd>
+ <dt>What to check</dt><dd>Look for broad transitions below summits.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology · engine/morphometry.py · mountains</dd></dl></details></td></tr><tr class="item" id="row-18" data-key="18" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-18" aria-label="Go to item 18">18</a><span>Bowl-shaped depressions</span></th>
+ <td class="expect">2–15 large glacial bowls</td>
+ <td class="how"><span class="tag t1">Indirect</span> Ice erosion and slope retreat can excavate hollows. G13 looks for gentle floors with higher ground in at least 12 of 16 directions, leaving outlets untested.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>3 ice-covered-in-past floor candidates over 0.02 km² at &gt;500 m below ≥250 m local relief. Bowl geometry unverified. 28 connected dry candidate hollows with slope &lt;20° and ≥100 m rise at ≥12/16 bearings 720 m away. Largest patch 0.194 km². Outlets untested.</dd><dt>321492</dt><dd>0 ice-covered-in-past floor candidates over 0.02 km² at &gt;500 m below ≥250 m local relief. Bowl geometry unverified. 9 connected dry candidate hollows with slope &lt;20° and ≥100 m rise at ≥12/16 bearings 720 m away. Largest patch 0.248 km². Outlets untested.</dd>
+ <dt>What to check</dt><dd>Check other hollows separately, including dry ones.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier · engine/morphometry.py · mountains</dd></dl></details></td></tr><tr class="item" id="row-19" data-key="19" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-19" aria-label="Go to item 19">19</a><span>Steep escarpments</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t0">Measured</span> Differential uplift, incision and slope failure produce steep terrain. G13 totals slopes over 50° at 20 m spacing without tracing continuous escarpments.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>5.994 km² steeper than 50° at 20 m sampling.</dd><dt>321492</dt><dd>6.732 km² steeper than 50° at 20 m sampling.</dd>
+ <dt>What to check</dt><dd>Map breaks of slope and their continuity.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-20" data-key="20" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-20" aria-label="Go to item 20">20</a><span>Massive uninterrupted cliff faces</span></th>
+ <td class="expect">3–15 major exposed faces</td>
+ <td class="how"><span class="tag t1">Indirect</span> Erosion and slope failures expose rock. The longest tested steep, bare profiles descended 469.5 and 649.3 m. Profiles above 50° do not establish a vertical or uninterrupted cliff across its full width.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>117 connected steep patches exceed 100 m relief. Patch extent alone does not establish face continuity. Largest eight-direction straight drop with every segment &gt;50°, both endpoints dry and sediment &lt;10 cm, 469.5 m. Span of adjoining parallel &gt;100 m rays with start levels within 40 m of tallest 28.3 m.</dd><dt>321492</dt><dd>68 connected steep patches exceed 100 m relief. Patch extent alone does not establish face continuity. Largest eight-direction straight drop with every segment &gt;50°, both endpoints dry and sediment &lt;10 cm, 649.3 m. Span of adjoining parallel &gt;100 m rays with start levels within 40 m of tallest 28.3 m.</dd>
+ <dt>What to check</dt><dd>Measure uninterrupted rock height and width separately.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · slides · engine/morphometry.py · cliffs</dd></dl></details></td></tr><tr class="item" id="row-21" data-key="21" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-21" aria-label="Go to item 21">21</a><span>Exposed bands of different rock</span></th>
+ <td class="expect">Geology dependent</td>
+ <td class="how"><span class="tag t1">Indirect</span> Erosion exposes rock units with different strengths as material is stripped away. G13 checks for thin sediment over the cover unit without tracing continuous rock bands.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.02% of dry land has the sedimentary cover unit and under 10 cm loose material. Exposed bands unverified.</dd><dt>321492</dt><dd>0.00% of dry land has the sedimentary cover unit and under 10 cm loose material. Exposed bands unverified.</dd>
+ <dt>What to check</dt><dd>Compare outcrops on opposite sides of a valley.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology.rock · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-22" data-key="22" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-22" aria-label="Go to item 22">22</a><span>Isolated pinnacles</span></th>
+ <td class="expect">0–8</td>
+ <td class="how"><span class="tag t2">No detector</span> Differential erosion could leave resistant rock standing alone. G13 has no pinnacle detector, and the mesh can miss slender spires.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Count free-standing spires, excluding ordinary summit bumps.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology.rock · engine/inventory.py · gap</dd></dl></details></td></tr><tr class="item" id="row-23" data-key="23" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-23" aria-label="Go to item 23">23</a><span>Sloping plateaus with abrupt margins</span></th>
+ <td class="expect">Geology dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> Fault blocks can tilt and develop steep margins as uplift varies across them. G13 has no detector for a sloping plateau bounded by an abrupt edge.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check extent and tilted surfaces above steep margins.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology.rate · engine/inventory.py · gap</dd></dl></details></td></tr><tr class="item" id="row-24" data-key="24" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-24" aria-label="Go to item 24">24</a><span>Avalanche chutes</span></th>
+ <td class="expect">Seasonal snow and steep relief</td>
+ <td class="how"><span class="tag t2">No detector</span> G13 moves snow downhill from steep slopes. It does not simulate individual avalanche paths scouring chutes or identify resulting corridors.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Look for paths, runout and open strips through vegetation.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · shed · engine/inventory.py · gap</dd></dl></details></td></tr><tr class="item" id="row-25" data-key="25" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-25" aria-label="Go to item 25">25</a><span>Landslide scars</span></th>
+ <td class="expect">1–12 large scars</td>
+ <td class="how"><span class="tag t1">Indirect</span> Slope failures remove unstable wedges and reset the local scar age. G13 counts recently disturbed ground without delineating the outline of each landslide.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.0864 km² of mesh scar-age field under 500 yr.</dd><dt>321492</dt><dd>0.0048 km² of mesh scar-age field under 500 yr.</dd>
+ <dt>What to check</dt><dd>Separate recent failures from old ones.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · slides · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-26" data-key="26" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-26" aria-label="Go to item 26">26</a><span>Debris fields below cliffs</span></th>
+ <td class="expect">Frequent beneath unstable faces</td>
+ <td class="how"><span class="tag t1">Indirect</span> Failures send debris downhill until it settles on lower slopes. G13 flags thick sediment on steep ground without tracing it back to a particular cliff.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.7472 km² with cover over 3 m and slope &gt;25°. Provenance unverified.</dd><dt>321492</dt><dd>0.6060 km² with cover over 3 m and slope &gt;25°. Provenance unverified.</dd>
+ <dt>What to check</dt><dd>Match debris size and location to source cliffs.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · slides, repose · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-27" data-key="27" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-27" aria-label="Go to item 27">27</a><span>Seasonal and permanent snowfields</span></th>
+ <td class="expect">Elevation and climate dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> Snowfall and melting contribute to annual ice balance. The viewer approximates snow using elevation and slope, and G13 lacks a detector separating seasonal from persistent snowfields.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Compare winter and late-summer cover.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · massbalance · connected/export.py</dd></dl></details></td></tr><tr class="item" id="row-28" data-key="28" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-28" aria-label="Go to item 28">28</a><span>Glaciers extending down selected valleys</span></th>
+ <td class="expect">0–3 active glaciers</td>
+ <td class="how"><span class="tag t1">Indirect</span> Ice moves downhill by deformation and sliding. Each island had three patches thicker than 5 m. The inventory did not establish that any formed a moving tongue down a valley.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.048 km² with more than 5 m ice at this time. 3 patches, largest underlying relief 226.9 m. Ice motion, budget and valley context unverified.</dd><dt>321492</dt><dd>0.008 km² with more than 5 m ice at this time. 3 patches, largest underlying relief 43.8 m. Ice motion, budget and valley context unverified.</dd>
+ <dt>What to check</dt><dd>Confirm ice movement and a sustainable snow budget.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier · engine/inventory.py · measure</dd></dl></details></td></tr></tbody><tbody data-section="Valley forms"><tr class="group"><th scope="rowgroup" colspan="3">Valley forms<span>12 entries</span></th></tr><tr class="item" id="row-29" data-key="29" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-29" aria-label="Go to item 29">29</a><span>Broad U-shaped glacial valleys</span></th>
+ <td class="expect">1–5 major valleys</td>
+ <td class="how"><span class="tag t1">Indirect</span> Moving ice erodes the underlying surface. G13 compares valley widths at two heights against past ice thickness, which cannot by itself establish a glacial U profile.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>1.136 km² gently sloping with peak ice &gt;100 m. Shape classification unverified. Peak ice &gt;100 m n=52, W100 253/414/702 m, W30/W100 0.27/0.43/0.54. Peak ≤5 m n=30, W100 404/656/910 m, W30/W100 0.26/0.42/0.52. Width p10/50/90. U shape and carving history unverified.</dd><dt>321492</dt><dd>0.304 km² gently sloping with peak ice &gt;100 m. Shape classification unverified. Peak ice &gt;100 m n=28, W100 224/482/645 m, W30/W100 0.42/0.51/0.58. Peak ≤5 m n=17, W100 379/1055/1185 m, W30/W100 0.30/0.42/0.53. Width p10/50/90. U shape and carving history unverified.</dd>
+ <dt>What to check</dt><dd>Compare glacial cross sections, depth and shoulders.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier · engine/morphometry.py · valleys</dd></dl></details></td></tr><tr class="item" id="row-30" data-key="30" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-30" aria-label="Go to item 30">30</a><span>Narrow V-shaped river valleys</span></th>
+ <td class="expect">Frequent in incised basins</td>
+ <td class="how"><span class="tag t1">Indirect</span> Runoff incises the riverbed while surrounding slopes retreat. G13 compares widths 30 and 100 m above the bed, leaving the full cross section and origin uncertain.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Paired bank crossings at 30/100 m above bed. All n=113, W100 264/490/860 m, W30/W100 0.25/0.43/0.53. Narrowing alone cannot establish a V profile or river origin.</dd><dt>321492</dt><dd>Paired bank crossings at 30/100 m above bed. All n=104, W100 197/410/1075 m, W30/W100 0.30/0.47/0.57. Narrowing alone cannot establish a V profile or river origin.</dd>
+ <dt>What to check</dt><dd>Check channel-aligned narrowing toward the floor.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13 · engine/morphometry.py · valleys</dd></dl></details></td></tr><tr class="item" id="row-31" data-key="31" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-31" aria-label="Go to item 31">31</a><span>Deep winding gorges</span></th>
+ <td class="expect">1–6 deep gorges</td>
+ <td class="how"><span class="tag t1">Indirect</span> Rivers cut rock of varying strength and erode bends. On each island, the longest sampled stretch with high ground on both sides was 1.08 km. Wall continuity between samples is unknown.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>45/401 stations rise ≥150 m on both sides within 360 m. Longest sampled run 1080 m along route, chord 956 m, 2 stations turning &gt;20°. No continuous-wall claim.</dd><dt>321492</dt><dd>43/333 stations rise ≥150 m on both sides within 360 m. Longest sampled run 1080 m along route, chord 801 m, 6 stations turning &gt;20°. No continuous-wall claim.</dd>
+ <dt>What to check</dt><dd>Measure length, bends and cross sections along the same gorge.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13, lateral · engine/morphometry.py · valleys</dd></dl></details></td></tr><tr class="item" id="row-32" data-key="32" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-32" aria-label="Go to item 32">32</a><span>Hanging tributary valleys</span></th>
+ <td class="expect">0–12</td>
+ <td class="how"><span class="tag t1">Indirect</span> Unequal incision can leave a tributary perched above a deeper valley. G13 compares elevation gains upstream of junctions without establishing an abrupt lip or glacial origin.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>10 of 54 unequal junctions with the smaller arm rising over 60 m more within 300 m. Difference p10/50/90 3/20/75 m. Glacial origin unverified.</dd><dt>321492</dt><dd>2 of 24 unequal junctions with the smaller arm rising over 60 m more within 300 m. Difference p10/50/90 -2/19/57 m. Glacial origin unverified.</dd>
+ <dt>What to check</dt><dd>Report tributary floor elevations above the main floor.</dd>
+ <dt>Source</dt><dd class="src">engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-33" data-key="33" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-33" aria-label="Go to item 33">33</a><span>Tributary valleys joining larger ones</span></th>
+ <td class="expect">Frequent</td>
+ <td class="how"><span class="tag t1">Indirect</span> Runoff converges as channels incise. G13 screens unequal tributary junctions on a separate 60 m drainage grid without checking how the valley floors actually meet.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>54 unequal D8 junctions on the 60 m surface. Native river junctions are counted separately.</dd><dt>321492</dt><dd>24 unequal D8 junctions on the 60 m surface. Native river junctions are counted separately.</dd>
+ <dt>What to check</dt><dd>Inspect unequal branches, fans and junction angles.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-34" data-key="34" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-34" aria-label="Go to item 34">34</a><span>Floors narrowing and widening irregularly</span></th>
+ <td class="expect">Within valleys</td>
+ <td class="how"><span class="tag t1">Indirect</span> Variable resistance, bank erosion and deposition can change valley width. G13 compares sections 120 m apart at 100 m above the bed, leaving actual floor margins unresolved.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Absolute changes in width 100 m above bed, 95 adjacent pairs 120 m apart. p10/50/90 13/51/195 m. Floor margins unresolved.</dd><dt>321492</dt><dd>Absolute changes in width 100 m above bed, 87 adjacent pairs 120 m apart. p10/50/90 10/59/173 m. Floor margins unresolved.</dd>
+ <dt>What to check</dt><dd>Record width changes along a continuous course.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · lateral · engine/morphometry.py · valleys</dd></dl></details></td></tr><tr class="item" id="row-35" data-key="35" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-35" aria-label="Go to item 35">35</a><span>Interlocking spurs</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t1">Indirect</span> Channel bends can leave projecting ridges on alternating banks. G13 checks whether the channel shifts sides relative to the valley midpoint without tracing the ridges themselves.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>2 sign reversals in 28 pairs 120 m apart with opposing-wall midpoint &gt;60 m off channel on both sections at +100 m. Spur geometry unverified.</dd><dt>321492</dt><dd>2 sign reversals in 17 pairs 120 m apart with opposing-wall midpoint &gt;60 m off channel on both sections at +100 m. Spur geometry unverified.</dd>
+ <dt>What to check</dt><dd>Look for alternating slopes reaching across valley bends.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · lateral · engine/morphometry.py · valleys</dd></dl></details></td></tr><tr class="item" id="row-36" data-key="36" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-36" aria-label="Go to item 36">36</a><span>Flat-bottomed basins enclosed by mountains</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t1">Indirect</span> Sediment settling in depressions can build flat floors. G13 checks for gentle ground with thick deposits and surrounding higher terrain without reconstructing basin history.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.018 km² in 3 dry patches under 5° with &gt;1 m sediment and 12/16 raised bearings at 720 m. Largest 0.007 km². Basin fill and drainage history unverified.</dd><dt>321492</dt><dd>0.000 km² in 0 dry patches under 5° with &gt;1 m sediment and 12/16 raised bearings at 720 m. Largest 0.000 km². Basin fill and drainage history unverified.</dd>
+ <dt>What to check</dt><dd>Map enclosed valley fill and its drainage.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13 · engine/morphometry.py · mountains</dd></dl></details></td></tr><tr class="item" id="row-37" data-key="37" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-37" aria-label="Go to item 37">37</a><span>Large natural amphitheaters</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t1">Indirect</span> Glacial erosion and slope retreat may open large hollows. G13 looks for a semicircle of elevated terrain opposite a lower opening without confirming a continuous headwall.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>0 ice-covered-in-past floor candidates over 0.1 km² at &gt;500 m below ≥250 m local relief. Bowl geometry unverified. 0 dry patches over 0.1 km² above 500 m with ≥250 m rise over a sampled semicircle at 720 m and some rise &lt;100 m opposite or aside. Headwall continuity unverified.</dd>
+ <dt>What to check</dt><dd>Distinguish large headwalls from small hollows.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier, slides · engine/morphometry.py · mountains</dd></dl></details></td></tr><tr class="item" id="row-38" data-key="38" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-38" aria-label="Go to item 38">38</a><span>Rock walls hundreds of meters high</span></th>
+ <td class="expect">Exceptional</td>
+ <td class="how"><span class="tag t1">Indirect</span> Ice and rivers can cut deeply into uplifted rock. G13 measures relief across steep patches and samples straight exposed drops, which can miss walls between sampled directions.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>47 steep patches exceed 200 m relief, largest relief 1094.4 m. Maximum uninterrupted drop on the same exposed-ray screen 469.5 m. Orientation and raster spacing limit this measurement.</dd><dt>321492</dt><dd>36 steep patches exceed 200 m relief, largest relief 1192.7 m. Maximum uninterrupted drop on the same exposed-ray screen 649.3 m. Orientation and raster spacing limit this measurement.</dd>
+ <dt>What to check</dt><dd>Measure connected wall relief separately from total valley relief.</dd>
+ <dt>Source</dt><dd class="src">engine/inventory.py · measure · engine/morphometry.py · cliffs</dd></dl></details></td></tr><tr class="item" id="row-39" data-key="39" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-39" aria-label="Go to item 39">39</a><span>Dry abandoned valleys</span></th>
+ <td class="expect">History dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> As the terrain evolves, runoff can shift to another course. G13 lacks a detector linking former flow paths to dry valley floors today.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Find former outlets and evidence of diversion.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · engine/inventory.py · gap</dd></dl></details></td></tr><tr class="item" id="row-40" data-key="40" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-40" aria-label="Go to item 40">40</a><span>Partially flooded valleys</span></th>
+ <td class="expect">History dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> Marine inundation and inland ponding can cover lower portions of valleys. G13 does not identify flooded stretches along a previously mapped valley axis.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check drowning by sea, lake or impoundment.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · engine/inventory.py · gap</dd></dl></details></td></tr></tbody><tbody data-section="Drainage networks"><tr class="group"><th scope="rowgroup" colspan="3">Drainage networks<span>16 entries</span></th></tr><tr class="item" id="row-41" data-key="41" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-41" aria-label="Go to item 41">41</a><span>Hundreds of tiny drainage channels</span></th>
+ <td class="expect">Hundreds at fine resolution</td>
+ <td class="how"><span class="tag t0">Measured</span> Runoff accumulates along downhill paths. G13 counted 175 and 131 channel heads above 50 L/s outside lakes and ice. The viewer shows smaller streams down to 8 L/s.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>175 heads and 125.24 km of routed links above 0.05 m³/s excluding lakes and ice.</dd><dt>321492</dt><dd>131 heads and 82.23 km of routed links above 0.05 m³/s excluding lakes and ice.</dd>
+ <dt>What to check</dt><dd>Keep the channel definition, scale and season fixed.</dd>
+ <dt>Source</dt><dd class="src">engine/inventory.py · nodes, connected/export.py · rivers</dd></dl></details></td></tr><tr class="item" id="row-42" data-key="42" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-42" aria-label="Go to item 42">42</a><span>Tree-like branching</span></th>
+ <td class="expect">Network-wide where rock permits</td>
+ <td class="how"><span class="tag t1">Indirect</span> Several upstream cells can drain into one downstream cell, building a branching network. The inventory counts junctions without checking whether the branch shapes resemble natural drainage.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>48 nodes with two or more incoming river links above 0.05 m³/s. Branch shape untested.</dd><dt>321492</dt><dd>25 nodes with two or more incoming river links above 0.05 m³/s. Branch shape untested.</dd>
+ <dt>What to check</dt><dd>Compare branching pattern and alternatives imposed by structure.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route, engine/inventory.py · nodes</dd></dl></details></td></tr><tr class="item" id="row-43" data-key="43" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-43" aria-label="Go to item 43">43</a><span>Small streams merging into rivers</span></th>
+ <td class="expect">Frequent</td>
+ <td class="how"><span class="tag t0">Measured</span> G13 sums tributary flow and local runoff. Incoming and outgoing water balanced to numerical precision at 48 and 25 junctions in the saved snapshots. This checks supply at those points only.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>48 junctions. Maximum absolute residual of outgoing minus incoming and local runoff 5.56e-16 m³/s. Snapshot only.</dd><dt>321492</dt><dd>25 junctions. Maximum absolute residual of outgoing minus incoming and local runoff 1.01e-16 m³/s. Snapshot only.</dd>
+ <dt>What to check</dt><dd>Follow merging flows and check the downstream water budget.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · accum, engine/inventory.py · nodes</dd></dl></details></td></tr><tr class="item" id="row-44" data-key="44" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-44" aria-label="Go to item 44">44</a><span>Rivers following valley lows</span></th>
+ <td class="expect">Every flowing reach</td>
+ <td class="how"><span class="tag t1">Indirect</span> Water follows lower neighbors or a basin spill path. At 9 of 734 cross sections, the modeled bed center stood over 5 m above the lowest ground within 120 m on either side.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>401 main-stem transects in 22 basins. Bed at routed centre &gt;5 m above minimum within ±120 m on 1. Centre excess p10/50/90 0.0/0.0/0.1 m. 20 m raster and interpolation error apply.</dd><dt>321492</dt><dd>333 main-stem transects in 22 basins. Bed at routed centre &gt;5 m above minimum within ±120 m on 8. Centre excess p10/50/90 0.0/0.0/0.7 m. 20 m raster and interpolation error apply.</dd>
+ <dt>What to check</dt><dd>Check the local cross section, including raised alluvial beds.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route, engine/morphometry.py · 44</dd></dl></details></td></tr><tr class="item" id="row-45" data-key="45" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-45" aria-label="Go to item 45">45</a><span>Bends around resistant rock</span></th>
+ <td class="expect">Geology dependent</td>
+ <td class="how"><span class="tag t1">Indirect</span> Rock resistance affects channel and bank erosion. Comparing resistance across bends cannot establish whether harder rock actually deflected the river.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>127 main-stem turns &gt;20° on 180 m arms. Saved erodibility 100 m inside versus outside p10/50/90 0.65/2.42/4.84 vs 0.64/2.40/4.57. Causality and actual exposure unverified.</dd><dt>321492</dt><dd>107 main-stem turns &gt;20° on 180 m arms. Saved erodibility 100 m inside versus outside p10/50/90 0.53/1.38/6.40 vs 0.58/1.76/8.46. Causality and actual exposure unverified.</dd>
+ <dt>What to check</dt><dd>Compare bends with material strength and exposure.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13, lateral, engine/morphometry.py · 45</dd></dl></details></td></tr><tr class="item" id="row-46" data-key="46" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-46" aria-label="Go to item 46">46</a><span>Snowfield and glacier sources</span></th>
+ <td class="expect">Seasonal or persistent where ice exists</td>
+ <td class="how"><span class="tag t2">No detector</span> Changes in ice storage affect available runoff. Separate daily scenarios estimate snow and ice contributions for selected catchments without tracing every headwater to its source.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Trace actual melt contribution.</dd>
+ <dt>Source</dt><dd class="src">engine/watershed.hpp · yield13, validation/hydrograph.py</dd></dl></details></td></tr><tr class="item" id="row-47" data-key="47" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-47" aria-label="Go to item 47">47</a><span>Hillside springs</span></th>
+ <td class="expect">Groundwater dependent</td>
+ <td class="how"><span class="tag t1">Indirect</span> Groundwater storage slowly feeds runoff, and a separate calculation estimates the water table. G13 does not locate individual hillside spring outlets.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>59242896.2 m³ of aquifer water beneath nonlake land nodes. Spring emergence unlocated.</dd><dt>321492</dt><dd>41336875.9 m³ of aquifer water beneath nonlake land nodes. Spring emergence unlocated.</dd>
+ <dt>What to check</dt><dd>Check recharge, storage and the point of emergence.</dd>
+ <dt>Source</dt><dd class="src">engine/watershed.hpp · yield13, head13</dd></dl></details></td></tr><tr class="item" id="row-48" data-key="48" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-48" aria-label="Go to item 48">48</a><span>Rivers passing through lakes</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t1">Indirect</span> Routing carries inflow through flooded depressions toward spill points. The inventory looks for inlet and outlet links without testing how lake storage changes over time.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>94 of 346 raw mesh lake components receive river flow above 0.05 m³/s and have routed outflow. No storage test.</dd><dt>321492</dt><dd>72 of 277 raw mesh lake components receive river flow above 0.05 m³/s and have routed outflow. No storage test.</dd>
+ <dt>What to check</dt><dd>Trace inflows, lake storage and outflow.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route, engine/inventory.py · nodes</dd></dl></details></td></tr><tr class="item" id="row-49" data-key="49" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-49" aria-label="Go to item 49">49</a><span>Intermittent streams and dry creek beds</span></th>
+ <td class="expect">Common in seasonal settings</td>
+ <td class="how"><span class="tag t2">No detector</span> The main channel map uses annual flow. Separate daily weather scenarios stress selected catchments without mapping when individual streambeds dry out or refill.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Measure flowing length in wet and dry seasons.</dd>
+ <dt>Source</dt><dd class="src">connected/export.py · rivers, validation/hydrograph.py</dd></dl></details></td></tr><tr class="item" id="row-50" data-key="50" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-50" aria-label="Go to item 50">50</a><span>Narrow streams opening into broad lowland rivers</span></th>
+ <td class="expect">Along major rivers where supplied</td>
+ <td class="how"><span class="tag t1">Indirect</span> The viewer scales channel width with mean and fast runoff. The inventory uses a different formula and compares widths across the network without following one river downstream.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Width scaling 7.8√Q gives 1.98 to 16.37 m, p10 to maximum. Within-reach widening unverified.</dd><dt>321492</dt><dd>Width scaling 7.8√Q gives 1.90 to 8.29 m, p10 to maximum. Within-reach widening unverified.</dd>
+ <dt>What to check</dt><dd>Compare upstream and downstream width and flow.</dd>
+ <dt>Source</dt><dd class="src">connected/sections.py · solve, engine/inventory.py · nodes</dd></dl></details></td></tr><tr class="item" id="row-51" data-key="51" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-51" aria-label="Go to item 51">51</a><span>Meandering rivers</span></th>
+ <td class="expect">0–8 distinct reaches</td>
+ <td class="how"><span class="tag t1">Indirect</span> Curved flow can erode outer banks. No sampled 800 m lowland reach exceeded a winding ratio of 1.5 after the inventory’s grid correction. G13 does not track individual bends through time.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>228 lowland 800 m samples over 0.5 m³/s. Median raw sinuosity 1.17, legacy corrected 1.07. 0.00% over 1.5 after legacy correction. Samples overlap.</dd><dt>321492</dt><dd>113 lowland 800 m samples over 0.5 m³/s. Median raw sinuosity 1.17, legacy corrected 1.08. 0.00% over 1.5 after legacy correction. Samples overlap.</dd>
+ <dt>What to check</dt><dd>Measure eligible lowland channel length as well as counts.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · lateral, engine/inventory.py · 51</dd></dl></details></td></tr><tr class="item" id="row-52" data-key="52" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-52" aria-label="Go to item 52">52</a><span>Braided reaches</span></th>
+ <td class="expect">0–4 distinct reaches</td>
+ <td class="how"><span class="tag t2">No detector</span> Each river cell sends flow to one downstream neighbor. The network cannot divide discharge among several active channels weaving around shifting gravel bars.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check persistent multiple channels and sediment mobility.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route, accum</dd></dl></details></td></tr><tr class="item" id="row-53" data-key="53" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-53" aria-label="Go to item 53">53</a><span>River islands</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Sediment can accumulate in the river corridor. With one downstream path per cell, G13 cannot sustain separate routed branches around an island or track its persistence.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Distinguish stable islands from low-water bars.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route, fluvial13</dd></dl></details></td></tr><tr class="item" id="row-54" data-key="54" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-54" aria-label="Go to item 54">54</a><span>Abandoned channels</span></th>
+ <td class="expect">0–15 channels or cutoffs</td>
+ <td class="how"><span class="tag t2">No detector</span> As erosion and deposition change elevations, a later routing pass can send water elsewhere. The inventory does not track former channels or identify abandoned bends.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Confirm old courses and relation to active channels.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route, lateral</dd></dl></details></td></tr><tr class="item" id="row-55" data-key="55" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-55" aria-label="Go to item 55">55</a><span>Floodplains</span></th>
+ <td class="expect">1–5 broad plains</td>
+ <td class="how"><span class="tag t0">Measured</span> Floodwater spreads suspended sediment onto connected low ground. Recorded deposition and modeled flood exposure overlapped on 1.87 and 1.25 km² in the raster inventory. Individual floodplains still need delineation.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>1.8688 km² with ≥1 modeled flood day/yr and recorded overbank input. Largest patch 0.2560 km². Native area 1.6824 km². Exposure is a smoothed proxy. G12 routed relief above links over 0.2 m³/s, 1.732 km² under 3 m with sediment &gt;1 m and slope &lt;5°.</dd><dt>321492</dt><dd>1.2532 km² with ≥1 modeled flood day/yr and recorded overbank input. Largest patch 0.1392 km². Native area 1.1368 km². Exposure is a smoothed proxy. G12 routed relief above links over 0.2 m³/s, 0.996 km² under 3 m with sediment &gt;1 m and slope &lt;5°.</dd>
+ <dt>What to check</dt><dd>Measure connected area and inundation.</dd>
+ <dt>Source</dt><dd class="src">engine/watershed.hpp · Spillage, engine/inventory.py · 55</dd></dl></details></td></tr><tr class="item" id="row-56" data-key="56" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-56" aria-label="Go to item 56">56</a><span>Deltas and estuaries</span></th>
+ <td class="expect">0–3 deltas, 0–6 estuaries</td>
+ <td class="how"><span class="tag t1">Indirect</span> River sediment enters coastal water, where sand and mud settle under an estimated ebb flow. The inventory cannot attribute new land uniquely to river deposits or identify estuarine mixing.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>5.3672 km² dry with net marine-stage change and cover both &gt;1.5 m. No provenance attribution.</dd><dt>321492</dt><dd>3.8328 km² dry with net marine-stage change and cover both &gt;1.5 m. No provenance attribution.</dd>
+ <dt>What to check</dt><dd>Record overlaps and other mouth types.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · mouths13, engine/inventory.py · 56</dd></dl></details></td></tr></tbody><tbody data-section="Riverbeds and banks"><tr class="group"><th scope="rowgroup" colspan="3">Riverbeds and banks<span>20 entries</span></th></tr><tr class="item" id="row-57" data-key="57" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-57" aria-label="Go to item 57">57</a><span>Shallow headwaters</span></th>
+ <td class="expect">Frequent</td>
+ <td class="how"><span class="tag t2">No detector</span> G13 estimates depth from flow, slope and friction in a curved channel cross section. The viewer omits flows below 8 L/s, and headwater depths lack a separate survey.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check depth and small contributing area.</dd>
+ <dt>Source</dt><dd class="src">connected/sections.py · solve, connected/export.py · rivers</dd></dl></details></td></tr><tr class="item" id="row-58" data-key="58" data-type="DISPLAY ONLY">
+ <th scope="row"><a class="num" href="#row-58" aria-label="Go to item 58">58</a><span>Rocky creek beds</span></th>
+ <td class="expect">Frequent in steep streams</td>
+ <td class="how"><span class="tag t3">Viewer detail</span> The viewer generates partly buried stones using estimated grain size, sediment cover and rounding. Individual stones have no simulated history of transport down the creek.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>Subgrid detail is descriptive. No directly measured formation-scale detector.</dd>
+ <dt>What to check</dt><dd>Sample bed material along the reach.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · relief, surf</dd></dl></details></td></tr><tr class="item" id="row-59" data-key="59" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-59" aria-label="Go to item 59">59</a><span>Narrow constrictions</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Channel width varies with discharge, and stones can narrow the remaining wet section. No detector distinguishes a natural pinch between rock walls from a local obstruction.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check narrowing against rock or deposits.</dd>
+ <dt>Source</dt><dd class="src">connected/sections.py · solve, controls/capacity.py</dd></dl></details></td></tr><tr class="item" id="row-60" data-key="60" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-60" aria-label="Go to item 60">60</a><span>Deep calm stretches</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> High downstream water levels can deepen upstream sections and reduce estimated average speed. G13 does not identify sustained stretches of deep, calm water.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Compare velocity and depth against adjacent reaches.</dd>
+ <dt>Source</dt><dd class="src">connected/convey.py · pond, controls/capacity.py</dd></dl></details></td></tr><tr class="item" id="row-61" data-key="61" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-61" aria-label="Go to item 61">61</a><span>Gravel bars</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Rivers carry and deposit loose sediment along their route. The model does not track gravel sorting and accumulation across the channel into individual bars.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Record bar area per river kilometer at comparable stages.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13</dd></dl></details></td></tr><tr class="item" id="row-62" data-key="62" data-type="DISPLAY ONLY">
+ <th scope="row"><a class="num" href="#row-62" aria-label="Go to item 62">62</a><span>Exposed bedrock</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t3">Viewer detail</span> River erosion can strip loose cover and cut into rock. The viewer estimates exposed, fractured surfaces from cover and slope without surveying individual channel outcrops.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>Subgrid detail is descriptive. No directly measured formation-scale detector.</dd>
+ <dt>What to check</dt><dd>Measure uncovered rock along the bed and banks.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13, controls/common.glsl · relief</dd></dl></details></td></tr><tr class="item" id="row-63" data-key="63" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-63" aria-label="Go to item 63">63</a><span>Rapids</span></th>
+ <td class="expect">Dozens to hundreds with cascades</td>
+ <td class="how"><span class="tag t2">No detector</span> The viewer adds foam where modeled flow descends steeply. The section solver estimates average flow without resolving breaking waves, hydraulic jumps or individual rapids.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Separate rough, connected flows from detached drops.</dd>
+ <dt>Source</dt><dd class="src">controls/terrain.frag · foam, connected/sections.py · solve</dd></dl></details></td></tr><tr class="item" id="row-64" data-key="64" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-64" aria-label="Go to item 64">64</a><span>Small cascades</span></th>
+ <td class="expect">Shared total with rapids</td>
+ <td class="how"><span class="tag t1">Indirect</span> The inventory measures total elevation loss along short reaches. A steep continuous slope can produce the same result as several small ledges.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Maximum sampled 40 m approach loss 57.86 m at 0.051 m³/s. Cascade geometry unmeasured.</dd><dt>321492</dt><dd>Maximum sampled 40 m approach loss 76.12 m at 0.095 m³/s. Cascade geometry unmeasured.</dd>
+ <dt>What to check</dt><dd>Count individual drops as well as cascade reaches.</dd>
+ <dt>Source</dt><dd class="src">controls/falls.py · main, engine/inventory.py · 64</dd></dl></details></td></tr><tr class="item" id="row-65" data-key="65" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-65" aria-label="Go to item 65">65</a><span>Large waterfalls</span></th>
+ <td class="expect">0–4 sustained large drops ≥30 m and 3–25 smaller drops from 5 to under 30 m</td>
+ <td class="how"><span class="tag t1">Indirect</span> G13 tests how far water could fall before hitting rock or water. None of 48 screened locations cleared 30 m. The test estimates trajectories. The viewer has no detached waterfall animation.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>20 screened locations. At 12 of them, release and contact matched across 1 m, 50 cm and 25 cm sampling. The highest minimum flight for a matched site was 3.53 m. None reached 30 m.</dd><dt>321492</dt><dd>28 screened locations. At 12 of them, release and contact matched across 1 m, 50 cm and 25 cm sampling. The highest minimum flight for a matched site was 9.90 m. None reached 30 m.</dd>
+ <dt>What to check</dt><dd>Apply the 30 m flight, supply and persistence tests. Record smaller drops separately.</dd>
+ <dt>Source</dt><dd class="src">controls/falls.py · main, screen · RESULTS.md · evidence/controls/*-drops.json</dd></dl></details></td></tr><tr class="item" id="row-66" data-key="66" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-66" aria-label="Go to item 66">66</a><span>Plunge pools</span></th>
+ <td class="expect">Conditional on impact and scour</td>
+ <td class="how"><span class="tag t2">No detector</span> Channel erosion can deepen the bed, but G13 lacks a process that excavates a pool where a falling jet strikes rock.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Inspect actual bed depressions and downstream exits.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13, controls/falls.py · hit</dd></dl></details></td></tr><tr class="item" id="row-67" data-key="67" data-type="DISPLAY ONLY">
+ <th scope="row"><a class="num" href="#row-67" aria-label="Go to item 67">67</a><span>Boulder fields</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t3">Viewer detail</span> The viewer generates partly buried blocks from grain size and sediment cover. At 80 of 159,360 sampled cross sections, protruding stones left the entire modeled channel width dry.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>Subgrid detail is descriptive. No directly measured formation-scale detector.</dd>
+ <dt>What to check</dt><dd>Count clusters where large clasts can arrive and remain.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · relief, controls/capacity.py · RESULTS.md</dd></dl></details></td></tr><tr class="item" id="row-68" data-key="68" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-68" aria-label="Go to item 68">68</a><span>Winding channels</span></th>
+ <td class="expect">Frequent</td>
+ <td class="how"><span class="tag t1">Indirect</span> The viewer smooths bends between routed points. The inventory compares path length with straight distance along lowland reaches, where mesh geometry can also introduce winding.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>228 lowland 800 m samples over 0.5 m³/s. Median raw sinuosity 1.17, legacy corrected 1.07. 0.00% over 1.5 after legacy correction. Samples overlap.</dd><dt>321492</dt><dd>113 lowland 800 m samples over 0.5 m³/s. Median raw sinuosity 1.17, legacy corrected 1.08. 0.00% over 1.5 after legacy correction. Samples overlap.</dd>
+ <dt>What to check</dt><dd>Compare sinuosity in bedrock and alluvial reaches.</dd>
+ <dt>Source</dt><dd class="src">connected/export.py · rivers, engine/inventory.py · 68</dd></dl></details></td></tr><tr class="item" id="row-69" data-key="69" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-69" aria-label="Go to item 69">69</a><span>Steep outside banks</span></th>
+ <td class="expect">Often at active bends</td>
+ <td class="how"><span class="tag t2">No detector</span> Flow erodes the outer bank in discrete steps. The viewer also shifts the deepest part of a bend outward, approximating bank steepness without measuring the resulting slopes.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Inspect bank height and erosion.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · lateral, connected/sections.py · bank_shift</dd></dl></details></td></tr><tr class="item" id="row-70" data-key="70" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-70" aria-label="Go to item 70">70</a><span>Gradually sloping inside banks</span></th>
+ <td class="expect">Often at active bends</td>
+ <td class="how"><span class="tag t2">No detector</span> Moving the deepest point toward the outer bank leaves a gentler inner slope where sediment permits. G13 does not grow that slope through successive point bar deposits.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Compare deposition on the inside of the same bends.</dd>
+ <dt>Source</dt><dd class="src">connected/sections.py · bank_shift</dd></dl></details></td></tr><tr class="item" id="row-71" data-key="71" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-71" aria-label="Go to item 71">71</a><span>Splitting and rejoining channels</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Each cell routes discharge along one path. Local checks can find wet routes around obstacles, but they do not compute how flow divides and rejoins.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Trace real separation and reunion around bars or islands.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route, controls/bypass.py · inspect</dd></dl></details></td></tr><tr class="item" id="row-72" data-key="72" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-72" aria-label="Go to item 72">72</a><span>Quiet backwaters</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> A high downstream water level can raise upstream levels. This approximation does not resolve slow side channels, sheltered pockets or circulating currents.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Find slow connected water away from the main current.</dd>
+ <dt>Source</dt><dd class="src">connected/convey.py · pond, controls/capacity.py</dd></dl></details></td></tr><tr class="item" id="row-73" data-key="73" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-73" aria-label="Go to item 73">73</a><span>Sandbanks</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> The river model deposits bulk sediment. Separate sand and mud transport at the coast does not resolve sandbanks forming within inland channels.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check grain supply and low-velocity deposition.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13, engine/shore.hpp · mouths13</dd></dl></details></td></tr><tr class="item" id="row-74" data-key="74" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-74" aria-label="Go to item 74">74</a><span>Tributary junctions</span></th>
+ <td class="expect">Frequent</td>
+ <td class="how"><span class="tag t0">Measured</span> G13 counted 48 and 25 junctions where channels above 50 L/s meet outside lakes and ice. Flow combines at shared nodes without a detailed simulation of mixing.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>48 junctions at the 0.05 m³/s threshold, excluding lake and ice cells.</dd><dt>321492</dt><dd>25 junctions at the 0.05 m³/s threshold, excluding lake and ice cells.</dd>
+ <dt>What to check</dt><dd>Trace both tributaries and combined discharge.</dd>
+ <dt>Source</dt><dd class="src">engine/inventory.py · nodes, connected/export.py · rivers</dd></dl></details></td></tr><tr class="item" id="row-75" data-key="75" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-75" aria-label="Go to item 75">75</a><span>Channels through marshland</span></th>
+ <td class="expect">Wetland dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> G13 estimates marsh cover from wet conditions and vegetation competition. It maps river paths separately without checking which channels remain continuous through marshes.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check shallow gradients and marsh drainage.</dd>
+ <dt>Source</dt><dd class="src">engine/habitat.py, connected/export.py · rivers</dd></dl></details></td></tr><tr class="item" id="row-76" data-key="76" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-76" aria-label="Go to item 76">76</a><span>Mouth widening toward the ocean</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> The river export carries the last upstream width to its ocean endpoint. Coastal sediment dispersal does not calculate a channel that flares under tidal flow.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Measure change in width approaching open water.</dd>
+ <dt>Source</dt><dd class="src">connected/export.py · rivers, engine/shore.hpp · mouths13</dd></dl></details></td></tr></tbody><tbody data-section="Waterfalls"><tr class="group"><th scope="rowgroup" colspan="3">Waterfalls<span>16 entries</span></th></tr><tr class="item" id="row-77" data-key="77" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-77" aria-label="Go to item 77">77</a><span>Tall uninterrupted free falls</span></th>
+ <td class="expect">0–1 over 100 m, sometimes more</td>
+ <td class="how"><span class="tag t1">Indirect</span> G13 compares launch and impact positions at three resolutions. The strongest matched flights cleared at least 3.53 and 9.90 m across those resolutions. At a reach descending 76.12 m, estimated flight was only 6.47 m at 25 cm spacing.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>20 screened locations. At 12 of them, release and contact matched across 1 m, 50 cm and 25 cm sampling. The highest minimum flight for a matched site was 3.53 m. None reached 30 m.</dd><dt>321492</dt><dd>28 screened locations. At 12 of them, release and contact matched across 1 m, 50 cm and 25 cm sampling. The highest minimum flight for a matched site was 9.90 m. None reached 30 m.</dd>
+ <dt>What to check</dt><dd>Measure free flight until first impact, including the 30 m test where applicable.</dd>
+ <dt>Source</dt><dd class="src">controls/falls.py · hit, match · RESULTS.md · evidence/controls/*-drops.json</dd></dl></details></td></tr><tr class="item" id="row-78" data-key="78" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-78" aria-label="Go to item 78">78</a><span>Wide falls spanning a river</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> The test records river width at the launch point. It does not trace water across the entire lip to establish a continuous broad curtain.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Measure the fraction of channel width crossing the lip.</dd>
+ <dt>Source</dt><dd class="src">controls/falls.py · main, screen</dd></dl></details></td></tr><tr class="item" id="row-79" data-key="79" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-79" aria-label="Go to item 79">79</a><span>Thin falls dropping hundreds of meters</span></th>
+ <td class="expect">Exceptional</td>
+ <td class="how"><span class="tag t2">No detector</span> The screen excludes flows below 30 L/s and estimates flight distance for stronger flows. It does not calculate jet thickness or breakup over long drops.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Separate height from discharge and persistence.</dd>
+ <dt>Source</dt><dd class="src">controls/falls.py · main, screen</dd></dl></details></td></tr><tr class="item" id="row-80" data-key="80" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-80" aria-label="Go to item 80">80</a><span>Parallel falls separated by rock</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Rock can interrupt a wet cross section. The model does not divide discharge across adjacent openings or follow separate jets past the same cliff.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Count distinct jets and the shared site separately.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · surf, controls/falls.py · screen</dd></dl></details></td></tr><tr class="item" id="row-81" data-key="81" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-81" aria-label="Go to item 81">81</a><span>Falls from hanging valleys</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Glacial erosion can deepen neighboring valleys unevenly. G13 checks differences in tributary height separately from drop geometry, without linking a perched tributary to a falling jet.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Verify a perched tributary and its supply.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier, engine/inventory.py · 32</dd></dl></details></td></tr><tr class="item" id="row-82" data-key="82" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-82" aria-label="Go to item 82">82</a><span>Falls entering lakes</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> The flight test stops at the first surface encountered. It does not identify whether a landing point belongs to a lake or establish a waterfall entering one.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check the receiving lake level and contact.</dd>
+ <dt>Source</dt><dd class="src">controls/falls.py · hit, connected/export.py · rivers</dd></dl></details></td></tr><tr class="item" id="row-83" data-key="83" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-83" aria-label="Go to item 83">83</a><span>Falls into the ocean</span></th>
+ <td class="expect">0–2</td>
+ <td class="how"><span class="tag t2">No detector</span> River routes can end at sea level. The flight test does not classify impacts by ocean connectivity or check how tides affect the landing point.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Verify direct marine contact at a stated tide.</dd>
+ <dt>Source</dt><dd class="src">connected/export.py · rivers, controls/falls.py · hit</dd></dl></details></td></tr><tr class="item" id="row-84" data-key="84" data-type="UNRESOLVED">
+ <th scope="row"><a class="num" href="#row-84" aria-label="Go to item 84">84</a><span>Open space behind falling water</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t4">Unresolved</span> The test estimates clearance along a hypothetical trajectory. The viewer has a single upper surface at each location and cannot represent an open cavity behind a suspended curtain.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>Three-dimensional airborne water clearance behind the curtain unresolved.</dd>
+ <dt>What to check</dt><dd>Inspect the air gap from side and back.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · surf, controls/falls.py · hit</dd></dl></details></td></tr><tr class="item" id="row-85" data-key="85" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-85" aria-label="Go to item 85">85</a><span>Intermediate shelf impacts</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> A projecting ledge can end the calculated flight. The test stops at first contact without simulating splash, redirection or another launch from that shelf.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Record each rock strike before the final pool.</dd>
+ <dt>Source</dt><dd class="src">controls/falls.py · hit</dd></dl></details></td></tr><tr class="item" id="row-86" data-key="86" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-86" aria-label="Go to item 86">86</a><span>Irregular stepped cascades</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t1">Indirect</span> The inventory measures cumulative descent over 40 m. It does not separate drops from intervening shelves or measure variation in step height and spacing.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Maximum sampled 40 m approach loss 57.86 m at 0.051 m³/s. Cascade geometry unmeasured.</dd><dt>321492</dt><dd>Maximum sampled 40 m approach loss 76.12 m at 0.095 m³/s. Cascade geometry unmeasured.</dd>
+ <dt>What to check</dt><dd>Measure spacing and height variation between steps.</dd>
+ <dt>Source</dt><dd class="src">controls/falls.py · main, engine/inventory.py · 86</dd></dl></details></td></tr><tr class="item" id="row-87" data-key="87" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-87" aria-label="Go to item 87">87</a><span>Deep asymmetric plunge pools</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Curved channels can have uneven cross sections. G13 lacks an impact model that directs scour off center and excavates a deep, asymmetric pool beneath a jet.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check offset scour and a plausible sediment outlet.</dd>
+ <dt>Source</dt><dd class="src">connected/sections.py · bank_shift, engine/land.cpp · fluvial13</dd></dl></details></td></tr><tr class="item" id="row-88" data-key="88" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-88" aria-label="Go to item 88">88</a><span>Recessed cliff faces</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Erosion can move a cliff back in plan view. One ground elevation per location prevents G13 from representing an undercut recess beneath an overhanging lip.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Compare lip projection with the rock behind the flow.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · lateral, controls/common.glsl · bed0</dd></dl></details></td></tr><tr class="item" id="row-89" data-key="89" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-89" aria-label="Go to item 89">89</a><span>Large fallen masses beneath falls</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Slope failures move material downhill, and the viewer adds individual blocks. G13 does not trace a specific fallen mass from its cliff to the foot of a waterfall.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Trace source mass and show support at rest.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · slides, controls/common.glsl · relief</dd></dl></details></td></tr><tr class="item" id="row-90" data-key="90" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-90" aria-label="Go to item 90">90</a><span>Secondary streams joining partway</span></th>
+ <td class="expect">Exceptional</td>
+ <td class="how"><span class="tag t2">No detector</span> Tributaries join at nodes on the terrain. The flight calculation follows each hypothetical launch independently and cannot merge a side stream into airborne water.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Trace an independent water source joining the drop.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · accum, controls/falls.py · screen</dd></dl></details></td></tr><tr class="item" id="row-91" data-key="91" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-91" aria-label="Go to item 91">91</a><span>Seasonal falls that disappear</span></th>
+ <td class="expect">0–30 wet-weather cliff flows</td>
+ <td class="how"><span class="tag t2">No detector</span> Separate daily weather scenarios vary supply to selected reaches. They do not repeatedly simulate jet separation and disappearance at the same lip through the seasons.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Revisit during low supply and record dry periods.</dd>
+ <dt>Source</dt><dd class="src">validation/hydrograph.py, controls/falls.py · screen</dd></dl></details></td></tr><tr class="item" id="row-92" data-key="92" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-92" aria-label="Go to item 92">92</a><span>Cliff extending far beyond the water</span></th>
+ <td class="expect">Where falls cross a broad face</td>
+ <td class="how"><span class="tag t2">No detector</span> G13 measures steep rock faces and records river width separately. It does not trace a cliff sideways from a waterfall lip to compare the two spans.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Compare exposed cliff width with water width.</dd>
+ <dt>Source</dt><dd class="src">engine/inventory.py · 19, controls/falls.py · main</dd></dl></details></td></tr></tbody><tbody data-section="Lakes and wetlands"><tr class="group"><th scope="rowgroup" colspan="3">Lakes and wetlands<span>14 entries</span></th></tr><tr class="item" id="row-93" data-key="93" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-93" aria-label="Go to item 93">93</a><span>Alpine tarns</span></th>
+ <td class="expect">0–25 small lakes and tarns</td>
+ <td class="how"><span class="tag t1">Indirect</span> Ice can carve basins that fill after retreat. The inventory found 10 and 9 lake patches with part of the bed above 500 m. Elevation alone cannot identify a glacial tarn.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>10 raw lake patches with maximum bed above 500 m. Tarn origin unverified.</dd><dt>321492</dt><dd>9 raw lake patches with maximum bed above 500 m. Tarn origin unverified.</dd>
+ <dt>What to check</dt><dd>Separate cirque tarns from other mountain ponds.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier, route · engine/inventory.py</dd></dl></details></td></tr><tr class="item" id="row-94" data-key="94" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-94" aria-label="Go to item 94">94</a><span>Long narrow glacial lakes</span></th>
+ <td class="expect">0–3 large lakes of all types</td>
+ <td class="how"><span class="tag t2">No detector</span> Glaciers can deepen valleys and leave long depressions that collect water after retreat. G13 does not measure lake elongation, valley alignment or excavation history.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check valley alignment and basin depth.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier, route</dd></dl></details></td></tr><tr class="item" id="row-95" data-key="95" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-95" aria-label="Go to item 95">95</a><span>Irregular mountain basin lakes</span></th>
+ <td class="expect">Share the large and small lake totals</td>
+ <td class="how"><span class="tag t1">Indirect</span> Water fills depressions up to the lowest escape route, so basin relief shapes the shoreline. The inventory measures connected lake areas without testing shoreline shape or mountain setting.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>6 raw lake patches &gt;1 ha and 285 total, maximum 0.0312 km². Four neighbors, before viewer filtering. Shape unverified.</dd><dt>321492</dt><dd>2 raw lake patches &gt;1 ha and 237 total, maximum 0.0724 km². Four neighbors, before viewer filtering. Shape unverified.</dd>
+ <dt>What to check</dt><dd>Compare basin shape with surrounding terrain.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · engine/inventory.py</dd></dl></details></td></tr><tr class="item" id="row-96" data-key="96" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-96" aria-label="Go to item 96">96</a><span>Connected lake chains</span></th>
+ <td class="expect">0–3 chains</td>
+ <td class="how"><span class="tag t1">Indirect</span> G13 follows water leaving each lake along the drainage network and counts links reaching another lake. Multiple links can describe the same pair of basins, and persistence is untested.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>229 positive-flow lake outlet links reach another mesh lake. Independent persistent basins unverified.</dd><dt>321492</dt><dd>182 positive-flow lake outlet links reach another mesh lake. Independent persistent basins unverified.</dd>
+ <dt>What to check</dt><dd>Track water between basins.</dd>
+ <dt>Source</dt><dd class="src">engine/inventory.py · lake links</dd></dl></details></td></tr><tr class="item" id="row-97" data-key="97" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-97" aria-label="Go to item 97">97</a><span>Lakes enclosed by sheer cliffs</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Erosion and slope failure shape the walls of depressions that can fill with water. No test measures how much of a lake’s shoreline lies against steep rock faces.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Inspect true rock faces at the shore.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · slides, route</dd></dl></details></td></tr><tr class="item" id="row-98" data-key="98" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-98" aria-label="Go to item 98">98</a><span>Shallow wetland lakes</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t1">Indirect</span> G13 looks for lake margins up to a meter deep beside shallow groundwater. The overlap identifies potential wetland edges without distinguishing wetland types or seasonal inundation.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.0956 km² of lake edge ≤1 m deep next to shallow groundwater. Wetland types unverified.</dd><dt>321492</dt><dd>0.0664 km² of lake edge ≤1 m deep next to shallow groundwater. Wetland types unverified.</dd>
+ <dt>What to check</dt><dd>Distinguish standing water from saturated soil.</dd>
+ <dt>Source</dt><dd class="src">engine/inventory.py · lake edges</dd></dl></details></td></tr><tr class="item" id="row-99" data-key="99" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-99" aria-label="Go to item 99">99</a><span>Islands within lakes</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> High ground can remain above the spill level while surrounding cells flood. G13 does not identify enclosed land patches or check whether they persist through water level changes.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Measure persistent emergent land within the lake.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route</dd></dl></details></td></tr><tr class="item" id="row-100" data-key="100" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-100" aria-label="Go to item 100">100</a><span>Partially submerged rock</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> The viewer compares the water surface with detailed terrain, so a protruding rock can break the surface. Individual rocks are not tracked across different lake levels.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Compare exposed rock at different water levels.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · relief, surf</dd></dl></details></td></tr><tr class="item" id="row-101" data-key="101" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-101" aria-label="Go to item 101">101</a><span>Multiple tributaries</span></th>
+ <td class="expect">Catchment dependent</td>
+ <td class="how"><span class="tag t1">Indirect</span> Runoff accumulates along the drainage network. The inventory counts incoming links above 0.05 m³/s per lake, which can include separate links from the same tributary.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>3 of 346 lake components receive at least two links above 0.05 m³/s. Distinct tributaries require inspection.</dd><dt>321492</dt><dd>2 of 277 lake components receive at least two links above 0.05 m³/s. Distinct tributaries require inspection.</dd>
+ <dt>What to check</dt><dd>Count actual contributing tributaries per lake.</dd>
+ <dt>Source</dt><dd class="src">engine/inventory.py · lake inlets</dd></dl></details></td></tr><tr class="item" id="row-102" data-key="102" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-102" aria-label="Go to item 102">102</a><span>Single overflow outlet</span></th>
+ <td class="expect">Common in overflowing basins</td>
+ <td class="how"><span class="tag t1">Indirect</span> Routing finds spill elevations and the inventory counts outgoing links carrying water. Several links can leave one basin, and the model lacks a time-dependent lake storage balance.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>309 of 346 raw mesh lake components have one positive-flow outlet link. 0 have none, 37 have several. Sill selection and lake storage untested.</dd><dt>321492</dt><dd>248 of 277 raw mesh lake components have one positive-flow outlet link. 0 have none, 29 have several. Sill selection and lake storage untested.</dd>
+ <dt>What to check</dt><dd>Check the spill sill, water budget and closed-basin exceptions.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · engine/inventory.py</dd></dl></details></td></tr><tr class="item" id="row-103" data-key="103" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-103" aria-label="Go to item 103">103</a><span>Landslide dams</span></th>
+ <td class="expect">0–5 landslide or moraine lakes combined</td>
+ <td class="how"><span class="tag t2">No detector</span> Slope failures move debris downhill and can obstruct drainage when flow paths are recalculated. G13 does not associate a new upstream lake with a particular slide deposit.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Identify the displaced dam material.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · slides, route</dd></dl></details></td></tr><tr class="item" id="row-104" data-key="104" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-104" aria-label="Go to item 104">104</a><span>Moraine dams</span></th>
+ <td class="expect">Shared total with landslide lakes</td>
+ <td class="how"><span class="tag t2">No detector</span> Glaciers release debris at their margins, potentially raising a valley outlet and impounding water. No test establishes whether glacial deposits form the barrier retaining a particular lake.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Distinguish glacial deposits from slide debris.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · dump, route</dd></dl></details></td></tr><tr class="item" id="row-105" data-key="105" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-105" aria-label="Go to item 105">105</a><span>Seasonal ponds</span></th>
+ <td class="expect">Seasonal</td>
+ <td class="how"><span class="tag t2">No detector</span> G13 estimates ponding from basin spill levels over geological time steps. It has no seasonal water balance for filling, evaporation and drying within a year.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check filling and drying over time.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · engine/form.py</dd></dl></details></td></tr><tr class="item" id="row-106" data-key="106" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-106" aria-label="Go to item 106">106</a><span>Remnants of former lakes</span></th>
+ <td class="expect">History dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> The viewer reconstructs former water coverage from saved terrain states. G13 does not trace abandoned lake margins, sediment deposits or former outlets in the present terrain.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Identify former basin margins, sediment or outlets.</dd>
+ <dt>Source</dt><dd class="src">viewer/paleohydro.py</dd></dl></details></td></tr></tbody><tbody data-section="Rock, debris and sediment"><tr class="group"><th scope="rowgroup" colspan="3">Rock, debris and sediment<span>18 entries</span></th></tr><tr class="item" id="row-107" data-key="107" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-107" aria-label="Go to item 107">107</a><span>Continuous exposed bedrock</span></th>
+ <td class="expect">Common on exposed faces</td>
+ <td class="how"><span class="tag t1">Indirect</span> Weathering, erosion and deposition alter the loose cover above bedrock. The inventory measures the area with less than 10 cm of cover without tracing continuous exposed rock.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>15.46% under 10 cm of loose cover. Lithology and actual exposure require inspection.</dd><dt>321492</dt><dd>17.88% under 10 cm of loose cover. Lithology and actual exposure require inspection.</dd>
+ <dt>What to check</dt><dd>Trace connected masses between outcrops.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · creep · engine/inventory.py</dd></dl></details></td></tr><tr class="item" id="row-108" data-key="108" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-108" aria-label="Go to item 108">108</a><span>Horizontal, tilted and folded layers</span></th>
+ <td class="expect">Geology dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> G13 defines layers with varying orientation and warped boundaries that change rock resistance as erosion exposes them. It does not simulate the deformation that produces folds.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check orientation across cuts, folds and valleys.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology.layers, rock</dd></dl></details></td></tr><tr class="item" id="row-109" data-key="109" data-type="DISPLAY ONLY">
+ <th scope="row"><a class="num" href="#row-109" aria-label="Go to item 109">109</a><span>Vertical fractures</span></th>
+ <td class="expect">Geology dependent</td>
+ <td class="how"><span class="tag t3">Viewer detail</span> Fracture zones weaken the rock, and the viewer draws oriented joints across exposed surfaces. Individual vertical fractures do not propagate through a three-dimensional rock mass.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>Subgrid detail is descriptive. No directly measured formation-scale detector.</dd>
+ <dt>What to check</dt><dd>Measure orientation and spacing of fracture sets.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology.fine · controls/common.glsl · relief</dd></dl></details></td></tr><tr class="item" id="row-110" data-key="110" data-type="DISPLAY ONLY">
+ <th scope="row"><a class="num" href="#row-110" aria-label="Go to item 110">110</a><span>Naturally fractured blocks</span></th>
+ <td class="expect">Frequent in fractured terrain</td>
+ <td class="how"><span class="tag t3">Viewer detail</span> The viewer combines joint patterns at several scales to give exposed rock a blocky structure. The model does not split rock into individual blocks along those joints.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>Subgrid detail is descriptive. No directly measured formation-scale detector.</dd>
+ <dt>What to check</dt><dd>Follow boundaries back to discontinuities.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · relief</dd></dl></details></td></tr><tr class="item" id="row-111" data-key="111" data-type="DISPLAY ONLY">
+ <th scope="row"><a class="num" href="#row-111" aria-label="Go to item 111">111</a><span>Rounded river boulders</span></th>
+ <td class="expect">Frequent where transported</td>
+ <td class="how"><span class="tag t3">Viewer detail</span> The viewer estimates rounding from discharge relative to rainfall, a proxy for catchment size. It does not follow individual boulders or accumulate abrasion along their paths.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>Subgrid detail is descriptive. No directly measured formation-scale detector.</dd>
+ <dt>What to check</dt><dd>Compare with upstream source rock.</dd>
+ <dt>Source</dt><dd class="src">connected/export.py · derive · controls/common.glsl · relief</dd></dl></details></td></tr><tr class="item" id="row-112" data-key="112" data-type="DISPLAY ONLY">
+ <th scope="row"><a class="num" href="#row-112" aria-label="Go to item 112">112</a><span>Angular mountain debris</span></th>
+ <td class="expect">Frequent below active slopes</td>
+ <td class="how"><span class="tag t3">Viewer detail</span> Slope failures move debris in bulk. The viewer uses steepness and loose cover to draw angular fragments without tracking each fragment’s travel distance or wear.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>Subgrid detail is descriptive. No directly measured formation-scale detector.</dd>
+ <dt>What to check</dt><dd>Compare angularity and transport distance.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · slides · controls/common.glsl · relief</dd></dl></details></td></tr><tr class="item" id="row-113" data-key="113" data-type="UNRESOLVED">
+ <th scope="row"><a class="num" href="#row-113" aria-label="Go to item 113">113</a><span>Overhangs</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t4">Unresolved</span> G13 stores one ground elevation at each horizontal position. That representation cannot put a projecting ledge above a separate ground surface.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>The heightfield cannot establish an overhang.</dd>
+ <dt>What to check</dt><dd>Verify projecting rock in three dimensions.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · bed0, surf</dd></dl></details></td></tr><tr class="item" id="row-114" data-key="114" data-type="UNRESOLVED">
+ <th scope="row"><a class="num" href="#row-114" aria-label="Go to item 114">114</a><span>Undercut faces</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t4">Unresolved</span> Wave attack accumulates an estimate of notch growth before lowering a coastal terrain point. The surface cannot retain a projecting ledge above an eroded base.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>A single-valued surface cannot establish a recessed undercut.</dd>
+ <dt>What to check</dt><dd>Inspect material loss beneath a stronger ledge.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13</dd></dl></details></td></tr><tr class="item" id="row-115" data-key="115" data-type="UNRESOLVED">
+ <th scope="row"><a class="num" href="#row-115" aria-label="Go to item 115">115</a><span>Recesses and shallow caves</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t4">Unresolved</span> Surface relief can create open depressions in exposed rock. The single ground elevation at each position cannot represent a cavity beneath an intact roof.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>No enclosed rock void represented.</dd>
+ <dt>What to check</dt><dd>Check cavities in cross section.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · bed0, relief</dd></dl></details></td></tr><tr class="item" id="row-116" data-key="116" data-type="UNRESOLVED">
+ <th scope="row"><a class="num" href="#row-116" aria-label="Go to item 116">116</a><span>Rock bridges</span></th>
+ <td class="expect">Exceptional</td>
+ <td class="how"><span class="tag t4">Unresolved</span> The terrain can retain a narrow ridge connecting two rock masses. It cannot represent both a rock span and an open passage underneath it.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>A single-valued surface cannot establish a rock bridge.</dd>
+ <dt>What to check</dt><dd>Verify a continuous span, supports and opening.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · bed0, surf</dd></dl></details></td></tr><tr class="item" id="row-117" data-key="117" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-117" aria-label="Go to item 117">117</a><span>Crumbling edges</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Weathering creates loose cover and unstable slopes shed material. These processes act over terrain cells, leaving individual fragments breaking from a ledge unresolved.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Relate fragment sizes to weathering.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · creep, slides</dd></dl></details></td></tr><tr class="item" id="row-118" data-key="118" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-118" aria-label="Go to item 118">118</a><span>Partially detached slabs</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> The viewer draws joint boundaries that can suggest a splitting slab. G13 has no separate slab body, remaining rock attachment or progressive detachment calculation.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Inspect actual separation and remaining support.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · relief</dd></dl></details></td></tr><tr class="item" id="row-119" data-key="119" data-type="DISPLAY ONLY">
+ <th scope="row"><a class="num" href="#row-119" aria-label="Go to item 119">119</a><span>Partially buried boulders</span></th>
+ <td class="expect">Frequent on deposits</td>
+ <td class="how"><span class="tag t3">Viewer detail</span> The viewer subtracts an embedding depth from each rock shape to expose only its upper portion. G13 does not calculate settling or track the buried volume.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>Subgrid detail is descriptive. No directly measured formation-scale detector.</dd>
+ <dt>What to check</dt><dd>Verify burial and support from several angles.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · relief</dd></dl></details></td></tr><tr class="item" id="row-120" data-key="120" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-120" aria-label="Go to item 120">120</a><span>Boulder clusters at unstable slopes</span></th>
+ <td class="expect">Clustered</td>
+ <td class="how"><span class="tag t2">No detector</span> The viewer varies stone density with slope, recent failure, grain size and vegetation. G13 does not follow boulders from a shared source to a resting cluster.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Compare runout position with upslope supply.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · relief</dd></dl></details></td></tr><tr class="item" id="row-121" data-key="121" data-type="DISPLAY ONLY">
+ <th scope="row"><a class="num" href="#row-121" aria-label="Go to item 121">121</a><span>Gravel grading to finer sediment</span></th>
+ <td class="expect">Reach or deposit scale</td>
+ <td class="how"><span class="tag t3">Viewer detail</span> The viewer estimates grain size from flow, slope and wave exposure. River mouths use separate settling rates for coarse and fine material, while downstream gravel sorting remains untracked.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>Subgrid detail is descriptive. No directly measured formation-scale detector.</dd>
+ <dt>What to check</dt><dd>Check sorting, including new coarse inputs.</dd>
+ <dt>Source</dt><dd class="src">connected/export.py · derive · engine/shore.hpp · mouths13</dd></dl></details></td></tr><tr class="item" id="row-122" data-key="122" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-122" aria-label="Go to item 122">122</a><span>Small erosion channels across rock</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Channel incision depends on routed water and terrain slope. The formation mesh cannot resolve individual small rills crossing a rock face, and the inventory has no rill test.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check rills down exposed wet surfaces.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13</dd></dl></details></td></tr><tr class="item" id="row-123" data-key="123" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-123" aria-label="Go to item 123">123</a><span>Water-carved potholes</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Flow and sediment affect bedrock incision at channel scale. G13 does not simulate stones circulating in local eddies and wearing individual hollows into the bed.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Identify abrasion hollows in bedrock.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13</dd></dl></details></td></tr><tr class="item" id="row-124" data-key="124" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-124" aria-label="Go to item 124">124</a><span>Soil-filled cracks</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> The viewer darkens rock joints while the simulation tracks loose soil over larger terrain cells. It lacks a process for retaining fine particles inside individual cracks.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check fines retained in fracture openings.</dd>
+ <dt>Source</dt><dd class="src">controls/terrain.frag · engine/land.cpp · creep</dd></dl></details></td></tr></tbody><tbody data-section="Coasts and seabed"><tr class="group"><th scope="rowgroup" colspan="3">Coasts and seabed<span>21 entries</span></th></tr><tr class="item" id="row-125" data-key="125" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-125" aria-label="Go to item 125">125</a><span>Sheer sea cliffs</span></th>
+ <td class="expect">Part of the exposed face inventory</td>
+ <td class="how"><span class="tag t1">Indirect</span> Wave exposure, rock resistance, loose cover and cliff height govern coastal retreat. The inventory flags elevated, steep terrain near shore without measuring the length of vertical faces.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>4.13% of coastal pixels near slopes above 45° and elevations above 30 m.</dd><dt>321492</dt><dd>5.83% of coastal pixels near slopes above 45° and elevations above 30 m.</dd>
+ <dt>What to check</dt><dd>Measure steep shoreline length.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13 · engine/inventory.py</dd></dl></details></td></tr><tr class="item" id="row-126" data-key="126" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-126" aria-label="Go to item 126">126</a><span>Fjords</span></th>
+ <td class="expect">0–3</td>
+ <td class="how"><span class="tag t1">Indirect</span> The sea can flood a valley after ice retreats. G13 flags coastal indentations deeper than 20 m with past ice thicker than 40 m, without tracing the excavation itself.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>0.000 km² indented coast below −20 m with peak ice &gt;40 m. Excavation origin unverified.</dd>
+ <dt>What to check</dt><dd>Verify a submerged glacial trough.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier · engine/inventory.py</dd></dl></details></td></tr><tr class="item" id="row-127" data-key="127" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-127" aria-label="Go to item 127">127</a><span>Headlands</span></th>
+ <td class="expect">2–8 major mountain headlands</td>
+ <td class="how"><span class="tag t2">No detector</span> Differences in rock resistance and wave exposure can leave projecting land as neighboring shorelines retreat. G13 has no separate test for headland size or prominence.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Count smaller rocky projections separately.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13</dd></dl></details></td></tr><tr class="item" id="row-128" data-key="128" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-128" aria-label="Go to item 128">128</a><span>Rocky coves</span></th>
+ <td class="expect">Part of 5–25 bays and coves</td>
+ <td class="how"><span class="tag t2">No detector</span> Uneven wave erosion can widen recesses in weaker stretches of coast. The general indentation measure does not establish whether a recess is rocky and sheltered.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check protection and geological controls.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13 · engine/inventory.py</dd></dl></details></td></tr><tr class="item" id="row-129" data-key="129" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-129" aria-label="Go to item 129">129</a><span>Sandy beaches</span></th>
+ <td class="expect">3–25 beaches across all grain sizes</td>
+ <td class="how"><span class="tag t1">Indirect</span> Waves redistribute sediment alongshore. G13 flags low, exposed shoreline with over half a meter of sediment as potential beach, without determining how much of it is sand.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.2332 km² in beach candidates.</dd><dt>321492</dt><dd>0.2091 km² in beach candidates.</dd>
+ <dt>What to check</dt><dd>Measure sandy shoreline length and sediment supply.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · drift · engine/kinds.py · kinds</dd></dl></details></td></tr><tr class="item" id="row-130" data-key="130" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-130" aria-label="Go to item 130">130</a><span>Pebble beaches</span></th>
+ <td class="expect">Shared beach total</td>
+ <td class="how"><span class="tag t2">No detector</span> The viewer estimates coarser grains on exposed low shores using wave energy. The beach classifier does not distinguish pebble deposits from sand or larger stones.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Compare clast sizes and wave exposure.</dd>
+ <dt>Source</dt><dd class="src">connected/export.py · derive · engine/kinds.py · kinds</dd></dl></details></td></tr><tr class="item" id="row-131" data-key="131" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-131" aria-label="Go to item 131">131</a><span>Boulder beaches</span></th>
+ <td class="expect">Shared beach total</td>
+ <td class="how"><span class="tag t2">No detector</span> Slope failures can supply coarse debris to the shore. G13 moves material in bulk and cannot distinguish individual boulders deposited by storms from rocks fallen off a cliff.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Distinguish storm deposits from rockfall.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · slides, drift</dd></dl></details></td></tr><tr class="item" id="row-132" data-key="132" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-132" aria-label="Go to item 132">132</a><span>Sea stacks</span></th>
+ <td class="expect">0–15, clustered</td>
+ <td class="how"><span class="tag t2">No detector</span> Differential coastal retreat could isolate resistant rock offshore. Narrow pillars are difficult to resolve at 20 m spacing, and no detector distinguishes stacks from ordinary islets.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Count isolated pillars and shared rock groups.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13</dd></dl></details></td></tr><tr class="item" id="row-133" data-key="133" data-type="UNRESOLVED">
+ <th scope="row"><a class="num" href="#row-133" aria-label="Go to item 133">133</a><span>Sea arches</span></th>
+ <td class="expect">0–2</td>
+ <td class="how"><span class="tag t4">Unresolved</span> Wave erosion lowers a coastal terrain point when the retreat threshold is reached. The single elevation surface cannot preserve a roof above a through-opening.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>A single-valued surface cannot establish a sea arch.</dd>
+ <dt>What to check</dt><dd>Require a through-opening and connected roof.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13</dd></dl></details></td></tr><tr class="item" id="row-134" data-key="134" data-type="UNRESOLVED">
+ <th scope="row"><a class="num" href="#row-134" aria-label="Go to item 134">134</a><span>Sea caves</span></th>
+ <td class="expect">0–12</td>
+ <td class="how"><span class="tag t4">Unresolved</span> The wave model estimates erosion at the cliff base and eventual retreat. It has no cavity geometry for waves to enter and enlarge beneath surviving rock.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>No enclosed sea cave represented.</dd>
+ <dt>What to check</dt><dd>Check wave access, lithology and fractures.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13</dd></dl></details></td></tr><tr class="item" id="row-135" data-key="135" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-135" aria-label="Go to item 135">135</a><span>Offshore rock formations</span></th>
+ <td class="expect">0–20 offshore islands and skerries</td>
+ <td class="how"><span class="tag t2">No detector</span> Coastal retreat can leave offshore remnants. The inventory counts separate patches of dry land without identifying their rock composition or distinguishing submerged reefs from exposed formations.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Separate submerged reefs and exposed rocks.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13 · engine/inventory.py</dd></dl></details></td></tr><tr class="item" id="row-136" data-key="136" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-136" aria-label="Go to item 136">136</a><span>Wave-cut platforms</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Retreat lowers shoreline points to 0.6 m below sea level, and waves erode shallow exposed seabed less strongly with depth. G13 does not map the resulting benches.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Map benches and their elevation relative to waves.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13</dd></dl></details></td></tr><tr class="item" id="row-137" data-key="137" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-137" aria-label="Go to item 137">137</a><span>Tidal pools</span></th>
+ <td class="expect">Clustered</td>
+ <td class="how"><span class="tag t2">No detector</span> The river mouth calculation uses a fixed representative tide. G13 does not cycle the shoreline through flooding and ebb to identify water trapped in rock hollows.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check ponding through a tidal cycle.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · mouths13 · controls/common.glsl · surf</dd></dl></details></td></tr><tr class="item" id="row-138" data-key="138" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-138" aria-label="Go to item 138">138</a><span>Sand spits</span></th>
+ <td class="expect">0–4 spits and lagoons combined</td>
+ <td class="how"><span class="tag t2">No detector</span> Oblique waves carry sediment alongshore, allowing accumulation where transport weakens. A synthetic headland test exercises spit growth, but generated islands lack a dedicated spit detector.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Trace shoreline sediment transport.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · drift · engine/tests.py · sandtest</dd></dl></details></td></tr><tr class="item" id="row-139" data-key="139" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-139" aria-label="Go to item 139">139</a><span>Coastal lagoons</span></th>
+ <td class="expect">Shared total with spits</td>
+ <td class="how"><span class="tag t1">Indirect</span> Longshore sediment movement can shelter coastal water. The classifier groups sheltered shallow water with estuaries and inland lakes without tracing a barrier, inlet or isolation history.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.9116 km² in combined lagoon, estuary and lake class without isolation history.</dd><dt>321492</dt><dd>0.5708 km² in combined lagoon, estuary and lake class without isolation history.</dd>
+ <dt>What to check</dt><dd>Check barrier, opening and water exchange.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · drift · engine/kinds.py · kinds</dd></dl></details></td></tr><tr class="item" id="row-140" data-key="140" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-140" aria-label="Go to item 140">140</a><span>River mouths</span></th>
+ <td class="expect">3–10 major, 10–60 smaller streams</td>
+ <td class="how"><span class="tag t0">Measured</span> G13 routes runoff into the ocean and distributes sediment at the outlets. It counts entering links above 0.03 m³/s, so several links can represent one mouth.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>36 mesh links enter the ocean above 0.03 m³/s, 24 also drain ≥1 km². Links may share a mouth.</dd><dt>321492</dt><dd>47 mesh links enter the ocean above 0.03 m³/s, 23 also drain ≥1 km². Links may share a mouth.</dd>
+ <dt>What to check</dt><dd>Count distinct ocean outlets at a defined flow.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · mouths13 · engine/inventory.py</dd></dl></details></td></tr><tr class="item" id="row-141" data-key="141" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-141" aria-label="Go to item 141">141</a><span>Estuaries</span></th>
+ <td class="expect">0–6</td>
+ <td class="how"><span class="tag t2">No detector</span> River sediment settles along preferred outflow paths at a representative tide. G13 lacks a tidal cycle and saltwater mixing calculation to distinguish estuarine circulation from simple river discharge.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check marine and river interaction.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · mouths13</dd></dl></details></td></tr><tr class="item" id="row-142" data-key="142" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-142" aria-label="Go to item 142">142</a><span>Mudflats</span></th>
+ <td class="expect">Sheltered settings</td>
+ <td class="how"><span class="tag t1">Indirect</span> G13 flags sheltered, tidally accessible ground with more than 0.4 m of sediment. This combines possible flats and salt marshes without measuring mud content or low-tide exposure.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.4049 km² in tidal-flat or salt-marsh candidates.</dd><dt>321492</dt><dd>0.5502 km² in tidal-flat or salt-marsh candidates.</dd>
+ <dt>What to check</dt><dd>Measure exposed fine sediment at low tide.</dd>
+ <dt>Source</dt><dd class="src">engine/kinds.py · kinds</dd></dl></details></td></tr><tr class="item" id="row-143" data-key="143" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-143" aria-label="Go to item 143">143</a><span>Submerged mountain ridges</span></th>
+ <td class="expect">Geology dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> Uplift and subsidence act across the present shoreline, allowing relief to continue offshore. G13 does not follow individual ridge crests from land across the seabed.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Follow ridges across the shoreline.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology.rate</dd></dl></details></td></tr><tr class="item" id="row-144" data-key="144" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-144" aria-label="Go to item 144">144</a><span>Steep underwater drops</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t1">Indirect</span> The inventory measures the upper tail of seabed slopes in water deeper than 30 m. Clipping elevations at −50 m before computing gradients obscures deeper drops.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Seabed slope p99 below 30 m water depth 3.20° with G12 elevation clamp at −50 m.</dd><dt>321492</dt><dd>Seabed slope p99 below 30 m water depth 2.67° with G12 elevation clamp at −50 m.</dd>
+ <dt>What to check</dt><dd>Measure offshore gradient on comparable transects.</dd>
+ <dt>Source</dt><dd class="src">engine/inventory.py · seabed slope</dd></dl></details></td></tr><tr class="item" id="row-145" data-key="145" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-145" aria-label="Go to item 145">145</a><span>Shallow continental shelves</span></th>
+ <td class="expect">Regional</td>
+ <td class="how"><span class="tag t1">Indirect</span> G13 starts with a submerged shelf shaped by seeded fields, then applies vertical motion and sediment transport. The inventory counts water shallower than 130 m without locating a shelf break.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>210.809 km² of water shallower than 130 m in this window.</dd><dt>321492</dt><dd>215.181 km² of water shallower than 130 m in this window.</dd>
+ <dt>What to check</dt><dd>Distinguish the submerged shelf from tidal platforms.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology · engine/inventory.py</dd></dl></details></td></tr></tbody><tbody data-section="Visible landscape history"><tr class="group"><th scope="rowgroup" colspan="3">Visible landscape history<span>12 entries</span></th></tr><tr class="item" id="row-146" data-key="146" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-146" aria-label="Go to item 146">146</a><span>Ancient dry channels</span></th>
+ <td class="expect">History dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> Incision can persist after a river changes course. G13 saves coarse terrain snapshots without a channel history that could identify ancient dry beds.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Confirm ancient incision and a changed route.</dd>
+ <dt>Source</dt><dd class="src">engine/form.py · Island.shot · engine/land.cpp · route</dd></dl></details></td></tr><tr class="item" id="row-147" data-key="147" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-147" aria-label="Go to item 147">147</a><span>Eroded remnants of older mountains</span></th>
+ <td class="expect">Regional</td>
+ <td class="how"><span class="tag t2">No detector</span> Fault activity changes through time while erosion wears down earlier relief. G13 does not trace surviving summits back to individual episodes of mountain building.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Compare relict surfaces with younger cuts.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology.rate · engine/inventory.py · gap</dd></dl></details></td></tr><tr class="item" id="row-148" data-key="148" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-148" aria-label="Go to item 148">148</a><span>Older slides with softened edges</span></th>
+ <td class="expect">Shared 1–12 major slide scars</td>
+ <td class="how"><span class="tag t1">Indirect</span> Soil creep can soften older landslide scars. G13 measures ground last disturbed 5,000 to 60,000 years ago without checking how rounded the scar edges have become.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>7.4300 km² last disturbed 5–60 kyr ago. Edge softening unmeasured.</dd><dt>321492</dt><dd>5.8824 km² last disturbed 5–60 kyr ago. Edge softening unmeasured.</dd>
+ <dt>What to check</dt><dd>Compare weathered margins with younger slides.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · creep, slides · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-149" data-key="149" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-149" aria-label="Go to item 149">149</a><span>Recent slides with sharp edges</span></th>
+ <td class="expect">Shared 1–12 major slide scars</td>
+ <td class="how"><span class="tag t2">No detector</span> New failures cut unstable wedges and reset scar ages. G13 lacks a detector for sharp scar boundaries or a match between fresh cuts and their deposits.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Inspect rupture edges, source and deposit.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · slides · engine/inventory.py · gap</dd></dl></details></td></tr><tr class="item" id="row-150" data-key="150" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-150" aria-label="Go to item 150">150</a><span>Empty glacial valleys</span></th>
+ <td class="expect">Glacial history dependent</td>
+ <td class="how"><span class="tag t1">Indirect</span> Warming and melting can uncover previously glaciated terrain. G13 compares maximum and present ice thickness without checking whether the exposed area forms a valley carved by ice.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>14.006 km² formerly under &gt;50 m ice, now under &lt;1 m. Valley form unverified.</dd><dt>321492</dt><dd>8.118 km² formerly under &gt;50 m ice, now under &lt;1 m. Valley form unverified.</dd>
+ <dt>What to check</dt><dd>Demonstrate past ice occupation and present absence.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier · engine/inventory.py · measure</dd></dl></details></td></tr><tr class="item" id="row-151" data-key="151" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-151" aria-label="Go to item 151">151</a><span>Raised former shorelines</span></th>
+ <td class="expect">Relative sea-level history dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> Waves erode the coast while uplift and sea level change. G13 does not match elevated benches to earlier shoreline positions.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Correlate old shore elevations and material.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · sealevel · engine/shore.hpp · coast13</dd></dl></details></td></tr><tr class="item" id="row-152" data-key="152" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-152" aria-label="Go to item 152">152</a><span>Partially filled lakes</span></th>
+ <td class="expect">Local</td>
+ <td class="how"><span class="tag t2">No detector</span> Rivers deliver sediment that settles in lakes as storage space allows. G13 does not track individual lakes through time to measure the fraction of each basin filled.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Track fill volume and remaining water.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13 · engine/inventory.py · gap</dd></dl></details></td></tr><tr class="item" id="row-153" data-key="153" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-153" aria-label="Go to item 153">153</a><span>Exposed roots of buried formations</span></th>
+ <td class="expect">Geology dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> G13 relates erosion and uplift to a modeled boundary between cover and underlying rock. It lacks a detector tracing present exposures back to formerly buried formations.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Identify deeper structures exposed by stripping cover.</dd>
+ <dt>Source</dt><dd class="src">engine/world.py · Geology.rock · engine/inventory.py · gap</dd></dl></details></td></tr><tr class="item" id="row-154" data-key="154" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-154" aria-label="Go to item 154">154</a><span>Abandoned waterfall cliffs</span></th>
+ <td class="expect">Exceptional</td>
+ <td class="how"><span class="tag t2">No detector</span> Changing drainage can divert flow away from a ledge. G13 examines present waterfall candidates without linking dry cliffs to past waterfalls.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Trace the former channel across the dry lip.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · controls/falls.py</dd></dl></details></td></tr><tr class="item" id="row-155" data-key="155" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-155" aria-label="Go to item 155">155</a><span>Old plunge pools</span></th>
+ <td class="expect">Exceptional</td>
+ <td class="how"><span class="tag t2">No detector</span> River incision can deepen a bed, but G13 lacks a dedicated model of scour by falling water and a detector for abandoned plunge pools.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Check a stranded scour basin beneath a former drop.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13 · engine/inventory.py · gap</dd></dl></details></td></tr><tr class="item" id="row-156" data-key="156" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-156" aria-label="Go to item 156">156</a><span>Large isolated glacial erratics</span></th>
+ <td class="expect">Glacial history dependent</td>
+ <td class="how"><span class="tag t2">No detector</span> Ice transports and releases debris in bulk. G13 does not track individual boulders, their source rock or isolated resting places after retreat.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Match transport path and contrasting lithology.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · dump · engine/inventory.py · gap</dd></dl></details></td></tr><tr class="item" id="row-157" data-key="157" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-157" aria-label="Go to item 157">157</a><span>Overlapping generations of erosion</span></th>
+ <td class="expect">Across the landscape</td>
+ <td class="how"><span class="tag t1">Indirect</span> G13 identifies places with both cumulative ice erosion and elevation change during river processing. These totals leave the sequence and interaction of erosion episodes unresolved.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>46.5898 km² with nonzero cumulative ice cutting and river-stage change. Order and causal overlap unverified.</dd><dt>321492</dt><dd>34.7654 km² with nonzero cumulative ice cutting and river-stage change. Order and causal overlap unverified.</dd>
+ <dt>What to check</dt><dd>Show old features cut, buried or modified by younger ones.</dd>
+ <dt>Source</dt><dd class="src">engine/inventory.py · measure</dd></dl></details></td></tr></tbody><tbody data-section="Required inspection scales"><tr class="group"><th scope="rowgroup" colspan="3">Required inspection scales<span>8 entries</span></th></tr><tr class="item" id="row-158" data-key="158" data-type="REVIEW REQUIRED">
+ <th scope="row"><a class="num" href="#row-158" aria-label="Go to item 158">158</a><span>20 km · island, ranges and watersheds</span></th>
+ <td class="expect">Required view</td>
+ <td class="how"><span class="tag t6">Review needed</span> Fault movement, ice and rivers shape the terrain. The atlas traces watersheds across it. A full 20 km window fit at only 3 of 25 sampled centers on the first island and 6 on the second.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>3/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 1.160 mm.</dd><dt>321492</dt><dd>6/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 6.378 mm.</dd>
+ <dt>What to check</dt><dd>Trace the divides across the whole island.</dd>
+ <dt>Source</dt><dd class="src">engine/form.py · viewer/atlas.py · validation/scale_survey.py · evidence/controls/scales/*.csv</dd></dl></details></td></tr><tr class="item" id="row-159" data-key="159" data-type="REVIEW REQUIRED">
+ <th scope="row"><a class="num" href="#row-159" aria-label="Go to item 159">159</a><span>5 km · valleys, ice, drainage and coast</span></th>
+ <td class="expect">Required view</td>
+ <td class="how"><span class="tag t6">Review needed</span> The viewer shows valleys cut by ice and rivers, shorelines and drainage together. Saved ice history helps interpret those shapes. The scale survey checked heights without verifying the origin of each valley.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 1.160 mm.</dd><dt>321492</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 6.378 mm.</dd>
+ <dt>What to check</dt><dd>Check how competing processes shape connected valleys.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · glacier, route · viewer/paleohydro.py · evidence/controls/scales/*.csv</dd></dl></details></td></tr><tr class="item" id="row-160" data-key="160" data-type="REVIEW REQUIRED">
+ <th scope="row"><a class="num" href="#row-160" aria-label="Go to item 160">160</a><span>1 km · gorges, cliffs, lakes, tributaries and falls</span></th>
+ <td class="expect">Required view</td>
+ <td class="how"><span class="tag t6">Review needed</span> The inventory samples valley walls, tributary junctions and lake extent. A separate test estimates where falling water would hit the terrain. No sustained large waterfall was demonstrated at this scale.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 1.160 mm.</dd><dt>321492</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 6.378 mm.</dd>
+ <dt>What to check</dt><dd>Follow branches, cliffs and channels in one basin.</dd>
+ <dt>Source</dt><dd class="src">engine/morphometry.py · valleys, cliffs · controls/falls.py · evidence/controls/scales/*.csv</dd></dl></details></td></tr><tr class="item" id="row-161" data-key="161" data-type="REVIEW REQUIRED">
+ <th scope="row"><a class="num" href="#row-161" aria-label="Go to item 161">161</a><span>100 m · bends, pools, debris and shelves</span></th>
+ <td class="expect">Required view</td>
+ <td class="how"><span class="tag t6">Review needed</span> The viewer fits channel sections to the routed river and reconstructs water levels between them. Across both islands, 43 sampled dry sections lacked a connected wet path in all four local checks.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 1.343 mm.</dd><dt>321492</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 6.378 mm.</dd>
+ <dt>What to check</dt><dd>Inspect bank shapes and impact sites.</dd>
+ <dt>Source</dt><dd class="src">connected/sections.py · controls/common.glsl · controls/bypass.py · RESULTS.md · evidence/controls/scales/*.csv</dd></dl></details></td></tr><tr class="item" id="row-162" data-key="162" data-type="REVIEW REQUIRED">
+ <th scope="row"><a class="num" href="#row-162" aria-label="Go to item 162">162</a><span>10 m · boulders, undercuts, gravel bars and cascades</span></th>
+ <td class="expect">Required view</td>
+ <td class="how"><span class="tag t6">Review needed</span> The viewer shapes a channel and adds partly buried stones. Its single ground surface cannot form true undercuts. Both islands fell short of the 10 m roughness comparison at randomly sampled sites.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 1.465 mm.</dd><dt>321492</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 5.920 mm.</dd>
+ <dt>What to check</dt><dd>Check individual rocks against water and surrounding deposits.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · carve, relief · evidence/controls/*-fine.json · evidence/controls/scales/*.csv</dd></dl></details></td></tr><tr class="item" id="row-163" data-key="163" data-type="REVIEW REQUIRED">
+ <th scope="row"><a class="num" href="#row-163" aria-label="Go to item 163">163</a><span>1 m · fractures, sediment and small channels</span></th>
+ <td class="expect">Required view</td>
+ <td class="how"><span class="tag t6">Review needed</span> The viewer uses joint directions, sediment cover and estimated grain size to shape blocks and channels. Repeating a height reading does not establish that individual fractures or deposits have a physical history.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 1.648 mm.</dd><dt>321492</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 6.317 mm.</dd>
+ <dt>What to check</dt><dd>Inspect joint openings, grain sorting and small channels.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · relief, surf · connected/export.py · derive · evidence/controls/scales/*.csv</dd></dl></details></td></tr><tr class="item" id="row-164" data-key="164" data-type="REVIEW REQUIRED">
+ <th scope="row"><a class="num" href="#row-164" aria-label="Go to item 164">164</a><span>10 cm · pebbles, cracks, weathering and small streams</span></th>
+ <td class="expect">Required view</td>
+ <td class="how"><span class="tag t6">Review needed</span> The viewer varies small stones and cracks with local material properties. The model does not trace each pebble, weather individual cracks or route water through every centimeter-scale groove.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 1.770 mm.</dd><dt>321492</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 6.317 mm.</dd>
+ <dt>What to check</dt><dd>Verify support, weathering and the paths of tiny flows.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · relief · controls/terrain.frag · evidence/controls/scales/*.csv</dd></dl></details></td></tr><tr class="item" id="row-165" data-key="165" data-type="REVIEW REQUIRED">
+ <th scope="row"><a class="num" href="#row-165" aria-label="Go to item 165">165</a><span>1 cm · minerals, grains and fine irregularities</span></th>
+ <td class="expect">Required view</td>
+ <td class="how"><span class="tag t6">Review needed</span> The viewer can sample a centimeter-wide patch of reconstructed relief and shading. The formation model does not resolve individual minerals or sediment grains. Fine sampling cannot establish mineral realism.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 1.770 mm.</dd><dt>321492</dt><dd>25/25 windows fit the map. All 25 center heights repeated on return. Shifting the coordinate origin changed the center height by up to 6.317 mm.</dd>
+ <dt>What to check</dt><dd>Identify true grain-scale structure and disclose visual approximations.</dd>
+ <dt>Source</dt><dd class="src">controls/common.glsl · relief · controls/terrain.frag · validation/scale_survey.py · evidence/controls/scales/*.csv</dd></dl></details></td></tr></tbody><tbody data-section="Mature terrain"><tr class="group"><th scope="rowgroup" colspan="3">Mature terrain<span>3 entries</span></th></tr><tr class="item" id="row-166" data-key="166" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-166" aria-label="Go to item 166">166</a><span>Grassland</span></th>
+ <td class="expect">5–25% of all land as a discussion range</td>
+ <td class="how"><span class="tag t0">Measured</span> After formation, heat, moisture, soil and disturbance influence plant competition. At 20 m resolution, 0.772 and 0.332 km² of gentle lowland had at least 50% grass cover. No 60 m cells there met that threshold.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>At 60 m, gentle 58.180 km², grass equivalent 6.842 km², modeled fraction ≥50% on 0.000 km², largest patch 0.000 km².</dd><dt>321492</dt><dd>At 60 m, gentle 33.797 km², grass equivalent 3.586 km², modeled fraction ≥50% on 0.000 km², largest patch 0.000 km².</dd>
+ <dt>What to check</dt><dd>Also measure actual lowland cover and patch size. Test climate, soil, disturbance and forest competition.</dd>
+ <dt>Source</dt><dd class="src">engine/habitat.py · succession · validation/maturity.py · RESULTS.md</dd></dl></details></td></tr><tr class="item" id="row-167" data-key="167" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-167" aria-label="Go to item 167">167</a><span>Connected gentle land alongside steep cliffs</span></th>
+ <td class="expect">5–20% gentle low ground as a discussion range</td>
+ <td class="how"><span class="tag t0">Measured</span> Uplift and incision preserve steep relief while sediment can fill low areas. Both islands met the 60 m checks for connected gentle and steep patches. Those checks do not establish an adjoining vertical cliff.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>60 m engineering check. Gentle patch 50.1876 km² (minimum 1), largest steep patch 91 cells (minimum 3). True cliff geometry uninspected.</dd><dt>321492</dt><dd>60 m engineering check. Gentle patch 26.7948 km² (minimum 1), largest steep patch 524 cells (minimum 3). True cliff geometry uninspected.</dd>
+ <dt>What to check</dt><dd>Measure the largest connected gentle patch and inspect true cliff geometry. Keep the original mixed-terrain screen separate.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13, glacier · engine/inventory.py · 167</dd></dl></details></td></tr><tr class="item" id="row-168" data-key="168" data-type="MISSING">
+ <th scope="row"><a class="num" href="#row-168" aria-label="Go to item 168">168</a><span>Sediment-built deltas</span></th>
+ <td class="expect">0–3 marine deltas</td>
+ <td class="how"><span class="tag t5">Missing evidence</span> River sand and mud settle offshore while waves redistribute deposits. Of today’s land, 0.435 and 0.512 km² lay under the sea 6,800 years earlier. G13 cannot isolate the river contribution, so neither area proves a delta.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>No matched pre-deposition ocean mask and uniquely river-derived emergent deposit record. Net marine change alone is insufficient.</dd>
+ <dt>What to check</dt><dd>Verify sediment origin, delivery and new land on a former seabed.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · mouths13 · validation/maturity.py · RESULTS.md</dd></dl></details></td></tr></tbody><tbody data-section="Additional coverage"><tr class="group"><th scope="rowgroup" colspan="3">Additional coverage<span>16 entries</span></th></tr><tr class="item" id="row-A01" data-key="A01" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-A01" aria-label="Go to item A01">A01</a><span>Alluvial fans</span></th>
+ <td class="expect">2–15</td>
+ <td class="how"><span class="tag t2">No detector</span> Sediment can accumulate where steep flows lose carrying capacity. The map groups fans with gravel plains using sediment thickness, slope and wetness. No test traces spreading channels or a fan-shaped deposit.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Count per valley exit and deposited area / Check deposits where a confined stream spreads onto a valley floor.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13, chutes · engine/kinds.py · kinds</dd></dl></details></td></tr><tr class="item" id="row-A02" data-key="A02" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A02" aria-label="Go to item A02">A02</a><span>Wetland complexes</span></th>
+ <td class="expect">1–10</td>
+ <td class="how"><span class="tag t1">Indirect</span> Groundwater and flood exposure affect wetland habitat. The inventory groups terrain with the estimated water table within 30 cm of the surface. It does not establish saturation duration or wetland boundaries.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>32.550 km² estimated water table within 30 cm of ground, largest patch 1.199 km². Saturation duration and wetland complex boundaries unverified.</dd><dt>321492</dt><dd>19.722 km² estimated water table within 30 cm of ground, largest patch 0.490 km². Saturation duration and wetland complex boundaries unverified.</dd>
+ <dt>What to check</dt><dd>Area and connectivity by basin / Link marshes, ponds and saturated soil to groundwater and drainage.</dd>
+ <dt>Source</dt><dd class="src">engine/watershed.hpp · head13 · engine/habitat.py · engine/inventory.py · A02</dd></dl></details></td></tr><tr class="item" id="row-A03" data-key="A03" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A03" aria-label="Go to item A03">A03</a><span>Unconfined lowland meadows</span></th>
+ <td class="expect">Area and largest patch</td>
+ <td class="how"><span class="tag t1">Indirect</span> G13 groups neighboring gentle lowland cells with at least 50% estimated grass. At 20 m spacing, the largest patches were only 4,000 and 2,400 m². Valley confinement and persistence remain untested.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>0 connected low grass candidates, largest 0.000 km². Confinement, access and persistence unverified.</dd>
+ <dt>What to check</dt><dd>Area and largest patch / Distinguish continuous accessible low grassland from scattered pixels and alpine grass.</dd>
+ <dt>Source</dt><dd class="src">validation/maturity.py · engine/inventory.py · A03 · RESULTS.md</dd></dl></details></td></tr><tr class="item" id="row-A04" data-key="A04" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-A04" aria-label="Go to item A04">A04</a><span>Forest, shrubland and open woodland</span></th>
+ <td class="expect">Cover by elevation, aspect and moisture</td>
+ <td class="how"><span class="tag t0">Measured</span> Heat, slope aspect, moisture, rooting depth, flooding and canopy competition influence potential cover. G13 records forest and shrub cover by elevation, without a separate test for open woodland.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Modeled forest / shrub by mesh area, below 200 m 45.97% / 11.89%, 200 to 600 m 32.70% / 8.26%, higher 18.89% / 7.94%. Distinguishing open woodland requires direct review.</dd><dt>321492</dt><dd>Modeled forest / shrub by mesh area, below 200 m 48.72% / 11.47%, 200 to 600 m 30.64% / 7.56%, higher 15.84% / 7.80%. Distinguishing open woodland requires direct review.</dd>
+ <dt>What to check</dt><dd>Cover by elevation, aspect and moisture / Include transitions, shade, soil and disturbance. Avoid treating every lowland as grassland.</dd>
+ <dt>Source</dt><dd class="src">engine/habitat.py · succession · engine/kinds.py · kinds</dd></dl></details></td></tr><tr class="item" id="row-A05" data-key="A05" data-type="OBSERVED">
+ <th scope="row"><a class="num" href="#row-A05" aria-label="Go to item A05">A05</a><span>Ordinary hillslopes and rolling foothills</span></th>
+ <td class="expect">Land area and local relief</td>
+ <td class="how"><span class="tag t0">Measured</span> Weathering and slow soil movement reshape slopes. G13 measures the area from 8° to under 25° without checking whether those slopes form connected rolling foothills.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>29.64% of exposed land slopes from 8° to below 25°.</dd><dt>321492</dt><dd>33.55% of exposed land slopes from 8° to below 25°.</dd>
+ <dt>What to check</dt><dd>Land area and local relief / Require smooth transitions and quiet terrain between steep features.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · creep · engine/inventory.py · A05</dd></dl></details></td></tr><tr class="item" id="row-A06" data-key="A06" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A06" aria-label="Go to item A06">A06</a><span>Unremarkable river runs</span></th>
+ <td class="expect">Share of channel length</td>
+ <td class="how"><span class="tag t1">Indirect</span> Routed rivers can descend gently where relief is low. G13 totals links with a downhill grade below 3%. A low grade alone cannot establish that a reach is unobstructed.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>37.83% of river-link length has downhill grade under 3%. Obstructions untested.</dd><dt>321492</dt><dd>20.51% of river-link length has downhill grade under 3%. Obstructions untested.</dd>
+ <dt>What to check</dt><dd>Share of channel length / Record lengths with no falls, rapids or major obstructions.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · route · engine/inventory.py · A06</dd></dl></details></td></tr><tr class="item" id="row-A07" data-key="A07" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A07" aria-label="Go to item A07">A07</a><span>Ordinary open shoreline</span></th>
+ <td class="expect">Share of coastline</td>
+ <td class="how"><span class="tag t1">Indirect</span> Wave erosion and sediment movement shape the shore. G13 counts coastal cells outside its steep-face test, which can still include beaches, inlets and other distinctive features.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>95.87% of coastal pixels outside steep-face proxy. Landmark inventory incomplete.</dd><dt>321492</dt><dd>94.17% of coastal pixels outside steep-face proxy. Landmark inventory incomplete.</dd>
+ <dt>What to check</dt><dd>Share of coastline / Include shores without a headland, arch, stack, cove or other landmark.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · coast13 · engine/inventory.py · A07</dd></dl></details></td></tr><tr class="item" id="row-A08" data-key="A08" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-A08" aria-label="Go to item A08">A08</a><span>Simple river mouths</span></th>
+ <td class="expect">Share of independent outlets</td>
+ <td class="how"><span class="tag t2">No detector</span> Rivers can discharge directly to sea while sediment settles or moves offshore. The inventory counts outlet links without classifying simple mouths separately from deltas or estuaries.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Share of independent outlets / Record mouths without a substantial delta or estuary.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · mouths13 · engine/inventory.py · 140, A08</dd></dl></details></td></tr><tr class="item" id="row-A09" data-key="A09" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A09" aria-label="Go to item A09">A09</a><span>River terraces</span></th>
+ <td class="expect">Length and height above the present channel</td>
+ <td class="how"><span class="tag t1">Indirect</span> Incision can leave a former valley floor above the river. G13 looks for gentle benches within 300 m of a channel and up to 5 m above its bed. It lacks a history of abandonment.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>2.612 km² candidate benches 0–5 m above nearby rasterized channel bed, within 300 m, under 3° and 200 m. No terrace history. G12 routed relief above links over 0.2 m³/s, 4.641 km² between 5 and 40 m with sediment &gt;2 m and slope &lt;6°.</dd><dt>321492</dt><dd>1.695 km² candidate benches 0–5 m above nearby rasterized channel bed, within 300 m, under 3° and 200 m. No terrace history. G12 routed relief above links over 0.2 m³/s, 0.950 km² between 5 and 40 m with sediment &gt;2 m and slope &lt;6°.</dd>
+ <dt>What to check</dt><dd>Length and height above the present channel / Look for old floodplain levels left by renewed incision.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · fluvial13 · engine/inventory.py · A09</dd></dl></details></td></tr><tr class="item" id="row-A10" data-key="A10" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A10" aria-label="Go to item A10">A10</a><span>Natural levees and backswamps</span></th>
+ <td class="expect">Area of suitable floodplain</td>
+ <td class="how"><span class="tag t1">Indirect</span> Representative floods spread sediment across low ground. G13 measures shallow groundwater in flood-exposed deposits without verifying a raised bank and a lower, poorly drained basin behind it.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.4219 km² of 1.6824 km² flood-exposed alluvium with effective water table ≤0.30 m. Levees and origin unverified.</dd><dt>321492</dt><dd>0.1716 km² of 1.1368 km² flood-exposed alluvium with effective water table ≤0.30 m. Levees and origin unverified.</dd>
+ <dt>What to check</dt><dd>Area of suitable floodplain / Trace overbank sand and silt deposition and slower drainage behind the banks.</dd>
+ <dt>Source</dt><dd class="src">engine/watershed.hpp · Spillage · engine/land.cpp · fluvial13 · engine/inventory.py · A10</dd></dl></details></td></tr><tr class="item" id="row-A11" data-key="A11" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A11" aria-label="Go to item A11">A11</a><span>Groundwater seeps and losing reaches</span></th>
+ <td class="expect">Count per stream kilometer and baseflow change</td>
+ <td class="how"><span class="tag t1">Indirect</span> Groundwater storage releases a slow component of river flow. G13 measures it at outlets without locating individual seeps or identifying reaches where river water infiltrates the ground.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>Slow component 3.7685 m³/s across 3912 outlet links, 22.53% of outlet flow. Seep locations and losing reaches unverified.</dd><dt>321492</dt><dd>Slow component 2.4659 m³/s across 3310 outlet links, 21.96% of outlet flow. Seep locations and losing reaches unverified.</dd>
+ <dt>What to check</dt><dd>Count per stream kilometer and baseflow change / Account for slow gains, infiltration and underground storage.</dd>
+ <dt>Source</dt><dd class="src">engine/watershed.hpp · yield13, head13 · engine/inventory.py · A11</dd></dl></details></td></tr><tr class="item" id="row-A12" data-key="A12" data-type="NO DETECTOR">
+ <th scope="row"><a class="num" href="#row-A12" aria-label="Go to item A12">A12</a><span>Moraines and glacial outwash plains</span></th>
+ <td class="expect">Extent within previously glaciated catchments</td>
+ <td class="how"><span class="tag t2">No detector</span> Ice releases debris near its margins and meltwater can carry material downstream. G13 does not identify a particular moraine ridge or demonstrate that flowing water sorted a deposit into an outwash plain.
+ <details><summary>Evidence and source</summary><dl><dt>Both islands</dt><dd>This observer has no validated integrated detector for this requirement.</dd>
+ <dt>What to check</dt><dd>Extent within previously glaciated catchments / Check ice limits, meltwater sorting and preserved sediment.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · dump, fluvial13 · engine/form.py</dd></dl></details></td></tr><tr class="item" id="row-A13" data-key="A13" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A13" aria-label="Go to item A13">A13</a><span>Talus cones and debris-flow tracks</span></th>
+ <td class="expect">Source zones, runout lengths and deposits</td>
+ <td class="how"><span class="tag t1">Indirect</span> Failures send debris downslope, loose material settles and concentrated flows can cut tracks. G13 flags thick deposits on steep slopes without connecting each deposit to a source and travel path.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.7472 km² with cover over 3 m and slope &gt;25°. Provenance unverified.</dd><dt>321492</dt><dd>0.6060 km² with cover over 3 m and slope &gt;25°. Provenance unverified.</dd>
+ <dt>What to check</dt><dd>Source zones, runout lengths and deposits / Connect failed slopes with deposits and downstream blockages.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · slides, repose, chutes · engine/inventory.py · A13</dd></dl></details></td></tr><tr class="item" id="row-A14" data-key="A14" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A14" aria-label="Go to item A14">A14</a><span>Coastal dunes and backshore hollows</span></th>
+ <td class="expect">Share of exposed sandy shore</td>
+ <td class="how"><span class="tag t1">Indirect</span> Wind moves beach sand inland. Shelter and vegetation influence where it settles. G13 measures dune cover thicker than half a meter without mapping individual hollows behind the beach.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.0325 km² in modeled dune cover &gt;0.5 m.</dd><dt>321492</dt><dd>0.0518 km² in modeled dune cover &gt;0.5 m.</dd>
+ <dt>What to check</dt><dd>Share of exposed sandy shore / Require dry sand supply, suitable wind and room for accumulation.</dd>
+ <dt>Source</dt><dd class="src">engine/land.cpp · dunes · engine/inventory.py · A14</dd></dl></details></td></tr><tr class="item" id="row-A15" data-key="A15" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A15" aria-label="Go to item A15">A15</a><span>Tidal creeks and salt marshes</span></th>
+ <td class="expect">Share of sheltered intertidal area</td>
+ <td class="how"><span class="tag t1">Indirect</span> G13 groups sheltered sediment within estimated tidal reach as tidal flat or salt marsh. It lacks a full tidal cycle, salinity history and a detector for branching tidal creeks.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>0.4049 km² in combined intertidal class without tidal creek identification.</dd><dt>321492</dt><dd>0.5502 km² in combined intertidal class without tidal creek identification.</dd>
+ <dt>What to check</dt><dd>Share of sheltered intertidal area / Test tidal connection, salinity, sediment, vegetation and flooding.</dd>
+ <dt>Source</dt><dd class="src">engine/kinds.py · kinds · engine/shore.hpp · mouths13</dd></dl></details></td></tr><tr class="item" id="row-A16" data-key="A16" data-type="PROXY">
+ <th scope="row"><a class="num" href="#row-A16" aria-label="Go to item A16">A16</a><span>Submerged river-mouth bars and delta fronts</span></th>
+ <td class="expect">Area and volume per suitable mouth</td>
+ <td class="how"><span class="tag t1">Indirect</span> Coarse and fine river sediment settle at different rates offshore. G13 flags large net changes on the shallow seabed without distinguishing a submerged bar or delta front from other marine deposits.
+ <details><summary>Evidence and source</summary><dl><dt>281115</dt><dd>5.8348 km² of shallow seabed with net marine-stage change &gt;2 m. No bar geometry identified.</dd><dt>321492</dt><dd>6.6812 km² of shallow seabed with net marine-stage change &gt;2 m. No bar geometry identified.</dd>
+ <dt>What to check</dt><dd>Area and volume per suitable mouth / Trace exported sediment underwater, including where no dry delta exists.</dd>
+ <dt>Source</dt><dd class="src">engine/shore.hpp · mouths13 · engine/inventory.py · A16</dd></dl></details></td></tr></tbody></table><footer>Icefall G13 · Development islands 281115 and 321492 <a href="#top">Back to top ↑</a></footer></main>
+<script>(()=>{
+ const $=x=>document.getElementById(x),blocks=[...document.querySelectorAll('tbody')],rows=[...document.querySelectorAll('.item')];
+ const q=$('q'),sec=$('sec'),ev=$('ev'),exp=$('expand'),lower=t=>t.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'');
+ const text=new Map(rows.map(r=>[r,lower([r.dataset.key,r.parentNode.dataset.section,r.cells[0].textContent,r.cells[1].textContent,r.cells[2].firstElementChild.textContent,r.cells[2].firstElementChild.nextSibling.textContent].join(' '))]));
+ function shown(){return rows.filter(r=>!r.hidden)}
+ function sync(){
+ const s=shown(),open=!!s.length&&s.every(r=>r.querySelector('details').open);
+ exp.hidden=!s.length;exp.textContent=open?'Hide all evidence':'Show all evidence';exp.setAttribute('aria-expanded',String(open))
+ }
+ function filter(){
+ const key=lower(q.value.trim()),id=key.match(/^#?(a\d\d|\d+)$/),words=key.split(/\s+/).filter(Boolean);
+ let count=0;
+ for(const group of blocks){
+ let size=0;
+ for(const r of group.querySelectorAll('.item')){
+ const match=(!sec.value||group.dataset.section===sec.value)&&(!ev.value||r.dataset.type===ev.value)&&(id?lower(r.dataset.key)===id[1]:words.every(w=>text.get(r).includes(w)));
+ r.hidden=!match;if(match)size++
+ }
+ group.hidden=!size;count+=size;group.querySelector('.group span').textContent=size+(size===1?' entry':' entries')
+ }
+ $('result').textContent=count+' of 184 entries';$('none').hidden=!!count;document.querySelector('table').hidden=!count;sync()
+ }
+ function clear(){q.value=ev.value=sec.value='';filter()}
+ $('reset').onclick=()=>{clear();q.focus()};q.oninput=filter;sec.onchange=ev.onchange=filter;
+ exp.onclick=()=>{const state=exp.getAttribute('aria-expanded')!=='true';shown().forEach(r=>r.querySelector('details').open=state);sync()};
+ let frame=0;document.addEventListener('toggle',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})},true);
+ function jump(){const el=$(location.hash.slice(1));if(!el?.classList.contains('item'))return;if(el.hidden)clear();el.scrollIntoView()}
+ $('filters').hidden=false;filter();window.addEventListener('hashchange',jump);jump()
+})();
+</script></body></html>

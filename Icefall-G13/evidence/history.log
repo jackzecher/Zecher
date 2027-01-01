@@ -1,0 +1,6 @@
+> validation/history_audit.py 281115 321492
+281115 6 through present 865 intervals
+321492 6 through present 865 intervals
+> validation/maturity.py release/281115/stage6.npz release/321492/stage6.npz
+./evidence/maturity/281115-stage6
+./evidence/maturity/321492-stage6

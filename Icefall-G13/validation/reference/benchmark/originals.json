@@ -1,0 +1,42 @@
+{
+  "Copernicus_DSM_COG_10_S44_00_E168_00_DEM.tif": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S44_00_E168_00_DEM/Copernicus_DSM_COG_10_S44_00_E168_00_DEM.tif",
+    "bytes": 1249961,
+    "sha256": "8bc9fc6045cc6251094eff28f863b3326906927f5cba6161c6d07bf790a310e8"
+  },
+  "Copernicus_DSM_COG_10_S44_00_E169_00_DEM.tif": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S44_00_E169_00_DEM/Copernicus_DSM_COG_10_S44_00_E169_00_DEM.tif",
+    "bytes": 18804757,
+    "sha256": "2fa141d603a5330026b62b5f11ac3b92e7932596cfe24ce7dd28b852574624c2"
+  },
+  "Copernicus_DSM_COG_10_S45_00_E167_00_DEM.tif": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S45_00_E167_00_DEM/Copernicus_DSM_COG_10_S45_00_E167_00_DEM.tif",
+    "bytes": 12478395,
+    "sha256": "e6e151041f19f9b158c4a849da01707026e21ce5dba3078b767fc89aadb82b3e"
+  },
+  "Copernicus_DSM_COG_10_S45_00_E168_00_DEM.tif": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S45_00_E168_00_DEM/Copernicus_DSM_COG_10_S45_00_E168_00_DEM.tif",
+    "bytes": 41392956,
+    "sha256": "e8d35e52441e5b11202bf569645a5452738978dd2241f18346bcbaee646cc0a1"
+  },
+  "Copernicus_DSM_COG_10_S46_00_E166_00_DEM.tif": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S46_00_E166_00_DEM/Copernicus_DSM_COG_10_S46_00_E166_00_DEM.tif",
+    "bytes": 13250841,
+    "sha256": "02bd63281742c42ecc6aa86783cd48ff0900e3bb1a319a0d0ab1ad49d89b2393"
+  },
+  "Copernicus_DSM_COG_10_S46_00_E167_00_DEM.tif": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S46_00_E167_00_DEM/Copernicus_DSM_COG_10_S46_00_E167_00_DEM.tif",
+    "bytes": 42090589,
+    "sha256": "50b61e8c9ea0110e754a262ac59bf8632b3ed839b181a3d4aa0366ecc77a33d3"
+  },
+  "CB08_10000_0104.tiff": {
+    "url": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/southland/southland_2020-2023/dem_1m/2193/CB08_10000_0104.tiff",
+    "bytes": 28912173,
+    "sha256": "4f30c3a9de6c0a49530135792f536499eab6ef396c64e8fe052921020c69447c"
+  },
+  "cb.json": {
+    "url": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/southland/southland_2020-2023/dem_1m/2193/CB08_10000_0104.json",
+    "bytes": 1493,
+    "sha256": "b46c9820ccd4a00d95a190d69fe5792cfc86853ad7efa66e24d737040e15c981"
+  }
+}

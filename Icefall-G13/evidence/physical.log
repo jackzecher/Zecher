@@ -1,0 +1,31 @@
+> viewer/atlas.py out/Icefall-G13-Atlas.html release/281115/stage6.npz release/321492/stage6.npz
+out/Icefall-G13-Atlas.html 3076738
+> validation/atlas_smoke.py out/Icefall-G13-Atlas.html evidence/screens
+[281115, 1474.75, 1475, 15930, 581, 579, 4.403923988342285, 159.13]
+[321492, 1430.25, 1431, 10825, 248, 246, 1.1291624307632446, 108.27]
+PASS offline seeds, terrain, light, profiles, zoom, rivers, mobile
+> validation/physics.py release/281115/stage6.npz --half
+./evidence/physics/281115-stage6.json 102.48566685199876 s
+{'no_supply_exact_zero_flow': True, 'no_supply_no_overbank': True, 'no_supply_max_motion_under_1e_minus_9_m': True, 'rainfall_increases_discharge': True, 'recession_has_decreasing_stored_water': True, 'recovery_positive_flow': True, 'independent_groundwater_max_error_under_1e_minus_10_m': True}
+source_off water, solids basin failures 0 0
+dry water, solids basin failures 0 0
+baseline water, solids basin failures 0 0
+wet water, solids basin failures 0 0
+high_input water, solids basin failures 0 0
+recession water, solids basin failures 0 0
+depletion water, solids basin failures 0 54
+recovery water, solids basin failures 0 0
+> validation/physics.py release/321492/stage6.npz --half
+./evidence/physics/321492-stage6.json 76.00852463499905 s
+{'no_supply_exact_zero_flow': True, 'no_supply_no_overbank': True, 'no_supply_max_motion_under_1e_minus_9_m': True, 'rainfall_increases_discharge': True, 'recession_has_decreasing_stored_water': True, 'recovery_positive_flow': True, 'independent_groundwater_max_error_under_1e_minus_10_m': True}
+source_off water, solids basin failures 0 0
+dry water, solids basin failures 0 0
+baseline water, solids basin failures 0 0
+wet water, solids basin failures 0 0
+high_input water, solids basin failures 0 0
+recession water, solids basin failures 0 0
+depletion water, solids basin failures 0 26
+recovery water, solids basin failures 0 0
+> validation/junctions.py release/281115/stage6.npz release/321492/stage6.npz
+{"seed": 281115, "time": 0.0, "reaches": 1160, "knots": 32104, "linked": 933, "not_identical": 0, "maximum_joint_gap": 0, "uphill_over_mm": 0, "max_uphill_m": 0.0}
+{"seed": 321492, "time": 0.0, "reaches": 773, "knots": 21681, "linked": 567, "not_identical": 0, "maximum_joint_gap": 0, "uphill_over_mm": 0, "max_uphill_m": 0.0}

@@ -1,0 +1,759 @@
+{
+  "sha256": {
+    "reviewerA.csv": "0b9bda660f67358da8ba95a8068f10b02aaccfba9313d42d8c7a49cca5d68ebe",
+    "reviewerB.csv": "bb434b3c5a13eafdc59cd94b892b65f3f44642fc120ec2e0719e58aeec2d801b",
+    "reviewerC.csv": "7ae7fd121901a05b96336e7fa2aedf866526d95af6488e15fe90028b354ed9b5"
+  },
+  "by_width": {
+    "9600": {
+      "status": "UNVERIFIED",
+      "observations": 0
+    },
+    "4800": {
+      "generated": {
+        "tiles": [
+          "4800A",
+          "4800B",
+          "4800E",
+          "4800H"
+        ],
+        "views": 4,
+        "ratings": 12,
+        "naturalness_median": 3.0,
+        "quality_median": 4.0,
+        "naturalness_mean": 3.25,
+        "quality_mean": 3.75
+      },
+      "real": {
+        "tiles": [
+          "4800C",
+          "4800D",
+          "4800F",
+          "4800G"
+        ],
+        "views": 4,
+        "ratings": 12,
+        "naturalness_median": 4.5,
+        "quality_median": 4.0,
+        "naturalness_mean": 4.5,
+        "quality_mean": 4.083333333333333
+      },
+      "failed_metrics": [
+        "naturalness_median",
+        "naturalness mean gap"
+      ],
+      "mean_delta": -1.25,
+      "status": "FAIL"
+    },
+    "2400": {
+      "generated": {
+        "tiles": [
+          "2400B",
+          "2400D",
+          "2400F",
+          "2400H"
+        ],
+        "views": 4,
+        "ratings": 12,
+        "naturalness_median": 3.0,
+        "quality_median": 3.0,
+        "naturalness_mean": 3.0833333333333335,
+        "quality_mean": 2.8333333333333335
+      },
+      "real": {
+        "tiles": [
+          "2400A",
+          "2400C",
+          "2400E",
+          "2400G"
+        ],
+        "views": 4,
+        "ratings": 12,
+        "naturalness_median": 4.0,
+        "quality_median": 3.0,
+        "naturalness_mean": 3.5833333333333335,
+        "quality_mean": 3.1666666666666665
+      },
+      "failed_metrics": [
+        "naturalness_median",
+        "quality_median"
+      ],
+      "mean_delta": -0.5,
+      "status": "FAIL"
+    }
+  },
+  "correct": {
+    "reviewerA.csv": {
+      "correct": 15,
+      "of": 16
+    },
+    "reviewerB.csv": {
+      "correct": 15,
+      "of": 16
+    },
+    "reviewerC.csv": {
+      "correct": 14,
+      "of": 16
+    }
+  },
+  "G07": "FAIL",
+  "caveats": "Regional diagnostics alone cannot pass G07. Check recurrent defects and independent locations separately. Reach and close are unverified.",
+  "records": {
+    "4800A": {
+      "source": "321492",
+      "model": true,
+      "top_left_rc": [
+        52,
+        152
+      ],
+      "features": [
+        0.618125,
+        0.08088978766430738,
+        24.529903588189274,
+        5.551676256800186
+      ],
+      "pair": 7,
+      "mirror": true,
+      "quarter_turns_ccw": 0,
+      "z_sha256_f64le": "7c71b35374108457f17378f19d962d549303b8c1e85984352e15296e5b444fd1",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 3,
+          "quality": 4,
+          "confidence": 68,
+          "model": true,
+          "observations": "The long diagonal shore changes very little opposite several sharply defined triangular spurs and intervening draws. The relief is easy to trace, though a real beach could also smooth the shoreline."
+        },
+        "reviewerB.csv": {
+          "naturalness": 3,
+          "quality": 4,
+          "confidence": 66,
+          "model": true,
+          "observations": "The high inland break and transverse spurs are clear, yet even the stronger spurs barely disturb the long diagonal shoreline. Several cross-slope bands are unusually even. A continuous beach below real cliffs is also plausible."
+        },
+        "reviewerC.csv": {
+          "naturalness": 3,
+          "quality": 4,
+          "confidence": 71,
+          "model": true,
+          "observations": "The long diagonal shoreline barely changes direction where successive transverse grooves meet it. The inland scarp has more irregular breaks and gives a credible sense of relief. A straight structurally controlled coast remains possible."
+        }
+      }
+    },
+    "4800B": {
+      "source": "321492",
+      "model": true,
+      "top_left_rc": [
+        168,
+        160
+      ],
+      "features": [
+        1.0,
+        0.0459375,
+        32.528975581386646,
+        5.657627414102185
+      ],
+      "pair": 5,
+      "mirror": false,
+      "quarter_turns_ccw": 2,
+      "z_sha256_f64le": "d22be231c7e181a96e99f6046bec089fe27e318b914eeef84bf1a8b4274217bb",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 5,
+          "quality": 4,
+          "confidence": 80,
+          "model": false,
+          "observations": "Tiny branching cuts on the upper central ridge sit between larger unequal hollows. The oblique main divide changes width and direction convincingly. Some faces disappear into very dark shading."
+        },
+        "reviewerB.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 55,
+          "model": true,
+          "observations": "Narrow branching grooves on the upper central mass contrast with broad smooth faces below. Several sharp slope breaks meet in an angular junction near the middle and the right flank has an unusually thin ragged line. These could be genuine rock edges."
+        },
+        "reviewerC.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 70,
+          "model": false,
+          "observations": "Narrow branching cuts on the upper right alternate with much broader faces around a central saddle. The varied spacing makes sense across the divide, although abrupt flat-looking facets near the center are hard to read in shadow."
+        }
+      }
+    },
+    "4800C": {
+      "source": "Doubtful",
+      "model": false,
+      "top_left_rc": [
+        172,
+        252
+      ],
+      "features": [
+        1.0,
+        0.0478125,
+        32.54026211922041,
+        5.675467820224762
+      ],
+      "pair": 5,
+      "mirror": false,
+      "quarter_turns_ccw": 1,
+      "z_sha256_f64le": "6b79d1f0dd7fb0cd023265dd39a2ff60fd8375e2d0d57294d869d1dd364ba60d",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 5,
+          "quality": 4,
+          "confidence": 90,
+          "model": false,
+          "observations": "A level inlet ends at a narrow irregular floor between steep converging walls. The texture changes from short rough ribs to long side valleys across the divide. The head of the inlet is hard to resolve."
+        },
+        "reviewerB.csv": {
+          "naturalness": 5,
+          "quality": 4,
+          "confidence": 90,
+          "model": false,
+          "observations": "The flat gray arm on the left narrows between steep walls at a bend in the valley. Tributary hollows vary in depth and spacing and the small rough patch at the head fits its setting. Deep shadows obscure the central constriction in one view."
+        },
+        "reviewerC.csv": {
+          "naturalness": 5,
+          "quality": 4,
+          "confidence": 89,
+          "model": false,
+          "observations": "The flat arm entering from the left ends at a pinch between steep slopes. Fine irregular relief occupies the wider junction beyond it and smaller cuts feed in from both sides. Dark shading obscures part of the connection."
+        }
+      }
+    },
+    "4800D": {
+      "source": "Milford",
+      "model": false,
+      "top_left_rc": [
+        64,
+        8
+      ],
+      "features": [
+        0.5634375,
+        0.10565723793677205,
+        27.634779209571082,
+        5.427254937722163
+      ],
+      "pair": 4,
+      "mirror": false,
+      "quarter_turns_ccw": 3,
+      "z_sha256_f64le": "6093884f21cd2560f8047d3d53e40c77770cbad83ace5c0f1ab0424a4a680f82",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 4,
+          "quality": 3,
+          "confidence": 61,
+          "model": false,
+          "observations": "Curving side valleys of different lengths descend toward the embayment and divide the slope into distinct spurs. Large square steps on the upper right point could reflect a coarse water mask and weaken the outline."
+        },
+        "reviewerB.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 69,
+          "model": false,
+          "observations": "A set of narrow, unevenly incised spurs descends to a sheltered inlet with a small double point. The opposite shore has a different slope and alignment. Large rectangular steps on the upper right shore look suspect but may come from a coarser water mask."
+        },
+        "reviewerC.csv": {
+          "naturalness": 4,
+          "quality": 3,
+          "confidence": 65,
+          "model": false,
+          "observations": "Unequal gullies split the long slope into interlocking spurs ending at distinct headlands. The inlet narrows convincingly toward the lower left. Oversized regular steps on the upper right shore could be a masking artifact."
+        }
+      }
+    },
+    "4800E": {
+      "source": "281115",
+      "model": true,
+      "top_left_rc": [
+        128,
+        256
+      ],
+      "features": [
+        1.0,
+        0.4821875,
+        16.421873964615784,
+        5.319377184144048
+      ],
+      "pair": 6,
+      "mirror": false,
+      "quarter_turns_ccw": 1,
+      "z_sha256_f64le": "b6b59c8bb92f7398af6c621b6acca234c363e31bba489ef1e2b7ad61c26904b8",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 2,
+          "quality": 3,
+          "confidence": 87,
+          "model": true,
+          "observations": "A line of bulbous peaks gives way to broad sharply bounded wedges. The second light reveals nearly evenly spaced fine grooves that change direction together at the wedge edges. Real adjacent fans might explain part of the pattern."
+        },
+        "reviewerB.csv": {
+          "naturalness": 2,
+          "quality": 3,
+          "confidence": 88,
+          "model": true,
+          "observations": "The second light reveals comb-like ranks of fine parallel grooves inside broad angular strips across the upper half. Their regular spacing and abrupt change to rounded knobs below look artificial. Some parallel rilling on a real slope would be credible."
+        },
+        "reviewerC.csv": {
+          "naturalness": 2,
+          "quality": 3,
+          "confidence": 91,
+          "model": true,
+          "observations": "Broad smooth lobes above the rough lower ridge carry rows of faint grooves with unusually even spacing. The grooves change orientation in patches and few visibly join. A real fan surface might explain the broad shapes."
+        }
+      }
+    },
+    "4800F": {
+      "source": "Haast",
+      "model": false,
+      "top_left_rc": [
+        292,
+        108
+      ],
+      "features": [
+        1.0,
+        0.48484375,
+        15.905749649226385,
+        5.3689237822023825
+      ],
+      "pair": 6,
+      "mirror": true,
+      "quarter_turns_ccw": 0,
+      "z_sha256_f64le": "295a3f4d616e3eebbe5203ed8503c46d77ca764eba6286aa27a398e22ce68e1c",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 5,
+          "quality": 5,
+          "confidence": 87,
+          "model": false,
+          "observations": "A narrow sinuous cut bends around the end of a rugged spur and continues across gentler ground. Subtle parallel traces and unevenly dissected outer slopes remain legible. The exact course at the spur tip is less clear."
+        },
+        "reviewerB.csv": {
+          "naturalness": 5,
+          "quality": 5,
+          "confidence": 91,
+          "model": false,
+          "observations": "A fine sinuous channel curves around the tip of a rough spur within a broad gently textured floor. The change in scale between channel, spur and dissected outer slopes is coherent under both lights. The shallow upper reach is less certain."
+        },
+        "reviewerC.csv": {
+          "naturalness": 5,
+          "quality": 5,
+          "confidence": 94,
+          "model": false,
+          "observations": "A narrow sinuous trace bends tightly around the end of a rugged spur then swings away across much gentler ground. Fine lines on that surface follow the bend and contrast with incised side slopes. The trace itself is too narrow to identify confidently."
+        }
+      }
+    },
+    "4800G": {
+      "source": "Doubtful",
+      "model": false,
+      "top_left_rc": [
+        40,
+        56
+      ],
+      "features": [
+        0.60390625,
+        0.050452781371280724,
+        25.967110761586152,
+        5.573460168520716
+      ],
+      "pair": 7,
+      "mirror": true,
+      "quarter_turns_ccw": 1,
+      "z_sha256_f64le": "946c0eee18dc1310998662c4f03e0ab14c7d191d62cef008d1f453c4931b9c0a",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 72,
+          "model": false,
+          "observations": "A diagonal ridge leads toward a blunt headland above a lower irregular saddle. The smaller offshore patch is consistent with this broken margin, though it spans too few samples to interpret confidently."
+        },
+        "reviewerB.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 74,
+          "model": false,
+          "observations": "A long asymmetrical ridge runs inland from the outer point above a rougher, more dissected inner slope. Smaller hollows differ in length and orientation. The tiny offshore patch is barely resolved and the headland edge looks blocky."
+        },
+        "reviewerC.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 79,
+          "model": false,
+          "observations": "The small offshore outcrop, recessed bay and long oblique ridge behind the point form a coherent coastal setting. Short incisions vary with slope steepness. The subdued texture across the middle is somewhat ambiguous."
+        }
+      }
+    },
+    "4800H": {
+      "source": "281115",
+      "model": true,
+      "top_left_rc": [
+        172,
+        108
+      ],
+      "features": [
+        0.56734375,
+        0.12365739465711925,
+        28.530442511472156,
+        5.678757118517327
+      ],
+      "pair": 4,
+      "mirror": true,
+      "quarter_turns_ccw": 0,
+      "z_sha256_f64le": "5bf4108edcf6679585ccbfd1f8e228cc50219e57702c40caf6ef6a30635797c7",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 57,
+          "model": true,
+          "observations": "Fine forked hollows break up the steep left side but end along a remarkably even coastal strip. The lower shoreline follows a smooth arc almost independently of the spurs. A real coastal bench is also plausible."
+        },
+        "reviewerB.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 57,
+          "model": true,
+          "observations": "Strong inland divides and finer branching cuts lead down to a narrow smooth coastal margin. Several angular notches high on the faces look unusually sharp against the soft lower slopes. Exposed rock above a depositional strip could give a similar pattern."
+        },
+        "reviewerC.csv": {
+          "naturalness": 3,
+          "quality": 4,
+          "confidence": 68,
+          "model": true,
+          "observations": "Several sharply cut inland hollows fade into a smooth coastal strip with a long uninterrupted arc. The little point near the top is convincing but lower spurs seem truncated together. A real narrow shoreline terrace could account for this."
+        }
+      }
+    },
+    "2400A": {
+      "source": "Haast",
+      "model": false,
+      "top_left_rc": [
+        252,
+        172
+      ],
+      "features": [
+        1.0,
+        0.600625,
+        9.875544832202221,
+        4.258942477967406
+      ],
+      "pair": 10,
+      "mirror": true,
+      "quarter_turns_ccw": 1,
+      "z_sha256_f64le": "e1d301fe4a448e253b496a12ee3461ae5f83185a3ba9bdb15de72d4759a3b76d",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 4,
+          "quality": 3,
+          "confidence": 66,
+          "model": false,
+          "observations": "Small irregular folds cross the broad sloping middle and give way to steeper ground in opposite corners. Low contrast makes it hard to separate shallow channels from surface noise."
+        },
+        "reviewerB.csv": {
+          "naturalness": 4,
+          "quality": 3,
+          "confidence": 71,
+          "model": false,
+          "observations": "A broad gently sloping surface has uneven shallow grooves between steeper opposite corners. The faint texture changes direction locally, though some could be measurement noise. Both lights leave the center hard to read."
+        },
+        "reviewerC.csv": {
+          "naturalness": 4,
+          "quality": 3,
+          "confidence": 66,
+          "model": false,
+          "observations": "The broad low slope carries faint uneven ribs that fade toward the middle and steepen at opposite corners. The two lights reveal little continuous drainage, so some of the texture could be noise."
+        }
+      }
+    },
+    "2400B": {
+      "source": "321492",
+      "model": true,
+      "top_left_rc": [
+        256,
+        208
+      ],
+      "features": [
+        1.0,
+        0.503125,
+        12.726407870686963,
+        4.691632102489214
+      ],
+      "pair": 8,
+      "mirror": true,
+      "quarter_turns_ccw": 3,
+      "z_sha256_f64le": "686b00b65a402e04f6c1981a783bf259eac9dfb6232171b689ab5e276a8f807b",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 3,
+          "quality": 3,
+          "confidence": 75,
+          "model": true,
+          "observations": "Several long smooth ribs converge on a cluster of blunt knobs at upper right. There is little secondary incision even where the slope steepens. A fan below a rocky rim could explain this."
+        },
+        "reviewerB.csv": {
+          "naturalness": 3,
+          "quality": 3,
+          "confidence": 74,
+          "model": true,
+          "observations": "Long smooth flutes fan out from the upper right with very little secondary relief. Their transition into the dark knobby upper rim feels abrupt. A real apron of loose sediment could also look this smooth."
+        },
+        "reviewerC.csv": {
+          "naturalness": 3,
+          "quality": 3,
+          "confidence": 72,
+          "model": true,
+          "observations": "Several very smooth tapering ribs spread from a group of dark knobs at upper right. Their nearly unbroken flanks look simplified, although a debris apron could have this shape."
+        }
+      }
+    },
+    "2400C": {
+      "source": "Clinton",
+      "model": false,
+      "top_left_rc": [
+        284,
+        236
+      ],
+      "features": [
+        1.0,
+        0.50625,
+        13.370316898312304,
+        4.752966399899704
+      ],
+      "pair": 8,
+      "mirror": true,
+      "quarter_turns_ccw": 1,
+      "z_sha256_f64le": "c7d5373a15e201f1dddd2dc53e4c06e21f0caf63704c8d229006698b1ae4ef0a",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 4,
+          "quality": 3,
+          "confidence": 84,
+          "model": false,
+          "observations": "A perfectly level strip narrows against a projecting spur below the steep right wall. The fluted sides suggest a flooded valley. A flattened lake surface would account for the otherwise abrupt loss of detail."
+        },
+        "reviewerB.csv": {
+          "naturalness": 4,
+          "quality": 3,
+          "confidence": 89,
+          "model": false,
+          "observations": "A perfectly level gray strip widens past a steep right wall and wraps around a lower projecting spur. This looks like a mapped lake above zero. The blank surface hides any detail of the floor and a flattened mask is possible."
+        },
+        "reviewerC.csv": {
+          "naturalness": 5,
+          "quality": 4,
+          "confidence": 92,
+          "model": false,
+          "observations": "An apparently level inland water body narrows between asymmetric walls. A fan projects from a break in the steep right wall and has small ridges on its surface. The blank floor could also reflect elevation processing."
+        }
+      }
+    },
+    "2400D": {
+      "source": "281115",
+      "model": true,
+      "top_left_rc": [
+        292,
+        272
+      ],
+      "features": [
+        0.821875,
+        0.022053231939163497,
+        27.576759688937134,
+        5.17172885946274
+      ],
+      "pair": 9,
+      "mirror": false,
+      "quarter_turns_ccw": 0,
+      "z_sha256_f64le": "3f6143d46b75ee9639d47b1843d5f4314a4e271cb0437ea97a3641f25d0ed45e",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 3,
+          "quality": 3,
+          "confidence": 62,
+          "model": true,
+          "observations": "Short tapering grooves repeat on the pale central slope in the second light. The deeper cut to their right meets a believable coastal notch. The coarse shoreline makes the smaller outlets uncertain."
+        },
+        "reviewerB.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 56,
+          "model": true,
+          "observations": "Short side gullies feed a longer diagonal hollow and taper toward the water. The groups of soft rounded ribs have similar profiles and the small cove cuts across them rather abruptly. Sampling could account for that edge."
+        },
+        "reviewerC.csv": {
+          "naturalness": 3,
+          "quality": 3,
+          "confidence": 58,
+          "model": true,
+          "observations": "The short side gullies on the central bright face look plausible under the second light. The valley beside them ends at a remarkably simple diagonal shoreline and its lower reaches are hard to trace under the first light. A steep flooded valley could explain this."
+        }
+      }
+    },
+    "2400E": {
+      "source": "Milford",
+      "model": false,
+      "top_left_rc": [
+        208,
+        204
+      ],
+      "features": [
+        0.738125,
+        0.3039796782387807,
+        25.218732913914252,
+        5.499414876384726
+      ],
+      "pair": 11,
+      "mirror": false,
+      "quarter_turns_ccw": 3,
+      "z_sha256_f64le": "97be235cc8b75252a8f93fb241a3b5bb8c79ff121041bbb33f6bd6bd54b3a444",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 2,
+          "quality": 2,
+          "confidence": 56,
+          "model": false,
+          "observations": "A narrow straight finger of blue ends beside isolated square patches on the low margin. These look like elevation or masking errors. The irregular steep bank and curved hollow below it are more convincing than the water boundary."
+        },
+        "reviewerB.csv": {
+          "naturalness": 2,
+          "quality": 3,
+          "confidence": 63,
+          "model": true,
+          "observations": "The inlet pinches into a straight square-ended finger with two detached blue spots nearby. This fits the adjacent slope poorly, although a modified shoreline or coarse thresholding on low ground could explain it. The steep lower face is clearer under the second light."
+        },
+        "reviewerC.csv": {
+          "naturalness": 2,
+          "quality": 2,
+          "confidence": 69,
+          "model": true,
+          "observations": "The broad inlet contracts to a straight narrow slot with two detached blue spots nearby. One spot looks perched against rising relief. A coarse water mask or errors around zero could produce the same effect in a survey."
+        }
+      }
+    },
+    "2400F": {
+      "source": "321492",
+      "model": true,
+      "top_left_rc": [
+        100,
+        112
+      ],
+      "features": [
+        0.75,
+        0.2875,
+        23.057293606981194,
+        5.320910981117176
+      ],
+      "pair": 11,
+      "mirror": false,
+      "quarter_turns_ccw": 3,
+      "z_sha256_f64le": "1573571ff328280681bfa929237ed060971b33936bb501ce232f90d1688503e6",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 3,
+          "quality": 3,
+          "confidence": 79,
+          "model": true,
+          "observations": "Rounded tongues extend to a row of similarly sized headlands. The abrupt change from dark clefts at the bottom to very smooth ground above them looks exaggerated. Sediment could have smoothed that apron."
+        },
+        "reviewerB.csv": {
+          "naturalness": 3,
+          "quality": 3,
+          "confidence": 79,
+          "model": true,
+          "observations": "Three similarly spaced lobes project from a very smooth coastal slope. Their broad shallow hollows give way to deep narrow cuts near the lower edge with little visible branching. A real coastal apron might hide the smaller cuts."
+        },
+        "reviewerC.csv": {
+          "naturalness": 3,
+          "quality": 3,
+          "confidence": 78,
+          "model": true,
+          "observations": "Three rounded projections along the shore line up with similarly smooth ribs. The abrupt change to deep dark clefts along the bottom edge looks exaggerated, though sediment could soften a real coastal slope."
+        }
+      }
+    },
+    "2400G": {
+      "source": "Milford",
+      "model": false,
+      "top_left_rc": [
+        20,
+        76
+      ],
+      "features": [
+        0.833125,
+        0.025506376594148537,
+        29.159230768848776,
+        5.219329314722166
+      ],
+      "pair": 9,
+      "mirror": false,
+      "quarter_turns_ccw": 0,
+      "z_sha256_f64le": "1ce55d0d27e1da9ed5f49c92167dbe0114ce9c980fac864105831013a7e1023f",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 72,
+          "model": false,
+          "observations": "Unequal side gullies feed a broad diagonal trough with a projecting point near its seaward end. The lower wall is unusually straight but the smaller spurs remain coherent under both lights."
+        },
+        "reviewerB.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 75,
+          "model": false,
+          "observations": "A narrow spur reaches the small point on the left shore, with unequal incisions on either side. The strong lower diagonal ridge ends at a strikingly straight basal break. That line could be a mapping artifact, but the finer slope structure varies convincingly."
+        },
+        "reviewerC.csv": {
+          "naturalness": 4,
+          "quality": 4,
+          "confidence": 62,
+          "model": false,
+          "observations": "The small westward point and the curved hollow behind it fit the larger descending spur. Secondary grooves vary in length and direction. The nearly straight shore and sharp lower slope break make the origin less certain."
+        }
+      }
+    },
+    "2400H": {
+      "source": "281115",
+      "model": true,
+      "top_left_rc": [
+        220,
+        256
+      ],
+      "features": [
+        1.0,
+        0.600625,
+        9.262246726335107,
+        4.205872059333917
+      ],
+      "pair": 10,
+      "mirror": true,
+      "quarter_turns_ccw": 2,
+      "z_sha256_f64le": "ef20d8c745c0ad6f8bcdb30d667d67325aa964b7c1786b1350b5918c4ac2a42a",
+      "ratings": {
+        "reviewerA.csv": {
+          "naturalness": 3,
+          "quality": 2,
+          "confidence": 63,
+          "model": true,
+          "observations": "A few sharp breaks at left fade into long faint streaks across a very smooth slope. The ridges seem to dissolve without clear junctions. Small relief and coarse sampling could hide those connections."
+        },
+        "reviewerB.csv": {
+          "naturalness": 3,
+          "quality": 2,
+          "confidence": 61,
+          "model": true,
+          "observations": "Most facets fade into a nearly featureless upper and right slope. A few blunt spurs cluster at lower left with little visible connection to the faint grooves above. The low contrast makes a subdued real slope hard to rule out."
+        },
+        "reviewerC.csv": {
+          "naturalness": 3,
+          "quality": 2,
+          "confidence": 57,
+          "model": true,
+          "observations": "A few rounded bumps and short dark cuts stand out on the left but dissolve into very smooth diagonal streaks to the right. Low contrast and limited extent make a real gently sloping surface hard to exclude."
+        }
+      }
+    }
+  }
+}

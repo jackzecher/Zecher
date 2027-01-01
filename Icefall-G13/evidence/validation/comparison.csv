@@ -1,0 +1,255 @@
+Development seed,Metric,Archived Gen12,Current run
+281115,table60 positive_km2,194.4288,160.1676
+281115,table60 summit_m,1666.512234157986,1464.4677414477799
+281115,table60 lowland_percent,39.95065758964181,37.01284072989412
+281115,table60 steep_percent,31.751655567715964,33.901779680108135
+281115,table60 largest_patch_km2,60.5772,50.1768
+281115,grid20 land_km2,193.6456,158.934
+281115,grid20 lowland_km2,72.6992,55.642
+281115,grid20 lowland_largest_km2,56.9052,47.5544
+281115,grid20 above_600_km2,15.7712,21.268
+281115,grid20 above_800_km2,6.4396,9.6944
+281115,grid20 lake_over_1ha,5,6
+281115,grid20 lake_max_km2,0.0604,0.031200000000000002
+281115,B1 median_slope_deg,25.492952888441803,23.28656785405899
+281115,Ratio to control median,0.7227404625759526,0.660188127138441
+281115,Screen,FAIL,FAIL
+281115,B1 p90_slope_deg,43.96631692430792,43.641148950342384
+281115,Ratio to control median,0.8393775849081802,0.8331696801353841
+281115,Screen,PASS,PASS
+281115,B1 median_range_33_m,660.0711106194391,676.513939565027
+281115,Ratio to control median,0.6082793057560729,0.623431964938963
+281115,Screen,FAIL,FAIL
+281115,B1 p90_abs_G120_m,35.33203779655984,37.59395917322797
+281115,Ratio to control median,0.7493570049745687,0.7973300836310457
+281115,Screen,PASS,PASS
+281115,B1 median_D8_grade,0.19845354380734892,0.17976291017637536
+281115,Ratio to control median,0.7283612415528009,0.6597631562997609
+281115,Screen,PASS,PASS
+281115,Five macro screens passed,3,3
+281115,Mixed gentle largest_km2,61.0884,50.1768
+281115,Screen,PASS,PASS
+281115,Mixed steep largest_cells,222,91
+281115,Screen,PASS,PASS
+281115,R2 rank p75_2m ratio,0.7001225542722864,0.5811513233321837
+281115,Screen,PASS,PASS
+281115,R2 rank p75_10m ratio,0.58215412389784,0.5289254928631366
+281115,Screen,PASS,PASS
+281115,R2 random p75_2m ratio,0.34521939376630784,0.41761839738391304
+281115,Screen,UNVERIFIED,FAIL
+281115,R2 random p75_10m ratio,0.1859744236329249,0.29086408237742856
+281115,Screen,UNVERIFIED,FAIL
+281115,Profiles above 60 m,332,419
+281115,"Median 720 m shoulder rise, m, left",204.8444226860719,152.84483531400406
+281115,"Median 720 m shoulder rise, m, right",237.74500948607306,159.92108667514339
+281115,"Median 720 m shoulder rise, m, mean_of_sides",221.51612006417088,181.78117577858004
+281115,"Median 300 m small minus large tributary rise, m",30.84255625565973,20.490933417667804
+281115,Profiles above 400 m,1,34
+281115,"Median 720 m shoulder rise, m, left",118.11636566153601,388.5330127879779
+281115,"Median 720 m shoulder rise, m, right",778.3018157091487,362.7070089343506
+281115,"Median 720 m shoulder rise, m, mean_of_sides",448.2090906853424,352.2160245134041
+281115,"Median 300 m small minus large tributary rise, m",,76.69270458661128
+281115,flow nodes,,857360
+281115,flow area_km2,,1474.56
+281115,flow nonmarine_nodes,,466919
+281115,flow negative_source_nodes,,0
+281115,flow nonmarine_negative_Q,,0
+281115,flow unresolved_receivers,,0
+281115,flow max_node_mismatch_m3s,,0.0
+281115,flow basin_local_source_m3yr,,527929500.5919292
+281115,flow basin_ocean_delivery_m3yr,,527929500.59192896
+281115,flow basin_max_abs_error_m3yr,,4.470348358154297e-07
+281115,flow basin_max_relative_error_active,,7.680275717996018e-15
+281115,flow zero_supply_outlets_with_flow,,0
+281115,flow positive_reaches,,466919
+281115,flow flowing_surface_links,,460033
+281115,flow raw_uphill_over_1e_7m,,139
+281115,flow raw_uphill_over_5cm,,0
+281115,flow raw_uphill_over_8cm,,0
+281115,flow max_raw_uphill_m,,0.049743512351428265
+281115,flow qualifying_outlets,,24
+281115,flow head_rise_over_1e_7m,,0
+281115,flow max_head_rise_m,,0.0
+281115,flow negative_stored_sediment,,0
+281115,flow negative_groundwater,,0
+281115,flow negative_overbank_total,,0
+281115,flow negative_ice,,0
+281115,flow fast_component_exceeds_total,,0
+281115,flow peak_Q_m3s,,4.40392385978614
+281115,flow all_nonmarine_drained,,True
+281115,flow native_river_cells,,4219
+281115,flow mapped_heads,,315
+281115,flow head_max_m3s,,4.403757104204412
+281115,flow mapped_head_area_min_km2,,0.08834240016753302
+281115,flow head_max_mismatch_m3s,,0.0
+281115,flow visible_proxy_below_pond_or_ice,,106
+281115,flow head_max_excluding_pond_and_ice_m3s,,0.041339028642672034
+281115,ledgers steps,,865
+281115,ledgers last_t,,0.0
+281115,ledgers first_t,,-11000000.0
+281115,ledgers solid_relative_recorded_max,,4.676953120239344e-11
+281115,ledgers max_step_uphill_fraction,,1.0
+281115,ledgers steps_above_one_percent_uphill,,757
+281115,ledgers peak_step_uphill_t,,-9950000.0
+281115,ledgers last_step_uphill_fraction,,0.014789501921622872
+281115,ledgers max_ice_residual_fraction,,6.2972261307203805e-06
+281115,ledgers largest_ice_km2,,42.57518345074081
+281115,ledgers peak_ice_m,,285.47506758618124
+281115,ledgers water_relative_max,,7.44435127450803e-14
+281115,ledgers atmospheric_only_relative_max,,7.44435127450803e-14
+281115,ledgers max_implied_ice_source_abs_m3,,0.0
+281115,ledgers implied_advected_ice_m3,,0.0
+281115,ledgers groundwater_lost_at_ocean_m3,,23340032186.250034
+281115,ledgers overbank_all_time_m3,,1210309686.823192
+281115,ledgers mouth_in_m3,,499404706812.0992
+281115,ledgers mouth_deposited_m3,,316489522870.1407
+281115,ledgers mouth_export_m3,,182915183941.9554
+281115,ledgers isolated_mouth_m3,,1483842312.5424972
+281115,ledgers isolated_share_of_mouth_in,,0.0029712221216625263
+281115,ledgers mouth_relative_max,,4.3119526675138484e-14
+281115,ledgers solid_relative_max,,6.303678898648164e-11
+281115,ledgers unscaled_numerical_floor_m3,,
+281115,timing profile,,standard
+281115,timing measured_stages,,6
+281115,timing generation_wall_s,,2183.2892558574677
+281115,timing generation_cpu_s,,2172.121718499
+281115,littoral rows,,865
+281115,littoral steps_recorded,,865
+281115,littoral date_mismatches,,0
+281115,littoral first_t,,-10975000.0
+281115,littoral last_t,,0.0
+281115,littoral peak_true_residual_m,,0.01499979286854033
+281115,littoral max_normalized_residual,,0.9999861912360221
+281115,littoral excess_residual,,0
+281115,littoral capped,,0
+281115,littoral peak_iterations,,57
+281115,littoral median_iterations,,30.0
+281115,littoral asymmetric_ties_repaired,,3016312
+281115,littoral odd_directed_counts,,0
+321492,table60 positive_km2,145.1268,108.99
+321492,table60 summit_m,1267.2177734375,1425.8307538360677
+321492,table60 lowland_percent,34.43337484433375,31.831881561951445
+321492,table60 steep_percent,31.671232876712327,35.504918358559934
+321492,table60 largest_patch_km2,22.608,26.766
+321492,grid20 land_km2,144.0552,108.11120000000001
+321492,grid20 lowland_km2,45.595600000000005,32.1636
+321492,grid20 lowland_largest_km2,21.7136,25.210800000000003
+321492,grid20 above_600_km2,12.33,15.729600000000001
+321492,grid20 above_800_km2,5.2268,7.5360000000000005
+321492,grid20 lake_over_1ha,5,2
+321492,grid20 lake_max_km2,0.2884,0.0724
+321492,B1 median_slope_deg,25.86260902989689,27.57848787656684
+321492,Ratio to control median,0.7332204352899186,0.7818666269175976
+321492,Screen,FAIL,PASS
+321492,B1 p90_slope_deg,44.504682953087574,47.043962737436075
+321492,Ratio to control median,0.8496557343790956,0.8981340851234174
+321492,Screen,PASS,PASS
+321492,B1 median_range_33_m,684.6688825819227,782.1339412980436
+321492,Ratio to control median,0.630947038689339,0.7207646012178375
+321492,Screen,FAIL,PASS
+321492,B1 p90_abs_G120_m,38.55620714633768,43.458308985018334
+321492,Ratio to control median,0.8177383958638189,0.9217070481409806
+321492,Screen,PASS,PASS
+321492,B1 median_D8_grade,0.17699197766086328,0.2249916818119717
+321492,Ratio to control median,0.6495933210398945,0.8257611205104215
+321492,Screen,PASS,PASS
+321492,Five macro screens passed,3,5
+321492,Mixed gentle largest_km2,22.5756,26.8056
+321492,Screen,PASS,PASS
+321492,Mixed steep largest_cells,80,524
+321492,Screen,PASS,PASS
+321492,R2 rank p75_2m ratio,0.5549952810706671,0.6776074972568453
+321492,Screen,PASS,PASS
+321492,R2 rank p75_10m ratio,0.5798400826135526,0.7773467179487412
+321492,Screen,PASS,PASS
+321492,R2 random p75_2m ratio,0.5478531263467383,0.49646839693537026
+321492,Screen,PASS,FAIL
+321492,R2 random p75_10m ratio,0.3882359587487707,0.4558947086321179
+321492,Screen,FAIL,FAIL
+321492,Profiles above 60 m,289,242
+321492,"Median 720 m shoulder rise, m, left",166.5422958186176,156.37875246694313
+321492,"Median 720 m shoulder rise, m, right",182.11196741627245,160.94213956306476
+321492,"Median 720 m shoulder rise, m, mean_of_sides",184.55603013658603,167.4989088105034
+321492,"Median 300 m small minus large tributary rise, m",26.814727475396737,19.34452709768361
+321492,Profiles above 400 m,0,1
+321492,"Median 720 m shoulder rise, m, left",,257.10713126440004
+321492,"Median 720 m shoulder rise, m, right",,438.2818492460062
+321492,"Median 720 m shoulder rise, m, mean_of_sides",,347.6944902552031
+321492,"Median 300 m small minus large tributary rise, m",98.77169337514374,34.48831467191394
+321492,flow nodes,,700298
+321492,flow area_km2,,1474.56
+321492,flow nonmarine_nodes,,317677
+321492,flow negative_source_nodes,,0
+321492,flow nonmarine_negative_Q,,0
+321492,flow unresolved_receivers,,0
+321492,flow max_node_mismatch_m3s,,0.0
+321492,flow basin_local_source_m3yr,,354369653.61516374
+321492,flow basin_ocean_delivery_m3yr,,354369653.61516416
+321492,flow basin_max_abs_error_m3yr,,2.2351741790771484e-07
+321492,flow basin_max_relative_error_active,,6.276345673455848e-15
+321492,flow zero_supply_outlets_with_flow,,0
+321492,flow positive_reaches,,317677
+321492,flow flowing_surface_links,,312114
+321492,flow raw_uphill_over_1e_7m,,94
+321492,flow raw_uphill_over_5cm,,0
+321492,flow raw_uphill_over_8cm,,0
+321492,flow max_raw_uphill_m,,0.04963330472131022
+321492,flow qualifying_outlets,,23
+321492,flow head_rise_over_1e_7m,,0
+321492,flow max_head_rise_m,,0.0
+321492,flow negative_stored_sediment,,0
+321492,flow negative_groundwater,,0
+321492,flow negative_overbank_total,,0
+321492,flow negative_ice,,0
+321492,flow fast_component_exceeds_total,,0
+321492,flow peak_Q_m3s,,1.129162448684819
+321492,flow all_nonmarine_drained,,True
+321492,flow native_river_cells,,2421
+321492,flow mapped_heads,,233
+321492,flow head_max_m3s,,1.1283612733349806
+321492,flow mapped_head_area_min_km2,,0.10124776734537756
+321492,flow head_max_mismatch_m3s,,0.0
+321492,flow visible_proxy_below_pond_or_ice,,97
+321492,flow head_max_excluding_pond_and_ice_m3s,,0.03486636210906624
+321492,ledgers steps,,865
+321492,ledgers last_t,,0.0
+321492,ledgers first_t,,-11000000.0
+321492,ledgers solid_relative_recorded_max,,1.805845926160207e-10
+321492,ledgers max_step_uphill_fraction,,0.498833757527899
+321492,ledgers steps_above_one_percent_uphill,,690
+321492,ledgers peak_step_uphill_t,,-8925000.0
+321492,ledgers last_step_uphill_fraction,,0.008746228989389747
+321492,ledgers max_ice_residual_fraction,,8.654858220643137e-06
+321492,ledgers largest_ice_km2,,29.741632158546725
+321492,ledgers peak_ice_m,,186.47110292526548
+321492,ledgers water_relative_max,,4.8230099396523775e-14
+321492,ledgers atmospheric_only_relative_max,,4.8230099396523775e-14
+321492,ledgers max_implied_ice_source_abs_m3,,0.0
+321492,ledgers implied_advected_ice_m3,,0.0
+321492,ledgers groundwater_lost_at_ocean_m3,,21218908950.09939
+321492,ledgers overbank_all_time_m3,,686377027.7962865
+321492,ledgers mouth_in_m3,,452355626926.3013
+321492,ledgers mouth_deposited_m3,,288227325933.6509
+321492,ledgers mouth_export_m3,,164128300992.6468
+321492,ledgers isolated_mouth_m3,,1866810224.6642685
+321492,ledgers isolated_share_of_mouth_in,,0.004126864160724618
+321492,ledgers mouth_relative_max,,9.621434079390697e-14
+321492,ledgers solid_relative_max,,2.3201324974839798e-10
+321492,ledgers unscaled_numerical_floor_m3,,
+321492,timing profile,,standard
+321492,timing measured_stages,,6
+321492,timing generation_wall_s,,2003.5821559429169
+321492,timing generation_cpu_s,,1982.435057529
+321492,littoral rows,,865
+321492,littoral steps_recorded,,865
+321492,littoral date_mismatches,,0
+321492,littoral first_t,,-10975000.0
+321492,littoral last_t,,0.0
+321492,littoral peak_true_residual_m,,0.014997429679692283
+321492,littoral max_normalized_residual,,0.9998286453128189
+321492,littoral excess_residual,,0
+321492,littoral capped,,0
+321492,littoral peak_iterations,,63
+321492,littoral median_iterations,,30.0
+321492,littoral asymmetric_ties_repaired,,2864111
+321492,littoral odd_directed_counts,,0

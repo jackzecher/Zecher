@@ -1,0 +1,124 @@
+> validation/fine.py out/Icefall-G13.html release/281115/stage6.npz --samples evidence/validation
+281115 {"rank": {"p75_2m": {"ratio": 0.5811513233321837, "bands": {"8-20": 0.4139409216155738, "20-35": 0.544850601120614, "35-50": 0.8955558263122742, "50-70": 0.6174520455437533}, "matched": 4, "verdict": "PASS"}, "p75_10m": {"ratio": 0.5289254928631366, "bands": {"8-20": 0.45193436922990643, "20-35": 0.4222527580877113, "35-50": 0.7043193483435913, "50-70": 0.6059166164963667}, "matched": 4, "verdict": "PASS"}}, "random": {"p75_2m": {"ratio": 0.41761839738391304, "bands": {"8-20": 0.3385139042198137, "20-35": 0.42327305313816427, "35-50": 0.627548019261852, "50-70": 0.4119637416296619}, "matched": 4, "verdict": "FAIL"}, "p75_10m": {"ratio": 0.29086408237742856, "bands": {"8-20": 0.28283024382639943, "20-35": 0.4364338157953535, "35-50": 0.2937364265736958, "50-70": 0.2879917381811613}, "matched": 4, "verdict": "FAIL"}}}
+> validation/channel_audit.py out/Icefall-G13.html 281115 evidence/flow/281115-channels.json
+281115 32104 {'step': 0.05, 'lag': 6440, 'dry': 2194, 'higherThanDatum': 2164, 'worstDryFlow': 4.026512145996094, 'worstIndex': 20518, 'maxClosure': 7.450580596923828e-08, 'wetChanges': 0, 'maxBedChange': 0.09412062168121338, 'maxTopChange': 0.013747483491897583} 0 0.0009660720825195312 0 True
+> viewer/falls.py out/Icefall-G13.html 281115 release/281115/stage6.npz evidence/flow/281115-drops.json out/281115.bin
+281115 1 drop 57.86 flight [2.35 2.35 2.35] below 30 m
+281115 2 drop 55.85 flight [1.78 1.73 1.73] below 30 m
+281115 3 drop 49.98 flight [1.9  1.82 1.83] below 30 m
+281115 4 drop 45.68 flight [0.98 0.71 0.86] below 30 m
+281115 5 drop 42.56 flight [0.94 0.69 0.65] below 30 m
+281115 6 drop 42.15 flight [3.55 3.4  3.4 ] below 30 m
+281115 7 drop 40.9 flight [0.93 0.93 0.92] below 30 m
+281115 8 drop 38.6 flight [1.44 1.34 1.34] below 30 m
+281115 9 drop 38.39 flight [0.74 0.67 0.67] below 30 m
+281115 10 drop 37.56 flight [0.65 0.49 0.49] below 30 m
+281115 11 drop 34.99 flight [0.66 0.41 0.4 ] below 30 m
+281115 12 drop 34.4 flight [1.   0.74 0.8 ] below 30 m
+281115 13 drop 32.65 flight [0.91 0.79 0.79] below 30 m
+281115 14 drop 32.13 flight [0.57 0.3  0.36] below 30 m
+281115 15 drop 31.92 flight [0.84 0.12 0.  ] below 30 m
+281115 16 drop 31.14 flight [0.49 0.37 0.39] below 30 m
+281115 17 drop 31.13 flight [0.63 0.74 0.22] below 30 m
+281115 18 drop 30.93 flight [1.18 0.16 0.85] below 30 m
+281115 19 drop 30.53 flight [0.95 0.78 0.92] below 30 m
+281115 20 drop 30.27 flight [0.61 0.19 0.13] below 30 m
+> validation/hydrograph.py release/281115/stage6.npz --falls evidence/flow/281115-drops.json --out evidence/hydrograph/281115-stage6
+857360 nodes, 119421 in selected catchments, 5145 reduced gauges, 20024 HRUs
+site | native | synthetic | wet month | Q95 | stored-only tail 7 d | hourly centroid lag (h)
+screen_01 0.05128 0.05166 0.06956 0.00141 6e-05 1.00907
+screen_02 0.03124 0.03146 0.04135 0.0011 0.0 1.77261
+screen_03 0.03973 0.04005 0.049 0.00265 0.00043 1.21292
+screen_04 0.03061 0.03081 0.04009 0.00083 1e-05 1.20968
+screen_05 0.0323 0.03299 0.03935 0.00272 2e-05 1.21079
+screen_06 0.03122 0.0319 0.03796 0.00295 0.00063 1.71632
+screen_07 0.03636 0.03681 0.04496 0.00247 1e-05 1.71308
+screen_08 0.09683 0.09761 0.12098 0.00432 0.00012 1.46763
+screen_09 0.03965 0.03989 0.0527 0.00083 1e-05 1.55807
+screen_10 0.03169 0.03199 0.03931 0.00177 1e-05 1.03633
+screen_11 0.03087 0.03113 0.03891 0.001 0.0 1.26591
+screen_12 0.07125 0.07187 0.08817 0.00378 0.00011 1.41634
+screen_13 0.20567 0.2106 0.27484 0.00977 0.00037 1.34945
+screen_14 0.03103 0.03139 0.0385 0.00176 2e-05 1.30156
+screen_15 0.04237 0.04277 0.05324 0.00167 1e-05 1.61023
+screen_16 0.03141 0.03171 0.03904 0.00148 2e-05 1.16516
+screen_17 0.07785 0.07849 0.09593 0.00493 0.00066 1.16457
+screen_18 0.09679 0.09765 0.12024 0.00457 0.0001 1.32375
+screen_19 0.11109 0.11231 0.13731 0.00655 0.00041 1.24903
+screen_20 0.08234 0.08365 0.10083 0.00628 0.00025 1.27398
+largest_basin 4.40392 4.52468 5.26131 0.62391 0.07888 4.67563
+highest_flow_lake_outlet 4.40367 4.5244 5.2611 0.62375 0.07881 4.63941
+largest_ice_store_basin 0.3434 0.35273 0.43846 0.0324 0.00364 1.83346
+elapsed 88.17 s
+> validation/fine.py out/Icefall-G13.html release/321492/stage6.npz --samples evidence/validation
+321492 {"rank": {"p75_2m": {"ratio": 0.6776074972568453, "bands": {"8-20": 0.6354347191637515, "20-35": 0.5218914819644189, "35-50": 0.8398686728059906, "50-70": 0.7197802753499392}, "matched": 4, "verdict": "PASS"}, "p75_10m": {"ratio": 0.7773467179487412, "bands": {"8-20": 0.7159605008428437, "20-35": 0.7840350457482224, "35-50": 0.77065839014926, "50-70": 1.1432824132852808}, "matched": 4, "verdict": "PASS"}}, "random": {"p75_2m": {"ratio": 0.49646839693537026, "bands": {"8-20": 0.31023325642726307, "20-35": 0.43067273522366584, "35-50": 0.7047259616994098, "50-70": 0.5622640586470747}, "matched": 4, "verdict": "FAIL"}, "p75_10m": {"ratio": 0.4558947086321179, "bands": {"8-20": 0.4543776030543796, "20-35": 0.4574118142098562, "35-50": 0.3739601746497327, "50-70": 0.7251497000840492}, "matched": 4, "verdict": "FAIL"}}}
+> validation/channel_audit.py out/Icefall-G13.html 321492 evidence/flow/321492-channels.json
+321492 21681 {'step': 0.05, 'lag': 4095, 'dry': 1665, 'higherThanDatum': 1636, 'worstDryFlow': 1.0714095830917358, 'worstIndex': 3515, 'maxClosure': 2.9802322387695312e-08, 'wetChanges': 0, 'maxBedChange': 0.14272379875183105, 'maxTopChange': 0} 0 0.0012772083282470703 0 True
+> viewer/falls.py out/Icefall-G13.html 321492 release/321492/stage6.npz evidence/flow/321492-drops.json out/321492.bin
+321492 1 drop 76.12 flight [6.49 6.5  6.5 ] below 30 m
+321492 2 drop 52.48 flight [ 9.97 10.18 10.07] below 30 m
+321492 3 drop 46.27 flight [2.08 2.07 1.98] below 30 m
+321492 4 drop 41.51 flight [1.74 1.6  1.68] below 30 m
+321492 5 drop 41.39 flight [1.2  1.06 1.08] below 30 m
+321492 6 drop 40.09 flight [0.82 0.72 0.77] below 30 m
+321492 7 drop 37.16 flight [0.86 0.49 0.49] below 30 m
+321492 8 drop 36.62 flight [1.13 0.9  0.85] below 30 m
+321492 9 drop 36.33 flight [1.16 1.16 1.14] below 30 m
+321492 10 drop 34.57 flight [0.87 0.6  0.61] below 30 m
+321492 11 drop 34.11 flight [1.19 1.2  1.22] below 30 m
+321492 12 drop 33.93 flight [1.21 1.19 1.2 ] below 30 m
+321492 13 drop 33.5 flight [1.05 0.73 0.58] below 30 m
+321492 14 drop 33.28 flight [0.72 0.47 0.47] below 30 m
+321492 15 drop 33.23 flight [1.09 1.08 1.08] below 30 m
+321492 16 drop 32.75 flight [0.9  0.82 0.61] below 30 m
+321492 17 drop 32.57 flight [1.05 1.11 0.64] below 30 m
+321492 18 drop 32.56 flight [0.55 0.51 0.51] below 30 m
+321492 19 drop 32.51 flight [0.59 0.4  0.42] below 30 m
+321492 20 drop 31.9 flight [1.54 1.44 1.37] below 30 m
+321492 21 drop 31.83 flight [0.66 0.72 0.61] below 30 m
+321492 22 drop 31.69 flight [0.47 0.42 0.37] below 30 m
+321492 23 drop 31.63 flight [2.25 2.   1.61] below 30 m
+321492 24 drop 31.09 flight [0.86 0.73 0.66] below 30 m
+321492 25 drop 30.85 flight [0.46 0.36 0.37] below 30 m
+321492 26 drop 30.79 flight [0.81 0.81 0.8 ] below 30 m
+321492 27 drop 30.57 flight [0.72 0.7  0.73] below 30 m
+321492 28 drop 30.32 flight [0.66 0.54 0.54] below 30 m
+> validation/hydrograph.py release/321492/stage6.npz --falls evidence/flow/321492-drops.json --out evidence/hydrograph/321492-stage6
+700298 nodes, 68281 in selected catchments, 2963 reduced gauges, 14953 HRUs
+site | native | synthetic | wet month | Q95 | stored-only tail 7 d | hourly centroid lag (h)
+screen_01 0.09463 0.09562 0.11711 0.0054 0.00021 1.18551
+screen_02 0.08839 0.0893 0.1094 0.00488 0.0002 1.07116
+screen_03 0.04138 0.04178 0.05157 0.00165 9e-05 1.11019
+screen_04 0.06144 0.06215 0.07582 0.00437 1e-05 1.22907
+screen_05 0.03026 0.03051 0.03836 0.00093 1e-05 1.18288
+screen_06 0.0305 0.03083 0.03769 0.00203 0.0 1.37037
+screen_07 0.031 0.03126 0.03867 0.00095 1e-05 1.27076
+screen_08 0.11395 0.11503 0.14141 0.00537 0.0002 1.14148
+screen_09 0.05536 0.05579 0.06882 0.00208 0.00011 1.2476
+screen_10 0.03505 0.03535 0.04359 0.00134 0.0 1.45593
+screen_11 0.06034 0.06093 0.07446 0.00378 2e-05 1.60908
+screen_12 0.03481 0.0352 0.04314 0.00194 2e-05 1.18939
+screen_13 0.05223 0.05273 0.06482 0.003 4e-05 1.40286
+screen_14 0.03437 0.03517 0.04159 0.00386 0.0 1.18898
+screen_15 0.04241 0.04281 0.05272 0.0023 1e-05 1.54688
+screen_16 0.07065 0.07162 0.08702 0.00535 2e-05 1.41389
+screen_17 0.07069 0.07131 0.0879 0.003 4e-05 1.35566
+screen_18 0.04394 0.04431 0.05502 0.00176 4e-05 1.35568
+screen_19 0.03599 0.03633 0.04485 0.0013 2e-05 1.24164
+screen_20 0.15793 0.15952 0.1971 0.00925 0.00015 1.25259
+screen_21 0.0595 0.05998 0.07393 0.00235 0.00013 1.2179
+screen_22 0.035 0.03578 0.04195 0.00424 0.00037 1.40211
+screen_23 0.09353 0.09439 0.11746 0.0047 0.00013 1.17577
+screen_24 0.05561 0.05619 0.06904 0.00258 3e-05 0.98834
+screen_25 0.0363 0.03667 0.04483 0.00193 3e-05 1.40613
+screen_26 0.03522 0.03562 0.04362 0.00211 2e-05 1.86307
+screen_27 0.05297 0.05361 0.06529 0.00366 8e-05 1.59258
+screen_28 0.13208 0.13335 0.16387 0.00632 0.00023 1.18514
+largest_basin 1.12916 1.15662 1.35874 0.13273 0.00583 2.5209
+highest_flow_lake_outlet 1.12825 1.1435 1.38264 0.10046 0.02328 2.61839
+largest_ice_store_basin 0.48931 0.50188 0.5882 0.06005 0.00548 2.16348
+elapsed 125.77 s
+> validation/compare.py --seeds 281115 321492
+> engine/inventory.py --states release/281115/stage6.npz release/321492/stage6.npz --falls evidence/flow/281115-drops.json evidence/flow/321492-drops.json --out evidence/inventory.csv --summary evidence/inventory.md
+281115 · stage6 {'OBSERVED': 15, 'PROXY': 69, 'NO DETECTOR': 75, 'DISPLAY ONLY': 9, 'UNRESOLVED': 7, 'REVIEW REQUIRED': 8, 'MISSING': 1} unverified 184
+321492 · stage6 {'OBSERVED': 15, 'PROXY': 69, 'NO DETECTOR': 75, 'DISPLAY ONLY': 9, 'UNRESOLVED': 7, 'REVIEW REQUIRED': 8, 'MISSING': 1} unverified 184

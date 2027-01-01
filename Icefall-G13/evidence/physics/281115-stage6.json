@@ -1,0 +1,860 @@
+{
+  "seed": 281115,
+  "stage": "stage6",
+  "simulation_year": 0.0,
+  "sha256": "67edb4ab1f6096f1ea3e6e88ff60c40cf0087136e9775d78902705217f2e2f6d",
+  "archive_checks": {
+    "ice_adjustment_unmatched_net_m3": 0.0,
+    "ice_adjustment_gross_m3": 0.0,
+    "water_without_counting_an_ice_import": {
+      "failed": 0,
+      "n": 865,
+      "max_abs_m3": 0.18570706248283386,
+      "largest_fraction_nonzero_throughput": 7.44435127450803e-14,
+      "largest_excess_m3": 0.0,
+      "critical_unit": -10975000,
+      "critical_signed_residual_m3": 0.0,
+      "critical_throughput_m3": 0.0,
+      "critical_floor_m3": 0.0
+    },
+    "coarse_outlet_partition": {
+      "failed": 0,
+      "n": 865,
+      "max_abs_m3": 2.956390380859375e-05,
+      "largest_fraction_nonzero_throughput": 9.411326813973768e-14,
+      "largest_excess_m3": 0.0,
+      "critical_unit": -10975000,
+      "critical_signed_residual_m3": 0.0,
+      "critical_throughput_m3": 0.0,
+      "critical_floor_m3": 0.0
+    },
+    "fine_outlet_partition": {
+      "failed": 0,
+      "n": 865,
+      "max_abs_m3": 1.2874603271484375e-05,
+      "largest_fraction_nonzero_throughput": 1.2248898921368146e-14,
+      "largest_excess_m3": 0.0,
+      "critical_unit": -10975000,
+      "critical_signed_residual_m3": 0.0,
+      "critical_throughput_m3": 0.0,
+      "critical_floor_m3": 0.0
+    },
+    "offshore_export_partition": {
+      "failed": 0,
+      "n": 865,
+      "max_abs_m3": 0.0,
+      "largest_fraction_nonzero_throughput": 0.0,
+      "largest_excess_m3": 0.0,
+      "critical_unit": -10975000,
+      "critical_signed_residual_m3": 0.0,
+      "critical_throughput_m3": 0.0,
+      "critical_floor_m3": 0.0
+    },
+    "wet_cells_with_lost_storage_m3": 23340032186.250034,
+    "coastal_deliveries_isolated_m3": 1483842312.5424972,
+    "coastal_isolated_fraction": 0.0029712221216625263,
+    "months_or_weather_resolved": false,
+    "unphysical_sign_counts": {
+      "offshore_exceeds_all_export": 0,
+      "isolated_exceeds_deposits": 0,
+      "settled_overbank_exceeds_available": 0,
+      "negative_incoming_soil_or_outgoing_water": 0
+    },
+    "snapshot_intervals": [
+      {
+        "start": "stage1",
+        "stop": "stage2",
+        "rows": 150,
+        "uplift_solid_export_bed_and_pending": {
+          "input_m3": 50879218815.290085,
+          "output_m3": 41304033460.48868,
+          "change_m3": 9575185354.801346,
+          "residual_m3": 6.103515625e-05,
+          "within_band_zero_floor": true
+        },
+        "cumulative_overbank": {
+          "input_m3": 153062174.4229597,
+          "output_m3": 0,
+          "change_m3": 153062174.4229597,
+          "residual_m3": 0.0,
+          "within_band_zero_floor": true
+        },
+        "groundwater": {
+          "input_m3": 7059844825.466558,
+          "output_m3": 7314913006.916595,
+          "change_m3": -255068181.45003924,
+          "residual_m3": 2.2351741790771484e-06,
+          "within_band_zero_floor": true
+        },
+        "ice_column_provisional": {
+          "input_m3": -25890130.81996686,
+          "output_m3": 0,
+          "change_m3": -25890130.8199683,
+          "residual_m3": 1.4416873455047607e-06,
+          "within_band_zero_floor": true
+        },
+        "storage_delta_m3": {
+          "bed": 9718829345.82251,
+          "pend": -114028102.64711538,
+          "onice": -29615888.374048285,
+          "overbank": 153062174.4229597,
+          "gw": -255068181.45003924,
+          "iceprev": -28766812.022187002
+        }
+      },
+      {
+        "start": "stage2",
+        "stop": "stage3",
+        "rows": 200,
+        "uplift_solid_export_bed_and_pending": {
+          "input_m3": 25538385217.552032,
+          "output_m3": 19996121543.696922,
+          "change_m3": 5542263673.854915,
+          "residual_m3": 0.00019550323486328125,
+          "within_band_zero_floor": true
+        },
+        "cumulative_overbank": {
+          "input_m3": 631562261.6343493,
+          "output_m3": 0,
+          "change_m3": 631562261.6343493,
+          "residual_m3": 0.0,
+          "within_band_zero_floor": true
+        },
+        "groundwater": {
+          "input_m3": 3000979172.4263844,
+          "output_m3": 2983344628.105543,
+          "change_m3": 17634544.32084416,
+          "residual_m3": -2.8461217880249023e-06,
+          "within_band_zero_floor": true
+        },
+        "ice_column_provisional": {
+          "input_m3": 10226802.141226888,
+          "output_m3": 0,
+          "change_m3": 10226802.14122389,
+          "residual_m3": 2.99699604511261e-06,
+          "within_band_zero_floor": true
+        },
+        "storage_delta_m3": {
+          "bed": 5565781257.0979,
+          "pend": -23517583.24298589,
+          "onice": 0.0,
+          "overbank": 631562261.6343493,
+          "gw": 17634544.32084416,
+          "iceprev": 11363113.490248768
+        }
+      },
+      {
+        "start": "stage3",
+        "stop": "stage4",
+        "rows": 80,
+        "uplift_solid_export_bed_and_pending": {
+          "input_m3": 3098338759.028763,
+          "output_m3": 1979592286.8149319,
+          "change_m3": 1118746472.2138631,
+          "residual_m3": -3.218650817871094e-05,
+          "within_band_zero_floor": true
+        },
+        "cumulative_overbank": {
+          "input_m3": 156413099.6339517,
+          "output_m3": 0,
+          "change_m3": 156413099.63395154,
+          "residual_m3": 1.4901161193847656e-07,
+          "within_band_zero_floor": true
+        },
+        "groundwater": {
+          "input_m3": 417044918.7060551,
+          "output_m3": 338113605.99420464,
+          "change_m3": 78931312.71184956,
+          "residual_m3": 9.08970832824707e-07,
+          "within_band_zero_floor": true
+        },
+        "ice_column_provisional": {
+          "input_m3": 82056022.16204351,
+          "output_m3": 0,
+          "change_m3": 82056022.16204566,
+          "residual_m3": -2.1457672119140625e-06,
+          "within_band_zero_floor": true
+        },
+        "storage_delta_m3": {
+          "bed": 1133173887.977539,
+          "pend": -15422128.81108445,
+          "onice": 994713.0474085389,
+          "overbank": 156413099.63395154,
+          "gw": 78931312.71184956,
+          "iceprev": 91173357.9578285
+        }
+      },
+      {
+        "start": "stage4",
+        "stop": "stage5",
+        "rows": 51,
+        "uplift_solid_export_bed_and_pending": {
+          "input_m3": 822563660.3864036,
+          "output_m3": 697135759.2939795,
+          "change_m3": 125427901.09213918,
+          "residual_m3": 0.0002848505973815918,
+          "within_band_zero_floor": true
+        },
+        "cumulative_overbank": {
+          "input_m3": 42596636.0784807,
+          "output_m3": 0,
+          "change_m3": 42596636.07848072,
+          "residual_m3": -2.2351741790771484e-08,
+          "within_band_zero_floor": true
+        },
+        "groundwater": {
+          "input_m3": 33382447.705894712,
+          "output_m3": 31727787.921700936,
+          "change_m3": 1654659.784193784,
+          "residual_m3": -7.450580596923828e-09,
+          "within_band_zero_floor": true
+        },
+        "ice_column_provisional": {
+          "input_m3": 1321189990.0661175,
+          "output_m3": 0,
+          "change_m3": 1321189990.0661192,
+          "residual_m3": -1.6689300537109375e-06,
+          "within_band_zero_floor": true
+        },
+        "storage_delta_m3": {
+          "bed": 139980909.06518555,
+          "pend": -13858249.982488845,
+          "onice": -694757.9905575181,
+          "overbank": 42596636.07848072,
+          "gw": 1654659.784193784,
+          "iceprev": 1467988877.8512435
+        }
+      },
+      {
+        "start": "stage5",
+        "stop": "stage6",
+        "rows": 52,
+        "uplift_solid_export_bed_and_pending": {
+          "input_m3": 472587471.4365287,
+          "output_m3": 300479098.4282381,
+          "change_m3": 172108373.00851905,
+          "residual_m3": -0.00022846460342407227,
+          "within_band_zero_floor": true
+        },
+        "cumulative_overbank": {
+          "input_m3": 22947332.806429517,
+          "output_m3": 0,
+          "change_m3": 22947332.806429625,
+          "residual_m3": -1.0803341865539551e-07,
+          "within_band_zero_floor": true
+        },
+        "groundwater": {
+          "input_m3": 7379714.026056159,
+          "output_m3": 130937034.19320258,
+          "change_m3": -123557320.16714624,
+          "residual_m3": -1.9371509552001953e-07,
+          "within_band_zero_floor": true
+        },
+        "ice_column_provisional": {
+          "input_m3": -1412760674.9245472,
+          "output_m3": 0,
+          "change_m3": -1412760674.9245498,
+          "residual_m3": 2.6226043701171875e-06,
+          "within_band_zero_floor": true
+        },
+        "storage_delta_m3": {
+          "bed": 175970334.51879883,
+          "pend": -3562006.4534287434,
+          "onice": -299955.0568510207,
+          "overbank": 22947332.806429625,
+          "gw": -123557320.16714624,
+          "iceprev": -1569734083.2494998
+        }
+      }
+    ],
+    "notes": [
+      "critical_unit is the end year of a step. Zero floor is used for history screens.",
+      "The bed includes all rock and loose sediment. Pending debris and entrained supraglacial rubble are additional stocks.",
+      "Ice inventory uses a uniform 0.9 water equivalent. Ocean ice transitions are absent from the land-only delta, so a mismatch remains visible.",
+      "The groundwater ledger records land change and drowned groundwater separately. No first-interval closure is inferred without an initial archive."
+    ]
+  },
+  "interventions": {
+    "nodes": 857360,
+    "land_km2": 159.12620443434957,
+    "basins": 2631,
+    "floor_calibration": {
+      "water": "Zero atmospheric input with initial 10 mm aquifer, 1 y",
+      "solids": "No water, no imported sediment, no pending material, 1 y",
+      "max_water_basin_m3": 1.57160684466362e-09,
+      "max_solid_basin_m3": 8.358712599611702e-09
+    },
+    "controls": {
+      "source_off": {
+        "rain_multiplier": 0.0,
+        "years": 1.0,
+        "water": {
+          "rain_m3": 0.0,
+          "groundwater_delta_m3": 0.0,
+          "river_out_m3": 0.0,
+          "groundwater_end_m3": 0.0,
+          "max_independent_storage_error_m": 0.0,
+          "max_discharge_m3_s": 0.0,
+          "quick_flow_exceeds_total": 0,
+          "production_ice_import_m3": 0.0,
+          "negative_storage_nodes": 0,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 0.0,
+            "largest_fraction_nonzero_throughput": 0.0,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 58604,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 0.0,
+            "critical_floor_m3": 0.0
+          },
+          "island_residual_m3": 0.0
+        },
+        "fluvial_solid": {
+          "eroded_m3": 2.0724182734540147e-06,
+          "deposited_m3": 1.922506454852719e-06,
+          "outlet_m3": 1.8408925499943656e-07,
+          "overbank_m3": 0.0,
+          "overbank_record_discrepancy_m3": 0.0,
+          "lake_deposit_m3": 5.205728240124681e-07,
+          "max_abs_bed_change_m": 2.01481498152134e-10,
+          "negative_sediment_nodes": 0,
+          "active_set_passes": 0,
+          "active_set_unresolved": 0,
+          "negative_outlets": 0,
+          "annual_overbank_water_m3": 0.0,
+          "annual_two_pulse_supply_m3": 0.0,
+          "island_residual_m3": -3.417743639814055e-08,
+          "basins_ignoring_cross_divide_exchange": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 8.358712599611702e-09,
+            "largest_fraction_nonzero_throughput": 0.42843768669941557,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 58584,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 0.0,
+            "critical_floor_m3": 0.0
+          },
+          "cross_divide_observed_m3": 0.0,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 8.358712599611702e-09,
+            "largest_fraction_nonzero_throughput": 0.42843768669941557,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 58584,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 0.0,
+            "critical_floor_m3": 0.0
+          }
+        }
+      },
+      "dry": {
+        "rain_multiplier": 0.25,
+        "years": 1.0,
+        "water": {
+          "rain_m3": 149004330.4542669,
+          "groundwater_delta_m3": 13304845.478614058,
+          "river_out_m3": 79967320.05213761,
+          "groundwater_end_m3": 13304845.478614047,
+          "max_independent_storage_error_m": 3.885780586188048e-16,
+          "max_discharge_m3_s": 0.6771693284506829,
+          "quick_flow_exceeds_total": 0,
+          "production_ice_import_m3": 0.0,
+          "negative_storage_nodes": 0,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 3.725290298461914e-07,
+            "largest_fraction_nonzero_throughput": 1.0498348990869797e-14,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 218890,
+            "critical_signed_residual_m3": -3.1086244689504383e-15,
+            "critical_throughput_m3": 70.1196273737351,
+            "critical_floor_m3": 0.0
+          },
+          "island_residual_m3": 1.5377506484837156e-07
+        },
+        "fluvial_solid": {
+          "eroded_m3": 2665.27911177281,
+          "deposited_m3": 1246.3421383429045,
+          "outlet_m3": 1418.9369734299084,
+          "overbank_m3": 212.8045500765349,
+          "overbank_record_discrepancy_m3": 1.4210854715202004e-13,
+          "lake_deposit_m3": 995.091120159065,
+          "max_abs_bed_change_m": 0.07035578980494661,
+          "negative_sediment_nodes": 0,
+          "active_set_passes": 2,
+          "active_set_unresolved": 0,
+          "negative_outlets": 0,
+          "annual_overbank_water_m3": 1207401.985203076,
+          "annual_two_pulse_supply_m3": 21120506.782347728,
+          "island_residual_m3": -2.2737367544323206e-12,
+          "basins_ignoring_cross_divide_exchange": {
+            "failed": 74,
+            "n": 2631,
+            "max_abs_m3": 1.1167301272939767,
+            "largest_fraction_nonzero_throughput": 1.0,
+            "largest_excess_m3": 0.8660249914102466,
+            "critical_unit": 749068,
+            "critical_signed_residual_m3": 1.0534685673722208,
+            "critical_throughput_m3": 187.44357405236624,
+            "critical_floor_m3": 1.90960803594509e-09
+          },
+          "observer_exactly_matches_numerical_outputs": true,
+          "observer_peak_bed_error_m": 0.0,
+          "cross_divide_observed_m3": 5.937244273648544,
+          "cross_divide_debit_minus_credit_m3": 8.881784197001252e-16,
+          "cross_divide_basin_importers": 62,
+          "cross_divide_basin_exporters": 15,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 5.093170329928398e-11,
+            "largest_fraction_nonzero_throughput": 1.0239030804164744e-07,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 523293,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 1.371223334246225e-12,
+            "critical_floor_m3": 0.0
+          }
+        }
+      },
+      "baseline": {
+        "rain_multiplier": 1.0,
+        "years": 1.0,
+        "water": {
+          "rain_m3": 596017321.8170676,
+          "groundwater_delta_m3": 43603612.60000577,
+          "river_out_m3": 484028605.44341624,
+          "groundwater_end_m3": 43603612.600005805,
+          "max_independent_storage_error_m": 8.881784197001252e-16,
+          "max_discharge_m3_s": 4.009551467363496,
+          "quick_flow_exceeds_total": 0,
+          "production_ice_import_m3": 0.0,
+          "negative_storage_nodes": 0,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 1.9241124391555786e-06,
+            "largest_fraction_nonzero_throughput": 1.3555993134460625e-14,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 218890,
+            "critical_signed_residual_m3": 5.551115123125783e-14,
+            "critical_throughput_m3": 280.4785094949404,
+            "critical_floor_m3": 0.0
+          },
+          "island_residual_m3": 1.3069012452238127e-06
+        },
+        "fluvial_solid": {
+          "eroded_m3": 13301.757700056614,
+          "deposited_m3": 3363.9472129570713,
+          "outlet_m3": 9937.810487099734,
+          "overbank_m3": 940.93040075208,
+          "overbank_record_discrepancy_m3": -1.2505552149377763e-12,
+          "lake_deposit_m3": 2420.9180855119175,
+          "max_abs_bed_change_m": 0.09147803512713282,
+          "negative_sediment_nodes": 0,
+          "active_set_passes": 2,
+          "active_set_unresolved": 0,
+          "negative_outlets": 0,
+          "annual_overbank_water_m3": 13496642.126436912,
+          "annual_two_pulse_supply_m3": 148871342.16468823,
+          "island_residual_m3": -1.8917489796876907e-10,
+          "basins_ignoring_cross_divide_exchange": {
+            "failed": 240,
+            "n": 2631,
+            "max_abs_m3": 53.48011194074388,
+            "largest_fraction_nonzero_throughput": 1.0,
+            "largest_excess_m3": 50.27614567537873,
+            "critical_unit": 86897,
+            "critical_signed_residual_m3": 53.48011194074388,
+            "critical_throughput_m3": 3203.9662570064434,
+            "critical_floor_m3": 8.358712599611702e-09
+          },
+          "observer_exactly_matches_numerical_outputs": true,
+          "observer_peak_bed_error_m": 0.0,
+          "cross_divide_observed_m3": 85.89917829349265,
+          "cross_divide_debit_minus_credit_m3": 1.4210854715202004e-13,
+          "cross_divide_basin_importers": 213,
+          "cross_divide_basin_exporters": 40,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 1.673470251262188e-10,
+            "largest_fraction_nonzero_throughput": 1.5609274473099926e-10,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 523293,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 2.587355643177077e-09,
+            "critical_floor_m3": 0.0
+          }
+        }
+      },
+      "wet": {
+        "rain_multiplier": 1.5,
+        "years": 1.0,
+        "water": {
+          "rain_m3": 894025982.7256045,
+          "groundwater_delta_m3": 48121068.69416804,
+          "river_out_m3": 776781246.3908854,
+          "groundwater_end_m3": 48121068.69416799,
+          "max_independent_storage_error_m": 8.881784197001252e-16,
+          "max_discharge_m3_s": 6.40762740599241,
+          "quick_flow_exceeds_total": 0,
+          "production_ice_import_m3": 0.0,
+          "negative_storage_nodes": 0,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 2.5797635316848755e-06,
+            "largest_fraction_nonzero_throughput": 1.1161672650536941e-14,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 218890,
+            "critical_signed_residual_m3": -7.460698725481052e-14,
+            "critical_throughput_m3": 420.71776424241057,
+            "critical_floor_m3": 0.0
+          },
+          "island_residual_m3": 4.380777802293068e-06
+        },
+        "fluvial_solid": {
+          "eroded_m3": 19550.36293463531,
+          "deposited_m3": 4213.678359890284,
+          "outlet_m3": 15336.68457474518,
+          "overbank_m3": 1540.2709681822557,
+          "overbank_record_discrepancy_m3": -7.503331289626658e-12,
+          "lake_deposit_m3": 2710.014388336163,
+          "max_abs_bed_change_m": 0.08511438544372008,
+          "negative_sediment_nodes": 0,
+          "active_set_passes": 2,
+          "active_set_unresolved": 0,
+          "negative_outlets": 0,
+          "annual_overbank_water_m3": 24574924.87020442,
+          "annual_two_pulse_supply_m3": 248064960.648859,
+          "island_residual_m3": -1.5279510989785194e-10,
+          "basins_ignoring_cross_divide_exchange": {
+            "failed": 303,
+            "n": 2631,
+            "max_abs_m3": 137.37536062336403,
+            "largest_fraction_nonzero_throughput": 1.0,
+            "largest_excess_m3": 132.72187716294187,
+            "critical_unit": 86897,
+            "critical_signed_residual_m3": 137.37536062336403,
+            "critical_throughput_m3": 4653.483452063454,
+            "critical_floor_m3": 8.358712599611702e-09
+          },
+          "observer_exactly_matches_numerical_outputs": true,
+          "observer_peak_bed_error_m": 0.0,
+          "cross_divide_observed_m3": 189.41204044080075,
+          "cross_divide_debit_minus_credit_m3": -8.526512829121202e-14,
+          "cross_divide_basin_importers": 269,
+          "cross_divide_basin_exporters": 50,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 1.2158807294326834e-10,
+            "largest_fraction_nonzero_throughput": 1.185500985646188e-10,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 525161,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 2.0187949084679626e-08,
+            "critical_floor_m3": 0.0
+          }
+        }
+      },
+      "high_input": {
+        "rain_multiplier": 3.0,
+        "years": 0.08333333333333333,
+        "water": {
+          "rain_m3": 149004330.4542669,
+          "groundwater_delta_m3": 1585329.0229973942,
+          "river_out_m3": 141620333.35164368,
+          "groundwater_end_m3": 49706397.71716538,
+          "max_independent_storage_error_m": 6.661338147750939e-16,
+          "max_discharge_m3_s": 13.964509549073163,
+          "quick_flow_exceeds_total": 0,
+          "production_ice_import_m3": 0.0,
+          "negative_storage_nodes": 0,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 4.6635977923870087e-07,
+            "largest_fraction_nonzero_throughput": 1.3142620642945127e-14,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 218890,
+            "critical_signed_residual_m3": -6.439293542825908e-15,
+            "critical_throughput_m3": 70.11962737373509,
+            "critical_floor_m3": 0.0
+          },
+          "island_residual_m3": 2.79677001452025e-07
+        },
+        "fluvial_solid": {
+          "eroded_m3": 3143.98180743837,
+          "deposited_m3": 536.8908780482002,
+          "outlet_m3": 2607.090929390556,
+          "overbank_m3": 283.9558111629538,
+          "overbank_record_discrepancy_m3": 2.8421709430404007e-13,
+          "lake_deposit_m3": 265.71873402490786,
+          "max_abs_bed_change_m": 0.011564751968430542,
+          "negative_sediment_nodes": 0,
+          "active_set_passes": 2,
+          "active_set_unresolved": 0,
+          "negative_outlets": 0,
+          "annual_overbank_water_m3": 61817782.90556472,
+          "annual_two_pulse_supply_m3": 560970648.9081091,
+          "island_residual_m3": -3.8744474295526743e-10,
+          "basins_ignoring_cross_divide_exchange": {
+            "failed": 405,
+            "n": 2631,
+            "max_abs_m3": 30.17098011151802,
+            "largest_fraction_nonzero_throughput": 1.0,
+            "largest_excess_m3": 29.42738638487944,
+            "critical_unit": 86897,
+            "critical_signed_residual_m3": 30.17098011151802,
+            "critical_throughput_m3": 743.5937182798696,
+            "critical_floor_m3": 8.358712599611702e-09
+          },
+          "observer_exactly_matches_numerical_outputs": true,
+          "observer_peak_bed_error_m": 0.0,
+          "cross_divide_observed_m3": 41.650776808387455,
+          "cross_divide_debit_minus_credit_m3": 6.394884621840902e-14,
+          "cross_divide_basin_importers": 371,
+          "cross_divide_basin_exporters": 68,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 1.8735590856522322e-10,
+            "largest_fraction_nonzero_throughput": 1.0486769850151009e-09,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 191830,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 8.708770901592377e-09,
+            "critical_floor_m3": 0.0
+          }
+        }
+      },
+      "recession": {
+        "rain_multiplier": 0.0,
+        "years": 1.0,
+        "water": {
+          "rain_m3": 0.0,
+          "groundwater_delta_m3": -33704504.56480895,
+          "river_out_m3": 33704504.56480886,
+          "groundwater_end_m3": 16001893.152356515,
+          "max_independent_storage_error_m": 1.1102230246251565e-16,
+          "max_discharge_m3_s": 0.27085177099673646,
+          "quick_flow_exceeds_total": 0,
+          "production_ice_import_m3": 0.0,
+          "negative_storage_nodes": 0,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 6.51925802230835e-08,
+            "largest_fraction_nonzero_throughput": 7.626574129932577e-15,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 714316,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 2.717225282284564,
+            "critical_floor_m3": 0.0
+          },
+          "island_residual_m3": 8.626270542322345e-08
+        },
+        "fluvial_solid": {
+          "eroded_m3": 716.2402664994629,
+          "deposited_m3": 335.7373032020297,
+          "outlet_m3": 380.5029632974978,
+          "overbank_m3": 0.0,
+          "overbank_record_discrepancy_m3": 0.0,
+          "lake_deposit_m3": 298.4370284268446,
+          "max_abs_bed_change_m": 0.02579231666503201,
+          "negative_sediment_nodes": 0,
+          "active_set_passes": 4,
+          "active_set_unresolved": 0,
+          "negative_outlets": 0,
+          "annual_overbank_water_m3": 0.0,
+          "annual_two_pulse_supply_m3": 0.0,
+          "island_residual_m3": -6.434675015043467e-11,
+          "basins_ignoring_cross_divide_exchange": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 3.15707460174508e-11,
+            "largest_fraction_nonzero_throughput": 1.0629616559850544e-08,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 191830,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 4.349798049448815e-13,
+            "critical_floor_m3": 0.0
+          },
+          "cross_divide_observed_m3": 0.0,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 3.15707460174508e-11,
+            "largest_fraction_nonzero_throughput": 1.0629616559850544e-08,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 191830,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 4.349798049448815e-13,
+            "critical_floor_m3": 0.0
+          }
+        }
+      },
+      "depletion": {
+        "rain_multiplier": 0.0,
+        "years": 20.0,
+        "water": {
+          "rain_m3": 0.0,
+          "groundwater_delta_m3": -15999355.501852479,
+          "river_out_m3": 15999355.501852434,
+          "groundwater_end_m3": 2537.6505040797697,
+          "max_independent_storage_error_m": 5.307169634316544e-17,
+          "max_discharge_m3_s": 0.00868434831688493,
+          "quick_flow_exceeds_total": 0,
+          "production_ice_import_m3": 0.0,
+          "negative_storage_nodes": 0,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 5.960464477539063e-08,
+            "largest_fraction_nonzero_throughput": 1.0873663268244043e-14,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 714316,
+            "critical_signed_residual_m3": 2.6469779601696886e-23,
+            "critical_throughput_m3": 1.5908423624473392e-07,
+            "critical_floor_m3": 0.0
+          },
+          "island_residual_m3": 4.620400566076135e-08
+        },
+        "fluvial_solid": {
+          "eroded_m3": 79.78489058646244,
+          "deposited_m3": 71.0687593591089,
+          "outlet_m3": 8.71613124758409,
+          "overbank_m3": 0.0,
+          "overbank_record_discrepancy_m3": 0.0,
+          "lake_deposit_m3": 31.6384520070358,
+          "max_abs_bed_change_m": 0.04656620386789401,
+          "negative_sediment_nodes": 0,
+          "active_set_passes": 3,
+          "active_set_unresolved": 0,
+          "negative_outlets": 0,
+          "annual_overbank_water_m3": 0.0,
+          "annual_two_pulse_supply_m3": 0.0,
+          "island_residual_m3": -2.023034539888613e-08,
+          "basins_ignoring_cross_divide_exchange": {
+            "failed": 54,
+            "n": 2631,
+            "max_abs_m3": 4.730313918344109e-09,
+            "largest_fraction_nonzero_throughput": 0.37349963712492695,
+            "largest_excess_m3": 2.3367644837611602e-11,
+            "critical_unit": 286461,
+            "critical_signed_residual_m3": -3.360815585141287e-11,
+            "critical_throughput_m3": 3.3176859550411665e-09,
+            "critical_floor_m3": 6.922825058760102e-12
+          },
+          "cross_divide_observed_m3": 0.0,
+          "basins": {
+            "failed": 54,
+            "n": 2631,
+            "max_abs_m3": 4.730313918344109e-09,
+            "largest_fraction_nonzero_throughput": 0.37349963712492695,
+            "largest_excess_m3": 2.3367644837611602e-11,
+            "critical_unit": 286461,
+            "critical_signed_residual_m3": -3.360815585141287e-11,
+            "critical_throughput_m3": 3.3176859550411665e-09,
+            "critical_floor_m3": 6.922825058760102e-12
+          }
+        }
+      },
+      "recovery": {
+        "rain_multiplier": 1.0,
+        "years": 1.0,
+        "water": {
+          "rain_m3": 596017321.8170676,
+          "groundwater_delta_m3": 43602782.21166308,
+          "river_out_m3": 484029435.83175874,
+          "groundwater_end_m3": 43605319.862167254,
+          "max_independent_storage_error_m": 8.881784197001252e-16,
+          "max_discharge_m3_s": 4.009561483594085,
+          "quick_flow_exceeds_total": 0,
+          "production_ice_import_m3": 0.0,
+          "negative_storage_nodes": 0,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 1.8849968910217285e-06,
+            "largest_fraction_nonzero_throughput": 1.3280411473450293e-14,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 218890,
+            "critical_signed_residual_m3": 5.551115123125783e-14,
+            "critical_throughput_m3": 280.4785094949404,
+            "critical_floor_m3": 0.0
+          },
+          "island_residual_m3": 1.4054033228294571e-06
+        },
+        "fluvial_solid": {
+          "eroded_m3": 13301.769722497025,
+          "deposited_m3": 3363.948613016672,
+          "outlet_m3": 9937.821109480334,
+          "overbank_m3": 940.9317361020752,
+          "overbank_record_discrepancy_m3": -3.524291969370097e-12,
+          "lake_deposit_m3": 2420.918353771641,
+          "max_abs_bed_change_m": 0.0914780271290383,
+          "negative_sediment_nodes": 0,
+          "active_set_passes": 2,
+          "active_set_unresolved": 0,
+          "negative_outlets": 0,
+          "annual_overbank_water_m3": 13496642.023414029,
+          "annual_two_pulse_supply_m3": 148871342.16468823,
+          "island_residual_m3": 1.0913936421275139e-11,
+          "basins_ignoring_cross_divide_exchange": {
+            "failed": 240,
+            "n": 2631,
+            "max_abs_m3": 53.4802113284527,
+            "largest_fraction_nonzero_throughput": 1.0,
+            "largest_excess_m3": 50.27624107388512,
+            "critical_unit": 86897,
+            "critical_signed_residual_m3": 53.4802113284527,
+            "critical_throughput_m3": 3203.9702462088676,
+            "critical_floor_m3": 8.358712599611702e-09
+          },
+          "observer_exactly_matches_numerical_outputs": true,
+          "observer_peak_bed_error_m": 0.0,
+          "cross_divide_observed_m3": 85.89929374667797,
+          "cross_divide_debit_minus_credit_m3": -7.105427357601002e-14,
+          "cross_divide_basin_importers": 213,
+          "cross_divide_basin_exporters": 40,
+          "basins": {
+            "failed": 0,
+            "n": 2631,
+            "max_abs_m3": 8.003553375601768e-11,
+            "largest_fraction_nonzero_throughput": 3.528704983669096e-10,
+            "largest_excess_m3": 0.0,
+            "critical_unit": 523293,
+            "critical_signed_residual_m3": 0.0,
+            "critical_throughput_m3": 2.588071852389675e-09,
+            "critical_floor_m3": 0.0
+          }
+        }
+      }
+    },
+    "checks": {
+      "no_supply_exact_zero_flow": true,
+      "no_supply_no_overbank": true,
+      "no_supply_max_motion_under_1e_minus_9_m": true,
+      "rainfall_increases_discharge": true,
+      "recession_has_decreasing_stored_water": true,
+      "recovery_positive_flow": true,
+      "independent_groundwater_max_error_under_1e_minus_10_m": true
+    },
+    "local_halves": {
+      "scenario": "Fixed baseline rain, empty stores, 2 \u00d7 0.5 vs 1 year. Hydrology only.",
+      "outlet_l1_m3": 1.2684515127148188e-07,
+      "max_storage_error_m": 2.220446049250313e-16
+    }
+  },
+  "observer": "Only if the temporary flux observer matches native output exactly are measured cross-divide flood deposits credited and debited. Residuals ignoring interbasin exchange are retained too.",
+  "limitation": "Subset of M04/G04. Active production budget, route, accumulation and fluvial kernels on a frozen, ice-free stage bed. Annualized forcing experiments, no tectonic, reach-to-reach flood-wave, channel migration or marine reworking. Each sediment response uses the same initial bed. Only groundwater is carried between wet, high_input, recession, depletion and recovery cases. Water is returned to its channel after temporary flooding. The test does not certify actual flood-wave routing. Diagnostics cannot certify full physical acceptance.",
+  "elapsed_s": 102.48566685199876
+}

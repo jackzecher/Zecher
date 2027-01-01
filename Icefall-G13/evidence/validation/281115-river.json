@@ -1,0 +1,24 @@
+{
+  "seed": 281115,
+  "time": 0.0,
+  "outlet": 86892,
+  "n_nodes": 603,
+  "mouth_xy": [
+    20336.465062401367,
+    10676.228034210983
+  ],
+  "head_xy": [
+    20166.76735832386,
+    18743.594894010912
+  ],
+  "catchment_area_km2": 34.545764103282465,
+  "mean_annual_m3s": 4.40392385978614,
+  "drainage_path_km": 12.327224338674258,
+  "bed_at_head_m": 1328.646157090939,
+  "bed_at_last_node_m": 0.40767878833101984,
+  "water_supply_at_outlet_m3s": 4.40392385978614,
+  "observed_pond_nodes_on_track": 83,
+  "peak_surface_rise_m": 0.0,
+  "peak_bed_rise_outside_ponds_m": 0.04394984428801507,
+  "description": "Highest mean annual discharge nonmarine outlet. At each confluence follow the largest upstream donor by Q, then area, then lowest index. The uppermost path can carry too little to form a visible stream."
+}

@@ -1,0 +1,242 @@
+{
+  "table60": {
+    "positive_km2": 145.1268,
+    "summit_m": 1267.2177734375,
+    "lowland_percent": 34.43337484433375,
+    "steep_percent": 31.671232876712327,
+    "largest_patch_km2": 22.608
+  },
+  "grid20": {
+    "land_km2": 144.0552,
+    "lowland_km2": 45.595600000000005,
+    "lowland_largest_km2": 21.7136,
+    "above_600_km2": 12.33,
+    "above_800_km2": 5.2268,
+    "lake_over_1ha": 5,
+    "lake_max_km2": 0.2884
+  },
+  "macro": {
+    "metrics": {
+      "median_slope_deg": 25.86260902989689,
+      "p90_slope_deg": 44.504682953087574,
+      "median_range_33_m": 684.6688825819227,
+      "p90_abs_G120_m": 38.55620714633768,
+      "median_D8_grade": 0.17699197766086328
+    },
+    "retained": 23993,
+    "D8_n": 688,
+    "context_2to200": {
+      "cells": 13096,
+      "components": 114,
+      "largest_cells": 5618,
+      "area_km2": 47.1456,
+      "largest_km2": 20.2248,
+      "first_rc_largest": [
+        95,
+        201
+      ]
+    },
+    "profiles": {
+      "above_60m": {
+        "sections_n": 289,
+        "left": {
+          "median_m": 166.5422958186176,
+          "p10_m": 40.35832202337202,
+          "p90_m": 385.7319214854121
+        },
+        "right": {
+          "median_m": 182.11196741627245,
+          "p10_m": 20.625067215378305,
+          "p90_m": 388.3864974405478
+        },
+        "mean_of_sides": {
+          "median_m": 184.55603013658603,
+          "p10_m": 48.08088690781619,
+          "p90_m": 381.88692560935056
+        },
+        "mean_maxima_within720": {
+          "median_m": 210.49732162229844,
+          "p10_m": 80.58904050773256,
+          "p90_m": 389.8694095223696
+        },
+        "all_junctions": {
+          "n": 34,
+          "small_minus_large": {
+            "median_m": 26.814727475396737,
+            "p10_m": 5.342692010583346,
+            "p90_m": 67.83899746710156
+          },
+          "absolute_gap": {
+            "median_m": 26.814727475396737,
+            "p10_m": 5.342692010583346,
+            "p90_m": 67.83899746710156
+          }
+        },
+        "junctions_1to5": {
+          "n": 24,
+          "small_minus_large": {
+            "median_m": 23.7705986657584,
+            "p10_m": 5.369633960948266,
+            "p90_m": 46.46634548053257
+          },
+          "absolute_gap": {
+            "median_m": 23.7705986657584,
+            "p10_m": 5.369633960948266,
+            "p90_m": 46.46634548053257
+          }
+        }
+      },
+      "above_400m": {
+        "sections_n": 0,
+        "left": {
+          "median_m": null,
+          "p10_m": null,
+          "p90_m": null
+        },
+        "right": {
+          "median_m": null,
+          "p10_m": null,
+          "p90_m": null
+        },
+        "mean_of_sides": {
+          "median_m": null,
+          "p10_m": null,
+          "p90_m": null
+        },
+        "mean_maxima_within720": {
+          "median_m": null,
+          "p10_m": null,
+          "p90_m": null
+        },
+        "all_junctions": {
+          "n": 1,
+          "small_minus_large": {
+            "median_m": 98.77169337514374,
+            "p10_m": 98.77169337514374,
+            "p90_m": 98.77169337514374
+          },
+          "absolute_gap": {
+            "median_m": 98.77169337514374,
+            "p10_m": 98.77169337514374,
+            "p90_m": 98.77169337514374
+          }
+        },
+        "junctions_1to5": {
+          "n": 0,
+          "small_minus_large": {
+            "median_m": null,
+            "p10_m": null,
+            "p90_m": null
+          },
+          "absolute_gap": {
+            "median_m": null,
+            "p10_m": null,
+            "p90_m": null
+          }
+        }
+      }
+    }
+  },
+  "screens": {
+    "median_slope_deg": {
+      "value": 25.86260902989689,
+      "benchmark": 35.27262441842704,
+      "ratio": 0.7332204352899186,
+      "lo": 26.454468313820282,
+      "hi": 44.0907805230338,
+      "verdict": "FAIL"
+    },
+    "p90_slope_deg": {
+      "value": 44.504682953087574,
+      "benchmark": 52.37966526008365,
+      "ratio": 0.8496557343790956,
+      "lo": 41.90373220806692,
+      "hi": 62.855598312100376,
+      "verdict": "PASS"
+    },
+    "median_range_33_m": {
+      "value": 684.6688825819227,
+      "benchmark": 1085.144775390625,
+      "ratio": 0.630947038689339,
+      "lo": 759.6013427734374,
+      "hi": 1410.6882080078126,
+      "verdict": "FAIL"
+    },
+    "p90_abs_G120_m": {
+      "value": 38.55620714633768,
+      "benchmark": 47.149806516800254,
+      "ratio": 0.8177383958638189,
+      "lo": 30.647374235920164,
+      "hi": 63.65223879768035,
+      "verdict": "PASS"
+    },
+    "median_D8_grade": {
+      "value": 0.17699197766086328,
+      "benchmark": 0.2724658211964488,
+      "ratio": 0.6495933210398945,
+      "lo": 0.16347949271786927,
+      "hi": 0.3814521496750283,
+      "verdict": "PASS"
+    }
+  },
+  "mixed": {
+    "dry_km2": 144.2304,
+    "gentle": {
+      "cells": 13750,
+      "components": 122,
+      "largest_cells": 6271,
+      "area_km2": 49.5,
+      "largest_km2": 22.5756,
+      "first_rc_largest": [
+        95,
+        201
+      ]
+    },
+    "steep": {
+      "cells": 911,
+      "components": 80,
+      "largest_cells": 80,
+      "area_km2": 3.2796,
+      "largest_km2": 0.288,
+      "first_rc_largest": [
+        183,
+        175
+      ]
+    },
+    "gentle_screen": "PASS",
+    "steep_screen": "PASS",
+    "final_sea_disagreement_cells": 0
+  },
+  "stricter_mask": {
+    "dry_km2": 143.6796,
+    "gentle": {
+      "cells": 13623,
+      "components": 126,
+      "largest_cells": 6195,
+      "area_km2": 49.0428,
+      "largest_km2": 22.302,
+      "first_rc_largest": [
+        95,
+        201
+      ]
+    },
+    "steep": {
+      "cells": 911,
+      "components": 80,
+      "largest_cells": 80,
+      "area_km2": 3.2796,
+      "largest_km2": 0.288,
+      "first_rc_largest": [
+        183,
+        175
+      ]
+    },
+    "gentle_screen": "PASS",
+    "steep_screen": "PASS",
+    "final_sea_disagreement_cells": 0
+  },
+  "elevation_sha256": "f2b750ef0c8ccf089f090caf035b9240da3583a93fecb592ce892f5af763a839",
+  "macro_passes": 3,
+  "source": "Archived Gen12 raster, 20 m. Standing water absent below storage cutoff. Mixed screen approximate.",
+  "file_sha256": "1b7888f0d5e538c893c2be8c622f769920ca40f0158043dd4bba69bf9b6ec6a9"
+}

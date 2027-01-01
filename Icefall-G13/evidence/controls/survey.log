@@ -1,0 +1,13 @@
+seed 281115 streamwise observations 308332 panels 10 spacing 1.0
+16384 308332 0.0
+81920 308332 1e-11
+147456 308332 1e-11
+212992 308332 2e-11
+278528 308332 1e-11
+{'seed': '281115', 'max_spacing_m': 1.0, 'interior_panels': 10, 'original': 32716, 'additional': 308332, 'head_restricted_interior': 208298, 'lag_over_4mm': 157769, 'max_inverse_error': 2.1742607714259066e-11, 'rise_m_percentiles_0_50_95_99_100': [0.0, 0.0, 0.06610114211046286, 0.1934926155520275, 2.5325927734375], 'upstream_controls_over_5mm': 27589, 'additional_nodes_above_bank': 4674, 'max_speed_m_s': 5.532979224178262, 'original_sha256': '89a9617d9dc067c9c78123b5a32d8f0de6ee77e4dba3869a3c39ac6cf0f44294'}
+seed 321492 streamwise observations 209106 panels 10 spacing 1.0
+16384 209106 0.0
+81920 209106 1e-11
+147456 209106 2e-11
+209106 209106 1e-11
+{'seed': '321492', 'max_spacing_m': 1.0, 'interior_panels': 10, 'original': 22139, 'additional': 209106, 'head_restricted_interior': 144727, 'lag_over_4mm': 104213, 'max_inverse_error': 2.287792177924075e-11, 'rise_m_percentiles_0_50_95_99_100': [0.0, 0.0, 0.05284392367246628, 0.20812757308618846, 3.47283935546875], 'upstream_controls_over_5mm': 12657, 'additional_nodes_above_bank': 3727, 'max_speed_m_s': 5.6421766939952676, 'original_sha256': '983f1e319d2099e7bf6629dc327f393c81f69e539b4cfaceef9a186aad3b3f90'}

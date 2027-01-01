@@ -1,0 +1,7 @@
+281115 1056 32716 unchanged nonhydraulic arrays 674057a16a71b0cf37fdad4470e02150be04c2e1c43273605c1720cf049f4ef3
+321492 679 22139 unchanged nonhydraulic arrays ba18dbbb421fffcfb5e0cb7f028ebe2cfedced3c6f6afd84e5421b80eab54748
+/tmp/tmphkxe_fb8/observer.html 12270 kB
+{'lowered_by_substrate': 590822, 'head_restricted': 22488, 'seed': '281115', 'knots': 32716, 'panels': 32, 'spacing_m': 0.05, 'inversion_error': 2.07458494827506e-11, 'stage_minus_nominal_m': [0.0, 0.0, 0.0, 0.03876458507786751, 0.13030785588015886, 2.5325927734375], 'ponded': 879, 'beyond_bank': 321, 'max_velocity': 4.239735852177491, 'original_fields_sha256': '9cc7e94081558b5e186545d8c102c77d9c37e134714e9d6caea0b22d3661c55c'}
+/tmp/tmp6nx8u896/observer.html 9757 kB
+{'lowered_by_substrate': 404904, 'head_restricted': 15553, 'seed': '321492', 'knots': 22139, 'panels': 32, 'spacing_m': 0.05, 'inversion_error': 2.2503998664546998e-11, 'stage_minus_nominal_m': [0.0, 0.0, 0.0, 0.03497112149745261, 0.0969293350534235, 3.47283935546875], 'ponded': 607, 'beyond_bank': 213, 'max_velocity': 5.6421769032156925, 'original_fields_sha256': '6edf83b0151bb581b6f892deabe0260e73c67f115ae4c6412f6bd0120862f474'}
+out/rebuild/Icefall-G13.html 21571 kB

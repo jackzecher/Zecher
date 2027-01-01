@@ -1,0 +1,24 @@
+{
+  "281115": {
+    "input_file": "evidence/controls/281115-drops.json",
+    "input_sha256": "43d344e5ce6fc7cdf6573b113ddb1f5b591efccbf41083964f1799a8069f3845",
+    "original_replayed": [
+      "64",
+      "65",
+      "77",
+      "86"
+    ],
+    "native_rows_retained": 180
+  },
+  "321492": {
+    "input_file": "evidence/controls/321492-drops.json",
+    "input_sha256": "71bc0e5a27ea09c3f431256c45b5f905d44d4fa1b4f9b01e60753c2db4c3ab82",
+    "original_replayed": [
+      "64",
+      "65",
+      "77",
+      "86"
+    ],
+    "native_rows_retained": 180
+  }
+}
