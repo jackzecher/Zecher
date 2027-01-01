@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Island Skeleton · Field atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 48 48" width="44" height="44" stroke="currentColor" stroke-width="1.55" fill="none"><path d="M7 35Q0 28 9 20L20 6Q24 1 30 11L40 22Q48 27 40 37L23 44Z"/><path d="M10 30Q8 26 13 22L21 12Q24 8 28 16L36 23Q42 29 35 34L24 39Z"/><path d="M16 29Q13 26 19 22L23 17Q25 16 28 21L32 25Q35 28 31 30L24 34Z"/><path d="M21 27Q20 25 24 23L28 27L24 29Z"/></svg>
+  <div><h1>Island Skeleton</h1><span>Field atlas · Stage 1</span></div>
+ </div>
+ <nav>
+  <label>Island<select id="seed"><option>281115</option><option>321492</option></select></label>
+  <label>Map<select id="layer"><option value="relief">Relief</option><option value="plain">Bare slopes</option><option value="basins">Watersheds</option><option value="sed">Sediment</option><option value="change">Bed change</option><option value="compare">Difference</option></select></label>
+  <button id="guide">Guide</button>
+ </nav>
+</header>
+<main>
+<div class="left">
+ <div class="models">
+  <label for="model">Coast model</label>
+  <select id="model"><option value="0">River atlas</option><option value="1">Bars · no debris retained</option><option value="2">Bars · half retained</option><option value="3">Bars · all retained</option><option value="4">Revised river plume</option></select>
+  <button id="swap">Compare</button>
+ </div>
+ <section class="frame" id="map">
+  <canvas id="view" aria-label="Island map. Select land to follow a river. Drag to pan and pinch to zoom."></canvas>
+  <div id="wait" role="status">Reading the terrain…</div>
+  <div class="compass"><b>N</b><svg width="20" height="25" viewBox="0 0 20 25"><path fill="#fff" d="M10 1L2 24L10 18Z"/><path fill="#fff" opacity=".45" d="M10 1L18 24L10 18Z"/></svg></div>
+  <div class="zoom">
+   <button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button>
+   <button id="fit" aria-label="Fit island"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+  </div>
+  <div id="scale"></div><div class="key" id="key"></div>
+ </section>
+ <div class="options">
+  <label><input type="checkbox" id="streams" checked>Rivers</label>
+  <label><input type="checkbox" id="basin" checked>Selected basin</label>
+  <label><input type="checkbox" id="alerts">Old slopes</label>
+  <label><input type="checkbox" id="tilt">Tilt</label>
+  <button id="lighting" aria-label="Switch lighting direction">NW light</button>
+ </div>
+ <div class="time">
+  <div class="timehead"><b id="age"></b><span id="dateinfo"></span></div>
+  <div class="scrub"><button id="earlier" aria-label="Earlier date">‹</button><div class="track"><input id="moment" type="range" min="0" max="3" step="1" value="3" aria-label="Date">
+   <div><span>3.000 Ma</span><span>4 survey dates</span><span>2.700 Ma</span></div></div>
+   <button id="later" aria-label="Later date">›</button></div>
+ </div>
+</div>
+<aside>
+ <div class="cap"><span id="rivername">Main river</span><button id="reset">Main river</button></div>
+ <h2 id="length">From source to sea</h2>
+ <div class="metrics"><div><small>Basin</small><strong id="area">—</strong></div><div><small>Outlet supply</small><strong id="flow">—</strong></div></div>
+ <div class="caption">Tap land to follow the river through that point.</div>
+ <section class="sample">
+  <div class="cap"><span>Same location</span><button id="pin">Pin station</button></div>
+  <div id="where"></div><div id="side"></div>
+  <div class="cap target"><span>Largest shift</span><select id="worst" aria-label="Map region"><option value="0">Island</option><option value="1">Main basin</option><option value="2">Main river</option></select><button id="jump">Go</button></div>
+  <div id="selection"></div>
+ </section>
+ <section class="profile">
+  <div class="cap"><span>River profile</span><button id="follow">Fit river</button></div>
+  <canvas id="plot" aria-label="River profile from headwaters to the coast"></canvas>
+  <input type="range" id="cursor" min="0" max="1" value="0" step="1" aria-label="Station along the river">
+  <div id="test"></div>
+  <div class="cap inspect"><button id="rise">Next bed rise</button><button id="reach">Local profile</button></div>
+ </section>
+ <section class="point">
+  <div class="cap"><span id="station">River station</span><button id="locate">Zoom here</button></div>
+  <div class="at" id="at"></div>
+  <div id="details"></div>
+  <div id="condition"></div>
+  <details id="cause" open><summary>What moved this point</summary><div id="causes"></div></details>
+  <details id="history" open><summary>Changes since 3.025 Ma</summary><div id="change"></div></details>
+ </section>
+ <div id="audit"></div>
+</aside>
+</main>
+<footer>Island Skeleton · Formation study <span>120 m nominal mesh · Development seeds · Ages in millions of years before present</span></footer>
+<dialog id="help">
+ <form method="dialog"><button>Close</button></form>
+ <h2>Reading the island</h2>
+ <p>Tap land to follow the strongest upstream branch through that point to its first marine receiver. Slide along the profile or tap it to inspect a station. Drag to pan, pinch or scroll to zoom. Change dates to hold the same location. The main river button selects the largest outlet at that date.</p>
+ <h3>Keep a point across models</h3>
+ <p>Choose a station and press Pin station to save a link to that mesh point. Use the same file to open it. Compare switches between the river atlas and the chosen experiment while holding the station. Tap Main river to follow the largest outlet again. The four dates are unevenly spaced. All models begin with identical ground and advance for the same duration.</p>
+ <p>The bar model changes how waves remove sand. Choose no retention to isolate that rule. The other two settings hold half or all of the newly fallen cliff material at its source. These bound the effect of sheltering a cliff. The assumed clearing rate has no independent calibration here and may leave the piles in place too long.</p>
+ <p>Revised river plume starts from the atlas rules and changes the inflow used to direct a marine sediment plume. It assigns no preferred direction to water arriving from a channel submerged at the working tide. Each option is a separate continuous experiment. None is a finished model.</p>
+ <p>Difference shows the selected bed minus the atlas, in metres. On the atlas it shows the finer calculation minus the atlas. Largest shift always uses that same finer atlas comparison. At any point, the process list breaks down the atlas elevation changes and the finer run’s differences. Positive means ground gained height. These are measured changes, with consequences that may reflect earlier events elsewhere.</p>
+ <h3>What the lines mean</h3>
+ <p>The bright line is a calculated drainage path. The light outline encloses its watershed. Thin blue lines mark potential routes with a mean supply above 0.06 m³/s. Width is symbolic. Short dashes indicate potential ponds, purple indicates ice, and pink marks a rise beyond the available one-year head. A level water surface can connect separate hollows without proving a current.</p>
+ <p>The annual diagnostic uses the last rain map, ice and groundwater on the surveyed ground. Outlet supply counts upstream runoff before pond storage. The fill test starts with empty hollows and one year of runoff, with no travel time or evaporation in ponds. It is a check on available water, not evidence of perennial flow.</p>
+ <p>Use Next bed rise to find a downstream bed more than 8 cm higher. The local profile shows up to five stations on each side. Green is rock, ochre is loose sediment, the blue line shows the annual pond surface, and the purple line marks ice. A brown point flags a bed rise. The profile axes change with the selected reach.</p>
+ <h3>What changed</h3>
+ <p>Orange links in Old slopes mark the original warning on paths used at the opening of the last 3,125-year update. Their downstream bed now stands over 8 cm higher. The selected river uses paths calculated again on the closing terrain. Its profile shows the bed, rock surface and one-year pond fill. All tests use full precision before display rounding.</p>
+ <p>These are four surveys in a continuous 325,000-year experiment, ending 2.7 million years ago. The final date includes a sudden fall in prescribed sea level. Change totals start at the initial ground. River change also includes banks and channel-adjacent failures. Coastal change includes waves, deposits and spreading. These selected terms omit other processes and do not sum to the net change.</p>
+ <p>At all four dates the station reports the effect of halving the atlas step from 3,125 to 1,562.5 years. Changes in time step can also alter when storms, slope failures and ice updates occur. Local differences can exceed 100 m. These comparisons measure sensitivity, not a confidence interval.</p>
+ <p>Geometry comes from the same mesh at every zoom. Relief colors show height, not vegetation. Tilt exaggerates land height three times and compresses underwater relief. These two islands are experimental. Neither has passed the full acceptance tests.</p>
+</dialog>
+<script id="archive" type="application/json">@@ARCHIVE@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
