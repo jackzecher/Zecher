@@ -83,6 +83,35 @@ Registered 18:29 UTC. A short trial to 8.5 million years ago with the three repa
 25. Without the links that end under the sea, the water-weighted uphill share at the end of a step is below 2% over stage 1, on both seeds, with the three repairs.
 26. Turns at the sea of each date lower the uphill share at the end of a step by at least a fifth.
 
+**Result.** Share of river links that end a step uphill, weighted by water, stage 1, full steps. `grade_table.py` makes these numbers from the traces.
+
+| Seed | Engine | Mean over steps, % | All steps pooled, % | Pooled, without the last step, % | Mean, without links that end under the sea, % |
+|---|---|---:|---:|---:|---:|
+| 281115 | Stock | 13.4 | 10.2 | 10.3 | 8.5 |
+| 281115 | Three repairs | 7.2 | 4.8 | 4.8 | 3.5 |
+| 281115 | Three repairs, turns | 7.9 | 6.5 | 6.5 | 5.9 |
+| 281115 | Three repairs, turns, `river` | 8.3 | 6.5 | 6.4 | 6.4 |
+| 321492 | Stock | 12.0 | 9.1 | 9.1 | 8.4 |
+| 321492 | Three repairs | 6.9 | 5.1 | 5.1 | 3.9 |
+| 321492 | Three repairs, turns | 10.2 | 8.6 | 8.6 | 7.2 |
+| 321492 | Three repairs, turns, `river` | 10.1 | 8.6 | 8.6 | 7.6 |
+
+Which process turned the link uphill for the last time, % of all links that end a step uphill:
+
+| Seed | Engine | Waves | River mouths | Shore sand | Everything before the waves |
+|---|---|---:|---:|---:|---:|
+| 281115 | Stock | 11 | 17 | 67 | 5 |
+| 281115 | Three repairs | 17 | 43 | 17 | 22 |
+| 281115 | Three repairs, turns, `river` | 79 | 6 | 6 | 9 |
+| 321492 | Stock | 12 | 20 | 64 | 4 |
+| 321492 | Three repairs | 18 | 47 | 14 | 21 |
+| 321492 | Three repairs, turns, `river` | 80 | 7 | 5 | 7 |
+
+- The repairs halve the share pooled over all steps. Turns bring part of it back. Waves now do it, because rivers still act only once per step while the shore acts eight times.
+- It is not the last step. Leaving it out changes the pooled share by less than 0.1 points, which is also what GPT finds in its build.
+
+**Guess 25 wrong,** 3.5 and 3.9% instead of below 2%. **Guess 26 wrong,** turns raise the share instead of lowering it.
+
 ## Result of the controls
 
 **How short does a turn have to be?** Rock broken by waves, km³, full steps, by length of a turn in years:
@@ -140,6 +169,25 @@ Registered 19:02 UTC. Known: two early dates on 281115, where the pause was 3,90
 
 37. Wave rock of a single step changes by less than 10% from 256 to 512 turns, on at least three of the four dates 150, 237, 288 and 320, on both seeds.
 
+**What single steps show.** Rock broken by waves in one step of 25,000 years, km³, each time from the same state, with `river`:
+
+| Seed | Date, million years ago | Median pause, years | 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 281115 | 7.25 | 1,689 | 0.762 | 0.570 | 0.214 | 0.119 | 0.086 | 0.066 | 0.058 | 0.052 | 0.050 | 0.049 |
+| 281115 | 5.08 | 2,751 | 1.216 | 1.021 | 0.351 | 0.142 | 0.089 | 0.077 | 0.063 | 0.060 | 0.057 | 0.055 |
+| 281115 | 3.80 | 2,038 | 1.052 | 0.356 | 0.117 | 0.054 | 0.040 | 0.029 | 0.024 | 0.023 | 0.022 | 0.022 |
+| 281115 | 3.00 | 2,077 | 2.278 | 2.297 | 0.962 | 0.308 | 0.188 | 0.146 | 0.120 | 0.103 | 0.098 | 0.094 |
+| 321492 | 7.25 | 2,176 | 2.921 | 1.586 | 0.419 | 0.128 | 0.088 | 0.075 | 0.061 | 0.060 | 0.057 | 0.056 |
+| 321492 | 5.08 | 3,117 | 0.919 | 0.951 | 0.367 | 0.124 | 0.081 | 0.065 | 0.059 | 0.055 | 0.053 | 0.051 |
+| 321492 | 3.80 | 785 | 1.353 | 0.415 | 0.140 | 0.054 | 0.035 | 0.033 | 0.028 | 0.027 | 0.026 | 0.024 |
+| 321492 | 3.00 | 2,135 | 2.097 | 1.873 | 0.893 | 0.381 | 0.205 | 0.140 | 0.107 | 0.089 | 0.083 | 0.078 |
+
+- From 256 to 512 turns the change is 1 to 6%, from 128 to 512 turns 6 to 13%. So a single step does settle, with turns of about 200 years, a tenth of the median pause.
+- 8 turns take 2.2 to 4.9 times as much rock as 512 turns, 16 turns 1.5 to 2.6 times.
+- This limit belongs to the rule of the model that thin layers give a full pause. It is not evidence for how fast real cliffs retreat.
+
+**Guess 37 right,** on all four dates and both seeds.
+
 ## Piles at river mouths that fell dry
 
 GPT found a pile of almost 1,000 m on one point at the shore in its build. The river mouth code can only send on what lies under water at the tide and is connected to the open sea. If a mouth is raised above that within the step, its whole load of the step stays on that one point. `mouth_piles.py` looks for this in stage 1 and separates river load from wave debris.
@@ -169,6 +217,10 @@ Registered 18:50 UTC. Short trials to 8.5 million years ago on 281115 were known
 33. `river` changes the uphill share at the end of a step by less than a fifth, because waves make most of these links when they take turns.
 34. With `river`, full and half steps still agree on wave rock to within 3 km³, on both seeds.
 
+**Result in stage 1.** With `river` no load got stuck, on either seed. Two accounts say so: the tracer for the last turn of each step, and book 4 of the mouth code summed over the seven turns before it. 88 and 67 km³ of river load went on along the fresh route, and none of it was without a way to the sea.
+
+**Guess 32 right. Guess 33 right,** the mean uphill share goes from 7.9 to 8.3% and from 10.2 to 10.1%.
+
 ## Whole histories
 
 `shore_turns.py` writes the same change into a full build, next to the three repairs. Steps of 3,125 years or less stay as they are, which is stages 4 to 6 with the standard clock. Queued: both seeds, standard and half steps.
@@ -184,7 +236,7 @@ Registered 18:33 UTC, before these runs. The results of stage 1 above were known
 35. With the three repairs alone, loads thicker than 10 m also get stuck in at least one of stages 4 to 6, on both seeds.
 36. With `river`, none does in any stage, on both seeds.
 
-**First version of the patch failed, 19:14 UTC.** On 281115 nothing got stuck in stages 1 to 3, but 0.044 km³ did in stages 4 to 6, up to 357 m thick and 188 m at the end of a step. In steps of 3,125 years or less the patch let the waves attack with the map of the sea from the routing. Points that had risen out of the sea since then still counted as sea and received debris. Fixed by drawing the sea anew before every attack, in short steps too. The run on 321492 was stopped in stage 1. Both seeds start again. **Guess 36 was wrong for this version** and is judged again on the corrected one.
+**First version of the patch failed, 19:14 UTC.** On 281115 nothing got stuck in stages 1 to 3, but 0.044 km³ did in stages 4 to 6, up to 357 m thick and 188 m at the end of a step. In steps of 3,125 years or less the patch let the waves attack with the map of the sea from the routing. Points that had risen out of the sea since then still counted as sea and could receive debris. This cause is read from the code. The tracer does not separate river load from wave debris in a full build, so the corrected run is the test of it. Fixed by drawing the sea anew before every attack, in short steps too. The run on 321492 was stopped in stage 1. Both seeds start again. **Guess 36 was wrong for this version** and is judged again on the corrected one.
 
 ## What is known about cliff debris
 

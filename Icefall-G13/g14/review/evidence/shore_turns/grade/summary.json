@@ -1,0 +1,194 @@
+{
+ "stock-281115": {
+  "steps": 262,
+  "links": 2219231,
+  "links_uphill": 196230,
+  "mean_pct": 13.442012663779803,
+  "pooled_pct": 10.241693343497012,
+  "pooled_without_last_step_pct": 10.260859969491607,
+  "last_pct": {
+   "waves": 11.395811038067574,
+   "mouths": 16.69214697039189,
+   "spreading": 67.29195332008358,
+   "earlier": 4.620088671456955
+  },
+  "fate": {
+   "stands_in_water": 0.0523505309486225,
+   "takes_another_way": 0.032395364967293096,
+   "same_way": 0.0,
+   "under_sea": 0.049674230721882436
+  },
+  "options": []
+ },
+ "three-281115": {
+  "steps": 265,
+  "links": 2910845,
+  "links_uphill": 138113,
+  "mean_pct": 7.181961575779962,
+  "pooled_pct": 4.757307220745095,
+  "pooled_without_last_step_pct": 4.771000336498596,
+  "last_pct": {
+   "waves": 17.249643407934084,
+   "mouths": 43.46513362246856,
+   "spreading": 17.3539058596946,
+   "earlier": 21.931317109902764
+  },
+  "fate": {
+   "stands_in_water": 0.026803968078148537,
+   "takes_another_way": 0.00845130376120266,
+   "same_way": 0.0,
+   "under_sea": 0.036564343918448414
+  },
+  "options": [
+   "soil=follow",
+   "lakes=real",
+   "coast=8:shared"
+  ]
+ },
+ "turns-281115": {
+  "steps": 260,
+  "links": 2691775,
+  "links_uphill": 192130,
+  "mean_pct": 7.9473466980623035,
+  "pooled_pct": 6.504846962064379,
+  "pooled_without_last_step_pct": 6.509545319800832,
+  "last_pct": {
+   "waves": 76.62624264820694,
+   "mouths": 7.86967157653672,
+   "spreading": 6.786550772914173,
+   "earlier": 8.717535002342174
+  },
+  "fate": {
+   "stands_in_water": 0.03212942475775424,
+   "takes_another_way": 0.02714084051689812,
+   "same_way": 0.0,
+   "under_sea": 0.020203201705970678
+  },
+  "options": [
+   "soil=follow",
+   "lakes=real",
+   "shore=8:own"
+  ]
+ },
+ "river-281115": {
+  "steps": 261,
+  "links": 2750340,
+  "links_uphill": 186142,
+  "mean_pct": 8.326776692648446,
+  "pooled_pct": 6.476657534051139,
+  "pooled_without_last_step_pct": 6.449822630092728,
+  "last_pct": {
+   "waves": 78.98593546862072,
+   "mouths": 6.18076522224968,
+   "spreading": 5.991662279335131,
+   "earlier": 8.84163702979447
+  },
+  "fate": {
+   "stands_in_water": 0.03473879413276122,
+   "takes_another_way": 0.029412073138892793,
+   "same_way": 0.0,
+   "under_sea": 0.01911689965483046
+  },
+  "options": [
+   "soil=follow",
+   "lakes=real",
+   "shore=8:own:river"
+  ]
+ },
+ "stock-321492": {
+  "steps": 246,
+  "links": 1840002,
+  "links_uphill": 166468,
+  "mean_pct": 12.00141747960676,
+  "pooled_pct": 9.050089572841989,
+  "pooled_without_last_step_pct": 9.081253645356798,
+  "last_pct": {
+   "waves": 12.133262849316385,
+   "mouths": 19.69687867938583,
+   "spreading": 63.82547997212677,
+   "earlier": 4.344378499171015
+  },
+  "fate": {
+   "stands_in_water": 0.046726775679448884,
+   "takes_another_way": 0.03726755722764331,
+   "same_way": 0.0,
+   "under_sea": 0.036019841888975404
+  },
+  "options": []
+ },
+ "three-321492": {
+  "steps": 247,
+  "links": 2445156,
+  "links_uphill": 120277,
+  "mean_pct": 6.875595727123259,
+  "pooled_pct": 5.112556590098382,
+  "pooled_without_last_step_pct": 5.133921324576022,
+  "last_pct": {
+   "waves": 17.73323245508285,
+   "mouths": 47.096286072981535,
+   "spreading": 14.254595641727013,
+   "earlier": 20.91588583020861
+  },
+  "fate": {
+   "stands_in_water": 0.031107382593989787,
+   "takes_another_way": 0.008078430910415728,
+   "same_way": 0.0,
+   "under_sea": 0.029570143766827078
+  },
+  "options": [
+   "soil=follow",
+   "lakes=real",
+   "coast=8:shared"
+  ]
+ },
+ "turns-321492": {
+  "steps": 243,
+  "links": 2199959,
+  "links_uphill": 179840,
+  "mean_pct": 10.166881340384887,
+  "pooled_pct": 8.575828199135028,
+  "pooled_without_last_step_pct": 8.564142300070312,
+  "last_pct": {
+   "waves": 77.0034475088968,
+   "mouths": 9.400022241992882,
+   "spreading": 6.412922597864768,
+   "earlier": 7.183607651245552
+  },
+  "fate": {
+   "stands_in_water": 0.038491260473027124,
+   "takes_another_way": 0.033949045610147215,
+   "same_way": 0.0,
+   "under_sea": 0.02922850732067452
+  },
+  "options": [
+   "soil=follow",
+   "lakes=real",
+   "shore=8:own"
+  ]
+ },
+ "river-321492": {
+  "steps": 243,
+  "links": 2251600,
+  "links_uphill": 172318,
+  "mean_pct": 10.138461142265083,
+  "pooled_pct": 8.630010476899082,
+  "pooled_without_last_step_pct": 8.609558524127316,
+  "last_pct": {
+   "waves": 80.01137431957196,
+   "mouths": 7.420002553418679,
+   "spreading": 5.135273157766455,
+   "earlier": 7.4333499692429115
+  },
+  "fate": {
+   "stands_in_water": 0.039725473404266555,
+   "takes_another_way": 0.03641143106091194,
+   "same_way": 0.0,
+   "under_sea": 0.02524770695747232
+  },
+  "options": [
+   "soil=follow",
+   "lakes=real",
+   "shore=8:own:river"
+  ]
+ }
+}

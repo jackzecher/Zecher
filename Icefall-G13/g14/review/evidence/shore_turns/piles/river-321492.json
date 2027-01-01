@@ -1,0 +1,29 @@
+{
+ "seed": 321492,
+ "step": 25000.0,
+ "options": [
+  "soil=follow",
+  "lakes=real",
+  "shore=8:own:river"
+ ],
+ "load_km3": 33.84124082011389,
+ "river_km3": 17.230858250556867,
+ "wave_km3": 16.61038256955702,
+ "stuck_km3": 0.0,
+ "stuck_river_km3": 0.0,
+ "stuck_wave_km3": 0.0,
+ "stuck_river_on_opening_sea_km3": 0.0,
+ "stuck_wave_on_opening_sea_km3": 0.0,
+ "steps_with_any": 1,
+ "points": 0,
+ "above_tide": 0,
+ "over_10_m": 0,
+ "over_100_m": 0,
+ "over_10_m_km3": 0.0,
+ "over_10_m_river_km3": 0.0,
+ "thickest_m": 0.0,
+ "most_left_at_end_of_step_m": 0.0,
+ "left_at_end_of_step_km3": 0.0,
+ "worst_difference_to_book": 0.0,
+ "largest": []
+}

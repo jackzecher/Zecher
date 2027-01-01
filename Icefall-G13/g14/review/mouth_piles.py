@@ -1,7 +1,7 @@
 """Load that finds no way to the sea and is set down where it is: who brought it, how high does it pile up, and what is left at the end of the step? Forms stage 1 with steps.py. The island is not changed by looking.
 Run:  python mouth_piles.py BUILD SEED OUT STEP [options of steps.py]      writes piles.json into OUT
 Or:   python mouth_piles.py BUILD SEED OUT full [half]      runs the whole history of run.py in BUILD with the same looks and saves stages 1, 3 and 6. piles.json then has one part per stage.
-      In a build with shore_turns.py only the last turn of a step is seen, and who brought the load is not separated there (river_km3 is then not the whole river load).
+      In a build with shore_turns.py the volumes cover every turn, but points, heights and thickness only the last turn of a step. Who brought the load is not separated there: all of it is listed as waves.
 The river mouth code can only send on what lies under water at half a metre above the sea of the step and is connected to the open sea. Load on any other point stays on that point (its book 4).
 river: everything that was waiting at the mouths when the waves began. waves: what the attack added. tide: sea level plus 0.5 m. Thickness is load over the area of the point.
 """
