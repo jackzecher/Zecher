@@ -7,7 +7,7 @@ import json,csv,os,sys,subprocess
 from pathlib import Path
 
 
-def compile_joint(src,model,out):
+def compile_joint(src,model,out,fair=False):
     out.mkdir(exist_ok=True)
     root=Path(__file__).resolve().parent
     code=(src/'c10/coupled.cpp').read_text()
@@ -21,6 +21,11 @@ X void audit_pointer(double* r){jointStats=r;}
   // exact flux from committed heights.''')]:
         assert code.count(a)==1
         code=code.replace(a,b)
+    if fair:
+        header=(root/'simultaneous.hpp').read_text()
+        assert header.count('#include "quota.hpp"')==1
+        (out/'fair.hpp').write_text(header.replace('#include "quota.hpp"', '#include "fill.hpp"'))
+        code=code.replace('#include "simultaneous.hpp"','#include "fair.hpp"')
     dest=out/'joint.cpp'
     dest.write_text(code)
     subprocess.run([os.environ.get('CXX','g++'),'-std=c++17','-O3','-march=x86-64','-ffp-contract=off',
@@ -79,11 +84,11 @@ def control(so,x):
     raise ArithmeticError('control did not converge')
 
 
-def main(src,model):
-    out=src/'c12'
-    compile_joint(src,model,out)
+def main(src,model,fair=False):
+    out=src/('c14' if fair else 'c12')
+    compile_joint(src,model,out,fair)
     so=module(out/'joint.so')
-    prior=module(src/'c11/clock.so')
+    prior=module(src/('c12/joint.so' if fair else 'c11/clock.so'))
     zero=load(src/'c9/active1.so')
     xs=[read(src/f'c6/capture{j}.npz') for j in range(2)]
     rows=[];pairs=[];it=[]
@@ -100,7 +105,11 @@ def main(src,model):
             assert b['ok'] and b['active']==0 and b['water_m3']==0
             for key in WRITES:assert a[key].tobytes()==y[key].tobytes(),key
             cache[:]=False
-            ref,old=control(prior,z)
+            if fair:
+                ref,old=solve(prior,z,'full',cache.copy(),[])
+                assert ref['ok']
+            else:
+                ref,old=control(prior,z)
             configs=[('native',{}),('other',dict(ord=xs[1-j]['ord'])),('by_depth',dict(ord=depth)),
                      ('neighbors',csr),('both',{**csr,'ord':depth})]
             for walk,change in configs:
@@ -131,5 +140,6 @@ def main(src,model):
 
 
 if __name__=='__main__':
-    main(*map(Path,sys.argv[1:]))
+    assert len(sys.argv)==3 or (len(sys.argv)==4 and sys.argv[3]=='--fair')
+    main(Path(sys.argv[1]),Path(sys.argv[2]),len(sys.argv)==4)
 
