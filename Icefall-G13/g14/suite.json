@@ -1,0 +1,385 @@
+{
+ "python": "3.12.16",
+ "files": [
+  "arrival/test_arrival.py",
+  "coast/test_ledger.py",
+  "coast/test_mouths.py",
+  "coincidence/test_coincidence.py",
+  "coverage/test_check.py",
+  "ecology/test_aquifer.py",
+  "ecology/test_cover.py",
+  "ecology/test_storms.py",
+  "escarpment/test_continuous.py",
+  "escarpment/test_escarpment.py",
+  "evacuation/test_budget.py",
+  "exposure/test_paths.py",
+  "exposure_time/test_batch.py",
+  "exposure_time/test_forcing.py",
+  "exposure_time/test_gate.py",
+  "exposure_time/test_tables.py",
+  "fabric/test_fabric.py",
+  "field/test_field.py",
+  "flow/test_hydraulics.py",
+  "front/test_front.py",
+  "hydro2d/test_energy.py",
+  "hydro2d/test_flume.py",
+  "join/test_join.py",
+  "lakes/test_census.py",
+  "lakes/test_fence.py",
+  "lakes/test_outlet.py",
+  "lakes/test_reach.py",
+  "lowrelief/breadth/test_width.py",
+  "lowrelief/extension/test_contrast.py",
+  "lowrelief/relief_class/test_high.py",
+  "lowrelief/relief_class/test_profile.py",
+  "lowrelief/shelf/test_maps.py",
+  "lowrelief/shelf/test_packet.py",
+  "lowrelief/shelf/test_tins.py",
+  "lowrelief/test_lowrelief.py",
+  "mesh/test_pairing.py",
+  "oblique/test_oblique.py",
+  "platform/test_breaking.py",
+  "platform/test_platform.py",
+  "platform/test_transect.py",
+  "pressure/test_head.py",
+  "regolith/test_terminal.py",
+  "relief/test_relief.py",
+  "seasons/test_daily.py",
+  "seasons/test_snow.py",
+  "succession/test_guilds.py",
+  "supply/test_route.py",
+  "supply/test_trace.py",
+  "terraincheck/test_terrain.py",
+  "transient/test_implicit.py",
+  "transport/test_transport.py",
+  "twins/test_contrast.py",
+  "uplift/test_history.py",
+  "upwind/test_finite.py",
+  "upwind/test_krylov.py",
+  "upwind/test_upwind.py",
+  "valley/test_boundaries.py",
+  "valley/test_energy.py",
+  "valley/test_events.py",
+  "valley/test_inlet.py",
+  "valley/test_intervals.py",
+  "valley/test_rays.py",
+  "valley/test_side.py",
+  "valley/test_transfer.py",
+  "valley/test_water.py"
+ ],
+ "separate": [
+  "numerics/test_operators.py",
+  "numerics/test_pond_stage.py",
+  "performance/test_history.py",
+  "till/test_basal.py",
+  "till/test_carrier.py",
+  "till/test_contact.py",
+  "till/test_evidence.py",
+  "till/test_flux.py",
+  "till/test_irregular.py",
+  "till/test_pressure.py",
+  "till/test_remesh.py",
+  "till/test_response.py",
+  "till/test_storage.py",
+  "till/test_till.py",
+  "twins/test_view.py"
+ ],
+ "suites": [
+  {
+   "directory": "arrival",
+   "count": 11,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 3.547
+  },
+  {
+   "directory": "coast",
+   "count": 4,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 4.736
+  },
+  {
+   "directory": "coincidence",
+   "count": 8,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 8.131
+  },
+  {
+   "directory": "coverage",
+   "count": 4,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 0.816
+  },
+  {
+   "directory": "ecology",
+   "count": 18,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 48.64
+  },
+  {
+   "directory": "escarpment",
+   "count": 43,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 48.479
+  },
+  {
+   "directory": "evacuation",
+   "count": 10,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 5.823
+  },
+  {
+   "directory": "exposure",
+   "count": 5,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 8.662
+  },
+  {
+   "directory": "exposure_time",
+   "count": 27,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 20.801
+  },
+  {
+   "directory": "fabric",
+   "count": 3,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 1.166
+  },
+  {
+   "directory": "field",
+   "count": 12,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 2.113
+  },
+  {
+   "directory": "flow",
+   "count": 10,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 6.719
+  },
+  {
+   "directory": "front",
+   "count": 12,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 1.766
+  },
+  {
+   "directory": "hydro2d",
+   "count": 13,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 4.689
+  },
+  {
+   "directory": "join",
+   "count": 12,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 2.003
+  },
+  {
+   "directory": "lakes",
+   "count": 15,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 8.803
+  },
+  {
+   "directory": "lowrelief",
+   "count": 8,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 2.729
+  },
+  {
+   "directory": "lowrelief/breadth",
+   "count": 4,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 2.902
+  },
+  {
+   "directory": "lowrelief/extension",
+   "count": 7,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 3.197
+  },
+  {
+   "directory": "lowrelief/relief_class",
+   "count": 12,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 8.13
+  },
+  {
+   "directory": "lowrelief/shelf",
+   "count": 22,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 14.611
+  },
+  {
+   "directory": "mesh",
+   "count": 3,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 2.426
+  },
+  {
+   "directory": "oblique",
+   "count": 13,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 2.904
+  },
+  {
+   "directory": "platform",
+   "count": 16,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 19.497
+  },
+  {
+   "directory": "pressure",
+   "count": 8,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 12.97
+  },
+  {
+   "directory": "regolith",
+   "count": 5,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 4.719
+  },
+  {
+   "directory": "relief",
+   "count": 12,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 3.545
+  },
+  {
+   "directory": "seasons",
+   "count": 18,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 7.286
+  },
+  {
+   "directory": "succession",
+   "count": 13,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 24.273
+  },
+  {
+   "directory": "supply",
+   "count": 12,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 16.037
+  },
+  {
+   "directory": "terraincheck",
+   "count": 18,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 17.692
+  },
+  {
+   "directory": "transient",
+   "count": 8,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 8.906
+  },
+  {
+   "directory": "transport",
+   "count": 11,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 4.925
+  },
+  {
+   "directory": "twins",
+   "count": 4,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 1.738
+  },
+  {
+   "directory": "uplift",
+   "count": 3,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 3.28
+  },
+  {
+   "directory": "upwind",
+   "count": 17,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 10.487
+  },
+  {
+   "directory": "valley",
+   "count": 41,
+   "code": 0,
+   "clean": true,
+   "exceptions": [],
+   "seconds": 7.422
+  }
+ ]
+}
