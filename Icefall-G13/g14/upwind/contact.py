@@ -56,8 +56,21 @@ def run(build,ref,capture,changed,dest):
     i=WATCH
     report=dict(target=i,vertex_count=len(xx[0]['rec']),changes={},same=[],outputs={},traces={},comparisons={})
     changed_inputs=[]
+    # Topology is the receiver relation. Its traversal order is a separate,
+    # discrete input. Check both permutations and reverse each in isolation.
+    topology=xx[0]['rec']
+    np.testing.assert_array_equal(topology,xx[1]['rec'])
+    for branch in xx:
+        seq=branch['ord']
+        np.testing.assert_array_equal(np.sort(seq),np.arange(len(seq)))
+        inverse=np.argsort(seq)
+        active=branch['ocean']==0
+        assert np.all(inverse[topology[active]]<inverse[active])
+    moved=np.flatnonzero(xx[0]['ord']!=xx[1]['ord'])
+    report['order']=dict(indices=moved.tolist(),ids=[x['ord'][moved].tolist() for x in xx],checks={})
     for k in KEYS:
         a,b=xx[0][k],xx[1][k]
+        if k=='ord':continue
         if np.array_equal(a,b):report['same'].append(k)
         else:
             if k in CONST:raise ArithmeticError('Topology or geometry differs: '+k)
@@ -78,6 +91,10 @@ def run(build,ref,capture,changed,dest):
                 if tag=='C6' and k==j:check(x,y)
                 saved[code]=y
                 report['outputs'][code]=dict(**summary(x,y,i),lib=sha(path))
+                alt=call(func,{**x,'ord':xx[1-k]['ord']})
+                report['order']['checks'][code]=dict(fields_changed=sorted(
+                    u for u in WRITES if alt[u].tobytes()!=y[u].tobytes()),
+                    bed=difference(alt['bed'],y['bed']),passes=alt['passes'])
                 if j==1:
                     traced,records,inconsistent=inspect(changed/f'{tag}.so',x,i)
                     for name in WRITES:assert traced[name].tobytes()==y[name].tobytes(),name
@@ -107,7 +124,7 @@ def run(build,ref,capture,changed,dest):
                     record(f'from{j}_swap_{key}_{where}',j,{**xx[j],key:arr},tag)
     def between(a,b,f):
         if f==0:return a
-        if f==1:return b
+        if f==1:return {**b,'ord':a['ord']}
         return {**a,**{k:a[k]+f*(b[k]-a[k]) for k in changed_inputs}}
     for tag in ['C6','C7']:
         last=None
