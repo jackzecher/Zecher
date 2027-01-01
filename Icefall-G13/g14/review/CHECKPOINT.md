@@ -28,6 +28,8 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **What the low flat ground is made of:** done. See `LOW_GROUND.md`. Raised seabed is no gentler than old land, and slope follows the uplift, which is an input.
 - **GPT task 19, halving stages 1 to 3 only:** done. See `EARLY_STEPS.md`. Nearly all of the effect of full halving for 1.3 times the work, but not settled. Not proposed for use.
 - **GPT task 20, what still depends on the step in stage 1:** done, same file. Main cause: waves act in one bunch per step, at one sea level. Task 21 shows that it takes both. Uplift and shore sand are not what has to come between the attacks. Redrawing the map of the sea changes nothing. Rivers, soil and slopes are untested. Next idea, not built: let waves take turns with the other processes every 12,500 years or less, each time with its own sea level, then run a whole history.
+- **GPT task 21, paired wave test:** done, `EARLY_STEPS.md`. Diagnosis only. The two mixed rows move wave debris and are no basis for a production change.
+- **GPT task 22, check of the S6 stream count:** done. See `STREAMS.md`. The count holds, but 640 of the gauges are only 21 stretches.
 - **Next steps when work resumes, in this order.** None is approved yet, and nothing in the engine has been changed.
   1. Build the turn-taking wave attack as a fourth repair and test it in stage 1 on both seeds. Each attack uses the sea level of its date. Controls: `waves=own coastevery=1` and the full-step run.
   2. One whole history per seed with all four repairs, scored with `early_table.py` and `cliffs.py`.
