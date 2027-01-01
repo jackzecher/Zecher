@@ -120,3 +120,37 @@ This is a check of the error's effect, not a target. No model setting will be ch
 7. The histories with real lakes only are closer than the standard ones to the middle of the seven islands in at least four of the seven slope classes, on both seeds.
 
 Limits known in advance: GLO-30 shows tree tops and buildings, which roughens flat ground at 60 m. Three of the islands were under ice, as the model islands were only in part.
+
+**Result, 15:00 UTC.** Share of dry ground below 200 m by slope, percent:
+
+| | 0 to 2° | 2 to 4° | 4 to 6° | 6 to 8° | 8 to 12° | 12 to 20° | over 20° | Median slope of all land |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Stewart | 12 | 12 | 13 | 12 | 20 | 23 | 8 | 9.5° |
+| Auckland | 3 | 7 | 8 | 10 | 19 | 29 | 24 | 13.6° |
+| Great Barrier | 6 | 4 | 5 | 7 | 18 | 37 | 23 | 15.0° |
+| Arran | 9 | 14 | 15 | 13 | 20 | 20 | 10 | 9.0° |
+| Mull | 11 | 15 | 15 | 14 | 20 | 18 | 7 | 8.9° |
+| Skye | 10 | 19 | 19 | 15 | 18 | 13 | 5 | 7.3° |
+| Flinders | 56 | 19 | 9 | 5 | 6 | 4 | 1 | 1.8° |
+| **Middle of the seven** | **10** | **14** | **13** | **12** | **19** | **20** | **8** | **9.0°** |
+| 281115, standard | 8 | 19 | 22 | 12 | 15 | 14 | 10 | 13.7° |
+| 281115, real lakes | 14 | 17 | 13 | 9 | 11 | 14 | 22 | **20.6°** |
+| 321492, standard | 8 | 16 | 17 | 14 | 18 | 15 | 11 | 14.7° |
+| 321492, real lakes | 10 | 15 | 12 | 10 | 13 | 16 | 24 | **22.3°** |
+
+- **Guess 6 is false.** Stewart, Arran and Mull have their peak per degree at 4 to 6° too. Four of seven do not, I had said five.
+- **Guess 7 is false.** Real lakes are closer in 3 of 7 classes on 281115 and in 4 on 321492. They are closer at 2 to 6° and much too steep above 20°.
+- **With real lakes only, both model islands are steeper as a whole than all seven real ones.** So the error stands in for hill smoothing that the model is missing. It gives about the right amount, in the wrong way: it strips soil in stripes.
+
+Most of this land is lower than the model islands, which reach 1,370 to 1,530 m against 587 to 976 m here. That makes whole-island slopes hard to compare. The low ground is the fairer part.
+
+## All three repairs together, registered 15:00 UTC
+
+Seen before this: with both step repairs of [STEPS.md](STEPS.md) and the lake rule as it is, median slope is 7.5 and 8.6° and gentle land 50 and 42% of the island. More rock turns to soil there, and that soil can creep. So the smoothing could come from soil instead of from the error.
+
+Full histories, both seeds, standard steps, original rock: split wave attack, soil that forms while it is carried off, and lake mobility only on real lakes.
+
+8. Gentle lowland is at least as large as in the standard histories on both seeds (57.6 and 34.5 km²).
+9. Bare ground is below 10% and thin soil next to thick below 4% of neighbours on both seeds.
+10. The median slope of all land lies between 8 and 15° on both seeds.
+11. Mean height is below 215 m on both seeds, against about 261 m. That is a cost.

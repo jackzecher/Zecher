@@ -1,0 +1,299 @@
+{
+ "edges": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  12,
+  20,
+  91
+ ],
+ "real": {
+  "Stewart": {
+   "land_km2": 1697.6,
+   "highest": 976,
+   "low_km2": 1105.7,
+   "classes": [
+    12.1,
+    11.9,
+    12.7,
+    12.1,
+    20.2,
+    23.0,
+    8.0
+   ],
+   "peak": "4 to 6",
+   "gentle_share_of_land": 31.8,
+   "median_slope": 9.5,
+   "tiles": [
+    "Copernicus_DSM_COG_10_S48_00_E167_00_DEM.tif",
+    "Copernicus_DSM_COG_10_S48_00_E168_00_DEM.tif",
+    "Copernicus_DSM_COG_10_S47_00_E167_00_DEM.tif",
+    "Copernicus_DSM_COG_10_S47_00_E168_00_DEM.tif"
+   ]
+  },
+  "Auckland": {
+   "land_km2": 464.5,
+   "highest": 646,
+   "low_km2": 241.8,
+   "classes": [
+    2.9,
+    7.1,
+    8.3,
+    9.6,
+    19.4,
+    29.1,
+    23.7
+   ],
+   "peak": "8 to 12",
+   "gentle_share_of_land": 14.5,
+   "median_slope": 13.6,
+   "tiles": [
+    "Copernicus_DSM_COG_10_S51_00_E165_00_DEM.tif",
+    "Copernicus_DSM_COG_10_S51_00_E166_00_DEM.tif"
+   ]
+  },
+  "Great Barrier": {
+   "land_km2": 283.9,
+   "highest": 587,
+   "low_km2": 226.2,
+   "classes": [
+    6.3,
+    4.2,
+    5.1,
+    6.5,
+    18.0,
+    36.6,
+    23.2
+   ],
+   "peak": "12 to 20",
+   "gentle_share_of_land": 17.7,
+   "median_slope": 15.0,
+   "tiles": [
+    "Copernicus_DSM_COG_10_S37_00_E175_00_DEM.tif",
+    "Copernicus_DSM_COG_10_S36_00_E175_00_DEM.tif"
+   ]
+  },
+  "Arran": {
+   "land_km2": 430.6,
+   "highest": 864,
+   "low_km2": 207.5,
+   "classes": [
+    8.7,
+    13.8,
+    14.8,
+    13.0,
+    20.0,
+    20.1,
+    9.5
+   ],
+   "peak": "4 to 6",
+   "gentle_share_of_land": 24.3,
+   "median_slope": 9.0,
+   "tiles": [
+    "Copernicus_DSM_COG_10_N55_00_W006_00_DEM.tif",
+    "Copernicus_DSM_COG_10_N55_00_W005_00_DEM.tif"
+   ]
+  },
+  "Mull": {
+   "land_km2": 889.8,
+   "highest": 956,
+   "low_km2": 561.4,
+   "classes": [
+    10.8,
+    15.1,
+    15.1,
+    13.7,
+    20.1,
+    17.9,
+    7.2
+   ],
+   "peak": "4 to 6",
+   "gentle_share_of_land": 34.6,
+   "median_slope": 8.9,
+   "tiles": [
+    "Copernicus_DSM_COG_10_N56_00_W007_00_DEM.tif",
+    "Copernicus_DSM_COG_10_N56_00_W006_00_DEM.tif"
+   ]
+  },
+  "Skye": {
+   "land_km2": 1647.3,
+   "highest": 946,
+   "low_km2": 1162.6,
+   "classes": [
+    10.4,
+    19.2,
+    19.0,
+    15.1,
+    18.3,
+    12.6,
+    5.4
+   ],
+   "peak": "2 to 4",
+   "gentle_share_of_land": 45.0,
+   "median_slope": 7.3,
+   "tiles": [
+    "Copernicus_DSM_COG_10_N56_00_W008_00_DEM.tif",
+    "Copernicus_DSM_COG_10_N56_00_W007_00_DEM.tif",
+    "Copernicus_DSM_COG_10_N56_00_W006_00_DEM.tif",
+    "Copernicus_DSM_COG_10_N57_00_W008_00_DEM.tif",
+    "Copernicus_DSM_COG_10_N57_00_W007_00_DEM.tif",
+    "Copernicus_DSM_COG_10_N57_00_W006_00_DEM.tif"
+   ]
+  },
+  "Flinders": {
+   "land_km2": 1308.1,
+   "highest": 763,
+   "low_km2": 1235.7,
+   "classes": [
+    56.1,
+    18.5,
+    9.4,
+    5.3,
+    5.5,
+    4.1,
+    1.0
+   ],
+   "peak": "0 to 2",
+   "gentle_share_of_land": 84.4,
+   "median_slope": 1.8,
+   "tiles": [
+    "Copernicus_DSM_COG_10_S41_00_E147_00_DEM.tif",
+    "Copernicus_DSM_COG_10_S41_00_E148_00_DEM.tif",
+    "Copernicus_DSM_COG_10_S40_00_E147_00_DEM.tif",
+    "Copernicus_DSM_COG_10_S40_00_E148_00_DEM.tif"
+   ]
+  }
+ },
+ "model": {
+  "std281": {
+   "land_km2": 158.6,
+   "highest": 1526,
+   "low_km2": 93.7,
+   "classes": [
+    8.0,
+    19.3,
+    22.2,
+    12.2,
+    14.6,
+    13.7,
+    10.2
+   ],
+   "peak": "4 to 6",
+   "gentle_share_of_land": 36.4,
+   "median_slope": 13.7
+  },
+  "ponds281": {
+   "land_km2": 157.8,
+   "highest": 1493,
+   "low_km2": 90.8,
+   "classes": [
+    13.8,
+    17.2,
+    13.0,
+    9.2,
+    10.8,
+    14.1,
+    22.0
+   ],
+   "peak": "2 to 4",
+   "gentle_share_of_land": 30.6,
+   "median_slope": 20.6
+  },
+  "std321": {
+   "land_km2": 108.7,
+   "highest": 1412,
+   "low_km2": 62.3,
+   "classes": [
+    8.3,
+    15.8,
+    17.0,
+    14.2,
+    18.2,
+    15.2,
+    11.3
+   ],
+   "peak": "4 to 6",
+   "gentle_share_of_land": 31.7,
+   "median_slope": 14.7
+  },
+  "ponds321": {
+   "land_km2": 108.3,
+   "highest": 1368,
+   "low_km2": 60.9,
+   "classes": [
+    10.2,
+    15.0,
+    12.4,
+    9.6,
+    13.3,
+    15.8,
+    23.7
+   ],
+   "peak": "2 to 4",
+   "gentle_share_of_land": 26.6,
+   "median_slope": 22.3
+  },
+  "half281": {
+   "land_km2": 167.5,
+   "highest": 1668,
+   "low_km2": 101.8,
+   "classes": [
+    7.5,
+    17.5,
+    20.7,
+    14.5,
+    13.3,
+    12.8,
+    13.7
+   ],
+   "peak": "4 to 6",
+   "gentle_share_of_land": 36.6,
+   "median_slope": 14.7
+  },
+  "both281": {
+   "land_km2": 169.1,
+   "highest": 1495,
+   "low_km2": 120.3,
+   "classes": [
+    4.3,
+    18.6,
+    28.9,
+    19.2,
+    16.4,
+    8.6,
+    4.0
+   ],
+   "peak": "4 to 6",
+   "gentle_share_of_land": 50.5,
+   "median_slope": 7.5
+  },
+  "both321": {
+   "land_km2": 119.1,
+   "highest": 1362,
+   "low_km2": 78.1,
+   "classes": [
+    6.5,
+    13.8,
+    20.7,
+    22.7,
+    22.4,
+    9.0,
+    4.9
+   ],
+   "peak": "6 to 8",
+   "gentle_share_of_land": 41.8,
+   "median_slope": 8.6
+  }
+ },
+ "middle_of_real": [
+  10.4,
+  13.8,
+  12.7,
+  12.1,
+  19.4,
+  20.1,
+  8.0
+ ]
+}
