@@ -29,3 +29,45 @@ The wall test is the independent surface.py at collaborator commit 081ebd580c9c2
 * [Original precision failure](evidence/321492-roundoff.json)
 * [Corrected precision replay](evidence/321492-compare.json)
 * [Curved route and matched G13 observer](evidence/321492-curve.json)
+
+## Matched two-island results with frozen water levels
+
+January 1, 2027. The terrain transfer and the choice of route have different effects. Counts refer to transects. A transect is a cross section at one of three original fractions of a segment. Several can belong to the same dry stretch.
+
+| Seed | Terrain and route | Exposed drop >5 cm | Dry transects | New dry transects | New without any path | Original windows without any path |
+|---|---|---:|---:|---:|---:|---:|
+| 281115 | Original | 57.81% | 49 | – | – | 28 |
+| 281115 | Native, curved | 12.73% | 207 | 164 | 121 | 23 |
+| 281115 | Native, straight | 10.63% | 276 | 256 | 197 | 15 |
+| 321492 | Original | 58.58% | 31 | – | – | 15 |
+| 321492 | Native, curved | 16.10% | 169 | 144 | 122 | 9 |
+| 321492 | Native, straight | 13.13% | 196 | 181 | 152 | 14 |
+
+The original windows stay at their original world coordinates. Repeating the straight-route checks at the corresponding moved coordinates gives 14 and 13 unresolved windows. Progress on the original failures would have looked encouraging in isolation. Each trial creates many more failures elsewhere. On the straight routes the tested cross sections move, so a new failure is defined by the segment and position fraction. The exposed-drop survey draws 20,000 stations per run. Its fraction is a sample statistic, not the length of leaking river. The transfer tests on the two native curves alone comprise 258,787 and 228,197 queries and have maximum absolute differences below 0.25 mm.
+
+[Source checks, changed counts, wall strata and every new dry location](evidence/frozen.json). An entry with bits 0000 has no detected connection on any stencil. Reproduce by adding the original and both trials to the surface checks and then running score.py. On 321492 the redundant relocated check on the unchanged curve was omitted. It is mandatory on the straightened routes.
+
+    for s in 281115 321492; do
+      for g in baseline curve chord; do
+        dst=runs/mesh/$s/$g
+        mkdir -p "$dst"
+        html=$dst/native.html
+        if [ "$g" = baseline ]; then html=../standalone/Icefall-G13.html; fi
+        python /path/to/review/surface.py "$dst/surface.json" "$html" "$s"
+      done
+    done
+    python g14/mesh/score.py runs/mesh runs/mesh/frozen.json
+
+## Recompute stage after changing terrain
+
+Run a paired solve at five longitudinal subdivisions and 24 transverse intervals. This preserves centreline, native terrain, sediment and the exported discharge. The test changes the hydraulic control tables after surveying each native bed. Only the packaging order can change in preparation. It is checked field by field.
+
+    for s in 321492 281115; do
+      dst=runs/mesh/coupled/$s
+      python g14/mesh/coupled.py prepare "$s" "$dst" --native "runs/mesh/$s/curve/native.html"
+      python g14/flow/survey.py "$s" --out "$dst" --html "$dst/input.html" --factor 5
+      python g14/mesh/coupled.py solve "$s" "$dst"
+      python g14/flow/observe.py "$dst/solution.html" "$s" "$dst"
+      python /path/to/review/surface.py "$dst/surface.json" "$dst/solution.html" "$s"
+    done
+    python g14/mesh/score.py runs/mesh runs/mesh/coupled.json --coupled
