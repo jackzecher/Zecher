@@ -35,3 +35,18 @@ Two full histories with all steps halved, stock and F1, show whether the hole de
 No limit will be tuned to a wanted depth. 60 and 120 m only repeat the yearly limit of the shorter shipped steps.
 
 **Already seen:** the 750-year runs, stock and F1, including the hole's depth over time. **Exact replay:** from stage 4 both repeat the saved stage 5 bit for bit in ground, loose rock, uplift, ice cut, slides, rivers, debris on ice, and ice, with the measuring code switched on.
+
+## Follow-up, registered 12:55 UTC before any of it was run
+
+**Seen so far:** all 26 runs above, and the two half-step histories. Every F1 restart forms the hole. The full F1 history with half steps does not. On a 250 m grid its only large rock loss is a small one elsewhere, and it keeps the mountain. So the state at −60,000 years may decide, and one history cannot tell the time step from luck.
+
+| New runs, all F1 | Purpose |
+|---|---|
+| Three more full half-step histories, built with the other three rounding variants from [task 11](ABUNDANCE.md) | four half-step histories against four standard ones |
+| Half-step stage 4, then stage 5 at 750 years, draws 0, 1, 2, and at 375 years, draws 1, 2 | does a standard stage 5 bring the collapse back? |
+| The same at 375 years, draw 0 | exact replay check against the saved half-step stage 5 |
+| Standard stage 4 of `nofuse` and `o2`, then stage 5 at 375 years | do other standard states still collapse with half steps? |
+
+**Guesses:** 5. At least one of the three new half-step histories loses the mountain. 6. Starting from the half-step stage 4, none of the five new restarts forms a hole below −100 m. 7. Both standard states still collapse at 375 years.
+
+**What counts as the collapse:** over 1 km³ of rock lost within one stage in a connected patch of 250 m squares that each sank more than 75 m, within 2 km of (21, 17.5) km.
