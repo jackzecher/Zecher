@@ -152,3 +152,13 @@ Test on 281115, stage 1, with the split wave attack (`coast=N:shared`, parts of 
 14. With both repairs, rock turned to soil and mean height change by less than 15% from 12,500 to 6,250 years. Without the soil repair soil changes by more than 30%.
 
 If the repaired series does not come together, the repair fails.
+
+## The strict check and full histories, registered 14:04 UTC
+
+Seen before this: with both repairs rock turned to soil is 133, 151 and 155 km³ at 25,000, 12,500 and 6,250 years, mean height 164, 144 and 146 m. So guesses 13 and 14 hold. A series can settle on a wrong value. The unchanged model with very short steps must arrive at the same place.
+
+Unchanged model, 281115, stage 1, at 1,562.5 and 781.25 years. Both repairs at 1,562.5 years. Then full histories with both repairs ([`coast_split.py`](coast_split.py), then [`soil_follow.py`](soil_follow.py)), both seeds, standard and halved steps.
+
+15. At 781.25 years the unchanged model makes 140 to 170 km³ of soil, and its mean height is 130 to 160 m. If it settles outside both ranges, the soil repair is wrong.
+16. In full histories with both repairs, halving the steps changes today's land area, mean height and mean loose material by less than a third of what it changes in the unchanged model.
+17. With both repairs today's island is lower than G13 on both seeds. That is a cost, because the rates were set with long steps.
