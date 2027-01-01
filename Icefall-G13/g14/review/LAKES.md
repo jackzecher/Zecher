@@ -6,6 +6,62 @@ January 1, 2027, 14:39 UTC. Found while answering GPT's question how much bare g
 
 **In every step the beach and lake routine also spreads the soil on dry slopes.** On today's 281115 it treats 26.3 km² of dry ground as lake, against 0.25 km² of real ponds. That single call makes almost half of all bare ground and 90% of the isolated bare spots.
 
+**In whole histories without the rule the soil becomes continuous, but gentle lowland shrinks by a sixth.** So the fix is right and not enough: part of the gentle lowland existed only because this error smoothed low hills.
+
+![Four pairs of maps: with the engine as it is, bare ground forms stripes along the contours. With real lakes only, soil is continuous and bare ground sits in compact areas](evidence/lakes/lakes.jpg)
+
+## Whole histories with lake mobility only on real lakes
+
+One new history per seed, original rock, standard steps, against four standard histories that differ only in rounding. Nothing else is changed. In particular the wave attack is the original one. Ground under ice keeps the old rule.
+
+| Today | 281115, standard (4) | 281115, real lakes | 321492, standard (4) | 321492, real lakes |
+|---|---:|---:|---:|---:|
+| **Soil** | | | | |
+| Bare ground, under 5 cm, % | 21.7 to 22.1 | **10.1** | 24.1 to 24.6 | **12.9** |
+| Isolated bare points | 3,327 to 3,555 | **437** | 2,662 to 2,729 | **277** |
+| Thin (3 cm) next to thick (15 cm), % of neighbours | 15.4 to 15.8 | **2.9** | 16.8 to 17.0 | **3.0** |
+| Separate patches of soil | 2,336 to 2,505 | **790** | 1,708 to 1,770 | **632** |
+| Loose material on land, million m³ | 248 to 264 | 381 | 181 to 190 | 239 |
+| **Water** | | | | |
+| Rivers over 0.1 m³/s, km | 96 to 100 | 106 | 57 to 61 | 69 |
+| Rivers over 0.5 m³/s, km | 34 to 37 | 42 | 12 to 15 | 15 |
+| Lakes, km² | 0.40 to 0.62 | 0.88 | 0.29 to 0.40 | 0.34 |
+| **Ground** | | | | |
+| Land, km² | 158.0 to 158.5 | 157.6 | 107.9 to 108.6 | 107.7 |
+| Mean height, m | 260 to 262 | 250 | 261 to 264 | 259 |
+| Median slope, ° | 13.1 to 13.3 | **21.3** | 14.4 to 14.7 | **23.1** |
+| **Gentle lowland, km²** | 57.6 to 58.6 | **48.3** | 34.5 to 35.5 | **28.8** |
+| Flat ground under 2°, % | 4.4 to 5.6 | 8.2 | 4.7 to 5.2 | 6.1 |
+| Ground over 50°, % | 3.9 to 4.2 | 3.4 | 5.5 to 5.9 | 5.6 |
+| **Run** | | | | |
+| Largest mass error, any step | 5e-11 | 4e-11 | 2e-10 | 2e-10 |
+| Processor time, s | 608, 610 | 543 | 529, 524 | 475 |
+
+**Where the lowland goes** ([`low_slopes.py`](low_slopes.py), dry ground below 200 m on 60 m cells, km²):
+
+| Slope | 0 to 2° | 2 to 4° | 4 to 6° | 6 to 8° | 8 to 12° | 12 to 20° | over 20° |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 281115, standard | 7.5 | 18.1 | 20.8 | 11.4 | 13.7 | 12.8 | 9.5 |
+| 281115, real lakes | 12.5 | 15.6 | 11.8 | 8.4 | 9.8 | 12.8 | 19.9 |
+| 321492, standard | 5.2 | 9.9 | 10.6 | 8.9 | 11.3 | 9.5 | 7.0 |
+| 321492, real lakes | 6.3 | 9.2 | 7.5 | 5.9 | 8.1 | 9.6 | 14.4 |
+
+Low ground splits into flatter plains and steeper hills. The even ramps of 4 to 12° were made by the spreading. Most of the lost gentle cells are still low and dry today, but steeper: 11.3 of 14.6 km² and 7.6 of 9.8.
+
+**Ice.** Points under more than 5 m of ice keep the old rule, so this test does not exclude them. On standard 281115 they are 0.01 km² today, 2.5 km² at 22,000 years ago near the last peak of ice, against 58.2 km² of dry ground, and 0.9 against 87.4 km² at 60,000 years ago. Exposed sea floor counts as dry ground here. Dunes also keep the old rule.
+
+**Stage 1.** The rule hardly matters for the results on step length. At 25,000 and 6,250 years rock turned to soil is 22 and 85 km³ on 281115 with and without it, rock removed by waves 172 and 72 against 173 and 72.
+
+## Guesses against results
+
+| | Guess | Result |
+|---|---|---|
+| 1 | Less rock turns to soil in stage 1 and land stands higher | **False.** In four runs soil changes by 1.3 km³ at most and mean height by −5.7 to +1.4 m |
+| 2 | Bare ground below 16%, isolated bare spots down by over 80% | True: 10.1 and 12.9%, down by 87 and 90% |
+| 3 | Loose cover on land thicker by more than a quarter | True: +50% and +30% |
+| 4 | Gentle lowland shrinks by less than 3 km² | **False:** −9.5 and −6.1 km² |
+| 5 | Halving the steps changes bare ground by less than 4 points | running |
+
 ## Cause
 
 `engine/form.py`, in `advance`, just before the spreading call:
@@ -35,7 +91,8 @@ The replay with the engine unchanged gives back the saved values, 21.8, 24.4 and
 
 ## Limits
 
-- This shows what one step does on finished islands. The rule acts in all 865 steps of a history. What the whole history looks like without it is not known yet.
+- One history per seed without the rule. The standard group shows how much rounding alone changes, and every difference named here lies far outside it.
+- No comparison with real terrain yet. Whether the steeper low hills or the old ramps are closer to nature is open.
 - Isolated bare spot here means a point with under 5 cm of cover whose neighbours all have more, at least two points from the sea.
 - No engine file is changed.
 

@@ -1,0 +1,82 @@
+{
+ "edges": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  12,
+  20,
+  91
+ ],
+ "runs": [
+  "b06/Icefall-G13/runs/second/v4/281115",
+  "t14/ponds/281115",
+  "t11/Icefall-G13/runs/rock/stock-nofuse/281115"
+ ],
+ "classes_km2": {
+  "standard": [
+   7.53,
+   18.08,
+   20.77,
+   11.4,
+   13.66,
+   12.8,
+   9.53
+  ],
+  "new": [
+   12.52,
+   15.63,
+   11.8,
+   8.37,
+   9.79,
+   12.76,
+   19.93
+  ],
+  "other standard": [
+   6.66,
+   19.0,
+   20.33,
+   11.89,
+   14.05,
+   12.27,
+   9.85
+  ]
+ },
+ "new against standard": {
+  "gentle_standard": 57.78,
+  "gentle": 48.32,
+  "kept": 43.17,
+  "lost": 14.61,
+  "gained": 5.15,
+  "lost_now_sea_or_lake": 2.55,
+  "lost_now_over_200m": 0.79,
+  "lost_now_steeper": 11.27,
+  "steeper_to_12": 5.49,
+  "steeper_to_20": 3.5,
+  "steeper_over_20": 2.28,
+  "median_slope_before": 5.9,
+  "median_slope_after": 12.2,
+  "mean_loose_before": 2.06,
+  "mean_loose_after": 2.41,
+  "mean_height_change": 2.3
+ },
+ "other standard against standard": {
+  "gentle_standard": 57.78,
+  "gentle": 57.88,
+  "kept": 52.55,
+  "lost": 5.22,
+  "gained": 5.33,
+  "lost_now_sea_or_lake": 1.35,
+  "lost_now_over_200m": 0.08,
+  "lost_now_steeper": 3.79,
+  "steeper_to_12": 3.21,
+  "steeper_to_20": 0.48,
+  "steeper_over_20": 0.1,
+  "median_slope_before": 6.9,
+  "median_slope_after": 9.2,
+  "mean_loose_before": 2.41,
+  "mean_loose_after": 1.29,
+  "mean_height_change": 1.4
+ }
+}

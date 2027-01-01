@@ -1,7 +1,7 @@
 """Does the lake rule also catch dry slopes? In form.advance inland ground counts as lake where the water level minus the bed exceeds 0.08 m. The water level comes from the routing at the start of the step, where on dry ground it equals the old bed.
 So dry ground that other processes lowered by more than 8 cm during the step gets lake mobility, up to 6 m2 a year, and spread_pc moves its loose cover.
 Here every inland point with lake mobility is sorted at the spread_pc call: pond (water stood there at routing), ice, or dry (neither). Then the same step is run again with the mobility of the dry points set to zero in that one call.
-Run:  python dry_lakes.py BUILD OUT.json STEP_YEARS NAME=FOLDER [NAME=FOLDER ...]      each folder holds stage6.npz. Engine files are not changed.
+Run:  python dry_lakes.py BUILD OUT.json STEP_YEARS NAME=FOLDER [NAME=FOLDER ...]      each folder holds stage6.npz. FOLDER/stage5.npz replays the end of that stage instead. Engine files are not changed.
 """
 import ctypes as ct, json, os, sys, tempfile
 from pathlib import Path
@@ -34,10 +34,10 @@ def main(build, target, dt, *runs):
     for a in runs:
         n, d = a.split('='); rep[n] = {}
         for name, real in (('engine', False), ('dry points off', True)):
-            x = form.lib = Lakes(lib, real); I = form.Island.load(Path(d) / 'stage6.npz', Path(tmp) / f'{n}{real}'); x.isl = I; I.shot = lambda: None; M, A = I.mesh, I.mesh.area; row = np.repeat(np.arange(M.N), np.diff(M.p)); land = I.f['bed'] > 0
+            x = form.lib = Lakes(lib, real); I = form.Island.load(Path(d) if d.endswith('.npz') else Path(d) / 'stage6.npz', Path(tmp) / f'{n}{real}'); x.isl = I; I.shot = lambda: None; M, A = I.mesh, I.mesh.area; row = np.repeat(np.arange(M.N), np.diff(M.p)); land = I.f['bed'] > 0
             near = np.zeros(M.N, bool); near[row[~land[M.nb]]] = True
             def look(): b = I.f['sed'] < .05; c = np.ones(M.N, bool); c[row[b[M.nb]]] = False; return dict(bare_pct=round(float(100 * A[b & land].sum() / A[land].sum()), 2), lone=int((b & c & land & ~near).sum()))
-            k = 1 if dt > 250 else 2; I.t = -k * dt; I.step -= k; was = look()
+            k = 1 if dt > 250 else 2; I.t -= k * dt; I.step -= k; was = look()
             for _ in range(k): r = I.advance(dt)
             e = x.note[-1]; rep[n][name] = dict(before=was, after=look(), mass_error=float(r[6]), **e); q = e['km2']
             print('%-12s %-15s bare %.1f -> %.1f%%  lone %d -> %d | active lake ground km2: pond %.2f ice %.2f dry %.2f | moved on land %.0f m3, %.0f from dry | newly bare %.2f km2, %.2f dry | err %.0e' % (n, name, was['bare_pct'], rep[n][name]['after']['bare_pct'], was['lone'], rep[n][name]['after']['lone'], q['pond'], q['ice'], q['dry'], e['moved_m3'], e['from_dry_m3'], e['newly_bare_km2'], e['newly_bare_dry_km2'], r[6]), flush=True)
