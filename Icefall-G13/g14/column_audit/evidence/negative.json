@@ -1,0 +1,325 @@
+{
+ "reference": {
+  "valid": 1,
+  "examined": 128,
+  "rock": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "cut_m": [
+   0.02960526770674173,
+   0.8362661019187115,
+   1.4037032337536708,
+   1.8223121933288233,
+   1.8987997286255265,
+   0.20775927090200452,
+   7.394627280572155
+  ],
+  "max_condition": 26.30901440834449,
+  "power_error": [
+   -1.7763568394002505e-15,
+   -2.3092638912203256e-14,
+   5.684341886080802e-14,
+   -1.7763568394002505e-14,
+   0.0,
+   -3.552713678800501e-15,
+   -1.4210854715202004e-14
+  ],
+  "relative_error": 2.3850054503040914e-15,
+  "max_local_depth_error_m": 1.642144952743419e-15,
+  "min_final_slope": 0.15677609991941546,
+  "min_flux_m3yr": 0.021315792748854045
+ },
+ "freeze": [
+  {
+   "index": 0,
+   "rock": [],
+   "next_rock": [
+    0
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": -0.01189327563898096,
+   "tributary_excess_m": -0.0038104833201950683
+  },
+  {
+   "index": 1,
+   "rock": [
+    0
+   ],
+   "next_rock": [
+    1
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": -0.010673630421048491,
+   "tributary_excess_m": -0.003466355395793208
+  },
+  {
+   "index": 2,
+   "rock": [
+    0,
+    1
+   ],
+   "next_rock": [
+    2
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": -0.008001581037119204,
+   "tributary_excess_m": -0.0027124256505901556
+  },
+  {
+   "index": 3,
+   "rock": [
+    0,
+    1,
+    2
+   ],
+   "next_rock": [
+    3
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": -0.0041645088570340105,
+   "tributary_excess_m": -0.0016297799223892184
+  },
+  {
+   "index": 4,
+   "rock": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "next_rock": [
+    4
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": -9.654268439940328e-05,
+   "tributary_excess_m": -0.000481986502674836
+  },
+  {
+   "index": 5,
+   "rock": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "next_rock": [
+    5,
+    6
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": 0.0031215467955921228,
+   "tributary_excess_m": 0.00042601070586734124
+  },
+  {
+   "index": 6,
+   "rock": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "next_rock": [],
+   "next_loose": [
+    6
+   ],
+   "final_junction_excess_m": 0.00010019700760413586,
+   "tributary_excess_m": -0.0001744671766106265
+  }
+ ],
+ "without_freeze": [
+  {
+   "index": 0,
+   "rock": [],
+   "next_rock": [
+    0
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": -0.01189327563898096,
+   "tributary_excess_m": -0.0038104833201950683
+  },
+  {
+   "index": 1,
+   "rock": [
+    0
+   ],
+   "next_rock": [
+    1
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": -0.010673630421048491,
+   "tributary_excess_m": -0.003466355395793208
+  },
+  {
+   "index": 2,
+   "rock": [
+    0,
+    1
+   ],
+   "next_rock": [
+    2
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": -0.008001581037119204,
+   "tributary_excess_m": -0.0027124256505901556
+  },
+  {
+   "index": 3,
+   "rock": [
+    0,
+    1,
+    2
+   ],
+   "next_rock": [
+    3
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": -0.0041645088570340105,
+   "tributary_excess_m": -0.0016297799223892184
+  },
+  {
+   "index": 4,
+   "rock": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "next_rock": [
+    4
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": -9.654268439940328e-05,
+   "tributary_excess_m": -0.000481986502674836
+  },
+  {
+   "index": 5,
+   "rock": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "next_rock": [
+    5,
+    6
+   ],
+   "next_loose": [],
+   "final_junction_excess_m": 0.0031215467955921228,
+   "tributary_excess_m": 0.00042601070586734124
+  },
+  {
+   "index": 6,
+   "rock": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "next_rock": [],
+   "next_loose": [
+    6
+   ],
+   "final_junction_excess_m": 0.00010019700760413586,
+   "tributary_excess_m": -0.0001744671766106265
+  },
+  {
+   "index": 7,
+   "rock": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "next_rock": [],
+   "next_loose": [],
+   "final_junction_excess_m": 0.0001018446246565663,
+   "tributary_excess_m": -0.0004260107058682294
+  }
+ ],
+ "reference_tributary_m": 0.0004260107058682294,
+ "controls": [
+  {
+   "file": "column0.so",
+   "sha256": "4f845ba2965a34b6d61194ef139e7404c5b90a7845f50daf14c65519b9fabed1",
+   "pass_index": 6,
+   "reported_changes": 0,
+   "clip_m3": 0.0,
+   "spill_m3": 0.0,
+   "volume_error_m3": 0.0,
+   "remaining_tributary_m": 0.00017446717661151467,
+   "max_difference_oracle_m": 0.00025154352925671475,
+   "max_difference_frozen_m": 1.4693107841523556e-14,
+   "cut_m": [
+    0.029605267706756422,
+    0.8362661019187101,
+    1.403703233753376,
+    1.8223121932625048,
+    1.8987997170975035,
+    0.20775762328495517,
+    7.394878824101411
+   ],
+   "power_error": [
+    3.2729374765949615e-12,
+    1.0658141036401503e-14,
+    -1.4672707493446069e-12,
+    -1.872280108727864e-12,
+    3.552713678800501e-13,
+    6.110667527536862e-13,
+    0.00218083970757732
+   ],
+   "relative_error": 4.7475919085316034e-05,
+   "max_local_depth_error_m": 0.0002520084111977795,
+   "min_final_slope": 0.1567739899931962,
+   "min_flux_m3yr": 0.021315792748864623
+  },
+  {
+   "file": "column1.so",
+   "sha256": "74e61eb90739682cc11950333d49c5c6eb94b73b7f4dc38efde7de37607b6658",
+   "pass_index": 6,
+   "reported_changes": 0,
+   "clip_m3": 0.0,
+   "spill_m3": 0.0,
+   "volume_error_m3": -2.9103830456733704e-11,
+   "remaining_tributary_m": 0.00017446717661151467,
+   "max_difference_oracle_m": 0.00025154352925671475,
+   "max_difference_frozen_m": 2.90878432451791e-14,
+   "cut_m": [
+    0.029605267706756422,
+    0.8362661019186817,
+    1.4037032337533901,
+    1.8223121932625048,
+    1.8987997170974964,
+    0.20775762328495517,
+    7.394878824101411
+   ],
+   "power_error": [
+    3.2800429039525625e-12,
+    -6.020073328727449e-12,
+    1.2860823517257813e-12,
+    -1.943334382303874e-12,
+    -1.1723955140041653e-12,
+    5.861977570020827e-13,
+    0.00218083970757732
+   ],
+   "relative_error": 4.7475919085316034e-05,
+   "max_local_depth_error_m": 0.0002520084111977795,
+   "min_final_slope": 0.1567739899931962,
+   "min_flux_m3yr": 0.021315792748864623
+  }
+ ]
+}
