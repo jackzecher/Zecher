@@ -548,6 +548,45 @@ Registered 20:57 UTC, for links that turn uphill, 8 turns, pooled over stage 1. 
 61. With F = 1 the uphill share is lower than with the sand bar rule, on both seeds.
 62. It stays above the share of the three repairs alone, 4.8 and 5.1%, on both seeds.
 
+**Whole of stage 1.** Rock in km³:
+
+| Seed | Rule | Waves | Soil making | All processes | Mean height, m | Land, km² | Gentle ground, km² |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 281115 | F = 0, 8 turns | 42.6 | 152.8 | 235.0 | 173.5 | 332.9 | 218.0 |
+| 281115 | F = 0, 16 turns | 35.7 | 158.1 | 234.5 | 172.3 | 338.5 | 223.0 |
+| 281115 | F = 0.5, 8 turns | 21.1 | 169.5 | 232.5 | 175.6 | 345.3 | 219.1 |
+| 281115 | F = 0.5, 16 turns | 19.8 | 170.2 | 231.9 | 176.6 | 347.7 | 223.3 |
+| 281115 | F = 1, 8 turns | 18.2 | 171.1 | 231.7 | 177.5 | 347.2 | 219.6 |
+| 281115 | F = 1, 16 turns | 16.8 | 172.0 | 230.9 | 179.5 | 348.1 | 218.6 |
+| 321492 | F = 0, 8 turns | 38.3 | 128.0 | 202.4 | 169.9 | 287.4 | 188.0 |
+| 321492 | F = 0, 16 turns | 30.1 | 135.1 | 201.3 | 170.9 | 292.6 | 190.6 |
+| 321492 | F = 0.5, 8 turns | 16.7 | 146.5 | 200.3 | 171.4 | 300.1 | 192.7 |
+| 321492 | F = 0.5, 16 turns | 15.3 | 147.4 | 199.9 | 171.7 | 302.5 | 193.3 |
+| 321492 | F = 1, 8 turns | 14.3 | 147.9 | 199.8 | 172.7 | 300.9 | 192.3 |
+| 321492 | F = 1, 16 turns | 12.9 | 149.1 | 199.3 | 173.7 | 302.8 | 194.5 |
+
+What waves no longer take, soil making mostly takes instead. Rock broken by all processes falls by only 1.4 and 1.2% from F = 0 to F = 1. With F = 1 and 8 turns, 19.8 and 14.8 of the 24.5 and 19.7 km³ that fell in place were not cleared by the end of their own attack.
+
+**Guess 59 right,** 16 turns take 1.4 km³ less than 8 on both seeds. **Guess 60 right,** 18.2 and 14.3 km³.
+
+**Links that turn uphill,** water-weighted, pooled over stage 1, %:
+
+| Engine | 281115 | 321492 |
+|---|---:|---:|
+| Three repairs | 4.8 | 5.1 |
+| Three repairs, 8 turns, `river` | 6.5 | 8.6 |
+| The same with the sand bar rule | 4.2 | 4.8 |
+| The same with F = 1 | 3.8 | 3.2 |
+
+**Guess 61 right. Guess 62 wrong,** in the good direction. With GPT's two rules the share falls below that of the three repairs alone. Part of this may come from waves doing less work. Waves are still the last process to turn 74 to 81% of these links.
+
+**Whole histories, registered 21:05 UTC,** just after the start and before any result. `shore_turns.py … river debris=1`, standard steps. Known: stage 1 above. `sea_cliffs.py` measures the shore.
+
+63. With F = 1 the land today is at least 5 m higher on average than without GPT's rules, on both seeds.
+64. Gentle lowland today changes by less than 5 km², on both seeds.
+65. No load gets stuck at a river mouth in any stage, on both seeds.
+66. With F = 1 less of the shore today has ground over 30 m within 150 m, on both seeds.
+
 ## What is known about cliff debris
 
 Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5

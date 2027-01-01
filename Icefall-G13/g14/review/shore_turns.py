@@ -4,7 +4,8 @@ Steps of LIMIT years or less behave exactly as before. That is stages 4 to 6 wit
 With river, every turn also lays down an equal part of the river load, and load from a mouth that is no longer connected sea follows the fresh route to the first point that is. This part acts in every step, however short. So does drawing the sea anew before the attack: without that, debris of the short steps landed on points that had risen out of the sea since the routing. That was the failed first version, see SHORE_TURNS.md.
 With fresh, only together with river, the map of wave exposure is drawn anew before every attack in short steps too. Otherwise a step with a single attack uses the map of the model, which is renewed every sixth step or when the sea has moved 10 m, 4 m on the fine meshes.
 With spread, only together with river, every turn also spreads shore sand for its own share of the time, at its own sea level, instead of once at the end for the whole step. Steps with a single turn are not changed by it. spread=YEARS does so only in steps of at most that length.
-Run:  python shore_turns.py BUILD NEW_BUILD [river] [fresh] [spread[=YEARS]] [limit=YEARS]      NEW_BUILD is an untouched copy of BUILD, which must already hold coast_split.py. LIMIT is taken from there unless given.
+With debris=F the waves attack with GPT's coast_debris (T12), a swash band of 1.1 m and the fraction F. F = 0 is GPT's sand bar rule (T6). The compiled rule is taken from DEBRIS_LIB at run time, see bar_rule.py.
+Run:  python shore_turns.py BUILD NEW_BUILD [river] [fresh] [spread[=YEARS]] [debris=F] [limit=YEARS]      NEW_BUILD is an untouched copy of BUILD, which must already hold coast_split.py. LIMIT is taken from there unless given.
 """
 import hashlib, json, re, sys
 from pathlib import Path
@@ -40,6 +41,13 @@ SAND = '''                if both and dt<=UPTO:
                     if it_<0 or not np.isfinite(me_).all() or me_[3]>=me_[4]: raise ArithmeticError(f'Unconverged spreading within a step at {t1}, code {it_}, {me_}')
 '''
 DTS = ",s.pitch)),d(dts),900,"
+RULE = '''
+import os as _os
+_rule = ct.CDLL(_os.environ['DEBRIS_LIB']).coast_debris; _rule.restype = ct.c_double; fallen = np.zeros(18)
+def _attack(*a):
+    k = np.zeros(18); r = _rule(*a, d(1.1), d(FRACTION), v(k)); fallen[:] += k; return r
+lib.coast13 = _attack
+'''
 AT = '    def exposure(s,sea):\n'
 METHOD = '''    def wet_at(s,z,H):
         """What is connected sea at level z on the ground as it is now."""
@@ -62,7 +70,9 @@ def main(build, new, *opt):
     old = START + FRESH + CUT; assert t.count(old) == 1 and t.count(LAY) == 1 and t.count(AT) == 1, 'coast_split.py is missing or the engine has changed'
     again = 'fresh' in opt; sand = [x for x in opt if x.startswith('spread')]; upto = (sand[0].split('=') + ['1e9'])[1] if sand else '0'; assert river or not (again or sand); turn = RIVER + SAND.replace('UPTO', upto) if sand else RIVER; mine = turn.replace('if parts>1: ex2=', 'ex2='); t = t.replace(old, (mine if again else turn) if river else NEW); assert t.count(DTS) == 1 or not sand; t = t.replace(DTS, DTS.replace('dts', f'dts/(parts if dt<={upto} else 1)')) if sand else t; t = t.replace(LAY, (LAY.replace('v(rec),v(Q)', 'v(way),v(flow)') if river else LAY)[:-1] + '; mb+=early\n').replace(AT, (METHOD_RIVER if river else METHOD) + AT); cut = re.compile(r'np\.ceil\(dt/([\d.]+)-1e-9\)')
     if limit: t = cut.sub(f'np.ceil(dt/{float(limit[0])}-1e-9)', t, count=1)
-    b.write_text(t); print(json.dumps(dict(river=river, fresh=again, spread_up_to_years=float(upto), limit_years=float(cut.search(t).group(1)), form_sha256=hashlib.sha256(b.read_bytes()).hexdigest())))
+    left = [x[7:] for x in opt if x.startswith('debris=')]; end = "\nif __name__=="; assert t.count(end) == 1
+    if left: t = t.replace(end, RULE.replace('FRACTION', str(float(left[0]))) + end)
+    b.write_text(t); print(json.dumps(dict(river=river, fresh=again, debris=left[0] if left else None, spread_up_to_years=float(upto), limit_years=float(cut.search(t).group(1)), form_sha256=hashlib.sha256(b.read_bytes()).hexdigest())))
 
 
 if __name__ == '__main__':
