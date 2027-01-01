@@ -4,7 +4,8 @@ At a section with total head H over bed z, steady hydrostatic flow cannot exceed
     Q_max = sum over width of sqrt(g) * (2/3 * max(0, H - z))^1.5 * dx
 No roughness, no losses. H is the level at the upstream end of the window plus the velocity head there, so
 water may rise above the drawn surface all along the window. Width reaches three nominal half-widths per side.
-Q_max below the assigned mean flow means the drawn head cannot pass it ("impossible").
+Q_max below the assigned mean flow, even with 5 cm more head, means the drawn head cannot pass it ("impossible").
+Windows that fail only without the extra 5 cm, or have no drawn water at their upstream end, are "inconclusive".
 Q_max above it means only "not ruled out". Flow through gravel is excluded.
 
 Rows follow the channel line, unlike the straight windows in controls/bypass.py.
@@ -58,11 +59,14 @@ def describe(r):
     lo = np.array([x['lo'] for x in r]).reshape(len(r), 5)
     f = lambda v: int((v < q).sum())
     dry_start = np.array([x['upstreamArea'] <= 0 for x in r])
-    return dict(windows=len(r), impossible=f(lo[:, 0]), impossible_between_nominal_banks=f(lo[:, 1]), not_ruled_out=int((lo[:, 0] >= q).sum()),
-                no_water_at_upstream_end=int(dry_start.sum()),
+    # Robust: still fails with 5 cm more head. Marginal failures and windows without an upstream head are inconclusive.
+    robust, passes = ~dry_start & (lo[:, 3] < q), ~dry_start & (lo[:, 0] >= q)
+    return dict(windows=len(r), impossible=int(robust.sum()), inconclusive=int((~robust & ~passes).sum()), not_ruled_out=int(passes.sum()),
+                not_ruled_out_only_by_leaving_the_banks=int((passes & (lo[:, 1] < q)).sum()),
+                no_water_at_upstream_end=int(dry_start.sum()), below_bound_at_stated_head=f(lo[:, 0]),
                 sensitivity=dict(grid_5cm=f(lo[:, 2]), head_plus_5cm=f(lo[:, 3]), head_at_each_row=f(lo[:, 4]),
                                  half_flow=int((lo[:, 0] < q / 2).sum()), double_flow=int((lo[:, 0] < 2 * q).sum()), flow_times_1000=int((lo[:, 0] < 1000 * q).sum())),
-                impossible_over_30_Ls=int(((lo[:, 0] < q) & (q >= .03)).sum()), windows_over_30_Ls=int((q >= .03).sum()),
+                below_bound_over_30_Ls=int(((lo[:, 0] < q) & (q >= .03)).sum()), windows_over_30_Ls=int((q >= .03).sum()),
                 bound_over_flow_percentiles_1_5_50=[round(float(v), 3) for v in np.percentile(lo[:, 0] / q, [1, 5, 50])])
 
 
