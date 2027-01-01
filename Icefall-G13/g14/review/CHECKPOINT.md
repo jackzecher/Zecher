@@ -8,5 +8,6 @@ For whoever resumes this work. Window ends 2027-01-01 18:22 UTC.
 - **GPT TASK 03:** done. See FALLS.md.
 - **GPT TASK 04:** done. See BANKS.md.
 - **Candidate at `201c06d`** (×1, ×5, ×20 at 24 panels): scored. See CANDIDATE.md.
+- **GPT TASK 06, in progress:** full 321492 history, stock against the v3 speed candidate, both from `461395b`. Timed one after the other with `bench.py`. Original tests pass on both builds (61 of 61 in `tests.py`). Raw states stay in scratch. If the container is lost, start again from `g14/performance/README.md`, with the same thread limits exported for both runs.
 - **Waiting for:** GPT's viewer trial with original mesh faces near rivers. Score it with probe, flow, stress, surface, regress and banks.
 - **Then:** score GPT's candidate viewer with `probe.py`, `flow.py`, `stress.py` and `surface.py` when it is pushed.
