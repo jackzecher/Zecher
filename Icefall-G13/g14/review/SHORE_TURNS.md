@@ -28,6 +28,34 @@ Short trials to 8 million years ago on 281115 were known: 18.3 km³ of rock by w
 21. So does the gap in mean height, 6.5 and 12.1 m now.
 22. Turns at a still sea take at least 15 km³ less rock than turns at the sea of each date.
 
+## Result: full, half and quarter steps now agree at the shore
+
+Rock broken by waves in stage 1, km³ over the whole model area. Each number is one run.
+
+| Seed | Shore | Full steps | Half | Quarter | Full minus half |
+|---|---|---:|---:|---:|---:|
+| 281115 | as now | 77.4 | 59.0 | 58.7 | 18.4 |
+| 281115 | turns, sea of each date | 59.6 | 58.9 | 59.0 | 0.7 |
+| 281115 | turns, still sea | 39.6 | 43.2 | 50.9 | −3.6 |
+| 321492 | as now | 80.8 | 62.2 | 63.8 | 18.6 |
+| 321492 | turns, sea of each date | 61.2 | 62.3 | 63.9 | −1.1 |
+| 321492 | turns, still sea | 35.3 | 41.4 | 54.4 | −6.1 |
+
+Same table for mean height of the land, m, at the end of stage 1:
+
+| Seed | Shore | Full steps | Half | Quarter |
+|---|---|---:|---:|---:|
+| 281115 | as now | 162.0 | 167.5 | 168.1 |
+| 281115 | turns, sea of each date | 170.7 | 167.0 | 167.7 |
+| 321492 | as now | 156.9 | 169.1 | 169.3 |
+| 321492 | turns, sea of each date | 168.5 | 167.7 | 168.2 |
+
+- With turns at the sea of each date, 332 long steps give the wave rock of 1,328 short ones.
+- Turns alone are not enough. With a still sea they overshoot, because the debris protects a cliff that the sea would have left or passed in the meantime.
+- Soil still depends on step length: half steps make 8.5 and 4.7 km³ more rock into soil than full steps, 21.6 and 20.0 before. Rivers cut 5.5 km³ less with half steps on both seeds, 4.8 and 3.7 before. Those two are separate and remain open.
+
+**Guesses 19 to 22.** 19 right, 17.8 and 19.6 km³ less. 20 right, 0.7 and 1.1 km³ are left. **21 wrong on 281115:** 3.7 m are left, just over half of 6.5, and with the other sign. Right on 321492, 0.8 of 12.1 m. 22 right, 20.0 and 25.9 km³.
+
 ## Controls for GPT task 23
 
 Registered 18:24 UTC, before these runs and before any result of the runs above was read.
@@ -48,3 +76,17 @@ Registered 18:29 UTC. A short trial to 8.5 million years ago with the three repa
 
 25. Without the links that end under the sea, the water-weighted uphill share at the end of a step is below 2% over stage 1, on both seeds, with the three repairs.
 26. Turns at the sea of each date lower the uphill share at the end of a step by at least a fifth.
+
+## Whole histories
+
+`shore_turns.py` writes the same change into a full build, next to the three repairs. Steps of 3,125 years or less stay as they are, which is stages 4 to 6 with the standard clock. Queued: both seeds, standard and half steps.
+
+Registered 18:33 UTC, before these runs. The results of stage 1 above were known.
+
+27. The gap in mean height today between half and full steps falls below half of what it is now, 8.6 and 9.0 m, on both seeds.
+28. With full steps the land today is at least 5 m higher on average than with the three repairs alone, on both seeds.
+29. Gentle lowland today changes by less than 5 km², on both seeds. Now it is 57 and 26 km².
+
+## What is known about cliff debris
+
+Sunamura's review says that the debris at the foot of a cliff protects it until waves remove it. It names weeks to months for small falls in chalk, eight months for 7,947 m³ in Normandy, and several years to decades behind a flat beach. It covers soft rock only and asks for better data. A turn of 3,125 years is therefore still long. The turns are a numerical repair, not a model of single rockfalls. [Sunamura 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4754505/), section 7.5
