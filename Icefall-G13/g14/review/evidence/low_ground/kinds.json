@@ -1,0 +1,2116 @@
+{
+ "281115": {
+  "seed": 281115,
+  "same_as_saved": {
+   "1": true,
+   "3": true,
+   "6": true
+  },
+  "seconds": 612,
+  "today": {
+   "2 to 20 m, under 8": {
+    "km2": 11.44,
+    "kind": {
+     "lake": 0.7,
+     "new": 4.4,
+     "raised": 53.0,
+     "fill": 5.3,
+     "thin": 36.6
+    },
+    "loose_median_m": 2.06,
+    "loose_over_5m": 19.0,
+    "loose_over_1m": 87.4,
+    "rock_taken_by_m": {
+     "sea": 30.2,
+     "soil": 52.0,
+     "rivers": 4.4,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "largest_rock_taker": {
+     "sea": 31.2,
+     "soil": 68.5,
+     "rivers": 0.3,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -1.63,
+     "river": -8.93,
+     "hill": 3.66,
+     "ice": 0.0
+    },
+    "height_median_m": 12.0,
+    "by_kind": {
+     "lake": {
+      "km2": 0.08,
+      "loose_median_m": 5.22,
+      "largest_rock_taker": {
+       "sea": 11.1,
+       "soil": 88.6,
+       "rivers": 0.4,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "new": {
+      "km2": 0.51,
+      "loose_median_m": 7.41,
+      "largest_rock_taker": {
+       "sea": 16.2,
+       "soil": 79.5,
+       "rivers": 4.2,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "raised": {
+      "km2": 6.07,
+      "loose_median_m": 2.18,
+      "largest_rock_taker": {
+       "sea": 46.3,
+       "soil": 53.6,
+       "rivers": 0.1,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.6,
+      "loose_median_m": 6.22,
+      "largest_rock_taker": {
+       "sea": 7.3,
+       "soil": 92.7,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 4.18,
+      "loose_median_m": 1.51,
+      "largest_rock_taker": {
+       "sea": 15.0,
+       "soil": 84.7,
+       "rivers": 0.3,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "2 to 20 m, 8 to 20": {
+    "km2": 2.42,
+    "kind": {
+     "lake": 0.0,
+     "new": 2.2,
+     "raised": 55.5,
+     "fill": 0.9,
+     "thin": 41.3
+    },
+    "loose_median_m": 0.82,
+    "loose_over_5m": 8.1,
+    "loose_over_1m": 38.4,
+    "rock_taken_by_m": {
+     "sea": 49.4,
+     "soil": 76.6,
+     "rivers": 11.0,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "largest_rock_taker": {
+     "sea": 29.6,
+     "soil": 68.7,
+     "rivers": 1.7,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -3.19,
+     "river": -17.25,
+     "hill": 5.94,
+     "ice": 0.0
+    },
+    "height_median_m": 11.5,
+    "by_kind": {
+     "lake": {
+      "km2": 0.0,
+      "loose_median_m": 9.49,
+      "largest_rock_taker": {
+       "sea": 100.0,
+       "soil": 0.0,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "new": {
+      "km2": 0.05,
+      "loose_median_m": 8.0,
+      "largest_rock_taker": {
+       "sea": 52.7,
+       "soil": 46.6,
+       "rivers": 0.6,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "raised": {
+      "km2": 1.35,
+      "loose_median_m": 0.77,
+      "largest_rock_taker": {
+       "sea": 45.0,
+       "soil": 53.3,
+       "rivers": 1.8,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.02,
+      "loose_median_m": 7.82,
+      "largest_rock_taker": {
+       "sea": 11.0,
+       "soil": 86.8,
+       "rivers": 2.1,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 1.0,
+      "loose_median_m": 0.82,
+      "largest_rock_taker": {
+       "sea": 8.2,
+       "soil": 90.2,
+       "rivers": 1.6,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "2 to 20 m, over 20": {
+    "km2": 0.47,
+    "kind": {
+     "lake": 0.3,
+     "new": 2.7,
+     "raised": 69.7,
+     "fill": 2.0,
+     "thin": 25.3
+    },
+    "loose_median_m": 0.23,
+    "loose_over_5m": 11.6,
+    "loose_over_1m": 23.3,
+    "rock_taken_by_m": {
+     "sea": 98.5,
+     "soil": 70.2,
+     "rivers": 10.3,
+     "ice": 0.0,
+     "falls": 0.2
+    },
+    "largest_rock_taker": {
+     "sea": 64.3,
+     "soil": 33.4,
+     "rivers": 2.3,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -8.69,
+     "river": -15.14,
+     "hill": 4.98,
+     "ice": 0.0
+    },
+    "height_median_m": 13.0,
+    "by_kind": {
+     "lake": {
+      "km2": 0.0,
+      "loose_median_m": 4.8,
+      "largest_rock_taker": {
+       "sea": 100.0,
+       "soil": 0.0,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "new": {
+      "km2": 0.01,
+      "loose_median_m": 4.77,
+      "largest_rock_taker": {
+       "sea": 84.1,
+       "soil": 13.0,
+       "rivers": 3.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "raised": {
+      "km2": 0.33,
+      "loose_median_m": 0.2,
+      "largest_rock_taker": {
+       "sea": 77.6,
+       "soil": 22.2,
+       "rivers": 0.2,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.01,
+      "loose_median_m": 8.53,
+      "largest_rock_taker": {
+       "sea": 37.6,
+       "soil": 24.9,
+       "rivers": 37.5,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 0.12,
+      "loose_median_m": 0.29,
+      "largest_rock_taker": {
+       "sea": 27.3,
+       "soil": 67.4,
+       "rivers": 5.3,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "20 to 60 m, under 8": {
+    "km2": 23.44,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 2.2,
+     "fill": 7.7,
+     "thin": 90.0
+    },
+    "loose_median_m": 1.5,
+    "loose_over_5m": 9.2,
+    "loose_over_1m": 83.4,
+    "rock_taken_by_m": {
+     "sea": 10.5,
+     "soil": 97.0,
+     "rivers": 4.1,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "largest_rock_taker": {
+     "sea": 5.7,
+     "soil": 94.2,
+     "rivers": 0.1,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -0.84,
+     "river": -13.51,
+     "hill": 4.32,
+     "ice": -0.09
+    },
+    "height_median_m": 37.5,
+    "by_kind": {
+     "lake": {
+      "km2": 0.01,
+      "loose_median_m": 4.99,
+      "largest_rock_taker": {
+       "sea": 2.8,
+       "soil": 97.2,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "raised": {
+      "km2": 0.52,
+      "loose_median_m": 6.39,
+      "largest_rock_taker": {
+       "sea": 75.5,
+       "soil": 24.5,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 1.82,
+      "loose_median_m": 7.7,
+      "largest_rock_taker": {
+       "sea": 17.5,
+       "soil": 82.3,
+       "rivers": 0.3,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 21.09,
+      "loose_median_m": 1.42,
+      "largest_rock_taker": {
+       "sea": 3.0,
+       "soil": 97.0,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "20 to 60 m, 8 to 20": {
+    "km2": 10.72,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 3.6,
+     "fill": 7.3,
+     "thin": 89.2
+    },
+    "loose_median_m": 1.0,
+    "loose_over_5m": 8.8,
+    "loose_over_1m": 50.3,
+    "rock_taken_by_m": {
+     "sea": 29.3,
+     "soil": 116.0,
+     "rivers": 9.2,
+     "ice": 0.0,
+     "falls": 0.1
+    },
+    "largest_rock_taker": {
+     "sea": 11.8,
+     "soil": 87.5,
+     "rivers": 0.7,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -2.16,
+     "river": -21.71,
+     "hill": 6.86,
+     "ice": -0.13
+    },
+    "height_median_m": 43.2,
+    "by_kind": {
+     "raised": {
+      "km2": 0.38,
+      "loose_median_m": 4.27,
+      "largest_rock_taker": {
+       "sea": 81.1,
+       "soil": 17.4,
+       "rivers": 1.4,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.78,
+      "loose_median_m": 10.4,
+      "largest_rock_taker": {
+       "sea": 48.1,
+       "soil": 49.3,
+       "rivers": 2.6,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 9.56,
+      "loose_median_m": 0.95,
+      "largest_rock_taker": {
+       "sea": 6.1,
+       "soil": 93.4,
+       "rivers": 0.5,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "20 to 60 m, over 20": {
+    "km2": 1.97,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 7.1,
+     "fill": 13.0,
+     "thin": 79.9
+    },
+    "loose_median_m": 0.63,
+    "loose_over_5m": 15.4,
+    "loose_over_1m": 39.2,
+    "rock_taken_by_m": {
+     "sea": 59.6,
+     "soil": 96.6,
+     "rivers": 24.4,
+     "ice": 0.0,
+     "falls": 1.0
+    },
+    "largest_rock_taker": {
+     "sea": 29.4,
+     "soil": 64.8,
+     "rivers": 5.6,
+     "ice": 0.0,
+     "falls": 0.2
+    },
+    "ground_added_by_m": {
+     "sea": -5.73,
+     "river": -21.68,
+     "hill": 8.25,
+     "ice": -0.09
+    },
+    "height_median_m": 43.7,
+    "by_kind": {
+     "raised": {
+      "km2": 0.14,
+      "loose_median_m": 1.57,
+      "largest_rock_taker": {
+       "sea": 93.4,
+       "soil": 6.6,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.26,
+      "loose_median_m": 10.51,
+      "largest_rock_taker": {
+       "sea": 62.5,
+       "soil": 30.0,
+       "rivers": 7.1,
+       "ice": 0.0,
+       "falls": 0.3
+      }
+     },
+     "thin": {
+      "km2": 1.58,
+      "loose_median_m": 0.45,
+      "largest_rock_taker": {
+       "sea": 18.4,
+       "soil": 75.6,
+       "rivers": 5.9,
+       "ice": 0.0,
+       "falls": 0.1
+      }
+     }
+    }
+   },
+   "60 to 120 m, under 8": {
+    "km2": 15.1,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 5.1,
+     "thin": 94.9
+    },
+    "loose_median_m": 1.33,
+    "loose_over_5m": 5.1,
+    "loose_over_1m": 76.4,
+    "rock_taken_by_m": {
+     "sea": 0.4,
+     "soil": 103.5,
+     "rivers": 3.6,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "largest_rock_taker": {
+     "sea": 0.1,
+     "soil": 99.8,
+     "rivers": 0.2,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": 0.04,
+     "river": -12.39,
+     "hill": 0.9,
+     "ice": -0.03
+    },
+    "height_median_m": 93.6,
+    "by_kind": {
+     "lake": {
+      "km2": 0.01,
+      "loose_median_m": 4.78,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 100.0,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.77,
+      "loose_median_m": 9.69,
+      "largest_rock_taker": {
+       "sea": 0.7,
+       "soil": 98.4,
+       "rivers": 0.9,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 14.32,
+      "loose_median_m": 1.3,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 99.8,
+       "rivers": 0.1,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "60 to 120 m, 8 to 20": {
+    "km2": 15.07,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 4.3,
+     "thin": 95.7
+    },
+    "loose_median_m": 0.99,
+    "loose_over_5m": 4.3,
+    "loose_over_1m": 49.2,
+    "rock_taken_by_m": {
+     "sea": 6.3,
+     "soil": 153.2,
+     "rivers": 7.9,
+     "ice": 0.0,
+     "falls": 0.3
+    },
+    "largest_rock_taker": {
+     "sea": 1.7,
+     "soil": 97.7,
+     "rivers": 0.7,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -0.53,
+     "river": -25.98,
+     "hill": 5.56,
+     "ice": -0.1
+    },
+    "height_median_m": 83.3,
+    "by_kind": {
+     "fill": {
+      "km2": 0.64,
+      "loose_median_m": 11.75,
+      "largest_rock_taker": {
+       "sea": 29.5,
+       "soil": 67.7,
+       "rivers": 2.8,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 14.43,
+      "loose_median_m": 0.97,
+      "largest_rock_taker": {
+       "sea": 0.4,
+       "soil": 99.0,
+       "rivers": 0.6,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "60 to 120 m, over 20": {
+    "km2": 6.61,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 10.1,
+     "thin": 89.9
+    },
+    "loose_median_m": 0.89,
+    "loose_over_5m": 10.1,
+    "loose_over_1m": 45.7,
+    "rock_taken_by_m": {
+     "sea": 26.5,
+     "soil": 143.2,
+     "rivers": 31.6,
+     "ice": 0.2,
+     "falls": 3.5
+    },
+    "largest_rock_taker": {
+     "sea": 9.3,
+     "soil": 85.2,
+     "rivers": 5.5,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -1.75,
+     "river": -24.95,
+     "hill": 4.55,
+     "ice": -0.52
+    },
+    "height_median_m": 94.1,
+    "by_kind": {
+     "raised": {
+      "km2": 0.0,
+      "loose_median_m": 32.56,
+      "largest_rock_taker": {
+       "sea": 100.0,
+       "soil": 0.0,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.67,
+      "loose_median_m": 13.2,
+      "largest_rock_taker": {
+       "sea": 48.0,
+       "soil": 41.5,
+       "rivers": 10.5,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 5.94,
+      "loose_median_m": 0.79,
+      "largest_rock_taker": {
+       "sea": 4.9,
+       "soil": 90.1,
+       "rivers": 4.9,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "120 to 200 m, under 8": {
+    "km2": 5.92,
+    "kind": {
+     "lake": 0.2,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 21.7,
+     "thin": 78.1
+    },
+    "loose_median_m": 1.21,
+    "loose_over_5m": 21.9,
+    "loose_over_1m": 66.3,
+    "rock_taken_by_m": {
+     "sea": 0.1,
+     "soil": 152.1,
+     "rivers": 9.5,
+     "ice": 0.0,
+     "falls": 0.1
+    },
+    "largest_rock_taker": {
+     "sea": 0.0,
+     "soil": 99.6,
+     "rivers": 0.4,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": 0.14,
+     "river": -19.7,
+     "hill": 8.52,
+     "ice": -0.37
+    },
+    "height_median_m": 138.5,
+    "by_kind": {
+     "lake": {
+      "km2": 0.01,
+      "loose_median_m": 8.23,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 100.0,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 1.29,
+      "loose_median_m": 13.29,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 99.4,
+       "rivers": 0.6,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 4.62,
+      "loose_median_m": 1.07,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 99.6,
+       "rivers": 0.4,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "120 to 200 m, 8 to 20": {
+    "km2": 7.71,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 6.0,
+     "thin": 94.0
+    },
+    "loose_median_m": 0.84,
+    "loose_over_5m": 6.0,
+    "loose_over_1m": 36.6,
+    "rock_taken_by_m": {
+     "sea": 0.5,
+     "soil": 176.9,
+     "rivers": 13.4,
+     "ice": 0.0,
+     "falls": 0.5
+    },
+    "largest_rock_taker": {
+     "sea": 0.2,
+     "soil": 98.7,
+     "rivers": 1.2,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": 0.22,
+     "river": -29.31,
+     "hill": 7.87,
+     "ice": -0.53
+    },
+    "height_median_m": 145.2,
+    "by_kind": {
+     "fill": {
+      "km2": 0.46,
+      "loose_median_m": 11.7,
+      "largest_rock_taker": {
+       "sea": 0.3,
+       "soil": 93.5,
+       "rivers": 6.3,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 7.25,
+      "loose_median_m": 0.81,
+      "largest_rock_taker": {
+       "sea": 0.2,
+       "soil": 99.0,
+       "rivers": 0.8,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "120 to 200 m, over 20": {
+    "km2": 10.85,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 3.5,
+     "thin": 96.5
+    },
+    "loose_median_m": 0.75,
+    "loose_over_5m": 3.5,
+    "loose_over_1m": 36.3,
+    "rock_taken_by_m": {
+     "sea": 7.7,
+     "soil": 182.4,
+     "rivers": 23.8,
+     "ice": 0.2,
+     "falls": 8.5
+    },
+    "largest_rock_taker": {
+     "sea": 2.5,
+     "soil": 93.3,
+     "rivers": 3.8,
+     "ice": 0.0,
+     "falls": 0.3
+    },
+    "ground_added_by_m": {
+     "sea": 0.13,
+     "river": -18.88,
+     "hill": -6.92,
+     "ice": -0.67
+    },
+    "height_median_m": 159.9,
+    "by_kind": {
+     "fill": {
+      "km2": 0.37,
+      "loose_median_m": 8.16,
+      "largest_rock_taker": {
+       "sea": 5.8,
+       "soil": 80.1,
+       "rivers": 13.7,
+       "ice": 0.0,
+       "falls": 0.5
+      }
+     },
+     "thin": {
+      "km2": 10.48,
+      "loose_median_m": 0.73,
+      "largest_rock_taker": {
+       "sea": 2.4,
+       "soil": 93.8,
+       "rivers": 3.4,
+       "ice": 0.0,
+       "falls": 0.3
+      }
+     }
+    }
+   },
+   "200 to 600 m, under 8": {
+    "km2": 1.02,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 13.9,
+     "thin": 86.1
+    },
+    "loose_median_m": 0.64,
+    "loose_over_5m": 13.9,
+    "loose_over_1m": 28.6,
+    "rock_taken_by_m": {
+     "sea": 0.0,
+     "soil": 192.8,
+     "rivers": 24.6,
+     "ice": 0.1,
+     "falls": 3.0
+    },
+    "largest_rock_taker": {
+     "sea": 0.0,
+     "soil": 98.6,
+     "rivers": 1.4,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": 1.43,
+     "river": -35.41,
+     "hill": 10.3,
+     "ice": -1.06
+    },
+    "height_median_m": 401.2,
+    "by_kind": {
+     "fill": {
+      "km2": 0.14,
+      "loose_median_m": 13.25,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 99.3,
+       "rivers": 0.7,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 0.88,
+      "loose_median_m": 0.56,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 98.5,
+       "rivers": 1.5,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "200 to 600 m, 8 to 20": {
+    "km2": 4.9,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 4.1,
+     "thin": 95.9
+    },
+    "loose_median_m": 0.54,
+    "loose_over_5m": 4.1,
+    "loose_over_1m": 17.8,
+    "rock_taken_by_m": {
+     "sea": 0.0,
+     "soil": 190.6,
+     "rivers": 16.6,
+     "ice": 0.1,
+     "falls": 5.7
+    },
+    "largest_rock_taker": {
+     "sea": 0.0,
+     "soil": 98.7,
+     "rivers": 1.3,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": 0.99,
+     "river": -26.71,
+     "hill": -3.37,
+     "ice": -0.75
+    },
+    "height_median_m": 409.8,
+    "by_kind": {
+     "fill": {
+      "km2": 0.2,
+      "loose_median_m": 9.97,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 94.2,
+       "rivers": 5.8,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 4.7,
+      "loose_median_m": 0.52,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 98.8,
+       "rivers": 1.1,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "200 to 600 m, over 20": {
+    "km2": 37.91,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 0.7,
+     "thin": 99.3
+    },
+    "loose_median_m": 0.52,
+    "loose_over_5m": 0.7,
+    "loose_over_1m": 18.5,
+    "rock_taken_by_m": {
+     "sea": 0.3,
+     "soil": 230.4,
+     "rivers": 16.5,
+     "ice": 0.4,
+     "falls": 33.4
+    },
+    "largest_rock_taker": {
+     "sea": 0.1,
+     "soil": 96.1,
+     "rivers": 2.0,
+     "ice": 0.0,
+     "falls": 1.7
+    },
+    "ground_added_by_m": {
+     "sea": -0.37,
+     "river": -13.34,
+     "hill": -20.53,
+     "ice": -0.57
+    },
+    "height_median_m": 348.5,
+    "by_kind": {
+     "fill": {
+      "km2": 0.27,
+      "loose_median_m": 7.85,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 72.3,
+       "rivers": 25.1,
+       "ice": 0.0,
+       "falls": 2.7
+      }
+     },
+     "thin": {
+      "km2": 37.65,
+      "loose_median_m": 0.52,
+      "largest_rock_taker": {
+       "sea": 0.1,
+       "soil": 96.3,
+       "rivers": 1.9,
+       "ice": 0.0,
+       "falls": 1.7
+      }
+     }
+    }
+   }
+  }
+ },
+ "321492": {
+  "seed": 321492,
+  "same_as_saved": {
+   "1": true,
+   "3": true,
+   "6": true
+  },
+  "seconds": 544,
+  "today": {
+   "2 to 20 m, under 8": {
+    "km2": 13.42,
+    "kind": {
+     "lake": 1.8,
+     "new": 8.5,
+     "raised": 53.3,
+     "fill": 4.7,
+     "thin": 31.8
+    },
+    "loose_median_m": 2.21,
+    "loose_over_5m": 25.7,
+    "loose_over_1m": 88.5,
+    "rock_taken_by_m": {
+     "sea": 35.4,
+     "soil": 47.6,
+     "rivers": 4.1,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "largest_rock_taker": {
+     "sea": 37.6,
+     "soil": 62.3,
+     "rivers": 0.1,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -1.33,
+     "river": -10.4,
+     "hill": 4.58,
+     "ice": -0.0
+    },
+    "height_median_m": 10.3,
+    "by_kind": {
+     "lake": {
+      "km2": 0.24,
+      "loose_median_m": 5.98,
+      "largest_rock_taker": {
+       "sea": 21.1,
+       "soil": 78.9,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "new": {
+      "km2": 1.14,
+      "loose_median_m": 9.27,
+      "largest_rock_taker": {
+       "sea": 23.9,
+       "soil": 76.1,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "raised": {
+      "km2": 7.15,
+      "loose_median_m": 2.21,
+      "largest_rock_taker": {
+       "sea": 51.1,
+       "soil": 48.9,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.63,
+      "loose_median_m": 8.08,
+      "largest_rock_taker": {
+       "sea": 23.7,
+       "soil": 75.6,
+       "rivers": 0.7,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 4.26,
+      "loose_median_m": 1.54,
+      "largest_rock_taker": {
+       "sea": 21.6,
+       "soil": 78.3,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "2 to 20 m, 8 to 20": {
+    "km2": 2.15,
+    "kind": {
+     "lake": 0.0,
+     "new": 1.6,
+     "raised": 53.2,
+     "fill": 4.6,
+     "thin": 40.5
+    },
+    "loose_median_m": 0.94,
+    "loose_over_5m": 9.9,
+    "loose_over_1m": 46.8,
+    "rock_taken_by_m": {
+     "sea": 51.5,
+     "soil": 77.7,
+     "rivers": 10.1,
+     "ice": 0.0,
+     "falls": 0.2
+    },
+    "largest_rock_taker": {
+     "sea": 38.2,
+     "soil": 61.3,
+     "rivers": 0.5,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -3.11,
+     "river": -21.33,
+     "hill": 7.79,
+     "ice": -0.03
+    },
+    "height_median_m": 12.0,
+    "by_kind": {
+     "lake": {
+      "km2": 0.0,
+      "loose_median_m": 4.04,
+      "largest_rock_taker": {
+       "sea": 64.6,
+       "soil": 35.4,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "new": {
+      "km2": 0.04,
+      "loose_median_m": 6.71,
+      "largest_rock_taker": {
+       "sea": 73.2,
+       "soil": 26.8,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "raised": {
+      "km2": 1.15,
+      "loose_median_m": 0.84,
+      "largest_rock_taker": {
+       "sea": 57.5,
+       "soil": 42.5,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.1,
+      "loose_median_m": 9.22,
+      "largest_rock_taker": {
+       "sea": 24.4,
+       "soil": 67.6,
+       "rivers": 8.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 0.87,
+      "loose_median_m": 0.93,
+      "largest_rock_taker": {
+       "sea": 13.0,
+       "soil": 86.6,
+       "rivers": 0.3,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "2 to 20 m, over 20": {
+    "km2": 0.28,
+    "kind": {
+     "lake": 0.0,
+     "new": 2.6,
+     "raised": 71.0,
+     "fill": 3.4,
+     "thin": 23.0
+    },
+    "loose_median_m": 0.37,
+    "loose_over_5m": 10.9,
+    "loose_over_1m": 28.4,
+    "rock_taken_by_m": {
+     "sea": 90.6,
+     "soil": 78.6,
+     "rivers": 12.4,
+     "ice": 0.0,
+     "falls": 0.6
+    },
+    "largest_rock_taker": {
+     "sea": 68.7,
+     "soil": 31.3,
+     "rivers": 0.0,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -12.8,
+     "river": -18.56,
+     "hill": 7.79,
+     "ice": -0.04
+    },
+    "height_median_m": 12.5,
+    "by_kind": {
+     "new": {
+      "km2": 0.01,
+      "loose_median_m": 5.43,
+      "largest_rock_taker": {
+       "sea": 89.4,
+       "soil": 10.6,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "raised": {
+      "km2": 0.2,
+      "loose_median_m": 0.27,
+      "largest_rock_taker": {
+       "sea": 78.2,
+       "soil": 21.8,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.01,
+      "loose_median_m": 8.0,
+      "largest_rock_taker": {
+       "sea": 52.4,
+       "soil": 47.6,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 0.06,
+      "loose_median_m": 0.7,
+      "largest_rock_taker": {
+       "sea": 39.2,
+       "soil": 60.8,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "20 to 60 m, under 8": {
+    "km2": 10.04,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 4.5,
+     "fill": 16.0,
+     "thin": 79.5
+    },
+    "loose_median_m": 1.44,
+    "loose_over_5m": 18.2,
+    "loose_over_1m": 74.6,
+    "rock_taken_by_m": {
+     "sea": 19.8,
+     "soil": 82.3,
+     "rivers": 7.1,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "largest_rock_taker": {
+     "sea": 14.6,
+     "soil": 84.8,
+     "rivers": 0.6,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -1.46,
+     "river": -15.17,
+     "hill": 6.9,
+     "ice": -0.07
+    },
+    "height_median_m": 30.4,
+    "by_kind": {
+     "lake": {
+      "km2": 0.0,
+      "loose_median_m": 2.6,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 100.0,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "raised": {
+      "km2": 0.45,
+      "loose_median_m": 4.75,
+      "largest_rock_taker": {
+       "sea": 48.3,
+       "soil": 51.7,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 1.61,
+      "loose_median_m": 13.0,
+      "largest_rock_taker": {
+       "sea": 20.8,
+       "soil": 76.3,
+       "rivers": 2.9,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 7.98,
+      "loose_median_m": 1.23,
+      "largest_rock_taker": {
+       "sea": 11.4,
+       "soil": 88.4,
+       "rivers": 0.2,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "20 to 60 m, 8 to 20": {
+    "km2": 8.12,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 2.7,
+     "fill": 11.7,
+     "thin": 85.6
+    },
+    "loose_median_m": 1.0,
+    "loose_over_5m": 13.4,
+    "loose_over_1m": 50.0,
+    "rock_taken_by_m": {
+     "sea": 21.9,
+     "soil": 124.1,
+     "rivers": 14.8,
+     "ice": 0.0,
+     "falls": 0.3
+    },
+    "largest_rock_taker": {
+     "sea": 8.1,
+     "soil": 91.1,
+     "rivers": 0.8,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -1.27,
+     "river": -28.01,
+     "hill": 10.73,
+     "ice": -0.1
+    },
+    "height_median_m": 40.7,
+    "by_kind": {
+     "new": {
+      "km2": 0.0,
+      "loose_median_m": 31.5,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 100.0,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "raised": {
+      "km2": 0.22,
+      "loose_median_m": 6.43,
+      "largest_rock_taker": {
+       "sea": 64.9,
+       "soil": 35.1,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.95,
+      "loose_median_m": 11.18,
+      "largest_rock_taker": {
+       "sea": 20.8,
+       "soil": 76.6,
+       "rivers": 2.5,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 6.95,
+      "loose_median_m": 0.89,
+      "largest_rock_taker": {
+       "sea": 4.6,
+       "soil": 94.8,
+       "rivers": 0.6,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "20 to 60 m, over 20": {
+    "km2": 1.8,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 1.6,
+     "fill": 14.7,
+     "thin": 83.7
+    },
+    "loose_median_m": 0.99,
+    "loose_over_5m": 16.0,
+    "loose_over_1m": 49.4,
+    "rock_taken_by_m": {
+     "sea": 29.7,
+     "soil": 142.9,
+     "rivers": 39.1,
+     "ice": 0.0,
+     "falls": 2.2
+    },
+    "largest_rock_taker": {
+     "sea": 10.3,
+     "soil": 85.3,
+     "rivers": 4.3,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -3.92,
+     "river": -41.23,
+     "hill": 17.48,
+     "ice": -0.13
+    },
+    "height_median_m": 47.7,
+    "by_kind": {
+     "raised": {
+      "km2": 0.03,
+      "loose_median_m": 16.1,
+      "largest_rock_taker": {
+       "sea": 88.4,
+       "soil": 11.6,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.26,
+      "loose_median_m": 10.77,
+      "largest_rock_taker": {
+       "sea": 32.7,
+       "soil": 61.9,
+       "rivers": 5.4,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 1.51,
+      "loose_median_m": 0.83,
+      "largest_rock_taker": {
+       "sea": 4.9,
+       "soil": 90.8,
+       "rivers": 4.2,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "60 to 120 m, under 8": {
+    "km2": 1.88,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 6.3,
+     "thin": 93.7
+    },
+    "loose_median_m": 0.84,
+    "loose_over_5m": 6.3,
+    "loose_over_1m": 39.3,
+    "rock_taken_by_m": {
+     "sea": 3.7,
+     "soil": 151.0,
+     "rivers": 20.4,
+     "ice": 0.0,
+     "falls": 0.1
+    },
+    "largest_rock_taker": {
+     "sea": 0.2,
+     "soil": 98.3,
+     "rivers": 1.5,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": 0.3,
+     "river": -29.19,
+     "hill": 9.44,
+     "ice": -0.2
+    },
+    "height_median_m": 77.2,
+    "by_kind": {
+     "lake": {
+      "km2": 0.0,
+      "loose_median_m": 3.35,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 100.0,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.12,
+      "loose_median_m": 14.99,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 97.2,
+       "rivers": 2.8,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 1.76,
+      "loose_median_m": 0.79,
+      "largest_rock_taker": {
+       "sea": 0.2,
+       "soil": 98.4,
+       "rivers": 1.4,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "60 to 120 m, 8 to 20": {
+    "km2": 7.45,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 5.6,
+     "thin": 94.4
+    },
+    "loose_median_m": 0.94,
+    "loose_over_5m": 5.6,
+    "loose_over_1m": 45.9,
+    "rock_taken_by_m": {
+     "sea": 3.7,
+     "soil": 180.7,
+     "rivers": 22.0,
+     "ice": 0.0,
+     "falls": 0.7
+    },
+    "largest_rock_taker": {
+     "sea": 0.5,
+     "soil": 98.2,
+     "rivers": 1.3,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": 0.33,
+     "river": -34.8,
+     "hill": 11.59,
+     "ice": -0.16
+    },
+    "height_median_m": 81.3,
+    "by_kind": {
+     "fill": {
+      "km2": 0.42,
+      "loose_median_m": 10.19,
+      "largest_rock_taker": {
+       "sea": 0.8,
+       "soil": 95.9,
+       "rivers": 3.3,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 7.03,
+      "loose_median_m": 0.91,
+      "largest_rock_taker": {
+       "sea": 0.4,
+       "soil": 98.4,
+       "rivers": 1.2,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "60 to 120 m, over 20": {
+    "km2": 7.01,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 5.4,
+     "thin": 94.6
+    },
+    "loose_median_m": 0.88,
+    "loose_over_5m": 5.4,
+    "loose_over_1m": 42.8,
+    "rock_taken_by_m": {
+     "sea": 9.4,
+     "soil": 178.5,
+     "rivers": 38.8,
+     "ice": 0.0,
+     "falls": 5.1
+    },
+    "largest_rock_taker": {
+     "sea": 2.0,
+     "soil": 93.2,
+     "rivers": 4.8,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": -0.18,
+     "river": -29.44,
+     "hill": 3.1,
+     "ice": -0.22
+    },
+    "height_median_m": 93.5,
+    "by_kind": {
+     "fill": {
+      "km2": 0.38,
+      "loose_median_m": 8.23,
+      "largest_rock_taker": {
+       "sea": 13.8,
+       "soil": 74.2,
+       "rivers": 11.9,
+       "ice": 0.0,
+       "falls": 0.1
+      }
+     },
+     "thin": {
+      "km2": 6.63,
+      "loose_median_m": 0.84,
+      "largest_rock_taker": {
+       "sea": 1.3,
+       "soil": 94.3,
+       "rivers": 4.4,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "120 to 200 m, under 8": {
+    "km2": 0.32,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 6.2,
+     "thin": 93.8
+    },
+    "loose_median_m": 0.75,
+    "loose_over_5m": 6.2,
+    "loose_over_1m": 24.7,
+    "rock_taken_by_m": {
+     "sea": 0.4,
+     "soil": 230.7,
+     "rivers": 45.2,
+     "ice": 0.2,
+     "falls": 2.1
+    },
+    "largest_rock_taker": {
+     "sea": 0.0,
+     "soil": 92.9,
+     "rivers": 7.1,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": 4.65,
+     "river": -45.43,
+     "hill": 10.68,
+     "ice": -2.76
+    },
+    "height_median_m": 144.4,
+    "by_kind": {
+     "fill": {
+      "km2": 0.02,
+      "loose_median_m": 9.95,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 84.8,
+       "rivers": 15.2,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 0.3,
+      "loose_median_m": 0.73,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 93.4,
+       "rivers": 6.6,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "120 to 200 m, 8 to 20": {
+    "km2": 2.36,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 6.8,
+     "thin": 93.2
+    },
+    "loose_median_m": 0.76,
+    "loose_over_5m": 6.8,
+    "loose_over_1m": 34.1,
+    "rock_taken_by_m": {
+     "sea": 0.8,
+     "soil": 230.7,
+     "rivers": 35.9,
+     "ice": 0.1,
+     "falls": 5.7
+    },
+    "largest_rock_taker": {
+     "sea": 0.3,
+     "soil": 95.7,
+     "rivers": 4.0,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": 1.86,
+     "river": -44.19,
+     "hill": 8.1,
+     "ice": -0.91
+    },
+    "height_median_m": 149.2,
+    "by_kind": {
+     "fill": {
+      "km2": 0.16,
+      "loose_median_m": 10.08,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 81.7,
+       "rivers": 18.3,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 2.2,
+      "loose_median_m": 0.73,
+      "largest_rock_taker": {
+       "sea": 0.3,
+       "soil": 96.7,
+       "rivers": 2.9,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "120 to 200 m, over 20": {
+    "km2": 11.19,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 2.8,
+     "thin": 97.2
+    },
+    "loose_median_m": 0.72,
+    "loose_over_5m": 2.8,
+    "loose_over_1m": 31.0,
+    "rock_taken_by_m": {
+     "sea": 2.4,
+     "soil": 212.9,
+     "rivers": 33.3,
+     "ice": 0.1,
+     "falls": 15.2
+    },
+    "largest_rock_taker": {
+     "sea": 1.0,
+     "soil": 94.2,
+     "rivers": 4.6,
+     "ice": 0.0,
+     "falls": 0.2
+    },
+    "ground_added_by_m": {
+     "sea": -0.1,
+     "river": -23.61,
+     "hill": -6.77,
+     "ice": -0.28
+    },
+    "height_median_m": 158.8,
+    "by_kind": {
+     "lake": {
+      "km2": 0.0,
+      "loose_median_m": 1.65,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 0.0,
+       "rivers": 100.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.31,
+      "loose_median_m": 7.79,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 75.6,
+       "rivers": 24.4,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 10.88,
+      "loose_median_m": 0.71,
+      "largest_rock_taker": {
+       "sea": 1.0,
+       "soil": 94.7,
+       "rivers": 4.0,
+       "ice": 0.0,
+       "falls": 0.2
+      }
+     }
+    }
+   },
+   "200 to 600 m, under 8": {
+    "km2": 0.6,
+    "kind": {
+     "lake": 0.1,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 6.9,
+     "thin": 93.0
+    },
+    "loose_median_m": 0.59,
+    "loose_over_5m": 7.0,
+    "loose_over_1m": 18.1,
+    "rock_taken_by_m": {
+     "sea": 0.0,
+     "soil": 269.8,
+     "rivers": 35.5,
+     "ice": 0.8,
+     "falls": 16.5
+    },
+    "largest_rock_taker": {
+     "sea": 0.0,
+     "soil": 98.5,
+     "rivers": 1.5,
+     "ice": 0.0,
+     "falls": 0.0
+    },
+    "ground_added_by_m": {
+     "sea": 2.93,
+     "river": -37.48,
+     "hill": -2.86,
+     "ice": -3.0
+    },
+    "height_median_m": 316.3,
+    "by_kind": {
+     "lake": {
+      "km2": 0.0,
+      "loose_median_m": 11.74,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 100.0,
+       "rivers": 0.0,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "fill": {
+      "km2": 0.04,
+      "loose_median_m": 11.01,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 89.3,
+       "rivers": 10.7,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     },
+     "thin": {
+      "km2": 0.56,
+      "loose_median_m": 0.56,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 99.2,
+       "rivers": 0.8,
+       "ice": 0.0,
+       "falls": 0.0
+      }
+     }
+    }
+   },
+   "200 to 600 m, 8 to 20": {
+    "km2": 4.4,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 3.4,
+     "thin": 96.6
+    },
+    "loose_median_m": 0.52,
+    "loose_over_5m": 3.4,
+    "loose_over_1m": 13.4,
+    "rock_taken_by_m": {
+     "sea": 0.0,
+     "soil": 235.7,
+     "rivers": 20.6,
+     "ice": 0.4,
+     "falls": 12.3
+    },
+    "largest_rock_taker": {
+     "sea": 0.0,
+     "soil": 98.2,
+     "rivers": 1.6,
+     "ice": 0.0,
+     "falls": 0.1
+    },
+    "ground_added_by_m": {
+     "sea": 1.31,
+     "river": -28.58,
+     "hill": -7.6,
+     "ice": -1.15
+    },
+    "height_median_m": 313.5,
+    "by_kind": {
+     "fill": {
+      "km2": 0.15,
+      "loose_median_m": 10.28,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 83.0,
+       "rivers": 15.8,
+       "ice": 0.0,
+       "falls": 1.2
+      }
+     },
+     "thin": {
+      "km2": 4.25,
+      "loose_median_m": 0.51,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 98.8,
+       "rivers": 1.2,
+       "ice": 0.0,
+       "falls": 0.1
+      }
+     }
+    }
+   },
+   "200 to 600 m, over 20": {
+    "km2": 33.41,
+    "kind": {
+     "lake": 0.0,
+     "new": 0.0,
+     "raised": 0.0,
+     "fill": 0.8,
+     "thin": 99.2
+    },
+    "loose_median_m": 0.54,
+    "loose_over_5m": 0.8,
+    "loose_over_1m": 20.1,
+    "rock_taken_by_m": {
+     "sea": 0.0,
+     "soil": 278.5,
+     "rivers": 22.1,
+     "ice": 0.5,
+     "falls": 54.1
+    },
+    "largest_rock_taker": {
+     "sea": 0.0,
+     "soil": 92.5,
+     "rivers": 2.2,
+     "ice": 0.0,
+     "falls": 5.3
+    },
+    "ground_added_by_m": {
+     "sea": -0.41,
+     "river": -15.4,
+     "hill": -25.88,
+     "ice": -0.55
+    },
+    "height_median_m": 341.9,
+    "by_kind": {
+     "fill": {
+      "km2": 0.26,
+      "loose_median_m": 7.71,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 70.0,
+       "rivers": 21.5,
+       "ice": 0.0,
+       "falls": 8.5
+      }
+     },
+     "thin": {
+      "km2": 33.15,
+      "loose_median_m": 0.54,
+      "largest_rock_taker": {
+       "sea": 0.0,
+       "soil": 92.7,
+       "rivers": 2.0,
+       "ice": 0.0,
+       "falls": 5.2
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,632 @@
+{
+ "281115": {
+  "by_height": {
+   "2 to 20 m": {
+    "km2": 14.26,
+    "rate_quartiles_mm_per_year": [
+     0.06,
+     0.088,
+     0.122
+    ],
+    "K_quartiles": [
+     1.307,
+     2.17,
+     2.915
+    ],
+    "slope_median": 4.239
+   },
+   "20 to 60 m": {
+    "km2": 36.12,
+    "rate_quartiles_mm_per_year": [
+     0.081,
+     0.111,
+     0.155
+    ],
+    "K_quartiles": [
+     1.237,
+     2.169,
+     3.253
+    ],
+    "slope_median": 6.539
+   },
+   "60 to 120 m": {
+    "km2": 36.78,
+    "rate_quartiles_mm_per_year": [
+     0.108,
+     0.148,
+     0.193
+    ],
+    "K_quartiles": [
+     1.04,
+     1.94,
+     3.168
+    ],
+    "slope_median": 9.354
+   },
+   "120 to 200 m": {
+    "km2": 24.47,
+    "rate_quartiles_mm_per_year": [
+     0.174,
+     0.205,
+     0.242
+    ],
+    "K_quartiles": [
+     0.775,
+     1.394,
+     2.476
+    ],
+    "slope_median": 16.265
+   },
+   "200 to 600 m": {
+    "km2": 43.83,
+    "rate_quartiles_mm_per_year": [
+     0.229,
+     0.27,
+     0.341
+    ],
+    "K_quartiles": [
+     0.552,
+     0.923,
+     1.58
+    ],
+    "slope_median": 33.622
+   },
+   "600 to 2000 m": {
+    "km2": 11.43,
+    "rate_quartiles_mm_per_year": [
+     0.39,
+     0.418,
+     0.439
+    ],
+    "K_quartiles": [
+     0.374,
+     0.532,
+     0.803
+    ],
+    "slope_median": 37.611
+   },
+   "2 to 60 m": {
+    "km2": 50.38,
+    "rate_quartiles_mm_per_year": [
+     0.075,
+     0.104,
+     0.146
+    ],
+    "K_quartiles": [
+     1.254,
+     2.169,
+     3.138
+    ],
+    "slope_median": 5.923
+   }
+  },
+  "by_rate": {
+   "0 to 0.05 mm a year": {
+    "all": {
+     "km2": 1.22,
+     "under_8": 97.8,
+     "over_20": 0.0,
+     "slope_median": 2.47,
+     "height_median": 7
+    },
+    "K 1 to 4": {
+     "km2": 1.07,
+     "under_8": 97.9,
+     "over_20": 0.0,
+     "slope_median": 2.405,
+     "height_median": 7
+    }
+   },
+   "0.05 to 0.1 mm a year": {
+    "all": {
+     "km2": 30.4,
+     "under_8": 86.7,
+     "over_20": 0.3,
+     "slope_median": 4.369,
+     "height_median": 36
+    },
+    "K under 1": {
+     "km2": 4.36,
+     "under_8": 70.7,
+     "over_20": 0.4,
+     "slope_median": 6.515,
+     "height_median": 38
+    },
+    "K 1 to 4": {
+     "km2": 23.11,
+     "under_8": 88.8,
+     "over_20": 0.2,
+     "slope_median": 4.076,
+     "height_median": 33
+    },
+    "K over 4": {
+     "km2": 2.93,
+     "under_8": 93.9,
+     "over_20": 0.1,
+     "slope_median": 4.066,
+     "height_median": 47
+    }
+   },
+   "0.1 to 0.15 mm a year": {
+    "all": {
+     "km2": 29.69,
+     "under_8": 55.8,
+     "over_20": 5.9,
+     "slope_median": 7.361,
+     "height_median": 58
+    },
+    "K under 1": {
+     "km2": 8.12,
+     "under_8": 31.8,
+     "over_20": 9.1,
+     "slope_median": 10.417,
+     "height_median": 71
+    },
+    "K 1 to 4": {
+     "km2": 17.07,
+     "under_8": 62.4,
+     "over_20": 4.7,
+     "slope_median": 6.816,
+     "height_median": 52
+    },
+    "K over 4": {
+     "km2": 4.51,
+     "under_8": 74.3,
+     "over_20": 4.9,
+     "slope_median": 6.037,
+     "height_median": 62
+    }
+   },
+   "0.15 to 0.2 mm a year": {
+    "all": {
+     "km2": 29.72,
+     "under_8": 26.7,
+     "over_20": 31.4,
+     "slope_median": 11.912,
+     "height_median": 102
+    },
+    "K under 1": {
+     "km2": 10.47,
+     "under_8": 13.2,
+     "over_20": 45.6,
+     "slope_median": 18.124,
+     "height_median": 131
+    },
+    "K 1 to 4": {
+     "km2": 16.3,
+     "under_8": 31.6,
+     "over_20": 25.1,
+     "slope_median": 10.537,
+     "height_median": 86
+    },
+    "K over 4": {
+     "km2": 2.95,
+     "under_8": 47.8,
+     "over_20": 15.8,
+     "slope_median": 8.18,
+     "height_median": 70
+    }
+   },
+   "0.2 to 0.3 mm a year": {
+    "all": {
+     "km2": 44.63,
+     "under_8": 11.2,
+     "over_20": 62.3,
+     "slope_median": 25.27,
+     "height_median": 205
+    },
+    "K under 1": {
+     "km2": 16.53,
+     "under_8": 4.5,
+     "over_20": 74.6,
+     "slope_median": 29.922,
+     "height_median": 299
+    },
+    "K 1 to 4": {
+     "km2": 24.08,
+     "under_8": 14.7,
+     "over_20": 56.8,
+     "slope_median": 23.273,
+     "height_median": 172
+    },
+    "K over 4": {
+     "km2": 4.02,
+     "under_8": 18.0,
+     "over_20": 44.6,
+     "slope_median": 18.023,
+     "height_median": 120
+    }
+   },
+   "0.3 to 0.4 mm a year": {
+    "all": {
+     "km2": 20.32,
+     "under_8": 1.6,
+     "over_20": 90.7,
+     "slope_median": 35.061,
+     "height_median": 384
+    },
+    "K under 1": {
+     "km2": 11.12,
+     "under_8": 0.6,
+     "over_20": 96.0,
+     "slope_median": 36.869,
+     "height_median": 473
+    },
+    "K 1 to 4": {
+     "km2": 8.54,
+     "under_8": 2.7,
+     "over_20": 85.4,
+     "slope_median": 32.891,
+     "height_median": 294
+    },
+    "K over 4": {
+     "km2": 0.66,
+     "under_8": 3.6,
+     "over_20": 69.0,
+     "slope_median": 25.326,
+     "height_median": 177
+    }
+   },
+   "0.4 to 9 mm a year": {
+    "all": {
+     "km2": 11.64,
+     "under_8": 0.4,
+     "over_20": 97.2,
+     "slope_median": 39.554,
+     "height_median": 714
+    },
+    "K under 1": {
+     "km2": 8.8,
+     "under_8": 0.3,
+     "over_20": 97.8,
+     "slope_median": 40.017,
+     "height_median": 753
+    },
+    "K 1 to 4": {
+     "km2": 2.7,
+     "under_8": 0.6,
+     "over_20": 96.0,
+     "slope_median": 38.353,
+     "height_median": 603
+    }
+   }
+  },
+  "check_total_uplift": {
+   "from_rates_m": 1801,
+   "carried_by_the_history_m": 1800,
+   "largest_gap_share": 0.008
+  },
+  "blocks_480m": {
+   "n": 680,
+   "slope_with_uplift": 0.77,
+   "slope_with_rock": -0.43,
+   "uplift_with_rock": -0.44,
+   "slope_with_uplift_at_equal_rock": 0.71,
+   "slope_with_rock_at_equal_uplift": -0.16,
+   "height_with_uplift": 0.85
+  },
+  "cell_m_of_grid": 60
+ },
+ "321492": {
+  "by_height": {
+   "2 to 20 m": {
+    "km2": 15.6,
+    "rate_quartiles_mm_per_year": [
+     0.051,
+     0.066,
+     0.136
+    ],
+    "K_quartiles": [
+     1.598,
+     2.7,
+     4.407
+    ],
+    "slope_median": 4.01
+   },
+   "20 to 60 m": {
+    "km2": 19.96,
+    "rate_quartiles_mm_per_year": [
+     0.072,
+     0.139,
+     0.175
+    ],
+    "K_quartiles": [
+     1.027,
+     2.168,
+     3.569
+    ],
+    "slope_median": 7.964
+   },
+   "60 to 120 m": {
+    "km2": 16.34,
+    "rate_quartiles_mm_per_year": [
+     0.163,
+     0.197,
+     0.231
+    ],
+    "K_quartiles": [
+     0.887,
+     1.664,
+     3.249
+    ],
+    "slope_median": 17.257
+   },
+   "120 to 200 m": {
+    "km2": 13.88,
+    "rate_quartiles_mm_per_year": [
+     0.193,
+     0.222,
+     0.295
+    ],
+    "K_quartiles": [
+     0.845,
+     1.374,
+     2.484
+    ],
+    "slope_median": 28.254
+   },
+   "200 to 600 m": {
+    "km2": 38.41,
+    "rate_quartiles_mm_per_year": [
+     0.227,
+     0.277,
+     0.367
+    ],
+    "K_quartiles": [
+     0.573,
+     0.94,
+     1.699
+    ],
+    "slope_median": 33.759
+   },
+   "600 to 2000 m": {
+    "km2": 9.29,
+    "rate_quartiles_mm_per_year": [
+     0.329,
+     0.379,
+     0.429
+    ],
+    "K_quartiles": [
+     0.37,
+     0.56,
+     0.896
+    ],
+    "slope_median": 37.008
+   },
+   "2 to 60 m": {
+    "km2": 35.56,
+    "rate_quartiles_mm_per_year": [
+     0.06,
+     0.11,
+     0.157
+    ],
+    "K_quartiles": [
+     1.233,
+     2.399,
+     3.887
+    ],
+    "slope_median": 6.009
+   }
+  },
+  "by_rate": {
+   "0 to 0.05 mm a year": {
+    "all": {
+     "km2": 4.71,
+     "under_8": 97.6,
+     "over_20": 0.0,
+     "slope_median": 2.508,
+     "height_median": 7
+    },
+    "K 1 to 4": {
+     "km2": 1.49,
+     "under_8": 99.1,
+     "over_20": 0.0,
+     "slope_median": 2.964,
+     "height_median": 7
+    },
+    "K over 4": {
+     "km2": 3.14,
+     "under_8": 96.9,
+     "over_20": 0.0,
+     "slope_median": 2.248,
+     "height_median": 6
+    }
+   },
+   "0.05 to 0.1 mm a year": {
+    "all": {
+     "km2": 14.2,
+     "under_8": 76.3,
+     "over_20": 0.6,
+     "slope_median": 5.459,
+     "height_median": 25
+    },
+    "K under 1": {
+     "km2": 4.38,
+     "under_8": 53.6,
+     "over_20": 1.5,
+     "slope_median": 7.748,
+     "height_median": 40
+    },
+    "K 1 to 4": {
+     "km2": 8.07,
+     "under_8": 86.5,
+     "over_20": 0.2,
+     "slope_median": 4.653,
+     "height_median": 19
+    },
+    "K over 4": {
+     "km2": 1.75,
+     "under_8": 86.3,
+     "over_20": 0.1,
+     "slope_median": 4.827,
+     "height_median": 24
+    }
+   },
+   "0.1 to 0.15 mm a year": {
+    "all": {
+     "km2": 11.01,
+     "under_8": 56.9,
+     "over_20": 13.5,
+     "slope_median": 6.908,
+     "height_median": 26
+    },
+    "K under 1": {
+     "km2": 3.15,
+     "under_8": 23.0,
+     "over_20": 30.9,
+     "slope_median": 12.871,
+     "height_median": 54
+    },
+    "K 1 to 4": {
+     "km2": 6.26,
+     "under_8": 68.1,
+     "over_20": 6.6,
+     "slope_median": 5.698,
+     "height_median": 20
+    },
+    "K over 4": {
+     "km2": 1.59,
+     "under_8": 79.7,
+     "over_20": 5.9,
+     "slope_median": 5.187,
+     "height_median": 29
+    }
+   },
+   "0.15 to 0.2 mm a year": {
+    "all": {
+     "km2": 20.73,
+     "under_8": 15.6,
+     "over_20": 45.0,
+     "slope_median": 18.069,
+     "height_median": 82
+    },
+    "K under 1": {
+     "km2": 8.03,
+     "under_8": 6.1,
+     "over_20": 60.7,
+     "slope_median": 23.292,
+     "height_median": 127
+    },
+    "K 1 to 4": {
+     "km2": 10.49,
+     "under_8": 17.4,
+     "over_20": 40.5,
+     "slope_median": 16.256,
+     "height_median": 66
+    },
+    "K over 4": {
+     "km2": 2.2,
+     "under_8": 41.2,
+     "over_20": 9.7,
+     "slope_median": 8.948,
+     "height_median": 34
+    }
+   },
+   "0.2 to 0.3 mm a year": {
+    "all": {
+     "km2": 34.29,
+     "under_8": 4.6,
+     "over_20": 72.7,
+     "slope_median": 27.96,
+     "height_median": 232
+    },
+    "K under 1": {
+     "km2": 15.01,
+     "under_8": 2.3,
+     "over_20": 80.4,
+     "slope_median": 32.556,
+     "height_median": 321
+    },
+    "K 1 to 4": {
+     "km2": 15.88,
+     "under_8": 4.3,
+     "over_20": 73.3,
+     "slope_median": 27.083,
+     "height_median": 182
+    },
+    "K over 4": {
+     "km2": 3.4,
+     "under_8": 16.2,
+     "over_20": 35.8,
+     "slope_median": 15.334,
+     "height_median": 84
+    }
+   },
+   "0.3 to 0.4 mm a year": {
+    "all": {
+     "km2": 17.67,
+     "under_8": 1.8,
+     "over_20": 87.7,
+     "slope_median": 34.891,
+     "height_median": 371
+    },
+    "K under 1": {
+     "km2": 8.03,
+     "under_8": 0.5,
+     "over_20": 93.8,
+     "slope_median": 37.528,
+     "height_median": 580
+    },
+    "K 1 to 4": {
+     "km2": 7.87,
+     "under_8": 1.8,
+     "over_20": 88.6,
+     "slope_median": 33.635,
+     "height_median": 289
+    },
+    "K over 4": {
+     "km2": 1.77,
+     "under_8": 7.2,
+     "over_20": 56.1,
+     "slope_median": 21.194,
+     "height_median": 142
+    }
+   },
+   "0.4 to 9 mm a year": {
+    "all": {
+     "km2": 11.93,
+     "under_8": 1.6,
+     "over_20": 91.6,
+     "slope_median": 35.583,
+     "height_median": 456
+    },
+    "K under 1": {
+     "km2": 5.6,
+     "under_8": 0.1,
+     "over_20": 98.5,
+     "slope_median": 38.29,
+     "height_median": 600
+    },
+    "K 1 to 4": {
+     "km2": 4.8,
+     "under_8": 1.5,
+     "over_20": 92.0,
+     "slope_median": 34.722,
+     "height_median": 413
+    },
+    "K over 4": {
+     "km2": 1.53,
+     "under_8": 7.5,
+     "over_20": 64.8,
+     "slope_median": 24.272,
+     "height_median": 236
+    }
+   }
+  },
+  "check_total_uplift": {
+   "from_rates_m": 2410,
+   "carried_by_the_history_m": 2410,
+   "largest_gap_share": 0.021
+  },
+  "blocks_480m": {
+   "n": 450,
+   "slope_with_uplift": 0.69,
+   "slope_with_rock": -0.37,
+   "uplift_with_rock": -0.21,
+   "slope_with_uplift_at_equal_rock": 0.67,
+   "slope_with_rock_at_equal_uplift": -0.31,
+   "height_with_uplift": 0.8
+  },
+  "cell_m_of_grid": 60
+ }
+}
