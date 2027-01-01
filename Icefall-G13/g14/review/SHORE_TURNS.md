@@ -331,6 +331,36 @@ In stage 3, full steps make two attacks of 2,500 years and draw the exposure ane
 49. With shore sand spread only in every second half step (`sandevery=2 only3=1`), less than half of the gap is left, on both seeds.
 50. With loose slopes settling only in every second half step (`reposeevery=2 only3=1`), more than half of the gap is left, on both seeds.
 
+**Result so far.** Heights, land and gentle ground count from the sea of their date. Rock in km³ is that of stage 3.
+
+| Seed | Steps in stage 2 / 3 | Height 1.2 million years ago, m | Height 200,000 years ago, m | Land, km² | Gentle ground, km² | Waves | Rivers | Soil making |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 281115 | full / full | 179.1 | 187.3 | 207.3 | 99.4 | 10.63 | 1.09 | 27.29 |
+| 281115 | full / full, other draws | 178.7 | 186.0 | 207.5 | 98.1 | 10.57 | 1.08 | 27.35 |
+| 281115 | half / full | 176.9 | 186.3 | 207.8 | 98.9 | 10.64 | 1.11 | 27.15 |
+| 281115 | full / half | 179.1 | 192.3 | 203.6 | 93.5 | 11.48 | 0.99 | 26.17 |
+| 281115 | half / half | 176.9 | 192.0 | 204.1 | 92.2 | 11.45 | 1.01 | 26.08 |
+| 281115 | half / half, other draws | 177.4 | 191.9 | 204.1 | 93.2 | 11.42 | 1.01 | 26.01 |
+| 281115 | full / half, `fresh` | 179.1 | 191.5 | 205.0 | 94.5 | 11.31 | 0.99 | 26.28 |
+| 281115 | full / full, rain map every step | 176.9 | 186.8 | 206.2 | 97.8 | 10.59 | 1.06 | 27.03 |
+| 281115 | full / half, rain map every step | 176.9 | 191.2 | 203.7 | 94.6 | 11.38 | 0.97 | 25.93 |
+| 281115 | full / half, sand every second step | 179.1 | 190.9 | 205.8 | 96.3 | 11.13 | 0.99 | 26.13 |
+| 281115 | full / half, slopes settle every second step | 179.1 | 196.5 | 202.9 | 93.2 | 11.48 | 0.98 | 25.11 |
+| 321492 | full / full | 218.6 | 181.6 | 161.4 | 72.0 | 9.40 | 1.18 | 22.98 |
+| 321492 | full / full, other draws | 220.7 | 182.6 | 161.1 | 72.3 | 9.34 | 1.17 | 22.97 |
+| 321492 | half / full | 218.4 | 184.0 | 161.0 | 71.8 | 9.44 | 1.18 | 22.91 |
+| 321492 | full / half | 218.6 | 187.0 | 158.4 | 68.9 | 9.81 | 1.10 | 22.25 |
+| 321492 | half / half | 218.4 | 189.2 | 158.1 | 68.7 | 9.82 | 1.07 | 22.10 |
+| 321492 | full / half, `fresh` | 218.6 | 188.6 | 158.0 | 68.8 | 9.98 | 1.08 | 21.98 |
+| 321492 | full / full, rain map every step | 220.6 | 181.9 | 160.4 | 71.8 | 9.33 | 1.18 | 22.77 |
+| 321492 | full / half, rain map every step | 220.6 | 188.0 | 157.5 | 68.6 | 9.77 | 1.08 | 21.89 |
+| 321492 | full / half, sand every second step | 218.6 | 187.8 | 158.8 | 68.9 | 9.64 | 1.10 | 22.02 |
+| 321492 | full / half, slopes settle every second step | 218.6 | 191.6 | 157.7 | 68.1 | 9.79 | 1.08 | 21.11 |
+
+**Guess 44 right,** 4.7 and 7.6 m. **Guess 45 wrong** on both seeds, stage 2 alone gives −1.0 and 2.4 m, stage 3 alone 5.0 and 5.4 m. **Guess 46 wrong** on both seeds, soil making differs most in stage 3, then waves. **Guess 47 wrong** on both seeds, 4.2 and 7.0 m are left with `fresh`. **Guess 48 right,** the gap is 4.4 and 6.1 m with a new rain map in every step. **Guess 49 wrong** on both seeds, 3.6 and 6.2 m are left.
+
+About two thirds of the gap is missing low land and not higher ground: the volume of land above the sea differs by only 0.3 km³, or 0.8 and 1.1%, while the area is 3.7 and 3.0 km² smaller.
+
 ## GPT's sand bar rule on this engine
 
 GPT asked for an independent test of its note T6. In the attack of the model a layer of debris gives the full pause however thin it is. The rule changes that for one kind of point: loose ground at or above the sea whose rock lies below the sea. Such a bar is cleared by volume, with a band of H = 1.1 m, and a part of it goes if the time runs out. `bar_rule.py` compiles GPT's `bar.hpp` of commit 383f356 next to my unchanged `shore.hpp`. H = 0 is the control.

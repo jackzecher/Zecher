@@ -1,0 +1,172 @@
+{
+ "seed": 321492,
+ "build": "build-river2",
+ "steps": [
+  10000.0,
+  2500.0
+ ],
+ "options": [
+  "reposeevery=2",
+  "only3=1"
+ ],
+ "stages": [
+  {
+   "stage": 2,
+   "seconds": 48.6,
+   "steps": 150,
+   "exported_km3": 39.77697291893799,
+   "uplift_km3": 22.39135106828077,
+   "mean_sea_m": -43.69097327851222,
+   "land_km2_over_time": 208.43138533608567,
+   "ice_cut_km3": 0.27800561872822505,
+   "worst_mass_error": 1.3591946975404793e-12,
+   "land_km2": 116.2719360198366,
+   "mean_height_m": 218.58091712317247,
+   "above_600_km2": 9.66006703176513,
+   "gentle_km2": 37.27306023151404,
+   "lowland_km2": 70.95654846194914,
+   "loose_mean_m": 3.9291085400439516,
+   "loose_Mm3": 456.84505678298393,
+   "bare_pct": 19.235015173252908,
+   "lake_km2": 0.29695802055891907,
+   "water_out": 356646559.4731375,
+   "water_in": 356646559.47313756,
+   "movers": {
+    "fluvial13": {
+     "rock_removed": 4.416,
+     "lowered": 43.457,
+     "raised": 1.695
+    },
+    "dump": {
+     "rock_removed": -0.0,
+     "lowered": 0.0,
+     "raised": 0.072
+    },
+    "lateral": {
+     "rock_removed": 2.788,
+     "lowered": 9.831,
+     "raised": 0.0
+    },
+    "chutes": {
+     "rock_removed": 1.608,
+     "lowered": 3.168,
+     "raised": 0.0
+    },
+    "slips": {
+     "rock_removed": -0.0,
+     "lowered": 1.694,
+     "raised": 0.0
+    },
+    "creep": {
+     "rock_removed": 42.188,
+     "lowered": 9.373,
+     "raised": 9.373
+    },
+    "slides": {
+     "rock_removed": 4.456,
+     "lowered": 5.185,
+     "raised": 4.624
+    },
+    "repose": {
+     "rock_removed": -0.0,
+     "lowered": 55.032,
+     "raised": 55.032
+    },
+    "coast13": {
+     "rock_removed": 21.422,
+     "lowered": 54.236,
+     "raised": 0.0
+    },
+    "mouths13": {
+     "rock_removed": 0.0,
+     "lowered": 0.0,
+     "raised": 71.57
+    },
+    "spread_pc": {
+     "rock_removed": -0.0,
+     "lowered": 22.838,
+     "raised": 22.838
+    }
+   }
+  },
+  {
+   "stage": 3,
+   "seconds": 236.6,
+   "steps": 400,
+   "exported_km3": 17.260641324110225,
+   "uplift_km3": 5.39136007624619,
+   "mean_sea_m": -51.16644850836554,
+   "land_km2_over_time": 207.8228955808028,
+   "ice_cut_km3": 0.1079336617677671,
+   "worst_mass_error": 1.8337952000557315e-11,
+   "land_km2": 157.6966735270409,
+   "mean_height_m": 191.624392173549,
+   "above_600_km2": 11.287763889045271,
+   "gentle_km2": 68.1421872469736,
+   "lowland_km2": 103.08049693223208,
+   "loose_mean_m": 2.9283743881255737,
+   "loose_Mm3": 461.7948998491868,
+   "bare_pct": 13.462631782224484,
+   "lake_km2": 0.8615223540109496,
+   "water_out": 405263532.64189255,
+   "water_in": 405263532.64189255,
+   "movers": {
+    "fluvial13": {
+     "rock_removed": 1.08,
+     "lowered": 17.459,
+     "raised": 1.422
+    },
+    "lateral": {
+     "rock_removed": 1.296,
+     "lowered": 6.199,
+     "raised": 0.0
+    },
+    "chutes": {
+     "rock_removed": 0.467,
+     "lowered": 1.705,
+     "raised": 0.0
+    },
+    "slips": {
+     "rock_removed": -0.0,
+     "lowered": 3.206,
+     "raised": 0.0
+    },
+    "creep": {
+     "rock_removed": 21.11,
+     "lowered": 7.861,
+     "raised": 7.861
+    },
+    "slides": {
+     "rock_removed": 3.678,
+     "lowered": 3.954,
+     "raised": 3.215
+    },
+    "repose": {
+     "rock_removed": -0.0,
+     "lowered": 33.132,
+     "raised": 33.132
+    },
+    "coast13": {
+     "rock_removed": 9.79,
+     "lowered": 21.46,
+     "raised": 0.0
+    },
+    "mouths13": {
+     "rock_removed": 0.0,
+     "lowered": 0.0,
+     "raised": 32.087
+    },
+    "spread_pc": {
+     "rock_removed": -0.0,
+     "lowered": 22.608,
+     "raised": 22.608
+    },
+    "dump": {
+     "rock_removed": -0.0,
+     "lowered": 0.0,
+     "raised": 0.061
+    }
+   }
+  }
+ ]
+}
