@@ -107,3 +107,16 @@ Stage 1 with `steps.py`, option `lakes=real`, original rock, both seeds: at 25,0
 3. Loose cover on land today gets thicker by more than a quarter.
 4. Gentle lowland does not shrink by more than 3 km² on either seed. If it does, that is a cost to report.
 5. Halving the steps changes today's bare ground by less than 4 points, against 8 and 7 in the engine as it is.
+
+## Are the smooth ramps or the steeper hills closer to real islands? Registered 14:59 UTC
+
+Seen before this, from the four windows bundled in `validation/reference/benchmark/controls.npz`, same slope rule, 60 m cells: on Milford and Haast the share of low ground falls from flat to steeper classes, on Doubtful it rises. Clinton has no ground below 200 m. None has the hump at 4 to 6° of the standard model islands. They are mainland fjords and an outwash plain, so they say little about old islands.
+
+[`real_islands.py`](real_islands.py) measures whole real islands the same way. Chosen by rule before any of them was measured: cool and wet or mild climate, 50 to 2,000 km², highest point over 500 m, old rock. Stewart Island, Auckland Island and Great Barrier Island (New Zealand), Arran, Mull and Skye (Scotland), Flinders Island (Australia). Copernicus GLO-30, averaged to 60 m in the local UTM zone, the connected land that contains a named point. Dead flat cells (under 0.05°) are left out as probable lakes.
+
+This is a check of the error's effect, not a target. No model setting will be changed to match it.
+
+6. In at least five of seven islands the share of low ground per degree of slope is not highest at 4 to 6°, where the standard model islands have their peak.
+7. The histories with real lakes only are closer than the standard ones to the middle of the seven islands in at least four of the seven slope classes, on both seeds.
+
+Limits known in advance: GLO-30 shows tree tops and buildings, which roughens flat ground at 60 m. Three of the islands were under ice, as the model islands were only in part.
