@@ -40,7 +40,7 @@ GPT then re-solved the water levels on the curved native ground (`g14/mesh/coupl
 
 - **Exposed edges do not improve with the solve.** They rise from 17.2% to 19.0%, because raising the level to carry the flow puts more water above its banks. GPT saw the same on the released island, 16.1% to 17.9%. Against the old levels, 2.0% of positions gained an exposed edge and 0.2% lost one.
 - **One new severe case.** At segment 10077, near (13315, 11805), the level rose 0.58 m and the exposed edge is now 3.2 m. Mean flow there is 10 L/s. In G13 it was 1.6 m.
-- **The level cannot fix what is left.** The next table gives 8.4% of sections with no workable level and 4.4% where only a lower level than the solver allows would work. Those need a different channel shape.
+- **The level cannot fix what is left.** The next table gives 8.4% of sections with no workable level and 4.4% where only a lower level than the solver allows would work. Review 09 shows that most of those channels sit on tilted ground beside lower ground, so position matters more than shape ([FEASIBLE.md](FEASIBLE.md)).
 
 ## Why a new solve has a better chance here
 
@@ -52,7 +52,7 @@ GPT then re-solved the water levels on the curved native ground (`g14/mesh/coupl
 | Only a level below G13's clear-water level works | 21.6% | 4.4% | 2.4% |
 | A level at or above it works | 50.5% | 87.1% | 89.5% |
 
-On G13's smoothed ground, a new solve could not have succeeded in about half the sections. On native ground it can in most of them. About one section in twelve still has no workable level, so a solve alone will not finish the job. Those sections need a different channel shape.
+On G13's smoothed ground, a new solve could not have succeeded in about half the sections. On native ground it can in most of them. About one section in twelve still has no workable level, so a solve alone will not finish the job. Review 09 shows that most of those channels sit on tilted ground beside lower ground, so position matters more than shape ([FEASIBLE.md](FEASIBLE.md)).
 
 This treats each section alone. It does not check that the levels join into one consistent profile along a river, so 87% is an upper limit on what a solve can reach.
 
