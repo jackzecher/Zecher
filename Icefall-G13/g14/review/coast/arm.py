@@ -2,14 +2,14 @@
 import sys,os,json,time,resource,inspect,argparse,ctypes as ct
 from pathlib import Path
 a=argparse.ArgumentParser();a.add_argument('out');a.add_argument('--work',required=True);a.add_argument('--start',required=True);a.add_argument('--m',type=int,default=0);a.add_argument('--box',type=float,nargs=4)
-a.add_argument('--draw',type=int,default=0);a.add_argument('--dt',type=float,default=1.);a.add_argument('--until',type=float,default=0.);a.add_argument('--check');a.add_argument('--naive',type=int,default=0);a.add_argument('--steps',type=int,default=0);a.add_argument('--settle',type=int,default=0);a.add_argument('--open',type=float,default=0.);a.add_argument('--rock',default='');a.add_argument('--dump',type=float,default=None);a.add_argument('--fast',type=int,default=0);o=a.parse_args()
+a.add_argument('--draw',type=int,default=0);a.add_argument('--dt',type=float,default=1.);a.add_argument('--until',type=float,default=0.);a.add_argument('--check');a.add_argument('--naive',type=int,default=0);a.add_argument('--steps',type=int,default=0);a.add_argument('--settle',type=int,default=0);a.add_argument('--open',type=float,default=0.);a.add_argument('--still',type=int,default=0);a.add_argument('--rockdraw',type=int,default=0);a.add_argument('--rock',default='');a.add_argument('--dump',type=float,default=None);a.add_argument('--fast',type=int,default=0);o=a.parse_args()
 import where;G=where.G13;sys.path.insert(0,str(G/'g14/integrated'))
 import grow,coastal,trial
 import numpy as np
 cls,plan=grow.engine(Path(o.work).resolve());import form,world
 coastal.Observer.mobile=True;coastal.Observer.mode='hydraulic';trial.Recorder=coastal.Observer
 if o.open:          # sediment that waves or a stream bring to ground above the tide goes on to the nearest open water within this many metres, instead of staying on one point
-    import openwater;trial.Recorder=openwater.carried(coastal,trial,o.open)
+    import openwater;trial.Recorder=openwater.carried(coastal,trial,o.open,o.still)
 out=Path(o.out);out.mkdir(parents=True,exist_ok=False)
 class Clock:
     """Processor and wall time by part, each second counted once even when one part calls another."""
@@ -36,7 +36,7 @@ if o.settle:          # the engine settles loose slopes and beach sand every sec
 if o.draw:isl.seed=isl.seed+1000003*o.draw          # other random events and another scatter of points; the rock and its history stay the same
 if o.m:form.FINE=dict(m=o.m,box=o.box,draw=o.draw)
 if o.rock:
-    import finerock;finerock.install(isl,o.rock)
+    import finerock;finerock.install(isl,o.rock,o.rockdraw)
 if o.dump is not None:          # keep the inputs of the two slowest steps once, at the first step past this time, for trying faster solvers on them later. Nothing in the run changes.
     def save(name,args,kinds):
         f=out/f'{name}.npz'
@@ -89,7 +89,7 @@ w0=time.perf_counter();c0=time.process_time()
 try:isl.run(P)
 except StopIteration:pass
 wall,cpu=time.perf_counter()-w0,time.process_time()-c0
-M=isl.mesh;rep=dict(fast=o.fast,m=o.m,box=o.box,draw=o.draw,dt=o.dt,naive=o.naive,rock=o.rock,nodes=M.N,inside=int((M.m>1).sum()) if getattr(M,'m',None) is not None else 0,steps=n_[0],t=isl.t,cpu_s=cpu,wall_s=wall,load_s=say0,peak_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,parts={k:dict(cpu=x[0],wall=x[1],calls=x[2]) for k,x in sorted(C.t.items(),key=lambda q:-q[1][0])},history=hist,remesh_dv=isl.remesh_dv)
+M=isl.mesh;rep=dict(fast=o.fast,m=o.m,box=o.box,draw=o.draw,dt=o.dt,naive=o.naive,rock=o.rock,rockdraw=o.rockdraw,nodes=M.N,inside=int((M.m>1).sum()) if getattr(M,'m',None) is not None else 0,steps=n_[0],t=isl.t,cpu_s=cpu,wall_s=wall,load_s=say0,peak_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,parts={k:dict(cpu=x[0],wall=x[1],calls=x[2]) for k,x in sorted(C.t.items(),key=lambda q:-q[1][0])},history=hist,remesh_dv=isl.remesh_dv)
 if o.check:
     meta=isl.checkpoint(6);want=json.loads((Path(o.check)/'stage6.json').read_text());rep['match']={k:meta['files'][k]==x for k,x in want['files'].items()};print('identical to the standard run:',rep['match'],flush=True)
 else:isl.hydro()

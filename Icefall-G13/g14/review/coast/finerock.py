@@ -4,7 +4,7 @@ Cracks. The model draws crushed zones from a length law measured on Bomlo, Norwa
 from 1 m to 10 km), but only those longer than 250 m, each painted at least 24 m wide because its rock grid is 30 m. Here the same zones keep their
 places and are painted at their own width (1 % of length, the model's assumption), and the same law is carried on down to SHORT metres, with the same clustering and the same three directions.
 Layers. The model gives rock strength and joint condition nearly equal variation at each halving of scale from 800 m to 50 m. Here that goes on below 50 m.
-Both are limited by the local point spacing, so at 20 m spacing nothing changes. Nobody places anything: a second fixed random number list, by island seed only."""
+Both are limited by the local point spacing, so at 20 m spacing nothing changes. Nobody places anything: a second fixed random number list, by island seed only. draw = 1, 2, ... takes another list, so the same statistics with cracks and layers elsewhere."""
 import inspect,numpy as np,world
 from scipy.ndimage import map_coordinates as mc
 SHORT=20.;PACE=1.3                          # 24 m wide at 18.46 m spacing is 1.3 spacings
@@ -16,9 +16,9 @@ def zones(seed):
     try:g=world.Geology(seed)
     finally:world.Geology.fine=old
     return g
-def install(isl,what):
+def install(isl,what,draw=0):
     what=set(what.split(','));assert what<={'cracks','layers'};g0=zones(isl.geo.seed);geo=isl.geo;assert np.array_equal(g0.corr,geo.corr),'not the same rock'
-    import form;box=np.array(form.FINE['box'],float);r=np.random.default_rng([geo.seed,20270102,1]);n=1280;dx=world.W/n
+    import form;box=np.array(form.FINE['box'],float);r=np.random.default_rng([geo.seed,20270102,1+draw]);n=1280;dx=world.W/n
     cx,cy,ln,th,bend=g0.zones;a=2.88;l0=250.;far=450.
     # shorter zones: as many per length as the same law gives, over the whole island's clustering, kept only near the square
     N=int(round(4200*((l0**(1-a)-SHORT**(1-a))/(12000.**(1-a)-l0**(1-a)))));U=r.random(N);l=(SHORT**(1-a)+U*(l0**(1-a)-SHORT**(1-a)))**(1/(1-a));cdf=np.cumsum(g0.den.ravel());cdf/=cdf[-1]
