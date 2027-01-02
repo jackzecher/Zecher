@@ -10,9 +10,9 @@ def disk(r):y,x=np.indices((2*r+1,2*r+1))-r;return np.hypot(x,y)<=r
 def measure(z,land,lake,sea):
     """River mouths: basins of 3 km2 or more. In an inlet: at most 30 % of the ground within 450 m is sea (54 degrees of open water to either side). On a low point: at least 55 % is sea and the land within 300 m stands below 12 m. Simple: neither."""
     o={};z=np.where(sea,0.,np.maximum(z,0.)).astype('f4');ny,nx=z.shape;rec,order,w,A,L=whole.valleys(z,land,lake,sea,o);S=sea.ravel()
-    m=np.flatnonzero(L&(rec>=0)&S[np.maximum(rec,0)]&(A>=3));D15,D10=disk(15),disk(10);est=dlt=0
+    m=np.flatnonzero(L&(rec>=0)&S[np.maximum(rec,0)]&(A>=3));D15,D10=disk(15),disk(10);est=dlt=0;gy,gx=np.gradient(z,H);tilt=np.degrees(np.arctan(np.hypot(gx,gy)));o['mouth_list']=[]          # basin km2, share of sea, middle height and middle slope of the land within 300 m
     for i in m:
-        y,x=divmod(int(i),nx);s=np.s_[max(0,y-15):y+16,max(0,x-15):x+16];d=D15[max(0,15-y):15+ny-y,max(0,15-x):15+nx-x];q=sea[s][d].mean();s2=np.s_[max(0,y-10):y+11,max(0,x-10):x+11];d2=D10[max(0,10-y):10+ny-y,max(0,10-x):10+nx-x]&land[s2];h=float(np.median(z[s2][d2]));est+=q<=.3;dlt+=(q>=.55)&(h<12)
+        y,x=divmod(int(i),nx);s=np.s_[max(0,y-15):y+16,max(0,x-15):x+16];d=D15[max(0,15-y):15+ny-y,max(0,15-x):15+nx-x];q=sea[s][d].mean();s2=np.s_[max(0,y-10):y+11,max(0,x-10):x+11];d2=D10[max(0,10-y):10+ny-y,max(0,10-x):10+nx-x]&land[s2];h=float(np.median(z[s2][d2]));est+=q<=.3;dlt+=(q>=.55)&(h<12);o['mouth_list'].append([round(float(A[i]),1),round(float(q),2),round(h,1),round(float(np.median(tilt[s2][d2])),1)])
     o['mouths_3km2']=len(m);o['estuaries']=int(est);o['deltas']=int(dlt);o['simple_mouths']=float(1-(est+dlt)/len(m)) if len(m) else None
     big=(A>=5)&L;o['far_from_rivers']=float((ndi.distance_transform_edt(~big.reshape(z.shape))[land]*H>1500).mean()) if big.any() else 1.
     # the view down a valley: from 15 m above the stream to 15 m above the same stream 600 m farther down. Closed where ground stands in the way

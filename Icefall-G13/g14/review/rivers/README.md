@@ -33,13 +33,14 @@ $PY collect.py ../evidence/rivers; $PY table.py ../evidence/rivers; $PY items.py
 | `fine_mesh.py` | squares of closer points inside the 20 m mesh |
 | `arm.py`, `run.sh`, `several.sh`, `queue.sh` | runs |
 | `choose_valley.py`, `tiles.py`, `cut20.py` | draws the three valleys; cuts the whole island into squares; cuts today's 20 m island into the same squares |
-| `hist.py` | grows a whole island from its first day with one thing changed (soil creep, closer points in the early stages, or how strong and how long the land rises) |
+| `hist.py` | grows a whole island from its first day with one thing changed (soil creep, closer points in the early stages, how strong and how long the land rises, or debris flows by the published law on all points). `--resume` goes on from a saved stage and repeats the same ground to the last bit |
+| `wear.py` | how fast the ground wears down, by height, from the engine's own totals |
 | `histtab.py` | those islands side by side, beside real islands |
 | `heaps2.py` | thickest loose ground in a finished run, and landslides that were cut short |
 | `riverfeat.py` | counts 52 list items the same way on our ground and on real ground |
-| `equal.py`, `items.py`, `table.py`, `tab.py`, `collect.py`, `chart_rivers.py` | comparisons and tables |
-| `island.py`, `mosaic.py`, `whole.py`, `gentle.py`, `wholetab.py` | counts over the whole island: rivers, falls and shore square by square, and mountains, valleys, lakes, lowlands and outline beside 199 real islands. Until January 2, 20:24 UTC `whole.py` left out every main river that ends in the sea, on real islands and on ours, so its valley shapes came from side valleys only. Mended now |
-| `more.py`, `ground.py` | river mouths, ground far from rivers and spurs that close the view down a valley, on whole islands; debris aprons below cliffs and rock spires, on squares. Both have a `test` |
+| `equal.py`, `items.py`, `judge.py`, `table.py`, `tab.py`, `collect.py`, `chart_rivers.py` | comparisons and tables |
+| `island.py`, `mosaic.py`, `whole.py`, `gentle.py`, `wholetab.py`, `split.py` | counts over the whole island: rivers, falls and shore square by square, and mountains, valleys, lakes, lowlands and outline beside 199 real islands. Until January 2, 20:24 UTC `whole.py` left out every main river that ends in the sea, on real islands and on ours, so its valley shapes came from side valleys only. Mended now |
+| `more.py`, `ground.py` | river mouths, ground far from rivers and spurs that close the view down a valley, on whole islands; debris aprons below cliffs and rock spires, on squares. Both have a `test`. `mosaic.py test` checks how the edges between separately run squares are evened out |
 | `scoreboard.py`, `fulllist.py`, `islpic.py` | every countable list item in one table, all 184 entries, and the picture |
 | `lone.py`, `volcanic.py`, `low.py`, `lowcmp.py`, `hyptab.py`, `hyps.py`, `keep.py`, `coasttab.py` | coasts of islands that stand alone in open sea; roughness and slope by height; the coast square with and without the shore rules |
 | `worth.py FOLDER [2]` | how many items come out natural as the rules are added one after another |

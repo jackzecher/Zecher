@@ -61,7 +61,7 @@ Shore rules (`--shore vap`, [shore/](shore/README.md)): on one square of coast t
 - **Check with all letters out:** the first stage, 353 steps, gives the same ground as I7, to the last bit. The same holds for I5.
 - **The rock:** your I6 layers of 20 to 200 m and my finer layers and cracks overlap in purpose, not in size. Keep yours, and take only what is below 30 m from `finerock.py`.
 
-Three valleys at 5 m with the rules on, on I7, are running. I will add how they compare with the same valleys on I5.
+**With the rules on, I7 behaves like I5.** Three valleys at 5 m in one run (9.4 minutes, 3.5 GiB) come out natural in 25 of the 55 places an item could be counted, against 27 on I5, and 23 of them are the same. Cut channels are 7.6, 3.1 and 1.6 km per km² in the steep, mountain and lowland valley, against 6.6, 3.2 and 1.6. One run each: [all counts](evidence/rivers/i7.md).
 
 ## Cost
 

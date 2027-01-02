@@ -1,0 +1,1125 @@
+{
+ "build": "I7 at 0a755d7 with rivers/port7.py",
+ "seed": 281115,
+ "rules": "wgfsrdlhbkctm",
+ "rock": "cracks,layers,mass",
+ "spacing_m": 5,
+ "years": 22000,
+ "cpu_s": 564.7,
+ "peak_mib": 3543.0,
+ "points": 1389053,
+ "counts": {
+  "steep": {
+   "still_share": 0.0,
+   "km2": 3.24,
+   "stream_km": {
+    "small": 6.734,
+    "stream": 0.5033,
+    "river": 0.0
+   },
+   "reach_gentle": {
+    "km": 0.0,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "reach_sloping": {
+    "km": 0.3946,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "reach_steep": {
+    "km": 0.828,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "reach_sheer": {
+    "km": 3.253,
+    "falls5": 54.0,
+    "falls10": 23.0
+   },
+   "falls5_small": 7.871,
+   "falls10_small": 4.01,
+   "falls30_small": 0.0,
+   "falls5_stream": 0.0,
+   "falls10_stream": 0.0,
+   "falls30_stream": 0.0,
+   "highest_fall": 27.55,
+   "falls_list": [
+    [
+     27.55,
+     0.2188,
+     438.0,
+     1148.0
+    ],
+    [
+     24.55,
+     0.1651,
+     466.0,
+     1218.0
+    ],
+    [
+     24.05,
+     0.1132,
+     702.0,
+     1112.0
+    ],
+    [
+     23.3,
+     0.1853,
+     490.0,
+     1252.0
+    ],
+    [
+     21.34,
+     0.1343,
+     684.0,
+     1128.0
+    ],
+    [
+     20.51,
+     0.1341,
+     1794.0,
+     520.0
+    ],
+    [
+     19.93,
+     0.3205,
+     1414.0,
+     1798.0
+    ],
+    [
+     18.4,
+     0.05681,
+     1610.0,
+     1742.0
+    ],
+    [
+     18.05,
+     0.05855,
+     466.0,
+     1370.0
+    ],
+    [
+     17.25,
+     0.218,
+     466.0,
+     1124.0
+    ],
+    [
+     16.8,
+     0.08612,
+     1504.0,
+     1776.0
+    ],
+    [
+     16.64,
+     0.08867,
+     794.0,
+     938.0
+    ]
+   ],
+   "falls_n": 53,
+   "falls_at_lake": 0.0,
+   "falls_beside": 2.228,
+   "falls_in_cliff": 5.346,
+   "falls_set_back": 3.861,
+   "falls_with_shelf": 4.307,
+   "falls3_river": 0.0,
+   "lakes_on_streams": 0.0,
+   "orders": [
+    177,
+    41,
+    5,
+    0,
+    0
+   ],
+   "branching": 4.739,
+   "falls5_tiny": 64.2,
+   "side_streams": 2,
+   "hanging": 0.0,
+   "calm_stream": 0.0,
+   "glide_stream": 0.0,
+   "run_stream": 0.0,
+   "rapid_stream": 0.03905,
+   "cascade_stream": 0.7704,
+   "steep_stream": 0.1905,
+   "steps0.5_stream": 25.83,
+   "steps1_stream": 23.84,
+   "steps3_stream": 3.974,
+   "calm_river": 0.0,
+   "glide_river": 0.0,
+   "run_river": 0.0,
+   "rapid_river": 0.0,
+   "cascade_river": 0.0,
+   "steep_river": 0.0,
+   "steps0.5_river": 0.0,
+   "steps1_river": 0.0,
+   "steps3_river": 0.0,
+   "falls_by_slope": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.1977,
+     0.0,
+     0.0,
+     0.0,
+     35.58,
+     0.0,
+     0.0
+    ],
+    [
+     0.1969,
+     0.0,
+     0.0,
+     0.0,
+     43.83,
+     0.0,
+     0.0
+    ],
+    [
+     0.4319,
+     0.0,
+     0.0,
+     0.0,
+     157.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.3961,
+     0.0,
+     0.0,
+     0.0,
+     227.2,
+     0.0,
+     0.0
+    ],
+    [
+     0.6604,
+     6.0,
+     1.0,
+     48.13,
+     438.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.056,
+     16.0,
+     7.0,
+     155.7,
+     807.1,
+     0.0,
+     0.0
+    ],
+    [
+     1.339,
+     27.0,
+     12.0,
+     297.1,
+     1117.0,
+     2.0,
+     0.0
+    ],
+    [
+     0.1985,
+     5.0,
+     3.0,
+     74.54,
+     187.5,
+     2.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "steps_by_slope": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1977,
+     7.0
+    ],
+    [
+     0.1969,
+     4.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "gorge_share": 0.0,
+   "gorges_100m": 0.0,
+   "deep_gorges_100m": 0.0,
+   "in_valley": 1.0,
+   "floor_width_stream": 8.0,
+   "width2_stream": 12.0,
+   "width10_stream": 31.0,
+   "narrows": 0.0,
+   "width_spread": 0.4559,
+   "bends": 9.934,
+   "bank_out_steep": 0.4,
+   "bank_in_gentle": 0.0,
+   "bank_out_steeper": 0.0,
+   "bank_in_steeper": 0.8,
+   "winding": null,
+   "winding_max": null,
+   "winding_reaches": 0,
+   "winding_15": null,
+   "river_reaches": [],
+   "cut_km_per_km2": 7.563,
+   "cut_channels_per_km2": 80.86,
+   "land_0": 0.001283,
+   "land_6": 0.009923,
+   "land_15": 0.07076,
+   "cut_dens_15": 6.888,
+   "cut_share_15": 0.6651,
+   "land_30": 0.918,
+   "cut_dens_30": 7.696,
+   "cut_share_30": 0.589,
+   "tiny_by_land": [
+    [
+     0.03631,
+     0
+    ],
+    [
+     0.11,
+     2
+    ],
+    [
+     0.1193,
+     1
+    ],
+    [
+     0.3821,
+     2
+    ],
+    [
+     0.7868,
+     17
+    ],
+    [
+     1.291,
+     119
+    ],
+    [
+     0.5146,
+     67
+    ]
+   ],
+   "junctions_per_km2": 3.086
+  },
+  "mountain": {
+   "still_share": 0.004347,
+   "km2": 3.226,
+   "stream_km": {
+    "small": 15.08,
+    "stream": 6.124,
+    "river": 2.542
+   },
+   "reach_gentle": {
+    "km": 7.52,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "reach_sloping": {
+    "km": 0.1971,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "reach_steep": {
+    "km": 0.7073,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "reach_sheer": {
+    "km": 0.0,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "falls5_small": 0.0,
+   "falls10_small": 0.0,
+   "falls30_small": 0.0,
+   "falls5_stream": 0.0,
+   "falls10_stream": 0.0,
+   "falls30_stream": 0.0,
+   "highest_fall": 0.0,
+   "falls_list": [],
+   "falls_n": 0,
+   "falls_at_lake": 0.0,
+   "falls_beside": 0.0,
+   "falls_in_cliff": 0.0,
+   "falls_set_back": 0.0,
+   "falls_with_shelf": 0.0,
+   "falls3_river": 0.0,
+   "lakes_on_streams": 1.24,
+   "orders": [
+    210,
+    53,
+    13,
+    2,
+    0
+   ],
+   "branching": 3.985,
+   "falls5_tiny": 2.17,
+   "side_streams": 18,
+   "hanging": 0.0,
+   "calm_stream": 0.3326,
+   "glide_stream": 0.3185,
+   "run_stream": 0.298,
+   "rapid_stream": 0.05087,
+   "cascade_stream": 0.0,
+   "steep_stream": 0.0,
+   "steps0.5_stream": 0.0,
+   "steps1_stream": 0.0,
+   "steps3_stream": 0.0,
+   "calm_river": 0.5032,
+   "glide_river": 0.266,
+   "run_river": 0.2089,
+   "rapid_river": 0.02187,
+   "cascade_river": 0.0,
+   "steep_river": 0.0,
+   "steps0.5_river": 0.0,
+   "steps1_river": 0.0,
+   "steps3_river": 0.0,
+   "falls_by_slope": [
+    [
+     3.523,
+     0.0,
+     0.0,
+     0.0,
+     21.83,
+     0.0,
+     0.0
+    ],
+    [
+     2.499,
+     0.0,
+     0.0,
+     0.0,
+     45.23,
+     0.0,
+     0.0
+    ],
+    [
+     1.1,
+     0.0,
+     0.0,
+     0.0,
+     42.82,
+     0.0,
+     0.0
+    ],
+    [
+     0.3984,
+     0.0,
+     0.0,
+     0.0,
+     35.93,
+     0.0,
+     0.0
+    ],
+    [
+     0.1971,
+     0.0,
+     0.0,
+     0.0,
+     33.04,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.7073,
+     0.0,
+     0.0,
+     0.0,
+     252.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "steps_by_slope": [
+    [
+     3.163,
+     0.0
+    ],
+    [
+     1.183,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "gorge_share": 0.0,
+   "gorges_100m": 0.0,
+   "deep_gorges_100m": 0.0,
+   "in_valley": 0.7533,
+   "floor_width_stream": 110.0,
+   "width2_stream": 174.0,
+   "width10_stream": 398.0,
+   "floor_width_river": 112.0,
+   "width2_river": 180.0,
+   "width10_river": 392.0,
+   "wide_floor_share": 0.9064,
+   "narrows": 0.0,
+   "width_spread": 0.3372,
+   "bends": 12.9,
+   "bank_out_steep": 0.01266,
+   "bank_in_gentle": 0.9873,
+   "bank_out_steeper": 0.2152,
+   "bank_in_steeper": 0.01266,
+   "winding": 1.493,
+   "winding_max": 2.29,
+   "winding_reaches": 9,
+   "winding_15": 0.4444,
+   "river_reaches": [
+    [
+     0.005684,
+     0.4974,
+     1.494,
+     0.4316,
+     12,
+     3,
+     0,
+     75.79
+    ],
+    [
+     0.01061,
+     0.4964,
+     1.355,
+     0.3937,
+     4,
+     2,
+     5,
+     48.8
+    ],
+    [
+     0.001921,
+     0.4982,
+     1.812,
+     0.7981,
+     11,
+     1,
+     2,
+     74.3
+    ],
+    [
+     0.005005,
+     0.4344,
+     1.37,
+     0.6715,
+     11,
+     4,
+     3,
+     91.24
+    ]
+   ],
+   "river_islands": 17.31,
+   "side_channels": 5.507,
+   "terraces": 5.9,
+   "terrace_width": 63.52,
+   "flood_width": 65.31,
+   "cut_km_per_km2": 3.061,
+   "cut_channels_per_km2": 34.1,
+   "land_0": 0.6706,
+   "cut_dens_0": 1.203,
+   "cut_share_0": 0.09596,
+   "land_6": 0.1101,
+   "cut_dens_6": 5.631,
+   "cut_share_6": 0.4969,
+   "land_15": 0.1005,
+   "cut_dens_15": 7.833,
+   "cut_share_15": 0.444,
+   "land_30": 0.1187,
+   "cut_dens_30": 7.025,
+   "cut_share_30": 0.709,
+   "tiny_by_land": [
+    [
+     2.516,
+     0
+    ],
+    [
+     0.2089,
+     0
+    ],
+    [
+     0.1168,
+     0
+    ],
+    [
+     0.1588,
+     0
+    ],
+    [
+     0.1779,
+     2
+    ],
+    [
+     0.03872,
+     5
+    ],
+    [
+     0.009236,
+     0
+    ]
+   ],
+   "junctions_per_km2": 8.37
+  },
+  "lowland": {
+   "still_share": 0.04186,
+   "km2": 3.104,
+   "stream_km": {
+    "small": 11.05,
+    "stream": 5.466,
+    "river": 2.756
+   },
+   "reach_gentle": {
+    "km": 6.157,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "reach_sloping": {
+    "km": 0.196,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "reach_steep": {
+    "km": 0.0,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "reach_sheer": {
+    "km": 0.0,
+    "falls5": 0.0,
+    "falls10": 0.0
+   },
+   "falls5_small": 0.0,
+   "falls10_small": 0.0,
+   "falls30_small": 0.0,
+   "falls5_stream": 0.0,
+   "falls10_stream": 0.0,
+   "falls30_stream": 0.0,
+   "highest_fall": 0.0,
+   "falls_list": [],
+   "falls_n": 0,
+   "falls_at_lake": 0.0,
+   "falls_beside": 0.0,
+   "falls_in_cliff": 0.0,
+   "falls_set_back": 0.0,
+   "falls_with_shelf": 0.0,
+   "falls3_river": 0.0,
+   "lakes_on_streams": 2.577,
+   "orders": [
+    146,
+    30,
+    4,
+    2,
+    0
+   ],
+   "branching": 5.176,
+   "falls5_tiny": 0.0,
+   "side_streams": 7,
+   "hanging": 0.0,
+   "calm_stream": 0.5325,
+   "glide_stream": 0.2401,
+   "run_stream": 0.1844,
+   "rapid_stream": 0.04302,
+   "cascade_stream": 0.0,
+   "steep_stream": 0.0,
+   "steps0.5_stream": 0.183,
+   "steps1_stream": 0.0,
+   "steps3_stream": 0.0,
+   "calm_river": 0.5249,
+   "glide_river": 0.1548,
+   "run_river": 0.2351,
+   "rapid_river": 0.08532,
+   "cascade_river": 0.0,
+   "steep_river": 0.0,
+   "steps0.5_river": 0.3628,
+   "steps1_river": 0.0,
+   "steps3_river": 0.0,
+   "falls_by_slope": [
+    [
+     4.241,
+     0.0,
+     0.0,
+     0.0,
+     14.78,
+     0.0,
+     0.0
+    ],
+    [
+     1.915,
+     0.0,
+     0.0,
+     0.0,
+     29.1,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.196,
+     0.0,
+     0.0,
+     0.0,
+     28.26,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "steps_by_slope": [
+    [
+     2.76,
+     0.0
+    ],
+    [
+     0.989,
+     1.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "gorge_share": 0.0,
+   "gorges_100m": 0.0,
+   "deep_gorges_100m": 0.0,
+   "in_valley": 0.4322,
+   "floor_width_stream": 223.0,
+   "width2_stream": 280.0,
+   "width10_stream": 400.0,
+   "floor_width_river": 101.0,
+   "width2_river": 223.0,
+   "width10_river": 395.0,
+   "wide_floor_share": 0.8168,
+   "narrows": 0.0,
+   "width_spread": 0.1828,
+   "bends": 12.08,
+   "bank_out_steep": 0.04545,
+   "bank_in_gentle": 1.0,
+   "bank_out_steeper": 0.197,
+   "bank_in_steeper": 0.01515,
+   "winding": 1.401,
+   "winding_max": 1.582,
+   "winding_reaches": 10,
+   "winding_15": 0.2,
+   "river_reaches": [
+    [
+     0.009881,
+     0.4972,
+     1.411,
+     0.5332,
+     2,
+     2,
+     1,
+     44.85
+    ],
+    [
+     0.0177,
+     0.4982,
+     1.303,
+     0.2119,
+     3,
+     2,
+     6,
+     52.76
+    ],
+    [
+     0.003596,
+     0.4971,
+     1.673,
+     0.7307,
+     2,
+     2,
+     3,
+     147.7
+    ],
+    [
+     0.0009317,
+     0.4982,
+     1.499,
+     0.8986,
+     10,
+     0,
+     0,
+     175.9
+    ],
+    [
+     0.0003792,
+     0.4972,
+     1.172,
+     0.915,
+     13,
+     1,
+     0,
+     155.0
+    ]
+   ],
+   "river_islands": 11.25,
+   "side_channels": 2.54,
+   "terraces": 4.717,
+   "terrace_width": 22.64,
+   "flood_width": 112.5,
+   "cut_km_per_km2": 1.622,
+   "cut_channels_per_km2": 16.11,
+   "land_0": 0.7416,
+   "cut_dens_0": 0.5873,
+   "cut_share_0": 0.0572,
+   "land_6": 0.1429,
+   "cut_dens_6": 4.748,
+   "cut_share_6": 0.5291,
+   "land_15": 0.0669,
+   "cut_dens_15": 5.126,
+   "cut_share_15": 0.6779,
+   "land_30": 0.0486,
+   "cut_dens_30": 1.997,
+   "cut_share_30": 0.3052,
+   "tiny_by_land": [
+    [
+     2.73,
+     0
+    ],
+    [
+     0.1594,
+     0
+    ],
+    [
+     0.05735,
+     0
+    ],
+    [
+     0.1132,
+     0
+    ],
+    [
+     0.04422,
+     0
+    ],
+    [
+     0.0,
+     0
+    ],
+    [
+     0.0,
+     0
+    ]
+   ],
+   "junctions_per_km2": 3.543
+  }
+ }
+}

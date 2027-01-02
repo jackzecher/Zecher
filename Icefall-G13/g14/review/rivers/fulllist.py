@@ -15,7 +15,7 @@ why('A view to judge by eye, not a count',158,159,160,161,162,163,164,165)
 why('Counted, but never found on the real coasts used here',132)
 why('No real valley used here has one',82)
 why('The model does not tell sand from pebbles and boulders on a beach',130,131)
-why('Countable on both sides, no counter yet',2,11,12,22,26,28,35,46,56,83,138,141,168,'A01','A06','A08','A09','A13')
+why('Countable on both sides, no counter yet',11,28,46,83,138,'A01')
 E_=[];sec=None
 for l in open(sys.argv[1]):
     m=re.match(r'\| \*\*(A?\d+)\*\* · (.+?) \| (.+?) \|',l)

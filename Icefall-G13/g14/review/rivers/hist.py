@@ -3,11 +3,12 @@
 --points fine      the same rules on points half as far apart until 200,000 years ago: 60 m instead of 120, then 30 m instead of 60
 --lift F           the faults lift the blocks F times as fast
 --quiet T          the faults stop T million years ago
+--debris published debris flows cut valleys from about a hectare up, E = k S^6 (A/2 ha)^0.15 (McGuire and others 2023, Struble and others 2023), on all points; the engine's own law starts at about 6 hectares
 --resume DIR:N     go on from stage N of a run with the same settings that was cut short; the stages after it must come out the same
 Nothing is placed, no seed is chosen, and no count of features is looked at while it runs."""
 import sys,os,json,time,resource,argparse
 from pathlib import Path
-a=argparse.ArgumentParser();a.add_argument('out');a.add_argument('--work',required=True);a.add_argument('--seed',type=int,default=281115);a.add_argument('--creep',default='');a.add_argument('--points',default='');a.add_argument('--stages',type=int,default=6);a.add_argument('--par',default='{}');a.add_argument('--wait',default='');a.add_argument('--lift',type=float,default=1.);a.add_argument('--quiet',type=float,default=0.);a.add_argument('--keep',default='3');a.add_argument('--resume',default='');o=a.parse_args();assert o.seed in(281115,321492)
+a=argparse.ArgumentParser();a.add_argument('out');a.add_argument('--work',required=True);a.add_argument('--seed',type=int,default=281115);a.add_argument('--creep',default='');a.add_argument('--points',default='');a.add_argument('--stages',type=int,default=6);a.add_argument('--par',default='{}');a.add_argument('--wait',default='');a.add_argument('--lift',type=float,default=1.);a.add_argument('--quiet',type=float,default=0.);a.add_argument('--keep',default='3');a.add_argument('--resume',default='');a.add_argument('--debris',default='');o=a.parse_args();assert o.seed in(281115,321492)
 G=Path(os.environ['COAST_WORK'])/'gpt/Icefall-G13';sys.path.insert(0,str(G/'g14/integrated'))
 import grow,coastal,trial,numpy as np
 cls,plan=grow.engine(Path(o.work).resolve());import form,world
@@ -15,6 +16,9 @@ try:import river
 except ImportError:river=None
 coastal.Observer.mobile=True;coastal.Observer.mode='hydraulic';trial.Recorder=coastal.Observer;sys.path.insert(0,str(Path(__file__).resolve().parent));import law7;law7.use(o.work,trial)
 if o.creep=='measured':river.soil=lambda M,D,veg:np.ascontiguousarray(.003+.002*veg)
+if o.debris=='published':
+    def debris(M,k,ua,head,ref,pw):x=np.maximum(ua-M.area,0);old=(ua/ref)**pw*-np.expm1(-(x/head)**2);new=(ua/2e4)**.15*-np.expm1(-(x/1e4)**2);return np.ascontiguousarray(k*new/np.maximum(old,1e-30))
+    river.debris=debris
 if o.points=='fine':plan=[[(60.,*plan[0][0][1:])],[(60.,*plan[1][0][1:])],[(30.,*plan[2][0][1:])]]+plan[3:]
 if o.points=='finer':plan=[[(60.,*plan[0][0][1:])],[(30.,*plan[1][0][1:])],[(30.,*plan[2][0][1:])],[(20.,*plan[3][0][1:])],[(20.,*plan[4][0][1:])],plan[5]]
 out=Path(o.out);out.mkdir(parents=True);first=1
