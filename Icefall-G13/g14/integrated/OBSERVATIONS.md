@@ -1,6 +1,6 @@
 # Island Skeleton · Development observations
 
-This [paired survey](FEATURES.md) adds observations for **32 of 176 geographic rows**, including 10 of the 95 for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. These counts describe measurement coverage. They carry no acceptance grade.
+This [paired survey](FEATURES.md) adds observations for **39 of 176 geographic rows**, including 13 of the 95 for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. These counts describe measurement coverage. They carry no acceptance grade.
 
 **One external island count. No verified generator probabilities for the 176 rows.** [Summits at different heights](PROMINENCE.md) occur on 5/11 Scottish islands in the fixed size band, 5/7 if the highest point reaches 150 m. Both development islands are much taller than the comparison group. The two development islands were reused across experiments. No matched independent population, detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.
 
@@ -10,11 +10,13 @@ Read the first number of a fraction as cases meeting the stated observation and 
 
 | ID | Required feature | Observation | 281115 | 321492 | Scope and limits |
 |---|---|---|---:|---:|---|
+| [1](../../SPEC.md#L232) | Irregular, asymmetric outline | Land lost on half-turn and best reflection | [12.0% · 7.6%](i4/281115-shore.json) | [24.0% · 8.4%](i4/321492-shore.json) | [60 m outline](SHORELINES.md). Discrete axes |
 | [3](../../SPEC.md#L234) | Mountain groups separated by valleys | Key cols with two lower and two upper arcs | [5 / 5](i4/281115-valleys.json) | [2 / 2](i4/321492-valleys.json) | [Summit group joins](VALLEYS.md). No range classification |
 | [4](../../SPEC.md#L235) | Prominent peaks at different heights | Summits with ≥150 m prominence | [6 peaks · 1309.8 m span](i4/281115-summits.json) | [3 peaks · 1146.2 m span](i4/321492-summits.json) | [Comparison on eleven Scottish islands](PROMINENCE.md). No matched elevation sample |
-| [5](../../SPEC.md#L236) | Broad lowlands and narrow coastal plains | Largest 20 m lowland patch | [33.94 km²](i4/281115.json) | [18.51 km²](i4/321492.json) | Narrow shore strips unclassified |
+| [5](../../SPEC.md#L236) | Broad lowlands and narrow coastal plains | Frontage remaining below or at 20 m through 100 m inland | [45.38 / 84.00 km](i4/281115-shore.json) | [47.81 / 69.88 km](i4/321492-shore.json) | [Broad lowland survey](README.md#how-much-gentle-ground-is-connected) is separate. No slope requirement here |
 | [6](../../SPEC.md#L237) | Regional terrain contrasts | Mean loose depth, drier and wetter quarters | [2.21 · 0.74 m](i4/281115-valleys.json) | [1.68 · 0.99 m](i4/321492-valleys.json) | Unequal elevations and slopes |
 | [8](../../SPEC.md#L239) | Peninsulas, offshore islands and exposed reefs | Exposed nonmarine components beyond largest | [55](i4/281115-spatial.json) | [52](i4/321492-spatial.json) | Includes tiny fragments. No reef or peninsula identification |
+| [9](../../SPEC.md#L240) | Deep inlets and sheltered bays | Concave coast with four or more restricted directions | [4.22 km](i4/281115-shore.json) | [4.10 km](i4/321492-shore.json) | Geometric shelter only. No inlet depth test |
 | [10](../../SPEC.md#L241) | Distinct drainage basins | Outlet and nested catchments ≥1 km² | [24 · 166](i4/281115-valleys.json) | [23 · 95](i4/321492-valleys.json) | Nested at exposed 8 L/s junctions. Areas overlap |
 | [11](../../SPEC.md#L242) | Wet and dry regions with different drainage density | Channel density in drier and wetter quarters, km/km² | [1.41 · 2.33](i4/281115-valleys.json) | [1.43 · 2.89](i4/321492-valleys.json) | Annual, area-weighted rainfall quarters, including ties |
 | [12](../../SPEC.md#L243) | Large areas without significant rivers | Largest exposed patch over 1.5 km from a 500 L/s annual link | [37.21 km²](i4/281115-spatial.json) | [31.19 km²](i4/321492-spatial.json) | Lumped areas. Distance can cross water |
@@ -36,14 +38,19 @@ Read the first number of a fraction as cases meeting the stated observation and 
 | [101](../../SPEC.md#L374) | Multiple tributaries | Large basins with multiple simultaneous incoming links | [14 / 14](i4/281115-tributaries.json) | [13 / 16](i4/321492-tributaries.json) | Adjacent inputs may enter the same physical mouth |
 | [102](../../SPEC.md#L375) | Single overflow outlet | Basins with actual release at modeled sill | [437 / 437](i4/281115-tributaries.json) | [332 / 332](i4/321492-tributaries.json) | One sill per basin by model design |
 | [105](../../SPEC.md#L378) | Seasonal ponds | Basins with both dry and wet dates in each of years 3–5 | [44 / 437](i4/281115-carry.json) | [34 / 332](i4/321492-carry.json) | [Repeated changes](CARRY.md) on the same map. Seasonality unverified |
+| [125](../../SPEC.md#L412) | Sheer sea cliffs | Coast rising over 45° continuously for 30 m vertically | [0.60 km](i4/281115-shore.json) | [3.16 km](i4/321492-shore.json) | Native normal. No sheer face demonstrated |
+| [127](../../SPEC.md#L414) | Headlands | Sharp convex runs with at least half thin cover | [41 / 57](i4/281115-shore.json) | [30 / 50](i4/321492-shore.json) | 250 m arc in both directions. No size classification |
+| [128](../../SPEC.md#L415) | Rocky coves | Restricted recesses with at least half thin cover | [15 / 48](i4/281115-shore.json) | [8 / 49](i4/321492-shore.json) | No proof of bedrock control or storm protection |
 | [140](../../SPEC.md#L427) | River mouths | Terrestrial exits carrying ≥30 L/s annual mean | [40 / 4,151](i4/281115-tributaries.json) | [40 / 3,519](i4/321492-tributaries.json) | Edges are not independent river systems |
+| [144](../../SPEC.md#L431) | Steep underwater drops | Marine profiles descending 100 m by 100 m offshore | [0 / 3,558](i4/281115-shore.json) | [0 / 2,978](i4/321492-shore.json) | Uninterrupted sampled normals only |
 | [166](../../SPEC.md#L474) | Grassland | Largest patch of lowland grass at 20 m | [5.88 ha](i4/281115.json) | [4.04 ha](i4/321492.json) | Potential grass ≥50%, eight neighbors |
 | [167](../../SPEC.md#L475) | Connected gentle land alongside steep cliffs | Nearest qualifying gentle and steep ground, plan and terrain path | [300 m · 333 m](i4/281115-pair.json) | [134 m · 168 m](i4/321492-pair.json) | [60 m survey](PAIRING.md). No cliff contact or access proof |
 | [A03](../../SPEC.md#L484) | Unconfined lowland meadows | Largest lowland grass patch with four neighbors | [4.92 ha](i4/281115.json) | [3.84 ha](i4/321492.json) | Stricter contact only. No access survey |
 | [A04](../../SPEC.md#L485) | Forest, shrubland and open woodland | Potential forest and shrub shares in gentle lowlands | [43.3% · 23.7%](i4/281115.json) | [34.3% · 28.6%](i4/321492.json) | No shadow validation |
+| [A07](../../SPEC.md#L488) | Ordinary open shoreline | Open, moderate shoreline sites | [183 / 4,200](i4/281115-shore.json) | [357 / 3,495](i4/321492-shore.json) | [Geometric filter](SHORELINES.md) cannot exclude every landmark |
 | [A11](../../SPEC.md#L492) | Groundwater seeps and losing reaches | Annual modeled land seepage | [114.59 million m³](i4/281115.json) | [77.17 million m³](i4/321492.json) | Does not locate distinct springs or losing reaches |
 
-The earlier G14 inventory had no new evidence for IDs 16, 8, 12, 42, 68, 75, 96, 99, 100, 101.
+The earlier G14 inventory had no new evidence for IDs 16, 9, 127, 128, 8, 12, 42, 68, 75, 96, 99, 100, 101.
 
 **Initial water matters.** In year three the largest 281115 lake spills on all 365 dates when initialized full and on none when initialized empty. [Years four and five](CARRY.md) test how long this difference lasts. The number of exposed stations meeting 30 L/s on every date changes from 2,413 to 2,344. See the [paired full and empty series](i4/281115-year.json) and [opportunity checks](i4/281115-clearance.json) before interpreting any full-start value.
 
@@ -53,10 +60,8 @@ This survey makes no new numerical observation for the rows below. The last colu
 
 | ID | Required feature | Earlier evidence |
 |---|---|---|
-| [1](../../SPEC.md#L232) | Irregular, asymmetric outline | inspection |
 | [2](../../SPEC.md#L233) | Dominant range and secondary branches | inspection |
 | [7](../../SPEC.md#L238) | Ranges reaching the ocean | none |
-| [9](../../SPEC.md#L240) | Deep inlets and sheltered bays | none |
 | [13](../../SPEC.md#L251) | Jagged peaks | inspection |
 | [14](../../SPEC.md#L252) | Long continuous ridgelines | none |
 | [15](../../SPEC.md#L253) | Knife-edge ridges | proxy |
@@ -151,10 +156,7 @@ This survey makes no new numerical observation for the rows below. The last colu
 | [122](../../SPEC.md#L402) | Small erosion channels across rock | none |
 | [123](../../SPEC.md#L403) | Water-carved potholes | none |
 | [124](../../SPEC.md#L404) | Soil-filled cracks | none |
-| [125](../../SPEC.md#L412) | Sheer sea cliffs | proxy |
 | [126](../../SPEC.md#L413) | Fjords | none |
-| [127](../../SPEC.md#L414) | Headlands | none |
-| [128](../../SPEC.md#L415) | Rocky coves | none |
 | [129](../../SPEC.md#L416) | Sandy beaches | none |
 | [130](../../SPEC.md#L417) | Pebble beaches | none |
 | [131](../../SPEC.md#L418) | Boulder beaches | none |
@@ -169,7 +171,6 @@ This survey makes no new numerical observation for the rows below. The last colu
 | [141](../../SPEC.md#L428) | Estuaries | none |
 | [142](../../SPEC.md#L429) | Mudflats | none |
 | [143](../../SPEC.md#L430) | Submerged mountain ridges | none |
-| [144](../../SPEC.md#L431) | Steep underwater drops | measurement |
 | [145](../../SPEC.md#L432) | Shallow continental shelves | proxy |
 | [146](../../SPEC.md#L440) | Ancient dry channels | none |
 | [147](../../SPEC.md#L441) | Eroded remnants of older mountains | none |
@@ -188,7 +189,6 @@ This survey makes no new numerical observation for the rows below. The last colu
 | [A02](../../SPEC.md#L483) | Wetland complexes | experiment |
 | [A05](../../SPEC.md#L486) | Ordinary hillslopes and rolling foothills | proxy |
 | [A06](../../SPEC.md#L487) | Unremarkable river runs | proxy |
-| [A07](../../SPEC.md#L488) | Ordinary open shoreline | inspection |
 | [A08](../../SPEC.md#L489) | Simple river mouths | proxy |
 | [A09](../../SPEC.md#L490) | River terraces | proxy |
 | [A10](../../SPEC.md#L491) | Natural levees and backswamps | proxy |

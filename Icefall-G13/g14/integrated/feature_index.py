@@ -75,7 +75,23 @@ def view(s):
     valley(16,amount(cols['counts']['8_50']['distinct'],cols['eligible']),'Exposed major cols descending 50 m to two separate streams','[Paired descent](VALLEYS.md) before any interruption')
     valley(25,f"{vly['scars']['zero']['m2']/1.e4:.2f} · {vly['scars']['older']['2000']['m2']/1.e4:.2f} ha",'Deep failures in last step and earlier within 2,000 years','Last failure clock. No scarp visibility test')
     put(4,f"{result['n']} peaks · {result['range_m']:.1f} m span",'Summits with ≥150 m prominence','[Comparison on eleven Scottish islands](PROMINENCE.md). No matched elevation sample','-summits')
-    put(5,f"{a['grid20']['lowland_largest_km2']:.2f} km²",'Largest 20 m lowland patch','Narrow shore strips unclassified')
+    shore=read(path/f'{s}-shore.json')
+    if (shore['terrain']!=main or shore['support']!=pair['support'] or
+        shore['coast']['all_profiles_complete']!=shore['coast']['n']):
+        raise ValueError('shoreline inputs')
+    cst=shore['coast']
+    outline=shore['form'][0]
+    curve=cst['turns']['250']
+    def coast(k,value,measure,limit):put(k,value,measure,limit,'-shore')
+    coast(1,f"{100*outline['half_loss']:.1f}% · {100*outline['reflected_loss']:.1f}%",'Land lost on half-turn and best reflection','[60 m outline](SHORELINES.md). Discrete axes')
+    coast(5,f"{cst['low20']['km']:.2f} / {cst['land_km']:.2f} km",'Frontage remaining below or at 20 m through 100 m inland','[Broad lowland survey](README.md#how-much-gentle-ground-is-connected) is separate. No slope requirement here')
+    coast(9,f"{curve['recess']['km']:.2f} km",'Concave coast with four or more restricted directions','Geometric shelter only. No inlet depth test')
+    coast(125,f"{cst['steep30']['km']:.2f} km",'Coast rising over 45° continuously for 30 m vertically','Native normal. No sheer face demonstrated')
+    coast(127,amount(curve['convex']['thin_segments'],curve['convex']['segments']),'Sharp convex runs with at least half thin cover','250 m arc in both directions. No size classification')
+    coast(128,amount(curve['recess']['thin_segments'],curve['recess']['segments']),'Restricted recesses with at least half thin cover','No proof of bedrock control or storm protection')
+    offshore=cst['probes']['100']['marine']
+    coast(144,amount(offshore['steep']['samples'],offshore['complete']),'Marine profiles descending 100 m by 100 m offshore','Uninterrupted sampled normals only')
+    coast('A07',amount(cst['straight_open']['samples'],cst['n']),'Open, moderate shoreline sites','[Geometric filter](SHORELINES.md) cannot exclude every landmark')
     space(8,f"{g['coast']['exposed']-1}",'Exposed nonmarine components beyond largest','Includes tiny fragments. No reef or peninsula identification')
     space(12,f"{g['remote']['first'][0]['km2']:.2f} km²" if g['remote']['first'] else '0','Largest exposed patch over 1.5 km from a 500 L/s annual link','Lumped areas. Distance can cross water')
     put(19,f"{a['mixed']['steep']['largest_km2']:.3f} km²",'Largest 60 m steep patch','No exposed face or break in grade inferred')
