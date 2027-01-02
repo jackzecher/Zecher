@@ -9,7 +9,20 @@ Each experiment runs the same two development seeds from fresh geology through t
 3. [I3 gravity settling at disconnected river mouths](i3/README.md)
 4. [I4 restricted ice wear](i4/README.md) and [the independent alternative route test](RIMS.md)
 
-The [field camera](FIELD.md) visits the same ground at eye height. The [water year experiment](WATER_YEAR.md) tests the difference between annual paths and daily discharge.
+The [field camera](FIELD.md) visits the same ground at eye height. The [water year experiment](WATER_YEAR.md) compares daily flow after full and empty lake starts, with a separate [leakage check](LEAKAGE.md). The [wind survey](THROW.md) moves existing soil, retests the ordinary patches and routes water before and after on matching triangulations. [Repeatability](REPEAT.md) starts each island from fresh geology.
+
+## How much gentle ground is connected?
+
+Use the same original 60 m mask throughout this comparison. The figures are total area and the largest connected part of it, both in km². They use the archived mixed terrain test. The separate 20 m raster is more sensitive to short slopes.
+
+| Run | 281115 total | 281115 largest | 321492 total | 321492 largest |
+| --- | ---: | ---: | ---: | ---: |
+| I1 | 54.44 | 46.48 | 31.59 | 24.09 |
+| I2 | 45.37 | 38.73 | 26.32 | 19.02 |
+| I3 | 43.51 | 37.06 | 26.41 | 9.89 |
+| I4 | 43.57 | 36.80 | 26.96 | 19.93 |
+
+On 321492 the largest connected gentle area halves from I2 to I3 while total gentle ground increases by 0.10 km². The 20 m largest areas are 17.65 and 17.95 km². The large 60 m change is specific to component connectivity at this sampling scale. Single differences between histories cannot isolate the effect of the last code change from numerical and trajectory sensitivity.
 
 ## Two complete formation histories
 

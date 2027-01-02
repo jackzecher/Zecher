@@ -25,7 +25,7 @@ function crosses(o,d,box,best){
 // Ray length parameter is axial depth for a field click. Intersect the
 // plane of the true triangle, then check its barycentric footprint.
 function cast(o,d,near=.24){
-  const s=modern,{x,y,state}=D,idx=s.ids;
+  const s=scene,D=s.data,{x,y,state}=D,idx=s.ids;
   let best=Infinity,hit=null;
   for(let k=0;k<s.sizes.length;k++){
     if(!s.sizes[k]||!crosses(o,d,s.boxes[k],best))continue;
@@ -74,10 +74,10 @@ function resite(x,y,above){
 function startField(){
   if(field.on||mode==='past')return;
   if(mode==='water'){setMode('land');note('Ground view · water overlays off')}
-  const target=selected>=0?selected:M.crest;
+  const D=scene.data,target=selected>=0?selected:M.crest;
   field.save={...cam};
   field.on=true;
-  cam.elev=9;
+  cam.elev=mode==='storm'?47:9;
   if(selected<0){
     // Point away from the summit along the most open local sightline.
     let low=Infinity,angle=0;
@@ -112,7 +112,7 @@ function stopField(reset=true){
     Object.assign(cam,field.save);
     if(at){
       cam.x=at.x;cam.y=at.y;cam.z=at.z;cam.yaw=yaw;
-      cam.span=Math.min(Math.max(1200,field.above*5),homeSpan);
+      cam.span=Math.min(Math.max(mode==='storm'?12:1200,field.above*5),homeSpan);
     }
     sitePin=selected>=0;
   }else Object.assign(cam,field.save);

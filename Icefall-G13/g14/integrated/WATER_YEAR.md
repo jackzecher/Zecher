@@ -34,7 +34,8 @@ w="$W/pond"  # or "$W/head"
 s=321492     # also run 281115
 python -B "$d/atlas.py" "$w" "$s"
 python -Bu "$d/year.py" "$w" "$s" season --steps 1095
-g="$w/gauges/${s}_season"
+mkdir -p "$w/gauges"
+g="$w/gauges/${s}_seasona"
 python -Bu "$d/hydrograph.py" "$w" "$s" season "$g"
 python -Bu "$d/atlas.py" "$w" "$s" --season "$g" --out "$w/scenes/${s}_calendar.html"
 python -Bu "$d/test_water_browser.py" "$w/scenes/${s}_calendar.html" "$g" "$w/previews/${s}_desktop"
@@ -50,3 +51,51 @@ The I2 321492 [pilot record](pilot.json) covers 21,663 stations and 208 reservoi
 Three independent software tests check all 65,536 discharge codes, inferred levels on 525 single-face cases including ties and thin wedges, and deliberately broken ledger entries. The first pilot reader incorrectly assumed at least twelve days. It now groups actual weather months, including short or partial months. The first stage test fixture omitted the area needed for the excess-head report. It now supplies the exact area from the clipping calculation.
 
 On the same pilot file, Chromium decoded the station values, switched days, played and paused, inspected the largest pool and revisited the annual river and formation record in both the desktop and narrow touch layouts. The desktop test also restored the selected day and place from local storage after reload. The first framing placed land under the chart. The corrected calculation left 28.6 and 105.7 CSS pixels between the lowest projected land vertex and the chart. Startup took 9.26 and 6.48 s on a shared software renderer. Emulation and one startup on each layout cannot verify real device performance.
+
+## Independent comparison of starting volumes
+
+Keep the original solutions, including the empty-start arm. Archive the maximum absolute daily difference in each channel and in each pool. Compare the 8, 30 and 300 L/s screens without substituting one arm for another. In particular inspect the deepest and largest pool separately at all three year ends and during every day in the third year. This decision followed seeing the large day 365 difference on I4 281115. Recover the dry-start sill releases using the actual archived dry storage before each step, common external inflow (subtract upstream full-start releases), dry upstream releases and potential loss. Verify each end volume and each gauge by independently routing the difference in sill release. Reject the reconstruction on disagreement. Report a separate count of affected gauges outside reservoirs, excluding the sea and ice. Empty or full refers only to the beginning of the first year. This comparison does not vary the groundwater boundary.
+
+## Paired surveys in the field atlas
+
+Open **Water**, then **Largest lake** and **Notes**. **Full** and **Empty** refer to lake volumes at the start of the simulation, two years before the first displayed day. The graph, flow lines, storage polygons and ocean discharge all follow that switch. **Biggest gap** selects the archived exposed channel with the largest absolute daily difference and the date with the largest difference at displayed precision. When the exposed gauge records agree exactly, the button reads **No flow gap**. Potential leakage is always shown as a separate [annual sensitivity](LEAKAGE.md). Click a pool to check for the warning. The absence of a warning does not confirm uninterrupted flow.
+
+The empty-start archive uses sparse differences of encoded gauge values. The full and empty arrays are checked against the same daily warning classes. Stored lake volumes are separately archived. The model did not save empty-start releases for each pool individually. [Reconstruction](twin.py) takes the measured full-start input less the full-start releases arriving from upstream. It adds reconstructed upstream empty-start releases, applies the existing daily loss demand and implicit rating and checks the result against the saved daily volume. For every date it follows each spill to the next pool or the sea and tests its contribution to the flow difference at every archived vertex. The existing daily solver, pressure tests, terrain and calendars remain unchanged.
+
+| Third-year daily measurement | [I2 281115](i2/281115-year.json) | [I2 321492](i2/321492-year.json) | [I4 321492](i4/321492-year.json) |
+| --- | ---: | ---: | ---: |
+| Minimum at main outlet, m³/s | 0.499 | 0.179 | 0.137 |
+| Median, m³/s | 1.738 | 0.927 | 0.642 |
+| Maximum, m³/s | 80.839 | 33.099 | 34.345 |
+| Highest annual first-flow station, days at 8 L/s | 218 | 320 | 191 |
+| Same station, days at 30 L/s | 103 | 235 | 80 |
+| Same station, days at 300 L/s | 2 | 38 | 4 |
+| Total absolute lake volume difference at day 365, m³ | 0.356 | 0 | 354.328 |
+| At days 730 and 1095, m³ | 0 | 0 | 0 |
+| Largest third-year flow difference by initial storage, m³/s | 0 | 0 | 0 |
+
+On I4 321492, 971 of 21,731 exposed monitored stations reached 30 L/s on every day. None reached 300 L/s on every day. At the main outlet 286 days reached 300 L/s. The wettest daily value comes from synthetic weather with an overly strong tail. All 365-day values are archived means for the third year only. These counts do not test waterfall stability. Initial storage on I4 281115 must be assessed independently because at day 730 its largest lake still differs by more than 45 million m³ between treatments.
+
+## Build with both comparisons
+
+Start with the commands above through the 1,095-day run and [wind replay](THROW.md) on the same I4 root. Here `w` is the I4 directory. The example labels match the archived run, and existing files must be retained. Create the base atlas before the daily encoder.
+
+```sh
+d=g14/integrated
+mkdir -p "$w/gauges"
+f="$w/wood/$s"
+h="$w/gauges/${s}_seasona"
+t="$w/gauges/${s}_twinb"
+python -Bu "$d/hydrograph.py" "$w" "$s" season "$h"
+python -Bu "$d/twin.py" "$w" "$s" "$t"
+python -Bu "$d/leak.py" "$w" "$s" "$w/audits/$s/leaka.json"
+python -Bu "$d/stormpack.py" "$w" "$s" mesh2 river4 "$f/view1"
+o="$w/scenes/${s}_both2.html"
+python -Bu "$d/atlas.py" "$w" "$s" --season "$h" --twin "$t" --leak "$w/audits/$s/leaka.json" --ground "$f/view1" --out "$o"
+python -Bu "$d/test_water_browser.py" "$o" "$h" "$w/checks/$s/water"
+python -Bu "$d/test_water_browser.py" "$o" "$h" "$w/checks/$s/water-small" --mobile
+python -Bu "$d/test_storm_browser.py" "$w" "$s" "$o" "$w/checks/$s/ground"
+python -Bu "$d/test_storm_browser.py" "$w" "$s" "$o" "$w/checks/$s/ground-small" --mobile
+```
+
+Only run an encoder or leakage test once for a particular destination. Reuse an identical existing packet when assembling the map. Any seed, stage, network or compression identity conflict stops assembly. Browser checks require Playwright, Chromium with WebGL 2 and an offline file URL. The narrow viewport is an emulation and supplies no physical device performance evidence.

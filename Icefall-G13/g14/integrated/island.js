@@ -95,7 +95,7 @@ vec3 unitColor(int k){
 void main(){
   vec3 p=vertex;
   if(dailyMode==1&&pass<=1)p.z+=surfaceIce;
-  else if(layer!=1 && layer!=2)p.z+=ground.z;
+  else if(layer!=1 && layer!=2 && layer!=5)p.z+=ground.z;
   P=p;N=normal;occlusion=optics;props=ground;
   float state=optics.w;
   wet=state>2.5?1.:0.;
@@ -108,6 +108,10 @@ void main(){
   else if(layer==1)natural=vec3(.71,.69,.63);
   else if(layer==2)natural=rock;
   else if(layer==3)natural=basin.rgb;
+  else if(layer==5){
+    float dz=basin.w;
+    natural=mix(vec3(.64,.64,.57),dz<0.?vec3(.15,.76,.86):vec3(1.,.54,.17),sqrt(min(1.,abs(dz)*2.)));
+  }
   else if(layer==4)natural=mix(vec3(.57,.505,.385),mix(vec3(.545,.765,.775),vec3(.87,.97,1.),smoothstep(5.,200.,ground.w)),smoothstep(0.,6.,ground.w));
   if(layer==3 && dailyMode==0 && state>1.5 && state<2.5)natural=vec3(.12,.60,.66);
   rgba=vec4(natural,1.);
@@ -164,7 +168,7 @@ void main(){
   if(wet>.00001 && P.z<sea)discard;
   vec3 face=normalize(cross(dFdx(P),dFdy(P)));
   if(face.z<0.)face=-face;
-  vec3 n=normalize(mix(normalize(N),face,layer==1?.49:.23));
+  vec3 n=normalize(mix(normalize(N),face,(layer==1||layer==5)?.49:.23));
   float ao=occlusion.x;
   float hit=dot(n,sun);
   float horizon=mix(occlusion.y,occlusion.z,lit);
@@ -216,7 +220,11 @@ function makeScene(data,isPast){
   for(let i=0;i<n;i++){
     pos[3*i]=x[i];pos[3*i+1]=y[i];pos[3*i+2]=z[i];
     let k=i*16;
-    if(!isPast){
+    if(data.delta){
+      const j=i<M.n?i:D.gParent[i-M.n];
+      att[k+4]=D.sky[j]/255;att[k+5]=D.nw[j]*PI/510;att[k+6]=D.ne[j]*PI/510;
+      att[k+15]=data.delta[i];
+    }else if(!isPast){
       att[k]=D.forest[i]/255;att[k+1]=D.grass[i]/255;att[k+2]=D.shrub[i]/255;att[k+3]=D.wet[i]/255;
       att[k+4]=D.sky[i]/255;att[k+5]=D.nw[i]*PI/510;att[k+6]=D.ne[i]*PI/510;
       att[k+8]=D.rock[i];att[k+9]=Math.expm1(D.sed[i]/4500);
@@ -266,11 +274,11 @@ function makeScene(data,isPast){
     else for(let l=2;l<6;l++){gl.vertexAttribPointer(l,4,gl.FLOAT,false,64,(l-2)*16);gl.enableVertexAttribArray(l)}
   }
   if(!isPast){
-    if(M.hydro){
+    if(M.hydro&&!data.delta){
       buffers.push(buffer(gl.ARRAY_BUFFER,D.wIce));
       gl.vertexAttribPointer(7,1,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(7);
     }
-    buffers.push(buffer(gl.ARRAY_BUFFER,D.pond));
+    buffers.push(buffer(gl.ARRAY_BUFFER,data.pond));
     gl.vertexAttribPointer(6,1,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(6);
   }
   // Potential spill polygons. A face with two distinct pond levels cannot
@@ -281,9 +289,9 @@ function makeScene(data,isPast){
     for(let f=0;f<faces;f++){
       const a=data.a[f],b=data.b[f],c=data.c[f];
       if(state[a]!==2&&state[b]!==2&&state[c]!==2)continue;
-      const level=state[a]===2?z[a]+D.pond[a]:state[b]===2?z[b]+D.pond[b]:z[c]+D.pond[c];
+      const level=state[a]===2?z[a]+data.pond[a]:state[b]===2?z[b]+data.pond[b]:z[c]+data.pond[c];
       const nodes=[a,b,c];
-      if(nodes.some(i=>state[i]===1||state[i]===3||state[i]===2&&Math.abs(z[i]+D.pond[i]-level)>.001||
+      if(nodes.some(i=>state[i]===1||state[i]===3||state[i]===2&&Math.abs(z[i]+data.pond[i]-level)>.001||
          state[i]===0&&z[i]<level-.05)){conflicts++;continue}
       for(const i of nodes)surface.push(x[i],y[i],z[i],level);
     }
@@ -296,19 +304,19 @@ function makeScene(data,isPast){
   }
   const elem=v=>{const b=buffer(gl.ELEMENT_ARRAY_BUFFER,v);buffers.push(b);return b};
   const stream=[];
-  if(!isPast)for(let i=0;i<n;i++)if(state[i]!==3&&D.flow[i]>=.03)stream.push(i,D.rec[i]);
+  if(!isPast)for(let i=0;i<n;i++)if(state[i]!==3&&data.flow[i]>=.03)stream.push(i,data.rec[i]);
   return {data,vao,buffers,ids,boxes,start,sizes,shore,waters,solid:elem(ids),water:elem(wet),wetCount,
           reservoir,waterFaces,conflicts,lines:elem(new Uint32Array(stream)),lineCount:stream.length,isPast};
 }
 function release(s){
-  if(s&&s!==modern){for(const b of s.buffers)gl.deleteBuffer(b);gl.deleteVertexArray(s.vao)}
+  if(s&&s!==modern){for(const b of s.buffers)gl.deleteBuffer(b);gl.deleteVertexArray(s.vao);if(s.reservoir)gl.deleteVertexArray(s.reservoir)}
 }
 
 function basis(){
   const a=cam.yaw*rad,b=cam.elev*rad,s=Math.sin(a),c=Math.cos(a),u=Math.sin(b),v=Math.cos(b);
   return {right:[c,-s,0],up:[s*u,c*u,v],fwd:[s*v,c*v,-u]};
 }
-function height(data,i){if(mode==='water')return D.z[i]+D.wIce[i];return data.z[i]+((mode==='past'||(layer!==1&&layer!==2))?data.ice[i]:0)}
+function height(data,i){if(data.delta)return data.z[i];if(mode==='water')return D.z[i]+D.wIce[i];return data.z[i]+((mode==='past'||(layer!==1&&layer!==2))?data.ice[i]:0)}
 function shown(data,i){return data.state[i]===3?data.sea:height(data,i)}
 function project(x,y,z,B){
   const p=[x-cam.x,y-cam.y,z-cam.z];
@@ -389,7 +397,7 @@ function draw(){
   gl.uniform1f(loc('sea'),s.data.sea);
   gl.uniform3f(loc('sun'),(east?1:-1)*.5862,.5862,.5592);
   gl.uniform1f(loc('lit'),+east);gl.uniform1f(loc('epoch'),+s.isPast);
-  gl.uniform1i(loc('layer'),s.isPast?0:layer);gl.uniform1i(loc('pass'),0);
+  gl.uniform1i(loc('layer'),s.isPast?0:mode==='storm'?(trees.tint&&trees.after?5:1):layer);gl.uniform1i(loc('pass'),0);
   const maxx=cam.span/2,maxy=h*sz/2;
   const visible=s.boxes.map((box,k)=>s.sizes[k]&&(field.on?inView(box,b):boxVisible(box,b,-maxx,maxx,-maxy,maxy)));
   function terrain(pass,buf,starts,sizes){
@@ -411,7 +419,7 @@ function draw(){
   terrain(1,s.water,s.shore,s.waters);
   if(!s.isPast&&!field.on){
     if(mode==='water')paintWater();
-    else if(network||layer===3||mode==='path'){
+    else if(network||(mode!=='storm'&&layer===3)||mode==='path'){
       gl.uniform1i(loc('pass'),4);gl.bindVertexArray(s.reservoir);
       gl.drawArrays(gl.TRIANGLES,0,s.waterFaces);gl.bindVertexArray(s.vao);
       special(2,s.lines,s.lineCount,gl.LINES);
@@ -442,12 +450,12 @@ function focus(i,span){
   const a=scene.data;
   selected=i;sitePin=true;
   cam.x=a.x[i];cam.y=a.y[i];cam.z=shown(a,i);
-  if(span)cam.span=clamp(span,80,Math.max(36500,homeSpan*1.2));
+  if(span)cam.span=clamp(span,mode==='storm'?4:80,Math.max(36500,homeSpan*1.2));
   readout();schedule();
 }
 function zoom(f,x=w/2,y=h/2){
   if(field.on){resite(cam.x,cam.y,field.above/f);return}
-  const newSpan=clamp(cam.span*f,80,Math.max(36500,homeSpan*1.2));
+  const newSpan=clamp(cam.span*f,mode==='storm'?4:80,Math.max(36500,homeSpan*1.2));
   const anchor=pick(x,y),b=basis();
   if(anchor){
     const sx=(x-w/2)*newSpan/w,sy=(h/2-y)*newSpan/w;
@@ -545,17 +553,23 @@ function profile(){
 }
 function setMode(value,node){
   stopField(false);
-  if(value==='water'&&!M.hydro)value='land';
+  if(value==='water'&&!M.hydro||value==='storm'&&!M.storm)value='land';
+  if(mode==='storm'&&value==='storm')return;
+  if(mode==='storm')leaveStorm();
   $('field').disabled=value==='past';
   pauseWater();
   stopClock();
   const old=mode;mode=value;document.body.dataset.mode=value;
   for(let b of all('[data-mode]'))b.classList.toggle('active',b.dataset.mode===mode);
   $('context').hidden=mode==='land';$('journey').hidden=mode!=='path';$('timeline').hidden=mode!=='past';
-  $('season').hidden=mode!=='water';
-  $('layers').hidden=mode==='past'||mode==='water';$('flow').disabled=mode==='past'||mode==='water';
+  $('season').hidden=mode!=='water';$('storm').hidden=mode!=='storm';
+  $('layers').hidden=['past','water','storm'].includes(mode);$('flow').disabled=mode==='past'||mode==='water';
   if(mode==='water')setLayer(0);
-  $('review').disabled=mode==='past';$('pin').disabled=mode==='past';
+  $('review').disabled=$('pin').disabled=mode==='past'||mode==='storm';
+  if(mode==='storm'){
+    if(old==='past'){release(scene);scene=modern;selected=-1}
+    enterStorm();return;
+  }
   if(mode==='past'){
     selected=-1;
     $('time').max=M.history.year.length-1;
@@ -585,6 +599,7 @@ function setLayer(j){
   layerKey();schedule();
 }
 function layerKey(){
+  if(mode==='storm'){treeKey();return}
   if(mode==='water'){
     $('key').hidden=false;
     $('key').innerHTML='Blue · daily mean ≥ 30 L/s at gauges<br>Teal · stored water up to the sill';
@@ -603,6 +618,7 @@ function layerKey(){
 }
 function metric(v,name){return '<div><b>'+v+'</b><small>'+name+'</small></div>'}
 function readout(){
+  if(mode==='storm'){treeReadout();return}
   if(mode==='water'){monitor();return}
   const i=selected,old=mode==='past',a=scene.data;
   let cap,summary,hint;
@@ -650,6 +666,7 @@ function coordsListener(){
   };
 }
 function details(){
+  if(mode==='storm'){treeNotes();return}
   const i=selected;
   if(mode==='past'){
     legend('Formation record','<p>Each dated observation covers the central 25.6 km square. The historical surface uses a spacing of 80 m and elevation increments of 0.2 m. The youngest frame is a sample of the native present-day mesh.</p><p>Playback steps through stored observations. The intervals vary. A four-neighbor flood in this window estimates the sea. Use Explore for the full present-day domain.</p>');
@@ -657,7 +674,7 @@ function details(){
   }
   if(i<0){
     legend('Survey '+M.seed,dl([['Formation time','11 million years'],['Model updates','865'],['Domain','38.4 × 38.4 km'],['Native vertices',number(M.n)],['Triangles',number(M.faces)],['Finest nominal spacing','20 m'],['Largest flow at outlet',flowText(M.q_main)],['Surface basin',number(M.area_main_km2,2)+' km²']])+
-      '<button class="go" id="summit">Visit summit</button><button id="mainriver">Trace main river</button>'+coordinates()+'<h3>Identity</h3><p>Development survey I1. Bed SHA-256 begins '+M.bed.slice(0,16)+'.</p>');
+      '<button class="go" id="summit">Visit summit</button><button id="mainriver">Trace main river</button>'+coordinates()+'<h3>Identity</h3><p>Development survey. Bed SHA-256 begins '+M.bed.slice(0,16)+'.</p>');
     $('summit').onclick=()=>{$('info').close();focus(M.crest,2300)};
     $('mainriver').onclick=()=>{$('info').close();setMode('path',M.outlet);visit(station,6500)};
     coordsListener();return;
@@ -747,7 +764,8 @@ function pins(){
 function help(){
   legend('Using the field atlas',
     '<h3>Move across the island</h3><p>Drag to orbit. Use Shift and drag, right-drag or the arrow keys to pan. Scroll or pinch to zoom. On a touch screen use two fingers to pan. Click a point to read the nearest vertex of its triangle. Double-click for a closer view. The north arrow resets the bearing. H fits the island, T switches to plan view, L switches the light and R toggles rivers.</p>'+
-    '<h3>Ground view · F</h3><p>Enter at a selected vertex, or the summit if none is selected. Drag to look around, move with WASD or the arrow pad, hold Shift for speed and scroll to change height. Map returns to the current position from above. The eye follows the same 20 m triangles. Relief and bedrock remove ice. Water overlays are hidden in ground view. Vegetation colors are fractions. Individual plants and fine terrain are unresolved.</p>'+
+    '<h3>Ground view · F</h3><p>Enter at a selected vertex, or the summit if none is selected. Drag to look around, move with WASD or the arrow pad, hold Shift for speed and scroll to change height. Map returns to the current position from above. The eye follows the displayed survey triangles. Relief and bedrock remove ice. Water overlays are hidden in ground view. Vegetation colors are fractions. Individual plants and fine terrain are unresolved.</p>'+
+    (M.storm?'<h3>Wind and soil</h3><p>Wind opens a paired survey before and after one year of sampled uprooting. Change colors cuts blue and deposits amber. The slider visits locations across the complete sample. The history and daily calendar describe the parent island. Use the eye to stand on the selected surface.</p>':'')+
     '<h3>Read the landscape</h3><p>Habitat colors represent modeled fractional cover with wind exposure, mobile groundwater and mean river supply. They do not show individual plants. Relief removes ice and exposes the ground under two lighting directions. Bedrock shows the geological unit beneath loose material. Ice history shows peak thickness, with different maxima occurring at different times.</p>'+
     '<h3>Follow a river</h3><p>River starts at the outlet with the highest mean supply, or at your selected site. Upstream, each junction follows the branch carrying more water. Downstream, the trace follows every surveyed receiver to the sea. Click the profile or use its slider. The gold line includes small trickles and possible ponding. Blue lines use a 30 L/s display threshold. The profile shows terrain with a separate vertical scale.</p>'+
     '<p>Colored lines indicate modeled routes. Teal planes show potential ponding at the spill level. '+number(modern.conflicts)+' faces with ice, marine or incompatible levels are excluded. The survey does not establish actual lake volume, continuous flow or free flight. Fixed ice and lake masks can conceal seasonal rerouting.</p>'+
@@ -755,7 +773,7 @@ function help(){
     '<p>Terrain and water come from one development run. This is a research map. Formation snapshots are coarser than the present-day survey. Historical colors show elevation and ice. The scale bar measures the horizontal direction at screen centre.</p>');
 }
 function events(){
-  fieldEvents();seasonEvents();
+  fieldEvents();seasonEvents();stormEvents();
   $('home').onclick=home;$('review').onclick=sites;$('more').onclick=details;
   $('help').onclick=help;$('pin').onclick=pins;
   $('plus').onclick=()=>zoom(.62);$('minus').onclick=()=>zoom(1.6);
@@ -802,7 +820,7 @@ function events(){
       const dist=Math.hypot(p.x-second.x,p.y-second.y),d=Math.hypot(e.clientX-second.x,e.clientY-second.y);
       if(d>8&&dist>8){
         if(field.on)resite(cam.x,cam.y,field.above*dist/d);
-        else cam.span=clamp(cam.span*dist/d,80,Math.max(36500,homeSpan*1.2));
+        else cam.span=clamp(cam.span*dist/d,mode==='storm'?4:80,Math.max(36500,homeSpan*1.2));
         pan(dx*.5,dy*.5)
       }
     }else if(moved){

@@ -16,7 +16,7 @@
 <div id="ui" hidden>
 <header class="glass">
 <div class="title"><span class="logo">Island Skeleton</span><span class="eyebrow" id="edition"></span></div>
-<div id="modes" role="group" aria-label="Workspace"><button data-mode="land" class="active">Explore</button><button data-mode="path">River</button><button id="waterMode" data-mode="water" hidden>Water</button><button data-mode="past">Formation</button></div>
+<div id="modes" role="group" aria-label="Workspace"><button data-mode="land" class="active">Explore</button><button data-mode="path">River</button><button id="waterMode" data-mode="water" hidden>Water</button><button id="stormMode" data-mode="storm" hidden>Wind</button><button data-mode="past">Formation</button></div>
 <button id="help" aria-label="Navigation and model notes" title="Navigation and model notes">?</button>
 </header>
 <nav class="glass" id="layers" aria-label="Terrain layers">
@@ -51,7 +51,14 @@
 <canvas id="series" aria-label="Daily flow. Pick a date to inspect it."></canvas>
 <input id="day" type="range" min="0" step="1" value="0" aria-label="Day of modeled water year">
 <div class="row foot"><span id="dailyRain"></span><span id="dailySea"></span></div>
+<div id="twin" class="row" hidden><span>Year 1 lakes</span><button id="filled" aria-pressed="true">Full</button><button id="empty" aria-pressed="false">Empty</button><button id="gap">Biggest gap</button></div>
 <div class="row" id="gaugeNav"><button id="mainGauge">Main outlet</button><button id="firstGauge">First flow</button><button id="lakeGauge">Largest lake</button><button id="methodGauge">Notes</button></div>
+</div>
+<div id="storm" hidden>
+<div class="row heading"><strong id="treeLabel"></strong><button id="initial">Before</button><button id="final">After</button><button id="change">Change</button></div>
+<div class="row foot"><span id="eventStats"></span><span id="groundAtTree"></span></div>
+<div class="row"><button id="treePrev" aria-label="Previous uprooting">‹</button><input id="tree" type="range" min="0" step="1" value="0" aria-label="Visit a sampled uprooting"><button id="treeNext" aria-label="Next uprooting">›</button></div>
+<div class="row" id="treeNav"><button id="treeFirst">First</button><button id="treeMax">Most soil</button><button id="treeLong">Farthest</button><button id="treeFlow">Pool</button><button id="treeNotes">Notes</button></div>
 </div>
 <div id="timeline" hidden>
 <div class="row heading"><strong id="age"></strong><span id="level"></span><button id="play">Play</button></div>

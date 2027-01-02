@@ -178,7 +178,7 @@ def encode(work,seed,folder):
             'Limestone','Mudstone','Upper sandstone'])
     archive.emit(folder,meta)
 
-def assemble(folder,out,season=None):
+def assemble(folder,out,season=None,ground=None,leak=None,twin=None):
     meta=json.loads((folder/'map.json').read_text())
     raw=(folder/'map.bin').read_bytes()
     assert hashlib.sha256(raw).hexdigest()==meta['compressed_sha256']
@@ -194,8 +194,44 @@ def assemble(folder,out,season=None):
         meta['index']+=hydro.pop('index')
         meta['hydro']=hydro
         meta['compressed_sha256']=hashlib.sha256(raw).hexdigest()
+    if leak:
+        if not season:raise ValueError('leak test requires the matching pool register')
+        test=json.loads(leak.read_text())
+        budget=np.asarray(test['net_m3yr'])
+        if (test['input']!=meta['id'] or test['seed']!=meta['seed'] or test['network']!=hydro['network']
+            or test['pools']!=hydro['pools'] or budget.shape!=(test['pools'],)
+            or not np.isfinite(budget).all() or (budget<0).sum()!=test['flow']['failed']):
+            raise ValueError('wrong reservoir check')
+        meta['leak']=dict(deficit=np.maximum(0.,-budget).tolist(),failed=test['flow']['failed'],
+                          sha=digest(leak))
+    if twin:
+        if not season:raise ValueError('dry control requires a calendar')
+        pair=json.loads((twin/'map.json').read_text())
+        packet=(twin/'map.bin').read_bytes()
+        if (any(pair[k]!=hydro[k] for k in ('id','seed','source','network','count','pools','stations'))
+            or hashlib.sha256(packet).hexdigest()!=pair['compressed_sha256']):
+            raise ValueError('wrong paired comparison')
+        original={r[0] for r in meta['index']}
+        if any(r[0] in original for r in pair['index']):raise ValueError('duplicate paired field')
+        raw+=packet
+        meta['index']+=pair.pop('index')
+        meta['twin']=pair
+        meta['compressed_sha256']=hashlib.sha256(raw).hexdigest()
+    if ground:
+        storm=json.loads((ground/'map.json').read_text())
+        packet=(ground/'map.bin').read_bytes()
+        if (storm['id']!=meta['id'] or storm['seed']!=meta['seed'] or storm['n']!=meta['n']
+            or storm['faces']!=meta['faces'] or hashlib.sha256(packet).hexdigest()!=storm['compressed_sha256']
+            or storm['sha']!=digest(folder/'map.bin')):
+            raise ValueError('wrong storm data')
+        original={r[0] for r in meta['index']}
+        if any(r[0] in original for r in storm['index']):raise ValueError('duplicate storm field')
+        raw+=packet
+        meta['index']+=storm.pop('index')
+        meta['storm']=storm
+        meta['compressed_sha256']=hashlib.sha256(raw).hexdigest()
     text=(HERE/'island.html').read_text()
-    js='\n'.join((HERE/name).read_text() for name in ('field.js','season.js','island.js'))
+    js='\n'.join((HERE/name).read_text() for name in ('field.js','season.js','storm.js','island.js'))
     for tag,value in [('STYLE',(HERE/'island.css').read_text()),('SCRIPT',js),
                       ('META',json.dumps(meta,separators=(',',':'),ensure_ascii=True).replace('<','\\u003c')),
                       ('DATA',base64.b64encode(raw).decode())]:
@@ -211,8 +247,12 @@ if __name__=='__main__':
     p.add_argument('seed',type=int,choices=SEEDS)
     p.add_argument('--out',type=Path)
     p.add_argument('--season',type=Path)
+    p.add_argument('--ground',type=Path)
+    p.add_argument('--leak',type=Path)
+    p.add_argument('--twin',type=Path)
     a=p.parse_args()
+    if (a.ground or a.leak or a.twin) and not a.out:p.error('extensions need an output file')
     if a.season and not a.out:p.error('--season needs an output file')
     folder=a.work/'maps'/str(a.seed)
-    if a.out:assemble(folder,a.out,a.season)
+    if a.out:assemble(folder,a.out,a.season,a.ground,a.leak,a.twin)
     else:encode(a.work,a.seed,folder)

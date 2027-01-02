@@ -84,7 +84,7 @@ header{gap:8px;max-width:calc(100% - var(--pad)*2);padding:5px 9px 5px 12px}
 #modes button{font-size:12px;padding:8px}
 #layers{max-width:calc(100% - 20px);overflow-x:auto}
 #layers button{font-size:11px;padding:8px}
-#north{right:8px;top:105px}
+#north{right:17px;top:105px}
 #tools{right:9px;padding:2px;gap:0}
 #tools button{width:34px;min-height:36px}
 #station{padding:11px 13px;min-width:0;max-width:calc(100vw - 62px)}
@@ -96,6 +96,46 @@ header{gap:8px;max-width:calc(100% - var(--pad)*2);padding:5px 9px 5px 12px}
 body[data-mode=path] #station,body[data-mode=past] #station{display:none}
 #notice{font-size:11px;top:29%;width:max-content}
 .heading strong{font-size:13px}.foot{font-size:10px}
+}
+
+#twin{padding-top:4px;gap:5px;color:var(--quiet);font-size:12px}
+#twin button{font-size:11px;padding:6px 9px}
+#twin span{margin-right:auto}
+@media(max-width:760px){
+#twin button{padding:6px 5px;font-size:10.5px}
+#twin{font-size:11px;gap:2px}
+}
+
+#treeNav{border-top:1px solid var(--edge);gap:2px;padding-top:6px;margin-top:4px}
+#treeNav button{font-size:12px;padding:7px 8px}
+#treeLabel{margin-right:auto}
+#storm .heading{gap:3px}
+#eventStats,.cuts{color:var(--cold)}
+#groundAtTree,.fill{color:var(--brass)}
+body[data-mode=storm] #pin,body[data-mode=storm] #review{display:none}
+body[data-mode=storm] #key{top:calc(var(--pad) + var(--head) + 12px)}
+body[data-mode=storm] #scale{bottom:199px}
+@media(max-width:820px),(max-height:550px){
+body[data-mode=storm] #station{display:none}
+body[data-mode=storm] #context{left:var(--pad);right:var(--pad)}
+body[data-mode=storm] #tools{top:43%}
+#storm .row button{padding:7px;font-size:11px}
+#treeLabel{font-size:13px}
+}
+@media(max-width:600px){
+body[data-storm=yes] header .title{display:none}
+body[data-storm=yes] header{right:var(--pad);justify-content:space-around;gap:3px;padding:5px}
+body[data-storm=yes] #modes{gap:0}
+body[data-storm=yes] #modes button{padding:9px 7px;font-size:11px}
+body[data-mode=storm] #key{font-size:11px;padding:7px 10px}
+}
+@media(max-width:365px){
+body[data-storm=yes] #modes button{padding:8px 5px;font-size:10px}
+#storm .row button{padding:6px 4px;font-size:10px}
+}
+@media(max-height:600px){
+body[data-mode=storm] #key,body[data-mode=storm] #scale{display:none}
+body[data-mode=storm] #context{right:95px}
 }
 @media(max-width:480px){header{right:var(--pad);justify-content:space-between;gap:3px}.logo{font-size:17px}#help{width:23px;height:23px}#modes button{padding:8px 6px;font-size:11px}#layers{top:64px}#north{top:102px}#key{top:110px;font-size:10px}#layers button{padding:8px 7px}}
 @media(max-height:550px){#north{display:none}#station{padding:9px 12px}#tools button{min-height:33px}#context{left:var(--pad);right:75px}#scale,body[data-mode] #scale{bottom:var(--pad)}#key{display:none}#profile{height:40px}}
@@ -127,10 +167,10 @@ button#field[aria-pressed=true],#move button:active{background:var(--brass);colo
 #gaugeNav{border-top:1px solid var(--edge);margin-top:6px;padding-top:6px;gap:4px}
 #gaugeNav button{font-size:11px;padding:7px 8px}
 body[data-mode=water] #flow{display:none}
-@media(max-width:1090px){body[data-mode=water] #scale{bottom:275px}}
+@media(max-width:1090px){body[data-mode=water] #scale{bottom:310px}}
 @media(max-width:760px),(max-height:550px){
 body[data-mode=water] #station{display:none}
-body[data-mode=water] #scale{bottom:236px}
+body[data-mode=water] #scale{bottom:274px}
 body[data-mode=water] #tools{top:43%}
 #series{height:48px}
 }
