@@ -6,7 +6,7 @@ let gl,program,modern,scene,frame=-1,current=-1,selected=-1,dirty=false,ratio=1,
 let mode='land',layer=0,east=false,network=false,homeSpan=22000,sitePin=false;
 let groups,labels,path=[],station=0,distances=[],route,basins,mainBasins,orderHead,prev,playing,tipTimer;
 const cam={x:0,y:0,z:0,span:23000,yaw:0,elev:53};
-const number=(x,n=0)=>Number(x).toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n});
+const number=(x,n=0)=>(Math.abs(x)<.5*10**-n?0:Number(x)).toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n});
 const lengthText=v=>v<1000?number(v,1)+' m':number(v/1000,2)+' km';
 const flowText=v=>v<.001?number(v*1000,3)+' L/s':v<1?number(v*1000,1)+' L/s':number(v,2)+' m³/s';
 const mText=v=>number(v,1)+' m';
@@ -454,6 +454,7 @@ function draw(){
   $('scaleText').textContent=unit>=1000?(unit/1000)+' km':unit+' m';
   $('scale').lastElementChild.style.width=(unit/sz)+'px';
   $('north').style.transform='rotate('+(-cam.yaw)+'deg)';
+  if(mode==='section'&&!field.on)cutPaint(b);
   if(mode==='path')profile();
   if(mode==='water')waterChart();
   $('north').title='Face north · current bearing '+number((cam.yaw%360+360)%360)+'°';
@@ -570,7 +571,8 @@ function setMode(value,node){
   if(value==='water'&&!M.hydro||value==='storm'&&!M.storm)value='land';
   if(mode==='storm'&&value==='storm')return;
   if(mode==='storm')leaveStorm();
-  $('field').disabled=value==='past';
+  $('field').disabled=value==='past'||value==='section';
+  if(M.section)$('cuts').hidden=value!=='section';
   pauseWater();
   stopClock();
   const old=mode;mode=value;document.body.dataset.mode=value;
@@ -579,6 +581,7 @@ function setMode(value,node){
   $('season').hidden=mode!=='water';$('storm').hidden=mode!=='storm';
   $('layers').hidden=['past','water','storm'].includes(mode);$('flow').disabled=mode==='past'||mode==='water';
   if(mode==='water')setLayer(0);
+  if(M.section&&mode!=='section')cut.pending=null;
   $('review').disabled=$('pin').disabled=mode==='past'||mode==='storm';
   if(mode==='storm'){
     if(old==='past'){release(scene);scene=modern;selected=-1}
@@ -600,7 +603,8 @@ function setMode(value,node){
       else if(selected<0||dailyAt(selected,calendarState.day)===null){selected=M.outlet;sitePin=true}
       setWaterDay(calendarState.day);
       if(fitWater)waterOverview();
-    }else if(old==='path')home();
+    }else if(mode==='section')enterCuts();
+    else if(old==='path')home();
   }
   layerKey();readout();schedule();
 }
@@ -632,6 +636,7 @@ function layerKey(){
 }
 function metric(v,name){return '<div><b>'+v+'</b><small>'+name+'</small></div>'}
 function readout(){
+  if(mode==='section'){cutReadout();return}
   if(mode==='storm'){treeReadout();return}
   if(mode==='water'){monitor();return}
   const i=selected,old=mode==='past',a=scene.data;
@@ -720,12 +725,13 @@ function details(){
 function sites(){
   let html='<p>Visit coordinates chosen before viewing the island. Each marker identifies the nearest survey vertex.</p>'+coordinates();
   const rows=[];
-  if(M.slope){
-    html+='<h3>Prominent summits</h3><p>These '+M.slope.summits.length+' summits on the main island have a drop of at least 150 m to the key pass or the sea. Select a summit or its pass on the original terrain.</p>';
+  if(M.slope||M.section){
+    const catalogue=M.section||M.slope;
+    html+='<h3>Prominent summits</h3><p>These '+catalogue.summits.length+' summits on the main island have a drop of at least 150 m to the key pass or the sea. Select a summit or its pass on the original terrain.</p>';
     function visit(title,id,z){
       return '<button class="listing" data-summit="'+id+'"><span>'+title+'</span><small>'+mText(z)+'</small></button>';
     }
-    M.slope.summits.forEach((p,k)=>{
+    catalogue.summits.forEach((p,k)=>{
       html+=visit('Summit '+(k+1)+' · '+mText(p.drop_m)+' prominence',p.id,p.height_m);
       if(p.col)html+=visit('Pass for summit '+(k+1),p.col.id,p.col.height_m);
     });
@@ -802,7 +808,8 @@ function help(){
 }
 function events(){
   fieldEvents();seasonEvents();stormEvents();
-  $('home').onclick=home;$('review').onclick=sites;$('more').onclick=details;
+  if(M.section)cutEvents();
+  $('home').onclick=home;$('review').onclick=sites;$('more').onclick=()=>mode==='section'?cutNotes():details();
   $('help').onclick=help;$('pin').onclick=pins;
   $('plus').onclick=()=>zoom(.62);$('minus').onclick=()=>zoom(1.6);
   $('light').onclick=()=>{east=!east;note(east?'Northeast light':'Northwest light');schedule()};
@@ -866,6 +873,7 @@ function events(){
     if(moved||e.button!==0)return;
     const hit=pick(e.clientX,e.clientY);
     if(!hit){note('Outside the surveyed surface.');return}
+    if(mode==='section'){cutPick(hit);return}
     if(field.on){
       selected=hit.i;sitePin=true;readout();
       const planar=Math.hypot(hit.x-cam.x,hit.y-cam.y);
@@ -879,6 +887,7 @@ function events(){
   };
   V.ondblclick=e=>{
     const hit=pick(e.clientX,e.clientY);
+    if(mode==='section')return;
     if(hit&&field.on)resite(hit.x,hit.y,field.above);
     else if(hit)focus(hit.i,cam.span*.28);
   };
@@ -898,7 +907,7 @@ function events(){
 }
 async function start(){
   document.title='Island Skeleton · '+M.seed;
-  $('edition').textContent='Survey '+M.seed+' · 20 m';
+  $('edition').textContent=(M.section?M.section.model+' · ':'Survey ')+M.seed+' · 20 m';
   try{bookmarks=JSON.parse(localStorage.getItem(bookKey)||'[]').filter(v=>Number.isInteger(v.id)&&v.id>=0&&v.id<M.n&&Object.keys(cam).every(k=>Number.isFinite(v[k]))&&[0,1,2,3,4].includes(v.layer))}catch{}
   initGL();
   await unpack();

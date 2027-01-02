@@ -178,7 +178,7 @@ def encode(work,seed,folder):
             'Limestone','Mudstone','Upper sandstone'])
     archive.emit(folder,meta)
 
-def assemble(folder,out,season=None,ground=None,leak=None,twin=None,slope=None):
+def assemble(folder,out,season=None,ground=None,leak=None,twin=None,slope=None,section=None):
     meta=json.loads((folder/'map.json').read_text())
     raw=(folder/'map.bin').read_bytes()
     assert hashlib.sha256(raw).hexdigest()==meta['compressed_sha256']
@@ -245,7 +245,25 @@ def assemble(folder,out,season=None,ground=None,leak=None,twin=None,slope=None):
         meta['compressed_sha256']=hashlib.sha256(raw).hexdigest()
     text=(HERE/'island.html').read_text()
     js='\n'.join((HERE/name).read_text() for name in ('field.js','season.js','storm.js','slope.js','island.js'))
-    for tag,value in [('STYLE',(HERE/'island.css').read_text()),('SCRIPT',js),
+    css=(HERE/'island.css').read_text()
+    if section:
+        values=json.loads((section/'map.json').read_text())
+        packet=(section/'map.bin').read_bytes()
+        if any(values[k]!=meta[k] for k in ('seed','id','n')) or digest(section/'map.bin')!=values['compressed_sha256']:
+            raise ValueError('section identity')
+        fields=values.pop('index')
+        names=[r[0] for r in fields]
+        if len(set(names))!=len(names) or set(names)&{r[0] for r in meta['index']}:
+            raise ValueError('section data collision')
+        meta['index']+=fields
+        meta['section']=values
+        raw+=packet
+        meta['compressed_sha256']=hashlib.sha256(raw).hexdigest()
+        text=text.replace('<div id="journey" hidden>',(HERE/'cut.html').read_text()+'<div id="journey" hidden>')
+        text=text.replace('<button data-mode="past">','<button data-mode="section" id="cutMode">Section</button><button data-mode="past">')
+        css+='\n'+(HERE/'cut.css').read_text()
+        js=(HERE/'cut.js').read_text()+'\n'+js
+    for tag,value in [('STYLE',css),('SCRIPT',js),
                       ('META',json.dumps(meta,separators=(',',':'),ensure_ascii=True).replace('<','\\u003c')),
                       ('DATA',base64.b64encode(raw).decode())]:
         assert text.count('@@'+tag+'@@')==1
@@ -264,9 +282,10 @@ if __name__=='__main__':
     p.add_argument('--leak',type=Path)
     p.add_argument('--twin',type=Path)
     p.add_argument('--slope',type=Path)
+    p.add_argument('--section',type=Path)
     a=p.parse_args()
-    if (a.ground or a.leak or a.twin or a.slope) and not a.out:p.error('extensions need an output file')
+    if (a.ground or a.leak or a.twin or a.slope or a.section) and not a.out:p.error('extensions need an output file')
     if a.season and not a.out:p.error('--season needs an output file')
     folder=a.work/'maps'/str(a.seed)
-    if a.out:assemble(folder,a.out,a.season,a.ground,a.leak,a.twin,a.slope)
+    if a.out:assemble(folder,a.out,a.season,a.ground,a.leak,a.twin,a.slope,a.section)
     else:encode(a.work,a.seed,folder)

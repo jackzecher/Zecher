@@ -1,0 +1,49 @@
+#cuts .heading{justify-content:space-between;gap:6px}
+#cuts .heading button,#sliceFoot button{font-size:12px;padding:6px 9px}
+#examples{flex:1;justify-content:center;gap:2px}
+#cuts canvas{display:block;width:100%;height:157px;touch-action:none;cursor:crosshair}
+#sliceFoot{gap:5px;margin:1px 0;color:var(--pale);font-size:12px}
+#cutWhere{flex:1;min-width:0}
+#crossing{width:100%;margin:0;display:block}
+body[data-mode=section] #context{max-width:870px}
+body[data-mode=section] #scale{bottom:315px}
+body[data-mode=section] #key{display:none}
+body[data-mode=section] #tools{top:41%}
+@media(max-width:1110px){
+body[data-mode=section] #station{display:none}
+body[data-mode=section] #context{left:var(--pad);right:var(--pad)}
+}
+@media(max-width:640px){
+#cuts .heading strong{display:none}
+#cuts .heading{gap:0}
+#examples{justify-content:flex-start}
+#cuts .heading button,#sliceFoot button{font-size:11px;padding:6px}
+#sliceFoot{font-size:11px;min-height:29px;line-height:1.25}
+#cuts canvas{height:132px}
+body[data-mode=section] #scale{bottom:260px}
+body[data-mode=section] #tools{top:37%}
+body[data-mode=section] #layers{display:none}
+body[data-mode=section] #notice{top:80px;bottom:auto}
+}
+@media(max-width:536px){
+body[data-survey=yes] header{right:var(--pad);justify-content:space-between;gap:4px}
+body[data-survey=yes] header .logo{font-size:16px}
+body[data-survey=yes] #modes button{font-size:11px;padding:7px 5px}
+}
+@media(max-width:430px){
+body[data-survey=yes] header .logo{font-size:14px}
+body[data-survey=yes] #modes button{font-size:10.5px;padding:6px 4px}
+body[data-survey=yes] header{padding:5px 6px 5px 9px}
+body[data-survey=yes] #edition{font-size:8px;letter-spacing:.05em}
+}
+@media(max-height:650px){
+body[data-mode=section] #context{right:98px;left:var(--pad)}
+body[data-mode=section] #scale{display:none}
+body[data-mode=section] #tools{top:44%}
+body[data-mode=section] #layers{display:none}
+#cuts canvas{height:86px}
+}
+@media(max-width:376px){
+body[data-survey=yes] header .logo{display:none}
+body[data-survey=yes] #edition{max-width:62px}
+}
