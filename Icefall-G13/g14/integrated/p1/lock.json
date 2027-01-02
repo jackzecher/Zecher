@@ -1,0 +1,97 @@
+{
+  "world": {
+    "series": "primary",
+    "model": "I5",
+    "restart": null,
+    "plan": [
+      [
+        [
+          120.0,
+          -2700000.0,
+          25000.0,
+          -11000000.0
+        ]
+      ],
+      [
+        [
+          120.0,
+          -1200000.0,
+          10000.0
+        ]
+      ],
+      [
+        [
+          60.0,
+          -200000.0,
+          5000.0
+        ]
+      ],
+      [
+        [
+          30.0,
+          -60000.0,
+          1750.0
+        ]
+      ],
+      [
+        [
+          30.0,
+          -22000.0,
+          750.0
+        ]
+      ],
+      [
+        [
+          20.0,
+          -16000.0,
+          500.0
+        ],
+        [
+          20.0,
+          0.0,
+          400.0
+        ]
+      ]
+    ],
+    "through": 6,
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "sources": {
+      "build/run.py": "b060f2bd40437b00e7070ceb33aeed924220f5c181fe4dfc70b78a87072fad30",
+      "c7/column0.so": "9f131da6d0516242cd763b55ccfd5634a87fbeaeb22f6214b952f4ee5d678092",
+      "c7/modified.cpp": "1d8124c5d540a91e909b62bd70e651dc1de0ba0900e5b7162dc2408dca69237d",
+      "build/engine/conservative.py": "803a48886da453060fb93397c4ab1074afc437cc2b2fe26b7809bc2b22ac2562",
+      "build/engine/form.py": "e54575379399f79fd1c30a33609aef53b3c0ed3d38b351afda95c574f62d84c5",
+      "build/engine/land.so": "933c831b0fe3d2bce9eb34fbd1e0027e5a7419770a60fa610d3bc7bf2501ae0d",
+      "build/engine/project.so": "d8bb9aafd58b977824d736e54832be1418686b6448635aebb22f55b3a55f0060",
+      "build/engine/world.py": "81ab0dd94b45faba705c3f3b2f9c327e928d2af14cb7cb1e65b118c2a48d4555"
+    },
+    "driver": "e1f237a40238c100cda5d742c91aebd4f80abd39e681310c5b8937ef3c0aa438"
+  },
+  "identity": {
+    "contact.py": "825346c8477a202cd84d41cb615c84104f3c5400a8fb0669cf02d25c66efa104",
+    "trial.py": "85bc78fadaac47846c0bd700088bf4de72b9db104e2d6f3d986bb36f2136e8df",
+    "coastal.py": "e9c1206ad6304c89b1ad10d4ef05568067e3c9c34b91d7246b53903b15d989ec",
+    "drain.py": "1256e9b1587d5f57117f15bd7030e827b5e513905de07a6af77e3fd4d6b1fc5d",
+    "PILOT.md": "80c3e63155529036b2fdcdff41db7052d211e883d45991176c6cf07e3c188f1c",
+    "audit.py": "2387da22116713b289297816cd253ca85a8cfcb1a6f8dcb6ea41778c5cf857ee",
+    "summits.py": "20aafb9947748e4b04d592d0dfadb994836c432b6dfe2313ccc8708773d2a61d",
+    "pairing.py": "dbacd86513ed426b3a55fb595a952267a891c8615377a8285d99164385a2e548",
+    "valleys.py": "d8643cbc380519b782cff53b18da77bdc7731eca6f2442e28d439ee632fc96e7",
+    "cover.py": "5667743cd91cc8fa90640da9d7639c9867e6ec18f3ecbd803591723c1cf2bac2",
+    "water.py": "5bd72e53dd9216c2b542366f856aa6d663e85697b84927fc4d15d2ae49758182",
+    "screens.py": "58d0b92df767cbb617f6e70e9f36a5f189551ac605f6b5dc629e96537c9206c6",
+    "../ecology/observer.py": "baf34a9b34a0b02911709419132ab09b86da79196361318efbcb2c1e6e58d059",
+    "../supply/route.py": "4f2d6eceab466734ec7f736747cef0ddbbee5dbb764359b69d9ff29fd60cdc49",
+    "../../validation/measure.py": "0961b925d0fe59cc1c18d1eb8db122f89665c8fed2efd08a738a7e6b6db95bde",
+    "../../SPEC.md": "cd23c0b1c5baac66be34fef2f0f63f859b3ffa63f51448aad6692cde59f2d1c1"
+  },
+  "receipts": {
+    "contact.json": "ecf5c6a73294e7286c4e5c1754dc5f1b26081389ace03d9a77e33579387ba4b9",
+    "receipt.json": "c18d238ee0bcdd8fd7f0bc4a4df001750887b1b8c4d59d97dcf594c2b5f7a354",
+    "treatment.json": "2918baed4b3ef634861b738024fbc1eb9eb7482a0afb3be072f4c1004c911fb4"
+  }
+}
