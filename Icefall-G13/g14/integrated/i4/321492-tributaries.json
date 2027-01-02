@@ -1,0 +1,444 @@
+{
+  "seed": 321492,
+  "bed": "fbb5265e8502f0f12e896f56fe40d771c70c2047824a733bc3e071c2cb53bfdf",
+  "ledger": "eabbee99b72495a7781cda82a06586086815607adf950c0b46159f98225a3edf",
+  "code": "44aea4ae15250a874bc8c9c8187236b220e8c328bfbc13adf93a8e935a5232ee",
+  "disk": "511da274c07f0f9e389c1b83aeb082c2f143b41c109288c1c94f132680d6e8dd",
+  "length_error_m": 3.552713678800501e-15,
+  "mouths": 3519,
+  "outlet8": 82,
+  "outlet30": 40,
+  "year": {
+    "exposed": 21731,
+    "zero": 9374,
+    "intermittent": 9374
+  },
+  "flow": {
+    "8": {
+      "edges": 11262,
+      "sources": 547,
+      "junctions": 275,
+      "reaches": 822,
+      "ends": 268,
+      "length_km": 228.27643842506694,
+      "fan_in": [
+        0,
+        0,
+        271,
+        4
+      ],
+      "by_order": {
+        "1": {
+          "edges": 6767,
+          "length_km": 136.42189105973472
+        },
+        "2": {
+          "edges": 2876,
+          "length_km": 58.55728036330731
+        },
+        "3": {
+          "edges": 1279,
+          "length_km": 26.34925114729487
+        },
+        "4": {
+          "edges": 340,
+          "length_km": 6.948015854730011
+        }
+      },
+      "first_junction": 93880,
+      "max_junction_excess_m3": 1.9184653865522705e-11,
+      "simultaneous_junctions": 275,
+      "year_round_junctions": 17,
+      "junction_days": 40972,
+      "annual_with_zero_day": 1208,
+      "all_days": 3327,
+      "annual_never_reaches_cut": 0,
+      "annual_some_days": 7935,
+      "daily_km": {
+        "minimum": 68.79285503402606,
+        "p05": 80.91257678385857,
+        "median": 123.99901225789526,
+        "mean": 141.83442680751446,
+        "p95": 228.2764384250669,
+        "maximum": 228.2764384250669
+      },
+      "mouths": 82,
+      "longest_supplied_junction": 232502,
+      "longest_supplied_junction_days": 365
+    },
+    "30": {
+      "edges": 5844,
+      "sources": 243,
+      "junctions": 61,
+      "reaches": 304,
+      "ends": 182,
+      "length_km": 119.30639967192637,
+      "fan_in": [
+        0,
+        0,
+        61
+      ],
+      "by_order": {
+        "1": {
+          "edges": 3895,
+          "length_km": 79.16133809501113
+        },
+        "2": {
+          "edges": 1609,
+          "length_km": 33.197045722185194
+        },
+        "3": {
+          "edges": 340,
+          "length_km": 6.948015854730011
+        }
+      },
+      "first_junction": 142177,
+      "max_junction_excess_m3": 1.9184653865522705e-11,
+      "simultaneous_junctions": 61,
+      "year_round_junctions": 0,
+      "junction_days": 8084,
+      "annual_with_zero_day": 15,
+      "all_days": 971,
+      "annual_never_reaches_cut": 0,
+      "annual_some_days": 4873,
+      "daily_km": {
+        "minimum": 20.205451636922003,
+        "p05": 28.163305524950097,
+        "median": 63.05315913753863,
+        "mean": 70.44007449580268,
+        "p95": 119.30639967192633,
+        "maximum": 119.30639967192633
+      },
+      "mouths": 40,
+      "longest_supplied_junction": 268773,
+      "longest_supplied_junction_days": 314
+    },
+    "300": {
+      "edges": 1341,
+      "sources": 79,
+      "junctions": 1,
+      "reaches": 80,
+      "ends": 78,
+      "length_km": 27.667748206836396,
+      "fan_in": [
+        0,
+        0,
+        1
+      ],
+      "by_order": {
+        "1": {
+          "edges": 1315,
+          "length_km": 27.181407159808582
+        },
+        "2": {
+          "edges": 26,
+          "length_km": 0.48634104702781594
+        }
+      },
+      "first_junction": 413808,
+      "max_junction_excess_m3": 2.398081733190338e-12,
+      "simultaneous_junctions": 1,
+      "year_round_junctions": 0,
+      "junction_days": 75,
+      "annual_with_zero_day": 0,
+      "all_days": 0,
+      "annual_never_reaches_cut": 0,
+      "annual_some_days": 1341,
+      "daily_km": {
+        "minimum": 0.0,
+        "p05": 0.0,
+        "median": 2.8528559688134107,
+        "mean": 9.26687299520466,
+        "p95": 27.667748206836404,
+        "maximum": 27.667748206836404
+      },
+      "mouths": 11,
+      "longest_supplied_junction": 413808,
+      "longest_supplied_junction_days": 75
+    }
+  },
+  "pools": {
+    "all": {
+      "n": 332,
+      "capacity_m3": 132159.06349282264,
+      "counts": {
+        "ever_water": {
+          "n": 332,
+          "first_pool": 0
+        },
+        "ever_empty": {
+          "n": 41,
+          "first_pool": 26
+        },
+        "fills_and_empties": {
+          "n": 41,
+          "first_pool": 26
+        },
+        "inlet8": {
+          "n": 237,
+          "first_pool": 5
+        },
+        "multi8": {
+          "n": 69,
+          "first_pool": 12
+        },
+        "any_spill": {
+          "n": 332,
+          "first_pool": 0
+        },
+        "spill8": {
+          "n": 256,
+          "first_pool": 5
+        },
+        "passes8": {
+          "n": 237,
+          "first_pool": 5
+        },
+        "simultaneous8": {
+          "n": 237,
+          "first_pool": 5
+        },
+        "all_year8": {
+          "n": 119,
+          "first_pool": 9
+        },
+        "drains_to_pool": {
+          "n": 210,
+          "first_pool": 8
+        },
+        "transfers_to_pool": {
+          "n": 210,
+          "first_pool": 8
+        },
+        "continuous_spill": {
+          "n": 238,
+          "first_pool": 0
+        },
+        "below_sill_at_end": {
+          "n": 0,
+          "first_pool": null
+        },
+        "empty_start_below_sill_at_end": {
+          "n": 0,
+          "first_pool": null
+        }
+      },
+      "paired_destinations": 210,
+      "active_pairs": 210,
+      "paired_delivery_m3": 1591869316.3733745,
+      "chain": {
+        "potential": [
+          182,
+          185,
+          200,
+          206,
+          207,
+          208,
+          209,
+          216,
+          219,
+          218,
+          217,
+          225,
+          226,
+          228,
+          237,
+          245,
+          244,
+          255
+        ],
+        "same_day": [
+          182,
+          185,
+          200,
+          206,
+          207,
+          208,
+          209,
+          216,
+          219,
+          218,
+          217,
+          225,
+          226,
+          228,
+          237,
+          245,
+          244,
+          255
+        ],
+        "first_day_index": 1,
+        "days": 243
+      }
+    },
+    "hectare": {
+      "n": 16,
+      "capacity_m3": 94100.67590051777,
+      "counts": {
+        "ever_water": {
+          "n": 16,
+          "first_pool": 62
+        },
+        "ever_empty": {
+          "n": 0,
+          "first_pool": null
+        },
+        "fills_and_empties": {
+          "n": 0,
+          "first_pool": null
+        },
+        "inlet8": {
+          "n": 15,
+          "first_pool": 62
+        },
+        "multi8": {
+          "n": 13,
+          "first_pool": 62
+        },
+        "any_spill": {
+          "n": 16,
+          "first_pool": 62
+        },
+        "spill8": {
+          "n": 16,
+          "first_pool": 62
+        },
+        "passes8": {
+          "n": 15,
+          "first_pool": 62
+        },
+        "simultaneous8": {
+          "n": 15,
+          "first_pool": 62
+        },
+        "all_year8": {
+          "n": 9,
+          "first_pool": 62
+        },
+        "drains_to_pool": {
+          "n": 14,
+          "first_pool": 67
+        },
+        "transfers_to_pool": {
+          "n": 14,
+          "first_pool": 67
+        },
+        "continuous_spill": {
+          "n": 15,
+          "first_pool": 62
+        },
+        "below_sill_at_end": {
+          "n": 0,
+          "first_pool": null
+        },
+        "empty_start_below_sill_at_end": {
+          "n": 0,
+          "first_pool": null
+        }
+      },
+      "paired_destinations": 3,
+      "active_pairs": 3,
+      "paired_delivery_m3": 25758976.59464059,
+      "chain": {
+        "potential": [
+          67,
+          62
+        ],
+        "same_day": [
+          67,
+          62
+        ],
+        "first_day_index": 0,
+        "days": 365
+      }
+    },
+    "mapped_inlets": 2364,
+    "total_delivery_m3": 1591869316.3733745,
+    "active_link_length_km": 36.47510778584183,
+    "inlet_excess_m3": 1.4551915228366852e-11,
+    "linked_excess_m3": 0.0,
+    "sill_excess_m3": 2.9103830456733704e-11,
+    "balance_m3": 2.3283064365386963e-10,
+    "highest_incoming": 20.0,
+    "maximum_same_day_inputs_pool": 221
+  },
+  "relief": {
+    "sample": 21731,
+    "meets_any_day": 16185,
+    "meets_all_days": 971,
+    "meets_all_empty_start": 971,
+    "drop_opportunities": 6892,
+    "any_day_and_drop": 6651,
+    "all_days_and_drop": 4,
+    "empty_all_days_and_drop": 4,
+    "most_supplied": {
+      "node": 436878,
+      "xy": [
+        20869.09727969777,
+        20555.11012889713
+      ],
+      "drop_m": 36.237467121920844,
+      "offset": [
+        52.70616648971685,
+        28.671588968144906
+      ],
+      "face": 1169254,
+      "days30": 365,
+      "empty_days30": 365,
+      "daily_m3s": {
+        "minimum": 0.05770725108979477,
+        "p05": 0.07986573402755906,
+        "median": 0.282560412097735,
+        "mean": 0.9177322856311942,
+        "p95": 3.853086450505203,
+        "maximum": 20.093569126309003
+      }
+    },
+    "highest": {
+      "node": 436889,
+      "xy": [
+        20889.404652877438,
+        20560.380555412452
+      ],
+      "drop_m": 36.36708548552104,
+      "offset": [
+        53.96520446066345,
+        26.225115967690005
+      ],
+      "face": 389418,
+      "days30": 365,
+      "empty_days30": 365,
+      "daily_m3s": {
+        "minimum": 0.05770725108979477,
+        "p05": 0.07987475169067648,
+        "median": 0.2826455031710195,
+        "mean": 0.9181784990935411,
+        "p95": 3.8548276008444105,
+        "maximum": 20.102706890380848
+      }
+    },
+    "largest": {
+      "node": 549633,
+      "xy": [
+        16839.743806117644,
+        23252.176499362362
+      ],
+      "drop_m": 185.137159326823,
+      "offset": [
+        -59.73715426395941,
+        -5.610026777468778
+      ],
+      "face": 185528,
+      "days30": 0,
+      "empty_days30": 0,
+      "daily_m3s": {
+        "minimum": 0.0,
+        "p05": 0.0,
+        "median": 4.918046573497481e-06,
+        "mean": 7.584529945824922e-05,
+        "p95": 0.0003676818368778876,
+        "maximum": 0.00169187210161972
+      }
+    }
+  }
+}
