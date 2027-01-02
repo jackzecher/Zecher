@@ -174,7 +174,8 @@ Small cut channels by steepness of the ground:
 
 Each rule has a check against a case with a known answer or a published formula (`rivers/test_*.py`): bed width and balance of a river, falls that move and keep their height, loads and slides that keep their volume and reach the same depth at every spacing, slope needed to clear a valley, tilt and outer bank in a bend, a test river that builds its own bends. All pass on the final build. Three more hold the whole chain together:
 
-- With every letter left out, a run is the same as the build it started from, to the last bit.
+- With every letter left out, a run is the engine's own, to the last bit: the first 353 steps of a whole island on I5, and the same on I7.
+- **Corrected later the same day:** the code first published here had the rules compiled into the engine's own files. With all letters out its rounding differed from step 6 of a whole island on (3 of 37,881 points, by 7 × 10⁻¹⁵ m), and the same seed then grows a slightly different island. Now the rules have files of their own. The runs in this report used the first version. With the rules on, both give the same ground, to the last bit: three steps of the steep valley at 5 m, 44 arrays.
 - With rule r left out, the final build repeats the build before it, to the last bit: three steps of the steep valley at 5 m, 44 arrays of 185,826 points, none different.
 - The public code builds the same files as the private copy the runs used, byte for byte.
 
@@ -193,7 +194,7 @@ for t in test_*.py; do $PY $t $COAST_WORK/XR; done
 $PY collect.py OUT; $PY table.py OUT; $PY table.py OUT ladder; $PY items.py OUT 2; $PY equal.py OUT 5
 ```
 
-`4` is 5 m and `10` is 2 m (20 m divided by it). `--after 3` starts the new rules and the finer points 200,000 years ago, `4` 60,000, and without it 22,000. Rules can be left out one by one by leaving out their letter. With all of them out, a run is the same as the build it started from, to the last bit.
+`4` is 5 m and `10` is 2 m (20 m divided by it). `--after 3` starts the new rules and the finer points 200,000 years ago, `4` 60,000, and without it 22,000. Rules can be left out one by one by leaving out their letter. With all of them out, a run is the engine's own, to the last bit.
 
 ## Sources
 

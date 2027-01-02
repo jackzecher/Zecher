@@ -10,6 +10,7 @@ cls,plan=grow.engine(Path(o.work).resolve());import form,world
 coastal.Observer.mobile=True;coastal.Observer.mode='hydraulic';trial.Recorder=coastal.Observer
 if o.open:          # sediment that waves or a stream bring to ground above the tide goes on to the nearest open water within this many metres, instead of staying on one point
     import openwater;trial.Recorder=openwater.carried(coastal,trial,o.open,o.still)
+import law7;LAW=law7.use(o.work,trial,bool(o.river))
 out=Path(o.out);out.mkdir(parents=True,exist_ok=False)
 class Clock:
     """Processor and wall time by part, each second counted once even when one part calls another."""
@@ -29,6 +30,7 @@ C=Clock()
 class Lib:
     def __init__(s,l):s.__dict__['l']=l
     def __getattr__(s,k):g=C.wrap('c:'+k,getattr(s.l,k));s.__dict__[k]=g;return g
+if o.river:import river;river.setup(LAW)
 t0=time.perf_counter();isl=cls.restart(Path(o.start),o.after,out);say0=time.perf_counter()-t0          # --after 4 starts 60,000 years ago, --after 3 starts 200,000 years ago, both with 20 m points everywhere else
 if o.settle:          # the engine settles loose slopes and beach sand every second step when steps are 250 years or shorter; this does it in every step
     src=inspect.getsource(form);w='both=dt>250 or s.step%2==1; dts=dt if dt>250 else 2*dt';assert src.count(w)==1
@@ -37,7 +39,7 @@ if o.draw:isl.seed=isl.seed+1000003*o.draw          # other random events and an
 SQ=json.load(open(o.boxes)) if o.boxes else []          # several squares of finer points in one run
 if o.m:form.FINE=dict(m=o.m,box=SQ if SQ else o.box,draw=o.draw)
 if o.river:          # river rules for finer points, see river.py
-    import river;river.OPT=o.river;river.setup(Path(o.work)/'c7/column0.so')
+    river.OPT=o.river
 if o.rock:
     import finerock;finerock.install(isl,o.rock,o.rockdraw)
 if o.dump is not None:          # keep the inputs of the two slowest steps once, at the first step past this time, for trying faster solvers on them later. Nothing in the run changes.

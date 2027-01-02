@@ -55,6 +55,27 @@ def plunge(z,ok,least):
 def arcs(open_):
     """Number of separate open arcs around each point, and how many directions are open."""
     return (open_&~np.roll(open_,1,1)).sum(1)+(open_.all(1)),open_.sum(1)
+def valleys(z,land,lake,sea,o):
+    """Streams on 30 m cells and the valleys they run in. A river ends at the sea: without that its whole main stem would be left out (so it was until January 2, 20:24 UTC)."""
+    import riverfeat as R
+    w0=np.zeros(z.shape,bool);f=np.where(sea,-1.,z).astype('f4');rec,order,w=R.drain(f,w0);A=np.where(land.ravel(),H*H/1e6,0.);R.gather(rec,order,A);N=z.size;ny,nx=z.shape;L=land.ravel();mouth=L&(rec>=0)&sea.ravel()[np.maximum(rec,0)];B=A[mouth];o['basins_5km2']=int((B>=5).sum());o['basins_1km2']=int((B>=1).sum());o['mouths_02km2']=int((B>=.2).sum());o['largest_basin_km2']=float(B.max(initial=0))
+    cells,at,into=R.stems(np.where(L&sea.ravel()[np.maximum(rec,0)],-1,rec),order,np.where(L,A,0),.5);y,x=cells//nx,cells%nx;zz=w[cells];a=A[cells];wet=lake.ravel()[cells];o['stream_km']=0.;U=[];G=[];HG=[];J=0;CV=[]
+    for s,e,q in zip(at[:-1],at[1:],into):
+        yy,xx=y[s:e].astype(float),x[s:e].astype(float);ln=np.r_[np.hypot(np.diff(xx),np.diff(yy)),0]*H;o['stream_km']+=float(ln.sum()/1e3)
+        if q>=0 and L[q] and not lake.ravel()[q]:
+            J+=1
+            if A[q]>=4*a[s] and e-s>14:
+                d=np.r_[0,np.cumsum(ln)[:-1]];g=np.arange(0,min(d[-1],1200.),30.);v=np.interp(g,d,zz[s:e])
+                if len(g)>=20:lo,up=(v[7:-10]-v[:-17])/210,(v[17:]-v[7:-10])/300;HG.append(bool(((lo>=.25)&(lo>=2*up)).any()))
+        if e-s<12:continue
+        sy,sx=ndi.uniform_filter1d(yy,7,mode='nearest'),ndi.uniform_filter1d(xx,7,mode='nearest');ty,tx=np.gradient(sy),np.gradient(sx);g=np.maximum(np.hypot(ty,tx),1e-9);k=np.arange(3,e-s-3,3);k=k[~wet[s+k]]
+        if len(k)<2:continue
+        q_=sections(z,y[s+k].astype(np.int64),x[s+k].astype(np.int64),(ty/g)[k],(tx/g)[k],np.array([30.,60.,120.]),50)*H;wd=q_.sum(1);both=q_.max(1);big=a[s+k]>=2
+        G+=list(zip(a[s+k],(both[:,1]<=90)));ok=(both[:,2]<=1500)&big;U+=list(wd[ok,0]/wd[ok,2])
+        v=wd[(both[:,0]<=1500)&big,0]
+        if len(v)>=10:CV.append(float(np.std(np.log(np.maximum(v,15)))))
+    U=np.array(U);o['valley_sections']=len(U);o['u_share']=float((U>=.6).mean()) if len(U)>=10 else None;o['v_share']=float((U<=.35).mean()) if len(U)>=10 else None;o['u_km']=float((U>=.6).sum()*3*H*1.1/1e3);o['gorge_share']=float(np.mean([g for _,g in G])) if G else None;o['gorge_km']=float(sum(bool(g) for _,g in G)*3*H*1.1/1e3);o['valley_joins']=J;o['side_valleys']=len(HG);o['hanging']=int(sum(HG));o['floor_spread']=float(np.median(CV)) if CV else None
+    return rec,order,w,A,L
 def measure(z,land,lake,sea):
     """z heights with water at its surface and the sea at 0. land: the island with its lakes. All counts are for the whole island."""
     import riverfeat as R,importlib.util as iu
@@ -91,24 +112,7 @@ def measure(z,land,lake,sea):
     lab,k,c=pieces(ndi.binary_opening(land&(s5<10)&(z>=150),EIGHT),110);low=ndi.minimum_filter(z,9);o['plateaus']=0;o['shoulder_ha']=float((land&(s5<12)&(z>=.4*o['top_m'])).sum()*ha)
     for i in k:
         m=lab==i;e=m&~ndi.binary_erosion(m,EIGHT);o['plateaus']+=int((z[e]-low[e]>=60).mean()>=.3)
-    # streams on 30 m cells
-    w0=np.zeros(z.shape,bool);f=np.where(sea,-1.,z).astype('f4');rec,order,w=R.drain(f,w0);A=np.where(land.ravel(),H*H/1e6,0.);R.gather(rec,order,A);N=z.size;ny,nx=z.shape;L=land.ravel();mouth=L&(rec>=0)&sea.ravel()[np.maximum(rec,0)];B=A[mouth];o['basins_5km2']=int((B>=5).sum());o['basins_1km2']=int((B>=1).sum());o['mouths_02km2']=int((B>=.2).sum());o['largest_basin_km2']=float(B.max(initial=0))
-    cells,at,into=R.stems(rec,order,np.where(L,A,0),.5);y,x=cells//nx,cells%nx;zz=w[cells];a=A[cells];wet=lake.ravel()[cells];o['stream_km']=0.;U=[];G=[];HG=[];J=0;CV=[]
-    for s,e,q in zip(at[:-1],at[1:],into):
-        yy,xx=y[s:e].astype(float),x[s:e].astype(float);ln=np.r_[np.hypot(np.diff(xx),np.diff(yy)),0]*H;o['stream_km']+=float(ln.sum()/1e3)
-        if q>=0 and L[q] and not lake.ravel()[q]:
-            J+=1
-            if A[q]>=4*a[s] and e-s>14:
-                d=np.r_[0,np.cumsum(ln)[:-1]];g=np.arange(0,min(d[-1],1200.),30.);v=np.interp(g,d,zz[s:e])
-                if len(g)>=20:lo,up=(v[7:-10]-v[:-17])/210,(v[17:]-v[7:-10])/300;HG.append(bool(((lo>=.25)&(lo>=2*up)).any()))
-        if e-s<12:continue
-        sy,sx=ndi.uniform_filter1d(yy,7,mode='nearest'),ndi.uniform_filter1d(xx,7,mode='nearest');ty,tx=np.gradient(sy),np.gradient(sx);g=np.maximum(np.hypot(ty,tx),1e-9);k=np.arange(3,e-s-3,3);k=k[~wet[s+k]]
-        if len(k)<2:continue
-        q_=sections(z,y[s+k].astype(np.int64),x[s+k].astype(np.int64),(ty/g)[k],(tx/g)[k],np.array([30.,60.,120.]),50)*H;wd=q_.sum(1);both=q_.max(1);big=a[s+k]>=2
-        G+=list(zip(a[s+k],(both[:,1]<=90)));ok=(both[:,2]<=1500)&big;U+=list(wd[ok,0]/wd[ok,2])
-        v=wd[(both[:,0]<=1500)&big,0]
-        if len(v)>=10:CV.append(float(np.std(np.log(np.maximum(v,15)))))
-    U=np.array(U);o['valley_sections']=len(U);o['u_share']=float((U>=.6).mean()) if len(U)>=10 else None;o['v_share']=float((U<=.35).mean()) if len(U)>=10 else None;o['u_km']=float((U>=.6).sum()*3*H*1.1/1e3);o['gorge_share']=float(np.mean([g for _,g in G])) if G else None;o['gorge_km']=float(sum(bool(g) for _,g in G)*3*H*1.1/1e3);o['valley_joins']=J;o['side_valleys']=len(HG);o['hanging']=int(sum(HG));o['floor_spread']=float(np.median(CV)) if CV else None
+    rec,order,w,A,L=valleys(z,land,lake,sea,o)
     # lakes
     lab,k,c=pieces(lake,8);K=[];ob=ndi.find_objects(lab);ol={}
     st=sl>=45

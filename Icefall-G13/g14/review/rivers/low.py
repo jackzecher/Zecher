@@ -22,7 +22,8 @@ if __name__=='__main__':
             if not g(1):continue
             f=lambda i:'%5.1f (%4.1f to %5.1f)'%(np.median(g(i)),*np.percentile(g(i),[10,90])) if g(i) else '-';print('  %3d to %3d m: share of land %5.1f%%; slope %s deg; relief in 330 m %s m; bumps %s m; relief far from the sea %s'%(a,b,100*np.median([x[0]/q['land_km2'] for x,q in zip(v,Q)]),f(1),f(2),f(3),f(4)))
         print('  270 m from the shore: middle %.1f, low tenth %.1f, high tenth %.1f'%tuple(np.median([q['at 270 m from the shore'] for q in Q],0)))
-    real=[r for r in R if r['coast']!='ours'];show([r for r in R if r['coast']=='ours'],'ours')
+    real=[r for r in R if r['coast']!='ours'];ours=[r for r in R if r['coast']=='ours']
+    if ours:show(ours,'ours')
     if real:
         show(real,'real islands');show([r for r in real if r['top']>=600],'real islands with mountains over 600 m')
         for c in sorted({r['coast'] for r in real}):show([r for r in real if r['coast']==c],c)

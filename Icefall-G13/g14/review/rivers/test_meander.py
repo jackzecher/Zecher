@@ -1,10 +1,10 @@
 """A nearly straight river in loose ground, run through the same code as an island: do bends grow, and how long are they? Theory (equation 2 of Schwenk and others 2015): the fastest have 2 pi x h / 2 Cf / sqrt(sqrt(gain) - 1). Real rivers: 10 to 14 widths."""
 import sys,types,ctypes as ct,numpy as np
 from scipy.spatial import Delaunay
-B=sys.argv[1];land=ct.CDLL(B+'/build/engine/land.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p);YEAR=3.156e7
+B=sys.argv[1];land=ct.CDLL(B+'/build/engine/rivers.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p);YEAR=3.156e7
 for f in('bend_bed','level_bed','lateral_mix'):getattr(land,f).restype=d
 form=types.ModuleType('form');form.lib=land;sys.modules['form']=form;sys.path.insert(0,B+'/build/engine');import river
-river.setup([x for x in __import__('glob').glob(B+'/c7/*.so')][0])
+river.setup(B+'/c7/rivers.so')
 def go(sp,rules,Q=1.,turns=55,seed=5,Lx=3600.,Ly=700.,keep=(),grade=.004,wobble=2.):
     g=np.random.default_rng(seed);nx,ny=int(Lx/sp),int(Ly/sp);p=(np.indices((ny,nx)).reshape(2,-1).T+.5+g.uniform(-.35,.35,(nx*ny,2)))*sp;p=p[:,::-1].copy();p[:,1]-=Ly/2;T=Delaunay(p).simplices;e=np.unique(np.sort(np.vstack([T[:,[0,1]],T[:,[1,2]],T[:,[0,2]]]),1),axis=0);N=len(p)
     a,b=np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]];o=np.lexsort((b,a));a,b=a[o],b[o];P=np.searchsorted(a,np.arange(N+1)).astype('i4');nb=b.astype('i4').copy();L=np.hypot(*(p[a]-p[b]).T).copy();A=np.full(N,sp*sp);X,Y=p.T;half=.5*4*np.sqrt(50*Q)

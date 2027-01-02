@@ -1,7 +1,7 @@
 """A winding stream: how much of what it wears away comes from the outer banks?"""
 import sys,ctypes as ct,numpy as np
 from scipy.spatial import Delaunay
-B=sys.argv[1];land=ct.CDLL(B+'/build/engine/land.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p);YEAR=3.156e7
+B=sys.argv[1];land=ct.CDLL(B+'/build/engine/rivers.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p);YEAR=3.156e7
 land.lateral_mix.restype=d;land.lateral.restype=d
 def go(sp,on,Q=.5,lam=320.,amp=45.):
     g=np.random.default_rng(5);nx,ny=int(1300/sp),int(260/sp);p=(np.indices((ny,nx)).reshape(2,-1).T+.5+g.uniform(-.35,.35,(nx*ny,2)))*sp;p=p[:,::-1].copy();p[:,1]-=130;T=Delaunay(p).simplices;e=np.unique(np.sort(np.vstack([T[:,[0,1]],T[:,[1,2]],T[:,[0,2]]]),1),axis=0);N=len(p);i,j=np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]];o=np.lexsort((j,i));nb=j[o].astype('i4');P=np.r_[0,np.cumsum(np.bincount(i,minlength=N))].astype('i4');L=np.hypot(*(p[i[o]]-p[j[o]]).T);A=np.full(N,sp*sp)

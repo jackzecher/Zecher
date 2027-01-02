@@ -16,7 +16,8 @@ WIDE=[]                                          # keeps the two arrays alive wh
 v=lambda a:a.ctypes.data_as(ct.c_void_p);d=ct.c_double
 def setup(path):
     global solver
-    solver=ct.CDLL(str(path))
+    solver=ct.CDLL(str(path));import form
+    if hasattr(form,'with_rivers'):form.with_rivers(solver)
 def wide(b,w):
     import form
     form.lib.wide_land(b,w);solver.wide_solver(b,w)

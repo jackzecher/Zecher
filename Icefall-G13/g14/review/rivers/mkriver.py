@@ -1,4 +1,4 @@
-"""Add the river rules to a copy of the private build."""
+"""Add the river rules to a copy of the private build. The compiled files of the engine stay as they are: the rules get their own (rivers.so, once beside the engine and once beside the river solver), and form.py takes them only when a letter is switched on. So with all letters out a run is the engine's own, to the last bit."""
 import sys,shutil,subprocess,os,json
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;src,dst=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
@@ -22,7 +22,18 @@ one("lib.curvature13(N,v(M.p),v(M.nb),v(M.xy),v(f['bed']),v(conv))","lib.curvatu
 one("FINE=None\n","FINE=None\nimport river\n")
 one("mode[(w-f['bed']-H>.05)&(ocean==0)]=2; mode[iced]=1\n        gl=np.zeros(N)","mode[(w-f['bed']-H>.05)&(ocean==0)]=2; mode[iced]=1; river.pools(s,M,rec,ln,od,ocean,mode,w,Q)\n        gl=np.zeros(N)")
 one("Dc=q['Dc']*(.12+.88*veg+.6*frost)*np.minimum(K,10.)**.6;","Dc=river.soil(M,q['Dc']*(.12+.88*veg+.6*frost)*np.minimum(K,10.)**.6,veg);")
-one("'lateral_mix','slips_mix'): getattr(lib,f).restype=d","'lateral_mix','slips_mix','level_bed','bend_bed','retreat','chutes_more','clear_beds','lay_debris'): getattr(lib,f).restype=d\nfor f in ('slides_over','runout_old'): getattr(lib,f).restype=ct.c_long")
+one("FINE=None\nimport river\n","""FINE=None
+import river
+def with_rivers(solver):
+    \"\"\"The river rules bring compiled files of their own. Called once, when a letter is switched on.\"\"\"
+    global lib
+    old=lib;lib=ct.CDLL(str(P/'rivers.so'))
+    for k,f in list(vars(old).items()):
+        if k!='fluvial13' and hasattr(f,'restype') and hasattr(lib,k):getattr(lib,k).restype=f.restype
+    for f in ('level_bed','bend_bed','retreat','chutes_more','clear_beds','lay_debris'): getattr(lib,f).restype=d
+    for f in ('slides_over','runout_old'): getattr(lib,f).restype=ct.c_long
+    lib.fluvial13=getattr(solver,'fluvial13',None) or old.fluvial13          # a build on I7 calls its own solver itself
+""")
 one("        lib.slides(N,","        river.slides(lib,s,M,N,")
 f.write_text(t);compile(t,'form.py','exec');shutil.copy(HERE/'river.py',E/'river.py');
 L=(E/'land.cpp').read_text();i=L.index('X D chutes(');j=L.index('\n}\n',i)+3;c=L[i:j];assert c.count('15*c')==1 and c.count('D head,D ref,D pw)')==1
@@ -66,9 +77,9 @@ i=i[:k_]+i[k_:].replace(o,"""D turn=1;
 o='D tl=hypot(tx,ty)+1e-9;cx+=-ty/tl*rn*.35;';assert i[k_:].count(o)==1;i=i[:k_]+i[k_:].replace(o,'if(FEEL&&m[i]>1){const D*z=FEEL+6*i;rn=z[4];if(z[5]>0){cx=z[0];cy=z[1];tx=z[2];ty=z[3];}}'+o)
 o='river::half(q[i])+1.5*18.4615/m[i]):18.46))break;';assert i.count(o)==1;i=i.replace(o,'FEEL&&FEEL[6*i+5]>0?FEEL[6*i+5]:river::half(q[i])+1.5*18.4615/m[i]):18.46))break;')
 o='D bend=min(1.5,hypot(cx,cy)+.15);';assert i[k_:].count(o)==1;i=i[:k_]+i[k_:].replace(o,'D bend=min(1.5,hypot(cx,cy)+(FEEL&&m[i]>1&&FEEL[6*i+5]>0?0.:.15));')
-(E/'fine.inc').write_text(i)
+(E/'fine_rivers.inc').write_text(i)
 import shutil as sh_;sh_.copy(Path(__file__).with_name('fine_mesh.py'),E/'fine_mesh.py')          # several squares in one run
-l=(E/'land.cpp').read_text();assert l.count('#include "fine.inc"')==1;(E/'land.cpp').write_text(l.replace('#include "fine.inc"','#include "river.inc"\nstatic const D*WIDE=nullptr;static int BENDS=0;static const D*FEEL=nullptr;X void feel_bends(const D*f){FEEL=f;}X void wide_land(const I*,const D*w){WIDE=w;}X void long_bends(int on){BENDS=on;}\n#include "fine.inc"\n#include "more.inc"'))
+l=(E/'land.cpp').read_text();assert l.count('#include "fine.inc"')==1;(E/'rivers.cpp').write_text(l.replace('#include "fine.inc"','#include "river.inc"\nstatic const D*WIDE=nullptr;static int BENDS=0;static const D*FEEL=nullptr;X void feel_bends(const D*f){FEEL=f;}X void wide_land(const I*,const D*w){WIDE=w;}X void long_bends(int on){BENDS=on;}\n#include "fine_rivers.inc"\n#include "more.inc"'))
 # the solver: floods leave a wide bed at its edge, and a bed point never floods on its own
 h=(E/'watershed.hpp').read_text()
 def two(a,b):
@@ -80,10 +91,11 @@ two("if(depth<=.015||bed[j]<bed[i]-.25*h)continue;","if(depth<=.015||(!inbed&&be
 two("     D room=A[j]*depth","     if(inbed){fan.push_back({j,dist,0.,0.});continue;}\n     D room=A[j]*depth")
 two("D width=3.8*sqrt(mean+quick*3.);","D width=3.8*sqrt(mean+quick*3.);if(WIDTH)width=max(width,WIDTH[i]);")
 two("  if(mean<.008||","  if(BELT&&BELT[i]>=0)return flux;\n  if(mean<.008||")
-(E/'watershed.hpp').write_text(h)
-c=dst/'c7/modified.cpp';m=c.read_text();assert m.count('#include "watershed.hpp"')==1;m=m.replace('#include "watershed.hpp"','#include "watershed.hpp"\nX void wide_solver(const I*b,const D*w){BELT=b;WIDTH=w;}');c.write_text(m)
-subprocess.run([sys.executable,'-B','setup.py'],cwd=dst/'build',check=True,stdout=subprocess.DEVNULL)
-subprocess.run(['g++','-O3','-std=c++17','-fno-math-errno','-fopenmp','-shared','-fPIC','-march=native','-I',str(E),str(c),'-o',str(dst/'c7/column0.so')],check=True)
+(E/'watershed_rivers.hpp').write_text(h)
+m=(dst/'c7/modified.cpp').read_text();assert m.count('#include "watershed.hpp"')==1;c=dst/'c7/rivers.cpp';c.write_text(m.replace('#include "watershed.hpp"','#include "watershed_rivers.hpp"\nX void wide_solver(const I*b,const D*w){BELT=b;WIDTH=w;}'))
+FLAGS=['-O3','-std=c++17','-fno-math-errno','-fopenmp','-shared','-fPIC','-march=native']
+subprocess.run(['g++',*FLAGS,'rivers.cpp','-o','rivers.so'],cwd=E,check=True)
+subprocess.run(['g++',*FLAGS,'-I',str(E),str(c),'-o',str(dst/'c7/rivers.so')],check=True)
 F=src.parent/'fast';c=(F/'creep2.hpp').read_text();a='    for(I a=0;a<n;a++){z[a]+=dh[a];s[a]=max(0.,s[a]+dh[a]);}\n';assert c.count(a)==1
 c=c.replace(a,a+'''    if(REF){ // the slope a stream works with grows only where its bed has risen more than the bed below it
     #pragma omp for schedule(static)

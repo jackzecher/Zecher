@@ -1,7 +1,7 @@
 """A winding river in loose ground, its flood working the bed again and again: does the bed tilt as measured in real bends, does the river keep its width, is the volume kept?"""
 import sys,ctypes as ct,numpy as np
 from scipy.spatial import Delaunay
-B=sys.argv[1];land=ct.CDLL(B+'/build/engine/land.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p);YEAR=3.156e7
+B=sys.argv[1];land=ct.CDLL(B+'/build/engine/rivers.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p);YEAR=3.156e7
 land.bend_bed.restype=d;land.level_bed.restype=d
 def go(sp,Q=1.,lam=400.,amp=50.,tilt=1,turns=12):
     g=np.random.default_rng(5);nx,ny=int(1700/sp),int(300/sp);p=(np.indices((ny,nx)).reshape(2,-1).T+.5+g.uniform(-.35,.35,(nx*ny,2)))*sp;p=p[:,::-1].copy();p[:,1]-=150;T=Delaunay(p).simplices;e=np.unique(np.sort(np.vstack([T[:,[0,1]],T[:,[1,2]],T[:,[0,2]]]),1),axis=0);N=len(p)

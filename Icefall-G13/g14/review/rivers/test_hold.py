@@ -1,7 +1,7 @@
 """Soil creeping into a small steep channel: does the stream keep its bed, and is the soil still all there?"""
 import sys,ctypes as ct,numpy as np,types
 from scipy.spatial import Delaunay
-B=sys.argv[1];sys.path.insert(0,B+'/build/engine');q_=ct.CDLL(B+'/fast.so');land=ct.CDLL(B+'/build/engine/land.so');sol=ct.CDLL(B+'/c7/column0.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p);YEAR=3.156e7
+B=sys.argv[1];sys.path.insert(0,B+'/build/engine');q_=ct.CDLL(B+'/fast.so');land=ct.CDLL(B+'/build/engine/rivers.so');sol=ct.CDLL(B+'/c7/rivers.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p);YEAR=3.156e7
 import river
 for f in('level_bed','retreat','chutes_more','clear_beds','chutes'):getattr(land,f).restype=d
 def mesh(sp,nx=40,ny=60):

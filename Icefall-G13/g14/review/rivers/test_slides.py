@@ -2,7 +2,7 @@
 The engine's own run-out rule, taken from its text. Real rock avalanches cover about 20 x volume^(2/3) (Griswold and Iverson 2008)."""
 import sys,ctypes as ct,numpy as np,time
 from scipy.spatial import Delaunay,cKDTree
-B=sys.argv[1];sys.path.insert(0,B+'/build/engine');import river;lib=ct.CDLL(B+'/build/engine/land.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p);lib.runout_old.restype=ct.c_long;lib.slides_over.restype=ct.c_long;lib.lay_debris.restype=d
+B=sys.argv[1];sys.path.insert(0,B+'/build/engine');import river;lib=ct.CDLL(B+'/build/engine/rivers.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p);lib.runout_old.restype=ct.c_long;lib.slides_over.restype=ct.c_long;lib.lay_debris.restype=d
 def mesh(sp,Lx,Ly,seed=3):
     g=np.random.default_rng(seed);nx,ny=int(Lx/sp),int(Ly/sp);p=(np.indices((ny,nx)).reshape(2,-1).T+.5+g.uniform(-.35,.35,(nx*ny,2)))*sp;p=p[:,::-1].copy();T=Delaunay(p).simplices
     e=np.unique(np.sort(np.vstack([T[:,[0,1]],T[:,[1,2]],T[:,[0,2]]]),1),axis=0);N=len(p);i,j=np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]];o=np.lexsort((j,i));return p,T,np.r_[0,np.cumsum(np.bincount(i,minlength=N))].astype('i4'),j[o].astype('i4'),np.hypot(*(p[i[o]]-p[j[o]]).T)

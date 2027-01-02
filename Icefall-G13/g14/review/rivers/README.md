@@ -19,13 +19,15 @@ $PY real/cover.py; $PY real/pick_rivers.py; ./allreal.sh "0 1.846 4.615 18.46" 0
 $PY collect.py ../evidence/rivers; $PY table.py ../evidence/rivers; $PY items.py ../evidence/rivers 2
 ```
 
-`M` is 1, 2, 4 or 10: points 20, 10, 5 or 2 m apart. Letters can be left out one by one. With all of them out, a run is the same as the build it started from, to the last bit. `--after 3`, `4` or `5` starts the finer points and the new rules 200,000, 60,000 or 22,000 years ago (`5` if left out).
+`M` is 1, 2, 4 or 10: points 20, 10, 5 or 2 m apart. Letters can be left out one by one. The rules have compiled files of their own (`build/engine/rivers.so`, `c7/rivers.so`), which are loaded only when a letter is on. With all letters out a run is the engine's own, to the last bit. `--after 3`, `4` or `5` starts the finer points and the new rules 200,000, 60,000 or 22,000 years ago (`5` if left out).
 
 ## Files
 
 | File | What it does |
 |---|---|
 | `mkriver.py SRC DST` | copies a finer-points build and adds the river rules |
+| `port7.py I7 I5 XR DST`, `law7.py` | the same on GPT's I7 build, with its own river solver |
+| `first.py BUILD OUT N`, `first.py compare A B` | the first N steps of an island on a build, and the first place where two builds differ |
 | `river.py`, `river.inc`, `river2.inc` | the rules, each switched on by one letter |
 | `finerock.py` | cracks and layers finer than the engine's 30 m |
 | `fine_mesh.py` | squares of closer points inside the 20 m mesh |
@@ -36,7 +38,8 @@ $PY collect.py ../evidence/rivers; $PY table.py ../evidence/rivers; $PY items.py
 | `heaps2.py` | thickest loose ground in a finished run, and landslides that were cut short |
 | `riverfeat.py` | counts 52 list items the same way on our ground and on real ground |
 | `equal.py`, `items.py`, `table.py`, `tab.py`, `collect.py`, `chart_rivers.py` | comparisons and tables |
-| `island.py`, `mosaic.py`, `whole.py`, `gentle.py`, `wholetab.py` | counts over the whole island: rivers, falls and shore square by square, and mountains, valleys, lakes, lowlands and outline beside 199 real islands |
+| `island.py`, `mosaic.py`, `whole.py`, `gentle.py`, `wholetab.py` | counts over the whole island: rivers, falls and shore square by square, and mountains, valleys, lakes, lowlands and outline beside 199 real islands. Until January 2, 20:24 UTC `whole.py` left out every main river that ends in the sea, on real islands and on ours, so its valley shapes came from side valleys only. Mended now |
+| `more.py`, `ground.py` | river mouths, ground far from rivers and spurs that close the view down a valley, on whole islands; debris aprons below cliffs and rock spires, on squares. Both have a `test` |
 | `scoreboard.py`, `fulllist.py`, `islpic.py` | every countable list item in one table, all 184 entries, and the picture |
 | `lone.py`, `volcanic.py`, `low.py`, `lowcmp.py`, `hyptab.py`, `hyps.py`, `keep.py`, `coasttab.py` | coasts of islands that stand alone in open sea; roughness and slope by height; the coast square with and without the shore rules |
 | `worth.py FOLDER [2]` | how many items come out natural as the rules are added one after another |

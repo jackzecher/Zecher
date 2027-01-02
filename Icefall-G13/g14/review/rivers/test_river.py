@@ -1,7 +1,7 @@
 """The river rules on small made-up ground: do they keep volume, keep a waterfall sharp and at the right speed, and give a river the bed its flood needs?"""
 import sys,ctypes as ct,numpy as np
 from scipy.spatial import Delaunay
-B=sys.argv[1];land=ct.CDLL(B+'/build/engine/land.so');sol=ct.CDLL(B+'/c7/column0.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p)
+B=sys.argv[1];land=ct.CDLL(B+'/build/engine/rivers.so');sol=ct.CDLL(B+'/c7/rivers.so');d=ct.c_double;v=lambda a:a.ctypes.data_as(ct.c_void_p)
 for f in('level_bed','retreat'):getattr(land,f).restype=d
 YEAR=3.156e7
 # 1. one river, one 30 m step, 2 m points

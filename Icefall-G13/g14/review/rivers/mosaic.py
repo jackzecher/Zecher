@@ -1,4 +1,4 @@
-"""The whole island from its 54 squares of finer points: heights every 10 m, then counted on 30 m cells like the real islands.  mosaic.py START.npz OUT.json SQUARE.npz [...]   (KEEP=file.npz also saves the 10 m heights)
+"""The whole island from its 54 squares of finer points: heights every 10 m, then counted on 30 m cells like the real islands.  mosaic.py START.npz OUT.json SQUARE.npz [...]   (KEEP=file.npz also saves the 10 m heights, GRID=file.npz the 30 m cells for gentle.py and islpic.py)
 Ground outside the squares is sea and comes from START. Squares were run in separate parts, so neighbours can differ a little along their common edge: the step is measured and printed."""
 import sys,json,os,numpy as np
 import whole,feat
@@ -25,4 +25,6 @@ def seams(z,S):
 if __name__=='__main__':
     z,k,lo=base(sys.argv[1]);S=[put(z,k,lo,f) for f in sys.argv[3:]];print(len(S),'squares, covered %.3f at least'%min([s[1] for s in S],default=1));e=seams(z,S) if S else None;print('step across shared edges, m, half / 9 in 10 / 99 in 100:',e and e[0],'inside the squares:',e and e[1])
     if os.environ.get('KEEP'):np.savez_compressed(os.environ['KEEP'],z=z[::-1].astype('f4'),k=k[::-1]>=.5,lo=lo)
-    r=whole.measure(*whole.cells(z[::-1],k[::-1]));json.dump(r,open(sys.argv[2],'w'),indent=1,default=float);print({q:r[q] for q in('land_km2','top_m','shore_km','peaks_150','lakes_1ha','islets')})
+    C=whole.cells(z[::-1],k[::-1])
+    if os.environ.get('GRID'):np.savez_compressed(os.environ['GRID'],z=C[0],l=C[1],k=C[2],s=C[3])
+    r=whole.measure(*C);json.dump(r,open(sys.argv[2],'w'),indent=1,default=float);print({q:r[q] for q in('land_km2','top_m','shore_km','peaks_150','lakes_1ha','islets')})

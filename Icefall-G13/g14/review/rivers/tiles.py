@@ -1,8 +1,8 @@
-"""Cover the whole island with 1.92 km squares and share them out over a few runs.  tiles.py RUNS OUT
+"""Cover the whole island with 1.92 km squares and share them out over a few runs.  tiles.py RUNS OUT [STATE.npz]
 The grid starts where the most land falls in the fewest squares; nothing else about the ground is looked at. Squares in one run lie as far apart as they can, so that the coarse ground between them is real coarse ground."""
 import sys,json,os,numpy as np
 S=os.environ['COAST_WORK']+'/gpt/Icefall-G13/runs/g14-integrated/contact/primary/281115/';n,out=int(sys.argv[1]),sys.argv[2];L=1920.
-z=np.load(S+'stage6.npz');xy,A,bed=z['xy'],z['area'],z['f_bed'];land=bed>0
+z=np.load(sys.argv[3] if len(sys.argv)>3 else S+'stage6.npz');xy,A,bed=z['xy'],z['area'],z['f_bed'];land=bed>0
 best=None
 for ox in range(0,1920,240):
     for oy in range(0,1920,240):

@@ -25,7 +25,7 @@ Three more things to know at 20 m, not ready as code for it:
 
 ## Ready for points closer than 20 m
 
-All in `rivers/mkriver.py`, which lists every line of the engine it changes and stops if one of them is not found. Each rule is one letter of `--river`. With all letters out, a run repeats I5 to the last bit.
+All in `rivers/mkriver.py`, which lists every line of the engine it changes and stops if one of them is not found. Each rule is one letter of `--river`. The rules are compiled into files of their own (`rivers.so`), loaded only when a letter is on. So with all letters out a run repeats the engine to the last bit: 353 steps of a whole island, on I5 and on I7. (The first version of this code, `ace414a`, did not: its rounding differed from step 6 on.)
 
 What each group is worth: places where a river or waterfall item comes out natural, out of all places it could be counted (item × valley), points 5 m apart, rules added one after another (`rivers/worth.py`, all places in [worth5.md](evidence/rivers/worth5.md)).
 
@@ -54,12 +54,14 @@ Shore rules (`--shore vap`, [shore/](shore/README.md)): on one square of coast t
 
 ## How it fits I7
 
-Checked on your recipe at `0a755d7`: `form.py`, `land.cpp` and `watershed.hpp` are byte for byte those of I5, so those changes apply as they are. Two things differ:
+`rivers/port7.py` puts everything on a private copy of I7 (your recipe at `0a755d7`), and it works:
 
-- **The river solver.** I7 calls `sheet_fluvial` from `law/probe.so`, made from `c7/modified.cpp`. Put the one-line hook `wide_solver` into `modified.cpp` first, then let your own recipe build on it.
-- **The rock.** Your I6 layers of 20 to 200 m and my finer layers and cracks overlap in purpose, not in size. Keep yours, and take only what is below 30 m from `finerock.py`.
+- **What is the same:** `form.py`, `land.cpp` and `watershed.hpp` are byte for byte those of I5, so those changes apply as they are. Your I6 and I7 control numbers come out the same here, only the hashes of the compiled files differ.
+- **The river solver:** I7 calls `sheet_fluvial` from `law/probe.so`. The port makes a second copy of it by your own recipe, with one hook (`wide_solver`) in it, as `law/rivers.so`. Your file stays untouched and is the one used when no letter is on.
+- **Check with all letters out:** the first stage, 353 steps, gives the same ground as I7, to the last bit. The same holds for I5.
+- **The rock:** your I6 layers of 20 to 200 m and my finer layers and cracks overlap in purpose, not in size. Keep yours, and take only what is below 30 m from `finerock.py`.
 
-I am testing a full port on a private copy of I7 next and will add the result here.
+Three valleys at 5 m with the rules on, on I7, are running. I will add how they compare with the same valleys on I5.
 
 ## Cost
 
