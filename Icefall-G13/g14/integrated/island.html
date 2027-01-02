@@ -16,7 +16,7 @@
 <div id="ui" hidden>
 <header class="glass">
 <div class="title"><span class="logo">Island Skeleton</span><span class="eyebrow" id="edition"></span></div>
-<div id="modes" role="group" aria-label="Workspace"><button data-mode="land" class="active">Explore</button><button data-mode="path">River</button><button data-mode="past">Formation</button></div>
+<div id="modes" role="group" aria-label="Workspace"><button data-mode="land" class="active">Explore</button><button data-mode="path">River</button><button id="waterMode" data-mode="water" hidden>Water</button><button data-mode="past">Formation</button></div>
 <button id="help" aria-label="Navigation and model notes" title="Navigation and model notes">?</button>
 </header>
 <nav class="glass" id="layers" aria-label="Terrain layers">
@@ -44,6 +44,14 @@
 <canvas id="profile" aria-label="Distance along the connected channel. Pick a position to visit it."></canvas>
 <div class="row"><button id="back" aria-label="Upstream">‹</button><input id="distance" type="range" min="0" step="1" value="0" aria-label="Follow actual route"><button id="next" aria-label="Downstream">›</button></div>
 <div class="row foot"><span id="along"></span><span id="riverQ"></span></div>
+</div>
+<div id="season" hidden>
+<div class="row heading"><strong id="calendar"></strong><button id="wettest">Peak</button><button id="driest">Low</button><button id="runYear">Play</button></div>
+<div class="row foot"><span id="dailyName"></span><span id="dailyRate"></span></div>
+<canvas id="series" aria-label="Daily flow. Pick a date to inspect it."></canvas>
+<input id="day" type="range" min="0" step="1" value="0" aria-label="Day of modeled water year">
+<div class="row foot"><span id="dailyRain"></span><span id="dailySea"></span></div>
+<div class="row" id="gaugeNav"><button id="mainGauge">Main outlet</button><button id="firstGauge">First flow</button><button id="lakeGauge">Largest lake</button><button id="methodGauge">Notes</button></div>
 </div>
 <div id="timeline" hidden>
 <div class="row heading"><strong id="age"></strong><span id="level"></span><button id="play">Play</button></div>

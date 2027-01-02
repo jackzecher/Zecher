@@ -73,6 +73,7 @@ function resite(x,y,above){
 }
 function startField(){
   if(field.on||mode==='past')return;
+  if(mode==='water'){setMode('land');note('Ground view · water overlays off')}
   const target=selected>=0?selected:M.crest;
   field.save={...cam};
   field.on=true;

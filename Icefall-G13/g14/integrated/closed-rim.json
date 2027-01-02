@@ -1,0 +1,23 @@
+{
+  "grids": 64,
+  "accounts": 16,
+  "orders": 2,
+  "order": [
+    "assembly",
+    "end"
+  ],
+  "max_m3": [
+    5.666380721840863e-13,
+    3.716224862309304e-10
+  ],
+  "assembly_floor_m3": 5.666380721840863e-13,
+  "count_before_floor": [
+    12,
+    441
+  ],
+  "reversed_m3": 1.1368683772161603e-13,
+  "grid_residual_m3": 8.242295734817162e-13,
+  "storage_defect_m3": 3.2741809263825417e-11,
+  "detected": 2,
+  "source": "f36f20ead31da4243cf0f5800abc8f735b86147093b1bebc9783cd64a7abbf29"
+}

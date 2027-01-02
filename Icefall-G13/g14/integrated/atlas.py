@@ -178,12 +178,24 @@ def encode(work,seed,folder):
             'Limestone','Mudstone','Upper sandstone'])
     archive.emit(folder,meta)
 
-def assemble(folder,out):
+def assemble(folder,out,season=None):
     meta=json.loads((folder/'map.json').read_text())
     raw=(folder/'map.bin').read_bytes()
     assert hashlib.sha256(raw).hexdigest()==meta['compressed_sha256']
+    if season:
+        hydro=json.loads((season/'map.json').read_text())
+        packet=(season/'map.bin').read_bytes()
+        if (hydro['id']!=meta['id'] or hydro['seed']!=meta['seed'] or
+            hydro['main']!=meta['outlet'] or hashlib.sha256(packet).hexdigest()!=hydro['compressed_sha256']):
+            raise ValueError('wrong daily data')
+        original={r[0] for r in meta['index']}
+        if any(r[0] in original for r in hydro['index']):raise ValueError('duplicate field')
+        raw+=packet
+        meta['index']+=hydro.pop('index')
+        meta['hydro']=hydro
+        meta['compressed_sha256']=hashlib.sha256(raw).hexdigest()
     text=(HERE/'island.html').read_text()
-    js='\n'.join((HERE/name).read_text() for name in ('field.js','island.js'))
+    js='\n'.join((HERE/name).read_text() for name in ('field.js','season.js','island.js'))
     for tag,value in [('STYLE',(HERE/'island.css').read_text()),('SCRIPT',js),
                       ('META',json.dumps(meta,separators=(',',':'),ensure_ascii=True).replace('<','\\u003c')),
                       ('DATA',base64.b64encode(raw).decode())]:
@@ -198,7 +210,9 @@ if __name__=='__main__':
     p.add_argument('work',type=Path)
     p.add_argument('seed',type=int,choices=SEEDS)
     p.add_argument('--out',type=Path)
+    p.add_argument('--season',type=Path)
     a=p.parse_args()
+    if a.season and not a.out:p.error('--season needs an output file')
     folder=a.work/'maps'/str(a.seed)
-    if a.out:assemble(folder,a.out)
+    if a.out:assemble(folder,a.out,a.season)
     else:encode(a.work,a.seed,folder)

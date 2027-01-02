@@ -73,6 +73,8 @@ layout(location=3) in vec4 optics;
 layout(location=4) in vec4 ground;
 layout(location=5) in vec4 basin;
 layout(location=6) in float spill;
+layout(location=7) in float surfaceIce;
+uniform int dailyMode;
 uniform vec3 rightV,upV,forwardV,centerV;
 uniform vec2 projection;
 uniform float focal;
@@ -92,7 +94,8 @@ vec3 unitColor(int k){
 }
 void main(){
   vec3 p=vertex;
-  if(layer!=1 && layer!=2)p.z+=ground.z;
+  if(dailyMode==1&&pass<=1)p.z+=surfaceIce;
+  else if(layer!=1 && layer!=2)p.z+=ground.z;
   P=p;N=normal;occlusion=optics;props=ground;
   float state=optics.w;
   wet=state>2.5?1.:0.;
@@ -106,7 +109,7 @@ void main(){
   else if(layer==2)natural=rock;
   else if(layer==3)natural=basin.rgb;
   else if(layer==4)natural=mix(vec3(.57,.505,.385),mix(vec3(.545,.765,.775),vec3(.87,.97,1.),smoothstep(5.,200.,ground.w)),smoothstep(0.,6.,ground.w));
-  if(layer==3 && state>1.5 && state<2.5)natural=vec3(.12,.60,.66);
+  if(layer==3 && dailyMode==0 && state>1.5 && state<2.5)natural=vec3(.12,.60,.66);
   rgba=vec4(natural,1.);
   if(pass==1)p.z=sea;
   if(pass==4){p.z=spill;props.x=spill;}
@@ -263,6 +266,10 @@ function makeScene(data,isPast){
     else for(let l=2;l<6;l++){gl.vertexAttribPointer(l,4,gl.FLOAT,false,64,(l-2)*16);gl.enableVertexAttribArray(l)}
   }
   if(!isPast){
+    if(M.hydro){
+      buffers.push(buffer(gl.ARRAY_BUFFER,D.wIce));
+      gl.vertexAttribPointer(7,1,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(7);
+    }
     buffers.push(buffer(gl.ARRAY_BUFFER,D.pond));
     gl.vertexAttribPointer(6,1,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(6);
   }
@@ -301,7 +308,7 @@ function basis(){
   const a=cam.yaw*rad,b=cam.elev*rad,s=Math.sin(a),c=Math.cos(a),u=Math.sin(b),v=Math.cos(b);
   return {right:[c,-s,0],up:[s*u,c*u,v],fwd:[s*v,c*v,-u]};
 }
-function height(data,i){return data.z[i]+((mode==='past'||(layer!==1&&layer!==2))?data.ice[i]:0)}
+function height(data,i){if(mode==='water')return D.z[i]+D.wIce[i];return data.z[i]+((mode==='past'||(layer!==1&&layer!==2))?data.ice[i]:0)}
 function shown(data,i){return data.state[i]===3?data.sea:height(data,i)}
 function project(x,y,z,B){
   const p=[x-cam.x,y-cam.y,z-cam.z];
@@ -364,6 +371,7 @@ function home(){
   if(mode==='past'){cam.span=Math.max(cam.span,25000);cam.x=cam.y=0;cam.elev=82}
   selected=-1;sitePin=false;
   if(mode==='path')cam.span=homeSpan;
+  if(mode==='water')waterOverview();
   readout();schedule();
 }
 function draw(){
@@ -377,6 +385,7 @@ function draw(){
   gl.uniform1f(loc('focal'),field.on?lens()*sz:0);
   gl.uniform3fv(loc('rightV'),b.right);gl.uniform3fv(loc('upV'),b.up);gl.uniform3fv(loc('forwardV'),b.fwd);
   gl.uniform3f(loc('centerV'),cam.x,cam.y,cam.z);gl.uniform2f(loc('projection'),2/(sz*w),2/(sz*h));
+  gl.uniform1i(loc('dailyMode'),mode==='water'?1:0);
   gl.uniform1f(loc('sea'),s.data.sea);
   gl.uniform3f(loc('sun'),(east?1:-1)*.5862,.5862,.5592);
   gl.uniform1f(loc('lit'),+east);gl.uniform1f(loc('epoch'),+s.isPast);
@@ -401,7 +410,8 @@ function draw(){
   }
   terrain(1,s.water,s.shore,s.waters);
   if(!s.isPast&&!field.on){
-    if(network||layer===3||mode==='path'){
+    if(mode==='water')paintWater();
+    else if(network||layer===3||mode==='path'){
       gl.uniform1i(loc('pass'),4);gl.bindVertexArray(s.reservoir);
       gl.drawArrays(gl.TRIANGLES,0,s.waterFaces);gl.bindVertexArray(s.vao);
       special(2,s.lines,s.lineCount,gl.LINES);
@@ -423,6 +433,7 @@ function draw(){
   $('scale').lastElementChild.style.width=(unit/sz)+'px';
   $('north').style.transform='rotate('+(-cam.yaw)+'deg)';
   if(mode==='path')profile();
+  if(mode==='water')waterChart();
   $('north').title='Face north · current bearing '+number((cam.yaw%360+360)%360)+'°';
 }
 function focus(i,span){
@@ -534,12 +545,16 @@ function profile(){
 }
 function setMode(value,node){
   stopField(false);
+  if(value==='water'&&!M.hydro)value='land';
   $('field').disabled=value==='past';
+  pauseWater();
   stopClock();
   const old=mode;mode=value;document.body.dataset.mode=value;
   for(let b of all('[data-mode]'))b.classList.toggle('active',b.dataset.mode===mode);
   $('context').hidden=mode==='land';$('journey').hidden=mode!=='path';$('timeline').hidden=mode!=='past';
-  $('layers').hidden=mode==='past';$('flow').disabled=mode==='past';
+  $('season').hidden=mode!=='water';
+  $('layers').hidden=mode==='past'||mode==='water';$('flow').disabled=mode==='past'||mode==='water';
+  if(mode==='water')setLayer(0);
   $('review').disabled=mode==='past';$('pin').disabled=mode==='past';
   if(mode==='past'){
     selected=-1;
@@ -551,6 +566,12 @@ function setMode(value,node){
     if(mode==='path'){
       const start=node??(selected>=0&&D.state[selected]!==3?selected:M.outlet);
       makePath(start);visit(station,node===undefined?Math.min(10000,homeSpan*.64):Math.min(2500,cam.span));
+    }else if(mode==='water'){
+      const fitWater=node==null&&selected<0&&cam.span>=homeSpan*.98&&cam.elev>=50;
+      if(node!=null)focus(node);
+      else if(selected<0||dailyAt(selected,calendarState.day)===null){selected=M.outlet;sitePin=true}
+      setWaterDay(calendarState.day);
+      if(fitWater)waterOverview();
     }else if(old==='path')home();
   }
   layerKey();readout();schedule();
@@ -564,6 +585,11 @@ function setLayer(j){
   layerKey();schedule();
 }
 function layerKey(){
+  if(mode==='water'){
+    $('key').hidden=false;
+    $('key').innerHTML='Blue · daily mean ≥ 30 L/s at gauges<br>Teal · stored water up to the sill';
+    return;
+  }
   const key=$('key'),hide=mode==='past'||(layer===0&&!network&&mode!=='path');
   key.hidden=hide;
   if(hide)return;
@@ -577,6 +603,7 @@ function layerKey(){
 }
 function metric(v,name){return '<div><b>'+v+'</b><small>'+name+'</small></div>'}
 function readout(){
+  if(mode==='water'){monitor();return}
   const i=selected,old=mode==='past',a=scene.data;
   let cap,summary,hint;
   if(i<0){
@@ -682,7 +709,7 @@ let bookmarks=[];
 function saveBookmark(){
   if(selected<0||mode==='past'){note('Select a modern site first.');return}
   const entry={id:selected,x:cam.x,y:cam.y,z:cam.z,yaw:cam.yaw,elev:cam.elev,span:cam.span,layer,east,
-               view:field.on?field.above:0};
+               view:field.on?field.above:0,day:mode==='water'?calendarState.day:null};
   bookmarks=bookmarks.filter(b=>b.id!==selected);bookmarks.unshift(entry);
   let stored=false;
   try{localStorage.setItem(bookKey,JSON.stringify(bookmarks));stored=true}catch{}
@@ -710,6 +737,10 @@ function pins(){
     if(b.view&&Number.isFinite(b.view)){
       startField();cam.elev=b.elev;cam.yaw=b.yaw;resite(b.x,b.y,b.view);
     }else for(let k of Object.keys(cam))cam[k]=b[k];
+    if(M.hydro&&Number.isInteger(b.day)&&b.day>=0&&b.day<M.hydro.count){
+      setMode('water',b.id);setWaterDay(b.day);
+      for(let k of Object.keys(cam))cam[k]=b[k];
+    }
     east=b.east;schedule();
   };
 }
@@ -724,7 +755,7 @@ function help(){
     '<p>Terrain and water come from one development run. This is a research map. Formation snapshots are coarser than the present-day survey. Historical colors show elevation and ice. The scale bar measures the horizontal direction at screen centre.</p>');
 }
 function events(){
-  fieldEvents();
+  fieldEvents();seasonEvents();
   $('home').onclick=home;$('review').onclick=sites;$('more').onclick=details;
   $('help').onclick=help;$('pin').onclick=pins;
   $('plus').onclick=()=>zoom(.62);$('minus').onclick=()=>zoom(1.6);

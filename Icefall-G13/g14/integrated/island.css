@@ -120,3 +120,38 @@ button#field[aria-pressed=true],#move button:active{background:var(--brass);colo
  #walker small{line-height:1.2}
 }
 @media(max-height:550px){body[data-field=yes] #tools{grid-template-columns:repeat(2,34px);top:40%}#tools{gap:0}}
+
+#series{display:block;cursor:crosshair;width:100%;height:65px;touch-action:none}
+#dailyRate{color:var(--cold);font-size:14px;font-weight:600}
+#season .foot{margin:3px 0}
+#gaugeNav{border-top:1px solid var(--edge);margin-top:6px;padding-top:6px;gap:4px}
+#gaugeNav button{font-size:11px;padding:7px 8px}
+body[data-mode=water] #flow{display:none}
+@media(max-width:1090px){body[data-mode=water] #scale{bottom:275px}}
+@media(max-width:760px),(max-height:550px){
+body[data-mode=water] #station{display:none}
+body[data-mode=water] #scale{bottom:236px}
+body[data-mode=water] #tools{top:43%}
+#series{height:48px}
+}
+@media(max-width:540px){
+body[data-water=yes] header{right:var(--pad);gap:2px;justify-content:space-between;padding:4px 6px}
+body[data-water=yes] header .logo{font-size:16px}
+body[data-water=yes] #edition{font-size:7px;letter-spacing:.02em}
+body[data-water=yes] #modes{gap:1px}
+body[data-water=yes] #modes button{padding:8px 5px;font-size:11px}
+body[data-mode=water] #key{font-size:11px;padding:7px 10px;top:68px}
+#gaugeNav button{font-size:10.5px;padding:7px 5px}
+}
+@media(max-width:378px){
+body[data-water=yes] header .title{display:none}
+body[data-water=yes] header{justify-content:space-around}
+body[data-mode=water] #scale{display:none}
+#gaugeNav button{font-size:10px;padding:6px 3px}
+}
+@media(max-height:620px){
+body[data-mode=water] #context{left:var(--pad);right:100px;max-width:500px}
+body[data-mode=water] #key,body[data-mode=water] #scale{display:none}
+body[data-mode=water] #tools{top:52%}
+#series{height:34px}
+}
