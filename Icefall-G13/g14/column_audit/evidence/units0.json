@@ -1,0 +1,61 @@
+[
+ {
+  "file": "column0.so",
+  "pairs": [
+   {
+    "water_m3yr": 200000.0,
+    "cut_m_year_inputs": 0.20000000000000007,
+    "cut_m_second_inputs": 0.20000000000000007,
+    "clipped_m3_year_seconds": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "water_m3yr": 8000.0,
+    "cut_m_year_inputs": 0.1999999999999993,
+    "cut_m_second_inputs": 0.0,
+    "clipped_m3_year_seconds": [
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ {
+  "file": "column1.so",
+  "pairs": [
+   {
+    "water_m3yr": 200000.0,
+    "cut_m_year_inputs": 0.19999999999999996,
+    "cut_m_second_inputs": 0.20000000000000007,
+    "clipped_m3_year_seconds": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "water_m3yr": 8000.0,
+    "cut_m_year_inputs": 0.1999999999999993,
+    "cut_m_second_inputs": 0.0,
+    "clipped_m3_year_seconds": [
+     0.0,
+     6.394884621840902e-11
+    ]
+   }
+  ]
+ },
+ {
+  "file": "capture0.npz",
+  "ordinary": 16644,
+  "ratio_quantiles": [
+   0.0129412188788755,
+   0.1209655053001373,
+   2.973984670892464
+  ],
+  "above_one": 309,
+  "covered_above_one": 309,
+  "net_through_cover_above_one": 0,
+  "at_or_below_guard_after_conversion": 3088
+ }
+]

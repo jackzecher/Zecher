@@ -1,0 +1,546 @@
+{
+ "seed": "281115",
+ "selftest": "level ground, ridge and missing bank pass",
+ "rng": 20270106,
+ "sections": 20000,
+ "identity": {
+  "state_sha256": "67edb4ab1f6096f1ea3e6e88ff60c40cf0087136e9775d78902705217f2e2f6d",
+  "old_levels_viewer_sha256": "e76c869d2632bc046d622c6e6510b063204cdc5f5bc57590afce997fdad4c9c3",
+  "new_levels_viewer_sha256": "88780da9df92af41d76dab46ea28b0f64a96f1d06e83028e5dbc953ecb7c0c42"
+ },
+ "plan_check_of_failing_sections": {
+  "sites": 300,
+  "water_gets_5m_clear_of_channels": 116,
+  "only_returns_to_a_channel": 117,
+  "held_or_unresolved": 67
+ },
+ "browser": "158.0.8127.0",
+ "largest_bed_difference_between_viewers_m": 0.0001220703125,
+ "answer": {
+  "some_level_works": {
+   "length_pct": 93.27,
+   "flow_weighted_length_pct": 94.93
+  },
+  "some_level_at_or_above_clear_water_works": {
+   "length_pct": 89.82,
+   "flow_weighted_length_pct": 94.33
+  },
+  "only_a_lower_level_works": {
+   "length_pct": 3.45,
+   "flow_weighted_length_pct": 0.6
+  },
+  "no_level_works": {
+   "length_pct": 6.73,
+   "flow_weighted_length_pct": 5.07
+  },
+  "no_level_works_even_with_both_generous_checks": {
+   "length_pct": 1.18,
+   "flow_weighted_length_pct": 2.1
+  },
+  "no_level_works_by_tolerance": {
+   "0_m": {
+    "length_pct": 18.68,
+    "flow_weighted_length_pct": 7.86
+   },
+   "0.01_m": {
+    "length_pct": 14.85,
+    "flow_weighted_length_pct": 7.01
+   },
+   "0.05_m": {
+    "length_pct": 6.73,
+    "flow_weighted_length_pct": 5.07
+   },
+   "0.1_m": {
+    "length_pct": 2.25,
+    "flow_weighted_length_pct": 3.35
+   }
+  },
+  "rescued_by_wide": {
+   "length_pct": 5.39,
+   "flow_weighted_length_pct": 2.17
+  },
+  "rescued_by_far_crest": {
+   "length_pct": 0.46,
+   "flow_weighted_length_pct": 1.05
+  },
+  "no_level_works_without_stones": {
+   "length_pct": 9.87,
+   "flow_weighted_length_pct": 6.4
+  }
+ },
+ "kinds_of_failure": {
+  "all_sections_in_or_beside_standing_water": {
+   "length_pct": 4.69,
+   "flow_weighted_length_pct": 5.29
+  },
+  "failing_there": {
+   "length_pct": 1.81,
+   "flow_weighted_length_pct": 2.73
+  },
+  "all_sections_with_a_joining_channel_on_the_lower_side": {
+   "length_pct": 0.88,
+   "flow_weighted_length_pct": 3.46
+  },
+  "failing_beside_it": {
+   "length_pct": 0.18,
+   "flow_weighted_length_pct": 0.69
+  },
+  "failing_elsewhere": {
+   "length_pct": 4.75,
+   "flow_weighted_length_pct": 1.65
+  },
+  "failing_elsewhere_robust": {
+   "length_pct": 0.1,
+   "flow_weighted_length_pct": 0.12
+  },
+  "failing_elsewhere_beside_low_ground": {
+   "length_pct": 4.61,
+   "flow_weighted_length_pct": 1.46
+  },
+  "share_beside_low_ground_pct": {
+   "failing_elsewhere": 97.3,
+   "working_elsewhere": 28.3
+  },
+  "low_ground_below_channel_bed_m_5_50_95_100": {
+   "failing_elsewhere": [
+    0.014,
+    0.183,
+    0.864,
+    3.104
+   ],
+   "working_elsewhere": [
+    -0.516,
+    -0.058,
+    0.212,
+    2.698
+   ]
+  }
+ },
+ "failing_sections": {
+  "count": 1346,
+  "height_short_m_5_50_95_100": [
+   0.052,
+   0.079,
+   0.259,
+   0.704
+  ],
+  "share_of_flow_carried_at_crest_plus_5cm_5_50_95_100": [
+   0.04,
+   0.475,
+   0.946,
+   0.999
+  ],
+  "the_same_using_connected_ground": [
+   0.444,
+   5.669,
+   94.83,
+   1452.745
+  ],
+  "mean_flow_m3s_5_50_95_100": [
+   0.009,
+   0.033,
+   0.749,
+   4.404
+  ]
+ },
+ "old_levels": {
+  "share_of_flow_carried_1_5_50": [
+   0.192,
+   0.54,
+   1.0
+  ],
+  "all": {
+   "carries_and_stays": {
+    "length_pct": 69.31,
+    "flow_weighted_length_pct": 73.63
+   },
+   "under_90_pct_of_flow": {
+    "length_pct": 20.38,
+    "flow_weighted_length_pct": 20.29
+   },
+   "over_the_crest": {
+    "length_pct": 10.61,
+    "flow_weighted_length_pct": 6.28
+   }
+  },
+  "where_a_level_works": {
+   "carries_and_stays": {
+    "length_pct": 69.31,
+    "flow_weighted_length_pct": 73.6
+   },
+   "carries_but_spills": {
+    "length_pct": 4.23,
+    "flow_weighted_length_pct": 1.49
+   },
+   "short_but_stays": {
+    "length_pct": 19.73,
+    "flow_weighted_length_pct": 19.84
+   },
+   "short_and_spills": {
+    "length_pct": 0.0,
+    "flow_weighted_length_pct": 0.0
+   }
+  },
+  "where_none_works": {
+   "carries_and_stays": {
+    "length_pct": 0.01,
+    "flow_weighted_length_pct": 0.04
+   },
+   "carries_but_spills": {
+    "length_pct": 6.08,
+    "flow_weighted_length_pct": 4.59
+   },
+   "short_but_stays": {
+    "length_pct": 0.34,
+    "flow_weighted_length_pct": 0.24
+   },
+   "short_and_spills": {
+    "length_pct": 0.3,
+    "flow_weighted_length_pct": 0.2
+   }
+  }
+ },
+ "new_levels": {
+  "share_of_flow_carried_1_5_50": [
+   0.768,
+   0.922,
+   1.016
+  ],
+  "all": {
+   "carries_and_stays": {
+    "length_pct": 84.95,
+    "flow_weighted_length_pct": 91.48
+   },
+   "under_90_pct_of_flow": {
+    "length_pct": 3.75,
+    "flow_weighted_length_pct": 1.38
+   },
+   "over_the_crest": {
+    "length_pct": 11.43,
+    "flow_weighted_length_pct": 7.18
+   }
+  },
+  "where_a_level_works": {
+   "carries_and_stays": {
+    "length_pct": 84.93,
+    "flow_weighted_length_pct": 91.47
+   },
+   "carries_but_spills": {
+    "length_pct": 4.76,
+    "flow_weighted_length_pct": 2.13
+   },
+   "short_but_stays": {
+    "length_pct": 3.58,
+    "flow_weighted_length_pct": 1.33
+   },
+   "short_and_spills": {
+    "length_pct": 0.0,
+    "flow_weighted_length_pct": 0.0
+   }
+  },
+  "where_none_works": {
+   "carries_and_stays": {
+    "length_pct": 0.01,
+    "flow_weighted_length_pct": 0.01
+   },
+   "carries_but_spills": {
+    "length_pct": 6.54,
+    "flow_weighted_length_pct": 5.0
+   },
+   "short_but_stays": {
+    "length_pct": 0.05,
+    "flow_weighted_length_pct": 0.01
+   },
+   "short_and_spills": {
+    "length_pct": 0.12,
+    "flow_weighted_length_pct": 0.04
+   }
+  }
+ },
+ "numerical_error": {
+  "largest_relative_conveyance_residual": 1.4037881967965404e-11,
+  "need_change_at_half_the_samples_m_50_95_100": [
+   0.0,
+   0.0008,
+   0.0249
+  ],
+  "crest_change_m_50_95_100": [
+   0.0,
+   0.0017,
+   0.0956
+  ],
+  "verdict_changes_pct": 0.04
+ },
+ "strata": {
+  "ground_slope_across_the_channel": {
+   "under 0.05": {
+    "length_pct": 56.17,
+    "no_level_works_pct": 3.13,
+    "open_to_dry_ground_pct": 0.63,
+    "robust_pct": 1.64
+   },
+   "0.05 to 0.1": {
+    "length_pct": 16.61,
+    "no_level_works_pct": 4.06,
+    "open_to_dry_ground_pct": 2.6,
+    "robust_pct": 0.81
+   },
+   "0.1 to 0.2": {
+    "length_pct": 13.13,
+    "no_level_works_pct": 10.2,
+    "open_to_dry_ground_pct": 9.4,
+    "robust_pct": 0.49
+   },
+   "0.2 to 0.4": {
+    "length_pct": 9.04,
+    "no_level_works_pct": 20.97,
+    "open_to_dry_ground_pct": 20.51,
+    "robust_pct": 0.44
+   },
+   "0.4 and over": {
+    "length_pct": 5.04,
+    "no_level_works_pct": 21.01,
+    "open_to_dry_ground_pct": 20.67,
+    "robust_pct": 0.3
+   }
+  },
+  "turn_at_nearest_knot_deg": {
+   "under 10": {
+    "length_pct": 53.49,
+    "no_level_works_pct": 6.73,
+    "open_to_dry_ground_pct": 5.16,
+    "robust_pct": 1.08
+   },
+   "10 to 30": {
+    "length_pct": 29.62,
+    "no_level_works_pct": 5.91,
+    "open_to_dry_ground_pct": 4.21,
+    "robust_pct": 1.1
+   },
+   "30 to 60": {
+    "length_pct": 14.16,
+    "no_level_works_pct": 7.7,
+    "open_to_dry_ground_pct": 6.09,
+    "robust_pct": 1.17
+   },
+   "60 and over": {
+    "length_pct": 2.73,
+    "no_level_works_pct": 10.64,
+    "open_to_dry_ground_pct": 5.88,
+    "robust_pct": 3.85
+   }
+  },
+  "grade_along_the_channel": {
+   "under 0.005": {
+    "length_pct": 5.58,
+    "no_level_works_pct": 22.31,
+    "open_to_dry_ground_pct": 0.15,
+    "robust_pct": 15.77
+   },
+   "0.005 to 0.02": {
+    "length_pct": 10.8,
+    "no_level_works_pct": 1.48,
+    "open_to_dry_ground_pct": 0.1,
+    "robust_pct": 0.65
+   },
+   "0.02 to 0.05": {
+    "length_pct": 14.77,
+    "no_level_works_pct": 2.06,
+    "open_to_dry_ground_pct": 0.78,
+    "robust_pct": 0.74
+   },
+   "0.05 to 0.1": {
+    "length_pct": 19.89,
+    "no_level_works_pct": 1.16,
+    "open_to_dry_ground_pct": 0.68,
+    "robust_pct": 0.13
+   },
+   "0.1 to 0.2": {
+    "length_pct": 16.72,
+    "no_level_works_pct": 4.37,
+    "open_to_dry_ground_pct": 3.55,
+    "robust_pct": 0.21
+   },
+   "0.2 and over": {
+    "length_pct": 32.23,
+    "no_level_works_pct": 12.6,
+    "open_to_dry_ground_pct": 12.38,
+    "robust_pct": 0.17
+   }
+  },
+  "mean_flow_m3s": {
+   "under 0.01": {
+    "length_pct": 12.47,
+    "no_level_works_pct": 5.97,
+    "open_to_dry_ground_pct": 4.41,
+    "robust_pct": 1.0
+   },
+   "0.01 to 0.03": {
+    "length_pct": 37.9,
+    "no_level_works_pct": 6.58,
+    "open_to_dry_ground_pct": 5.44,
+    "robust_pct": 0.79
+   },
+   "0.03 to 0.1": {
+    "length_pct": 19.77,
+    "no_level_works_pct": 8.02,
+    "open_to_dry_ground_pct": 6.8,
+    "robust_pct": 0.58
+   },
+   "0.1 to 0.3": {
+    "length_pct": 13.52,
+    "no_level_works_pct": 7.47,
+    "open_to_dry_ground_pct": 5.56,
+    "robust_pct": 1.29
+   },
+   "0.3 and over": {
+    "length_pct": 16.34,
+    "no_level_works_pct": 5.48,
+    "open_to_dry_ground_pct": 1.84,
+    "robust_pct": 2.82
+   }
+  },
+  "distance_to_nearest_junction_m": {
+   "under 5": {
+    "length_pct": 2.51,
+    "no_level_works_pct": 14.94,
+    "open_to_dry_ground_pct": 10.51,
+    "robust_pct": 2.39
+   },
+   "5 to 20": {
+    "length_pct": 6.14,
+    "no_level_works_pct": 9.61,
+    "open_to_dry_ground_pct": 8.07,
+    "robust_pct": 1.47
+   },
+   "20 to 100": {
+    "length_pct": 27.65,
+    "no_level_works_pct": 7.67,
+    "open_to_dry_ground_pct": 6.15,
+    "robust_pct": 1.03
+   },
+   "100 to 500": {
+    "length_pct": 44.88,
+    "no_level_works_pct": 6.19,
+    "open_to_dry_ground_pct": 4.71,
+    "robust_pct": 1.08
+   },
+   "500 and over": {
+    "length_pct": 18.82,
+    "no_level_works_pct": 4.6,
+    "open_to_dry_ground_pct": 2.67,
+    "robust_pct": 1.35
+   }
+  }
+ },
+ "slope_across_and_grade": {
+  "across under 0.1, grade under 0.2": {
+   "length_pct": 61.15,
+   "open_to_dry_ground_pct": 0.73
+  },
+  "across under 0.1, grade 0.2 and over": {
+   "length_pct": 11.64,
+   "open_to_dry_ground_pct": 2.84
+  },
+  "across 0.1 and over, grade under 0.2": {
+   "length_pct": 6.62,
+   "open_to_dry_ground_pct": 6.71
+  },
+  "across 0.1 and over, grade 0.2 and over": {
+   "length_pct": 20.59,
+   "open_to_dry_ground_pct": 17.76
+  }
+ },
+ "worst": [
+  {
+   "i": 17102,
+   "t": 0.47551,
+   "x": 13003.36,
+   "y": 12512.45,
+   "mean_flow_m3s": 0.0701,
+   "height_short_m": 0.445,
+   "flow_share_at_crest": 0.005
+  },
+  {
+   "i": 15493,
+   "t": 0.57936,
+   "x": 12029.2,
+   "y": 12061.63,
+   "mean_flow_m3s": 0.0102,
+   "height_short_m": 0.364,
+   "flow_share_at_crest": 0.004
+  },
+  {
+   "i": 14511,
+   "t": 0.52094,
+   "x": 19944.45,
+   "y": 11592.98,
+   "mean_flow_m3s": 0.0166,
+   "height_short_m": 0.325,
+   "flow_share_at_crest": 0.03
+  },
+  {
+   "i": 17401,
+   "t": 0.60081,
+   "x": 9242.86,
+   "y": 12787.38,
+   "mean_flow_m3s": 0.4634,
+   "height_short_m": 0.272,
+   "flow_share_at_crest": 0.026
+  },
+  {
+   "i": 22324,
+   "t": 0.52333,
+   "x": 14419.27,
+   "y": 14414.93,
+   "mean_flow_m3s": 0.1487,
+   "height_short_m": 0.253,
+   "flow_share_at_crest": 0.13
+  },
+  {
+   "i": 15513,
+   "t": 0.67451,
+   "x": 12204.32,
+   "y": 12086.56,
+   "mean_flow_m3s": 0.2843,
+   "height_short_m": 0.253,
+   "flow_share_at_crest": 0.012
+  },
+  {
+   "i": 16932,
+   "t": 0.05689,
+   "x": 9305.6,
+   "y": 12725.96,
+   "mean_flow_m3s": 0.4192,
+   "height_short_m": 0.238,
+   "flow_share_at_crest": 0.027
+  },
+  {
+   "i": 25350,
+   "t": 0.06711,
+   "x": 12005.31,
+   "y": 15479.96,
+   "mean_flow_m3s": 0.4396,
+   "height_short_m": 0.237,
+   "flow_share_at_crest": 0.04
+  },
+  {
+   "i": 22354,
+   "t": 0.74938,
+   "x": 14534.66,
+   "y": 14630.08,
+   "mean_flow_m3s": 0.1706,
+   "height_short_m": 0.232,
+   "flow_share_at_crest": 0.027
+  },
+  {
+   "i": 16929,
+   "t": 0.20466,
+   "x": 9326.77,
+   "y": 12703.03,
+   "mean_flow_m3s": 0.4188,
+   "height_short_m": 0.23,
+   "flow_share_at_crest": 0.002
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "build": "d60de419a26d8f0f38884aa7b0ce048684beac42e9f40ba634feba7b5e85804e",
+ "original": "4151e3840a73c94abc0c21eb67cd756702546bb008742302bfa315f8a1410339",
+ "sources": {
+  "extended.py": "6a4cdc3253e9b7aa0cd8aa96268d8698fad636e7b773959adc3c77b91e9be8cb",
+  "EXTENDED.md": "dab609fcfaac9c66f1e41c2efeaec6412541752dc95238d86e61c31741c0871b",
+  "bridge.inc": "5c604e399b20fbdd57672bba4c1d3b7bf695d0975e1444ca06f7f0163f4efdad"
+ },
+ "all_still_impulse": 0.7845320000000001,
+ "floor": {
+  "vertex": 5.149960319306146e-19,
+  "impulse": 7.063142377787515e-18,
+  "physical": 4.521141526831992e-16,
+  "physical_impulse": 5.323371949514256e-16
+ },
+ "rotations": [
+  {
+   "key": "angle",
+   "depth": 6.719342963978914e-17,
+   "velocity": 2.296882302410541e-16,
+   "section": 3.4084605797513046e-16,
+   "flux": 2.9913137938875067e-16
+  },
+  {
+   "key": "reverse",
+   "depth": 1.0842021724855044e-19,
+   "velocity": 3.2526065174565133e-19,
+   "section": 1.0842021724855044e-19,
+   "flux": 1.1350241493207625e-19
+  }
+ ],
+ "translation": 0.0
+}

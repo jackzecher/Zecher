@@ -1,0 +1,3078 @@
+{
+  "seed": 281115,
+  "model": "I7",
+  "terrain": "74942676543c446757322945d7743ac2bc2eeb84dc50c046e34ca5d0ba057226",
+  "mobile": "521637812f0b3ff49c426a90620f7628d887d1db880c6eadf5b0d883d6db9c05",
+  "observer": "3432bf8525b9b94776f5fbaef37ab0003e81cb7b1043e3023a054d6904da6943",
+  "outlet": 86979,
+  "head": 495489,
+  "length_m": 14038.634629405988,
+  "n": 689,
+  "summary": {
+    "n": 55,
+    "water": 8,
+    "max_depth_m": 0.18722645399796178,
+    "any_ratio": 24,
+    "full": 9,
+    "shape": {
+      "at_most5": {
+        "n": 0,
+        "nodes": [],
+        "median_ratio": null,
+        "median_ice_cut_m": null
+      },
+      "over5": {
+        "n": 9,
+        "nodes": [
+          351368,
+          359560,
+          375700,
+          399682,
+          399589,
+          415432,
+          447519,
+          463663,
+          479790
+        ],
+        "median_ratio": 0.39326635447587505,
+        "median_ice_cut_m": 542.7729043499456
+      }
+    },
+    "all_widths": {
+      "eligible": 22,
+      "pairs": [
+        [
+          343112,
+          351368,
+          134.95876798631167
+        ],
+        [
+          351368,
+          359560,
+          -279.9748787246516
+        ],
+        [
+          359560,
+          367688,
+          -96.00991444880287
+        ],
+        [
+          367688,
+          375700,
+          10.306504579512875
+        ],
+        [
+          375700,
+          383699,
+          -16.631545388252164
+        ],
+        [
+          383699,
+          399682,
+          6.949171405177822
+        ],
+        [
+          399682,
+          399589,
+          46.19452755981331
+        ],
+        [
+          399589,
+          407492,
+          18.39992954408862
+        ],
+        [
+          407492,
+          415432,
+          -72.86191212819074
+        ],
+        [
+          415432,
+          423477,
+          2.483315248580112
+        ],
+        [
+          423477,
+          439574,
+          -6.73293877336809
+        ],
+        [
+          439574,
+          439479,
+          1.8718918711213064
+        ],
+        [
+          439479,
+          447519,
+          30.467859569818614
+        ],
+        [
+          447519,
+          447422,
+          22.97184561579428
+        ],
+        [
+          447422,
+          463663,
+          3.6063923202196975
+        ],
+        [
+          463663,
+          455382,
+          -46.96037639064906
+        ],
+        [
+          455382,
+          463479,
+          265.18652967538884
+        ],
+        [
+          463479,
+          471654,
+          -259.1614610366679
+        ],
+        [
+          471654,
+          479790,
+          45.13406549661511
+        ],
+        [
+          479790,
+          479675,
+          150.3926890930063
+        ],
+        [
+          479675,
+          471351,
+          -111.8258579201555
+        ]
+      ],
+      "wider": 13,
+      "narrower": 8,
+      "same": 0
+    },
+    "primary": {
+      "eligible": 9,
+      "pairs": [
+        [
+          351368,
+          359560,
+          -279.9748787246516
+        ],
+        [
+          399682,
+          399589,
+          46.19452755981331
+        ]
+      ],
+      "wider": 1,
+      "narrower": 1,
+      "same": 0
+    }
+  },
+  "stations": [
+    {
+      "target_m": 250.0,
+      "position_m": 251.09957160862268,
+      "node": 93306,
+      "xy": [
+        21330.07116462956,
+        10823.88285028896
+      ],
+      "bed_m": 1.995194368594686,
+      "sed_m": 20.094979483511107,
+      "q_ls": 3643.1296806277987,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.9862236156089988,
+        0.16541759282226756
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 16.42259630076126
+      },
+      "right": {
+        "coast_m": 268.65412316572156,
+        "reach_m": 268.65412316572156,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": -2.040697341326408,
+        "rise_m": 2.5418150625378955
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete",
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 500.0,
+      "position_m": 509.0434749193953,
+      "node": 99697,
+      "xy": [
+        21407.341400613004,
+        11026.0390291294
+      ],
+      "bed_m": 3.483638551783142,
+      "sed_m": 18.69053181334153,
+      "q_ls": 3642.311069018519,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.6904234904147349,
+        -0.7234054215193128
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 6.639664698679062
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": -2.020534133463589,
+        "rise_m": 2.709956309243317
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete",
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 750.0,
+      "position_m": 739.8348327756247,
+      "node": 106284,
+      "xy": [
+        21501.81365940527,
+        11197.455688148648
+      ],
+      "bed_m": 4.073338296051185,
+      "sed_m": 12.013332068941747,
+      "q_ls": 3640.7494510814695,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.9279210977685483,
+        -0.3727766574183693
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          695.9465755687021,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 21.97666774059727
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": -2.6115660623976416,
+        "rise_m": 3.8295478407486296
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete",
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 1000.0,
+      "position_m": 1007.8970210428989,
+      "node": 119901,
+      "xy": [
+        21585.8866301169,
+        11437.274943720293
+      ],
+      "bed_m": 4.079259044041678,
+      "sed_m": 12.010875842198708,
+      "q_ls": 3638.3859870111137,
+      "open": false,
+      "water_m": 0.11220025036411929,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.985787837763809,
+        -0.16799505622771876
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          554.1010440504449,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 32.40491523678602
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": -1.9241079863237847,
+        "rise_m": 6.649861272374479
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete",
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 1250.0,
+      "position_m": 1251.2368201412269,
+      "node": 127016,
+      "xy": [
+        21587.196740356732,
+        11662.765170931852
+      ],
+      "bed_m": 4.049641997733434,
+      "sed_m": 9.616102584157538,
+      "q_ls": 3583.5252587100454,
+      "open": false,
+      "water_m": 0.14181729667236365,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.9296601417114778,
+        0.3684182689729093
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          473.78769832941646,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 30.16534574099425
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": -2.585783175132487,
+        "rise_m": 7.572591284600585
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete",
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 1500.0,
+      "position_m": 1504.2078065175067,
+      "node": 141408,
+      "xy": [
+        21484.621811998655,
+        11866.948338451726
+      ],
+      "bed_m": 4.088633728553192,
+      "sed_m": 7.586625580529057,
+      "q_ls": 3578.540974916634,
+      "open": false,
+      "water_m": 0.10282556585260583,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.8999761732030424,
+        0.4359390871059941
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 11.921701488647361
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 7.768473628867723
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 1750.0,
+      "position_m": 1753.7107064519346,
+      "node": 148796,
+      "xy": [
+        21530.25966264882,
+        12086.264683232925
+      ],
+      "bed_m": 4.21727619280296,
+      "sed_m": 5.770375439960309,
+      "q_ls": 3570.9100344295903,
+      "open": false,
+      "water_m": 0.002410185604063919,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.8859698049717383,
+        -0.463742929518435
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          588.019110999114,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 21.544422519405952
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          696.2573482902595,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 21.322355333212577
+      },
+      "widths_m": [
+        1284.2764592893736,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 2000.0,
+      "position_m": 2010.4077155972432,
+      "node": 148870,
+      "xy": [
+        21703.0573491548,
+        12134.748507123264
+      ],
+      "bed_m": 4.400366143473846,
+      "sed_m": 3.8590258320493147,
+      "q_ls": 3424.80550038029,
+      "open": false,
+      "water_m": 0.060958783971431174,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.023807739028373763,
+        -0.9997165556108174
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 13.07561033548771
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 14.210857128377107
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 2250.0,
+      "position_m": 2240.085280090874,
+      "node": 156480,
+      "xy": [
+        21888.886067548687,
+        12176.468726045709
+      ],
+      "bed_m": 4.761579805897377,
+      "sed_m": 4.391131336044455,
+      "q_ls": 3420.1151036883143,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.5068294836965151,
+        -0.8620463296458747
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          318.8108790160192,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 29.540155665319844
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 11.098501962719908
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 2500.0,
+      "position_m": 2502.9524719415094,
+      "node": 164131,
+      "xy": [
+        22068.871459212765,
+        12320.023276405846
+      ],
+      "bed_m": 5.473022262382555,
+      "sed_m": 3.885637998424465,
+      "q_ls": 3407.8951521424024,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.7490361811548627,
+        -0.6625290931883214
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          317.82646895643376,
+          508.91060395088664,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 60.82933644739437
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 12.486207817583557
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 2750.0,
+      "position_m": 2753.0553535897457,
+      "node": 164210,
+      "xy": [
+        22240.981166904887,
+        12455.447046227375
+      ],
+      "bed_m": 5.781067681360578,
+      "sed_m": 3.660791896389677,
+      "q_ls": 3397.090504789935,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.559883624227069,
+        -0.8285712566353977
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          280.4285774601141,
+          473.84373497727415,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 65.043729235208
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          367.872798634008,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 24.074214934698393
+      },
+      "widths_m": [
+        648.3013760941221,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 3000.0,
+      "position_m": 2988.3975782226253,
+      "node": 172139,
+      "xy": [
+        22324.49948281813,
+        12627.542553078258
+      ],
+      "bed_m": 6.202555344151049,
+      "sed_m": 2.7319866858629775,
+      "q_ls": 3338.781392942679,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.9999833779223102,
+        0.0057657505223778225
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          377.5272937320446,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 33.49361774498319
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 15.493818346136544
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 3250.0,
+      "position_m": 3250.6827976338873,
+      "node": 188256,
+      "xy": [
+        22402.054756768204,
+        12841.231616992332
+      ],
+      "bed_m": 7.183670469852903,
+      "sed_m": 2.2619047768668006,
+      "q_ls": 3299.571853305881,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.6210911269334716,
+        -0.7837383568797118
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          705.5254532308442,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 20.757842807581685
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          409.8764310309095,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 23.17202383312527
+      },
+      "widths_m": [
+        1115.4018842617536,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 3500.0,
+      "position_m": 3491.4191960181406,
+      "node": 188341,
+      "xy": [
+        22581.70107056778,
+        12957.836329897744
+      ],
+      "bed_m": 8.457597001780265,
+      "sed_m": 2.9347698984977963,
+      "q_ls": 3248.3641495101983,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.9356924027851543,
+        -0.35281684677767966
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          275.6188137301492,
+          449.79633744824014,
+          564.8892641599956
+        ],
+        "low_m": 0.0,
+        "rise_m": 188.81697518393446
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          499.3232675033036,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 28.048916244484076
+      },
+      "widths_m": [
+        774.9420812334529,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 3750.0,
+      "position_m": 3742.543604270202,
+      "node": 204907,
+      "xy": [
+        22572.905761214755,
+        13172.878306655623
+      ],
+      "bed_m": 9.89129828256541,
+      "sed_m": 3.979431997305301,
+      "q_ls": 3242.319661782766,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.9788874150526041,
+        -0.20440016793444835
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          441.1819988971477,
+          655.3006316649038,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 58.46593879250117
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          515.5130310080106,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 22.393334505349806
+      },
+      "widths_m": [
+        956.6950299051582,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 4000.0,
+      "position_m": 3995.738628560236,
+      "node": 213433,
+      "xy": [
+        22732.6986703792,
+        13314.740422418703
+      ],
+      "bed_m": 11.029891673308837,
+      "sed_m": 4.20466206667932,
+      "q_ls": 2120.753401820915,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        -0.06323849810087474,
+        -0.9979984430638885
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 14.88070795630268
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          666.1825808632786,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 21.782000240817162
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 4250.0,
+      "position_m": 4253.978840273819,
+      "node": 213538,
+      "xy": [
+        22956.5318128393,
+        13332.150277218172
+      ],
+      "bed_m": 12.979280265536289,
+      "sed_m": 4.605987615190864,
+      "q_ls": 2102.1894292583984,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.8558315092140301,
+        -0.5172547030587886
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          285.99841612438155,
+          416.1632424242548,
+          528.4283811177894
+        ],
+        "low_m": 0.0,
+        "rise_m": 179.9361339308228
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 12.283077228276412
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 4500.0,
+      "position_m": 4506.500803950723,
+      "node": 213603,
+      "xy": [
+        23082.412325751226,
+        13434.79364082316
+      ],
+      "bed_m": 14.383864741231818,
+      "sed_m": 4.562019638673849,
+      "q_ls": 2095.0014843923714,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.24017693234292747,
+        -0.9707291286297846
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          315.8456958006828,
+          451.93651654272117,
+          558.7157778373553
+        ],
+        "low_m": 0.0,
+        "rise_m": 174.4819131312106
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          519.8683649010322,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 24.592252585558896
+      },
+      "widths_m": [
+        835.714060701715,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 4750.0,
+      "position_m": 4742.353752809827,
+      "node": 222112,
+      "xy": [
+        23171.652483332393,
+        13596.90520043421
+      ],
+      "bed_m": 15.577233473386004,
+      "sed_m": 1.8094219317966687,
+      "q_ls": 2029.3351413495166,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.8861541888162149,
+        -0.4633904980073242
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          332.24284506914256,
+          499.29833373684664,
+          646.8294307619346
+        ],
+        "low_m": 0.0,
+        "rise_m": 119.57725239055696
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 12.502351732255255
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 5000.0,
+      "position_m": 5006.485027318323,
+      "node": 239342,
+      "xy": [
+        23285.60063387379,
+        13801.954419495434
+      ],
+      "bed_m": 17.078660585105595,
+      "sed_m": 4.184037265917675,
+      "q_ls": 2018.924376863922,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.829810839205134,
+        -0.5580447752086487
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          390.8772220122751,
+          518.1358334032959,
+          635.7645311527436
+        ],
+        "low_m": 0.0,
+        "rise_m": 141.8133735025258
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          431.9104791490657,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 22.45374034987404
+      },
+      "widths_m": [
+        822.7877011613408,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 5250.0,
+      "position_m": 5246.32337390229,
+      "node": 248054,
+      "xy": [
+        23453.71733215594,
+        13931.396007732259
+      ],
+      "bed_m": 19.815400828229716,
+      "sed_m": 7.8007683216273564,
+      "q_ls": 1983.8712439621465,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.8788355280946125,
+        -0.4771248416910017
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          364.21880440109186,
+          503.1787054331052,
+          630.4468392232485
+        ],
+        "low_m": 0.0,
+        "rise_m": 128.45506332287644
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          622.324744158454,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 24.69292059768657
+      },
+      "widths_m": [
+        986.5435485595458,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 5500.0,
+      "position_m": 5505.283701121993,
+      "node": 256815,
+      "xy": [
+        23547.13183184927,
+        14114.132178687161
+      ],
+      "bed_m": 23.014552892777395,
+      "sed_m": 7.797522791364939,
+      "q_ls": 1863.5901907912378,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.9787262929799669,
+        -0.20517027910906604
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          516.4640046043841,
+          672.661229621095,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 53.43566289879171
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          695.3221197452065,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 20.974289582937537
+      },
+      "widths_m": [
+        1211.7861243495904,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 5750.0,
+      "position_m": 5743.1292053999,
+      "node": 265559,
+      "xy": [
+        23577.92692745979,
+        14324.393841262376
+      ],
+      "bed_m": 26.05927690212242,
+      "sed_m": 9.806451503560998,
+      "q_ls": 1854.7014997550543,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.9709980589922624,
+        -0.23908736778269765
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          433.41874806167107,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 29.181873439921837
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          666.5787419073482,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 21.004692265100722
+      },
+      "widths_m": [
+        1099.9974899690192,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 6000.0,
+      "position_m": 6001.6911450712,
+      "node": 274328,
+      "xy": [
+        23616.93998642551,
+        14521.273513884576
+      ],
+      "bed_m": 29.492725767903952,
+      "sed_m": 9.718678274501563,
+      "q_ls": 1426.7113598736582,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 0.0,
+      "ice_cut_m": 0.0,
+      "left_unit": [
+        0.6655604104040787,
+        -0.7463439824254995
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": -0.17908615504714476,
+        "rise_m": 17.909761426630798
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          437.7504988003166,
+          604.6641474957612,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 53.709316621270816
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 6250.0,
+      "position_m": 6258.981002771911,
+      "node": 283091,
+      "xy": [
+        23804.7807663036,
+        14651.69157663337
+      ],
+      "bed_m": 31.552270915464508,
+      "sed_m": 15.920226037393498,
+      "q_ls": 1424.9499425470412,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 54.19142428273457,
+      "ice_cut_m": 10.673031220193467,
+      "left_unit": [
+        0.7486246391942424,
+        -0.6629940796050071
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          392.94550653003967,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 30.690760954957792
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          528.181194172748,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 28.284122596647055
+      },
+      "widths_m": [
+        921.1267007027876,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 6500.0,
+      "position_m": 6502.834741314012,
+      "node": 291855,
+      "xy": [
+        23956.652816646903,
+        14798.802431059768
+      ],
+      "bed_m": 31.575526399868806,
+      "sed_m": 14.018565592844773,
+      "q_ls": 1423.4401456033759,
+      "open": false,
+      "water_m": 0.1704772813975346,
+      "icy": false,
+      "peak_m": 78.01500014082067,
+      "ice_cut_m": 30.973276377295743,
+      "left_unit": [
+        0.6316074603167553,
+        -0.7752883438258428
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          547.654847218525,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 33.15116433577538
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          711.2721961769879,
+          null,
+          null
+        ],
+        "low_m": -0.09567457622381426,
+        "rise_m": 23.93092400459622
+      },
+      "widths_m": [
+        1258.927043395513,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 6750.0,
+      "position_m": 6744.468034503341,
+      "node": 300635,
+      "xy": [
+        24059.763297738784,
+        14962.345538491254
+      ],
+      "bed_m": 31.55877722726838,
+      "sed_m": 6.9110404217304096,
+      "q_ls": 1418.2873278845166,
+      "open": false,
+      "water_m": 0.18722645399796178,
+      "icy": false,
+      "peak_m": 92.8888902149155,
+      "ice_cut_m": 29.35980160312145,
+      "left_unit": [
+        0.9593113761260968,
+        0.2823502853461539
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          713.7729422758862,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 20.522411071542898
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": -0.1448742125788165,
+        "rise_m": 12.274824328587144
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 7000.0,
+      "position_m": 6997.335380532177,
+      "node": 309206,
+      "xy": [
+        24003.662418063133,
+        15185.770003236123
+      ],
+      "bed_m": 31.588562202557767,
+      "sed_m": 16.027737896195408,
+      "q_ls": 1327.0329879104058,
+      "open": false,
+      "water_m": 0.1574414787085736,
+      "icy": false,
+      "peak_m": 124.41241597365394,
+      "ice_cut_m": 66.96886088453932,
+      "left_unit": [
+        0.9856660372833682,
+        -0.16870821837154773
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 9.95397661256181
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          591.7491692483002,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 29.0315833347736
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 7250.0,
+      "position_m": 7242.747023885596,
+      "node": 326318,
+      "xy": [
+        23989.80650707212,
+        15403.709691925358
+      ],
+      "bed_m": 31.73692599816105,
+      "sed_m": 36.33467312592789,
+      "q_ls": 1319.4135859574096,
+      "open": false,
+      "water_m": 0.009077683105292778,
+      "icy": false,
+      "peak_m": 173.71057919736222,
+      "ice_cut_m": 138.98605572338397,
+      "left_unit": [
+        0.95688583281712,
+        0.2904642886034126
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": 0.0,
+        "rise_m": 18.681704877505823
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          695.7365228387546,
+          null,
+          null
+        ],
+        "low_m": -0.046615093179475764,
+        "rise_m": 24.104945599223115
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 7500.0,
+      "position_m": 7487.386051778121,
+      "node": 334707,
+      "xy": [
+        23916.695848040155,
+        15607.1987249648
+      ],
+      "bed_m": 31.67632065755153,
+      "sed_m": 14.012202122478568,
+      "q_ls": 1306.773180514844,
+      "open": false,
+      "water_m": 0.083958433395523,
+      "icy": false,
+      "peak_m": 173.35439673771407,
+      "ice_cut_m": 105.27851084485013,
+      "left_unit": [
+        0.9546645028347974,
+        0.2976838709557324
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          418.0804516882202,
+          455.4346540948351,
+          633.269322193093
+        ],
+        "low_m": 0.0,
+        "rise_m": 82.37206703143515
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          78.0914780903817,
+          117.025732814835,
+          196.06609355445832
+        ],
+        "low_m": 0.0,
+        "rise_m": 103.28244494200645
+      },
+      "widths_m": [
+        496.1719297786019,
+        572.4603869096701,
+        829.3354157475513
+      ],
+      "ratio": 0.5982765481338567,
+      "flags": [],
+      "full": true
+    },
+    {
+      "target_m": 7750.0,
+      "position_m": 7749.878239638992,
+      "node": 343112,
+      "xy": [
+        23864.36680778324,
+        15835.821638062487
+      ],
+      "bed_m": 43.71773095288022,
+      "sed_m": 1.0911883090152334,
+      "q_ls": 1300.5813622383519,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 186.45754802839127,
+      "ice_cut_m": 62.92410863936789,
+      "left_unit": [
+        0.8028476797946026,
+        0.5961842022801538
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          248.28257836492853,
+          286.7649349005184,
+          358.47615292605576
+        ],
+        "low_m": -6.554948650239503,
+        "rise_m": 225.6596707720172
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          52.84144271227977,
+          92.6513330527373,
+          161.94558751035996
+        ],
+        "low_m": 0.0,
+        "rise_m": 132.77382975530043
+      },
+      "widths_m": [
+        301.1240210772083,
+        379.4162679532557,
+        520.4217404364157
+      ],
+      "ratio": 0.5786153761076381,
+      "flags": [
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 8000.0,
+      "position_m": 7998.638100519377,
+      "node": 351368,
+      "xy": [
+        23700.559880761353,
+        15956.489488205467
+      ],
+      "bed_m": 49.10594355107614,
+      "sed_m": 12.699680698557422,
+      "q_ls": 1292.263464002587,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 215.65261803885343,
+      "ice_cut_m": 161.97840407367852,
+      "left_unit": [
+        0.9565333934192725,
+        0.29162281679218977
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          221.2162371289319,
+          358.21093566168076,
+          440.62027976683504
+        ],
+        "low_m": 0.0,
+        "rise_m": 185.93938034339627
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          97.50045373740053,
+          156.16410027788658,
+          232.66657820704575
+        ],
+        "low_m": 0.0,
+        "rise_m": 261.5438093788482
+      },
+      "widths_m": [
+        318.71669086633244,
+        514.3750359395674,
+        673.2868579738808
+      ],
+      "ratio": 0.47337429372295364,
+      "flags": [],
+      "full": true
+    },
+    {
+      "target_m": 8250.0,
+      "position_m": 8245.254160211982,
+      "node": 359560,
+      "xy": [
+        23680.17719812526,
+        16127.383901306346
+      ],
+      "bed_m": 53.286455560389555,
+      "sed_m": 12.297351927766135,
+      "q_ls": 1254.8311010562113,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 226.98410972840426,
+      "ice_cut_m": 228.2818036930027,
+      "left_unit": [
+        0.8541205488775964,
+        0.5200750791809137
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          97.40486319770116,
+          120.98029017920354,
+          167.31290225683586
+        ],
+        "low_m": 0.0,
+        "rise_m": 282.0079072464663
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          84.23755537925395,
+          113.41986703571224,
+          216.2615099084665
+        ],
+        "low_m": 0.0,
+        "rise_m": 259.88940613893
+      },
+      "widths_m": [
+        181.6424185769551,
+        234.4001572149158,
+        383.57441216530236
+      ],
+      "ratio": 0.47355197014204337,
+      "flags": [],
+      "full": true
+    },
+    {
+      "target_m": 8500.0,
+      "position_m": 8492.641675202784,
+      "node": 367688,
+      "xy": [
+        23549.63921638096,
+        16289.251589135858
+      ],
+      "bed_m": 70.20173939862474,
+      "sed_m": 0.08046465097641048,
+      "q_ls": 1201.8334669094666,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 226.6791622822522,
+      "ice_cut_m": 142.02678879739997,
+      "left_unit": [
+        0.6328798546737457,
+        0.7742500174673155
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          33.80823188235529,
+          64.72858549976324,
+          147.86910058245277
+        ],
+        "low_m": 0.0,
+        "rise_m": 422.2194726189061
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          48.274398636329984,
+          73.66165726634969,
+          136.4351579133546
+        ],
+        "low_m": 0.0,
+        "rise_m": 239.97163395175323
+      },
+      "widths_m": [
+        82.08263051868528,
+        138.39024276611292,
+        284.3042584958074
+      ],
+      "ratio": 0.28871403809765916,
+      "flags": [
+        "narrow support"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 8750.0,
+      "position_m": 8745.353509059314,
+      "node": 375700,
+      "xy": [
+        23379.178235231167,
+        16442.202662219977
+      ],
+      "bed_m": 88.84811018263532,
+      "sed_m": 0.54349399321123,
+      "q_ls": 1180.7663062374195,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 241.79332203557686,
+      "ice_cut_m": 195.10580548994946,
+      "left_unit": [
+        0.7584478730943784,
+        0.6517337062010937
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          47.26893961888584,
+          69.6573333747713,
+          113.51344312985901
+        ],
+        "low_m": 0.0,
+        "rise_m": 440.34589314670757
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          50.899131855655,
+          79.03941397085448,
+          136.10890660146785
+        ],
+        "low_m": 0.0,
+        "rise_m": 317.58811450502805
+      },
+      "widths_m": [
+        98.16807147454084,
+        148.6967473456258,
+        249.62234973132686
+      ],
+      "ratio": 0.39326635447587505,
+      "flags": [],
+      "full": true
+    },
+    {
+      "target_m": 9000.0,
+      "position_m": 9012.547240612204,
+      "node": 383699,
+      "xy": [
+        23232.89419421126,
+        16607.637136089343
+      ],
+      "bed_m": 116.40671676535865,
+      "sed_m": 0.17409512657178894,
+      "q_ls": 1142.3371070450505,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 245.13413597305276,
+      "ice_cut_m": 311.0616696142154,
+      "left_unit": [
+        0.9255691106841548,
+        0.37857868580698345
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          38.61928889288254,
+          63.01233173305111,
+          120.73634267725551
+        ],
+        "low_m": 0.0,
+        "rise_m": 406.6292508059872
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          53.55286908581648,
+          69.0528702243225,
+          120.01584256367613
+        ],
+        "low_m": 0.0,
+        "rise_m": 331.27292105929166
+      },
+      "widths_m": [
+        92.17215797869902,
+        132.06520195737363,
+        240.75218524093162
+      ],
+      "ratio": 0.3828507636865608,
+      "flags": [
+        "narrow support"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 9250.0,
+      "position_m": 9250.1403428963,
+      "node": 399682,
+      "xy": [
+        23156.85830485908,
+        16806.26549895502
+      ],
+      "bed_m": 145.05064423061603,
+      "sed_m": 0.12969997632581196,
+      "q_ls": 1091.9612115353011,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 248.57025934797724,
+      "ice_cut_m": 640.24742634496,
+      "left_unit": [
+        0.6372116334519108,
+        0.7706888699037685
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          44.41582039772102,
+          74.7579350109042,
+          124.93856512058356
+        ],
+        "low_m": 0.0,
+        "rise_m": 332.8282894141811
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          48.73432345275281,
+          64.25643835164725,
+          125.50313244920034
+        ],
+        "low_m": 0.0,
+        "rise_m": 299.70808386624344
+      },
+      "widths_m": [
+        93.15014385047382,
+        139.01437336255145,
+        250.4416975697839
+      ],
+      "ratio": 0.3719434293665022,
+      "flags": [],
+      "full": true
+    },
+    {
+      "target_m": 9500.0,
+      "position_m": 9506.896868031134,
+      "node": 399589,
+      "xy": [
+        22960.93377649928,
+        16919.924996631402
+      ],
+      "bed_m": 149.75122133496305,
+      "sed_m": 0.8185535550997528,
+      "q_ls": 1051.337636589277,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 271.926031757447,
+      "ice_cut_m": 607.8514227621195,
+      "left_unit": [
+        0.8057720789109496,
+        0.5922257650993633
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          69.74257516456215,
+          104.89048853779467,
+          159.39170389156988
+        ],
+        "low_m": 0.0,
+        "rise_m": 355.82939305118407
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          50.87034311178517,
+          80.3184123845701,
+          138.90269243531907
+        ],
+        "low_m": 0.0,
+        "rise_m": 269.9871735840586
+      },
+      "widths_m": [
+        120.61291827634733,
+        185.20890092236476,
+        298.29439632688894
+      ],
+      "ratio": 0.40434188426447154,
+      "flags": [],
+      "full": true
+    },
+    {
+      "target_m": 9750.0,
+      "position_m": 9748.781445761106,
+      "node": 407492,
+      "xy": [
+        22829.596099100065,
+        17072.04461549176
+      ],
+      "bed_m": 187.99271063526052,
+      "sed_m": 0.16896831822482444,
+      "q_ls": 980.0110433107725,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 261.79455754947014,
+      "ice_cut_m": 468.4888131565894,
+      "left_unit": [
+        0.6056720215223829,
+        0.795714397472479
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          54.25265497102679,
+          83.80992028850736,
+          145.0291549996911
+        ],
+        "low_m": 0.0,
+        "rise_m": 437.93369409253125
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          74.04238198200935,
+          119.79891017794603,
+          199.55556131657454
+        ],
+        "low_m": -3.155971963742303,
+        "rise_m": 239.82932370385893
+      },
+      "widths_m": [
+        128.29503695303615,
+        203.60883046645338,
+        344.5847163162656
+      ],
+      "ratio": 0.37231783906307914,
+      "flags": [
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 10000.0,
+      "position_m": 9990.653709548566,
+      "node": 415432,
+      "xy": [
+        22681.91450390857,
+        17237.62159367354
+      ],
+      "bed_m": 236.97111136071476,
+      "sed_m": 0.10670190412946867,
+      "q_ls": 914.7102981251692,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 244.5121079677784,
+      "ice_cut_m": 509.8546937974797,
+      "left_unit": [
+        0.8566255281566076,
+        0.5159386635157447
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          43.84683263056787,
+          74.74254740786533,
+          150.48257660076274
+        ],
+        "low_m": 0.0,
+        "rise_m": 390.69091941880697
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          47.74967866745871,
+          56.00437093039731,
+          96.30033812969563
+        ],
+        "low_m": 0.0,
+        "rise_m": 392.07276348844755
+      },
+      "widths_m": [
+        91.59651129802657,
+        130.74691833826265,
+        246.78291473045837
+      ],
+      "ratio": 0.37116228811086965,
+      "flags": [],
+      "full": true
+    },
+    {
+      "target_m": 10250.0,
+      "position_m": 10240.327550849843,
+      "node": 423477,
+      "xy": [
+        22645.523116595927,
+        17436.299244248174
+      ],
+      "bed_m": 280.97370154600145,
+      "sed_m": 0.8003508287662082,
+      "q_ls": 906.9029935770922,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 214.89516246461105,
+      "ice_cut_m": 423.0611666039877,
+      "left_unit": [
+        0.8778097101247098,
+        0.47900951223412364
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          33.116180849688035,
+          61.8499305452533,
+          89.22264310240804
+        ],
+        "low_m": 0.0,
+        "rise_m": 419.52610251754453
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          51.816260382562994,
+          71.38030304158944,
+          114.79790571656217
+        ],
+        "low_m": 0.0,
+        "rise_m": 481.2725972938313
+      },
+      "widths_m": [
+        84.93244123225102,
+        133.23023358684276,
+        204.0205488189702
+      ],
+      "ratio": 0.41629356319207117,
+      "flags": [
+        "narrow support"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 10500.0,
+      "position_m": 10497.409174721213,
+      "node": 439574,
+      "xy": [
+        22584.05535467908,
+        17637.793761697027
+      ],
+      "bed_m": 307.7517257065919,
+      "sed_m": 0.4270025688355302,
+      "q_ls": 864.6198468891065,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 229.92530148058236,
+      "ice_cut_m": 396.09914355912935,
+      "left_unit": [
+        0.9429679188841514,
+        0.3328836192354505
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          37.04326215922764,
+          52.23064804105612,
+          81.22636708783398
+        ],
+        "low_m": 0.0,
+        "rise_m": 438.377390072841
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          38.42785868289938,
+          74.26664677241854,
+          113.85165975927109
+        ],
+        "low_m": 0.0,
+        "rise_m": 558.5814561281454
+      },
+      "widths_m": [
+        75.47112084212702,
+        126.49729481347467,
+        195.07802684710506
+      ],
+      "ratio": 0.38687658503578415,
+      "flags": [
+        "narrow support"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 10750.0,
+      "position_m": 10749.615114301227,
+      "node": 439479,
+      "xy": [
+        22382.52930161407,
+        17754.9510811952
+      ],
+      "bed_m": 324.1601055779884,
+      "sed_m": 1.5689988162899025,
+      "q_ls": 828.6496737707163,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 248.7384139675572,
+      "ice_cut_m": 586.3567786316687,
+      "left_unit": [
+        0.38805619241176303,
+        0.921635715199278
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          50.14169957104397,
+          74.6014956461126,
+          108.18899082606804
+        ],
+        "low_m": 0.0,
+        "rise_m": 413.29216597148564
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          38.932354237935094,
+          53.76769103848337,
+          75.05435004052305
+        ],
+        "low_m": 0.0,
+        "rise_m": 433.60593480630615
+      },
+      "widths_m": [
+        89.07405380897907,
+        128.36918668459597,
+        183.2433408665911
+      ],
+      "ratio": 0.48609708482573866,
+      "flags": [
+        "narrow support"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 11000.0,
+      "position_m": 10997.619899412319,
+      "node": 447519,
+      "xy": [
+        22157.238592861417,
+        17807.48954990642
+      ],
+      "bed_m": 344.99565719847067,
+      "sed_m": 0.31783498202056837,
+      "q_ls": 774.920407399077,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 261.4905944812756,
+      "ice_cut_m": 645.5228554891074,
+      "left_unit": [
+        0.16034063945385996,
+        0.9870617403888814
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          55.700498337608835,
+          86.35389698919585,
+          135.4411064592254
+        ],
+        "low_m": 0.0,
+        "rise_m": 447.7851123599222
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          43.144468207393956,
+          72.48314926521874,
+          121.85244180531089
+        ],
+        "low_m": 0.0,
+        "rise_m": 463.9982067695654
+      },
+      "widths_m": [
+        98.84496654500279,
+        158.8370462544146,
+        257.2935482645363
+      ],
+      "ratio": 0.38417195927266456,
+      "flags": [],
+      "full": true
+    },
+    {
+      "target_m": 11250.0,
+      "position_m": 11241.628391561724,
+      "node": 447422,
+      "xy": [
+        21956.151740011224,
+        17899.015517265456
+      ],
+      "bed_m": 359.5965891358674,
+      "sed_m": 1.4031179425094749,
+      "q_ls": 730.8815047908752,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 272.3906965062101,
+      "ice_cut_m": 1029.0507612179724,
+      "left_unit": [
+        0.711875078152102,
+        0.7023061106853183
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          67.58370935783252,
+          115.6055394400628,
+          196.39363201696017
+        ],
+        "low_m": 0.0,
+        "rise_m": 406.53650818439127
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          38.0213708563195,
+          66.20335243014607,
+          122.59808797458022
+        ],
+        "low_m": 0.0,
+        "rise_m": 513.775910459234
+      },
+      "widths_m": [
+        105.60508021415203,
+        181.80889187020887,
+        318.9917199915404
+      ],
+      "ratio": 0.3310590012084096,
+      "flags": [
+        "narrow support"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 11500.0,
+      "position_m": 11502.721804288734,
+      "node": 463663,
+      "xy": [
+        21811.216057201622,
+        18097.383072870292
+      ],
+      "bed_m": 398.05443050514884,
+      "sed_m": 0.19835319554436504,
+      "q_ls": 578.1445427565852,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 250.89733412725974,
+      "ice_cut_m": 542.7729043499456,
+      "left_unit": [
+        0.25136596376058196,
+        0.9678921180910163
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          41.145058765949685,
+          102.62498145892657,
+          165.58168504949307
+        ],
+        "low_m": 0.0,
+        "rise_m": 477.76661910202426
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          61.30101709681085,
+          82.79030273150198,
+          212.35318013896924
+        ],
+        "low_m": 0.0,
+        "rise_m": 485.77959401782016
+      },
+      "widths_m": [
+        102.44607586276054,
+        185.41528419042857,
+        377.9348651884623
+      ],
+      "ratio": 0.27106807362605834,
+      "flags": [],
+      "full": true
+    },
+    {
+      "target_m": 11750.0,
+      "position_m": 11741.222510501757,
+      "node": 455382,
+      "xy": [
+        21598.483869126423,
+        18045.979413054334
+      ],
+      "bed_m": 423.54705969648745,
+      "sed_m": 0.6260719947466896,
+      "q_ls": 510.69573621247986,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 244.57682806996726,
+      "ice_cut_m": 513.6662402607924,
+      "left_unit": [
+        -0.1481513693472044,
+        0.9889646969232765
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          30.538604522634607,
+          64.42951386759671,
+          148.50288255057578
+        ],
+        "low_m": 0.0,
+        "rise_m": 470.8147015665323
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          54.039333015910074,
+          74.02539393218278,
+          103.94456414290671
+        ],
+        "low_m": 0.0,
+        "rise_m": 477.736846658679
+      },
+      "widths_m": [
+        84.57793753854469,
+        138.4549077997795,
+        252.4474466934825
+      ],
+      "ratio": 0.33503185968538557,
+      "flags": [
+        "narrow support"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 12000.0,
+      "position_m": 11987.807627510474,
+      "node": 463479,
+      "xy": [
+        21424.72101136985,
+        18099.460363002723
+      ],
+      "bed_m": 470.61209054184786,
+      "sed_m": 2.0665173685530616,
+      "q_ls": 399.1355900316621,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 216.47355956248413,
+      "ice_cut_m": 718.9368197965333,
+      "left_unit": [
+        0.8954031392769234,
+        0.4452563510754568
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          55.12462143887021,
+          346.36089387684206,
+          585.4692884844939
+        ],
+        "low_m": -15.659703639811767,
+        "rise_m": 164.6856606429689
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          34.55663208399683,
+          57.280543598326275,
+          89.82219027257948
+        ],
+        "low_m": 0.0,
+        "rise_m": 556.9752409063638
+      },
+      "widths_m": [
+        89.68125352286704,
+        403.64143747516835,
+        675.2914787570734
+      ],
+      "ratio": 0.13280376895608453,
+      "flags": [
+        "lower ground",
+        "narrow support"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 12250.0,
+      "position_m": 12249.547123930073,
+      "node": 471654,
+      "xy": [
+        21297.750235072454,
+        18292.324499765622
+      ],
+      "bed_m": 525.3550135281996,
+      "sed_m": 0.02510737323616497,
+      "q_ls": 319.74291847176283,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 191.78175072091247,
+      "ice_cut_m": 615.2983131746578,
+      "left_unit": [
+        0.5331690997405111,
+        0.8460086944481676
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          66.55925323573754,
+          101.52947264081513,
+          138.00732749296102
+        ],
+        "low_m": 0.0,
+        "rise_m": 492.50538476637325
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          29.823847402203818,
+          42.95050379768533,
+          102.72122908627115
+        ],
+        "low_m": -0.19164047244476023,
+        "rise_m": 463.8304325783739
+      },
+      "widths_m": [
+        96.38310063794137,
+        144.47997643850044,
+        240.7285565792322
+      ],
+      "ratio": 0.40038083560816895,
+      "flags": [
+        "narrow support"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 12500.0,
+      "position_m": 12504.682052592652,
+      "node": 479790,
+      "xy": [
+        21095.147807546637,
+        18412.70185140172
+      ],
+      "bed_m": 619.9467065791553,
+      "sed_m": 0.05756553372873659,
+      "q_ls": 202.30763230558603,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 147.99235660813488,
+      "ice_cut_m": 682.0439911028178,
+      "left_unit": [
+        0.09984177839345447,
+        0.9950033262694312
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          55.655892911842926,
+          89.0866009825576,
+          144.36215038167043
+        ],
+        "low_m": 0.0,
+        "rise_m": 460.9669868837725
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          70.8416447264184,
+          100.52744095255794,
+          161.03739240353823
+        ],
+        "low_m": 0.0,
+        "rise_m": 287.3845136875866
+      },
+      "widths_m": [
+        126.49753763826132,
+        189.61404193511555,
+        305.39954278520867
+      ],
+      "ratio": 0.41420342835034507,
+      "flags": [],
+      "full": true
+    },
+    {
+      "target_m": 12750.0,
+      "position_m": 12753.129455259394,
+      "node": 479675,
+      "xy": [
+        20870.293467393883,
+        18400.978731025538
+      ],
+      "bed_m": 761.8668857737462,
+      "sed_m": 0.1760315936784856,
+      "q_ls": 90.7381902729604,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 66.55901218640678,
+      "ice_cut_m": 621.8199631404142,
+      "left_unit": [
+        -0.07874985686665727,
+        0.99689440766988
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          173.83398733288675,
+          201.192042181583,
+          255.2284164225772
+        ],
+        "low_m": -8.818634184681514,
+        "rise_m": 454.27882427923873
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          96.91973524985536,
+          138.81468884653887,
+          199.79843233824283
+        ],
+        "low_m": -0.03362795811256092,
+        "rise_m": 218.4267229157316
+      },
+      "widths_m": [
+        270.7537225827421,
+        340.00673102812186,
+        455.02684876082003
+      ],
+      "ratio": 0.5950280149843661,
+      "flags": [
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 13000.0,
+      "position_m": 13010.672122666601,
+      "node": 471351,
+      "xy": [
+        20652.54593370884,
+        18346.1124117088
+      ],
+      "bed_m": 890.479769687909,
+      "sed_m": 0.0,
+      "q_ls": 30.89490812454834,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 41.114549944216414,
+      "ice_cut_m": 365.99706838544625,
+      "left_unit": [
+        -0.19598763605041472,
+        0.9806063667524141
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          90.57716916533386,
+          124.69191099792705,
+          193.07448562226304
+        ],
+        "low_m": -4.740651087903302,
+        "rise_m": 450.859152737264
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          61.8333091512507,
+          103.48896211003931,
+          205.77449503971178
+        ],
+        "low_m": 0.0,
+        "rise_m": 148.7766545485041
+      },
+      "widths_m": [
+        152.41047831658454,
+        228.18087310796636,
+        398.8489806619748
+      ],
+      "ratio": 0.3821257812007615,
+      "flags": [
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 13250.0,
+      "position_m": 13257.375411448536,
+      "node": 471249,
+      "xy": [
+        20431.645965738786,
+        18392.42766161492
+      ],
+      "bed_m": 1052.350257396467,
+      "sed_m": 0.10306608920133307,
+      "q_ls": 12.408894092429204,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 30.500249269597916,
+      "ice_cut_m": 185.90241947763468,
+      "left_unit": [
+        0.39340274836039113,
+        0.9193662369167638
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          171.1603261242119,
+          276.41064487260536,
+          485.07771606141625
+        ],
+        "low_m": -1.2890248977530518,
+        "rise_m": 180.0533221105793
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          96.67544924652697,
+          147.11618431505113,
+          240.16987650825442
+        ],
+        "low_m": 0.0,
+        "rise_m": 117.72121030530138
+      },
+      "widths_m": [
+        267.8357753707389,
+        423.5268291876565,
+        725.2475925696707
+      ],
+      "ratio": 0.36930253628523324,
+      "flags": [
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 13500.0,
+      "position_m": 13498.389670173934,
+      "node": 479369,
+      "xy": [
+        20206.363477955278,
+        18438.222192197398
+      ],
+      "bed_m": 1186.433501373703,
+      "sed_m": 0.41715333031693813,
+      "q_ls": 3.8110812584048954,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 26.042692192333753,
+      "ice_cut_m": 138.38161458478803,
+      "left_unit": [
+        0.3875545733100968,
+        0.9218467620523646
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          135.8514778822368,
+          199.98976657199088,
+          296.7757145452521
+        ],
+        "low_m": -0.8450608309694871,
+        "rise_m": 200.30436635377782
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          75.57628129462029,
+          null,
+          null
+        ],
+        "low_m": -425.29717657539777,
+        "rise_m": 32.09439761858971
+      },
+      "widths_m": [
+        211.42775917685708,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete",
+        "lower ground"
+      ],
+      "full": false
+    },
+    {
+      "target_m": 13750.0,
+      "position_m": 13754.75877410927,
+      "node": 487479,
+      "xy": [
+        20024.82835164548,
+        18597.72276717643
+      ],
+      "bed_m": 1327.396231782958,
+      "sed_m": 0.46602103088611746,
+      "q_ls": 1.5965623183882454,
+      "open": true,
+      "water_m": 0.0,
+      "icy": false,
+      "peak_m": 22.84586377681644,
+      "ice_cut_m": 196.82699242230876,
+      "left_unit": [
+        0.9044136836601456,
+        0.4266566404127399
+      ],
+      "left": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": -169.77362348481915,
+        "rise_m": 0.0
+      },
+      "right": {
+        "coast_m": null,
+        "reach_m": 720.0,
+        "intercepts_m": [
+          null,
+          null,
+          null
+        ],
+        "low_m": -130.16791339207793,
+        "rise_m": 0.0
+      },
+      "widths_m": [
+        null,
+        null,
+        null
+      ],
+      "ratio": null,
+      "flags": [
+        "incomplete",
+        "lower ground"
+      ],
+      "full": false
+    }
+  ]
+}

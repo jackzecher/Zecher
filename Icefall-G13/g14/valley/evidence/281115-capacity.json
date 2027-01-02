@@ -1,0 +1,922 @@
+{
+ "seed": 281115,
+ "network": "56427e89af434c67d02eecf35d7a515149b57bdb22988e6699426b32a000ddd8",
+ "protocol": "55d93ea0e97c33e725d4a822caeb21b4c7faf330e2367d701e4eae8b599dc301",
+ "code": {
+  "rays.cpp": "d252976ce14e8aa93c10faa7d9ad206a7c00ba1d0edc48ca3052fd90518fe731",
+  "energy.cpp": "6197d351bb2cce1a28f0273c51e58f05ce91f300e5371b7d545d6b5237ee2451",
+  "energy.py": "6d2f23b15b272a3061557af5d0df956840f48b66f1d2a4e1ae2ef01156e26fab"
+ },
+ "percentiles": [
+  10,
+  50,
+  90,
+  99,
+  100
+ ],
+ "paired": {
+  "event_half_width": {
+   "edge": {
+    "stations": 45735,
+    "Q_all_insufficient": 41191,
+    "Q_axis_insufficient": 42099,
+    "Q_requires_disconnected_strips": 908,
+    "Q_all_weighted_shortfall": 0.7878835006117911,
+    "Q_axis_weighted_shortfall": 0.7911307530424909,
+    "no_crest_over_1nm": 13366,
+    "no_crest_over_1mm": 13910,
+    "accessible_deficit_exact_bed": 4648,
+    "accessible_deficit_plus_1mm": 4735,
+    "conditional_capacity_ratio_all": [
+     0.00573780474833596,
+     0.11691888390111588,
+     0.9957725251232354,
+     7.613560561507272,
+     133.63551298849706
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     0.04909855567221295,
+     0.749943552081849,
+     7.384813874386014,
+     133.63551298849706
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.019383037180279672,
+     0.18443515844024314,
+     0.7738271297975173,
+     3.2204187999113856
+    ],
+    "all_strip_head_minus_crest_m": [
+     0.00026051368054995876,
+     0.049404104640416335,
+     0.11694702937880803,
+     0.22583610581237437,
+     0.4463515647972316
+    ],
+    "worst_inverse_relative_error": 7.298606163885779e-12
+   },
+   "planes": {
+    "stations": 45735,
+    "Q_all_insufficient": 41820,
+    "Q_axis_insufficient": 41855,
+    "Q_requires_disconnected_strips": 35,
+    "Q_all_weighted_shortfall": 0.7890705162863295,
+    "Q_axis_weighted_shortfall": 0.789393558757191,
+    "no_crest_over_1nm": 11706,
+    "no_crest_over_1mm": 12290,
+    "accessible_deficit_exact_bed": 125,
+    "accessible_deficit_plus_1mm": 128,
+    "conditional_capacity_ratio_all": [
+     6.237690043444011e-19,
+     0.06063159437178408,
+     0.8195968042409701,
+     7.898209901577385,
+     133.63551298849706
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     0.059239662180651326,
+     0.8102699884830086,
+     7.802783651991003,
+     133.63551298849706
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.02180202776506235,
+     0.1898054344118691,
+     0.777651594704862,
+     3.2204187999113856
+    ],
+    "all_strip_head_minus_crest_m": [
+     0.011319965482840647,
+     0.04862255430729334,
+     0.11398236389119627,
+     0.22214369762559436,
+     0.4463515647972316
+    ],
+    "worst_inverse_relative_error": 7.298606163885779e-12
+   },
+   "changes": {
+    "all": {
+     "lost": 226,
+     "new": 855
+    },
+    "axis": {
+     "lost": 244,
+     "new": 0
+    }
+   }
+  },
+  "1m": {
+   "edge": {
+    "stations": 45735,
+    "Q_all_insufficient": 33738,
+    "Q_axis_insufficient": 38151,
+    "Q_requires_disconnected_strips": 4413,
+    "Q_all_weighted_shortfall": 0.9746907795955284,
+    "Q_axis_weighted_shortfall": 0.9816373640477755,
+    "no_crest_over_1nm": 13371,
+    "no_crest_over_1mm": 13722,
+    "accessible_deficit_exact_bed": 6594,
+    "accessible_deficit_plus_1mm": 6669,
+    "conditional_capacity_ratio_all": [
+     0.006656138890629519,
+     0.2009685937088954,
+     4.096526045902292,
+     33.4312735969415,
+     248.97653729803366
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     0.03693181942769993,
+     2.15744996280429,
+     32.95990918627459,
+     248.97653729803366
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.028589343831868064,
+     0.12959851373688913,
+     0.6898172570359975,
+     2.3237770613733915
+    ],
+    "all_strip_head_minus_crest_m": [
+     -0.07267911290684878,
+     0.02831315699988579,
+     0.2827626013230855,
+     1.0346533157920468,
+     1.250854188910072
+    ],
+    "worst_inverse_relative_error": 9.96469573522063e-12
+   },
+   "planes": {
+    "stations": 45735,
+    "Q_all_insufficient": 37565,
+    "Q_axis_insufficient": 37623,
+    "Q_requires_disconnected_strips": 58,
+    "Q_all_weighted_shortfall": 0.9804268241981577,
+    "Q_axis_weighted_shortfall": 0.9805828431865427,
+    "no_crest_over_1nm": 11710,
+    "no_crest_over_1mm": 12089,
+    "accessible_deficit_exact_bed": 142,
+    "accessible_deficit_plus_1mm": 144,
+    "conditional_capacity_ratio_all": [
+     1.1484736946125834e-18,
+     0.0531551000180856,
+     2.411106262385517,
+     33.61684639818888,
+     248.97653729803366
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     0.05029999393853886,
+     2.3889999245229996,
+     33.558439505677846,
+     248.97653729803366
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.03163361386842389,
+     0.13584552645525605,
+     0.7002953894479254,
+     2.3237770613733915
+    ],
+    "all_strip_head_minus_crest_m": [
+     -0.031153043847348273,
+     0.030619183160638386,
+     0.2783444028554154,
+     1.0346533157920468,
+     1.250854188910072
+    ],
+    "worst_inverse_relative_error": 1.608890798365792e-11
+   },
+   "changes": {
+    "all": {
+     "lost": 369,
+     "new": 4196
+    },
+    "axis": {
+     "lost": 528,
+     "new": 0
+    }
+   }
+  },
+  "5m": {
+   "edge": {
+    "stations": 45735,
+    "Q_all_insufficient": 8476,
+    "Q_axis_insufficient": 19547,
+    "Q_requires_disconnected_strips": 11071,
+    "Q_all_weighted_shortfall": 0.6504983496104378,
+    "Q_axis_weighted_shortfall": 0.6873098463291678,
+    "no_crest_over_1nm": 13292,
+    "no_crest_over_1mm": 13369,
+    "accessible_deficit_exact_bed": 11130,
+    "accessible_deficit_plus_1mm": 11158,
+    "conditional_capacity_ratio_all": [
+     0.3875265871545242,
+     11.285225491979334,
+     229.4651586069832,
+     1868.8650084223975,
+     13918.211555006888
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     2.112343571726527,
+     121.29966194745879,
+     1839.5024500467327,
+     13918.211555006888
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.1434370454788807,
+     0.6492930153889832,
+     3.4490862851821475,
+     11.6188853068723
+    ],
+    "all_strip_head_minus_crest_m": [
+     -0.8497873080124121,
+     -0.12379765796192999,
+     0.031166328330741067,
+     0.22454055519204502,
+     0.5436773702979583
+    ],
+    "worst_inverse_relative_error": 2.7607693908748843e-11
+   },
+   "planes": {
+    "stations": 45735,
+    "Q_all_insufficient": 16140,
+    "Q_axis_insufficient": 17561,
+    "Q_requires_disconnected_strips": 1421,
+    "Q_all_weighted_shortfall": 0.672485073595822,
+    "Q_axis_weighted_shortfall": 0.6773227189849215,
+    "no_crest_over_1nm": 10906,
+    "no_crest_over_1mm": 11023,
+    "accessible_deficit_exact_bed": 1457,
+    "accessible_deficit_plus_1mm": 1475,
+    "conditional_capacity_ratio_all": [
+     2.070766612454278e-17,
+     3.7063935729677766,
+     138.28185848001596,
+     1882.662187723081,
+     13918.211555006888
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     3.0969457015215553,
+     135.85848063283913,
+     1879.2388433856304,
+     13918.211555006888
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.16105060927184311,
+     0.68356357625493,
+     3.506387242032993,
+     11.6188853068723
+    ],
+    "all_strip_head_minus_crest_m": [
+     -0.5491349022437247,
+     -0.056893813210777466,
+     0.04016155384261286,
+     0.2236911428157246,
+     0.5436773702979583
+    ],
+    "worst_inverse_relative_error": 4.4424464107351014e-11
+   },
+   "changes": {
+    "all": {
+     "lost": 514,
+     "new": 8178
+    },
+    "axis": {
+     "lost": 2017,
+     "new": 31
+    }
+   }
+  },
+  "20m": {
+   "edge": {
+    "stations": 45735,
+    "Q_all_insufficient": 259,
+    "Q_axis_insufficient": 11252,
+    "Q_requires_disconnected_strips": 10993,
+    "Q_all_weighted_shortfall": 0.03272148614218938,
+    "Q_axis_weighted_shortfall": 0.09026986731418359,
+    "no_crest_over_1nm": 10677,
+    "no_crest_over_1mm": 10694,
+    "accessible_deficit_exact_bed": 10396,
+    "accessible_deficit_plus_1mm": 10408,
+    "conditional_capacity_ratio_all": [
+     18.12406406593446,
+     450.9929576689861,
+     7776.169279676495,
+     71138.9938128536,
+     525716.8538760174
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     102.86627434024963,
+     4237.786416395049,
+     70918.85876206466,
+     525716.8538760174
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.6476149973262295,
+     2.6897215425018826,
+     14.788591109905404,
+     56.21406800031144
+    ],
+    "all_strip_head_minus_crest_m": [
+     -3.9556024957238147,
+     -0.9423567039496561,
+     -0.19404320818305051,
+     -0.013887280281721058,
+     0.2296301032119601
+    ],
+    "worst_inverse_relative_error": 2.0649038035003286e-11
+   },
+   "planes": {
+    "stations": 45735,
+    "Q_all_insufficient": 558,
+    "Q_axis_insufficient": 5193,
+    "Q_requires_disconnected_strips": 4635,
+    "Q_all_weighted_shortfall": 0.034377732127688826,
+    "Q_axis_weighted_shortfall": 0.061236991499924114,
+    "no_crest_over_1nm": 4516,
+    "no_crest_over_1mm": 4568,
+    "accessible_deficit_exact_bed": 4057,
+    "accessible_deficit_plus_1mm": 4099,
+    "conditional_capacity_ratio_all": [
+     14.235556407983529,
+     360.0901940244615,
+     6004.946698352358,
+     75199.70589833803,
+     525716.8538760174
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0997585856323502,
+     227.90007201153182,
+     5580.738847774155,
+     74668.46908845092,
+     525716.8538760174
+    ],
+    "rise_to_crest_m": [
+     0.0012505129341121878,
+     0.7960895951425764,
+     2.957448245702789,
+     15.014180539594514,
+     56.21406800031144
+    ],
+    "all_strip_head_minus_crest_m": [
+     -3.153580135253492,
+     -0.8200613786525679,
+     -0.14278446205486126,
+     0.0023862319784664176,
+     0.2296301032119601
+    ],
+    "worst_inverse_relative_error": 5.712519346445788e-11
+   },
+   "changes": {
+    "all": {
+     "lost": 31,
+     "new": 330
+    },
+    "axis": {
+     "lost": 6614,
+     "new": 555
+    }
+   }
+  }
+ },
+ "recomputed": {
+  "edge": {
+   "1m": {
+    "stations": 45735,
+    "Q_all_insufficient": 33738,
+    "Q_axis_insufficient": 38151,
+    "Q_requires_disconnected_strips": 4413,
+    "Q_all_weighted_shortfall": 0.9747057824043245,
+    "Q_axis_weighted_shortfall": 0.981416318920452,
+    "no_crest_over_1nm": 13371,
+    "no_crest_over_1mm": 13722,
+    "accessible_deficit_exact_bed": 6594,
+    "accessible_deficit_plus_1mm": 6669,
+    "conditional_capacity_ratio_all": [
+     0.006656138890629519,
+     0.2009685937088954,
+     4.096526045902292,
+     33.4312735969415,
+     248.97653729803366
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     0.03693181942769993,
+     2.15744996280429,
+     32.95990918627459,
+     248.97653729803366
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.028589343831868064,
+     0.12959851373688913,
+     0.6898172570359975,
+     2.3237770613733915
+    ],
+    "all_strip_head_minus_crest_m": [
+     -0.07267911290684878,
+     0.02831315699988579,
+     0.2827626013230855,
+     1.0346533157920468,
+     1.250854188910072
+    ],
+    "worst_inverse_relative_error": 9.96469573522063e-12
+   },
+   "5m": {
+    "stations": 45735,
+    "Q_all_insufficient": 8476,
+    "Q_axis_insufficient": 19547,
+    "Q_requires_disconnected_strips": 11071,
+    "Q_all_weighted_shortfall": 0.6430970308734465,
+    "Q_axis_weighted_shortfall": 0.6790910938672278,
+    "no_crest_over_1nm": 13292,
+    "no_crest_over_1mm": 13369,
+    "accessible_deficit_exact_bed": 11130,
+    "accessible_deficit_plus_1mm": 11158,
+    "conditional_capacity_ratio_all": [
+     0.3875265871545242,
+     11.285225491979334,
+     229.4651586069832,
+     1868.8650084223975,
+     13918.211555006888
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     2.112343571726527,
+     121.29966194745879,
+     1839.5024500467327,
+     13918.211555006888
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.1434370454788807,
+     0.6492930153889832,
+     3.4490862851821475,
+     11.6188853068723
+    ],
+    "all_strip_head_minus_crest_m": [
+     -0.8497873080124121,
+     -0.12379765796192999,
+     0.031166328330741067,
+     0.22454055519204502,
+     0.5436773702979583
+    ],
+    "worst_inverse_relative_error": 2.7607693908748843e-11
+   },
+   "20m": {
+    "stations": 45735,
+    "Q_all_insufficient": 259,
+    "Q_axis_insufficient": 11252,
+    "Q_requires_disconnected_strips": 10993,
+    "Q_all_weighted_shortfall": 0.03166067193061879,
+    "Q_axis_weighted_shortfall": 0.08854891078249154,
+    "no_crest_over_1nm": 10677,
+    "no_crest_over_1mm": 10694,
+    "accessible_deficit_exact_bed": 10396,
+    "accessible_deficit_plus_1mm": 10408,
+    "conditional_capacity_ratio_all": [
+     18.12406406593446,
+     450.9929576689861,
+     7776.169279676495,
+     71138.9938128536,
+     525716.8538760174
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     102.86627434024963,
+     4237.786416395049,
+     70918.85876206466,
+     525716.8538760174
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.6476149973262295,
+     2.6897215425018826,
+     14.788591109905404,
+     56.21406800031144
+    ],
+    "all_strip_head_minus_crest_m": [
+     -3.9556024957238147,
+     -0.9423567039496561,
+     -0.19404320818305051,
+     -0.013887280281721058,
+     0.2296301032119601
+    ],
+    "worst_inverse_relative_error": 2.0649038035003286e-11
+   }
+  },
+  "planes": {
+   "1m": {
+    "stations": 30447,
+    "Q_all_insufficient": 24603,
+    "Q_axis_insufficient": 24626,
+    "Q_requires_disconnected_strips": 23,
+    "Q_all_weighted_shortfall": 0.9838928224739284,
+    "Q_axis_weighted_shortfall": 0.9840733854677721,
+    "no_crest_over_1nm": 4135,
+    "no_crest_over_1mm": 4349,
+    "accessible_deficit_exact_bed": 62,
+    "accessible_deficit_plus_1mm": 64,
+    "conditional_capacity_ratio_all": [
+     6.211856901525907e-18,
+     0.07876424070401444,
+     2.5982393063347575,
+     41.464885904114226,
+     241.41625498675054
+    ],
+    "conditional_capacity_ratio_axis": [
+     0.0,
+     0.07669596072509637,
+     2.5930364522903777,
+     41.464885904114226,
+     241.41625498675054
+    ],
+    "rise_to_crest_m": [
+     0.0,
+     0.04195863095624475,
+     0.1457383925843716,
+     0.8450293986115394,
+     2.3237770613733915
+    ],
+    "all_strip_head_minus_crest_m": [
+     -0.03434184129274911,
+     0.04508960757488545,
+     0.3574340891760393,
+     1.0925640282450964,
+     1.250996239005648
+    ],
+    "worst_inverse_relative_error": 1.2458700737738582e-11
+   },
+   "5m": {
+    "stations": 30447,
+    "Q_all_insufficient": 8894,
+    "Q_axis_insufficient": 9298,
+    "Q_requires_disconnected_strips": 404,
+    "Q_all_weighted_shortfall": 0.6843730029312242,
+    "Q_axis_weighted_shortfall": 0.6906339761445707,
+    "no_crest_over_1nm": 3821,
+    "no_crest_over_1mm": 3875,
+    "accessible_deficit_exact_bed": 463,
+    "accessible_deficit_plus_1mm": 470,
+    "conditional_capacity_ratio_all": [
+     0.0008594627923886063,
+     4.740546422835549,
+     147.06672390130063,
+     2330.519082665662,
+     13495.578925605696
+    ],
+    "conditional_capacity_ratio_axis": [
+     3.889449738177908e-18,
+     4.492118716360555,
+     146.1750202558183,
+     2330.519082665662,
+     13495.578925605696
+    ],
+    "rise_to_crest_m": [
+     8.526512829121202e-14,
+     0.21116147765305016,
+     0.7304887242993148,
+     4.20248526845802,
+     11.6188853068723
+    ],
+    "all_strip_head_minus_crest_m": [
+     -0.5763332773972446,
+     -0.0829944243301064,
+     0.05779597778424943,
+     0.25336576537269423,
+     0.5434861454470408
+    ],
+    "worst_inverse_relative_error": 4.187961089030523e-11
+   },
+   "20m": {
+    "stations": 30447,
+    "Q_all_insufficient": 323,
+    "Q_axis_insufficient": 1822,
+    "Q_requires_disconnected_strips": 1499,
+    "Q_all_weighted_shortfall": 0.03291982607011808,
+    "Q_axis_weighted_shortfall": 0.06593142897238269,
+    "no_crest_over_1nm": 1375,
+    "no_crest_over_1mm": 1385,
+    "accessible_deficit_exact_bed": 1198,
+    "accessible_deficit_plus_1mm": 1211,
+    "conditional_capacity_ratio_all": [
+     12.324853685523186,
+     266.89153903973755,
+     5541.938441592002,
+     88330.19640284,
+     483270.0642307521
+    ],
+    "conditional_capacity_ratio_axis": [
+     5.283824464325545,
+     218.18683420584682,
+     5341.160212731147,
+     88330.19640284,
+     483270.0642307521
+    ],
+    "rise_to_crest_m": [
+     0.12621652709535758,
+     0.9292855618690794,
+     3.115401950169497,
+     17.189616643025513,
+     56.21406800031144
+    ],
+    "all_strip_head_minus_crest_m": [
+     -3.2025682952862207,
+     -0.849101892177913,
+     -0.17205303473747613,
+     0.0008312645236498614,
+     0.22953295094002435
+    ],
+    "worst_inverse_relative_error": 4.612688009331123e-11
+   }
+  }
+ },
+ "severe": {
+  "edge_excess": [
+   {
+    "donor": 119965,
+    "fraction": 0.25,
+    "radius_m": 7.312673091888428,
+    "Q_m3s": 4.398143290549086,
+    "donor_xy": [
+     11688.34219601451,
+     6199.184365776737
+    ],
+    "edge": {
+     "crest_rise_m": 0.014313866942802456,
+     "all_max": 0.00863935788008435,
+     "axis_max": 0.00863935788008435,
+     "head_excess_m": 0.4463515647972316
+    },
+    "planes": {
+     "crest_rise_m": 0.014313866942802456,
+     "all_max": 0.00863935788008435,
+     "axis_max": 0.00863935788008435,
+     "head_excess_m": 0.4463515647972316
+    }
+   },
+   {
+    "donor": 119965,
+    "fraction": 0.5,
+    "radius_m": 7.312708377838135,
+    "Q_m3s": 4.398143290549086,
+    "donor_xy": [
+     11688.34219601451,
+     6199.184365776737
+    ],
+    "edge": {
+     "crest_rise_m": 0.014313936011992379,
+     "all_max": 0.008639462099764069,
+     "axis_max": 0.008639462099764069,
+     "head_excess_m": 0.4463503604473722
+    },
+    "planes": {
+     "crest_rise_m": 0.014313936011992379,
+     "all_max": 0.008639462099764069,
+     "axis_max": 0.008639462099764069,
+     "head_excess_m": 0.4463503604473722
+    }
+   },
+   {
+    "donor": 119965,
+    "fraction": 0.75,
+    "radius_m": 7.312743663787842,
+    "Q_m3s": 4.398143290549086,
+    "donor_xy": [
+     11688.34219601451,
+     6199.184365776737
+    ],
+    "edge": {
+     "crest_rise_m": 0.014314005081179637,
+     "all_max": 0.008639566320198518,
+     "axis_max": 0.008639566320198518,
+     "head_excess_m": 0.44634915610445214
+    },
+    "planes": {
+     "crest_rise_m": 0.014314005081179637,
+     "all_max": 0.008639566320198518,
+     "axis_max": 0.008639566320198518,
+     "head_excess_m": 0.44634915610445214
+    }
+   }
+  ],
+  "edge_rate": [
+   {
+    "donor": 86881,
+    "fraction": 0.25,
+    "radius_m": 7.316174268722534,
+    "Q_m3s": 4.403904695919571,
+    "donor_xy": [
+     11761.153061777408,
+     5415.321781767008
+    ],
+    "edge": {
+     "crest_rise_m": 0.5755879780243762,
+     "all_max": 4.046642124018051,
+     "axis_max": 4.046642124018051,
+     "head_excess_m": 0.019710371011163685
+    },
+    "planes": {
+     "crest_rise_m": 0.5755879780243762,
+     "all_max": 4.046642124018051,
+     "axis_max": 4.046642124018051,
+     "head_excess_m": 0.019710371011163685
+    }
+   },
+   {
+    "donor": 86881,
+    "fraction": 0.5,
+    "radius_m": 7.3161773681640625,
+    "Q_m3s": 4.403904695919571,
+    "donor_xy": [
+     11761.153061777408,
+     5415.321781767008
+    ],
+    "edge": {
+     "crest_rise_m": 0.5755882218677002,
+     "all_max": 4.044772448868873,
+     "axis_max": 4.044772448868873,
+     "head_excess_m": 0.019948628533215107
+    },
+    "planes": {
+     "crest_rise_m": 0.5755882218677002,
+     "all_max": 4.044772448868873,
+     "axis_max": 4.044772448868873,
+     "head_excess_m": 0.019948628533215107
+    }
+   },
+   {
+    "donor": 86881,
+    "fraction": 0.75,
+    "radius_m": 7.316180229187012,
+    "Q_m3s": 4.403904695919571,
+    "donor_xy": [
+     11761.153061777408,
+     5415.321781767008
+    ],
+    "edge": {
+     "crest_rise_m": 0.4748258195290433,
+     "all_max": 2.5173495134493677,
+     "axis_max": 2.5173495134493677,
+     "head_excess_m": 0.11172213826362098
+    },
+    "planes": {
+     "crest_rise_m": 0.4748258195290433,
+     "all_max": 2.5173495134493677,
+     "axis_max": 2.5173495134493677,
+     "head_excess_m": 0.11172213826362098
+    }
+   }
+  ],
+  "planes_excess": [
+   {
+    "donor": 119965,
+    "fraction": 0.25,
+    "radius_m": 7.312673091888428,
+    "Q_m3s": 4.398143290549086,
+    "donor_xy": [
+     11688.34219601451,
+     6199.184365776737
+    ],
+    "edge": {
+     "crest_rise_m": 0.014313866942802456,
+     "all_max": 0.00863935788008435,
+     "axis_max": 0.00863935788008435,
+     "head_excess_m": 0.4463515647972316
+    },
+    "planes": {
+     "crest_rise_m": 0.014313866942802456,
+     "all_max": 0.00863935788008435,
+     "axis_max": 0.00863935788008435,
+     "head_excess_m": 0.4463515647972316
+    }
+   },
+   {
+    "donor": 119965,
+    "fraction": 0.5,
+    "radius_m": 7.312708377838135,
+    "Q_m3s": 4.398143290549086,
+    "donor_xy": [
+     11688.34219601451,
+     6199.184365776737
+    ],
+    "edge": {
+     "crest_rise_m": 0.014313936011992379,
+     "all_max": 0.008639462099764069,
+     "axis_max": 0.008639462099764069,
+     "head_excess_m": 0.4463503604473722
+    },
+    "planes": {
+     "crest_rise_m": 0.014313936011992379,
+     "all_max": 0.008639462099764069,
+     "axis_max": 0.008639462099764069,
+     "head_excess_m": 0.4463503604473722
+    }
+   },
+   {
+    "donor": 119965,
+    "fraction": 0.75,
+    "radius_m": 7.312743663787842,
+    "Q_m3s": 4.398143290549086,
+    "donor_xy": [
+     11688.34219601451,
+     6199.184365776737
+    ],
+    "edge": {
+     "crest_rise_m": 0.014314005081179637,
+     "all_max": 0.008639566320198518,
+     "axis_max": 0.008639566320198518,
+     "head_excess_m": 0.44634915610445214
+    },
+    "planes": {
+     "crest_rise_m": 0.014314005081179637,
+     "all_max": 0.008639566320198518,
+     "axis_max": 0.008639566320198518,
+     "head_excess_m": 0.44634915610445214
+    }
+   }
+  ],
+  "planes_rate": [
+   {
+    "donor": 86881,
+    "fraction": 0.25,
+    "radius_m": 7.316174268722534,
+    "Q_m3s": 4.403904695919571,
+    "donor_xy": [
+     11761.153061777408,
+     5415.321781767008
+    ],
+    "edge": {
+     "crest_rise_m": 0.5755879780243762,
+     "all_max": 4.046642124018051,
+     "axis_max": 4.046642124018051,
+     "head_excess_m": 0.019710371011163685
+    },
+    "planes": {
+     "crest_rise_m": 0.5755879780243762,
+     "all_max": 4.046642124018051,
+     "axis_max": 4.046642124018051,
+     "head_excess_m": 0.019710371011163685
+    }
+   },
+   {
+    "donor": 86881,
+    "fraction": 0.5,
+    "radius_m": 7.3161773681640625,
+    "Q_m3s": 4.403904695919571,
+    "donor_xy": [
+     11761.153061777408,
+     5415.321781767008
+    ],
+    "edge": {
+     "crest_rise_m": 0.5755882218677002,
+     "all_max": 4.044772448868873,
+     "axis_max": 4.044772448868873,
+     "head_excess_m": 0.019948628533215107
+    },
+    "planes": {
+     "crest_rise_m": 0.5755882218677002,
+     "all_max": 4.044772448868873,
+     "axis_max": 4.044772448868873,
+     "head_excess_m": 0.019948628533215107
+    }
+   },
+   {
+    "donor": 86881,
+    "fraction": 0.75,
+    "radius_m": 7.316180229187012,
+    "Q_m3s": 4.403904695919571,
+    "donor_xy": [
+     11761.153061777408,
+     5415.321781767008
+    ],
+    "edge": {
+     "crest_rise_m": 0.4748258195290433,
+     "all_max": 2.5173495134493677,
+     "axis_max": 2.5173495134493677,
+     "head_excess_m": 0.11172213826362098
+    },
+    "planes": {
+     "crest_rise_m": 0.4748258195290433,
+     "all_max": 2.5173495134493677,
+     "axis_max": 2.5173495134493677,
+     "head_excess_m": 0.11172213826362098
+    }
+   }
+  ],
+  "new_axis_failures": []
+ }
+}

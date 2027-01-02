@@ -1,0 +1,14 @@
+{
+  "build": "a9c62cdc40e38575c1fa3a97f9bbc8f6869222b9be12d5e4a03676b293199e31",
+  "test": "f0be331d394602ed7e357b03b8071a1a87f97829df3614bf4e7bbe2a5415b84c",
+  "count": 96,
+  "totals": {
+    "positive": 3948,
+    "rock": 3271,
+    "crossing": 2733,
+    "wrong": 0,
+    "over": 0
+  },
+  "max_passes": 5,
+  "peak_m": 2.842170943040401e-14
+}

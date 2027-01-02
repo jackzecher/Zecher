@@ -1,0 +1,12 @@
+# Second observer pass
+
+Two issues in [the first implementation](https://github.com/jackzecher/Zecher/commit/325a161f1b3642e3e33511eaf8303fcffab2fd49) were identified in independent review on 1 January 2027, before rendering. The original grades and prospective samples stay in the record.
+
+* A non-increasing filled surface and a 5 cm pond classifier limit the possible rise on a newly classified dry edge. A zero count above 8 cm on those links is a consistency check only. Retain every opening warning. Add the count, annual flow weight, spill depth, ice and location of all closing bed rises greater than 8 cm on **all** terrestrial reaches with at least 30 L/s. Report the fraction of that network assigned to ponds. Compare local inputs and deliveries on both routes. Rebuild annual supply from weather, prior groundwater, cover and ice, independently of saved runoff. Deliberately scale all runoff and downstream water by ten and require the independent calculation to reject it.
+* The earlier six witnesses per seed use the [viewer frame](../../validation/fine.py). Recover the offsets from the published hydrograph manifests. The raw terrain comparison also included reference DSM locations in New Zealand. Remove only those from the island revisit list. Retain model locations, add archived ice, bank and marine defects and record the distance to the nearest present vertex. Reject a displacement above 60 m. Keep the original independently selected twelve area, twelve environment and eight worst points. The revised coordinates replace only the invalid prior-site registration.
+
+Also inspect the rock floor within 1,500 m of (21500, 17300) on 281115 at stages 4 through 6. Report cover separately and retain ponded, marine and glaciated samples. No adjustment to the terrain follows from any coordinate.
+
+## Next formation experiment
+
+Hold the I1 seeds, chronology, integrated river law, generation flags and all other inputs fixed. On a disposable build, use [the reviewed inland correction](../numerics/pond_stage.py) throughout the 11 million years. Recalculate terrestrial standing water between mouth delivery and sediment spreading. Block spreading faces incident on grounded ice. Keep the inherited marine rule, including its limitations. Compare bare and gently sloping ground, original grade warnings at each interval, all-mode bed rises and the distribution of ponding. Keep the worst events, including any transient excessive deposition. A changed bed is a new realization. Identical vertex IDs are not generally the same place after remeshing.

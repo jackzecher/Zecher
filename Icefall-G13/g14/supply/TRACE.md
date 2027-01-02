@@ -1,0 +1,16 @@
+# Following the water across a divide
+
+January 1, 2027. Prespecified after the annual mobile-head experiment on 321492 showed measurable differences along 22.5 km of previously visible river. Keep both development islands and every first ocean receiver. Hold rainfall, reservoir draw, evaporation, transmissivity, terrain, surface paths and computed fluxes fixed. No new water, outlet or landform may be introduced.
+
+The annual budget assigns each mobile cell to its downstream surface outlet. Summing groundwater crossing the boundary counts repeated entries. Net groundwater imports can also hide a simultaneous exchange between two catchments. How much water actually originated as slow release from land draining to a different outlet? What share went straight to sea? What would change if subsurface transfer across divides did not occur?
+
+## Test
+
+* Follow a passive origin tag on exactly the steady-head directed faces. The graph is acyclic because each positive transfer has a strictly lower head at its destination. Split tags by the measured outward volumes, including local return at the cap, assuming complete mixing within each cell. Any water returning to the surface follows the original surface receiver network. A direct ocean arrival stops. No tracer result may update the solver.
+* Use independently reconstructed local reservoir releases, including the signed change in storage. Check the recovered source volume, each received cell total and each terminal outlet total before interpreting tags. Normalize only the outgoing tracer fractions. Bound the resulting discrepancy from the original returns by the total absolute residual of all local flux balances. Flag missing destinations or unbalanced sinks. Carry fast runoff separately.
+* Compare the entire source-by-destination matrix, its diagonal, sum of positive net changes, gross boundary traffic and one-pass marine exits. Report any difference between gross boundary traffic, foreign origin and net reassignment. A basin is defined by a single first marine node at this resolution. Adjacent nodes can belong to the same real bay. These stats cannot be read as an independent count of real rivers.
+* Provide a reverse calculation for an arbitrary selected terrestrial receiver. Its upstream surface contributors and all recharge origins reaching them must recover the actual selected discharge. Test deterministic selection by rank from both islands, dry controls, multi-path mixing and an explicit double crossing with no net transfer. An additional displacement of a groundwater path is a possible supply change, never a demonstration of a perennial stream. Account for path length without assigning a transit time. Conserve shared head boundaries, reject active cycles and invalid contacts.
+
+## Scope
+
+The labels track where slow water was released by the annual local soil reservoir. The locations of precipitation in earlier years are unresolved. Complete mixing is a tracer assumption. The no-transfer comparison is the existing no-lateral-transport control, which also removes within-basin redistribution. No lateral transfer would be reversible evidence of a different route, without implying a physical impermeable divide. The equilibrium head approximation, prescribed one-way pond stage and lack of transient reinfiltration carry over from [the annual experiment](PLAN.md).

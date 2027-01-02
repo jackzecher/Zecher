@@ -1,0 +1,710 @@
+{
+ "seed": 281115,
+ "code": {
+  "rounding.py": "e1936db75e61c635144b5275207bed2d00371c112159b1bd693991fc0d432e0c",
+  "water.py": "cb635a598ca1b3038f776d6887fd839f55fd6645d1f919e9fed6192c501dc6dc",
+  "storage.cpp": "aa12f4592f8a69192c31355ff5e494e2be1def4b9e0069a2facc841e6201f4ac",
+  "windows.py": "e961d98d7c868d7e07ebd2500c94a08f0c45a7a7ad34c1726f55f339ed70514e",
+  "pulses.py": "565a75209d3a25247c5468102ac2f97bf5069d61af4699df9ac2d32cde289194",
+  "terrain.py": "8ec1d84ab364ead04e6323f40fd9884a6f70e693b286546fc176ec4e398adf32",
+  "ROUNDING.md": "d4051e5cf990dd350d3a81e28a3d25ec485799b044f47de5e8e06b05811ec9de"
+ },
+ "checked": {
+  "pulses": 120,
+  "refined": 12,
+  "diversion/pulses": 6
+ },
+ "protocol": "d4051e5cf990dd350d3a81e28a3d25ec485799b044f47de5e8e06b05811ec9de",
+ "replays": [
+  {
+   "label": "draw1",
+   "case": "ref",
+   "radius": 120,
+   "division": 2,
+   "dt": 0.5,
+   "original_flags": 2,
+   "independent_flags": 2,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    3.227291821984422e-15,
+    2.215692976809779e-15,
+    2.1036772668063215e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.8634724839594607e-20,
+    2.710505431213761e-20
+   ],
+   "group": "pulses",
+   "signature": "2c09f88ee9a376adad7fbe1c2664e739159b024189d3b0e1ea25a66dbaec1760"
+  },
+  {
+   "label": "draw1",
+   "case": "ref",
+   "radius": 120,
+   "division": 2,
+   "dt": 1.0,
+   "original_flags": 2,
+   "independent_flags": 2,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    2.3179132607984712e-15,
+    1.6301193014511918e-15,
+    1.2324429662073623e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.0164395367051604e-20,
+    1.3552527156068805e-20
+   ],
+   "group": "pulses",
+   "signature": "c73f70e9a705ef31f157bf62a15d345e1ee8ce28fc67c44c1ceb50f4d65982d2"
+  },
+  {
+   "label": "draw3",
+   "case": "ref",
+   "radius": 120,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 11,
+   "independent_flags": 11,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    4.173624582620355e-15,
+    3.508163114094136e-15,
+    2.6707032003693545e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.1011428314305904e-20,
+    6.776263578034403e-21
+   ],
+   "group": "pulses",
+   "signature": "e2944445fe0b1a65b4e3e9d28474fac5c1c22d9ac3236de4130690129e080cb4"
+  },
+  {
+   "label": "draw3",
+   "case": "ref",
+   "radius": 120,
+   "division": 4,
+   "dt": 1.0,
+   "original_flags": 8,
+   "independent_flags": 8,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    3.054379725849827e-15,
+    2.950963807346851e-15,
+    1.8725186517938194e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    4.235164736271502e-21,
+    1.0164395367051604e-20
+   ],
+   "group": "pulses",
+   "signature": "75b314f7bbd850431e6d6283ca02c764e7ee5940123aeb8cbe27ceb2a42bf4f9"
+  },
+  {
+   "label": "draw3",
+   "case": "free",
+   "radius": 60,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 0,
+   "independent_flags": 0,
+   "pressure_outliers": [
+    {
+     "ratio": 0.9333333333333333,
+     "max_depth_m": 1.7031839360032601e-108,
+     "width_m": 1.5964820665909636e-107,
+     "pressure": 7.4e-323,
+     "momentum": 7e-323,
+     "pressure_decimal": "7.5693149176e-323",
+     "momentum_decimal": "6.7282799268e-323",
+     "momentum_ratio_decimal": "0.888888888888889",
+     "pressure_error_subnormal_steps": 0.32046395320971033,
+     "momentum_error_subnormal_steps": 0.3818098193691464
+    }
+   ],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 629
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    1.6521848512402095e-15,
+    9.418070032158047e-16,
+    1.0040066874914714e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.4823076576950256e-21,
+    1.6940658945086007e-21
+   ],
+   "group": "pulses",
+   "signature": "26209ad23f0e62fded64cd3066405f7790cee111d247832b2ff9beb5f5f97a96"
+  },
+  {
+   "label": "draw4",
+   "case": "ref",
+   "radius": 120,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 8,
+   "independent_flags": 8,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    4.116843706482783e-15,
+    3.83544841697284e-15,
+    1.90466334867351e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    7.623296525288703e-21,
+    3.3881317890172014e-21
+   ],
+   "group": "pulses",
+   "signature": "ce8b77127ef1bc33b17b509cf1eb34add2abaa489a7a76860b8b4e520dcf3fe7"
+  },
+  {
+   "label": "draw4",
+   "case": "ref",
+   "radius": 120,
+   "division": 4,
+   "dt": 1.0,
+   "original_flags": 2,
+   "independent_flags": 2,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    2.5893731340464517e-15,
+    1.8523105208612817e-15,
+    1.7692795590676807e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    2.541098841762901e-21,
+    1.0164395367051604e-20
+   ],
+   "group": "pulses",
+   "signature": "c01c742fe6934506d465f1408910b5c8558c634a170555d8c5582aa6f70cc4b0"
+  },
+  {
+   "label": "draw4",
+   "case": "free",
+   "radius": 60,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 0,
+   "independent_flags": 0,
+   "pressure_outliers": [
+    {
+     "ratio": 0.9230769230769231,
+     "max_depth_m": 2.1458772928133102e-108,
+     "width_m": 8.62425151331623e-108,
+     "pressure": 6.4e-323,
+     "momentum": 6e-323,
+     "pressure_decimal": "6.4908355653e-323",
+     "momentum_decimal": "5.7696316136e-323",
+     "momentum_ratio_decimal": "0.888888888888889",
+     "pressure_error_subnormal_steps": 0.13759744267299975,
+     "momentum_error_subnormal_steps": 0.32213560651288914
+    }
+   ],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 597
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    1.0602110652567767e-15,
+    9.75318571400934e-16,
+    6.550854992301151e-16
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    4.235164736271502e-22,
+    6.776263578034403e-21
+   ],
+   "group": "pulses",
+   "signature": "570b2a98cd8a007f8fded8905bd2324ba381823652eacd3a5e24d62b62e13a08"
+  },
+  {
+   "label": "draw4",
+   "case": "ref",
+   "radius": 60,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 2,
+   "independent_flags": 2,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    3.9700384456334155e-15,
+    2.0694444043014407e-15,
+    1.846918549777382e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.9058241313221758e-21,
+    3.3881317890172014e-21
+   ],
+   "group": "pulses",
+   "signature": "1ae1bbdc582b28d8407be16a59f8676bf3c51be9a9827bf18c9007c24fb38b5e"
+  },
+  {
+   "label": "draw4",
+   "case": "reverse",
+   "radius": 60,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 3,
+   "independent_flags": 3,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    3.8778597448364245e-15,
+    1.9432586428012074e-15,
+    1.2767086382114784e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.5881867761018131e-21,
+    1.3552527156068805e-20
+   ],
+   "group": "pulses",
+   "signature": "ed3dff905d0d5cae7241c3ddd5e57ce337037235b0a6756af5d4dcbd347e104d"
+  },
+  {
+   "label": "draw4",
+   "case": "surge",
+   "radius": 60,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 1,
+   "independent_flags": 1,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    3.3106607637158546e-15,
+    1.6891599278721426e-15,
+    1.1108074260170272e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    7.623296525288703e-21,
+    6.776263578034403e-20
+   ],
+   "group": "pulses",
+   "signature": "7f7c17e7a43410d11a15c2b86e917b7ad3c78ac0846041e7d809de5957096b5d"
+  },
+  {
+   "label": "draw4",
+   "case": "ref",
+   "radius": 60,
+   "division": 4,
+   "dt": 1.0,
+   "original_flags": 2,
+   "independent_flags": 2,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    2.9247306659166717e-15,
+    1.6127947099332912e-15,
+    1.0430489022498886e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.6940658945086007e-21,
+    6.776263578034403e-21
+   ],
+   "group": "pulses",
+   "signature": "cc240a3da65ae5455737f5e3efba9baa8090266d635449275a531121745622ab"
+  },
+  {
+   "label": "peakCross",
+   "case": "free",
+   "radius": 60,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 0,
+   "independent_flags": 0,
+   "pressure_outliers": [
+    {
+     "ratio": 1.0,
+     "max_depth_m": 1.7031839360032601e-108,
+     "width_m": 4.678402894068086e-108,
+     "pressure": 2e-323,
+     "momentum": 2e-323,
+     "pressure_decimal": "2.2181461075e-323",
+     "momentum_decimal": "1.9716854289e-323",
+     "momentum_ratio_decimal": "0.888888888888889",
+     "pressure_error_subnormal_steps": 0.4895777031942134,
+     "momentum_error_subnormal_steps": 0.009264263827365862
+    }
+   ],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 669
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    1.427998545765494e-15,
+    9.934957765010359e-16,
+    6.949840287128812e-16
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    1.5881867761018131e-22,
+    3.3881317890172014e-21
+   ],
+   "group": "pulses",
+   "signature": "2ff1b5d8eb7761bf44dcb17e1a6f239286224b5a3ab99974f15ec805502a36f3"
+  },
+  {
+   "label": "draw1",
+   "case": "refine",
+   "radius": 60,
+   "division": 8,
+   "dt": 0.25,
+   "original_flags": 2,
+   "independent_flags": 2,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    6.919952432047233e-15,
+    2.6495620647026894e-15,
+    2.4104724288165697e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    7.623296525288703e-21,
+    3.3881317890172014e-20
+   ],
+   "group": "refined",
+   "signature": "e31cb327d1dba2cca685bd783416ce2784d0ce68f68696f89afcc561e703ec82"
+  },
+  {
+   "label": "draw1",
+   "case": "refine",
+   "radius": 60,
+   "division": 16,
+   "dt": 0.125,
+   "original_flags": 14,
+   "independent_flags": 14,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    8.347340284253364e-15,
+    7.992806114007354e-15,
+    3.653270340875933e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    9.317362419797304e-21,
+    4.0657581468206416e-20
+   ],
+   "group": "refined",
+   "signature": "ddd2863e2119c74438f470cec51b0bff44c6ca4fcc4aa2f5a9300dab9b7062c0"
+  },
+  {
+   "label": "peakCross",
+   "case": "refine",
+   "radius": 60,
+   "division": 8,
+   "dt": 0.5,
+   "original_flags": 1,
+   "independent_flags": 1,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    2.4288721802105217e-15,
+    1.630386059343979e-15,
+    1.3297910914203838e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    2.6469779601696886e-22,
+    2.117582368135751e-21
+   ],
+   "group": "refined",
+   "signature": "0918e321f8cad553aa395b0377f4dc3aba7a1937ac4cb72e3e774ee94ce610f1"
+  },
+  {
+   "label": "peakCross",
+   "case": "refine",
+   "radius": 60,
+   "division": 16,
+   "dt": 0.125,
+   "original_flags": 8,
+   "independent_flags": 8,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    2.815797164826758e-14,
+    3.5001240095516594e-15,
+    2.0510155582603676e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    3.044024654195142e-22,
+    2.117582368135751e-21
+   ],
+   "group": "refined",
+   "signature": "0aa9f96830390256a304e170496575edf3f8baa83d7af1d3e2b8668c0b3f0942"
+  },
+  {
+   "label": "separation",
+   "case": "ref",
+   "radius": 120,
+   "division": 4,
+   "dt": 0.5,
+   "original_flags": 1,
+   "independent_flags": 1,
+   "pressure_outliers": [],
+   "pressure_evaluations": [
+    {
+     "zeros": 0,
+     "subnormal": 0
+    },
+    {
+     "zeros": 0,
+     "subnormal": 0
+    }
+   ],
+   "separated_recovery_max_ratio": [
+    4.017859819826755e-15,
+    3.659813739574125e-15,
+    2.1981405795793014e-15
+   ],
+   "separated_recovery_large": [
+    0,
+    0,
+    0
+   ],
+   "final_deposit_difference_m3": [
+    5.505714157152952e-21,
+    1.0164395367051604e-20
+   ],
+   "group": "diversion/pulses",
+   "signature": "ec5624f0bb1a1f775bce6f2bf2f8e04b61537f60d8d83dc365ab21f27123f153"
+  }
+ ],
+ "details": {
+  "281115-cells-0.json": "d01e52f95432c4b076ae28bc5460b15480a6cb9eb5dcb1df84b3f5429ffef4de"
+ }
+}

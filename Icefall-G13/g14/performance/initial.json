@@ -1,0 +1,197 @@
+{
+ "modes": [
+  "shore",
+  "grid",
+  "edges",
+  "slides",
+  "drift"
+ ],
+ "steps": 3,
+ "note": "Development trial. Independent process per case, with cProfile. Stock ran first. Host load varied markedly. Each timing pair is stock then candidate. These timings include substantial slowdowns and cannot establish a speedup.",
+ "records": [
+  {
+   "seed": 281115,
+   "stage": 2,
+   "nodes": 37881,
+   "pitch": 120.0,
+   "years": 5000.0,
+   "source": "8c2250516e663af6e47d3cbdf5305be499caca4ab22792256f5a3dba3f7bacbf",
+   "matches": 275,
+   "stock_sha256": "f54aa176ecc421bb71608e39d2d714d11642d63ea1bd94ab94b2c670e88598a0",
+   "candidate_sha256": "f54aa176ecc421bb71608e39d2d714d11642d63ea1bd94ab94b2c670e88598a0",
+   "cpu_s": [
+    1.6679634009999997,
+    3.712173369999995
+   ],
+   "wall_s": [
+    1.668061527005193,
+    4.665356930003327
+   ],
+   "peak_KiB": [
+    446276,
+    445772
+   ]
+  },
+  {
+   "seed": 281115,
+   "stage": 3,
+   "nodes": 131600,
+   "pitch": 60.0,
+   "years": 1750.0,
+   "source": "09d870143737074c733ed7b341afc0005c8e16e45e6f0cf8351086671b03ca62",
+   "matches": 275,
+   "stock_sha256": "fcedd72672c8cfe647fd5371ddcc56e7fdb15e6a56e1b0c98e338abf6d9eeb58",
+   "candidate_sha256": "fcedd72672c8cfe647fd5371ddcc56e7fdb15e6a56e1b0c98e338abf6d9eeb58",
+   "cpu_s": [
+    4.009966036999998,
+    9.825775797999995
+   ],
+   "wall_s": [
+    4.0100206960014475,
+    11.423907858006714
+   ],
+   "peak_KiB": [
+    445744,
+    445752
+   ]
+  },
+  {
+   "seed": 281115,
+   "stage": 4,
+   "nodes": 376024,
+   "pitch": 30.0,
+   "years": 750.0,
+   "source": "93a0ce4918421971d40b1903e7fe0da375ae379d5f2a866c954122839ab8ce36",
+   "matches": 282,
+   "stock_sha256": "32384dcd7692352689d0a9822e04eae6e1b2cd047355d3c572aab07f128edbae",
+   "candidate_sha256": "32384dcd7692352689d0a9822e04eae6e1b2cd047355d3c572aab07f128edbae",
+   "cpu_s": [
+    27.548970681000004,
+    27.499457188000004
+   ],
+   "wall_s": [
+    27.6613105610013,
+    30.261461999001767
+   ],
+   "peak_KiB": [
+    630384,
+    611480
+   ]
+  },
+  {
+   "seed": 281115,
+   "stage": 5,
+   "nodes": 376024,
+   "pitch": 30.0,
+   "years": 500.0,
+   "source": "1dd50b89477de0118796a38caf7c1530ca0110b79898542bb48d0fb1f9b70711",
+   "matches": 282,
+   "stock_sha256": "290a0a5853c04f60ebf2dc0402460273402aa8390e94f9dd1d980f570cf07c1b",
+   "candidate_sha256": "290a0a5853c04f60ebf2dc0402460273402aa8390e94f9dd1d980f570cf07c1b",
+   "cpu_s": [
+    19.103214751000003,
+    29.128064709999997
+   ],
+   "wall_s": [
+    19.59830767999665,
+    35.6637845999976
+   ],
+   "peak_KiB": [
+    623356,
+    596912
+   ]
+  },
+  {
+   "seed": 321492,
+   "stage": 2,
+   "nodes": 37914,
+   "pitch": 120.0,
+   "years": 5000.0,
+   "source": "0c4c0de31db8d18559a5b8df5772bbe0f0dd9ac04e83f39923572c44e25fb811",
+   "matches": 275,
+   "stock_sha256": "f9b31f8de3e996ad0a5664763727f2d1dce9610ca9b9e0a337a4eef9c8465a35",
+   "candidate_sha256": "f9b31f8de3e996ad0a5664763727f2d1dce9610ca9b9e0a337a4eef9c8465a35",
+   "cpu_s": [
+    2.655671905000002,
+    4.686502649999994
+   ],
+   "wall_s": [
+    2.7181307830069272,
+    5.683022099001391
+   ],
+   "peak_KiB": [
+    442844,
+    442232
+   ]
+  },
+  {
+   "seed": 321492,
+   "stage": 3,
+   "nodes": 115782,
+   "pitch": 60.0,
+   "years": 1750.0,
+   "source": "36ebf236f5ab9eaa9122303b4887f240ec501c055789e506e2884119dc774ded",
+   "matches": 275,
+   "stock_sha256": "e6a676276a919fd52a93b6ef94e81a1575488e1e45933a401080f85c44e0f599",
+   "candidate_sha256": "e6a676276a919fd52a93b6ef94e81a1575488e1e45933a401080f85c44e0f599",
+   "cpu_s": [
+    3.1027265050000015,
+    8.175168050000003
+   ],
+   "wall_s": [
+    3.102804518999619,
+    10.568094525999186
+   ],
+   "peak_KiB": [
+    442556,
+    442328
+   ]
+  },
+  {
+   "seed": 321492,
+   "stage": 4,
+   "nodes": 307119,
+   "pitch": 30.0,
+   "years": 750.0,
+   "source": "4fbbff013cbff1de2eabd585cd0bbb3e9d434b4481ef26c37fcdfc6f3f6e9363",
+   "matches": 282,
+   "stock_sha256": "1b0a231d8419b5830ff6216e93f0eceb7eb13076c86ca274fb415502b7745be6",
+   "candidate_sha256": "1b0a231d8419b5830ff6216e93f0eceb7eb13076c86ca274fb415502b7745be6",
+   "cpu_s": [
+    16.005843007000003,
+    26.115077155
+   ],
+   "wall_s": [
+    16.050450356997317,
+    28.96533127499788
+   ],
+   "peak_KiB": [
+    541852,
+    526520
+   ]
+  },
+  {
+   "seed": 321492,
+   "stage": 5,
+   "nodes": 307119,
+   "pitch": 30.0,
+   "years": 500.0,
+   "source": "02a26419e35e0622b75145bf261c2393c2648c9b17abda8ffc826a8e271d9c37",
+   "matches": 282,
+   "stock_sha256": "7a47184fc8ac361b762da6a74b853cfc465aedc3d72cef2d9d35c3c2e5872beb",
+   "candidate_sha256": "7a47184fc8ac361b762da6a74b853cfc465aedc3d72cef2d9d35c3c2e5872beb",
+   "cpu_s": [
+    11.359601336999997,
+    24.167961663000007
+   ],
+   "wall_s": [
+    11.90077612600362,
+    30.885428701003548
+   ],
+   "peak_KiB": [
+    541840,
+    514340
+   ]
+  }
+ ]
+}

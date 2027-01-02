@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island Skeleton · Shoreline atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 31 8 21 15 20 25 7 31 16 39 21 46 32 35 41 12 39Z"/><path d="M9 30 14 24 19 23 25 15 31 22 37 25 39 31 32 36 16 35Z"/><path d="m17 30 5-4 3-5 6 6 2 4-9 1Z"/></svg><div><b>Island Skeleton</b><small>Shoreline atlas</small></div></div>
+ <div class="controls">
+ <label>Development seed<select id="seed"><option>321492</option><option>281115</option></select></label>
+ <label>Time before present<select id="date"></select></label>
+ </div>
+</header>
+<main>
+ <section id="stage">
+ <div class="pair">
+  <label><span>A</span><select id="a" aria-label="Terrain on left"></select></label>
+  <label><span>B</span><select id="b" aria-label="Terrain on right"></select></label>
+ </div>
+ <div id="frame">
+  <canvas id="scene" tabindex="0" aria-label="Drag the terrain to pan. Click a point to inspect. Use arrow keys to pan and plus and minus to zoom."></canvas>
+  <canvas id="marks" aria-hidden="true"></canvas>
+  <div id="grip"><button aria-label="Drag to compare terrain" id="handle">‹&nbsp;›</button></div>
+  <div id="note" role="status">Reading the saved mesh…</div>
+  <div class="tools"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="reset">Fit</button></div>
+  <div class="plate">
+   <div class="legend"><span>−1 km</span><i></i><span>Sea</span><i></i><span>1.6 km</span></div>
+   <small id="scale"></small>
+  </div>
+ </div>
+ <div class="actions">
+  <label><input type="checkbox" id="warn"><span class="dot"></span>Uphill links</label>
+  <label><input type="checkbox" id="net">River network</label>
+  <label><input type="checkbox" id="tilt">Oblique · 4× land</label>
+  <button id="swap" title="Exchange left and right">Swap A / B</button>
+ </div>
+ <div class="stats" id="stats"></div>
+ </section>
+ <aside>
+  <div class="micro">Selected vertex <span id="number"></span></div>
+  <h1 id="change">Elevation change</h1>
+  <p id="coordinates"></p>
+  <div id="read"></div>
+  <div class="micro">Through the inherited step</div>
+  <div id="sequence"></div>
+  <div class="micro">Alternative endings</div>
+  <div id="treatments"></div>
+  <p id="packet"></p>
+  <div class="jumps"><button id="feature">Largest wet-map shift</button><button id="river">Highest-flow warning</button></div>
+ </aside>
+</main>
+<details><summary>Reading the evidence</summary>
+ <div class="help">
+ <div><h2>One date at a time</h2><p>Each experiment starts on the same inherited island for that date. Switching dates loads another saved starting state. These comparisons cover one 25,000-year interval each. They do not form a continuous run of any alternative.</p>
+ <p>Drag the divider or focus it and use arrow keys. Pan by dragging the map. Select a point to compare the layers. A row in the table puts that layer on the right. Row bars show distance above or below the end sea level. Oblique view uses 4× relief above the sea and 0.5× below. The ruler measures east to west.</p></div>
+ <div><h2>Ground and water</h2><p>Shading uses the 120 m nominal triangular mesh. Colors show bare elevation relative to the end sea level. Blue describes low ground, including isolated hollows. It does not prove standing water. Ice is excluded from the displayed bed. Date 332 includes inland ice and a large change in sea level.</p><p>The original opening network uses land-to-land links without ice or pond modes. Orange lines show where the old receiver is more than 8 cm above its donor. A warning can mark a changed route. Discharge shares use the same opening weights on every layer.</p></div>
+ <div><h2>What changed</h2><p>The inherited sequence ends with sediment spreading. The wet-map test refreshes the water boundary before spreading. The redirected test carries grains farther when the old outlet dries up. The coupled test also updates wave attack and delivery eight times. The bar test also charges waves for the exposed sand volume.</p><p>Bed heights are rounded to 1 cm for display. Warning flags and flow shares were computed on the unrounded simulation. The evidence covers both development seeds. No treatment has passed acceptance.</p></div>
+ </div>
+</details>
+<footer>Island Skeleton &nbsp; / &nbsp; G14 research &nbsp; · &nbsp; 120 m mesh &nbsp; · &nbsp; Native C2 + C7 &nbsp; · &nbsp; 1 January 2027</footer>
+<script id="dataset" type="application/json">@@ARCHIVE@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

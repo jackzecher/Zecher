@@ -1,0 +1,35 @@
+{
+ "file": "Icefall-Review.html",
+ "sha256": "714fd675c9d64e54ebcde97c99807103537d03d13ddd78d363343e5ebdd3b422",
+ "browser": "158.0.8127.0",
+ "runs": [
+  {
+   "width": 1380,
+   "height": 905,
+   "entries_checked": 248,
+   "anchor_instances": 949,
+   "errors": []
+  },
+  {
+   "width": 820,
+   "height": 1100,
+   "entries_checked": 248,
+   "anchor_instances": 949,
+   "errors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "entries_checked": 248,
+   "anchor_instances": 949,
+   "errors": []
+  },
+  {
+   "width": 320,
+   "height": 650,
+   "entries_checked": 248,
+   "anchor_instances": 949,
+   "errors": []
+  }
+ ]
+}

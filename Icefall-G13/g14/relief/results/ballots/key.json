@@ -1,0 +1,834 @@
+{
+  "attempts": [
+    {
+      "candidates": 0,
+      "eligible": 0,
+      "n": 333,
+      "pair": null,
+      "reason": "below 55% positive",
+      "remaining": 0,
+      "source": "281115"
+    },
+    {
+      "candidates": 0,
+      "eligible": 0,
+      "n": 333,
+      "pair": null,
+      "reason": "below 55% positive",
+      "remaining": 0,
+      "source": "321492"
+    },
+    {
+      "allowed_controls": 13197,
+      "candidates": 679,
+      "control_options": 171,
+      "delta": [
+        0.0,
+        -0.004935404267673138,
+        0.18158897955860986,
+        -0.04652162887456601
+      ],
+      "eligible": 679,
+      "mixed": false,
+      "n": 83,
+      "pair": 1,
+      "remaining": 679,
+      "source": "281115"
+    },
+    {
+      "allowed_controls": 7866,
+      "candidates": 1462,
+      "control_options": 3,
+      "delta": [
+        -0.007983742197706478,
+        -0.002952834840258073,
+        -4.494724327949108,
+        -0.10036881546585441
+      ],
+      "eligible": 525,
+      "mixed": true,
+      "n": 83,
+      "pair": 2,
+      "remaining": 1462,
+      "source": "321492"
+    },
+    {
+      "allowed_controls": 7184,
+      "candidates": 1738,
+      "control_options": 81,
+      "delta": [
+        -0.018580345478298677,
+        0.01221821381874183,
+        -1.0272933955300054,
+        -0.20496678037001193
+      ],
+      "eligible": 174,
+      "mixed": true,
+      "n": 83,
+      "pair": 3,
+      "remaining": 905,
+      "source": "281115"
+    },
+    {
+      "allowed_controls": 12216,
+      "candidates": 122,
+      "control_options": 528,
+      "delta": [
+        0.0,
+        -0.0008709536942952539,
+        1.1899482899947422,
+        -0.04625114117982765
+      ],
+      "eligible": 104,
+      "mixed": false,
+      "n": 83,
+      "pair": 4,
+      "remaining": 104,
+      "source": "321492"
+    },
+    {
+      "allowed_controls": 1827,
+      "candidates": 438,
+      "control_options": 1,
+      "delta": [
+        0.03114186851211065,
+        -0.008777239709443108,
+        -1.6494324436071413,
+        -0.1796332452091307
+      ],
+      "eligible": 118,
+      "mixed": true,
+      "n": 17,
+      "pair": 5,
+      "remaining": 288,
+      "source": "321492"
+    },
+    {
+      "allowed_controls": 25457,
+      "candidates": 2234,
+      "control_options": 77,
+      "delta": [
+        0.0,
+        -0.010380622837370235,
+        -0.19098398457450116,
+        0.05271593512835171
+      ],
+      "eligible": 1124,
+      "mixed": false,
+      "n": 17,
+      "pair": 6,
+      "remaining": 1125,
+      "source": "281115"
+    },
+    {
+      "allowed_controls": 1772,
+      "candidates": 496,
+      "control_options": 10,
+      "delta": [
+        0.0,
+        0.00694444444444442,
+        0.33174707326816866,
+        0.04847164972073226
+      ],
+      "eligible": 215,
+      "mixed": true,
+      "n": 17,
+      "pair": 7,
+      "remaining": 429,
+      "source": "281115"
+    },
+    {
+      "allowed_controls": 25372,
+      "candidates": 1411,
+      "control_options": 91,
+      "delta": [
+        0.0,
+        0.0,
+        0.055253534146717964,
+        0.0050344912908224515
+      ],
+      "eligible": 576,
+      "mixed": false,
+      "n": 17,
+      "pair": 8,
+      "remaining": 576,
+      "source": "321492"
+    },
+    {
+      "allowed_controls": 1741,
+      "candidates": 496,
+      "control_options": 7,
+      "delta": [
+        0.00692041522491349,
+        -0.004041284196926221,
+        0.00431640860539062,
+        -0.10532372146100233
+      ],
+      "eligible": 187,
+      "mixed": true,
+      "n": 17,
+      "pair": 9,
+      "remaining": 401,
+      "source": "281115"
+    },
+    {
+      "allowed_controls": 25275,
+      "candidates": 2234,
+      "control_options": 11,
+      "delta": [
+        0.0,
+        0.01384083044982698,
+        0.5196245868653895,
+        0.1259345893023336
+      ],
+      "eligible": 1020,
+      "mixed": false,
+      "n": 17,
+      "pair": 10,
+      "remaining": 1021,
+      "source": "281115"
+    },
+    {
+      "allowed_controls": 25230,
+      "candidates": 1411,
+      "control_options": 4394,
+      "delta": [
+        0.0,
+        0.0034602076124567466,
+        0.12991638775046965,
+        0.0012019295747114356
+      ],
+      "eligible": 525,
+      "mixed": false,
+      "n": 17,
+      "pair": 11,
+      "remaining": 525,
+      "source": "321492"
+    },
+    {
+      "allowed_controls": 1709,
+      "candidates": 438,
+      "control_options": 2,
+      "delta": [
+        -0.03460207612456745,
+        0.0,
+        0.30841381961861547,
+        0.26090614977211657
+      ],
+      "eligible": 88,
+      "mixed": true,
+      "n": 17,
+      "pair": 12,
+      "remaining": 241,
+      "source": "321492"
+    }
+  ],
+  "calipers": [
+    0.035,
+    0.035,
+    4.5,
+    0.3
+  ],
+  "features": [
+    "positive_fraction",
+    "gentle_positive_fraction",
+    "positive_mean_slope_deg",
+    "log_positive_sd_m"
+  ],
+  "inputs": {
+    "281115": [
+      "evidence/validation/281115-grid.npz",
+      "4433f34a9df091a92f51c837d7130e9115701ecde11c07acba9964cf317e87a0"
+    ],
+    "321492": [
+      "evidence/validation/321492-grid.npz",
+      "195a857a9e03a0974a995e934f28f59cf52c468f08c13572e17d9eaeeec5e8d0"
+    ],
+    "controls": [
+      "validation/reference/benchmark/controls.npz",
+      "2dffed26df4d07c43f81b528ef81203134f5ed0ebd52c9c561d1f9437d2056cf"
+    ]
+  },
+  "records": {
+    "R1020-01": {
+      "center_en_m": [
+        1197018.0,
+        5041591.0
+      ],
+      "features": [
+        0.5813148788927336,
+        0.8392857142857143,
+        6.413968100450889,
+        2.902151472773707
+      ],
+      "mirror": false,
+      "model": false,
+      "n": 17,
+      "pair": 5,
+      "prior_overlap_fraction": 1.0,
+      "source": "Milford",
+      "surface_sha256": "7a66fbb08a424d8826ca1b8d96ab73c3f816cc018358b21c5459667fb09c127c",
+      "top_left_rc": [
+        228,
+        212
+      ],
+      "turns_ccw": 3
+    },
+    "R1020-02": {
+      "center_en_m": [
+        1292289.0,
+        5140739.0
+      ],
+      "features": [
+        1.0,
+        0.986159169550173,
+        4.014340839737135,
+        2.8966048485278737
+      ],
+      "mirror": false,
+      "model": false,
+      "n": 17,
+      "pair": 10,
+      "prior_overlap_fraction": 0.0,
+      "source": "Haast",
+      "surface_sha256": "cdbad6cdee14a8b0dedc33817d428260b9f11d386ff78523e7ea2f278bb1ad9a",
+      "top_left_rc": [
+        68,
+        364
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-03": {
+      "center_en_m": [
+        21150.0,
+        13170.0
+      ],
+      "features": [
+        1.0,
+        1.0,
+        3.255361649624288,
+        2.5722240238186727
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 8,
+      "prior_overlap_fraction": 0.7058823529411765,
+      "source": "321492",
+      "surface_sha256": "4e635161dcee559d45fc8597ffe17ed6c9b4f216237e5dcf2b4f547051f5abd8",
+      "top_left_rc": [
+        284,
+        216
+      ],
+      "turns_ccw": 2
+    },
+    "R1020-04": {
+      "center_en_m": [
+        1128922.0,
+        4967088.0
+      ],
+      "features": [
+        0.889273356401384,
+        0.023346303501945526,
+        25.87055238903906,
+        4.631481153289547
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 17,
+      "pair": 9,
+      "prior_overlap_fraction": 0.15570934256055363,
+      "source": "Doubtful",
+      "surface_sha256": "37add4cc9b229f8ba1eaf5bde1f34db8f4ca53c2088fac38c8d1faf58bdc7e3c",
+      "top_left_rc": [
+        32,
+        44
+      ],
+      "turns_ccw": 1
+    },
+    "R1020-05": {
+      "center_en_m": [
+        1279089.0,
+        5135459.0
+      ],
+      "features": [
+        0.9896193771626297,
+        1.0,
+        2.0206164194156195,
+        1.9743961224674302
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 17,
+      "pair": 12,
+      "prior_overlap_fraction": 0.0,
+      "source": "Haast",
+      "surface_sha256": "34c3d381e7657d630f907acb92f72b12ef1b3da73668fc0ca6083fd0672b5889",
+      "top_left_rc": [
+        156,
+        144
+      ],
+      "turns_ccw": 2
+    },
+    "R1020-06": {
+      "center_en_m": [
+        20190.0,
+        11490.0
+      ],
+      "features": [
+        0.9965397923875432,
+        1.0,
+        1.3849923953816363,
+        1.2484430616147477
+      ],
+      "mirror": false,
+      "model": true,
+      "n": 17,
+      "pair": 7,
+      "prior_overlap_fraction": 0.0,
+      "source": "281115",
+      "surface_sha256": "7f80e559e935ed308cdd764026b03881d493799b3fe1792b2e0eca5db723c567",
+      "top_left_rc": [
+        312,
+        200
+      ],
+      "turns_ccw": 1
+    },
+    "R1020-07": {
+      "center_en_m": [
+        17310.0,
+        21570.0
+      ],
+      "features": [
+        1.0,
+        0.010380622837370242,
+        43.00624143564726,
+        5.502074807543661
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 11,
+      "prior_overlap_fraction": 0.0,
+      "source": "321492",
+      "surface_sha256": "9534c0a7a715a25cab49d012c52d1cfba1d699b95e901e381b3befae009bf1ea",
+      "top_left_rc": [
+        144,
+        152
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-08": {
+      "center_en_m": [
+        1185864.0,
+        5018887.0
+      ],
+      "features": [
+        1.0,
+        0.006920415224913495,
+        42.87632504789679,
+        5.500872877968949
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 17,
+      "pair": 11,
+      "prior_overlap_fraction": 0.0,
+      "source": "Clinton",
+      "surface_sha256": "62643659a9b5f0fc780343e4b88053effea7d1957d936e77f5b784ba90b80b76",
+      "top_left_rc": [
+        140,
+        108
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-09": {
+      "center_en_m": [
+        24750.0,
+        14610.0
+      ],
+      "features": [
+        1.0,
+        0.3806228373702422,
+        12.76044464681441,
+        4.277715300050677
+      ],
+      "mirror": false,
+      "model": true,
+      "n": 17,
+      "pair": 6,
+      "prior_overlap_fraction": 0.0,
+      "source": "281115",
+      "surface_sha256": "0242f0684e54d4fda1f79f6a050e72c201337a41bff7ecd2b1843b2441156159",
+      "top_left_rc": [
+        260,
+        276
+      ],
+      "turns_ccw": 1
+    },
+    "R1020-10": {
+      "center_en_m": [
+        1281969.0,
+        5137859.0
+      ],
+      "features": [
+        0.9965397923875432,
+        0.9930555555555556,
+        1.0532453221134677,
+        1.1999714118940155
+      ],
+      "mirror": false,
+      "model": false,
+      "n": 17,
+      "pair": 7,
+      "prior_overlap_fraction": 0.0,
+      "source": "Haast",
+      "surface_sha256": "093050e237c615a011248c6f585797d06568b4b80f704b577cd40172219c44b6",
+      "top_left_rc": [
+        116,
+        192
+      ],
+      "turns_ccw": 2
+    },
+    "R1020-11": {
+      "center_en_m": [
+        27390.0,
+        23250.0
+      ],
+      "features": [
+        1.0,
+        1.0,
+        4.533965426602524,
+        3.0225394378302073
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 10,
+      "prior_overlap_fraction": 0.2768166089965398,
+      "source": "281115",
+      "surface_sha256": "ac7af607982c0fedd242ce9ed43a835563333160897b4b9eeda980f143a0f9ee",
+      "top_left_rc": [
+        116,
+        320
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-12": {
+      "center_en_m": [
+        1271889.0,
+        5122979.0
+      ],
+      "features": [
+        1.0,
+        0.39100346020761245,
+        12.95142863138891,
+        4.224999364922326
+      ],
+      "mirror": false,
+      "model": false,
+      "n": 17,
+      "pair": 6,
+      "prior_overlap_fraction": 0.0,
+      "source": "Haast",
+      "surface_sha256": "c92d73b873429fb4aab6e2ae70317a4df18187dc2032fd99d3735cfc09fd7906",
+      "top_left_rc": [
+        364,
+        24
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-13": {
+      "center_en_m": [
+        1287009.0,
+        5132819.0
+      ],
+      "features": [
+        1.0,
+        1.0,
+        3.20010811547757,
+        2.56718953252785
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 17,
+      "pair": 8,
+      "prior_overlap_fraction": 0.0,
+      "source": "Haast",
+      "surface_sha256": "768d9406d7a2e2cef49c5b652177045b1d23066aee1652e99f55152c042653a2",
+      "top_left_rc": [
+        200,
+        276
+      ],
+      "turns_ccw": 3
+    },
+    "R1020-14": {
+      "center_en_m": [
+        25710.0,
+        11970.0
+      ],
+      "features": [
+        0.8961937716262975,
+        0.019305019305019305,
+        25.87486879764445,
+        4.526157431828545
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 9,
+      "prior_overlap_fraction": 1.0,
+      "source": "281115",
+      "surface_sha256": "46f6a2d1b3c31e9120293d2bfd245243210d123c5f921b8267b2fa1fea8686b7",
+      "top_left_rc": [
+        304,
+        292
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-15": {
+      "center_en_m": [
+        18990.0,
+        13650.0
+      ],
+      "features": [
+        0.6124567474048442,
+        0.8305084745762712,
+        4.764535656843748,
+        2.7225182275645765
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 5,
+      "prior_overlap_fraction": 0.0,
+      "source": "321492",
+      "surface_sha256": "05b14cd3d8f6ffec6910170a02968b7b67a728bdaca3001d39337ea9ae54eeb1",
+      "top_left_rc": [
+        276,
+        180
+      ],
+      "turns_ccw": 0
+    },
+    "R1020-16": {
+      "center_en_m": [
+        23550.0,
+        16770.0
+      ],
+      "features": [
+        0.9550173010380623,
+        1.0,
+        2.329030239034235,
+        2.235302272239547
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 17,
+      "pair": 12,
+      "prior_overlap_fraction": 0.0,
+      "source": "321492",
+      "surface_sha256": "a55cd4201d84756a2b8374572eda2dc8635b71eaac0b3e3efa4a66b64e6c3798",
+      "top_left_rc": [
+        224,
+        256
+      ],
+      "turns_ccw": 1
+    },
+    "R4980-01": {
+      "center_en_m": [
+        1186758.0,
+        5048731.0
+      ],
+      "features": [
+        0.7186819567426331,
+        0.1371440113108463,
+        28.806569110340792,
+        5.634855171605869
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 83,
+      "pair": 2,
+      "prior_overlap_fraction": 0.7896646828276963,
+      "source": "Milford",
+      "surface_sha256": "2a56bc607e73700a4096b1f028329838a4133ad40b1e095adabfb11b53d6c095",
+      "top_left_rc": [
+        76,
+        8
+      ],
+      "turns_ccw": 0
+    },
+    "R4980-02": {
+      "center_en_m": [
+        21210.0,
+        15030.0
+      ],
+      "features": [
+        1.0,
+        0.5102337059079692,
+        15.78783188543192,
+        5.503975031426744
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 83,
+      "pair": 1,
+      "prior_overlap_fraction": 0.08245028305995064,
+      "source": "281115",
+      "surface_sha256": "7eddf5c3a080cb3a53c20bc2d1b7d0525ea194cef893bc6e1181cd92922737e3",
+      "top_left_rc": [
+        220,
+        184
+      ],
+      "turns_ccw": 1
+    },
+    "R4980-03": {
+      "center_en_m": [
+        16890.0,
+        25350.0
+      ],
+      "features": [
+        0.7106982145449267,
+        0.13419117647058823,
+        24.311844782391685,
+        5.534486356140015
+      ],
+      "mirror": true,
+      "model": true,
+      "n": 83,
+      "pair": 2,
+      "prior_overlap_fraction": 0.6731020467411816,
+      "source": "321492",
+      "surface_sha256": "1a98068adde57f979af0443bf60955147de54f0b8e2d6d21c792d6fd62be4719",
+      "top_left_rc": [
+        48,
+        112
+      ],
+      "turns_ccw": 2
+    },
+    "R4980-04": {
+      "center_en_m": [
+        20250.0,
+        17430.0
+      ],
+      "features": [
+        1.0,
+        0.12019160981274496,
+        29.17995907511209,
+        5.715119792821148
+      ],
+      "mirror": false,
+      "model": true,
+      "n": 83,
+      "pair": 4,
+      "prior_overlap_fraction": 0.7513427202787052,
+      "source": "321492",
+      "surface_sha256": "2ab617a14862b8b0764a1da4b5331023bc129b21e1261bef649b776216afd877",
+      "top_left_rc": [
+        180,
+        168
+      ],
+      "turns_ccw": 3
+    },
+    "R4980-05": {
+      "center_en_m": [
+        1190724.0,
+        5008747.0
+      ],
+      "features": [
+        1.0,
+        0.12106256350704021,
+        27.99001078511735,
+        5.7613709340009756
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 83,
+      "pair": 4,
+      "prior_overlap_fraction": 0.017419073885905065,
+      "source": "Clinton",
+      "surface_sha256": "cdfdfc943d34328b24b38b205822b8a450b27480fed0f5b31cb57b7dd653cd85",
+      "top_left_rc": [
+        276,
+        156
+      ],
+      "turns_ccw": 1
+    },
+    "R4980-06": {
+      "center_en_m": [
+        1145302.0,
+        4966548.0
+      ],
+      "features": [
+        0.9500653215270721,
+        0.08128342245989305,
+        30.29285394450656,
+        5.795208870751325
+      ],
+      "mirror": true,
+      "model": false,
+      "n": 83,
+      "pair": 3,
+      "prior_overlap_fraction": 0.0,
+      "source": "Doubtful",
+      "surface_sha256": "da00a7a1949b650fa88f176f8ab79fbfbaefa4796ce45506b1a908fb7f1e0097",
+      "top_left_rc": [
+        8,
+        284
+      ],
+      "turns_ccw": 0
+    },
+    "R4980-07": {
+      "center_en_m": [
+        1277949.0,
+        5125079.0
+      ],
+      "features": [
+        1.0,
+        0.5151691101756424,
+        15.60624290587331,
+        5.55049666030131
+      ],
+      "mirror": false,
+      "model": false,
+      "n": 83,
+      "pair": 1,
+      "prior_overlap_fraction": 0.7391493685585716,
+      "source": "Haast",
+      "surface_sha256": "a879cdb328e5d8af8f24daaeba003f8a9cd8effd5760f56de530ed70e0e42879",
+      "top_left_rc": [
+        296,
+        92
+      ],
+      "turns_ccw": 3
+    },
+    "R4980-08": {
+      "center_en_m": [
+        21930.0,
+        22230.0
+      ],
+      "features": [
+        0.9314849760487734,
+        0.09350163627863488,
+        29.265560548976556,
+        5.590242090381313
+      ],
+      "mirror": false,
+      "model": true,
+      "n": 83,
+      "pair": 3,
+      "prior_overlap_fraction": 0.18362607054724925,
+      "source": "281115",
+      "surface_sha256": "e0aa993d2798b02e4f512296c5571fe42720346399db1a1ef12ef9fb78d21940",
+      "top_left_rc": [
+        100,
+        196
+      ],
+      "turns_ccw": 3
+    }
+  },
+  "rng_seeds": [
+    1838671547730064197,
+    3343541176864188494
+  ]
+}

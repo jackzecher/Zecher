@@ -1,0 +1,198 @@
+{
+ "seed": 281115,
+ "input_sha256": "67edb4ab1f6096f1ea3e6e88ff60c40cf0087136e9775d78902705217f2e2f6d",
+ "changed_inputs": [
+  "depth",
+  "submerged"
+ ],
+ "area_km2": 57.384,
+ "experiments": {
+  "original": {
+   "fractions": {
+    "forest": 0.45570561105849305,
+    "shrub": 0.12184692616592044,
+    "grass": 0.11785044239268484,
+    "wet": 0.2721180395096047,
+    "bare": 0.03247898087329694
+   },
+   "grass20": {
+    "km2": 0.7716000000000001,
+    "patches": 1428,
+    "largest_km2": 0.004,
+    "largest_share": 0.005184033177812338,
+    "top_three_km2": 0.0108,
+    "largest_four_neighbor_km2": 0.0032,
+    "area_weighted_patch_km2": 0.0007832037325038881,
+    "largest_touches_edge": false,
+    "interior_point_E_m": 8810.0,
+    "interior_point_N_m": -1230.0,
+    "centre_to_nearest_outside_cell_m": 20.0
+   },
+   "grass60": {
+    "km2": 0.0,
+    "patches": 0,
+    "largest_km2": 0.0,
+    "largest_share": null,
+    "top_three_km2": 0.0,
+    "largest_four_neighbor_km2": 0.0,
+    "area_weighted_patch_km2": null,
+    "largest_touches_edge": false
+   },
+   "equivalent60_km2": 6.762729786261826,
+   "peak60": 0.4795236707620756
+  },
+  "outlet_free": {
+   "fractions": {
+    "forest": 0.36708903706663115,
+    "shrub": 0.1806698123447804,
+    "grass": 0.1914992470529389,
+    "wet": 0.22827771480836467,
+    "bare": 0.032464188727284835
+   },
+   "grass20": {
+    "km2": 4.3716,
+    "patches": 2491,
+    "largest_km2": 0.2928,
+    "largest_share": 0.06697776557782048,
+    "top_three_km2": 0.43520000000000003,
+    "largest_four_neighbor_km2": 0.2736,
+    "area_weighted_patch_km2": 0.03152892304876933,
+    "largest_touches_edge": false,
+    "interior_point_E_m": 1910.0,
+    "interior_point_N_m": -7190.0,
+    "centre_to_nearest_outside_cell_m": 156.20499351813308
+   },
+   "grass60": {
+    "km2": 1.1448,
+    "patches": 128,
+    "largest_km2": 0.23399999999999999,
+    "largest_share": 0.20440251572327045,
+    "top_three_km2": 0.34199999999999997,
+    "largest_four_neighbor_km2": 0.23399999999999999,
+    "area_weighted_patch_km2": 0.060679245283018865,
+    "largest_touches_edge": false,
+    "interior_point_E_m": 1890.0,
+    "interior_point_N_m": -7230.0,
+    "centre_to_nearest_outside_cell_m": 169.7056274847714
+   },
+   "equivalent60_km2": 10.988992792885842,
+   "peak60": 0.5742066574570021
+  },
+  "wind": {
+   "fractions": {
+    "forest": 0.34893029672050807,
+    "shrub": 0.20549025980606736,
+    "grass": 0.13891463147368943,
+    "wet": 0.2741819152469116,
+    "bare": 0.032482896752823426
+   },
+   "grass20": {
+    "km2": 0.902,
+    "patches": 1631,
+    "largest_km2": 0.004,
+    "largest_share": 0.004434589800443459,
+    "top_three_km2": 0.011600000000000001,
+    "largest_four_neighbor_km2": 0.0036000000000000003,
+    "area_weighted_patch_km2": 0.0008345898004434591,
+    "largest_touches_edge": false,
+    "interior_point_E_m": 9170.0,
+    "interior_point_N_m": 4750.0,
+    "centre_to_nearest_outside_cell_m": 20.0
+   },
+   "grass60": {
+    "km2": 0.0036,
+    "patches": 1,
+    "largest_km2": 0.0036,
+    "largest_share": 1.0,
+    "top_three_km2": 0.0036,
+    "largest_four_neighbor_km2": 0.0036,
+    "area_weighted_patch_km2": 0.0036,
+    "largest_touches_edge": false,
+    "interior_point_E_m": 9090.0,
+    "interior_point_N_m": 4710.0,
+    "centre_to_nearest_outside_cell_m": 60.0
+   },
+   "equivalent60_km2": 7.971477212486192,
+   "peak60": 0.5111322822896052
+  },
+  "coupled": {
+   "fractions": {
+    "forest": 0.27704475319313504,
+    "shrub": 0.24949391448336303,
+    "grass": 0.21090804745425887,
+    "wet": 0.23008547949240338,
+    "bare": 0.032467805376839486
+   },
+   "grass20": {
+    "km2": 4.742,
+    "patches": 2569,
+    "largest_km2": 0.2964,
+    "largest_share": 0.06250527203711514,
+    "top_three_km2": 0.46040000000000003,
+    "largest_four_neighbor_km2": 0.2768,
+    "area_weighted_patch_km2": 0.031593994095318434,
+    "largest_touches_edge": false,
+    "interior_point_E_m": 1910.0,
+    "interior_point_N_m": -7190.0,
+    "centre_to_nearest_outside_cell_m": 156.20499351813308
+   },
+   "grass60": {
+    "km2": 1.332,
+    "patches": 149,
+    "largest_km2": 0.23399999999999999,
+    "largest_share": 0.17567567567567569,
+    "top_three_km2": 0.34199999999999997,
+    "largest_four_neighbor_km2": 0.23399999999999999,
+    "area_weighted_patch_km2": 0.054622702702702704,
+    "largest_touches_edge": false,
+    "interior_point_E_m": 1890.0,
+    "interior_point_N_m": -7230.0,
+    "centre_to_nearest_outside_cell_m": 169.7056274847714
+   },
+   "equivalent60_km2": 12.102747395115188,
+   "peak60": 0.5962640663891067
+  },
+  "coupled_old_footprint": {
+   "fractions": {
+    "forest": 0.2770418659424676,
+    "shrub": 0.24949089252284587,
+    "grass": 0.21090651812911276,
+    "wet": 0.23007631218110228,
+    "bare": 0.032484411224471356
+   },
+   "grass20": {
+    "km2": 4.742,
+    "patches": 2569,
+    "largest_km2": 0.2964,
+    "largest_share": 0.06250527203711514,
+    "top_three_km2": 0.46040000000000003,
+    "largest_four_neighbor_km2": 0.2768,
+    "area_weighted_patch_km2": 0.031593994095318434,
+    "largest_touches_edge": false,
+    "interior_point_E_m": 1910.0,
+    "interior_point_N_m": -7190.0,
+    "centre_to_nearest_outside_cell_m": 156.20499351813308
+   },
+   "grass60": {
+    "km2": 1.332,
+    "patches": 149,
+    "largest_km2": 0.23399999999999999,
+    "largest_share": 0.17567567567567569,
+    "top_three_km2": 0.34199999999999997,
+    "largest_four_neighbor_km2": 0.23399999999999999,
+    "area_weighted_patch_km2": 0.054622702702702704,
+    "largest_touches_edge": false,
+    "interior_point_E_m": 1890.0,
+    "interior_point_N_m": -7230.0,
+    "centre_to_nearest_outside_cell_m": 169.7056274847714
+   },
+   "equivalent60_km2": 12.102659636321006,
+   "peak60": 0.5962640663891067
+  }
+ },
+ "channel_effect": {
+  "changed_nodes": 7761,
+  "altered_gentle_km2": 1.5500165582772187,
+  "absolute_grass_change_km2": 0.00011212166737583051
+ }
+}

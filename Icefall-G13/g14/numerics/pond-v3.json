@@ -1,0 +1,80 @@
+{
+  "install": {
+    "g13_sha256": "65859d233cd3b2320bfaa3a378cfbeb7a97a63ca42ebd7af7ff86bda9f838e48",
+    "staged": {
+      "base": "v3",
+      "wrote": true,
+      "input_sha256": "2e39b530d094a82909410fc2eb29f238a1b3b32c8758bbed1186d6ae17f2d049",
+      "output_sha256": "c7ebd4250a18e73c2cebcd939df916d597339977d7350d5331a3df426a9ee916"
+    },
+    "rejected_inputs": 7
+  },
+  "routing": {
+    "profile_cases": 7,
+    "random_two_outlet_profiles": 512,
+    "rejected_disconnected": 1
+  },
+  "faces": {
+    "mask_combinations": 64,
+    "unprotected_leak_m": 1.9999999999999996,
+    "shielded_covered_change_m": 0.0,
+    "maximum_volume_error_m3": 2.6645352591003757e-15
+  },
+  "exposed": {
+    "exact_m3": 4.570588235294118,
+    "measured_m3": 4.570588235294116
+  },
+  "staged_inputs": {
+    "land.so": "bc949c51a29fd37e8a9d78684b3303bdc51f6bde03619417f618753d2b511c72",
+    "world.py": "f3edaf5db63050ca9e0707c09eae27d5ab46c49bf52e6d53254ef0a41e1081ff",
+    "form.py": "c7ebd4250a18e73c2cebcd939df916d597339977d7350d5331a3df426a9ee916"
+  },
+  "window": {
+    "321492": {
+      "archive_sha256": "02a26419e35e0622b75145bf261c2393c2648c9b17abda8ffc826a8e271d9c37",
+      "comparisons": [
+        {
+          "calls": 1,
+          "signature": "dcd48bec78e5941feb9caa08c34a4cb47598cad7a57330aac1f5f0213f3065a7",
+          "matches": true,
+          "fields": 53,
+          "wall_s": 81.78089237800305,
+          "cpu_s": 52.368974832,
+          "max_engine_residual": 2.423290751645658e-11
+        },
+        {
+          "calls": 2,
+          "signature": "52e606e439249ec37b46e1349d28ef04cbbec3440c5e0c7536c80ef6874933fd",
+          "matches": true,
+          "fields": 53,
+          "wall_s": 29.45661761500014,
+          "cpu_s": 22.234885836999993,
+          "max_engine_residual": 2.9309362658511293e-11
+        }
+      ]
+    },
+    "281115": {
+      "archive_sha256": "1dd50b89477de0118796a38caf7c1530ca0110b79898542bb48d0fb1f9b70711",
+      "comparisons": [
+        {
+          "calls": 1,
+          "signature": "87662f32d076ac478523402d797371c9f632f175b61e153323671c0c0e6ca644",
+          "matches": true,
+          "fields": 53,
+          "wall_s": 84.42327098699752,
+          "cpu_s": 54.532498700999994,
+          "max_engine_residual": 6.285967846611972e-12
+        },
+        {
+          "calls": 2,
+          "signature": "34c2975b13e96af5c16ddf7bcb115faa83e07fad4da8e76ba2fd1eeb1ebea896",
+          "matches": true,
+          "fields": 53,
+          "wall_s": 46.73890450199906,
+          "cpu_s": 32.183124201,
+          "max_engine_residual": 6.767845858495173e-12
+        }
+      ]
+    }
+  }
+}

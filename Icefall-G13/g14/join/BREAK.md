@@ -1,0 +1,11 @@
+# Inspecting a stopped clock
+
+The first and fourth [field records](evidence/manifest.json) stopped with an unresolved time step at 93178. Preserve every outcome. After the matrix finishes, if resources remain in the original elapsed field budget, reproduce the failed prefixes only to read the failed guard. Use the identical registered solver and no altered state, time, inlet or boundary. Add logging to the guard and retain its source digest. Take no step after a failure. New diagnostics cannot turn an unresolved trajectory into a successful one.
+
+At the failed inequality record the current time and its next representable successor, step, proposed duration and which donor imposes the bound. Include that vertex's depth, speed, volume, lateral outflow bound and storage weight. Distinguish the contribution of perimeter drainage. Keep results from the two numerical clocks and spatial grids separate. If the reason differs between the registered failure and diagnostic guard, retain both and do not substitute one for the other.
+
+The eighth trial also identified a separate storage iteration limit during the matrix. At an exhausted inversion guard record the individual height, target volume, weight and local equation error at the last update. At a trajectory step limit record elapsed physical time and the dominant active bound from the last accepted step. Preserve all other reasons exactly as reported by the original guards.
+
+A separate timing check concerns the [ramp control](SHORE.md). Of its 320 nominal clock windows, 100 contained more than one accepted update because of the simultaneous donor constraint. Keep all original windows. Also stop each of the 320 controls after exactly its first accepted update, including shorter updates with a remaining nominal duration. Record the actual time. Use an observer that exits the stepping loop after that first update. It must preserve all fields for every control that originally took one step. No terrain clock changes.
+
+At completion six stopped prefixes had also reported unresolved resistance. Include this guard in the same passive replay. Keep the original reason and record depth, speed before drag, volume, step and both terms of the ratio at the guard, retaining extended exponents as decimal strings.

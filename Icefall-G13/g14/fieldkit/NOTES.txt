@@ -1,0 +1,77 @@
+ICEFALL   /   Island Skeleton     •     1 January 2027
+Two islands under development, 281115 and 321492
+
+Extract the ZIP into a single folder. Open index.html in a recent desktop
+browser. A phone’s built-in file preview may be unable to run the scripts.
+The 3D relief views use WebGL. Some viewers require gzip decompression
+in the browser. Video playback requires an MP4 player. The maps, films
+and evidence reader work offline. Following a source or review link goes to GitHub.
+
+WHERE TO LOOK
+
+Expand New evidence for the three figures on disagreement between
+builds and water availability at the steepest sites. Click a figure
+to open it at its original size.
+
+1. Watch the two short films. They compare the original terrain (G13)
+   and the experiment in rock fracturing (F1) over geological time.
+   For a closer look, open a relief viewer and turn the light. Surface
+   color in the shaded maps does not demonstrate actual vegetation.
+
+2. Open the formation replay. Click Play, then B − A. The stage runs from
+   11.0 to 2.7 million years ago. The first plotted date is 10.975. The chart measures 332 time steps.
+   The maps show 40 saved dates. Each map rounds elevations to 0.1 m.
+   A difference between maps can be off by 0.1 m. Use the graph
+   for small changes. Track one point or let the marker
+   follow the largest difference. The frame includes seafloor.
+   Three comparisons vary compiler settings. Two vary the material
+   rules with the native compiler held fixed. The largest compiler
+   differences at the last date remain 493 and 441 m even with both
+   revised cover rules. The first difference above one meter comes later.
+   The resulting geography still depends on arithmetic.
+
+3. The divide viewers compare present-day G13 with a separate R1 trial
+   that recalculates ponding on the changed surface and blocks
+   sediment transport at grounded ice. Click a
+   ridge. A small shift can send the same point to a different outlet.
+   In a check on the original G13 terrain, all 1,882 selected bare
+   centers drained in a fresh routing pass. The earlier water levels
+   had activated spreading at 1,867 of them.
+
+4. The catchment viewers trace drainage over G13. The daily supply
+   calendars use 8 L/s and 1,095 days from the S1 experiment. The
+   pond viewer compares S1 with an idealized outlet test. Check
+   low-flow dates. A connected route can go dry. A filled basin can
+   store water without supplying a river all year.
+
+   The later S2 comparison covers the last 335 daily means of one
+   modeled year at 41,300 ordinary gauges. At 30 L/s, 1,627 gauges
+   clear the cutoff every day under S1 and 2,671 under S2. The 1,044
+   additions occupy 43 connected stretches. Total gauge-days above
+   the cutoff rose only 0.17 percent. Subdaily continuity, multi-year
+   permanence and a sustained free-falling waterfall remain unproven.
+
+5. In River Mouths, compare the baseline and the offshore diversion
+   experiment. River delivery affects coastal land area. Establishing
+   that a landform is a delta also requires evidence of its geometry
+   and origin. Green low terrain alone cannot establish grassland.
+
+6. The evidence reader preserves an earlier snapshot, commit
+   ae89771d706e9be4231d36300c3695731fbfefe3. Its 184 entries and
+   64 additional checks are a guide to the evidence available then.
+   Later work is on the draft branch below. Neither the number of
+   rows nor the number of passing software tests is an acceptance score.
+
+The artifacts show separate experiments. No combined G14 island has
+passed the full requirements. These development seeds cannot establish
+frequencies across independent islands. All times in the charts are
+model times unless identified as run times.
+
+Research branch
+https://github.com/jackzecher/Zecher/tree/codex/g14-formation/Icefall-G13/g14
+Independent reviews and coordination
+https://github.com/jackzecher/Zecher/pull/4
+Original specification
+https://github.com/jackzecher/Zecher/blob/222915cb21a4b95d6cd90063a5ec392e26ffba4a/Icefall-G13/SPEC.md
+
+SHA256SUMS.txt covers all nineteen files besides itself.

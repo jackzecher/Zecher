@@ -1,0 +1,130 @@
+{
+ "curve-281115": {
+  "reference": "e76c869d2632bc046d622c6e6510b063204cdc5f5bc57590afce997fdad4c9c3",
+  "other": "88780da9df92af41d76dab46ea28b0f64a96f1d06e83028e5dbc953ecb7c0c42",
+  "panels": {
+   "10": {
+    "pixels": 87480,
+    "differing": {
+     "z": 8979,
+     "lead_clast": 0,
+     "display_depth": 23212
+    },
+    "max": {
+     "z": 6.103515625e-05,
+     "lead_clast": 0.0,
+     "display_depth": 0.88909912109375
+    }
+   },
+   "5": {
+    "pixels": 349920,
+    "differing": {
+     "z": 35281,
+     "lead_clast": 0,
+     "display_depth": 92594
+    },
+    "max": {
+     "z": 0.0001220703125,
+     "lead_clast": 0.0,
+     "display_depth": 0.90472412109375
+    }
+   }
+  }
+ },
+ "curve-321492": {
+  "reference": "a83b4b2039e1166edffe3ae94364e1e8455785460e32b830e1192ccfbcecd668",
+  "other": "fccbe8bcdfbd0d95334b03a0af9271cc41c3ee0a2caf4ea12074db758014ae68",
+  "panels": {
+   "10": {
+    "pixels": 48240,
+    "differing": {
+     "z": 2902,
+     "lead_clast": 0,
+     "display_depth": 6223
+    },
+    "max": {
+     "z": 6.103515625e-05,
+     "lead_clast": 0.0,
+     "display_depth": 0.31353759765625
+    }
+   },
+   "5": {
+    "pixels": 192960,
+    "differing": {
+     "z": 10966,
+     "lead_clast": 0,
+     "display_depth": 24946
+    },
+    "max": {
+     "z": 6.103515625e-05,
+     "lead_clast": 0.0,
+     "display_depth": 0.321197509765625
+    }
+   }
+  }
+ },
+ "ref-281115": {
+  "reference": "ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6fe678bb3ad03c",
+  "other": "41a81d3a5397e2c22b63d624b415b3428d8e29488a9fbd7678721351e5b3169f",
+  "panels": {
+   "10": {
+    "pixels": 87480,
+    "differing": {
+     "z": 4823,
+     "lead_clast": 0,
+     "display_depth": 21633
+    },
+    "max": {
+     "z": 6.103515625e-05,
+     "lead_clast": 0.0,
+     "display_depth": 1.006591796875
+    }
+   },
+   "5": {
+    "pixels": 349920,
+    "differing": {
+     "z": 19401,
+     "lead_clast": 0,
+     "display_depth": 86101
+    },
+    "max": {
+     "z": 6.103515625e-05,
+     "lead_clast": 0.0,
+     "display_depth": 1.027862548828125
+    }
+   }
+  }
+ },
+ "ref-321492": {
+  "reference": "ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6fe678bb3ad03c",
+  "other": "9ee475d8d38068e803e0212872421daa6b1b24b5fd022864f980c14e1aa31a14",
+  "panels": {
+   "10": {
+    "pixels": 48240,
+    "differing": {
+     "z": 2498,
+     "lead_clast": 0,
+     "display_depth": 5345
+    },
+    "max": {
+     "z": 6.103515625e-05,
+     "lead_clast": 0.0,
+     "display_depth": 0.32537841796875
+    }
+   },
+   "5": {
+    "pixels": 192960,
+    "differing": {
+     "z": 10750,
+     "lead_clast": 0,
+     "display_depth": 21321
+    },
+    "max": {
+     "z": 6.103515625e-05,
+     "lead_clast": 0.0,
+     "display_depth": 0.3321533203125
+    }
+   }
+  }
+ }
+}

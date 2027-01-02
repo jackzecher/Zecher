@@ -1,0 +1,23 @@
+{
+  "seed": 281115,
+  "build": "a9c62cdc40e38575c1fa3a97f9bbc8f6869222b9be12d5e4a03676b293199e31",
+  "steps": "946f810790792692fcbff3326b56ca6abcd12041627a08021be1b03939c2931b",
+  "log": "4e7caa1fb6a3b189a678d8003425597c44fd8445d7b545e3445a08db114e41ce",
+  "observer": "4f70ee0a78fc062d83c7f8de14dd11fa40a57d435f714cf31c942710833fd93a",
+  "calls": 865,
+  "min_q": {
+    "step": 864,
+    "value": 71.16064999317902
+  },
+  "min_relative": {
+    "step": 865,
+    "value": 4.4280040375099913e-05
+  },
+  "totals": {
+    "active": 87086462,
+    "floor": 0,
+    "bare": 0,
+    "no_local": 0
+  },
+  "affected": []
+}

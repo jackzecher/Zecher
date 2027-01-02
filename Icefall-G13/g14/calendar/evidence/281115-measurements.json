@@ -1,0 +1,426 @@
+{
+ "seed": 281115,
+ "count": 25425,
+ "values": 27840375,
+ "files": {
+  "q-2.npy": "d38f0403e7edb01c00c8e3f58824c659a9bdea7fd7ae6a8be76a7c51f77c8e03",
+  "q-3.npy": "333fd61b27a57e911b815706064b476be90e9da77100fabf005ceae45f0d8972",
+  "q-4.npy": "6d9952abd1bc94a4e55a8ef561fc462c5f40fcd471abff4cedc59846f0f58b84"
+ },
+ "samples": [
+  {
+   "index": 37,
+   "native": 86892,
+   "peak": 268,
+   "n8": 1095,
+   "series": "c7b5105d5876ddf16d5ad3263b6bc0fb2489a42e8bb817e257ca0989b1435b92"
+  },
+  {
+   "index": 272,
+   "native": 106529,
+   "peak": 659,
+   "n8": 1095,
+   "series": "12416d3e6da012151093683385ccae79204ca3b9c43f50717ff97afe6af817ce"
+  },
+  {
+   "index": 564,
+   "native": 126422,
+   "peak": 268,
+   "n8": 1095,
+   "series": "1ffcd3f15f0f15b2a26cb319196c459722c73d39139fdaee7827f5867c935c86"
+  },
+  {
+   "index": 802,
+   "native": 136676,
+   "peak": 40,
+   "n8": 1095,
+   "series": "0f573a6d8a2a1f8bbca89a83ad4f756273f2504f81eac216b2bcc4ef81da4e19"
+  },
+  {
+   "index": 1153,
+   "native": 155386,
+   "peak": 268,
+   "n8": 1005,
+   "series": "07a992dd75daa62880b7233763cfeafad31e1819f87a9c0608cf218078682c41"
+  },
+  {
+   "index": 1182,
+   "native": 156478,
+   "peak": 268,
+   "n8": 1095,
+   "series": "d5a5faa3c1926d9d72ad02f98ded931cea385846c8888803bfed6c43cdaa4a02"
+  },
+  {
+   "index": 1414,
+   "native": 170692,
+   "peak": 1032,
+   "n8": 1095,
+   "series": "c0e96297290f06da4b14add4c29f0c338f96bb9acd3e2710bebb9e722d71572a"
+  },
+  {
+   "index": 1607,
+   "native": 178740,
+   "peak": 408,
+   "n8": 1095,
+   "series": "57229f7ff8f4f739f84cc7d5c81b4cca01b23e67a97f7bca3efc815006741bd8"
+  },
+  {
+   "index": 1728,
+   "native": 180934,
+   "peak": 268,
+   "n8": 1095,
+   "series": "7814dbc0be97559cad4a4a105ee8f080f45e713ae15859b6990dc81691a8659c"
+  },
+  {
+   "index": 2055,
+   "native": 194814,
+   "peak": 1032,
+   "n8": 1095,
+   "series": "431e99c83dce1ac9f82a2e04f3ed91bbbb6bf12640882c09900fef6ac0543686"
+  },
+  {
+   "index": 2494,
+   "native": 204616,
+   "peak": 268,
+   "n8": 519,
+   "series": "c9ba503777396d7daff4bb1a207db60c574ff907444227d8259c93fb616bf9d0"
+  },
+  {
+   "index": 2806,
+   "native": 212946,
+   "peak": 268,
+   "n8": 512,
+   "series": "cbe1d2e0a70060aa4fe40c67aca0a30ee9f7dbc9a076c84d08d0308fb1bc9d70"
+  },
+  {
+   "index": 3689,
+   "native": 233803,
+   "peak": 40,
+   "n8": 875,
+   "series": "d9fcb3d57256f3327b221030f17d6771e56f90104d4cfcbb5b1bba2ca66ecf22"
+  },
+  {
+   "index": 4037,
+   "native": 242113,
+   "peak": 40,
+   "n8": 808,
+   "series": "e653d66a26e09efe5bd0489af0ff953a05db662b998e1bb0040218fb9d4ef938"
+  },
+  {
+   "index": 4200,
+   "native": 247189,
+   "peak": 268,
+   "n8": 628,
+   "series": "3120c2fc226fbc71e9a4964b4f2e6c71fb570f05db0bc8ed70b362dc99605d8d"
+  },
+  {
+   "index": 4483,
+   "native": 251121,
+   "peak": 40,
+   "n8": 1095,
+   "series": "c14ec522c6aa5650744b917b764f986f1800f712a6dd869c62715fd649b6deb4"
+  },
+  {
+   "index": 5410,
+   "native": 272677,
+   "peak": 1032,
+   "n8": 145,
+   "series": "2263797a8896443221d6711e79deb8b838f6687f47ee8aebf2b46cbbfee89cc9"
+  },
+  {
+   "index": 5635,
+   "native": 275382,
+   "peak": 268,
+   "n8": 1095,
+   "series": "de9c327d03cf7f819886e83c0a2212aec250fa23a92ddfb073e7c66f6255b2d0"
+  },
+  {
+   "index": 6165,
+   "native": 288984,
+   "peak": 408,
+   "n8": 150,
+   "series": "18675ad0896a0793d84c24cfba05b89d6d5ed06302f7aa2713327b2d6bfdad88"
+  },
+  {
+   "index": 6820,
+   "native": 306285,
+   "peak": 408,
+   "n8": 887,
+   "series": "1653a4ab2192fcd62a2f7157b85e2846adf19daa0ad52b0d5b9a63b0e4011cb8"
+  },
+  {
+   "index": 7582,
+   "native": 324044,
+   "peak": 1032,
+   "n8": 307,
+   "series": "9d1f0f4d10e3fa6a0bafa82aef788e82c5a737c2afaaeed609343262a2d6a2e3"
+  },
+  {
+   "index": 8171,
+   "native": 334399,
+   "peak": 268,
+   "n8": 204,
+   "series": "b222546a49476598c59389bc4595dc538dd6fd5913eb4a84ffb6176f93bd3abb"
+  },
+  {
+   "index": 8617,
+   "native": 345283,
+   "peak": 40,
+   "n8": 126,
+   "series": "000012d72761968146c24ac1f9a586ea99fcf93f6fa976b28569921e78197c17"
+  },
+  {
+   "index": 8655,
+   "native": 349738,
+   "peak": 1032,
+   "n8": 288,
+   "series": "d6bd606e7382a3090f8b6a75b404e164a21bca3c557c0cdb712aa9e18ebbb4af"
+  },
+  {
+   "index": 8765,
+   "native": 351425,
+   "peak": 268,
+   "n8": 196,
+   "series": "cc3025d351a260c4c9834feecf9e41dd8e26dfea003a2e207d51d8e116ac7776"
+  },
+  {
+   "index": 9567,
+   "native": 367560,
+   "peak": 268,
+   "n8": 416,
+   "series": "18cf351ca43ca197dd8038e00ddd9964880474f4fa812356636c0acaa1dac6d2"
+  },
+  {
+   "index": 10653,
+   "native": 394461,
+   "peak": 40,
+   "n8": 156,
+   "series": "3ebafbc5e22782551a0663eadba15bf79cb69519f938b5576263716d5c24fba7"
+  },
+  {
+   "index": 10718,
+   "native": 397871,
+   "peak": 1032,
+   "n8": 951,
+   "series": "84e67f953f5128c0412c7c3cec0acba38c6e2f91c7726a35b674839d98c564fc"
+  },
+  {
+   "index": 10872,
+   "native": 401416,
+   "peak": 268,
+   "n8": 160,
+   "series": "0fefd3866f35695104ab36aa613c76b7ab7672be5f6280ae56d3a86dc9ed203a"
+  },
+  {
+   "index": 12934,
+   "native": 443103,
+   "peak": 40,
+   "n8": 1095,
+   "series": "bc082eb4d792b4a37b2a00355462c1bd125dde7e86073e1b4ec23791c8aa1f57"
+  },
+  {
+   "index": 13624,
+   "native": 457636,
+   "peak": 268,
+   "n8": 219,
+   "series": "e1609773c348deb2be562bd0a830759747951a73270018861f036e0040f70cfe"
+  },
+  {
+   "index": 14952,
+   "native": 488171,
+   "peak": 40,
+   "n8": 850,
+   "series": "3aaca3aa432dcb1a892172c96453e939004c0f281348cbd2721932f8bb085e9a"
+  },
+  {
+   "index": 16063,
+   "native": 510681,
+   "peak": 40,
+   "n8": 845,
+   "series": "0836ca77ee127831899fd750544d87035a45aa3a90dc5561551452eccd19f655"
+  },
+  {
+   "index": 16248,
+   "native": 517481,
+   "peak": 40,
+   "n8": 1095,
+   "series": "6b9a52255c9f8e492151be82c31f4953ebc7d0f8bd363955ad8766e9ec8324e1"
+  },
+  {
+   "index": 16279,
+   "native": 517716,
+   "peak": 40,
+   "n8": 164,
+   "series": "e2842219ae4ba5601c04334a8a8d0489f0202a6d9b505a21c1ddde0730e536e7"
+  },
+  {
+   "index": 16425,
+   "native": 520849,
+   "peak": 268,
+   "n8": 451,
+   "series": "85c5ba255ddb1e3f231d795fd2dabfa9c2dd63e42974760f341c9ec788bd6455"
+  },
+  {
+   "index": 16599,
+   "native": 523189,
+   "peak": 268,
+   "n8": 1095,
+   "series": "9c18df9d8471b8927b83b7fb1c53769bd08aa736ed3fbbde8445b5c20354061e"
+  },
+  {
+   "index": 17150,
+   "native": 536079,
+   "peak": 268,
+   "n8": 388,
+   "series": "5befdb0ad6af75fa3c04998fcda0a89ee2302054a6b5b6762c11cea3b711e09f"
+  },
+  {
+   "index": 17191,
+   "native": 536643,
+   "peak": 268,
+   "n8": 1094,
+   "series": "d2920daa1f56fdd2fe77ce2229fcdd39fa276a93cb5f0e7ce57fffcb51539a29"
+  },
+  {
+   "index": 17710,
+   "native": 548626,
+   "peak": 40,
+   "n8": 1095,
+   "series": "3d70b8120e24dc37ccec5eca818866b36442fbaafcd9903a358bfb2f106af8c9"
+  },
+  {
+   "index": 17757,
+   "native": 548931,
+   "peak": 40,
+   "n8": 1027,
+   "series": "08c0473f3fc49c01c8d00a405c52c2230ffd9d4ced5e79608985ddf98726c5ea"
+  },
+  {
+   "index": 19854,
+   "native": 602559,
+   "peak": 40,
+   "n8": 1095,
+   "series": "1abfe3ef259161d32f55a955af54ac7e9ecf7a9b039d337eb17f4263db9b508e"
+  },
+  {
+   "index": 20469,
+   "native": 617454,
+   "peak": 40,
+   "n8": 1095,
+   "series": "7bbd19fa3f53848bc8d7f5f986324718a7a247c142df992a9105ec17564ccc4d"
+  },
+  {
+   "index": 20728,
+   "native": 620355,
+   "peak": 268,
+   "n8": 1057,
+   "series": "c1b034914fc4eaf1d1610141b8f0451d41031e4457bd7452d44bc17e2d8ce8e0"
+  },
+  {
+   "index": 20816,
+   "native": 625216,
+   "peak": 40,
+   "n8": 146,
+   "series": "de150e5f616211f1c7c1d91ec6b7dcdc1618d31a25d7767e5104e6de002813a0"
+  },
+  {
+   "index": 21758,
+   "native": 647228,
+   "peak": 40,
+   "n8": 373,
+   "series": "5d8ccbfa2a189012109df3af33973a4145dab916f57a0666ec9a019c67459ddf"
+  },
+  {
+   "index": 22009,
+   "native": 651543,
+   "peak": 268,
+   "n8": 839,
+   "series": "6a27ae6c9c366ddc4ca01abdb4548816166fb2651c6ed9be967355785632467c"
+  },
+  {
+   "index": 22010,
+   "native": 654170,
+   "peak": 40,
+   "n8": 1095,
+   "series": "0706e0a22632adc871c17486f7fa38ebd8d1140e62b7ac5d931dc371f3185c8b"
+  },
+  {
+   "index": 22592,
+   "native": 669972,
+   "peak": 659,
+   "n8": 552,
+   "series": "8e36b8ff758f7bdb3c8a775148618e0b156bbeaf5428ff3d2a368b1af6702f51"
+  },
+  {
+   "index": 23431,
+   "native": 696660,
+   "peak": 40,
+   "n8": 986,
+   "series": "140cd34c4403c495da529ba409efbaf1fb1bd81675ffb5e6d0890c751237ff31"
+  },
+  {
+   "index": 23636,
+   "native": 703971,
+   "peak": 40,
+   "n8": 130,
+   "series": "d29d2f1a173d79508455a5685709cf0f6cc97f551b51c620cb72169ccd34f329"
+  },
+  {
+   "index": 24209,
+   "native": 726616,
+   "peak": 659,
+   "n8": 1095,
+   "series": "9804eb4fe90fbb2953ee79541d296386434b3cf4a95d875e9f9e3e1043ad7c6a"
+  },
+  {
+   "index": 24580,
+   "native": 749081,
+   "peak": 40,
+   "n8": 1095,
+   "series": "83ada18219efccb329968eaec0214fa10c662ef7722606058920d4189abb76aa"
+  },
+  {
+   "index": 24888,
+   "native": 757699,
+   "peak": 659,
+   "n8": 1095,
+   "series": "542bb53abee0858ae7be642df55e504a3395a9fead687fe3c6a44ee6adbb226f"
+  },
+  {
+   "index": 25031,
+   "native": 769673,
+   "peak": 659,
+   "n8": 848,
+   "series": "d397bf8a098641f04ed9904bd4ad6ee4897151cd49766612a0cf9dc4a21de104"
+  },
+  {
+   "index": 25175,
+   "native": 785355,
+   "peak": 40,
+   "n8": 192,
+   "series": "d985de5ddce217d7f775fe1a36baa4f64745a3ca796cdfb531b100ce8f892992"
+  },
+  {
+   "index": 25383,
+   "native": 801656,
+   "peak": 40,
+   "n8": 1095,
+   "series": "9d69457e3587d69cb890a95fbb517e2de0ac392f7d6e4b427f429ddbba1bcd9c"
+  }
+ ],
+ "n_annual": 14736,
+ "always_above": 3148,
+ "sometimes_below": 11588,
+ "sometimes_zero": 1650,
+ "always_zero": 0,
+ "unobserved_receiver": 0,
+ "first": 510681,
+ "source_days": 845,
+ "mean_m3s": 0.10339121449218859,
+ "longest_network_km": 508.49580717747773,
+ "shortest_network_km": 84.46461509506081,
+ "peak_m3s": 81.51588439941406,
+ "static_km": 301.01918437419704,
+ "min_month": 4,
+ "identity": "6457624e61f1ac3972dccaea8b316250abe6d8c57654d2b22d3395bc1eda7113"
+}

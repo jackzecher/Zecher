@@ -1,0 +1,6 @@
+# Independent C14 progression
+
+1 January 2027. The original C12 observations remain untouched. Before testing the C14 binary, retain the full earlier panel and add five explicit C14 stresses. Include simultaneous smaller limits, increasing and decreasing dilution, a nearly coincident pair, a tiny late demand and a high dynamic range. No source or threshold tuning.
+
+Simulate continuously increasing fractions of original demand using integer and rational arithmetic. Start every positive request at zero and raise all active fractions together. Stop at the first ceiling that would be exceeded or at complete satisfaction. Freeze every participant at every binding ceiling. Repeat using residual slack. This calculation scans all constraints independently of the production block or hull construction. Test every allocation for feasibility, maximum total volume and a certificate of proportional max-min fairness. A rationed sender must have a saturated ceiling under which no other positive sender has a larger served fraction. Retain all permutation, equal-capacity splitting, zero-insertion and scaling tests from C12. Report literal numerical violations and structural differences between the two rules separately.
+

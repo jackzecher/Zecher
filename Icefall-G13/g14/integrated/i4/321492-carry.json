@@ -1,0 +1,321 @@
+{
+  "seed": 321492,
+  "terrain": "fbb5265e8502f0f12e896f56fe40d771c70c2047824a733bc3e071c2cb53bfdf",
+  "network": "2eddab8e6493429483217b70f73a47cc8031e8f20e2195c8d6ce1e1cc3e1445a",
+  "source_ledger": "eabbee99b72495a7781cda82a06586086815607adf950c0b46159f98225a3edf",
+  "restart": "2e3a80d1328e2de5c9155abfad602763bbfd7daeec4825c791998017f6a0f2e7",
+  "script": "56ecb6695b3d983e7107d24388aad02fada3dbed412746b27ab1f409a2f6c3ed",
+  "thresholds_Ls": [
+    0,
+    8,
+    30,
+    300
+  ],
+  "largest_basin": 194,
+  "observers": {},
+  "years": {
+    "3": {
+      "full": {
+        "minimum_m3": 137285.42072099788,
+        "maximum_m3": 362768.48073279404,
+        "mixed": 41,
+        "ever_empty": 41,
+        "mixed_hectare": 0,
+        "first": 26,
+        "end_m3": 167021.16532357785,
+        "all_days": [
+          12357,
+          3327,
+          971,
+          0
+        ],
+        "any_day": [
+          21731,
+          16584,
+          16185,
+          8320
+        ],
+        "mouth_m3s": {
+          "minimum": 0.1373633367972705,
+          "p05": 0.17790575818537668,
+          "median": 0.6420754922021643,
+          "mean": 1.7460507494358732,
+          "p95": 7.273750979871812,
+          "maximum": 34.345176331815026
+        }
+      },
+      "empty": {
+        "minimum_m3": 137285.42072099788,
+        "maximum_m3": 362768.48073279404,
+        "mixed": 41,
+        "ever_empty": 41,
+        "mixed_hectare": 0,
+        "first": 26,
+        "end_m3": 167021.16532357785,
+        "all_days": [
+          12357,
+          3327,
+          971,
+          0
+        ],
+        "any_day": [
+          21731,
+          16584,
+          16185,
+          8320
+        ],
+        "mouth_m3s": {
+          "minimum": 0.1373633367972705,
+          "p05": 0.17790575818537668,
+          "median": 0.6420754922021643,
+          "mean": 1.7460507494358732,
+          "p95": 7.273750979871812,
+          "maximum": 34.345176331815026
+        }
+      },
+      "maximum_stock_gap_m3": 0.0,
+      "gauge_count": 21731
+    },
+    "4": {
+      "full": {
+        "minimum_m3": 139079.67637967598,
+        "maximum_m3": 343610.0291241208,
+        "mixed": 34,
+        "ever_empty": 34,
+        "mixed_hectare": 0,
+        "first": 26,
+        "end_m3": 156235.38283898708,
+        "all_days": [
+          12358,
+          3397,
+          1041,
+          0
+        ],
+        "any_day": [
+          21731,
+          16544,
+          16156,
+          7740
+        ],
+        "mouth_m3s": {
+          "minimum": 0.14658470389157777,
+          "p05": 0.20630117580202162,
+          "median": 0.6011850173671504,
+          "mean": 2.0337741521523722,
+          "p95": 9.630761787273912,
+          "maximum": 30.730873535746074
+        },
+        "ever_spilled": 332,
+        "always_spilled": 240,
+        "largest_spill_days": 365,
+        "largest_first_spill": 1096
+      },
+      "empty": {
+        "minimum_m3": 139079.67637967598,
+        "maximum_m3": 343610.0291241208,
+        "mixed": 34,
+        "ever_empty": 34,
+        "mixed_hectare": 0,
+        "first": 26,
+        "end_m3": 156235.38283898708,
+        "all_days": [
+          12358,
+          3397,
+          1041,
+          0
+        ],
+        "any_day": [
+          21731,
+          16544,
+          16156,
+          7740
+        ],
+        "mouth_m3s": {
+          "minimum": 0.14658470389157777,
+          "p05": 0.20630117580202162,
+          "median": 0.6011850173671504,
+          "mean": 2.0337741521523722,
+          "p95": 9.630761787273912,
+          "maximum": 30.730873535746074
+        },
+        "ever_spilled": 332,
+        "always_spilled": 240,
+        "largest_spill_days": 365,
+        "largest_first_spill": 1096
+      },
+      "maximum_stock_gap_m3": 0.0,
+      "gauge_count": 21731,
+      "discharge_sha256": [
+        "0ea4ebf213cbf4a9b34ef3f0d6e5df568c71320a8329a713cb3b7122cea1a71d",
+        "0ea4ebf213cbf4a9b34ef3f0d6e5df568c71320a8329a713cb3b7122cea1a71d"
+      ],
+      "different_sites": 0,
+      "changed_gauge_days": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "end_storage_gap_m3": 0.0,
+      "integrated_out_and_evap_gap_m3": 0.0
+    },
+    "5": {
+      "full": {
+        "minimum_m3": 138180.7995096101,
+        "maximum_m3": 304042.34172762686,
+        "mixed": 42,
+        "ever_empty": 42,
+        "mixed_hectare": 0,
+        "first": 26,
+        "end_m3": 139976.9039450421,
+        "all_days": [
+          12101,
+          2987,
+          807,
+          0
+        ],
+        "any_day": [
+          21731,
+          16397,
+          16094,
+          7357
+        ],
+        "mouth_m3s": {
+          "minimum": 0.13598432646936998,
+          "p05": 0.2072614406152039,
+          "median": 0.660297320336388,
+          "mean": 1.8107977011529766,
+          "p95": 8.159342689763127,
+          "maximum": 22.08422455759349
+        },
+        "ever_spilled": 332,
+        "always_spilled": 240,
+        "largest_spill_days": 365,
+        "largest_first_spill": 1461
+      },
+      "empty": {
+        "minimum_m3": 138180.7995096101,
+        "maximum_m3": 304042.34172762686,
+        "mixed": 42,
+        "ever_empty": 42,
+        "mixed_hectare": 0,
+        "first": 26,
+        "end_m3": 139976.9039450421,
+        "all_days": [
+          12101,
+          2987,
+          807,
+          0
+        ],
+        "any_day": [
+          21731,
+          16397,
+          16094,
+          7357
+        ],
+        "mouth_m3s": {
+          "minimum": 0.13598432646936998,
+          "p05": 0.2072614406152039,
+          "median": 0.660297320336388,
+          "mean": 1.8107977011529766,
+          "p95": 8.159342689763127,
+          "maximum": 22.08422455759349
+        },
+        "ever_spilled": 332,
+        "always_spilled": 240,
+        "largest_spill_days": 365,
+        "largest_first_spill": 1461
+      },
+      "maximum_stock_gap_m3": 0.0,
+      "gauge_count": 21731,
+      "discharge_sha256": [
+        "133db1e05b6f214f6199b014c88427bf4dc761762f1417df5b4711dd3839903f",
+        "133db1e05b6f214f6199b014c88427bf4dc761762f1417df5b4711dd3839903f"
+      ],
+      "different_sites": 0,
+      "changed_gauge_days": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "end_storage_gap_m3": 0.0,
+      "integrated_out_and_evap_gap_m3": 0.0
+    }
+  },
+  "across_three_years": {
+    "full": {
+      "mixed_each_year": 34,
+      "ever_mixed": 43,
+      "always_persistent": [
+        11972,
+        2985,
+        807,
+        0
+      ],
+      "ever_persistent": [
+        12507,
+        3417,
+        1054,
+        0
+      ],
+      "lost_since_year3": [
+        317,
+        342,
+        164,
+        0
+      ],
+      "gained_since_year3": [
+        61,
+        2,
+        0,
+        0
+      ]
+    },
+    "empty": {
+      "mixed_each_year": 34,
+      "ever_mixed": 43,
+      "always_persistent": [
+        11972,
+        2985,
+        807,
+        0
+      ],
+      "ever_persistent": [
+        12507,
+        3417,
+        1054,
+        0
+      ],
+      "lost_since_year3": [
+        317,
+        342,
+        164,
+        0
+      ],
+      "gained_since_year3": [
+        61,
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "equal_largest_since": 1096,
+  "equal_island_since": 1096,
+  "errors_m3": {
+    "full": 3.4369718182603037e-10,
+    "empty": 3.4369718182603037e-10,
+    "negative_storage_difference": 0.0,
+    "negative_flow_difference": 0.0,
+    "one_day_excess": 0.0,
+    "year_excess": 0.0
+  },
+  "ledger": "9822c7a69874893794e67471de010ee60ed71bbe88d2dd5229530a5494bba2be",
+  "files": {
+    "day1460.npz": "8198114e319fab511f33167cdc279367dc234ddf213d11ac6389ac2ff12596eb",
+    "day1825.npz": "99ac9a46c3d6e5b12d181e0ac8f448e9066980c299947afdf743c4ad8292cb9a",
+    "year4.npz": "f34c20875f37bb01f93b67fa3a6ecd948f4dabe2de702493e7b55b277852a6c4",
+    "year5.npz": "afc1323c8e7226391e5a5b332413b1a7ec845ecaf20e1ee368312b4bf2a8c284"
+  }
+}

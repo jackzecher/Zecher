@@ -1,0 +1,37 @@
+{
+ "build": "76e31f6eeca49f8387df7924b6c01cec92b6b2762fafd053a0834c3be7520091",
+ "tests": [
+  {
+   "volume": [
+    0.06120851274330534,
+    0.43879148725669465
+   ],
+   "initial": "0",
+   "status": "integrated"
+  },
+  {
+   "volume": [
+    0.06120851274330534,
+    0.43879148725669465
+   ],
+   "initial": "1e-300",
+   "status": "integrated"
+  },
+  {
+   "status": "advance orientation i=0 j=1 Vd=1.000000000000e-340 Va=5.000000000000e-01 Ad=0 Aa=1.4142136 ud=-inf ua=-nan half=-0.086679359 r=-nan",
+   "initial": "1e-340"
+  },
+  {
+   "status": "advance orientation i=0 j=1 Vd=1.000000000000e-430 Va=5.000000000000e-01 Ad=0 Aa=1.4142136 ud=-inf ua=-nan half=-0.086679359 r=-nan",
+   "initial": "1e-430"
+  },
+  {
+   "key": "281115-draw2-day54-d2-50-primary",
+   "status": "advance orientation i=82 j=83 Vd=2.354241061697e-453 Va=1.299440597891e-132 Ad=0 Aa=3.7159519e-88 ud=-inf ua=-nan half=-5.8214228e-133 r=-nan"
+  },
+  {
+   "key": "281115-draw2-day268-d2-50-primary",
+   "status": "advance orientation i=82 j=83 Vd=1.710017415078e-437 Va=2.907256396661e-89 Ad=0 Aa=2.9504484e-59 ud=-inf ua=-nan half=-1.302435e-89 r=-nan"
+  }
+ ]
+}

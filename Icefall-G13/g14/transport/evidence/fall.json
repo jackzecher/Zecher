@@ -1,0 +1,455 @@
+{
+ "observer": "820eaac6b2ff22729c87d106fd7cd3cb8f2487ffd3f4ecc07b1618b04350b231",
+ "control": [
+  {
+   "angle": 0.0,
+   "wet": 0.006394257472173916,
+   "depth": 0.33727213101870873,
+   "reference": 6.2631142413339385,
+   "pair_count": 1.0,
+   "pair_total": 0.006394257472173916,
+   "pair_total_s": 6.394257472173916e-06,
+   "pair_total_g": 1.2788514944347832e-05,
+   "pair_crossed": 1.0,
+   "pair_water": 0.006394257472173916,
+   "pair_fine": 6.394257472173916e-06,
+   "pair_coarse": 1.2788514944347832e-05,
+   "pair_height5": 0.006394257472173916,
+   "pair_fast": 0.006394257472173916,
+   "pair_potential": 0.004237652628251517,
+   "pair_distance": 0.0029964729097496433,
+   "pair_max_fall": 0.6627278689812912,
+   "pair_max_gap": 0.4686193702379808,
+   "block_count": 0.0,
+   "block_total": 0.0,
+   "block_total_s": 0.0,
+   "block_total_g": 0.0,
+   "block_crossed": 0.0,
+   "block_water": 0.0,
+   "block_fine": 0.0,
+   "block_coarse": 0.0,
+   "block_height5": 0.0,
+   "block_fast": 0.0,
+   "block_potential": 0.0,
+   "block_distance": 0.0,
+   "block_max_fall": 0.0,
+   "block_max_gap": 0.0,
+   "source_count": 0.0,
+   "source_total": 0.0,
+   "source_total_s": 0.0,
+   "source_total_g": 0.0,
+   "source_crossed": 0.0,
+   "source_water": 0.0,
+   "source_fine": 0.0,
+   "source_coarse": 0.0,
+   "source_height5": 0.0,
+   "source_fast": 0.0,
+   "source_potential": 0.0,
+   "source_distance": 0.0,
+   "source_max_fall": 0.0,
+   "source_max_gap": 0.0,
+   "speed2": 0.2515008707756133,
+   "at_volume": 0.006394257472173916,
+   "at_ke": 8.264525626624906e-05,
+   "above": 0.0,
+   "max_volume": 0.0,
+   "max_momentum": 0.0,
+   "max_kinetic": 0.0,
+   "gravity": 0.00527003757691271,
+   "slack": 0.0,
+   "gravity_margin": 0.0010323849486611936,
+   "slack_margin": 0.0,
+   "water_residual": 0.0,
+   "sand_residual": 0.0,
+   "granules_residual": 0.0,
+   "direct_residual": 0.0
+  },
+  {
+   "angle": 0.7,
+   "wet": 0.006394257472173917,
+   "depth": 0.33727213101870873,
+   "reference": 6.2631142413339385,
+   "pair_count": 1.0,
+   "pair_total": 0.006394257472173917,
+   "pair_total_s": 6.394257472173917e-06,
+   "pair_total_g": 1.2788514944347834e-05,
+   "pair_crossed": 1.0,
+   "pair_water": 0.006394257472173917,
+   "pair_fine": 6.394257472173917e-06,
+   "pair_coarse": 1.2788514944347834e-05,
+   "pair_height5": 0.006394257472173917,
+   "pair_fast": 0.006394257472173917,
+   "pair_potential": 0.004237652628251518,
+   "pair_distance": 0.002996472909749645,
+   "pair_max_fall": 0.6627278689812912,
+   "pair_max_gap": 0.46861937023798095,
+   "block_count": 0.0,
+   "block_total": 0.0,
+   "block_total_s": 0.0,
+   "block_total_g": 0.0,
+   "block_crossed": 0.0,
+   "block_water": 0.0,
+   "block_fine": 0.0,
+   "block_coarse": 0.0,
+   "block_height5": 0.0,
+   "block_fast": 0.0,
+   "block_potential": 0.0,
+   "block_distance": 0.0,
+   "block_max_fall": 0.0,
+   "block_max_gap": 0.0,
+   "source_count": 0.0,
+   "source_total": 0.0,
+   "source_total_s": 0.0,
+   "source_total_g": 0.0,
+   "source_crossed": 0.0,
+   "source_water": 0.0,
+   "source_fine": 0.0,
+   "source_coarse": 0.0,
+   "source_height5": 0.0,
+   "source_fast": 0.0,
+   "source_potential": 0.0,
+   "source_distance": 0.0,
+   "source_max_fall": 0.0,
+   "source_max_gap": 0.0,
+   "speed2": 0.2515008707756133,
+   "at_volume": 0.006394257472173917,
+   "at_ke": 8.264525626624907e-05,
+   "above": 0.0,
+   "max_volume": 0.0,
+   "max_momentum": 0.0,
+   "max_kinetic": 0.0,
+   "gravity": 0.005270037576912712,
+   "slack": 0.0,
+   "gravity_margin": 0.0010323849486611938,
+   "slack_margin": 0.0,
+   "water_residual": 0.0,
+   "sand_residual": 0.0,
+   "granules_residual": 0.0,
+   "direct_residual": 0.0
+  }
+ ],
+ "records": [
+  {
+   "key": "281115-draw1-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "b8b62a524f763bcbce632658029380a487c0aa4702286fa8ba78a3311bd4013a",
+   "observed": "b8b62a524f763bcbce632658029380a487c0aa4702286fa8ba78a3311bd4013a"
+  },
+  {
+   "key": "321492-draw1-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "36bf257396630f9b333500bb7ec1be11bb6d5f45d4f9738eeb14af91fc2dd45e",
+   "observed": "36bf257396630f9b333500bb7ec1be11bb6d5f45d4f9738eeb14af91fc2dd45e"
+  },
+  {
+   "key": "281115-draw2-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "dee3ac0d799bae108cd59ff6b100ad8fcf6923d3086cc4159f1f94cf6e88b6a9",
+   "observed": "dee3ac0d799bae108cd59ff6b100ad8fcf6923d3086cc4159f1f94cf6e88b6a9"
+  },
+  {
+   "key": "321492-draw2-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "f3019c4391cb25ee2726dd64105ac7b11c56189735c8864d0cbdd3322147b4cf",
+   "observed": "f3019c4391cb25ee2726dd64105ac7b11c56189735c8864d0cbdd3322147b4cf"
+  },
+  {
+   "key": "281115-draw3-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "6e055527a82d1c7757e5c069cee4949516476bb40c7f8787b05ad999fde003a5",
+   "observed": "6e055527a82d1c7757e5c069cee4949516476bb40c7f8787b05ad999fde003a5"
+  },
+  {
+   "key": "321492-draw3-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "cbce85771c273952f04896439ac6efce82e6f199ca7175e946303af22759ee0d",
+   "observed": "cbce85771c273952f04896439ac6efce82e6f199ca7175e946303af22759ee0d"
+  },
+  {
+   "key": "281115-draw4-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "5a962a2212ac00801fb34608584d6b3b83fd5b81aced01ae7c1725d8d442368d",
+   "observed": "5a962a2212ac00801fb34608584d6b3b83fd5b81aced01ae7c1725d8d442368d"
+  },
+  {
+   "key": "321492-draw4-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "fd23efe0e4c7f7db0bd100c0f254e84ed103503db2b3f5bedd3818498802afd0",
+   "observed": "fd23efe0e4c7f7db0bd100c0f254e84ed103503db2b3f5bedd3818498802afd0"
+  },
+  {
+   "key": "281115-peakQ-day54-d2-50-primary",
+   "status": "no gauged ordinary upstream crossing"
+  },
+  {
+   "key": "321492-peakQ-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "64dcda9bfbb44228efdd1d2f2bea45599ab9921cd188015d9a7d25883fd09933",
+   "observed": "64dcda9bfbb44228efdd1d2f2bea45599ab9921cd188015d9a7d25883fd09933"
+  },
+  {
+   "key": "281115-peakCross-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "7b2a55e4bc27eafe086d2b2d4afa2dad93a49785823c8f84e24c3d07cc31dcdf",
+   "observed": "7b2a55e4bc27eafe086d2b2d4afa2dad93a49785823c8f84e24c3d07cc31dcdf"
+  },
+  {
+   "key": "321492-peakCross-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "2c7c18a6c30f11fd2d642d1f64261976ebd8ea88fd1c56ff6ad379244161a7ac",
+   "observed": "2c7c18a6c30f11fd2d642d1f64261976ebd8ea88fd1c56ff6ad379244161a7ac"
+  },
+  {
+   "key": "281115-peakProduct-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "018477a760df1cbfe9bfeb87944af554e8bc0a17b444dc693a5ad48e4d8a7d79",
+   "observed": "018477a760df1cbfe9bfeb87944af554e8bc0a17b444dc693a5ad48e4d8a7d79"
+  },
+  {
+   "key": "321492-peakProduct-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "b2598800ec1b52738a291bee79bd5da2ecd8e50846fbb8d82961b67ce24c2584",
+   "observed": "b2598800ec1b52738a291bee79bd5da2ecd8e50846fbb8d82961b67ce24c2584"
+  },
+  {
+   "key": "281115-lowSlope-day54-d2-50-primary",
+   "status": "no gauged ordinary upstream crossing"
+  },
+  {
+   "key": "321492-lowSlope-day54-d2-50-primary",
+   "status": "integrated",
+   "expected": "1697877255ccc8c6abead497a3d1b07aea76ff055ebda530f83c21eb7b126707",
+   "observed": "1697877255ccc8c6abead497a3d1b07aea76ff055ebda530f83c21eb7b126707"
+  },
+  {
+   "key": "281115-draw1-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "abb66814e7fb9fde669d314486635c93453d7b96986b548c7dc85ed6f5b2a975",
+   "observed": "abb66814e7fb9fde669d314486635c93453d7b96986b548c7dc85ed6f5b2a975"
+  },
+  {
+   "key": "321492-draw1-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "894e2e6102ae90fe11962752c80fdba52a08d3370e7d3723ffce59b0236dfa7a",
+   "observed": "894e2e6102ae90fe11962752c80fdba52a08d3370e7d3723ffce59b0236dfa7a"
+  },
+  {
+   "key": "281115-draw2-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "0a5b54aaf95c9732f4004b970b607af621a6d8a4a631143e4a43efc59ce1e2bc",
+   "observed": "0a5b54aaf95c9732f4004b970b607af621a6d8a4a631143e4a43efc59ce1e2bc"
+  },
+  {
+   "key": "321492-draw2-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "8bd6164b88585369d18762f8bb130786dfedc58fb87aaa38b1fc4786d883b7f5",
+   "observed": "8bd6164b88585369d18762f8bb130786dfedc58fb87aaa38b1fc4786d883b7f5"
+  },
+  {
+   "key": "281115-draw3-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "e2689844e4deb199e490beeb8186614b3d2a99ec3a6f9b7ac1dd66d80119675d",
+   "observed": "e2689844e4deb199e490beeb8186614b3d2a99ec3a6f9b7ac1dd66d80119675d"
+  },
+  {
+   "key": "321492-draw3-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "6901c39544939491b874018398ae14bdf1b72e49826105cf2d6a745bbdca5102",
+   "observed": "6901c39544939491b874018398ae14bdf1b72e49826105cf2d6a745bbdca5102"
+  },
+  {
+   "key": "281115-draw4-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "de09f531ebadeada7cb97a4c81c8d0ce5e423742aa70d07f071176a475336987",
+   "observed": "de09f531ebadeada7cb97a4c81c8d0ce5e423742aa70d07f071176a475336987"
+  },
+  {
+   "key": "321492-draw4-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "01f558bfcb105ed3f8743caa8414469fba7c2b1feed0757f3966bf7b6db4c074",
+   "observed": "01f558bfcb105ed3f8743caa8414469fba7c2b1feed0757f3966bf7b6db4c074"
+  },
+  {
+   "key": "281115-peakQ-day268-d2-50-primary",
+   "status": "no gauged ordinary upstream crossing"
+  },
+  {
+   "key": "321492-peakQ-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "51e9e4337a21633cb0c1c967bee4bda193de94d0c250515cf175c1f5d9d8ebe6",
+   "observed": "51e9e4337a21633cb0c1c967bee4bda193de94d0c250515cf175c1f5d9d8ebe6"
+  },
+  {
+   "key": "281115-peakCross-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "6d2a94f2a05d3eede1fc71414c0fe97739057c0d2b41a918eecebb3c9e120e1d",
+   "observed": "6d2a94f2a05d3eede1fc71414c0fe97739057c0d2b41a918eecebb3c9e120e1d"
+  },
+  {
+   "key": "321492-peakCross-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "56cb3ad16e6f0729c501026e28287069ad5a2d677a2060cb45fe8aca35e964c3",
+   "observed": "56cb3ad16e6f0729c501026e28287069ad5a2d677a2060cb45fe8aca35e964c3"
+  },
+  {
+   "key": "281115-peakProduct-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "ff5bede171bde6159a24f10150283403ec9e286d104432efdf03c887a6ea00d0",
+   "observed": "ff5bede171bde6159a24f10150283403ec9e286d104432efdf03c887a6ea00d0"
+  },
+  {
+   "key": "321492-peakProduct-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "638591761d15fe9a5959104b2989014aa9a850c027276be963ac8f2ac4fcb4f9",
+   "observed": "638591761d15fe9a5959104b2989014aa9a850c027276be963ac8f2ac4fcb4f9"
+  },
+  {
+   "key": "281115-lowSlope-day268-d2-50-primary",
+   "status": "no gauged ordinary upstream crossing"
+  },
+  {
+   "key": "321492-lowSlope-day268-d2-50-primary",
+   "status": "integrated",
+   "expected": "028c073df97a89756e87ae24aa8a3dfce2e8379b8c07e3217ab4b088f6ea7e75",
+   "observed": "028c073df97a89756e87ae24aa8a3dfce2e8379b8c07e3217ab4b088f6ea7e75"
+  },
+  {
+   "key": "281115-draw1-day268-d1-50-native",
+   "status": "integrated",
+   "expected": "0e0dfe1268fcdef7771d471027d80d4e8bd94ba53103b1e315eb7e03042bb8c4",
+   "observed": "0e0dfe1268fcdef7771d471027d80d4e8bd94ba53103b1e315eb7e03042bb8c4"
+  },
+  {
+   "key": "321492-draw1-day268-d1-50-native",
+   "status": "integrated",
+   "expected": "cb43150cbd66af1813dc3a3142b5cb21501abff34991430dcbfc85e53e599833",
+   "observed": "cb43150cbd66af1813dc3a3142b5cb21501abff34991430dcbfc85e53e599833"
+  },
+  {
+   "key": "281115-peakCross-day268-d1-50-native",
+   "status": "integrated",
+   "expected": "7e8e4e455f1f42faa15e2c22ce307a45676ec2720adf4f06bfadb48d6e80594b",
+   "observed": "7e8e4e455f1f42faa15e2c22ce307a45676ec2720adf4f06bfadb48d6e80594b"
+  },
+  {
+   "key": "321492-peakCross-day268-d1-50-native",
+   "status": "integrated",
+   "expected": "d7bb78eedc3fc528e8eb020dcf4866919f4766bc4bea81e90ed12ec9ef23da5e",
+   "observed": "d7bb78eedc3fc528e8eb020dcf4866919f4766bc4bea81e90ed12ec9ef23da5e"
+  },
+  {
+   "key": "281115-peakProduct-day268-d1-50-native",
+   "status": "integrated",
+   "expected": "7d88554ced2e075441dde60d06452c7d457759193daec24b84e02c608873f84b",
+   "observed": "7d88554ced2e075441dde60d06452c7d457759193daec24b84e02c608873f84b"
+  },
+  {
+   "key": "321492-peakProduct-day268-d1-50-native",
+   "status": "integrated",
+   "expected": "81220777c306967220bdb003479cd161e7c5ac202dea01cf31cb00f5fac7f13a",
+   "observed": "81220777c306967220bdb003479cd161e7c5ac202dea01cf31cb00f5fac7f13a"
+  },
+  {
+   "key": "281115-peakQ-day268-d1-50-native",
+   "status": "no gauged ordinary upstream crossing"
+  },
+  {
+   "key": "321492-peakQ-day268-d1-50-native",
+   "status": "integrated",
+   "expected": "e875bd73d77dc3917a458cdd6736bbaff5da8f03ab5323370705858161f097eb",
+   "observed": "e875bd73d77dc3917a458cdd6736bbaff5da8f03ab5323370705858161f097eb"
+  },
+  {
+   "key": "281115-draw1-day268-d4-50-refined",
+   "status": "integrated",
+   "expected": "8bc567f744d1ed3b10f4ae1794814689fd9791c249714d0de1ea1cf84caae269",
+   "observed": "8bc567f744d1ed3b10f4ae1794814689fd9791c249714d0de1ea1cf84caae269"
+  },
+  {
+   "key": "321492-draw1-day268-d4-50-refined",
+   "status": "integrated",
+   "expected": "bffcad33788b9addfc2e2dc9a626d543089b43d346db5afada3f33d723dc9010",
+   "observed": "bffcad33788b9addfc2e2dc9a626d543089b43d346db5afada3f33d723dc9010"
+  },
+  {
+   "key": "281115-peakCross-day268-d4-50-refined",
+   "status": "integrated",
+   "expected": "49e88ebf38aeecb40bd4707453ad22439fd735c387ae06df7152e06f560ea778",
+   "observed": "49e88ebf38aeecb40bd4707453ad22439fd735c387ae06df7152e06f560ea778"
+  },
+  {
+   "key": "321492-peakCross-day268-d4-50-refined",
+   "status": "integrated",
+   "expected": "52921c957e803e83f63ba787d16d0fc3cdf8bedc0e5a1c015fe13bd4681785ee",
+   "observed": "52921c957e803e83f63ba787d16d0fc3cdf8bedc0e5a1c015fe13bd4681785ee"
+  },
+  {
+   "key": "281115-peakProduct-day268-d4-50-refined",
+   "status": "integrated",
+   "expected": "a4ec58fa3df15117666974b6f83595bdf9c359e3bfb82c0f4d3ba3046bbda54b",
+   "observed": "a4ec58fa3df15117666974b6f83595bdf9c359e3bfb82c0f4d3ba3046bbda54b"
+  },
+  {
+   "key": "321492-peakProduct-day268-d4-50-refined",
+   "status": "integrated",
+   "expected": "4229f385598b4ce8930bbb6c57ec75e0e4f1dd9401d0ba44769ba9e0d9db4126",
+   "observed": "4229f385598b4ce8930bbb6c57ec75e0e4f1dd9401d0ba44769ba9e0d9db4126"
+  },
+  {
+   "key": "281115-peakQ-day268-d4-50-refined",
+   "status": "no gauged ordinary upstream crossing"
+  },
+  {
+   "key": "321492-peakQ-day268-d4-50-refined",
+   "status": "integrated",
+   "expected": "a18b7eac531e166832490a725f5aaa5fb8e6e9490939ed33cdfc92373164724b",
+   "observed": "a18b7eac531e166832490a725f5aaa5fb8e6e9490939ed33cdfc92373164724b"
+  },
+  {
+   "key": "281115-draw1-day268-d2-25-clock",
+   "status": "integrated",
+   "expected": "d14aff9cf9001d9878704ea65968f0a57adbf50e489d3d11f64f5d5307829492",
+   "observed": "d14aff9cf9001d9878704ea65968f0a57adbf50e489d3d11f64f5d5307829492"
+  },
+  {
+   "key": "321492-draw1-day268-d2-25-clock",
+   "status": "integrated",
+   "expected": "e9840baf2dd3ffb55462000c41f8cb76dcb8391153652ec0865f70b5e907b07e",
+   "observed": "e9840baf2dd3ffb55462000c41f8cb76dcb8391153652ec0865f70b5e907b07e"
+  },
+  {
+   "key": "281115-peakCross-day268-d2-25-clock",
+   "status": "integrated",
+   "expected": "51e3c5c6d7bb76ddce898a4b79c6a380d92d1655c980d360d5bb5a344c4be75c",
+   "observed": "51e3c5c6d7bb76ddce898a4b79c6a380d92d1655c980d360d5bb5a344c4be75c"
+  },
+  {
+   "key": "321492-peakCross-day268-d2-25-clock",
+   "status": "integrated",
+   "expected": "13cafa72c6c649468f7501e275b3e63a32f0b435798f690ab9e1352311cca2b9",
+   "observed": "13cafa72c6c649468f7501e275b3e63a32f0b435798f690ab9e1352311cca2b9"
+  },
+  {
+   "key": "281115-peakProduct-day268-d2-25-clock",
+   "status": "integrated",
+   "expected": "37cc1f3dc519b05eb21065060c143097af927cb29605111e7454ee6667f0a916",
+   "observed": "37cc1f3dc519b05eb21065060c143097af927cb29605111e7454ee6667f0a916"
+  },
+  {
+   "key": "321492-peakProduct-day268-d2-25-clock",
+   "status": "integrated",
+   "expected": "3ec2083a2377ffeba18ccb1d6240a7f497e42c2a18fd447518e48e90113c760a",
+   "observed": "3ec2083a2377ffeba18ccb1d6240a7f497e42c2a18fd447518e48e90113c760a"
+  },
+  {
+   "key": "281115-peakQ-day268-d2-25-clock",
+   "status": "no gauged ordinary upstream crossing"
+  },
+  {
+   "key": "321492-peakQ-day268-d2-25-clock",
+   "status": "integrated",
+   "expected": "92e8073f1e294c4501532e8714207643cdbadd3ea16ec08b48090dacd2a97948",
+   "observed": "92e8073f1e294c4501532e8714207643cdbadd3ea16ec08b48090dacd2a97948"
+  }
+ ]
+}

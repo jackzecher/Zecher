@@ -1,0 +1,6 @@
+.water{display:flex;align-items:center;gap:14px;justify-content:space-between;margin:7px 0 12px}
+.water select{color:#145357;font-weight:650}
+.water span{text-align:right;font-size:13px;color:var(--muted)}
+.ledger.picked{color:#086052;font-weight:700;background:#dfede3}
+.ledger.values{margin-top:10px}
+@media(max-width:590px){.water{gap:6px}.water select{padding:6px;font-size:13px}.water span{font-size:12px}#swap{padding:7px}.models select{max-width:68%}}

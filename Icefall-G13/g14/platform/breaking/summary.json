@@ -1,0 +1,10 @@
+{
+ "failed": 0,
+ "primary": 1152,
+ "forcing": 576,
+ "maxima": {
+  "ledger_err": 2.4067414727824143e-12,
+  "travel_err_m": 4.812932274944615e-10,
+  "time_err_m": 9.094947017729282e-13
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "seed": 281115,
+ "html_sha256": "c935c36ebc1ee1c7872d8474e7f7187dab1e040cca652307596180e7774e8dac",
+ "runs": [
+  {
+   "width": 1440,
+   "height": 950,
+   "emulated_touch": false,
+   "checked_stations": 57,
+   "matched_daily_values": 62415,
+   "canvas_checks": {
+    "usual": 162266240,
+    "freq": 1934345313,
+    "today": 1514138662,
+    "relief": 3094828844
+   },
+   "errors": [],
+   "external_requests": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "emulated_touch": true,
+   "checked_stations": 57,
+   "matched_daily_values": 62415,
+   "canvas_checks": {
+    "usual": 2930054014,
+    "freq": 48109989,
+    "today": 4238096003,
+    "relief": 4228092697
+   },
+   "errors": [],
+   "external_requests": []
+  },
+  {
+   "width": 320,
+   "height": 680,
+   "emulated_touch": true,
+   "checked_stations": 57,
+   "matched_daily_values": 62415,
+   "canvas_checks": {
+    "usual": 71692677,
+    "freq": 2756978230,
+    "today": 2593932634,
+    "relief": 3967711015
+   },
+   "errors": [],
+   "external_requests": []
+  }
+ ]
+}

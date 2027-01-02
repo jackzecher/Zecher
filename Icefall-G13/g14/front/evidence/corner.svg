@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 511" width="920" height="511">
+<title>Measured entry and geometric storage on opposite sides of a diagonal</title>
+<rect width="920" height="511" fill="white"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="42" y="40" fill="#20354a" text-anchor="start" font-size="25" font-weight="700">A dry triangle receives water through one shared corner</text>
+<text x="42" y="70" fill="#546a7c" text-anchor="start" font-size="16" font-weight="400">Initially dry ground rises to the right. The entire supply enters along the marked side.</text>
+<polygon points="81.00,132.00 355.00,132.00 355.00,406.00 81.00,406.00" fill="#eceeeb"/>
+<polygon points="355.00,132.00 355.00,406.00 351.68,406.00 352.65,134.35" fill="#8dcedb"/>
+<polygon points="351.68,132.00 355.00,132.00 352.65,134.35" fill="#f8b084"/>
+<polyline points="81.00,406.00 355.00,132.00" stroke="#365b70" fill="none" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polyline points="81.00,132.00 355.00,132.00" stroke="#607585" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="355.00,406.00 355.00,132.00" stroke="#941c5c" fill="none" stroke-width="5.0" stroke-dasharray="none"/>
+<circle cx="355.0" cy="132.0" r="4.5" fill="#941c5c"/>
+<polyline points="81.00,132.00 81.00,406.00 355.00,406.00" stroke="#607585" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<circle cx="355.0" cy="406.0" r="4.5" fill="#941c5c"/>
+<text x="81.0" y="110" fill="#20354a" text-anchor="start" font-size="17" font-weight="700">One metre square</text>
+<text x="128" y="222" fill="#20354a" text-anchor="start" font-size="27" font-weight="700">B</text>
+<text x="266" y="355" fill="#20354a" text-anchor="start" font-size="27" font-weight="700">A</text>
+<text x="215" y="437" fill="#546a7c" text-anchor="middle" font-size="15" font-weight="400">High side on the right</text>
+<polyline points="339.00,148.00 339.00,120.00 367.00,120.00 367.00,148.00 339.00,148.00" stroke="#ce5f2e" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="367.00,120.00 566.00,132.00" stroke="#a0acb3" fill="none" stroke-width="1.6" stroke-dasharray="4 4"/>
+<polyline points="367.00,148.00 566.00,406.00" stroke="#a0acb3" fill="none" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="374" y="176" fill="#941c5c" text-anchor="start" font-size="15" font-weight="700">Inlet</text>
+<polygon points="576.00,132.00 850.00,132.00 850.00,406.00 576.00,406.00" fill="#eceeeb"/>
+<polygon points="850.00,132.00 850.00,406.00 702.68,406.00 703.13,278.87" fill="#8dcedb"/>
+<polygon points="642.30,132.00 850.00,132.00 703.13,278.87" fill="#f8b084"/>
+<polyline points="576.00,406.00 850.00,132.00" stroke="#365b70" fill="none" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polyline points="576.00,132.00 850.00,132.00" stroke="#607585" fill="none" stroke-width="1.8" stroke-dasharray="none"/>
+<polyline points="850.00,406.00 850.00,132.00" stroke="#941c5c" fill="none" stroke-width="5.0" stroke-dasharray="none"/>
+<circle cx="850.0" cy="132.0" r="4.5" fill="#941c5c"/>
+<text x="576.0" y="110" fill="#20354a" text-anchor="start" font-size="17" font-weight="700">Upper corner, 16 mm wide</text>
+<text x="620" y="167" fill="#20354a" text-anchor="start" font-size="23" font-weight="700">B</text>
+<text x="716" y="189" fill="#75351e" text-anchor="middle" font-size="17" font-weight="700">0.354%</text>
+<text x="752" y="337" fill="#20354a" text-anchor="start" font-size="23" font-weight="700">A</text>
+<text x="737" y="369" fill="#174a66" text-anchor="start" font-size="17" font-weight="700">99.646%</text>
+<text x="713" y="437" fill="#546a7c" text-anchor="middle" font-size="15" font-weight="400">Share of admitted volume</text>
+<polyline points="64.00,476.00 102.00,476.00" stroke="#365b70" fill="none" stroke-width="1.8" stroke-dasharray="7 4"/>
+<text x="115" y="482" fill="#20354a" text-anchor="start" font-size="15" font-weight="400">Diagonal with zero measured transfer</text>
+<polygon points="494.00,466.00 514.00,466.00 514.00,482.00 494.00,482.00" fill="#f8b084"/>
+<text x="525" y="482" fill="#20354a" text-anchor="start" font-size="15" font-weight="400">Wet in B</text>
+<polygon points="630.00,466.00 650.00,466.00 650.00,482.00 630.00,482.00" fill="#8dcedb"/>
+<text x="661" y="482" fill="#20354a" text-anchor="start" font-size="15" font-weight="400">Wet in A</text>
+<polygon points="760.00,466.00 780.00,466.00 780.00,482.00 760.00,482.00" fill="#eceeeb"/>
+<text x="791" y="482" fill="#20354a" text-anchor="start" font-size="15" font-weight="400">Dry</text>
+</g>
+</svg>

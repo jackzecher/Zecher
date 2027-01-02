@@ -1,0 +1,30 @@
+{
+ "reference": "4151e3840a73c94abc0c21eb67cd756702546bb008742302bfa315f8a1410339",
+ "diagnostic": "31afbca97fd401101c966df9ba083da2cde4ba0dee3ce1ff5910fd46ce1e12bf",
+ "records": [
+  {
+   "ny": 4,
+   "dt": 0.05,
+   "status": "failed",
+   "reason": "step=131 time=0.232064134449718122 dt=0 vertex=1572 x=18 y=0.25 V=4.94065645841247e-324 out=1.97626258336499e-323 h=2.52961610670718e-321 speed=0 quotient_first=0.1"
+  },
+  {
+   "ny": 4,
+   "dt": 0.025,
+   "status": "failed",
+   "reason": "step=104 time=0.0919330994166191021 dt=0 vertex=261 x=16.3125 y=0 V=9.88131291682493e-324 out=1.97626258336499e-323 h=5.05923221341436e-321 speed=0 quotient_first=0.1"
+  },
+  {
+   "ny": 64,
+   "dt": 0.05,
+   "status": "failed",
+   "reason": "step=120 time=0.212427938457818896 dt=0 vertex=2204 x=17.375 y=0.375 V=4.94065645841247e-324 out=9.88131291682493e-324 h=1.26480805335359e-321 speed=0 quotient_first=0.2"
+  },
+  {
+   "ny": 64,
+   "dt": 0.025,
+   "status": "failed",
+   "reason": "step=101 time=0.0892554363268146622 dt=0 vertex=7000 x=16.1875 y=1.3125 V=9.88131291682493e-324 out=9.88131291682493e-324 h=2.52961610670718e-321 speed=0 quotient_first=0.2"
+  }
+ ]
+}

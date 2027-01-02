@@ -1,0 +1,652 @@
+{
+  "roster": "2bcf715e5461a2e10b8f5393753c34a51e8b2528227d9871e58b56d5c6228d09",
+  "script": "96255935bad7cca2cf5d2ce6afcb6d36da2ed5edfdb532015c2dfa9a9510922e",
+  "totals": {
+    "all": {
+      "islands": 11,
+      "exposed": 7,
+      "exposed_fraction": 0.6363636363636364,
+      "counts": {
+        "central": {
+          "summits": 17,
+          "at_least_two": 5,
+          "different": 5,
+          "share": 0.45454545454545453,
+          "exposed_different": 5,
+          "conditional": 0.7142857142857143
+        },
+        "less_permissive": {
+          "summits": 16,
+          "at_least_two": 5,
+          "different": 3,
+          "share": 0.2727272727272727,
+          "exposed_different": 3,
+          "conditional": 0.42857142857142855
+        },
+        "more_permissive": {
+          "summits": 21,
+          "at_least_two": 6,
+          "different": 6,
+          "share": 0.5454545454545454,
+          "exposed_different": 6,
+          "conditional": 0.8571428571428571
+        }
+      }
+    },
+    "W": {
+      "islands": 7,
+      "exposed": 4,
+      "exposed_fraction": 0.5714285714285714,
+      "counts": {
+        "central": {
+          "summits": 11,
+          "at_least_two": 3,
+          "different": 3,
+          "share": 0.42857142857142855,
+          "exposed_different": 3,
+          "conditional": 0.75
+        },
+        "less_permissive": {
+          "summits": 10,
+          "at_least_two": 3,
+          "different": 2,
+          "share": 0.2857142857142857,
+          "exposed_different": 2,
+          "conditional": 0.5
+        },
+        "more_permissive": {
+          "summits": 14,
+          "at_least_two": 4,
+          "different": 4,
+          "share": 0.5714285714285714,
+          "exposed_different": 4,
+          "conditional": 1.0
+        }
+      }
+    },
+    "N": {
+      "islands": 4,
+      "exposed": 3,
+      "exposed_fraction": 0.75,
+      "counts": {
+        "central": {
+          "summits": 6,
+          "at_least_two": 2,
+          "different": 2,
+          "share": 0.5,
+          "exposed_different": 2,
+          "conditional": 0.6666666666666666
+        },
+        "less_permissive": {
+          "summits": 6,
+          "at_least_two": 2,
+          "different": 1,
+          "share": 0.25,
+          "exposed_different": 1,
+          "conditional": 0.3333333333333333
+        },
+        "more_permissive": {
+          "summits": 7,
+          "at_least_two": 2,
+          "different": 2,
+          "share": 0.5,
+          "exposed_different": 2,
+          "conditional": 0.6666666666666666
+        }
+      }
+    }
+  },
+  "islands": [
+    {
+      "name": "Barra",
+      "area_km2": 58.75,
+      "group": "W",
+      "exposed": true,
+      "catalogue_disagreement_m": 1.0,
+      "measurements": [
+        {
+          "grid": "NL678994",
+          "height_m": 384.0,
+          "drop_m": 384.0,
+          "col_m": 0.0
+        },
+        {
+          "grid": "NL638990",
+          "height_m": 332.0,
+          "drop_m": 308.0,
+          "col_m": 24.0
+        },
+        {
+          "grid": "NF677042",
+          "height_m": 206.0,
+          "drop_m": 159.0,
+          "col_m": 47.0
+        }
+      ],
+      "results": {
+        "central": {
+          "n": 3,
+          "multiple": true,
+          "range_m": 178.0,
+          "different": true,
+          "heights_m": [
+            384.0,
+            332.0,
+            206.0
+          ]
+        },
+        "less_permissive": {
+          "n": 2,
+          "multiple": true,
+          "range_m": 52.0,
+          "different": false,
+          "heights_m": [
+            384.0,
+            332.0
+          ]
+        },
+        "more_permissive": {
+          "n": 3,
+          "multiple": true,
+          "range_m": 178.0,
+          "different": true,
+          "heights_m": [
+            384.0,
+            332.0,
+            206.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Benbecula",
+      "area_km2": 82.03,
+      "group": "W",
+      "exposed": false,
+      "catalogue_disagreement_m": null,
+      "measurements": [],
+      "results": {
+        "central": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        },
+        "less_permissive": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        },
+        "more_permissive": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        }
+      }
+    },
+    {
+      "name": "Bute",
+      "area_km2": 122.17,
+      "group": "W",
+      "exposed": true,
+      "catalogue_disagreement_m": 0.0,
+      "measurements": [
+        {
+          "grid": "NS043698",
+          "height_m": 278.0,
+          "drop_m": 278.0,
+          "col_m": 0.0
+        },
+        {
+          "grid": "NS098547",
+          "height_m": 157.0,
+          "drop_m": 140.0,
+          "col_m": 17.0
+        }
+      ],
+      "results": {
+        "central": {
+          "n": 1,
+          "multiple": false,
+          "range_m": 0.0,
+          "different": false,
+          "heights_m": [
+            278.0
+          ]
+        },
+        "less_permissive": {
+          "n": 1,
+          "multiple": false,
+          "range_m": 0.0,
+          "different": false,
+          "heights_m": [
+            278.0
+          ]
+        },
+        "more_permissive": {
+          "n": 2,
+          "multiple": true,
+          "range_m": 121.0,
+          "different": true,
+          "heights_m": [
+            278.0,
+            157.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Coll",
+      "area_km2": 76.85,
+      "group": "W",
+      "exposed": false,
+      "catalogue_disagreement_m": null,
+      "measurements": [],
+      "results": {
+        "central": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        },
+        "less_permissive": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        },
+        "more_permissive": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        }
+      }
+    },
+    {
+      "name": "Hoy",
+      "area_km2": 134.58,
+      "group": "N",
+      "exposed": true,
+      "catalogue_disagreement_m": 0.0,
+      "measurements": [
+        {
+          "grid": "HY228022",
+          "height_m": 481.0,
+          "drop_m": 481.0,
+          "col_m": 0.0
+        },
+        {
+          "grid": "HY209033",
+          "height_m": 435.0,
+          "drop_m": 319.0,
+          "col_m": 116.0
+        },
+        {
+          "grid": "ND239984",
+          "height_m": 399.0,
+          "drop_m": 354.0,
+          "col_m": 45.0
+        }
+      ],
+      "results": {
+        "central": {
+          "n": 3,
+          "multiple": true,
+          "range_m": 82.0,
+          "different": true,
+          "heights_m": [
+            481.0,
+            435.0,
+            399.0
+          ]
+        },
+        "less_permissive": {
+          "n": 3,
+          "multiple": true,
+          "range_m": 82.0,
+          "different": true,
+          "heights_m": [
+            481.0,
+            435.0,
+            399.0
+          ]
+        },
+        "more_permissive": {
+          "n": 3,
+          "multiple": true,
+          "range_m": 82.0,
+          "different": true,
+          "heights_m": [
+            481.0,
+            435.0,
+            399.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Raasay",
+      "area_km2": 64.05,
+      "group": "W",
+      "exposed": true,
+      "catalogue_disagreement_m": 1.0,
+      "measurements": [
+        {
+          "grid": "NG579394",
+          "height_m": 444.0,
+          "drop_m": 444.0,
+          "col_m": 0.0
+        },
+        {
+          "grid": "NG599502",
+          "height_m": 254.0,
+          "drop_m": 189.0,
+          "col_m": 65.0
+        }
+      ],
+      "results": {
+        "central": {
+          "n": 2,
+          "multiple": true,
+          "range_m": 190.0,
+          "different": true,
+          "heights_m": [
+            444.0,
+            254.0
+          ]
+        },
+        "less_permissive": {
+          "n": 2,
+          "multiple": true,
+          "range_m": 190.0,
+          "different": true,
+          "heights_m": [
+            444.0,
+            254.0
+          ]
+        },
+        "more_permissive": {
+          "n": 2,
+          "multiple": true,
+          "range_m": 190.0,
+          "different": true,
+          "heights_m": [
+            444.0,
+            254.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "R\u00f9m",
+      "area_km2": 104.63,
+      "group": "W",
+      "exposed": true,
+      "catalogue_disagreement_m": 0.0,
+      "measurements": [
+        {
+          "grid": "NM393952",
+          "height_m": 812.0,
+          "drop_m": 812.0,
+          "col_m": 0.0
+        },
+        {
+          "grid": "NM378943",
+          "height_m": 781.0,
+          "drop_m": 326.0,
+          "col_m": 455.0
+        },
+        {
+          "grid": "NM377952",
+          "height_m": 702.0,
+          "drop_m": 189.0,
+          "col_m": 513.0
+        },
+        {
+          "grid": "NM333991",
+          "height_m": 571.0,
+          "drop_m": 406.0,
+          "col_m": 165.0
+        },
+        {
+          "grid": "NG386015",
+          "height_m": 304.0,
+          "drop_m": 219.0,
+          "col_m": 85.0
+        },
+        {
+          "grid": "NG351019",
+          "height_m": 280.0,
+          "drop_m": 141.0,
+          "col_m": 139.0
+        }
+      ],
+      "results": {
+        "central": {
+          "n": 5,
+          "multiple": true,
+          "range_m": 508.0,
+          "different": true,
+          "heights_m": [
+            812.0,
+            781.0,
+            702.0,
+            571.0,
+            304.0
+          ]
+        },
+        "less_permissive": {
+          "n": 5,
+          "multiple": true,
+          "range_m": 508.0,
+          "different": true,
+          "heights_m": [
+            812.0,
+            781.0,
+            702.0,
+            571.0,
+            304.0
+          ]
+        },
+        "more_permissive": {
+          "n": 6,
+          "multiple": true,
+          "range_m": 532.0,
+          "different": true,
+          "heights_m": [
+            812.0,
+            781.0,
+            702.0,
+            571.0,
+            304.0,
+            280.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sanday",
+      "area_km2": 50.43,
+      "group": "N",
+      "exposed": false,
+      "catalogue_disagreement_m": null,
+      "measurements": [],
+      "results": {
+        "central": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        },
+        "less_permissive": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        },
+        "more_permissive": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        }
+      }
+    },
+    {
+      "name": "Tiree",
+      "area_km2": 78.34,
+      "group": "W",
+      "exposed": false,
+      "catalogue_disagreement_m": null,
+      "measurements": [
+        {
+          "grid": "NL967401",
+          "height_m": 141.0,
+          "drop_m": 141.0,
+          "col_m": 0.0
+        }
+      ],
+      "results": {
+        "central": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        },
+        "less_permissive": {
+          "n": 0,
+          "multiple": false,
+          "range_m": null,
+          "different": false,
+          "heights_m": []
+        },
+        "more_permissive": {
+          "n": 1,
+          "multiple": false,
+          "range_m": 0.0,
+          "different": false,
+          "heights_m": [
+            141.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Unst",
+      "area_km2": 120.68,
+      "group": "N",
+      "exposed": true,
+      "catalogue_disagreement_m": 0.0,
+      "measurements": [
+        {
+          "grid": "HP631166",
+          "height_m": 284.0,
+          "drop_m": 284.0,
+          "col_m": 0.0
+        },
+        {
+          "grid": "HP584078",
+          "height_m": 216.0,
+          "drop_m": 201.0,
+          "col_m": 15.0
+        },
+        {
+          "grid": "HP662127",
+          "height_m": 160.0,
+          "drop_m": 145.0,
+          "col_m": 15.0
+        }
+      ],
+      "results": {
+        "central": {
+          "n": 2,
+          "multiple": true,
+          "range_m": 68.0,
+          "different": true,
+          "heights_m": [
+            284.0,
+            216.0
+          ]
+        },
+        "less_permissive": {
+          "n": 2,
+          "multiple": true,
+          "range_m": 68.0,
+          "different": false,
+          "heights_m": [
+            284.0,
+            216.0
+          ]
+        },
+        "more_permissive": {
+          "n": 3,
+          "multiple": true,
+          "range_m": 124.0,
+          "different": true,
+          "heights_m": [
+            284.0,
+            216.0,
+            160.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Yell",
+      "area_km2": 212.11,
+      "group": "N",
+      "exposed": true,
+      "catalogue_disagreement_m": 5.0,
+      "measurements": [
+        {
+          "grid": "HU494841",
+          "height_m": 210.0,
+          "drop_m": 210.0,
+          "col_m": 0.0
+        }
+      ],
+      "results": {
+        "central": {
+          "n": 1,
+          "multiple": false,
+          "range_m": 0.0,
+          "different": false,
+          "heights_m": [
+            210.0
+          ]
+        },
+        "less_permissive": {
+          "n": 1,
+          "multiple": false,
+          "range_m": 0.0,
+          "different": false,
+          "heights_m": [
+            210.0
+          ]
+        },
+        "more_permissive": {
+          "n": 1,
+          "multiple": false,
+          "range_m": 0.0,
+          "different": false,
+          "heights_m": [
+            210.0
+          ]
+        }
+      }
+    }
+  ]
+}

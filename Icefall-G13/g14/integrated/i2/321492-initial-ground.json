@@ -1,0 +1,534 @@
+{
+  "seed": 321492,
+  "input_sha256": "e0d46a25ffca9ca68d0c346f7b8c174f0f29a90130885c976c85e768e7fa796f",
+  "cover_sha256": "9873d7f1ebaaa875e7ccf9989475173ec996d61675f1630f60cfdfc0f24bb2ee",
+  "pattern_sha256": "2effa6f07f2d14687495cbff511f0c1f8096a39f924e11b030f9ecba9b792bc1",
+  "bands": {
+    "under200": {
+      "edges": 517904,
+      "jump_50": 46035,
+      "soil_50": 35834,
+      "median_edge_m": 20.18520713076242,
+      "jump_25": 60717,
+      "soil_25": 36140,
+      "jump_75": 39623,
+      "soil_75": 33945,
+      "azimuth": {
+        "EW": {
+          "edges": 140549,
+          "jump_50": 12894,
+          "soil_50": 10169
+        },
+        "NE_SW": {
+          "edges": 118528,
+          "jump_50": 11000,
+          "soil_50": 8683
+        },
+        "NS": {
+          "edges": 140659,
+          "jump_50": 12123,
+          "soil_50": 9421
+        },
+        "NW_SE": {
+          "edges": 118168,
+          "jump_50": 10018,
+          "soil_50": 7561
+        }
+      },
+      "full_rings": 165498,
+      "v1_singletons": {
+        "higher": 1396,
+        "lower": 30
+      },
+      "soil_only_singletons": {
+        "higher": 1234,
+        "lower": 33
+      }
+    },
+    "hills": {
+      "edges": 276085,
+      "jump_50": 85397,
+      "soil_50": 80350,
+      "median_edge_m": 20.19260958915413,
+      "jump_25": 96365,
+      "soil_25": 81746,
+      "jump_75": 73269,
+      "soil_75": 72603,
+      "azimuth": {
+        "EW": {
+          "edges": 74767,
+          "jump_50": 23890,
+          "soil_50": 22503
+        },
+        "NE_SW": {
+          "edges": 62950,
+          "jump_50": 20474,
+          "soil_50": 19302
+        },
+        "NS": {
+          "edges": 75187,
+          "jump_50": 22649,
+          "soil_50": 21312
+        },
+        "NW_SE": {
+          "edges": 63181,
+          "jump_50": 18384,
+          "soil_50": 17233
+        }
+      },
+      "full_rings": 87763,
+      "v1_singletons": {
+        "higher": 788,
+        "lower": 213
+      },
+      "soil_only_singletons": {
+        "higher": 812,
+        "lower": 308
+      }
+    },
+    "mountains": {
+      "edges": 109902,
+      "jump_50": 28117,
+      "soil_50": 25503,
+      "median_edge_m": 20.184563813144734,
+      "jump_25": 33500,
+      "soil_25": 26021,
+      "jump_75": 22539,
+      "soil_75": 22301,
+      "azimuth": {
+        "EW": {
+          "edges": 29954,
+          "jump_50": 8341,
+          "soil_50": 7617
+        },
+        "NE_SW": {
+          "edges": 25072,
+          "jump_50": 6634,
+          "soil_50": 6031
+        },
+        "NS": {
+          "edges": 29877,
+          "jump_50": 6818,
+          "soil_50": 6127
+        },
+        "NW_SE": {
+          "edges": 24999,
+          "jump_50": 6324,
+          "soil_50": 5728
+        }
+      },
+      "full_rings": 34279,
+      "v1_singletons": {
+        "higher": 153,
+        "lower": 131
+      },
+      "soil_only_singletons": {
+        "higher": 161,
+        "lower": 183
+      }
+    },
+    "high": {
+      "edges": 48914,
+      "jump_50": 7878,
+      "soil_50": 6787,
+      "median_edge_m": 20.18510377244381,
+      "jump_25": 11229,
+      "soil_25": 7736,
+      "jump_75": 4052,
+      "soil_75": 4040,
+      "azimuth": {
+        "EW": {
+          "edges": 13194,
+          "jump_50": 2240,
+          "soil_50": 1932
+        },
+        "NE_SW": {
+          "edges": 11285,
+          "jump_50": 1925,
+          "soil_50": 1683
+        },
+        "NS": {
+          "edges": 13339,
+          "jump_50": 2053,
+          "soil_50": 1736
+        },
+        "NW_SE": {
+          "edges": 11096,
+          "jump_50": 1660,
+          "soil_50": 1436
+        }
+      },
+      "full_rings": 15560,
+      "v1_singletons": {
+        "higher": 47,
+        "lower": 75
+      },
+      "soil_only_singletons": {
+        "higher": 65,
+        "lower": 133
+      }
+    }
+  },
+  "sites": [
+    {
+      "xy": [
+        19724.97242495667,
+        15443.938630241519
+      ],
+      "node": 199593,
+      "offset_m": 0.0,
+      "terrestrial_count": 833,
+      "label": "Area draw",
+      "pairs": 2389,
+      "bare_jumps": 298,
+      "stock_jumps": 278,
+      "height_range_m": 285.5434966052684,
+      "bare": 0.3944150630770685
+    },
+    {
+      "xy": [
+        20506.652624796367,
+        23598.461151031188
+      ],
+      "node": 562286,
+      "offset_m": 0.0,
+      "terrestrial_count": 793,
+      "label": "Area draw",
+      "pairs": 2242,
+      "bare_jumps": 174,
+      "stock_jumps": 0,
+      "height_range_m": 37.74125724380018,
+      "bare": 0.13134541315620255
+    },
+    {
+      "xy": [
+        20728.67264944923,
+        17919.32106768394
+      ],
+      "node": 315967,
+      "offset_m": 0.0,
+      "terrestrial_count": 803,
+      "label": "Area draw",
+      "pairs": 2286,
+      "bare_jumps": 391,
+      "stock_jumps": 366,
+      "height_range_m": 626.0910530682752,
+      "bare": 0.8730530059347822
+    },
+    {
+      "xy": [
+        18437.191237044353,
+        14927.632303888715
+      ],
+      "node": 179098,
+      "offset_m": 0.0,
+      "terrestrial_count": 834,
+      "label": "Area draw",
+      "pairs": 2394,
+      "bare_jumps": 0,
+      "stock_jumps": 0,
+      "height_range_m": 59.47351481902864,
+      "bare": 0.00562001097382312
+    },
+    {
+      "xy": [
+        15219.484510835971,
+        17235.728127795464
+      ],
+      "node": 275777,
+      "offset_m": 0.0,
+      "terrestrial_count": 833,
+      "label": "Area draw",
+      "pairs": 2391,
+      "bare_jumps": 66,
+      "stock_jumps": 46,
+      "height_range_m": 115.43379280787882,
+      "bare": 0.048551882977601886
+    },
+    {
+      "xy": [
+        14073.775697724801,
+        16696.614621881996
+      ],
+      "node": 253068,
+      "offset_m": 0.0,
+      "terrestrial_count": 550,
+      "label": "Area draw",
+      "pairs": 1544,
+      "bare_jumps": 59,
+      "stock_jumps": 32,
+      "height_range_m": 69.70529624365146,
+      "bare": 0.16360351692377167
+    },
+    {
+      "xy": [
+        23804.79531931344,
+        16973.05868479315
+      ],
+      "node": 272405,
+      "offset_m": 0.0,
+      "terrestrial_count": 488,
+      "label": "Area draw",
+      "pairs": 1361,
+      "bare_jumps": 13,
+      "stock_jumps": 6,
+      "height_range_m": 20.600515007827074,
+      "bare": 0.027172036663644383
+    },
+    {
+      "xy": [
+        21518.839480513474,
+        13063.958046860864
+      ],
+      "node": 110118,
+      "offset_m": 0.0,
+      "terrestrial_count": 825,
+      "label": "Area draw",
+      "pairs": 2370,
+      "bare_jumps": 0,
+      "stock_jumps": 0,
+      "height_range_m": 36.84069430488886,
+      "bare": 0.001999173634967795
+    },
+    {
+      "xy": [
+        21943.208972323915,
+        21516.910384158957
+      ],
+      "node": 480454,
+      "offset_m": 0.0,
+      "terrestrial_count": 673,
+      "label": "Area draw",
+      "pairs": 1798,
+      "bare_jumps": 98,
+      "stock_jumps": 0,
+      "height_range_m": 4.794118181866035,
+      "bare": 0.16551050931363356
+    },
+    {
+      "xy": [
+        17727.825303723876,
+        17952.517034093624
+      ],
+      "node": 314552,
+      "offset_m": 0.0,
+      "terrestrial_count": 838,
+      "label": "Area draw",
+      "pairs": 2406,
+      "bare_jumps": 1092,
+      "stock_jumps": 1064,
+      "height_range_m": 290.86648780766404,
+      "bare": 0.446360142155676
+    },
+    {
+      "xy": [
+        16086.678250522567,
+        25097.01610162271
+      ],
+      "node": 605925,
+      "offset_m": 0.0,
+      "terrestrial_count": 828,
+      "label": "Area draw",
+      "pairs": 2378,
+      "bare_jumps": 41,
+      "stock_jumps": 6,
+      "height_range_m": 136.23610724679153,
+      "bare": 0.07941418822296864
+    },
+    {
+      "xy": [
+        21903.071181915053,
+        12068.76515297216
+      ],
+      "node": 79550,
+      "offset_m": 0.0,
+      "terrestrial_count": 824,
+      "label": "Area draw",
+      "pairs": 2364,
+      "bare_jumps": 10,
+      "stock_jumps": 2,
+      "height_range_m": 31.542000934649526,
+      "bare": 0.015198236835715858
+    },
+    {
+      "xy": [
+        23251.56497691485,
+        19110.743156519187
+      ],
+      "node": 370685,
+      "offset_m": 0.0,
+      "terrestrial_count": 446,
+      "label": "Shore",
+      "pairs": 1246,
+      "bare_jumps": 16,
+      "stock_jumps": 0,
+      "height_range_m": 11.326925702585916,
+      "bare": 0.03622286084772092
+    },
+    {
+      "xy": [
+        16462.01951787045,
+        15846.812315214123
+      ],
+      "node": 218461,
+      "offset_m": 0.0,
+      "terrestrial_count": 828,
+      "label": "Gentle lowland",
+      "pairs": 2375,
+      "bare_jumps": 19,
+      "stock_jumps": 12,
+      "height_range_m": 67.92393604343586,
+      "bare": 0.011798503692824267
+    },
+    {
+      "xy": [
+        21334.773331869972,
+        14166.811264783475
+      ],
+      "node": 149268,
+      "offset_m": 0.0,
+      "terrestrial_count": 833,
+      "label": "Sloping lowland",
+      "pairs": 2392,
+      "bare_jumps": 95,
+      "stock_jumps": 70,
+      "height_range_m": 97.26959818626707,
+      "bare": 0.03350036851625715
+    },
+    {
+      "xy": [
+        19524.116633482412,
+        19985.804015099555
+      ],
+      "node": 406914,
+      "offset_m": 0.0,
+      "terrestrial_count": 832,
+      "label": "Mid elevation",
+      "pairs": 2380,
+      "bare_jumps": 907,
+      "stock_jumps": 877,
+      "height_range_m": 270.4829785991027,
+      "bare": 0.38299537414996637
+    },
+    {
+      "xy": [
+        19465.999130168315,
+        20609.11792356456
+      ],
+      "node": 436386,
+      "offset_m": 0.0,
+      "terrestrial_count": 831,
+      "label": "High ground",
+      "pairs": 2385,
+      "bare_jumps": 1037,
+      "stock_jumps": 1005,
+      "height_range_m": 413.62921818139876,
+      "bare": 0.655283638568669
+    },
+    {
+      "xy": [
+        21350.150823461616,
+        18889.21469739702
+      ],
+      "node": 362112,
+      "offset_m": 0.0,
+      "terrestrial_count": 821,
+      "label": "Steep",
+      "pairs": 2360,
+      "bare_jumps": 282,
+      "stock_jumps": 267,
+      "height_range_m": 596.955716735383,
+      "bare": 0.9054806972828316
+    },
+    {
+      "xy": [
+        15149.549888711279,
+        21608.46922215818
+      ],
+      "node": 484171,
+      "offset_m": 0.0,
+      "terrestrial_count": 826,
+      "label": "Thick cover",
+      "pairs": 2362,
+      "bare_jumps": 219,
+      "stock_jumps": 0,
+      "height_range_m": 40.34860009947995,
+      "bare": 0.20524732114467545
+    },
+    {
+      "xy": [
+        12764.555408851857,
+        19671.317069422636
+      ],
+      "node": 388716,
+      "offset_m": 0.0,
+      "terrestrial_count": 828,
+      "label": "Thin cover",
+      "pairs": 2375,
+      "bare_jumps": 152,
+      "stock_jumps": 85,
+      "height_range_m": 376.41297058841866,
+      "bare": 0.5114244792839863
+    },
+    {
+      "xy": [
+        18817.71938374769,
+        15777.694736081627
+      ],
+      "node": 212662,
+      "offset_m": 0.0,
+      "terrestrial_count": 824,
+      "label": "Former or present ice",
+      "pairs": 2358,
+      "bare_jumps": 622,
+      "stock_jumps": 564,
+      "height_range_m": 302.7615811079943,
+      "bare": 0.6298472893765383
+    },
+    {
+      "xy": [
+        19781.240940194297,
+        13331.943808897298
+      ],
+      "node": 120089,
+      "offset_m": 0.0,
+      "terrestrial_count": 728,
+      "label": "Spill basin",
+      "pairs": 2050,
+      "bare_jumps": 66,
+      "stock_jumps": 18,
+      "height_range_m": 20.62940849031644,
+      "bare": 0.06953226552654447
+    },
+    {
+      "xy": [
+        19503.5143096298,
+        22900.504982678613
+      ],
+      "node": 538284,
+      "offset_m": 0.0,
+      "terrestrial_count": 828,
+      "label": "Small river",
+      "pairs": 2373,
+      "bare_jumps": 667,
+      "stock_jumps": 663,
+      "height_range_m": 389.13538346360383,
+      "bare": 0.564929497194283
+    },
+    {
+      "xy": [
+        17845.97128691698,
+        16752.258024294893
+      ],
+      "node": 254843,
+      "offset_m": 0.0,
+      "terrestrial_count": 829,
+      "label": "Larger river",
+      "pairs": 2379,
+      "bare_jumps": 463,
+      "stock_jumps": 394,
+      "height_range_m": 121.32128705714555,
+      "bare": 0.1619740397998259
+    }
+  ]
+}

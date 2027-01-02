@@ -1,0 +1,1745 @@
+{
+ "support": {
+  "grid_m3": 162268.51683584732,
+  "mesh_m3": 151192.50291392126,
+  "masked_m3": 55187.88982354456,
+  "outside_m3": 0.0
+ },
+ "land_cells": 16962,
+ "initial_cells": [
+  {
+   "cell": 110161,
+   "ice_m": 8.438387382912007,
+   "surface": 885.5372342444487,
+   "angle": 29.311135763970615,
+   "fresh": 1.3558550306035277,
+   "after": 9.687575587577571,
+   "annual_ice_m": 0.8801897420459801
+  },
+  {
+   "cell": 127421,
+   "ice_m": 8.274897173369215,
+   "surface": 671.6471182773581,
+   "angle": 42.809352758927375,
+   "fresh": 0.7527370086422053,
+   "after": 8.43985930713454,
+   "annual_ice_m": -4.044037710636044
+  },
+  {
+   "cell": 132701,
+   "ice_m": 11.178007122093316,
+   "surface": 832.8185046613361,
+   "angle": 17.794940334395154,
+   "fresh": 1.0588737870063065,
+   "after": 11.09464032213534,
+   "annual_ice_m": 1.958804996361313
+  }
+ ],
+ "cases": {
+  "in_place": {
+   "max_budget_error_m3": 1.5847945178393275e-07,
+   "years": [
+    {
+     "snowfall": 19857469.19046152,
+     "gross_transfer": 0.0,
+     "export": 0.0,
+     "gravity_TJ": 0.0,
+     "snowmelt": 19857469.1904615,
+     "ice_melt": 162268.5168358473,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 5565805.936396678,
+     "onto_ice": 13261.301115016073,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 19235757.893647626,
+     "gross_transfer": 0.0,
+     "export": 0.0,
+     "gravity_TJ": 0.0,
+     "snowmelt": 18889545.560700633,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 346212.3329469873,
+     "summer_min": 0.0,
+     "snow_peak": 4646200.244143344,
+     "onto_ice": 13892.17380383914,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 66.48247031426182
+    },
+    {
+     "snowfall": 37410204.05783525,
+     "gross_transfer": 0.0,
+     "export": 0.0,
+     "gravity_TJ": 0.0,
+     "snowmelt": 37756416.3907822,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 13506909.52965793,
+     "onto_ice": 16440.024846947526,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 15964736.439570153,
+     "gross_transfer": 0.0,
+     "export": 0.0,
+     "gravity_TJ": 0.0,
+     "snowmelt": 15964736.439570136,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 3829921.6447875113,
+     "onto_ice": 11097.796808779902,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 28742332.954878952,
+     "gross_transfer": 0.0,
+     "export": 0.0,
+     "gravity_TJ": 0.0,
+     "snowmelt": 28742332.954878926,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 11298292.616242127,
+     "onto_ice": 18199.656365322848,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 274,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.01039,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 4.89913013770445,
+     "snow_net_transfer": 0.0
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 229,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.628919744001436,
+     "snow_net_transfer": 0.0
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 300,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 3.8611615151543464,
+     "snow_net_transfer": 0.0
+    }
+   ]
+  },
+  "in_place_lower": {
+   "max_budget_error_m3": 1.5875230019446462e-07,
+   "years": [
+    {
+     "snowfall": 19857359.44930067,
+     "gross_transfer": 0.0,
+     "export": 0.0,
+     "gravity_TJ": 0.0,
+     "snowmelt": 19857359.44930065,
+     "ice_melt": 162268.5168358473,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 5565804.846330615,
+     "onto_ice": 13154.394832900209,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 19235440.094898403,
+     "gross_transfer": 0.0,
+     "export": 0.0,
+     "gravity_TJ": 0.0,
+     "snowmelt": 18889250.57811527,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 346189.51678312785,
+     "summer_min": 0.0,
+     "snow_peak": 4646117.477347991,
+     "onto_ice": 13576.967534513557,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 43.66630645482512
+    },
+    {
+     "snowfall": 37409932.632327475,
+     "gross_transfer": 0.0,
+     "export": 0.0,
+     "gravity_TJ": 0.0,
+     "snowmelt": 37756122.14911056,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 13506822.333276028,
+     "onto_ice": 16170.75941612533,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 15964547.741870716,
+     "gross_transfer": 0.0,
+     "export": 0.0,
+     "gravity_TJ": 0.0,
+     "snowmelt": 15964547.741870705,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 3829893.942543536,
+     "onto_ice": 10911.07231264569,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 28742121.953188915,
+     "gross_transfer": 0.0,
+     "export": 0.0,
+     "gravity_TJ": 0.0,
+     "snowmelt": 28742121.953188885,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 11298125.080431787,
+     "onto_ice": 17990.794520764317,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 274,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.00682,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 4.840035072134741,
+     "snow_net_transfer": 0.0
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 228,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.5852344096666178,
+     "snow_net_transfer": 0.0
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 299,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 3.7941037395969364,
+     "snow_net_transfer": 0.0
+    }
+   ]
+  },
+  "fresh": {
+   "max_budget_error_m3": 8.294591680169106e-08,
+   "years": [
+    {
+     "snowfall": 19857469.19046152,
+     "gross_transfer": 14579007.323503312,
+     "export": 774.4129907222466,
+     "gravity_TJ": 12.51519930674918,
+     "snowmelt": 19852345.123930145,
+     "ice_melt": 77756.96437095411,
+     "ice_end": 84511.55246489313,
+     "snow_end": 4349.653540623738,
+     "summer_min": 4349.653540623738,
+     "snow_peak": 5579781.935548302,
+     "onto_ice": 13261.301115016073,
+     "transfer_net_ice": 130712.0473958123,
+     "over_ice_end": 372.0078512809318
+    },
+    {
+     "snowfall": 19235757.893647626,
+     "gross_transfer": 15527967.093069438,
+     "export": 272.0362279248553,
+     "gravity_TJ": 13.330732845108962,
+     "snowmelt": 18937885.326473806,
+     "ice_melt": 30969.27866352986,
+     "ice_end": 53542.273801363284,
+     "snow_end": 301950.18448649696,
+     "summer_min": 1464.8957091074387,
+     "snow_peak": 4673021.997172093,
+     "onto_ice": 13892.17380383914,
+     "transfer_net_ice": 134654.79180720178,
+     "over_ice_end": 8341.835446735111
+    },
+    {
+     "snowfall": 37410204.05783525,
+     "gross_transfer": 18415286.081261102,
+     "export": 5781.186187596406,
+     "gravity_TJ": 15.66734746305898,
+     "snowmelt": 37688736.76603821,
+     "ice_melt": 13460.865793150075,
+     "ice_end": 40081.408008213235,
+     "snow_end": 17636.29009591331,
+     "summer_min": 17636.29009591331,
+     "snow_peak": 13726679.376438158,
+     "onto_ice": 16440.024846947526,
+     "transfer_net_ice": 126196.02588341525,
+     "over_ice_end": 2902.3685566792033
+    },
+    {
+     "snowfall": 15964736.439570153,
+     "gross_transfer": 11609916.963350844,
+     "export": 873.5470968365652,
+     "gravity_TJ": 9.989223361495412,
+     "snowmelt": 15981499.182569204,
+     "ice_melt": 36551.383485961676,
+     "ice_end": 3530.024522251541,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 3787415.121924405,
+     "onto_ice": 11097.796808779902,
+     "transfer_net_ice": 98332.55445669925,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 28742332.954878952,
+     "gross_transfer": 18299754.33688939,
+     "export": 2004.4182940333205,
+     "gravity_TJ": 15.685153305853198,
+     "snowmelt": 28715144.15491711,
+     "ice_melt": 3530.0245222515414,
+     "ice_end": 0.0,
+     "snow_end": 25184.3816677738,
+     "summer_min": 25184.3816677738,
+     "snow_peak": 11379123.342260856,
+     "onto_ice": 18199.656365322848,
+     "transfer_net_ice": 121960.99582725631,
+     "over_ice_end": 6762.863026311663
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 1116,
+     "stock_end": [
+      4.50363,
+      1.76634,
+      0.69493,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.48499,
+      0.0,
+      0.0,
+      0.10957
+     ],
+     "snow_direct": 4.89913013770445,
+     "snow_net_transfer": 30.21484099441991
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 367,
+     "stock_end": [
+      0.08842,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.32432,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.6289197440014362,
+     "snow_net_transfer": 28.57130132599987
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 1473,
+     "stock_end": [
+      8.61288,
+      6.59964,
+      5.56779,
+      0.55157,
+      0.0
+     ],
+     "snow_end": [
+      0.05813,
+      0.4941,
+      0.4535,
+      0.0,
+      0.94713
+     ],
+     "snow_direct": 3.861161515154346,
+     "snow_net_transfer": 36.81642258120285
+    }
+   ]
+  },
+  "fresh_lower": {
+   "max_budget_error_m3": 8.585629984736443e-08,
+   "years": [
+    {
+     "snowfall": 19857410.172677085,
+     "gross_transfer": 14578984.434357032,
+     "export": 774.4129907224211,
+     "gravity_TJ": 12.515182039769144,
+     "snowmelt": 19852385.04668821,
+     "ice_melt": 78187.37526537024,
+     "ice_end": 84081.14157047712,
+     "snow_end": 4250.712998126986,
+     "summer_min": 4250.712998126986,
+     "snow_peak": 5579756.169390171,
+     "onto_ice": 13205.118209317334,
+     "transfer_net_ice": 130721.42894569082,
+     "over_ice_end": 275.57643863159893
+    },
+    {
+     "snowfall": 19235597.499755606,
+     "gross_transfer": 15527909.840494424,
+     "export": 272.03622792493337,
+     "gravity_TJ": 13.330689839980145,
+     "snowmelt": 18937665.791593537,
+     "ice_melt": 31611.70727903334,
+     "ice_end": 52469.43429144378,
+     "snow_end": 301910.3849322552,
+     "summer_min": 1458.712050501604,
+     "snow_peak": 4672865.962236641,
+     "onto_ice": 13734.372391716397,
+     "transfer_net_ice": 134679.60247844577,
+     "over_ice_end": 8308.647915857931
+    },
+    {
+     "snowfall": 37409996.21707528,
+     "gross_transfer": 18415204.410657346,
+     "export": 5781.186187596257,
+     "gravity_TJ": 15.66728614704349,
+     "snowmelt": 37688754.56570561,
+     "ice_melt": 14341.907855408832,
+     "ice_end": 38127.52643603494,
+     "snow_end": 17370.85011429231,
+     "summer_min": 17370.85011429231,
+     "snow_peak": 13726538.901162762,
+     "onto_ice": 16234.344163928177,
+     "transfer_net_ice": 126231.684012232,
+     "over_ice_end": 2645.6878406948467
+    },
+    {
+     "snowfall": 15964580.306856591,
+     "gross_transfer": 11609842.015185792,
+     "export": 873.5470968363182,
+     "gravity_TJ": 9.989167073115743,
+     "snowmelt": 15981077.609874023,
+     "ice_melt": 36169.47562267368,
+     "ice_end": 1958.0508133612625,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 3787240.422557659,
+     "onto_ice": 10943.637298518297,
+     "transfer_net_ice": 98365.16391321625,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 28742121.953188915,
+     "gross_transfer": 18299679.509590197,
+     "export": 2004.4182940332867,
+     "gravity_TJ": 15.685097099931655,
+     "snowmelt": 28715935.707967427,
+     "ice_melt": 1958.0508133612625,
+     "ice_end": 0.0,
+     "snow_end": 24181.826927413986,
+     "summer_min": 24181.826927413986,
+     "snow_peak": 11378829.576118076,
+     "onto_ice": 17990.794520764317,
+     "transfer_net_ice": 121993.48523152419,
+     "over_ice_end": 5768.241287600515
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 1111,
+     "stock_end": [
+      4.47727,
+      1.6654,
+      0.46998,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.48206,
+      0.0,
+      0.0,
+      0.0452
+     ],
+     "snow_direct": 4.853868407629635,
+     "snow_net_transfer": 30.21484099441991
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 367,
+     "stock_end": [
+      0.04876,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.32351,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.587766583157779,
+     "snow_net_transfer": 28.59238714017552
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 1468,
+     "stock_end": [
+      8.61164,
+      6.53295,
+      5.48744,
+      0.30595,
+      0.0
+     ],
+     "snow_end": [
+      0.04306,
+      0.49265,
+      0.41339,
+      0.0,
+      0.85609
+     ],
+     "snow_direct": 3.825281663000792,
+     "snow_net_transfer": 36.81642258120285
+    }
+   ]
+  },
+  "light": {
+   "max_budget_error_m3": 1.5993464330676943e-07,
+   "years": [
+    {
+     "snowfall": 19857469.19046152,
+     "gross_transfer": 6541801.840694727,
+     "export": -7.95485069959509e-10,
+     "gravity_TJ": 4.764153399571146,
+     "snowmelt": 19845638.069040198,
+     "ice_melt": 143810.49362028757,
+     "ice_end": 18458.023215559744,
+     "snow_end": 11831.121421300937,
+     "summer_min": 11831.121421300937,
+     "snow_peak": 5536082.368176151,
+     "onto_ice": 13261.301115016073,
+     "transfer_net_ice": 36386.61851652556,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 19235757.893647626,
+     "gross_transfer": 8158178.099953036,
+     "export": -1.6080289226907962e-10,
+     "gravity_TJ": 5.814308715700396,
+     "snowmelt": 18874324.01600202,
+     "ice_melt": 18458.023215559744,
+     "ice_end": 0.0,
+     "snow_end": 373264.9990668996,
+     "summer_min": 27771.818600706247,
+     "snow_peak": 4566839.088300677,
+     "onto_ice": 13892.17380383914,
+     "transfer_net_ice": 36142.66341840942,
+     "over_ice_end": 66.48247031426182
+    },
+    {
+     "snowfall": 37410204.05783525,
+     "gross_transfer": 16721742.625821691,
+     "export": -2.5160171743341536e-09,
+     "gravity_TJ": 11.707836711682978,
+     "snowmelt": 37490091.70019266,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 293377.356709447,
+     "summer_min": 293377.356709447,
+     "snow_peak": 13422401.300403941,
+     "onto_ice": 16440.024846947526,
+     "transfer_net_ice": 53597.878151750716,
+     "over_ice_end": 7182.474390045735
+    },
+    {
+     "snowfall": 15964736.439570153,
+     "gross_transfer": 2338557.809597717,
+     "export": 1.4111273456164641e-10,
+     "gravity_TJ": 1.6777505215341955,
+     "snowmelt": 16215307.79004858,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 42806.00623100125,
+     "summer_min": 42806.00623100125,
+     "snow_peak": 4022555.340820503,
+     "onto_ice": 11097.796808779902,
+     "transfer_net_ice": 19347.926845660102,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 28742332.954878952,
+     "gross_transfer": 16776191.277218122,
+     "export": -1.4183638855427838e-09,
+     "gravity_TJ": 11.757412432242527,
+     "snowmelt": 28490891.349181302,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 294247.61192862946,
+     "summer_min": 294247.61192862946,
+     "snow_peak": 11166835.207517754,
+     "onto_ice": 18199.656365322848,
+     "transfer_net_ice": 46368.91838624328,
+     "over_ice_end": 3766.8144507102534
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 288,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.01039,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 4.89913013770445,
+     "snow_net_transfer": 2.213008450988419
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 250,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.628919744001436,
+     "snow_net_transfer": 2.8249694619372523
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 672,
+     "stock_end": [
+      2.88407,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      1.12226,
+      0.0,
+      0.58856
+     ],
+     "snow_direct": 3.8611615151543464,
+     "snow_net_transfer": 24.93764791810387
+    }
+   ]
+  },
+  "light_lower": {
+   "max_budget_error_m3": 1.61662683240138e-07,
+   "years": [
+    {
+     "snowfall": 19857380.650642034,
+     "gross_transfer": 6541691.843432414,
+     "export": -5.863023987747601e-10,
+     "gravity_TJ": 4.764089569924169,
+     "snowmelt": 19845549.52922071,
+     "ice_melt": 144086.7032020094,
+     "ice_end": 18181.813633837934,
+     "snow_end": 11831.121421300937,
+     "summer_min": 11831.121421300937,
+     "snow_peak": 5536081.399833383,
+     "onto_ice": 13175.596174264441,
+     "transfer_net_ice": 36422.955774903654,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 19235453.663172368,
+     "gross_transfer": 8157714.540449713,
+     "export": -3.1462429233089506e-10,
+     "gravity_TJ": 5.814049257765089,
+     "snowmelt": 18874042.601690624,
+     "ice_melt": 18181.81363383793,
+     "ice_end": 0.0,
+     "snow_end": 373242.18290304014,
+     "summer_min": 27771.818600706247,
+     "snow_peak": 4566743.264044753,
+     "onto_ice": 13590.535808480749,
+     "transfer_net_ice": 36334.79348888343,
+     "over_ice_end": 43.66630645482512
+    },
+    {
+     "snowfall": 37409932.632327475,
+     "gross_transfer": 16720946.554765312,
+     "export": -2.3049138173168032e-09,
+     "gravity_TJ": 11.707364744122923,
+     "snowmelt": 37490429.04497439,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 292745.770256098,
+     "summer_min": 292745.770256098,
+     "snow_peak": 13422268.696440462,
+     "onto_ice": 16170.75941612533,
+     "transfer_net_ice": 53810.074656473866,
+     "over_ice_end": 6630.477730650276
+    },
+    {
+     "snowfall": 15964547.741870716,
+     "gross_transfer": 2338329.8612415455,
+     "export": 1.3039075570132896e-10,
+     "gravity_TJ": 1.67760270784203,
+     "snowmelt": 16214487.505895799,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 42806.00623100125,
+     "summer_min": 42806.00623100125,
+     "snow_peak": 4022489.008783341,
+     "onto_ice": 10911.07231264569,
+     "transfer_net_ice": 19488.796783842514,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 28742121.953188915,
+     "gross_transfer": 16775833.003093658,
+     "export": -1.8509400826274836e-09,
+     "gravity_TJ": 11.757216528652364,
+     "snowmelt": 28491223.944569014,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 293704.0148508708,
+     "summer_min": 293704.0148508708,
+     "snow_peak": 11166672.356868358,
+     "onto_ice": 17990.794520764317,
+     "transfer_net_ice": 46501.95457497713,
+     "over_ice_end": 3223.2173729515453
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 287,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.00682,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 4.8412078383741015,
+     "snow_net_transfer": 2.27681011938774
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 250,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.586071400156051,
+     "snow_net_transfer": 2.8728193498647325
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 670,
+     "stock_end": [
+      2.84091,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      1.03601,
+      0.0,
+      0.50363
+     ],
+     "snow_direct": 3.7975267352636797,
+     "snow_net_transfer": 24.93764791810387
+    }
+   ]
+  },
+  "central": {
+   "max_budget_error_m3": 1.5702426026109606e-07,
+   "years": [
+    {
+     "snowfall": 19857469.19046152,
+     "gross_transfer": 953076.9761865276,
+     "export": -1.3703626991837248e-11,
+     "gravity_TJ": 0.8027494398907825,
+     "snowmelt": 19857469.1904615,
+     "ice_melt": 162268.5168358473,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 5565805.936396678,
+     "onto_ice": 13261.301115016073,
+     "transfer_net_ice": 12047.913356149369,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 19235757.893647626,
+     "gross_transfer": 1668283.0539655723,
+     "export": 1.2184728052921923e-10,
+     "gravity_TJ": 1.3413611330320145,
+     "snowmelt": 18889545.560700633,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 346212.3329469873,
+     "summer_min": 0.0,
+     "snow_peak": 4644726.737729094,
+     "onto_ice": 13892.17380383914,
+     "transfer_net_ice": 12972.50868186442,
+     "over_ice_end": 66.48247031426182
+    },
+    {
+     "snowfall": 37410204.05783525,
+     "gross_transfer": 4224720.791170162,
+     "export": 8.411114686690535e-11,
+     "gravity_TJ": 3.3039037139807963,
+     "snowmelt": 37756416.39078221,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 13506820.418551441,
+     "onto_ice": 16440.024846947526,
+     "transfer_net_ice": 25075.089961103487,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 15964736.439570153,
+     "gross_transfer": 448369.9355128299,
+     "export": -7.776071453413635e-12,
+     "gravity_TJ": 0.36365425669295803,
+     "snowmelt": 15964736.439570136,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 3829799.186639087,
+     "onto_ice": 11097.796808779902,
+     "transfer_net_ice": 295.5944208492871,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 28742332.954878952,
+     "gross_transfer": 2996050.4891210506,
+     "export": 2.2409847415250095e-10,
+     "gravity_TJ": 2.4832401413588743,
+     "snowmelt": 28742332.95487893,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 11295384.485147012,
+     "onto_ice": 18199.656365322848,
+     "transfer_net_ice": 19076.96976178433,
+     "over_ice_end": 0.0
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 291,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.01039,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 4.89913013770445,
+     "snow_net_transfer": 3.2493163312136226
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 251,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.628919744001436,
+     "snow_net_transfer": 2.1446837497064397
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 311,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 3.8611615151543464,
+     "snow_net_transfer": 5.460386822478514
+    }
+   ]
+  },
+  "central_memory": {
+   "max_budget_error_m3": 1.3587850844487548e-07,
+   "years": [
+    {
+     "snowfall": 18753557.86743395,
+     "gross_transfer": 323888.9071414113,
+     "export": 6.2613109141906875e-12,
+     "gravity_TJ": 0.27586084798097366,
+     "snowmelt": 18753557.86743398,
+     "ice_melt": 162268.5168358473,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 4172803.9369594124,
+     "onto_ice": 12831.083654540316,
+     "transfer_net_ice": 1448.8632090249314,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 24595937.883517984,
+     "gross_transfer": 2431678.130499597,
+     "export": -1.145749077210989e-10,
+     "gravity_TJ": 1.8930298436161594,
+     "snowmelt": 24374717.819911126,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 221220.06360686265,
+     "summer_min": 0.0,
+     "snow_peak": 4858704.2437048005,
+     "onto_ice": 16810.4732912579,
+     "transfer_net_ice": 17492.146544603547,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 36523810.3803196,
+     "gross_transfer": 4253131.207826858,
+     "export": 1.5215532826740041e-10,
+     "gravity_TJ": 3.296726001588037,
+     "snowmelt": 36744161.8592483,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 868.5846781829504,
+     "summer_min": 0.0,
+     "snow_peak": 11317573.011049569,
+     "onto_ice": 16728.58886374861,
+     "transfer_net_ice": 25627.20739795202,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 15871372.088296013,
+     "gross_transfer": 205146.23673904897,
+     "export": 2.534968762679668e-11,
+     "gravity_TJ": 0.1705379328066482,
+     "snowmelt": 15872240.672974218,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 3922220.567944546,
+     "onto_ice": 11683.292297262573,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 29002899.609986,
+     "gross_transfer": 3016205.3195178737,
+     "export": -3.0031570221085435e-10,
+     "gravity_TJ": 2.4855601915528895,
+     "snowmelt": 29002899.609986007,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 12328582.808390204,
+     "onto_ice": 17599.925529256423,
+     "transfer_net_ice": 19487.96119701783,
+     "over_ice_end": 0.0
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 274,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 5.059229967915231,
+     "snow_net_transfer": 2.526503419954402
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 238,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.7548856352055235,
+     "snow_net_transfer": 2.068587730083773
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 299,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 4.00672246501453,
+     "snow_net_transfer": 5.413686716930314
+    }
+   ]
+  },
+  "central_lower": {
+   "max_budget_error_m3": 1.5729710867162794e-07,
+   "years": [
+    {
+     "snowfall": 19857373.308858044,
+     "gross_transfer": 953038.1655917423,
+     "export": -1.4747236634984895e-11,
+     "gravity_TJ": 0.8027225851488359,
+     "snowmelt": 19857373.30885803,
+     "ice_melt": 162268.5168358473,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 5565804.846330616,
+     "onto_ice": 13168.254390275712,
+     "transfer_net_ice": 12072.677146272765,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 19235440.094898403,
+     "gross_transfer": 1668058.0768334356,
+     "export": 1.3933225233297986e-10,
+     "gravity_TJ": 1.3412411629467471,
+     "snowmelt": 18889250.578115273,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 346189.51678312785,
+     "summer_min": 0.0,
+     "snow_peak": 4644626.912201431,
+     "onto_ice": 13576.967534513557,
+     "transfer_net_ice": 13142.82296865282,
+     "over_ice_end": 43.66630645482512
+    },
+    {
+     "snowfall": 37409932.632327475,
+     "gross_transfer": 4224329.441857675,
+     "export": 1.3692445614832405e-10,
+     "gravity_TJ": 3.303676016951813,
+     "snowmelt": 37756122.14911057,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 13506733.222169539,
+     "onto_ice": 16170.75941612533,
+     "transfer_net_ice": 25238.016773109735,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 15964547.741870716,
+     "gross_transfer": 448369.9355128299,
+     "export": -7.776071453413635e-12,
+     "gravity_TJ": 0.36365425669295803,
+     "snowmelt": 15964547.741870701,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 3829771.4843951114,
+     "onto_ice": 10911.07231264569,
+     "transfer_net_ice": 295.5944208492871,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 28742121.953188915,
+     "gross_transfer": 2995847.791970908,
+     "export": 1.7310870618902907e-10,
+     "gravity_TJ": 2.483119364304709,
+     "snowmelt": 28742121.95318889,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 11295218.590200135,
+     "onto_ice": 17990.794520764317,
+     "transfer_net_ice": 19149.63939561001,
+     "over_ice_end": 0.0
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 290,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.00682,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 4.841194292516009,
+     "snow_net_transfer": 3.293629977682569
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 250,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.585740715950163,
+     "snow_net_transfer": 2.1676629974162007
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 310,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 3.7946037687720464,
+     "snow_net_transfer": 5.460386822478514
+    }
+   ]
+  },
+  "central_lower_memory": {
+   "max_budget_error_m3": 1.395164872519672e-07,
+   "years": [
+    {
+     "snowfall": 18753457.695579045,
+     "gross_transfer": 323888.9071414113,
+     "export": 6.2613109141906875e-12,
+     "gravity_TJ": 0.27586084798097366,
+     "snowmelt": 18753457.695579074,
+     "ice_melt": 162268.51683584737,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 4172802.8668711376,
+     "onto_ice": 12733.537397881093,
+     "transfer_net_ice": 1448.8632090249314,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 24595623.35953665,
+     "gross_transfer": 2431398.1900619017,
+     "export": -1.2079215665899978e-10,
+     "gravity_TJ": 1.8928801671997515,
+     "snowmelt": 24374403.295929797,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 221220.06360686265,
+     "summer_min": 0.0,
+     "snow_peak": 4858577.340375326,
+     "onto_ice": 16498.49119123887,
+     "transfer_net_ice": 17667.87643988068,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 36523535.06963958,
+     "gross_transfer": 4252566.714042384,
+     "export": 1.0039706018578551e-10,
+     "gravity_TJ": 3.2963682021023644,
+     "snowmelt": 36743886.54856827,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 868.5846781829504,
+     "summer_min": 0.0,
+     "snow_peak": 11317536.905793278,
+     "onto_ice": 16455.38106903613,
+     "transfer_net_ice": 25844.639648827335,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 15871144.879301695,
+     "gross_transfer": 205146.23673904897,
+     "export": 2.534968762679668e-11,
+     "gravity_TJ": 0.1705379328066482,
+     "snowmelt": 15872013.463979898,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 3922191.378767894,
+     "onto_ice": 11458.528339326698,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 29002687.237141695,
+     "gross_transfer": 3016018.238294869,
+     "export": -1.771695908470844e-10,
+     "gravity_TJ": 2.4854502331310915,
+     "snowmelt": 29002687.237141706,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 12328413.463955285,
+     "onto_ice": 17389.703818413942,
+     "transfer_net_ice": 19563.593792537355,
+     "over_ice_end": 0.0
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 273,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 4.998954080444321,
+     "snow_net_transfer": 2.5736768144271758
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 237,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.712017979338638,
+     "snow_net_transfer": 2.0946635139972467
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 299,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 3.935221973950906,
+     "snow_net_transfer": 5.413686716930314
+    }
+   ]
+  },
+  "dense": {
+   "max_budget_error_m3": 1.5847945178393275e-07,
+   "years": [
+    {
+     "snowfall": 19857469.19046152,
+     "gross_transfer": 161344.84466518037,
+     "export": -7.017064880543433e-12,
+     "gravity_TJ": 0.1441784658222564,
+     "snowmelt": 19857469.1904615,
+     "ice_melt": 162268.5168358473,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 5565805.936396678,
+     "onto_ice": 13261.301115016073,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 19235757.893647626,
+     "gross_transfer": 394508.2123337714,
+     "export": 2.3115721576455472e-11,
+     "gravity_TJ": 0.339416152258581,
+     "snowmelt": 18889545.560700633,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 346212.3329469873,
+     "summer_min": 0.0,
+     "snow_peak": 4646008.639447076,
+     "onto_ice": 13892.17380383914,
+     "transfer_net_ice": 799.4578299318872,
+     "over_ice_end": 66.48247031426182
+    },
+    {
+     "snowfall": 37410204.05783525,
+     "gross_transfer": 878599.6968625094,
+     "export": 1.0440498292296763e-10,
+     "gravity_TJ": 0.785753443342385,
+     "snowmelt": 37756416.39078221,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 13506909.529657926,
+     "onto_ice": 16440.024846947526,
+     "transfer_net_ice": 16631.870009675098,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 15964736.439570153,
+     "gross_transfer": 100732.7544836959,
+     "export": 1.1199374760906267e-12,
+     "gravity_TJ": 0.0858898467957796,
+     "snowmelt": 15964736.439570138,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 3829799.186639087,
+     "onto_ice": 11097.796808779902,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 28742332.954878952,
+     "gross_transfer": 429054.8558950816,
+     "export": -5.6671843867012184e-11,
+     "gravity_TJ": 0.41686199861083395,
+     "snowmelt": 28742332.954878926,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 11297699.398318082,
+     "onto_ice": 18199.656365322848,
+     "transfer_net_ice": 8791.382535707615,
+     "over_ice_end": 0.0
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 274,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.01039,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 4.89913013770445,
+     "snow_net_transfer": 1.7615207551149181
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 229,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.628919744001436,
+     "snow_net_transfer": 1.412850581829875
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 300,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 3.8611615151543464,
+     "snow_net_transfer": 0.9229271591981132
+    }
+   ]
+  },
+  "dense_lower": {
+   "max_budget_error_m3": 1.5875230019446462e-07,
+   "years": [
+    {
+     "snowfall": 19857359.44930067,
+     "gross_transfer": 161344.84466518037,
+     "export": -7.017064880543433e-12,
+     "gravity_TJ": 0.1441784658222564,
+     "snowmelt": 19857359.449300654,
+     "ice_melt": 162268.5168358473,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 5565804.846330616,
+     "onto_ice": 13154.394832900209,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 19235440.094898403,
+     "gross_transfer": 394508.2123337714,
+     "export": 2.3115721576455472e-11,
+     "gravity_TJ": 0.339416152258581,
+     "snowmelt": 18889250.578115273,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 346189.51678312785,
+     "summer_min": 0.0,
+     "snow_peak": 4645925.872651723,
+     "onto_ice": 13576.967534513557,
+     "transfer_net_ice": 799.4578299318872,
+     "over_ice_end": 43.66630645482512
+    },
+    {
+     "snowfall": 37409932.632327475,
+     "gross_transfer": 878395.3404681297,
+     "export": 1.056484327105478e-10,
+     "gravity_TJ": 0.7856415062435224,
+     "snowmelt": 37756122.14911057,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 13506822.333276024,
+     "onto_ice": 16170.75941612533,
+     "transfer_net_ice": 16794.796821681346,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 15964547.741870716,
+     "gross_transfer": 100732.7544836959,
+     "export": 1.1199374760906267e-12,
+     "gravity_TJ": 0.0858898467957796,
+     "snowmelt": 15964547.741870698,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 3829771.4843951114,
+     "onto_ice": 10911.07231264569,
+     "transfer_net_ice": 0.0,
+     "over_ice_end": 0.0
+    },
+    {
+     "snowfall": 28742121.953188915,
+     "gross_transfer": 429005.3895958415,
+     "export": -5.7115933076862246e-11,
+     "gravity_TJ": 0.41682592220865455,
+     "snowmelt": 28742121.953188885,
+     "ice_melt": 0.0,
+     "ice_end": 0.0,
+     "snow_end": 0.0,
+     "summer_min": 0.0,
+     "snow_peak": 11297531.862507742,
+     "onto_ice": 17990.794520764317,
+     "transfer_net_ice": 8817.424782073776,
+     "over_ice_end": 0.0
+    }
+   ],
+   "cells": [
+    {
+     "cell": 110161,
+     "depleted_on_day": 274,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.00682,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 4.840035072134741,
+     "snow_net_transfer": 1.7775810839955222
+    },
+    {
+     "cell": 127421,
+     "depleted_on_day": 228,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 2.5852344096666178,
+     "snow_net_transfer": 1.4263166683199602
+    },
+    {
+     "cell": 132701,
+     "depleted_on_day": 299,
+     "stock_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_end": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "snow_direct": 3.7941037395969364,
+     "snow_net_transfer": 0.9229271591981132
+    }
+   ]
+  }
+ },
+ "archive_sha256": "a2c58b2dc65f1bb9b0e48d4eb160f6f8be3843c4d606a2e86cf4b283204b07d0"
+}

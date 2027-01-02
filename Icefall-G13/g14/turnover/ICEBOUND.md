@@ -1,0 +1,9 @@
+# Inland ice at the end of stage 1
+
+**Protocol correction, 1 January 2027.** The first T7 capture stopped after step 320 on seed 321492 because the next state violated the T6 assumption that the entire island was ice free. Step 332 lands exactly at 2.7 Ma. On the matched C2+C7 states, 198 points on 281115 and 162 on 321492 have positive ice thickness, reaching 99.246 and 92.343 m. The other ten sampled states have no ice. The large sea-level change is another reason to report step 332 separately.
+
+Keep the ten ice-free comparisons as the primary group. Keep step 332 as a separate stress test. In T6 require, on **every** attack with ice present, that both the incoming and advanced marine mask exclude every ice-bearing vertex and all of its immediate neighbors. Require the five mutable arrays at the ice vertices to be unchanged across the attack and no load there on entry. Fail on contact. Preserve ice in routing. The check concerns the bar and wave kernel only. It makes no claim about ice dynamics, offshore plumes or the accuracy of the inherited ice model. An eight-turn trajectory that fails this separation must stop and be reported. For the T7 static diagnostic include ice in the surface height, without adding meltwater.
+
+The first T6 one-turn benchmark also failed because it asked for a difference against a missing inherited control. T5 runs that control. T6 compares to the matched T5 results separately. The benchmark now records the inherited contrast only where both outputs exist. These changes touch the two experiment drivers only. All original acceptance tests, thresholds, recorded failures and historical runs stand.
+
+Run the tests in [BENCH5.md](BENCH5.md), including the adverse opening contact, advancing contact, nonzero source and ice-stock perturbation cases in [test_fringe.py](test_fringe.py).

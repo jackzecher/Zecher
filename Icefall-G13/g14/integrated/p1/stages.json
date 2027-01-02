@@ -1,0 +1,235 @@
+{
+  "observer": "f2459459ea3e111d80fc9a077e9860f313a58e412d581dacd5aeb36a7ef9121a",
+  "operator": "aed5167d9168ce70a85d58ea2d61d74d8b7f6c6f6750752566fc9d9d548334ee",
+  "islands": [
+    {
+      "seed": 67522974,
+      "raw": "897b3283ca316dab7e2fd01dec3eb92d82eaf1e646edd7c9d5647d3cef9ebb17",
+      "annual": true,
+      "minimum_m": 0.0003516398163798673,
+      "count": 0,
+      "affected_m2": 0.0,
+      "below_sea_terrestrial": 31,
+      "standing": 0,
+      "exposed_rule": 0,
+      "nonnegative_water": 0,
+      "ice": 0,
+      "coast": 0,
+      "first": [],
+      "minimum": null
+    },
+    {
+      "seed": 987628098,
+      "raw": "b3ea39598354231fecceed6b921a2e534c002ea1ba5074ce0b2fbe413d912505",
+      "annual": true,
+      "minimum_m": 0.0004451783160388523,
+      "count": 0,
+      "affected_m2": 0.0,
+      "below_sea_terrestrial": 53,
+      "standing": 0,
+      "exposed_rule": 0,
+      "nonnegative_water": 0,
+      "ice": 0,
+      "coast": 0,
+      "first": [],
+      "minimum": null
+    },
+    {
+      "seed": 479094126,
+      "raw": "4058a7803fdace5f771f6161dc94ad5cf5df6a4cbd9bfff970bea3bfe3fa38db",
+      "annual": true,
+      "minimum_m": 0.00038417886457198236,
+      "count": 0,
+      "affected_m2": 0.0,
+      "below_sea_terrestrial": 24,
+      "standing": 0,
+      "exposed_rule": 0,
+      "nonnegative_water": 0,
+      "ice": 0,
+      "coast": 0,
+      "first": [],
+      "minimum": null
+    },
+    {
+      "seed": 443250569,
+      "raw": "013f61a68df640f4f0cfdbf93bb380f641fac8b340c3c16cc59192873b46e2c5",
+      "annual": true,
+      "minimum_m": 0.0005384196840764466,
+      "count": 0,
+      "affected_m2": 0.0,
+      "below_sea_terrestrial": 44,
+      "standing": 0,
+      "exposed_rule": 0,
+      "nonnegative_water": 0,
+      "ice": 0,
+      "coast": 0,
+      "first": [],
+      "minimum": null
+    },
+    {
+      "seed": 926909753,
+      "raw": "6cbaaf1337dbc930495c8376ce1ccd50dd648b21ce58141aae7e52f066d1ec5d",
+      "annual": false,
+      "minimum_m": -0.018090355739840164,
+      "count": 3,
+      "affected_m2": 1062.1330258197445,
+      "below_sea_terrestrial": 4376,
+      "standing": 0,
+      "exposed_rule": 3,
+      "nonnegative_water": 3,
+      "ice": 0,
+      "coast": 0,
+      "first": [
+        {
+          "node": 741747,
+          "xy": [
+            12786.328406533305,
+            28068.997824286755
+          ],
+          "area": 458.6072532244581,
+          "bed": -0.006729160566606123,
+          "water": 0.02583571615434272,
+          "ice": 0.0,
+          "mode": 0,
+          "stage": -0.006729160566606123,
+          "pond": false,
+          "outflow_m3yr": 18856.948108013265,
+          "downstream": 741739,
+          "next_water": 0.02583571615434272,
+          "next_bed": 0.02583571615434272,
+          "next_marine": false
+        },
+        {
+          "node": 741749,
+          "xy": [
+            12801.844623790104,
+            28086.727034739655
+          ],
+          "area": 238.51989926315647,
+          "bed": -0.018090355739840164,
+          "water": 0.02583571615434272,
+          "ice": 0.0,
+          "mode": 0,
+          "stage": -0.018090355739840164,
+          "pond": false,
+          "outflow_m3yr": 2841.252084863715,
+          "downstream": 741746,
+          "next_water": 0.02583571615434272,
+          "next_bed": -0.0828749699252477,
+          "next_marine": false
+        },
+        {
+          "node": 741754,
+          "xy": [
+            12806.480261708646,
+            28037.924468875324
+          ],
+          "area": 365.0058733321299,
+          "bed": -0.015144303736127046,
+          "water": 0.02583571615434272,
+          "ice": 0.0,
+          "mode": 0,
+          "stage": -0.015144303736127046,
+          "pond": false,
+          "outflow_m3yr": 5796.024264230298,
+          "downstream": 741743,
+          "next_water": 0.02583571615434272,
+          "next_bed": 0.023302486265073277,
+          "next_marine": false
+        }
+      ],
+      "minimum": {
+        "node": 741749,
+        "xy": [
+          12801.844623790104,
+          28086.727034739655
+        ],
+        "area": 238.51989926315647,
+        "bed": -0.018090355739840164,
+        "water": 0.02583571615434272,
+        "ice": 0.0,
+        "mode": 0,
+        "stage": -0.018090355739840164,
+        "pond": false,
+        "outflow_m3yr": 2841.252084863715,
+        "downstream": 741746,
+        "next_water": 0.02583571615434272,
+        "next_bed": -0.0828749699252477,
+        "next_marine": false
+      }
+    },
+    {
+      "seed": 339434402,
+      "raw": "6ab7da940f45cf5de966b62f193c8a12f4ffe5581555c423057b360e996550ff",
+      "annual": false,
+      "minimum_m": -0.024903832427588313,
+      "count": 2,
+      "affected_m2": 672.7513034997789,
+      "below_sea_terrestrial": 58,
+      "standing": 0,
+      "exposed_rule": 2,
+      "nonnegative_water": 2,
+      "ice": 0,
+      "coast": 0,
+      "first": [
+        {
+          "node": 348254,
+          "xy": [
+            13649.121855813506,
+            20339.098350114135
+          ],
+          "area": 281.584578494497,
+          "bed": -0.024903832427588313,
+          "water": 0.0043656161030520835,
+          "ice": 0.0,
+          "mode": 0,
+          "stage": -0.024903832427588313,
+          "pond": false,
+          "outflow_m3yr": 15164.421003821766,
+          "downstream": 348249,
+          "next_water": 0.0043656161030520835,
+          "next_bed": 0.0043656161030520835,
+          "next_marine": false
+        },
+        {
+          "node": 348258,
+          "xy": [
+            13651.725028050967,
+            20355.59811389502
+          ],
+          "area": 391.16672500528193,
+          "bed": -0.015253306966596103,
+          "water": 0.0043656161030520835,
+          "ice": 0.0,
+          "mode": 0,
+          "stage": -0.015253306966596103,
+          "pond": false,
+          "outflow_m3yr": 4721.3479936374315,
+          "downstream": 348249,
+          "next_water": 0.0043656161030520835,
+          "next_bed": 0.0043656161030520835,
+          "next_marine": false
+        }
+      ],
+      "minimum": {
+        "node": 348254,
+        "xy": [
+          13649.121855813506,
+          20339.098350114135
+        ],
+        "area": 281.584578494497,
+        "bed": -0.024903832427588313,
+        "water": 0.0043656161030520835,
+        "ice": 0.0,
+        "mode": 0,
+        "stage": -0.024903832427588313,
+        "pond": false,
+        "outflow_m3yr": 15164.421003821766,
+        "downstream": 348249,
+        "next_water": 0.0043656161030520835,
+        "next_bed": 0.0043656161030520835,
+        "next_marine": false
+      }
+    }
+  ]
+}

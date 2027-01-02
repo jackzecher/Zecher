@@ -1,0 +1,5 @@
+# A third coupled step length for T19
+
+The first comparison reduced the ocean discrepancy for the jump but increased the summed absolute bed difference in the earlier windows on both islands. Before judging the sampling law, test 781.25 years per update on the same 120 m mesh. Run both right endpoint and midpoint sampling. Keep all T19 thresholds, the original routes, the terminal survey sea and the underlying step duration for land, runoff and geology.
+
+Start with the original T9 falling-sea question (150), the jump (332) and the large earlier coastal discrepancy (288) on both islands. If time allows, complete the remaining three windows (73, 237, 320) on both. Report completed pairs by date, and do not pool different samples as a common baseline. A matched start after intervening geological history can be compared only within its own 25 kyr window. The test is exploratory. A third step can falsify a simple trend but cannot demonstrate a unique converged surface. No claim about held-out islands follows.

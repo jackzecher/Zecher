@@ -1,0 +1,1425 @@
+{
+  "notice": "Produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+  "input_sha256": "2dffed26df4d07c43f81b528ef81203134f5ed0ebd52c9c561d1f9437d2056cf",
+  "controls": {
+    "Milford": {
+      "b1_n": 3465,
+      "b1_median": 0.2724658211964488,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.789708,
+            1.629215,
+            2.636316
+          ],
+          "steep": {
+            "n": 99429,
+            "km": 7103.32784,
+            "by_length": 0.7684474,
+            "by_area_length": 0.6738915
+          },
+          "very_steep": {
+            "n": 99429,
+            "km": 7103.32784,
+            "by_length": 0.3439062,
+            "by_area_length": 0.2705598
+          },
+          "increase": [
+            -0.031378,
+            0.391599,
+            1.216123
+          ],
+          "increases_by_half": {
+            "n": 77593,
+            "km": 5479.84842,
+            "by_length": 0.0734322,
+            "by_area_length": 0.0503274
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.272216,
+            0.830227,
+            1.675129
+          ],
+          "steep": {
+            "n": 3400,
+            "km": 239.14188,
+            "by_length": 0.2761809,
+            "by_area_length": 0.2227891
+          },
+          "very_steep": {
+            "n": 3400,
+            "km": 239.14188,
+            "by_length": 0.0576264,
+            "by_area_length": 0.0470056
+          },
+          "increase": [
+            -0.022382,
+            0.152283,
+            0.680445
+          ],
+          "increases_by_half": {
+            "n": 3390,
+            "km": 238.46732,
+            "by_length": 0.0189346,
+            "by_area_length": 0.0183495
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.095631,
+            0.320311,
+            0.883645
+          ],
+          "steep": {
+            "n": 550,
+            "km": 39.03923,
+            "by_length": 0.0364678,
+            "by_area_length": 0.0300029
+          },
+          "very_steep": {
+            "n": 550,
+            "km": 39.03923,
+            "by_length": 0.0095944,
+            "by_area_length": 0.0089597
+          },
+          "increase": [
+            -0.00566,
+            0.093103,
+            0.378241
+          ],
+          "increases_by_half": {
+            "n": 549,
+            "km": 38.97923,
+            "by_length": 0.0074323,
+            "by_area_length": 0.0078126
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    },
+    "Doubtful": {
+      "b1_n": 2466,
+      "b1_median": 0.3299248108370639,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.704652,
+            1.262048,
+            2.033274
+          ],
+          "steep": {
+            "n": 89365,
+            "km": 6437.75345,
+            "by_length": 0.7737472,
+            "by_area_length": 0.66508
+          },
+          "very_steep": {
+            "n": 89365,
+            "km": 6437.75345,
+            "by_length": 0.2218208,
+            "by_area_length": 0.1575787
+          },
+          "increase": [
+            -0.0196,
+            0.309271,
+            0.903023
+          ],
+          "increases_by_half": {
+            "n": 68702,
+            "km": 4891.43885,
+            "by_length": 0.046869,
+            "by_area_length": 0.0291736
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.323089,
+            0.709356,
+            1.215387
+          ],
+          "steep": {
+            "n": 2371,
+            "km": 166.24297,
+            "by_length": 0.261773,
+            "by_area_length": 0.1901649
+          },
+          "very_steep": {
+            "n": 2371,
+            "km": 166.24297,
+            "by_length": 0.0228148,
+            "by_area_length": 0.014013
+          },
+          "increase": [
+            -0.025765,
+            0.141547,
+            0.454892
+          ],
+          "increases_by_half": {
+            "n": 2360,
+            "km": 165.50841,
+            "by_length": 0.0081513,
+            "by_area_length": 0.0057219
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.122965,
+            0.339535,
+            0.646307
+          ],
+          "steep": {
+            "n": 364,
+            "km": 25.59277,
+            "by_length": 0.0300751,
+            "by_area_length": 0.022884
+          },
+          "very_steep": {
+            "n": 364,
+            "km": 25.59277,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.000281,
+            0.087954,
+            0.29227
+          ],
+          "increases_by_half": {
+            "n": 363,
+            "km": 25.53277,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    },
+    "Clinton": {
+      "b1_n": 3916,
+      "b1_median": 0.24238484700520835,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.721868,
+            1.325973,
+            2.048808
+          ],
+          "steep": {
+            "n": 114028,
+            "km": 8211.1446,
+            "by_length": 0.7538655,
+            "by_area_length": 0.6493065
+          },
+          "very_steep": {
+            "n": 114028,
+            "km": 8211.1446,
+            "by_length": 0.2500824,
+            "by_area_length": 0.1925162
+          },
+          "increase": [
+            -0.035282,
+            0.292537,
+            0.895624
+          ],
+          "increases_by_half": {
+            "n": 88972,
+            "km": 6350.59996,
+            "by_length": 0.0451947,
+            "by_area_length": 0.0309417
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.242385,
+            0.785396,
+            1.402285
+          ],
+          "steep": {
+            "n": 3902,
+            "km": 273.80994,
+            "by_length": 0.257584,
+            "by_area_length": 0.1930886
+          },
+          "very_steep": {
+            "n": 3902,
+            "km": 273.80994,
+            "by_length": 0.0434994,
+            "by_area_length": 0.0283791
+          },
+          "increase": [
+            -0.024117,
+            0.134771,
+            0.504356
+          ],
+          "increases_by_half": {
+            "n": 3881,
+            "km": 272.27656,
+            "by_length": 0.0113169,
+            "by_area_length": 0.008568
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.096566,
+            0.356575,
+            0.653644
+          ],
+          "steep": {
+            "n": 428,
+            "km": 29.70616,
+            "by_length": 0.0454154,
+            "by_area_length": 0.0406943
+          },
+          "very_steep": {
+            "n": 428,
+            "km": 29.70616,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.006119,
+            0.084055,
+            0.200087
+          ],
+          "increases_by_half": {
+            "n": 427,
+            "km": 29.6213,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    },
+    "Haast": {
+      "b1_n": 1084,
+      "b1_median": 0.3326621055090724,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.606677,
+            0.897876,
+            1.258669
+          ],
+          "steep": {
+            "n": 24818,
+            "km": 1775.6578,
+            "by_length": 0.6632648,
+            "by_area_length": 0.5907128
+          },
+          "very_steep": {
+            "n": 24818,
+            "km": 1775.6578,
+            "by_length": 0.0538614,
+            "by_area_length": 0.0387295
+          },
+          "increase": [
+            -0.01053,
+            0.175915,
+            0.433293
+          ],
+          "increases_by_half": {
+            "n": 18281,
+            "km": 1293.54517,
+            "by_length": 0.0059449,
+            "by_area_length": 0.0038069
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.357066,
+            0.691145,
+            1.024152
+          ],
+          "steep": {
+            "n": 1028,
+            "km": 73.68391,
+            "by_length": 0.298301,
+            "by_area_length": 0.2360405
+          },
+          "very_steep": {
+            "n": 1028,
+            "km": 73.68391,
+            "by_length": 0.0119928,
+            "by_area_length": 0.0114718
+          },
+          "increase": [
+            -0.019737,
+            0.152361,
+            0.422253
+          ],
+          "increases_by_half": {
+            "n": 1015,
+            "km": 72.75479,
+            "by_length": 0.0054898,
+            "by_area_length": 0.0061418
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.13378,
+            0.331654,
+            0.483827
+          ],
+          "steep": {
+            "n": 39,
+            "km": 2.63823,
+            "by_length": 0.0227425,
+            "by_area_length": 0.0224865
+          },
+          "very_steep": {
+            "n": 39,
+            "km": 2.63823,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.020921,
+            0.045086,
+            0.147727
+          ],
+          "increases_by_half": {
+            "n": 39,
+            "km": 2.63823,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    }
+  },
+  "islands": {
+    "281115-0-0": {
+      "b1_n": 890,
+      "b1_median": 0.17976291017637536,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.463799,
+            0.972515,
+            1.476279
+          ],
+          "steep": {
+            "n": 28327,
+            "km": 2052.67907,
+            "by_length": 0.4759762,
+            "by_area_length": 0.3749715
+          },
+          "very_steep": {
+            "n": 28327,
+            "km": 2052.67907,
+            "by_length": 0.087365,
+            "by_area_length": 0.0464751
+          },
+          "increase": [
+            -0.011717,
+            0.152932,
+            0.533163
+          ],
+          "increases_by_half": {
+            "n": 20704,
+            "km": 1482.8898,
+            "by_length": 0.0125929,
+            "by_area_length": 0.0058033
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.18062,
+            0.472854,
+            0.787197
+          ],
+          "steep": {
+            "n": 844,
+            "km": 59.63672,
+            "by_length": 0.0840357,
+            "by_area_length": 0.0579662
+          },
+          "very_steep": {
+            "n": 844,
+            "km": 59.63672,
+            "by_length": 0.0020122,
+            "by_area_length": 0.0013372
+          },
+          "increase": [
+            -0.011521,
+            0.072771,
+            0.3646
+          ],
+          "increases_by_half": {
+            "n": 844,
+            "km": 59.63672,
+            "by_length": 0.0054472,
+            "by_area_length": 0.0056932
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.067619,
+            0.239974,
+            0.438465
+          ],
+          "steep": {
+            "n": 245,
+            "km": 17.11072,
+            "by_length": 0.0035066,
+            "by_area_length": 0.002644
+          },
+          "very_steep": {
+            "n": 245,
+            "km": 17.11072,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.004083,
+            0.063123,
+            0.16369
+          ],
+          "increases_by_half": {
+            "n": 245,
+            "km": 17.11072,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    },
+    "281115-30-0": {
+      "b1_n": 919,
+      "b1_median": 0.17350675665463475,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.461656,
+            0.972729,
+            1.466017
+          ],
+          "steep": {
+            "n": 28337,
+            "km": 2053.00569,
+            "by_length": 0.4760941,
+            "by_area_length": 0.3779173
+          },
+          "very_steep": {
+            "n": 28337,
+            "km": 2053.00569,
+            "by_length": 0.0868669,
+            "by_area_length": 0.0476346
+          },
+          "increase": [
+            -0.01194,
+            0.152363,
+            0.539262
+          ],
+          "increases_by_half": {
+            "n": 20737,
+            "km": 1484.62127,
+            "by_length": 0.0133045,
+            "by_area_length": 0.006289
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.174722,
+            0.45378,
+            0.729642
+          ],
+          "steep": {
+            "n": 870,
+            "km": 61.4701,
+            "by_length": 0.0801489,
+            "by_area_length": 0.0485074
+          },
+          "very_steep": {
+            "n": 870,
+            "km": 61.4701,
+            "by_length": 0.0013804,
+            "by_area_length": 0.0006341
+          },
+          "increase": [
+            -0.008862,
+            0.068813,
+            0.332867
+          ],
+          "increases_by_half": {
+            "n": 870,
+            "km": 61.4701,
+            "by_length": 0.004713,
+            "by_area_length": 0.0031376
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.072496,
+            0.199975,
+            0.366931
+          ],
+          "steep": {
+            "n": 198,
+            "km": 13.84337,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "very_steep": {
+            "n": 198,
+            "km": 13.84337,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.003595,
+            0.05412,
+            0.168149
+          ],
+          "increases_by_half": {
+            "n": 198,
+            "km": 13.84337,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    },
+    "281115-0-30": {
+      "b1_n": 904,
+      "b1_median": 0.17663360266233288,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.462703,
+            0.973647,
+            1.468609
+          ],
+          "steep": {
+            "n": 28320,
+            "km": 2050.79276,
+            "by_length": 0.4749558,
+            "by_area_length": 0.3761499
+          },
+          "very_steep": {
+            "n": 28320,
+            "km": 2050.79276,
+            "by_length": 0.0872778,
+            "by_area_length": 0.0471679
+          },
+          "increase": [
+            -0.011795,
+            0.152778,
+            0.52802
+          ],
+          "increases_by_half": {
+            "n": 20690,
+            "km": 1481.03083,
+            "by_length": 0.0113975,
+            "by_area_length": 0.0060741
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.178074,
+            0.465449,
+            0.795997
+          ],
+          "steep": {
+            "n": 857,
+            "km": 60.73981,
+            "by_length": 0.0847249,
+            "by_area_length": 0.056543
+          },
+          "very_steep": {
+            "n": 857,
+            "km": 60.73981,
+            "by_length": 0.0033726,
+            "by_area_length": 0.0013488
+          },
+          "increase": [
+            -0.007873,
+            0.085686,
+            0.403611
+          ],
+          "increases_by_half": {
+            "n": 857,
+            "km": 60.73981,
+            "by_length": 0.0053483,
+            "by_area_length": 0.0036066
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.072098,
+            0.235524,
+            0.469884
+          ],
+          "steep": {
+            "n": 215,
+            "km": 15.18646,
+            "by_length": 0.0039509,
+            "by_area_length": 0.0027508
+          },
+          "very_steep": {
+            "n": 215,
+            "km": 15.18646,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.003132,
+            0.075562,
+            0.259321
+          ],
+          "increases_by_half": {
+            "n": 215,
+            "km": 15.18646,
+            "by_length": 0.0039509,
+            "by_area_length": 0.0027508
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    },
+    "281115-30-30": {
+      "b1_n": 911,
+      "b1_median": 0.17081907291395843,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.463717,
+            0.970615,
+            1.4657
+          ],
+          "steep": {
+            "n": 28349,
+            "km": 2052.11026,
+            "by_length": 0.4746292,
+            "by_area_length": 0.3777434
+          },
+          "very_steep": {
+            "n": 28349,
+            "km": 2052.11026,
+            "by_length": 0.0860185,
+            "by_area_length": 0.048958
+          },
+          "increase": [
+            -0.011401,
+            0.152461,
+            0.524328
+          ],
+          "increases_by_half": {
+            "n": 20747,
+            "km": 1484.47568,
+            "by_length": 0.0121182,
+            "by_area_length": 0.0063648
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.173589,
+            0.424017,
+            0.709859
+          ],
+          "steep": {
+            "n": 868,
+            "km": 61.57377,
+            "by_length": 0.0730257,
+            "by_area_length": 0.054507
+          },
+          "very_steep": {
+            "n": 868,
+            "km": 61.57377,
+            "by_length": 0.0009744,
+            "by_area_length": 0.0016398
+          },
+          "increase": [
+            -0.006726,
+            0.070102,
+            0.348179
+          ],
+          "increases_by_half": {
+            "n": 868,
+            "km": 61.57377,
+            "by_length": 0.0029233,
+            "by_area_length": 0.0029285
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.079285,
+            0.244796,
+            0.403455
+          ],
+          "steep": {
+            "n": 205,
+            "km": 14.5119,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "very_steep": {
+            "n": 205,
+            "km": 14.5119,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.001927,
+            0.070445,
+            0.139672
+          ],
+          "increases_by_half": {
+            "n": 205,
+            "km": 14.5119,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    },
+    "321492-0-0": {
+      "b1_n": 666,
+      "b1_median": 0.2249916818119717,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.557156,
+            1.116265,
+            1.870657
+          ],
+          "steep": {
+            "n": 17601,
+            "km": 1269.66993,
+            "by_length": 0.5513852,
+            "by_area_length": 0.448427
+          },
+          "very_steep": {
+            "n": 17601,
+            "km": 1269.66993,
+            "by_length": 0.1434766,
+            "by_area_length": 0.0816379
+          },
+          "increase": [
+            -0.01491,
+            0.203413,
+            0.696153
+          ],
+          "increases_by_half": {
+            "n": 13038,
+            "km": 927.79322,
+            "by_length": 0.0245673,
+            "by_area_length": 0.0124946
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.23215,
+            0.579357,
+            0.934045
+          ],
+          "steep": {
+            "n": 637,
+            "km": 44.15982,
+            "by_length": 0.144272,
+            "by_area_length": 0.0854963
+          },
+          "very_steep": {
+            "n": 637,
+            "km": 44.15982,
+            "by_length": 0.0040761,
+            "by_area_length": 0.0024239
+          },
+          "increase": [
+            -0.014195,
+            0.106394,
+            0.472833
+          ],
+          "increases_by_half": {
+            "n": 637,
+            "km": 44.15982,
+            "by_length": 0.0079191,
+            "by_area_length": 0.0057574
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.091496,
+            0.183051,
+            0.256678
+          ],
+          "steep": {
+            "n": 74,
+            "km": 5.23529,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "very_steep": {
+            "n": 74,
+            "km": 5.23529,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.007467,
+            0.040907,
+            0.152866
+          ],
+          "increases_by_half": {
+            "n": 74,
+            "km": 5.23529,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    },
+    "321492-30-0": {
+      "b1_n": 674,
+      "b1_median": 0.22648092965971506,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.55988,
+            1.116325,
+            1.839391
+          ],
+          "steep": {
+            "n": 17583,
+            "km": 1266.72597,
+            "by_length": 0.5499743,
+            "by_area_length": 0.4415637
+          },
+          "very_steep": {
+            "n": 17583,
+            "km": 1266.72597,
+            "by_length": 0.1439211,
+            "by_area_length": 0.0844114
+          },
+          "increase": [
+            -0.015137,
+            0.204021,
+            0.682166
+          ],
+          "increases_by_half": {
+            "n": 13058,
+            "km": 928.86896,
+            "by_length": 0.0246218,
+            "by_area_length": 0.0114349
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.231111,
+            0.597162,
+            0.943322
+          ],
+          "steep": {
+            "n": 641,
+            "km": 44.82232,
+            "by_length": 0.1550664,
+            "by_area_length": 0.0911323
+          },
+          "very_steep": {
+            "n": 641,
+            "km": 44.82232,
+            "by_length": 0.0091407,
+            "by_area_length": 0.0057681
+          },
+          "increase": [
+            -0.016502,
+            0.103699,
+            0.444296
+          ],
+          "increases_by_half": {
+            "n": 641,
+            "km": 44.82232,
+            "by_length": 0.0072476,
+            "by_area_length": 0.005447
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.101255,
+            0.18714,
+            0.26597
+          ],
+          "steep": {
+            "n": 74,
+            "km": 5.21044,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "very_steep": {
+            "n": 74,
+            "km": 5.21044,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.002725,
+            0.04464,
+            0.113404
+          ],
+          "increases_by_half": {
+            "n": 74,
+            "km": 5.21044,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    },
+    "321492-0-30": {
+      "b1_n": 659,
+      "b1_median": 0.2182659548307788,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.556403,
+            1.117586,
+            1.843756
+          ],
+          "steep": {
+            "n": 17612,
+            "km": 1269.58435,
+            "by_length": 0.5517045,
+            "by_area_length": 0.4443746
+          },
+          "very_steep": {
+            "n": 17612,
+            "km": 1269.58435,
+            "by_length": 0.144368,
+            "by_area_length": 0.0824016
+          },
+          "increase": [
+            -0.015091,
+            0.197282,
+            0.678173
+          ],
+          "increases_by_half": {
+            "n": 13039,
+            "km": 927.25676,
+            "by_length": 0.024905,
+            "by_area_length": 0.0111435
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.222411,
+            0.568738,
+            0.845722
+          ],
+          "steep": {
+            "n": 628,
+            "km": 43.66953,
+            "by_length": 0.1362741,
+            "by_area_length": 0.084555
+          },
+          "very_steep": {
+            "n": 628,
+            "km": 43.66953,
+            "by_length": 0.004691,
+            "by_area_length": 0.0036211
+          },
+          "increase": [
+            -0.014792,
+            0.092425,
+            0.438256
+          ],
+          "increases_by_half": {
+            "n": 628,
+            "km": 43.66953,
+            "by_length": 0.006634,
+            "by_area_length": 0.0064676
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.100108,
+            0.185972,
+            0.223229
+          ],
+          "steep": {
+            "n": 71,
+            "km": 5.00558,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "very_steep": {
+            "n": 71,
+            "km": 5.00558,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.001301,
+            0.050804,
+            0.087408
+          ],
+          "increases_by_half": {
+            "n": 71,
+            "km": 5.00558,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    },
+    "321492-30-30": {
+      "b1_n": 636,
+      "b1_median": 0.2183539298580984,
+      "bins": {
+        "headwater": {
+          "outgoing": [
+            0.557549,
+            1.115058,
+            1.82272
+          ],
+          "steep": {
+            "n": 17629,
+            "km": 1270.28126,
+            "by_length": 0.5488123,
+            "by_area_length": 0.4421727
+          },
+          "very_steep": {
+            "n": 17629,
+            "km": 1270.28126,
+            "by_length": 0.1425669,
+            "by_area_length": 0.083204
+          },
+          "increase": [
+            -0.015847,
+            0.200195,
+            0.660026
+          ],
+          "increases_by_half": {
+            "n": 13092,
+            "km": 929.69117,
+            "by_length": 0.0236468,
+            "by_area_length": 0.0104707
+          }
+        },
+        "small": {
+          "outgoing": [
+            0.223974,
+            0.566782,
+            1.080675
+          ],
+          "steep": {
+            "n": 602,
+            "km": 42.03497,
+            "by_length": 0.1381272,
+            "by_area_length": 0.0870742
+          },
+          "very_steep": {
+            "n": 602,
+            "km": 42.03497,
+            "by_length": 0.0131928,
+            "by_area_length": 0.0084155
+          },
+          "increase": [
+            -0.016288,
+            0.098717,
+            0.619302
+          ],
+          "increases_by_half": {
+            "n": 602,
+            "km": 42.03497,
+            "by_length": 0.0117654,
+            "by_area_length": 0.0076549
+          }
+        },
+        "middle": {
+          "outgoing": [
+            0.096446,
+            0.176337,
+            0.239664
+          ],
+          "steep": {
+            "n": 74,
+            "km": 5.21044,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "very_steep": {
+            "n": 74,
+            "km": 5.21044,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          },
+          "increase": [
+            -0.003237,
+            0.035962,
+            0.077064
+          ],
+          "increases_by_half": {
+            "n": 74,
+            "km": 5.21044,
+            "by_length": 0.0,
+            "by_area_length": 0.0
+          }
+        },
+        "large": {
+          "outgoing": [],
+          "steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "very_steep": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          },
+          "increase": [],
+          "increases_by_half": {
+            "n": 0,
+            "km": 0.0,
+            "by_length": null,
+            "by_area_length": null
+          }
+        }
+      }
+    }
+  },
+  "peak_mib": 419.671875
+}

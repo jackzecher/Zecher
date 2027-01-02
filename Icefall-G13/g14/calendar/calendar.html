@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>River years · __SEED__</title>
+<style>/*STYLE*/</style></head>
+<body><header>
+<div><div class="tag">Icefall &nbsp; / &nbsp; __SEED__ &nbsp; / &nbsp; S1</div><h1>Three years of river flow</h1></div>
+<p>Follow a wet spell from the high valleys to the sea. Pick a stream on the map, then move through time below.</p>
+<button id="about">Field notes</button>
+</header>
+<main>
+<div class="view">
+<div class="toolbar">
+<div class="group" role="group" aria-label="Flow layer"><button id="today" aria-pressed="true">Daily flow</button><button id="usual" aria-pressed="false">Annual map</button><button id="freq" aria-pressed="false">Persistence</button></div>
+<button id="relief">Land cover</button>
+</div>
+<div id="space"><canvas id="map" tabindex="0" aria-label="Select a channel by tapping. Arrow keys pan and Enter samples the center."></canvas>
+<div class="control"><button id="add" aria-label="Zoom in">+</button><button id="sub" aria-label="Zoom out">−</button><button id="home" aria-label="Fit island">⤢</button></div>
+<div class="place" id="place"></div><div id="scale"></div>
+<div id="loading" role="status">Reading the daily record…</div></div>
+<div id="key" class="small"></div>
+</div>
+<aside>
+<div class="row"><div class="tag" id="ith">Season</div><span class="small" id="clock"></span></div>
+<h2 id="date"></h2>
+<div class="metrics"><div><label>Precipitation</label><b id="rain"></b></div><div><label>Snowmelt</label><b id="melt"></b></div><div><label>Ocean inflow</label><b id="ocean"></b></div></div>
+<div class="row" id="flowrow"><span id="net"></span><button class="line" id="biggest">Peak outflow</button></div>
+<hr>
+<div class="row"><div class="tag">Observation</div><button id="locate" class="line">Locate</button></div>
+<select id="sites" aria-label="Gauging station"></select>
+<div id="siteid" class="small"></div>
+<div class="row"><div id="q"></div><span id="type"></span></div>
+<div class="track"><i id="reach"></i></div><p id="persist"></p>
+<div class="details"><div><label>Three-year mean</label><b id="avg"></b></div><div><label>Annual model</label><b id="annual"></b></div><div><label>Recorded peak</label><b id="peak"></b></div><div><label>Days with zero flow</label><b id="zero"></b></div></div>
+<div class="row nav"><button id="up">← Upstream</button><button id="down">Downstream →</button></div>
+<form id="find"><input id="node" aria-label="Native node" inputmode="numeric" placeholder="Enter a node number" autocomplete="off"><button type="submit">Find</button></form>
+<div role="status" id="msg"></div>
+</aside>
+<section class="time">
+<div class="row"><h3>Flow at <span id="who"></span></h3>
+<div class="group"><button id="low">Lowest</button><button id="top">Highest</button><button id="nextwet">Next rise</button></div></div>
+<canvas id="line" aria-label="Log-scaled daily hydrograph. Select a date on the chart or use the time slider."></canvas>
+<div class="player"><button id="play">▶ Play</button><button id="back" aria-label="Previous day">−1</button><input id="day" aria-label="Simulation day" type="range" min="0" max="1094" value="0"><button id="next" aria-label="Next day">+1</button><select id="speed" aria-label="Playback speed"><option value="2">2 d/s</option><option value="10" selected>10 d/s</option><option value="30">30 d/s</option></select></div>
+</section></main>
+<footer>Simulation • Water years start 1 April • Daily means on fixed terrain • Line width indicates flow, not river width</footer>
+<dialog id="help"><div class="row"><div class="tag">S1 / __SEED__</div><button id="close">Close</button></div>
+<h2>Reading the river year</h2>
+<p>The island is a simulated landscape. Its 20 m terrain stays fixed. After two years of spin-up the hydrology continues for three 365-day years. All dates are synthetic, following Southern Hemisphere seasons. Every island receives the same regional weather sequence. Elevation and wind direction change local supply.</p>
+<h3>Three views</h3>
+<p>Daily flow shows the water volume crossing each archived link over one day. Persistence counts days reaching 8 L/s. The annual map instead uses the steady groundwater experiment. The threshold makes the two calculations comparable. A line below 8 L/s may still contain water.</p>
+<p>The network contains <span id="nobs"></span> stations selected before seeing the daily results. These include all terrestrial links carrying at least 4 L/s in either annual model and qualifying coastal outlets. The network length counts ordinary archived links over the threshold and excludes ice and pond links. Small temporary channels elsewhere can be missed. The initial selection is the largest annual discharge at a point with no visible upstream link, which may have upstream supply from ice or smaller flows. The highlighted route follows the strongest recorded annual donor and the stored downstream links. Water under ice and across a lake is schematic.</p>
+<h3>What the measurements mean</h3>
+<p>Precipitation and snowmelt are water depths averaged across nonmarine land for the selected day. Ocean inflow includes seepage. The station chart uses a logarithmic axis with zero plotted separately. Narrow daily ranges keep the file compact. Counts, peaks and averages use the original archived values. The lowest button uses the first day in the lowest displayed class. Next rise seeks an upward crossing of 8 L/s.</p>
+<p>This is a water budget experiment, not a flood forecast. The terrain cannot respond to sediment transport here. These daily values cannot verify wet banks, rapid flood peaks or free-falling water. The finite ice stock can become exhausted. The storm generator produces excessive single-day extremes in independent checks.</p>
+<h3>Moving around</h3><p>Pan the map by dragging and zoom using the buttons, wheel or two fingers. Select a segment, navigate its donors or open a known station by number. Use Home for the whole island or arrow keys and Enter to select the center.</p>
+<div class="tag">Ground archive</div><code id="hash"></code></dialog>
+<script id="meta" type="application/json">__META__</script>
+<!--PACK--><script>/*SCRIPT*/</script></body></html>

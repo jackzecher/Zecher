@@ -1,0 +1,20 @@
+# B2 • Can variable basal pressure rescue a path?
+
+1 January 2027. B1 first stock replay on 281115 exposed a high adverse share at prescribed full overburden. That test could mistake a local dip in ice thickness for an impassable divide. No B2 runs yet. Use exactly B1 source volumes and pressure-melting constants. Reassess both control islands and both F1 histories at full stage 5 resolution.
+
+In metres of water, allow independent pressure heads p between zero and flotation 0.917 H on every ice node. At the receiving unglaciated boundary fix p to the nonnegative excess of routed stage over bed. Give the flow its full integrated water volume W, zero hydraulic dissipation and no friction. Let d be the signed rise to the receiving **bed**. Let S be the combined fresh sediment volume from all tributaries. Require both
+
+- p(up) − p(down) ≥ d
+- α [p(up) − p(down)] ≥ d + 1.65 max(d,0) S/W
+
+where α is 1, 0.68846 or 0.58742. This last inequality charges pressure cooling and sediment lift to the same head budget. Disallow nonpositive water supply on an active route. Compute the minimum upstream pressure by induction from each outlet. If a minimum exceeds flotation the entire contributing path through that node is blocked. This is an existence test along fixed receivers, not a reconstruction of actual pressures. Include the still more generous no-load, no-cooling feasibility test. Compare to an independent linear program. Test converging and diverging pressure demands, wet terminals, negative and adverse slopes, zero flow, disconnected paths, changes of datum, and flotation ties.
+
+**Intervention.** Keep the original mechanical demand and its pre-existing local limit. Compute both initial and final feasible pressures, allowing adjustment during a step. Process downstream first. At each node maximize the permitted local lowering conditional on already chosen downstream cuts and a bound on all upstream loads given by the old demand. Do not excavate an initially closed route. This choice deliberately favors downstream extraction. It is not a globally optimal allocation and can be too restrictive. Check the actual loads and admissible pressures after feedback. Pressure and cuts interpolated linearly between feasible endpoints also satisfy the piecewise linear inequalities at fixed upper loads. In the no-cut control check the proposed actual motion without changing it. Zero energy margins are only a mathematical limiting case.
+
+Predict a smaller infeasible fraction than under prescribed overburden, with some remaining failures. Record old and evolving-bed comparisons, hydraulic and both thermal end members. Recheck the global and local maxima and basin diagnostics from B1. No claim of repair from a change in depth or a single safe surface. Require the same 41-field restart parity for controls and independent conservation for every altered state. Retain failures. See [B1 sources](../evacuation/PLAN.md). Neither this nor B1 models water rerouting, entrainment thresholds or water storage under ice.
+
+## Reproduction
+
+Use the same isolated builds, reference stages, arguments and output directory convention as [B1](../evacuation/README.md), replacing g14/evacuation/replay.py with g14/pressure/head.py and runs/B1 with runs/B2 throughout. Run `python -m unittest discover -s g14/pressure` first. The dense checks compare 675 individual path minima to SciPy linear programs. In each JSON audit the `free_MODEL_STATE` scalars count m³ of freshly generated melt-carried solids on infeasible paths. The ordinary arrays retain the B1 fixed-pressure diagnostics on that same state. Pure and saturated thermal factors apply only when pressure drops and bind in addition to the hydraulic criterion. A fixed ice surface supplies more pressure at newly lowered nodes. Fixed nominal thickness and the pre-cut bed are the limiting checks.
+
+Each control and intervention is independent. Wait for the reference stages before starting a replay. The printout during a replay shows the adverse-source volume for B1 prescribed head, **not** the free-pressure result. Use the completed JSON for comparison.

@@ -1,0 +1,78 @@
+{
+ "sha256": "17f7516b314e0a2930ef7819c46821a287c479aba706c9a28218f026ea10217d",
+ "bytes": 7586606,
+ "runs": [
+  {
+   "viewport": [
+    390,
+    844
+   ],
+   "emulated_touch": true,
+   "seed": 281115,
+   "stations": 24,
+   "sampled_RGB_checksums": {
+    "then": 3764712543,
+    "now": 1913884492,
+    "divert": 468435997,
+    "trace": 4029236915,
+    "split": 501156731
+   },
+   "external_requests": [],
+   "page_errors": []
+  },
+  {
+   "viewport": [
+    390,
+    844
+   ],
+   "emulated_touch": true,
+   "seed": 321492,
+   "stations": 23,
+   "sampled_RGB_checksums": {
+    "then": 3382405651,
+    "now": 1874332275,
+    "divert": 2333962144,
+    "trace": 1168858074,
+    "split": 1300571547
+   },
+   "external_requests": [],
+   "page_errors": []
+  },
+  {
+   "viewport": [
+    1440,
+    940
+   ],
+   "emulated_touch": false,
+   "seed": 281115,
+   "stations": 24,
+   "sampled_RGB_checksums": {
+    "then": 2369450369,
+    "now": 1954229558,
+    "divert": 3368543526,
+    "trace": 2171987482,
+    "split": 1587154288
+   },
+   "external_requests": [],
+   "page_errors": []
+  },
+  {
+   "viewport": [
+    1440,
+    940
+   ],
+   "emulated_touch": false,
+   "seed": 321492,
+   "stations": 23,
+   "sampled_RGB_checksums": {
+    "then": 4047692435,
+    "now": 717425986,
+    "divert": 4087043261,
+    "trace": 2457469229,
+    "split": 3987160606
+   },
+   "external_requests": [],
+   "page_errors": []
+  }
+ ]
+}

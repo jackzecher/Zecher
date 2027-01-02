@@ -1,0 +1,127 @@
+{
+ "stations": 16447,
+ "days": 335,
+ "raw_csv_sha256": "69ebbcd4e38504c7475b92ce99422107b9a8ae27d9c8b2a24b337c3ee6af3e8a",
+ "variants": {
+  "s1": {
+   "8": {
+    "unchanged": 2597,
+    "increased": 9629,
+    "decreased": 4221,
+    "largest_gain": 96,
+    "largest_loss": -103,
+    "became_continuous": 0,
+    "no_longer_continuous": 1282
+   },
+   "30": {
+    "unchanged": 5820,
+    "increased": 7149,
+    "decreased": 3478,
+    "largest_gain": 40,
+    "largest_loss": -59,
+    "became_continuous": 0,
+    "no_longer_continuous": 404
+   }
+  },
+  "s2": {
+   "8": {
+    "unchanged": 16447,
+    "increased": 0,
+    "decreased": 0,
+    "largest_gain": 0,
+    "largest_loss": 0,
+    "became_continuous": 0,
+    "no_longer_continuous": 0
+   },
+   "30": {
+    "unchanged": 16447,
+    "increased": 0,
+    "decreased": 0,
+    "largest_gain": 0,
+    "largest_loss": 0,
+    "became_continuous": 0,
+    "no_longer_continuous": 0
+   }
+  },
+  "groups": {
+   "8": {
+    "unchanged": 16404,
+    "increased": 4,
+    "decreased": 39,
+    "largest_gain": 1,
+    "largest_loss": -6,
+    "became_continuous": 0,
+    "no_longer_continuous": 0
+   },
+   "30": {
+    "unchanged": 16410,
+    "increased": 3,
+    "decreased": 34,
+    "largest_gain": 1,
+    "largest_loss": -5,
+    "became_continuous": 0,
+    "no_longer_continuous": 4
+   }
+  },
+  "storage": {
+   "8": {
+    "unchanged": 16248,
+    "increased": 72,
+    "decreased": 127,
+    "largest_gain": 2,
+    "largest_loss": -5,
+    "became_continuous": 0,
+    "no_longer_continuous": 0
+   },
+   "30": {
+    "unchanged": 16223,
+    "increased": 56,
+    "decreased": 168,
+    "largest_gain": 2,
+    "largest_loss": -6,
+    "became_continuous": 0,
+    "no_longer_continuous": 4
+   }
+  },
+  "whole": {
+   "8": {
+    "unchanged": 16152,
+    "increased": 215,
+    "decreased": 80,
+    "largest_gain": 5,
+    "largest_loss": -4,
+    "became_continuous": 0,
+    "no_longer_continuous": 0
+   },
+   "30": {
+    "unchanged": 16127,
+    "increased": 206,
+    "decreased": 114,
+    "largest_gain": 4,
+    "largest_loss": -5,
+    "became_continuous": 1,
+    "no_longer_continuous": 0
+   }
+  },
+  "saddle": {
+   "8": {
+    "unchanged": 16153,
+    "increased": 216,
+    "decreased": 78,
+    "largest_gain": 6,
+    "largest_loss": -4,
+    "became_continuous": 0,
+    "no_longer_continuous": 0
+   },
+   "30": {
+    "unchanged": 16125,
+    "increased": 208,
+    "decreased": 114,
+    "largest_gain": 4,
+    "largest_loss": -5,
+    "became_continuous": 1,
+    "no_longer_continuous": 0
+   }
+  }
+ }
+}

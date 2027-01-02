@@ -1,0 +1,39 @@
+{
+ "file": "Icefall-Outlets.html",
+ "sha256": "7927a55fb86e66cb26caa49526464c02a5a53d5fe04bbb455a9125d56d70d642",
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 1000,
+   "fixtures": 6,
+   "errors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "fixtures": 6,
+   "errors": []
+  },
+  {
+   "width": 820,
+   "height": 1120,
+   "fixtures": 6,
+   "errors": []
+  },
+  {
+   "width": 320,
+   "height": 680,
+   "fixtures": 6,
+   "errors": []
+  }
+ ],
+ "browser": "158.0.8127.0",
+ "audit": {
+  "n": 753,
+  "d": 274845,
+  "k": 33554,
+  "r": 39299,
+  "groups": 194910,
+  "worst": 1.4210854715202004e-14
+ }
+}

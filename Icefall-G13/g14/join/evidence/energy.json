@@ -1,0 +1,217 @@
+{
+ "original": "d60de419a26d8f0f38884aa7b0ce048684beac42e9f40ba634feba7b5e85804e",
+ "diagnostic": "28fdbf5cdafce2f6b43f97441dce396847ac26334d2764fec0079b091ba4c0b8",
+ "sources": {
+  "energy.py": "e130147cf03d5d0bc6cec427810e15296797e6cc22950d43cfeb39da93405167",
+  "energy.inc": "fb3eea88a0fd12d5ca9cf4d564250ba7e44edca93cf10b0f566c11302308d049",
+  "ENERGY.md": "6f76a4a46cabaebbe437ae5dbf465ba65ac8e3ccac26d42e39f7294e47ff6d83"
+ },
+ "manifest": "1d9e97e1a52f91295f0988f9718a800ed090c56f5087832edd0c943c5ea792c3",
+ "records": [
+  {
+   "key": "321492-peakCross-r60-day268-d2-50-pond",
+   "status": "matched",
+   "snapshot": "f576f28dda12b6a4d10afc03fe1ce961a351b983711cad078444d3b75f8466f4"
+  },
+  {
+   "key": "321492-lowSlope-r60-day268-d2-50-pond",
+   "status": "matched",
+   "snapshot": "28ccb393111d85f034dbc9468be9cb31c0552c61ef18e9464218cdce2a28108f"
+  },
+  {
+   "key": "321492-peakCross-r60-day54-d2-50-pond",
+   "status": "matched",
+   "snapshot": "2ee1f27973c3ce8914eedb8de98f94904da045cfae0384c2dbb0015a0588fea1"
+  },
+  {
+   "key": "321492-lowSlope-r60-day54-d2-50-pond",
+   "status": "matched",
+   "snapshot": "705c55f28510534d10c19878efbfe11bc7245065ca45f25c3a46e8b8ea7ab5fb"
+  },
+  {
+   "key": "281115-draw3-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "dc4c6e2c306aaedd4f4a9309ef93880cf741398b00f9c3ba4116793519183116"
+  },
+  {
+   "key": "281115-draw4-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "0e5ad4535982a6ffc8dd8af18bf88ef1b7d179ff08d7eb44b055f1407e4424da"
+  },
+  {
+   "key": "281115-peakCross-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "f16d7f45c0eec31b5789e10890dd541b8d0e62c94718cfec3a15451e6c907d2d"
+  },
+  {
+   "key": "281115-peakProduct-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "cc3897e2bc550eff22329009b48a9b542f8c0cc526811db1a3620a11c5593f55"
+  },
+  {
+   "key": "321492-draw1-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "e2d09006180422ab7cede8a53e82ff2bb56c5c9a775dd968143c920e7bfa2a57"
+  },
+  {
+   "key": "321492-draw2-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "fbe55c0e94052bc91c19b6eed356315c947e6598634c78ee717934fbbf3614b3"
+  },
+  {
+   "key": "321492-draw3-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "5dbbd2a029ce1fb3b1232d89c4811b39e6bb029b0a1f9fd8d3676278077c68eb"
+  },
+  {
+   "key": "321492-draw4-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "be2fd4b497686127900bdaa5b93122f73ab9d01a066a8da722a205cf5f3a18fa"
+  },
+  {
+   "key": "321492-peakCross-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "7fb5f54f37495db8d513d0fdc962b5e4e8115ec406b2fe27c2d401207c50aca0"
+  },
+  {
+   "key": "321492-peakProduct-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "e3484d75085732b18f2d49285c3cf32a0b2445193f71c68800e91f183e487622"
+  },
+  {
+   "key": "321492-lowSlope-r60-day268-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "dd9e23b62f48567188c56bca6543a8e471d29ec88fc9f34c741178dc3d3402b4"
+  },
+  {
+   "key": "281115-draw3-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "e3b0ed8e90599d6fdbf38d59bf17d25b535e5c012d6285096b45d000b484d1c0"
+  },
+  {
+   "key": "281115-draw4-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "61961ca07cf36e4436b931c29a6c3a006f5c3f239c7cef2c69ff3bf5c5fd0df0"
+  },
+  {
+   "key": "281115-peakCross-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "6c72ec5521943c8f642c664a2c51548e733728ba00f6cee60ca63e57d6ed0e52"
+  },
+  {
+   "key": "281115-peakProduct-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "4561ea830b47ac8e5c3b2043b233a2f51c515fcfb11464655fcf9a093566bdfb"
+  },
+  {
+   "key": "321492-draw1-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "0e8f9c66ad25822a70efe25b8b8210da59cfe9e13b0d8e8dfddc2ee59939c10d"
+  },
+  {
+   "key": "321492-draw2-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "a97137d6efbdbfe8173ed708e516e91634d35eb8b1c778edeb19645e90f2777e"
+  },
+  {
+   "key": "321492-draw3-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "fd4710838047f8ab264ff16cfbf9d0723e18f5db27395e076fb8012df8432f82"
+  },
+  {
+   "key": "321492-draw4-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "e7ec057826ff9ebe8d1c2ff050bba039bfbacc18e68914b76bb6a710b4ec404d"
+  },
+  {
+   "key": "321492-peakCross-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "6f9950c7a94bba26d2077b27d39bcc61b1f5eb9f609dbf3f320e7f7f50e27937"
+  },
+  {
+   "key": "321492-peakProduct-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "0a1206674ba87b29543d0f2149d187947b5fdeb06789e9cb02687b2fc2b00b55"
+  },
+  {
+   "key": "321492-lowSlope-r60-day54-d2-50-ordinary",
+   "status": "matched",
+   "snapshot": "59ee95b02217b24a0729f7854fae91aa5d8019704d487aced45b0a1db2a905b4"
+  },
+  {
+   "key": "321492-peakCross-r60-day268-d2-25-pond",
+   "status": "matched",
+   "snapshot": "ca406e56b13c7c90ace9657f14afdf3cd77beec7ba86685c72ec0a84bcd4b923"
+  },
+  {
+   "key": "321492-lowSlope-r60-day268-d2-25-pond",
+   "status": "matched",
+   "snapshot": "b4a49093f0499592517bd417c175de653c4173c85e7efe1f59d4d5f3fc25b1ee"
+  },
+  {
+   "key": "321492-peakCross-r60-day54-d2-25-pond",
+   "status": "matched",
+   "snapshot": "008d4366a1bae4131572c962eedac4c5f1758677e074860c4128b008e96998f8"
+  },
+  {
+   "key": "321492-lowSlope-r60-day54-d2-25-pond",
+   "status": "matched",
+   "snapshot": "e80d1cb57bf9e9fd33313ec24772b413d0fc819c0b8186e3a249ab5186662e56"
+  },
+  {
+   "key": "281115-peakQ-r60-day268-d1-50-pond",
+   "status": "matched",
+   "snapshot": "12c24adb6412224ebe45c2b57e14e32f63f74bb1f021573e2d7b67f512e694ea"
+  },
+  {
+   "key": "321492-peakCross-r60-day268-d1-50-pond",
+   "status": "matched",
+   "snapshot": "94c73efd11b77bf3d16b65902aff354526fd1917428fed9ae6b17282d7b40863"
+  },
+  {
+   "key": "321492-lowSlope-r60-day268-d1-50-pond",
+   "status": "matched",
+   "snapshot": "552c698fe2b9dccb396f9991ba27d5afeedccbd96f89609315cce014e52cd8a5"
+  },
+  {
+   "key": "281115-peakQ-r60-day54-d1-50-pond",
+   "status": "matched",
+   "snapshot": "b8f8eaf483f09e1983a1434da892c8d8aa42f2fcc8747ca8cc7391d0cb64e00e"
+  },
+  {
+   "key": "321492-peakCross-r60-day54-d1-50-pond",
+   "status": "matched",
+   "snapshot": "281f12db217f334f0f98082ee5c7aaea9c8c529a906fcdab53e490d0bbf6cd0f"
+  },
+  {
+   "key": "321492-lowSlope-r60-day54-d1-50-pond",
+   "status": "matched",
+   "snapshot": "becd24dc2dc72b763ad52a6645d0c92f99b22293f63c988aeab89e4c00c0b83a"
+  },
+  {
+   "key": "281115-peakQ-r60-day268-d1-25-pond",
+   "status": "matched",
+   "snapshot": "45d1647e4d70dee56e443806c37cfc4e1d40e3446cfd07e66cc0f1468da5c8cc"
+  },
+  {
+   "key": "321492-peakCross-r60-day268-d1-25-pond",
+   "status": "matched",
+   "snapshot": "900ee34f3b66f65ff7696e05c14075894f3e6794e70ce5efd27f2d99cbb528eb"
+  },
+  {
+   "key": "321492-lowSlope-r60-day268-d1-25-pond",
+   "status": "matched",
+   "snapshot": "e804d157d8e29a6405554eea1452c4200e777346d8ef5e5ad5f59991bb5feacc"
+  },
+  {
+   "key": "321492-peakCross-r60-day54-d1-25-pond",
+   "status": "matched",
+   "snapshot": "724956145d82162997c1232964f467bffe92abe850d2b10582ede846d7b10b51"
+  },
+  {
+   "key": "321492-lowSlope-r60-day54-d1-25-pond",
+   "status": "matched",
+   "snapshot": "590c81008016738df7661f0f4845e362a5fcc26c201486d50468c00c3bf854cb"
+  }
+ ]
+}

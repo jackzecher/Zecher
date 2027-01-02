@@ -1,0 +1,43 @@
+{
+ "seed": 321492,
+ "origin": 6400.0,
+ "world": 25600,
+ "dx": 10,
+ "width": 2560,
+ "palette": {
+  "forest": [
+   48,
+   93,
+   72
+  ],
+  "shrub": [
+   112,
+   138,
+   87
+  ],
+  "grass": [
+   195,
+   192,
+   111
+  ],
+  "wet": [
+   87,
+   142,
+   131
+  ],
+  "bare": [
+   174,
+   160,
+   139
+  ]
+ },
+ "lights": [
+  315,
+  45
+ ],
+ "altitude": 38,
+ "ice_pixels": 92,
+ "lake_pixels": 2798,
+ "ocean_pixels": 5470946,
+ "identity": "a2c58b2dc65f1bb9b0e48d4eb160f6f8be3843c4d606a2e86cf4b283204b07d0"
+}

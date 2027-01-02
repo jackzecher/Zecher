@@ -1,0 +1,554 @@
+[
+ {
+  "route": "coupled",
+  "seed": "281115",
+  "surface": {
+   "all": {
+    "sections": 20000,
+    "stage_above_design_bank": 0.0306,
+    "step_over_1cm": 0.0319,
+    "step_over_5cm": 0.0197,
+    "step_over_10cm": 0.0094,
+    "wall_over_1cm": 0.274,
+    "wall_over_5cm": 0.1449,
+    "wall_over_10cm": 0.0811,
+    "wall_between_nominal_banks_over_5cm": 0.0017,
+    "largest_step_m": 1.012,
+    "largest_wall_m": 2.812
+   },
+   "over_30_Ls": {
+    "sections": 9791,
+    "stage_above_design_bank": 0.0377,
+    "step_over_1cm": 0.0465,
+    "step_over_5cm": 0.0298,
+    "step_over_10cm": 0.0139,
+    "wall_over_1cm": 0.2302,
+    "wall_over_5cm": 0.1274,
+    "wall_over_10cm": 0.0722,
+    "wall_between_nominal_banks_over_5cm": 0.0018,
+    "largest_step_m": 0.869,
+    "largest_wall_m": 2.812
+   },
+   "middle_of_segment": {
+    "sections": 8212,
+    "stage_above_design_bank": 0.0303,
+    "step_over_1cm": 0.0179,
+    "step_over_5cm": 0.0147,
+    "step_over_10cm": 0.0062,
+    "wall_over_1cm": 0.278,
+    "wall_over_5cm": 0.1466,
+    "wall_over_10cm": 0.0824,
+    "wall_between_nominal_banks_over_5cm": 0.0004,
+    "largest_step_m": 1.012,
+    "largest_wall_m": 2.053
+   },
+   "within_1m_of_bend_over_30deg": {
+    "sections": 704,
+    "stage_above_design_bank": 0.0241,
+    "step_over_1cm": 0.1847,
+    "step_over_5cm": 0.0767,
+    "step_over_10cm": 0.0298,
+    "wall_over_1cm": 0.2685,
+    "wall_over_5cm": 0.1364,
+    "wall_over_10cm": 0.071,
+    "wall_between_nominal_banks_over_5cm": 0.0128,
+    "largest_step_m": 0.505,
+    "largest_wall_m": 1.277
+   },
+   "within_1m_of_bend_under_10deg": {
+    "sections": 1987,
+    "stage_above_design_bank": 0.0287,
+    "step_over_1cm": 0.0232,
+    "step_over_5cm": 0.0126,
+    "step_over_10cm": 0.006,
+    "wall_over_1cm": 0.2803,
+    "wall_over_5cm": 0.1535,
+    "wall_over_10cm": 0.0951,
+    "wall_between_nominal_banks_over_5cm": 0.0005,
+    "largest_step_m": 0.445,
+    "largest_wall_m": 1.319
+   },
+   "within_1m_of_river_end_or_junction": {
+    "sections": 133,
+    "stage_above_design_bank": 0.0451,
+    "step_over_1cm": 0.4211,
+    "step_over_5cm": 0.1805,
+    "step_over_10cm": 0.1053,
+    "wall_over_1cm": 0.3609,
+    "wall_over_5cm": 0.218,
+    "wall_over_10cm": 0.1429,
+    "wall_between_nominal_banks_over_5cm": 0.0376,
+    "largest_step_m": 0.31,
+    "largest_wall_m": 0.762
+   },
+   "position_of_walls_over_5cm_in_half_widths": [
+    0,
+    26,
+    2250,
+    255,
+    31,
+    335
+   ],
+   "largest_steps_over_30_Ls": [
+    {
+     "i": 17164,
+     "t": 0.79725,
+     "step": 0.869,
+     "mean_flow": 0.0570913590490818
+    },
+    {
+     "i": 12153,
+     "t": 0.03969,
+     "step": 0.803,
+     "mean_flow": 0.07770970463752747
+    },
+    {
+     "i": 13373,
+     "t": 0.12789,
+     "step": 0.698,
+     "mean_flow": 1.2809422016143799
+    },
+    {
+     "i": 13797,
+     "t": 0.40442,
+     "step": 0.697,
+     "mean_flow": 0.09708420187234879
+    },
+    {
+     "i": 3152,
+     "t": 0.55226,
+     "step": 0.612,
+     "mean_flow": 0.0566285103559494
+    }
+   ],
+   "runtime_s": 80.8
+  },
+  "sha256": "88780da9df92af41d76dab46ea28b0f64a96f1d06e83028e5dbc953ecb7c0c42",
+  "browser": "158.0.8127.0",
+  "prior_dry_still_dry": 1,
+  "prior_dry_now_wet": 48,
+  "novel_dry": 1,
+  "screen": {
+   "seed": "281115",
+   "segments": 31660,
+   "zeroLength": 0,
+   "profiles": 94980,
+   "centerDry": 6010,
+   "profiles17Dry": 3,
+   "profiles129Dry": 2,
+   "disconnectedSamples": 4803,
+   "highestFlowDry": 0.010303730145096779
+  },
+  "windows": {
+   "fixed": {
+    "n": 49,
+    "summary": {
+     "0.05m_4way": {
+      "any_path": 41,
+      "bank_to_bank_along_flow": 40,
+      "both_ends_have_water": 48,
+      "both_inner_ends_have_water": 47
+     },
+     "0.05m_8way": {
+      "any_path": 45,
+      "bank_to_bank_along_flow": 44,
+      "both_ends_have_water": 48,
+      "both_inner_ends_have_water": 47
+     },
+     "0.025m_4way": {
+      "any_path": 42,
+      "bank_to_bank_along_flow": 42,
+      "both_ends_have_water": 49,
+      "both_inner_ends_have_water": 49
+     },
+     "0.025m_8way": {
+      "any_path": 47,
+      "bank_to_bank_along_flow": 46,
+      "both_ends_have_water": 49,
+      "both_inner_ends_have_water": 49
+     },
+     "all_4_screens_any": 41,
+     "all_4_screens_inner": 40,
+     "none_of_4_screens": 2
+    },
+    "changes": {
+     "lost_any": 0,
+     "gained_any": 23,
+     "lost_inner": 0,
+     "gained_inner": 25
+    }
+   },
+   "novel": {
+    "n": 1,
+    "summary": {
+     "0.05m_4way": {
+      "any_path": 1,
+      "bank_to_bank_along_flow": 1,
+      "both_ends_have_water": 1,
+      "both_inner_ends_have_water": 1
+     },
+     "0.05m_8way": {
+      "any_path": 1,
+      "bank_to_bank_along_flow": 1,
+      "both_ends_have_water": 1,
+      "both_inner_ends_have_water": 1
+     },
+     "0.025m_4way": {
+      "any_path": 1,
+      "bank_to_bank_along_flow": 1,
+      "both_ends_have_water": 1,
+      "both_inner_ends_have_water": 1
+     },
+     "0.025m_8way": {
+      "any_path": 1,
+      "bank_to_bank_along_flow": 1,
+      "both_ends_have_water": 1,
+      "both_inner_ends_have_water": 1
+     },
+     "all_4_screens_any": 1,
+     "all_4_screens_inner": 1,
+     "none_of_4_screens": 0
+    },
+    "changes": {}
+   }
+  },
+  "novel_stencil_order": [
+   "0.05m_4way",
+   "0.05m_8way",
+   "0.025m_4way",
+   "0.025m_8way"
+  ],
+  "novel_i_t_path_bits": [
+   [
+    9576,
+    0.75,
+    "1111"
+   ]
+  ],
+  "solve": {
+   "seed": 281115,
+   "subdivisions": 5,
+   "panels": 24,
+   "junction": "receiver",
+   "controls": 1701016,
+   "deduplicated_sections": 1700044,
+   "reference_limited": 964286,
+   "normal_residual_max": 1.999955756559757e-10,
+   "final_capacity_deficit_max": 9.733547301493672e-12,
+   "max_backwater_m": 2.4104558195485453,
+   "backed_up_gt_5mm": 269836,
+   "length_m": 324131.9620253033,
+   "reference_nominal_m3": 116088.9903032546,
+   "adjusted_nominal_m3": 122841.67121561333,
+   "change_in_nominal_m3": 6752.68091235873,
+   "reference_above_nominal_bank": 24242,
+   "newly_above_nominal_bank": 30102,
+   "no_longer_above_nominal_bank": 3686,
+   "above_nominal_bank": 50658,
+   "interior_above_bank": 49711,
+   "wet_at_observed_edge": 639892,
+   "supercritical_section_estimate": 972675,
+   "percentiles": [
+    0,
+    50,
+    95,
+    99,
+    100
+   ],
+   "speed_m_s": [
+    0.0005784300155937672,
+    0.7546357214450836,
+    1.6480539441108704,
+    2.116952443122864,
+    5.968277931213379
+   ],
+   "rise_m": [
+    0.0,
+    0.0,
+    0.09459477409816586,
+    0.2485346969918226,
+    2.768725676943575
+   ],
+   "checks": {
+    "frozen_prefix_sha256": "7e8e7f0e3fd77bcb0a39c0a4fac204dc33fbf875ee1e2ff20aed40bd043969ff",
+    "max_uphill_m": 2.3408369997923728e-07,
+    "maximum_spacing_m": 0.1999999084472447,
+    "junctions": 972
+   },
+   "solver_wall_s": 192.828
+  }
+ },
+ {
+  "route": "coupled",
+  "seed": "321492",
+  "surface": {
+   "all": {
+    "sections": 20000,
+    "stage_above_design_bank": 0.0322,
+    "step_over_1cm": 0.0304,
+    "step_over_5cm": 0.02,
+    "step_over_10cm": 0.0138,
+    "wall_over_1cm": 0.3185,
+    "wall_over_5cm": 0.1785,
+    "wall_over_10cm": 0.1032,
+    "wall_between_nominal_banks_over_5cm": 0.0017,
+    "largest_step_m": 1.652,
+    "largest_wall_m": 2.7
+   },
+   "over_30_Ls": {
+    "sections": 10367,
+    "stage_above_design_bank": 0.0385,
+    "step_over_1cm": 0.0458,
+    "step_over_5cm": 0.0299,
+    "step_over_10cm": 0.0207,
+    "wall_over_1cm": 0.2755,
+    "wall_over_5cm": 0.1551,
+    "wall_over_10cm": 0.0868,
+    "wall_between_nominal_banks_over_5cm": 0.0021,
+    "largest_step_m": 0.984,
+    "largest_wall_m": 2.7
+   },
+   "middle_of_segment": {
+    "sections": 8230,
+    "stage_above_design_bank": 0.0286,
+    "step_over_1cm": 0.0181,
+    "step_over_5cm": 0.0148,
+    "step_over_10cm": 0.0111,
+    "wall_over_1cm": 0.3174,
+    "wall_over_5cm": 0.1815,
+    "wall_over_10cm": 0.1061,
+    "wall_between_nominal_banks_over_5cm": 0.0001,
+    "largest_step_m": 1.652,
+    "largest_wall_m": 2.7
+   },
+   "within_1m_of_bend_over_30deg": {
+    "sections": 640,
+    "stage_above_design_bank": 0.0437,
+    "step_over_1cm": 0.1875,
+    "step_over_5cm": 0.0906,
+    "step_over_10cm": 0.05,
+    "wall_over_1cm": 0.3344,
+    "wall_over_5cm": 0.1625,
+    "wall_over_10cm": 0.0859,
+    "wall_between_nominal_banks_over_5cm": 0.0266,
+    "largest_step_m": 0.386,
+    "largest_wall_m": 2.044
+   },
+   "within_1m_of_bend_under_10deg": {
+    "sections": 2010,
+    "stage_above_design_bank": 0.0299,
+    "step_over_1cm": 0.0164,
+    "step_over_5cm": 0.009,
+    "step_over_10cm": 0.0065,
+    "wall_over_1cm": 0.3318,
+    "wall_over_5cm": 0.1816,
+    "wall_over_10cm": 0.1114,
+    "wall_between_nominal_banks_over_5cm": 0.0,
+    "largest_step_m": 0.592,
+    "largest_wall_m": 1.973
+   },
+   "within_1m_of_river_end_or_junction": {
+    "sections": 128,
+    "stage_above_design_bank": 0.0156,
+    "step_over_1cm": 0.4141,
+    "step_over_5cm": 0.2031,
+    "step_over_10cm": 0.1094,
+    "wall_over_1cm": 0.2812,
+    "wall_over_5cm": 0.125,
+    "wall_over_10cm": 0.0938,
+    "wall_between_nominal_banks_over_5cm": 0.0312,
+    "largest_step_m": 0.476,
+    "largest_wall_m": 0.657
+   },
+   "position_of_walls_over_5cm_in_half_widths": [
+    3,
+    24,
+    2869,
+    312,
+    21,
+    341
+   ],
+   "largest_steps_over_30_Ls": [
+    {
+     "i": 9000,
+     "t": 0.83021,
+     "step": 0.984,
+     "mean_flow": 0.09195656329393387
+    },
+    {
+     "i": 11792,
+     "t": 0.1641,
+     "step": 0.749,
+     "mean_flow": 0.13203616440296173
+    },
+    {
+     "i": 3639,
+     "t": 0.06209,
+     "step": 0.592,
+     "mean_flow": 1.080510139465332
+    },
+    {
+     "i": 1557,
+     "t": 0.57563,
+     "step": 0.57,
+     "mean_flow": 0.11586064845323563
+    },
+    {
+     "i": 1744,
+     "t": 0.08614,
+     "step": 0.545,
+     "mean_flow": 0.12302279472351074
+    }
+   ],
+   "runtime_s": 56.1
+  },
+  "sha256": "fccbe8bcdfbd0d95334b03a0af9271cc41c3ee0a2caf4ea12074db758014ae68",
+  "browser": "158.0.8127.0",
+  "prior_dry_still_dry": 2,
+  "prior_dry_now_wet": 29,
+  "novel_dry": 0,
+  "screen": {
+   "seed": "321492",
+   "segments": 21460,
+   "zeroLength": 0,
+   "profiles": 64380,
+   "centerDry": 4796,
+   "profiles17Dry": 2,
+   "profiles129Dry": 2,
+   "disconnectedSamples": 3825,
+   "highestFlowDry": 0.00899792741984129
+  },
+  "windows": {
+   "fixed": {
+    "n": 31,
+    "summary": {
+     "0.05m_4way": {
+      "any_path": 30,
+      "bank_to_bank_along_flow": 29,
+      "both_ends_have_water": 31,
+      "both_inner_ends_have_water": 31
+     },
+     "0.05m_8way": {
+      "any_path": 31,
+      "bank_to_bank_along_flow": 30,
+      "both_ends_have_water": 31,
+      "both_inner_ends_have_water": 31
+     },
+     "0.025m_4way": {
+      "any_path": 31,
+      "bank_to_bank_along_flow": 31,
+      "both_ends_have_water": 31,
+      "both_inner_ends_have_water": 31
+     },
+     "0.025m_8way": {
+      "any_path": 31,
+      "bank_to_bank_along_flow": 31,
+      "both_ends_have_water": 31,
+      "both_inner_ends_have_water": 31
+     },
+     "all_4_screens_any": 30,
+     "all_4_screens_inner": 29,
+     "none_of_4_screens": 0
+    },
+    "changes": {
+     "lost_any": 1,
+     "gained_any": 19,
+     "lost_inner": 1,
+     "gained_inner": 19
+    }
+   },
+   "novel": {
+    "n": 0,
+    "summary": {
+     "0.05m_4way": {
+      "any_path": 0,
+      "bank_to_bank_along_flow": 0,
+      "both_ends_have_water": 0,
+      "both_inner_ends_have_water": 0
+     },
+     "0.05m_8way": {
+      "any_path": 0,
+      "bank_to_bank_along_flow": 0,
+      "both_ends_have_water": 0,
+      "both_inner_ends_have_water": 0
+     },
+     "0.025m_4way": {
+      "any_path": 0,
+      "bank_to_bank_along_flow": 0,
+      "both_ends_have_water": 0,
+      "both_inner_ends_have_water": 0
+     },
+     "0.025m_8way": {
+      "any_path": 0,
+      "bank_to_bank_along_flow": 0,
+      "both_ends_have_water": 0,
+      "both_inner_ends_have_water": 0
+     },
+     "all_4_screens_any": 0,
+     "all_4_screens_inner": 0,
+     "none_of_4_screens": 0
+    },
+    "changes": {}
+   }
+  },
+  "novel_stencil_order": [
+   "0.05m_4way",
+   "0.05m_8way",
+   "0.025m_4way",
+   "0.025m_8way"
+  ],
+  "novel_i_t_path_bits": [],
+  "solve": {
+   "seed": 321492,
+   "subdivisions": 5,
+   "panels": 24,
+   "junction": "receiver",
+   "controls": 1153509,
+   "deduplicated_sections": 1152917,
+   "reference_limited": 687379,
+   "normal_residual_max": 1.9999446543295107e-10,
+   "final_capacity_deficit_max": 1.1027734281299217e-11,
+   "max_backwater_m": 1.9034133783189304,
+   "backed_up_gt_5mm": 130860,
+   "length_m": 219889.27161468257,
+   "reference_nominal_m3": 41967.19367486772,
+   "adjusted_nominal_m3": 45491.233866244154,
+   "change_in_nominal_m3": 3524.0401913764363,
+   "reference_above_nominal_bank": 19117,
+   "newly_above_nominal_bank": 21892,
+   "no_longer_above_nominal_bank": 3267,
+   "above_nominal_bank": 37742,
+   "interior_above_bank": 37034,
+   "wet_at_observed_edge": 485442,
+   "supercritical_section_estimate": 739829,
+   "percentiles": [
+    0,
+    50,
+    95,
+    99,
+    100
+   ],
+   "speed_m_s": [
+    0.0015886218752712011,
+    0.8080165982246399,
+    1.6845142126083361,
+    2.053957042694091,
+    6.219118595123291
+   ],
+   "rise_m": [
+    0.0,
+    0.0,
+    0.08457298374502017,
+    0.27908402993799974,
+    2.5066759009265525
+   ],
+   "checks": {
+    "frozen_prefix_sha256": "0f81d0b6c720d974d3fc201a6bb374734b25b76abe73de9ea565f6329802e077",
+    "max_uphill_m": 1.9073486612342094e-07,
+    "maximum_spacing_m": 0.19999979028885415,
+    "junctions": 592
+   },
+   "solver_wall_s": 104.425
+  }
+ }
+]

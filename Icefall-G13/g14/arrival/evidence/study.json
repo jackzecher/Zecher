@@ -1,0 +1,84 @@
+{
+ "source": {
+  "PLAN.md": "a93326f278d4ab05d3db6302ac9ce88efae4ca02df60748c70cebe300076e424",
+  "cases.py": "d3f62d10341a37768f6411d5d89223a17e80a5538f55564a1b14e67723c7a70e",
+  "moments.py": "18739515641bc347b0ad27b37c5072c06ed5c5ff9d465eedba7cff068e18f252",
+  "quadrature.py": "414556779e6ae91295c7aae4981fc210f3a36b73966c313493b881f75ef76694",
+  "study.py": "8b6d39350ea4d071bebb525817a34e08410974d7216ceac06d91f457c0a170e8"
+ },
+ "inputs": {
+  "spot.json": "4ab69f3e65cbe6a5cf2b6c41c900e6bf3748f24fc067dfc7a87411fbf24c1ee8",
+  "spot.csv.gz": "f0be329c27c51e4aa0c18e4c18518ae2b27804a37d8bfbe171fcbb3feeafd4d6",
+  "limit.csv.gz": "9319a58a71cf13f8ee37d5da98f21c58d66b2b7b50f7e9e5257ed5d29ced7672",
+  "manifest.json": "75cccb6619c8348b6c35d2a525fdad75633733d283a27a1f346f7fbf73f970c1"
+ },
+ "precision": 68,
+ "seed": 594006,
+ "tolerance": "1E-8",
+ "count": {
+  "events": 42,
+  "approach": 63,
+  "simultaneous": 18,
+  "rest": 27,
+  "layers": 249,
+  "subdivision": 180
+ },
+ "results": {
+  "events.csv.gz": "2ef556457150a2c859b1dbbd9050eb274b470c437b9bce7985e7baef28dee6d6",
+  "approach.csv.gz": "f54e481f550eeef5538e3b85aa3ed79af490bdb572c20aead961904ea4f4ad92",
+  "simultaneous.csv.gz": "dca3ed3c663fc02f13ea2a153b31ea4b499634fc2d9770f6a3cc9fa050b2c482",
+  "rest.csv.gz": "fe81f0f420c5cce4f3ff55e12cb340aba043274e77c51843312dc271d3e26c6f",
+  "layers.csv.gz": "5d9779e22d3c29edb7e885a41942bdb65a2501a120756564330dd5e7207c5e8a",
+  "subdivision.csv.gz": "599ee9c046253121c8812380b47d522bee51dfccff5869523ce2f1acf44a7bad"
+ },
+ "max_abs": {
+  "events": {
+   "corner_error": "1.54346152447750e-17",
+   "prior_potential_error": "5.77623350118356e-16",
+   "prior_remainder_error": "8.66254113465731e-16"
+  },
+  "approach": {
+   "potential_derivative_error": "6.99055174498824e-19",
+   "prior_potential_error": "4.58358743119533e-16",
+   "volume_derivative_error": "4.99988217029851e-51",
+   "volume_error": "1e-68"
+  },
+  "simultaneous": {},
+  "rest": {
+   "area_error": "2e-68",
+   "area_gradient_error": "5e-68",
+   "depth_error": "2e-68",
+   "head_gradient_error": "3e-68",
+   "potential_error": "2e-68",
+   "volume_error": "1e-68"
+  },
+  "layers": {
+   "negative_depth_error": "1e-67",
+   "partition_error": "1.43448476659593e-65",
+   "pressure_error": "1e-67",
+   "section_error": "1e-67",
+   "split_potential_error": "1.0e-66",
+   "split_volume_error": "1.7e-67",
+   "trace_error": "1e-67",
+   "water_error": "4e-68"
+  },
+  "subdivision": {
+   "area_error": "3e-65",
+   "gradient_potential_error": "4e-64",
+   "gradient_volume_error": "3.5e-65",
+   "partition_error": "2.39080794432654e-65",
+   "potential_error": "3.1e-66",
+   "volume_error": "2.3e-67"
+  }
+ },
+ "tests": {
+  "events": true,
+  "approach": true,
+  "simultaneous": true,
+  "rest": true,
+  "layers": true,
+  "subdivision": true,
+  "primary_continuity": true,
+  "primary_additivity": true
+ }
+}

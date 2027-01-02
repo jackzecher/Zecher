@@ -1,0 +1,17 @@
+# A transfer with no water at the receiving edge
+
+Follow-up after the [connectivity observer](CONNECTIVITY.md) found a path at shutoff in just one of fourteen primary wet-weather tests. Test whether flow actually crosses into a triangle whose water remains below **both** receiving corners of that edge even after transfer. A horizontal storage law then places all received water away from the incoming face. This can describe a coarse reservoir downstream of a fall. On a plain inclined triangle it can also stand in for an unresolved current traversing the slope.
+
+Use an instrumented arithmetic replay for all 28 daily primaries and all corresponding wet-day native, fine and shorter-step controls in the existing matrix. Use the same solver equations, inputs and clocks throughout. Verify the compact state, face and cell archive against the original digest for each trajectory. Preserve every failure. Use at most 2,000 additional elapsed integration seconds within the original overall allowance.
+
+For a positive transfer of magnitude $q$ to a triangle with receiving edge endpoints $z_1,z_2$, opposite corner $z_3$, area $A$ and edge length $L$, let $h$ be the post-transfer level. Count the event if $D=\min(z_1,z_2)-h>0$. Use the receiver's own ground, so a step on the other side alone is insufficient. In the simultaneous update use the committed receiver state after the whole block. Keep this part separate. Include each internal direction and each source leg. Retain water and solid volumes, the part with $D>0.05$ m, and the water-weighted drop. Count volumes over **all** face transfers. These can greatly exceed the total supply.
+
+Any point of the receiving wet polygon is now at least
+
+$$x=\frac{2A}{L}\,\frac{D}{\min(z_1,z_2)-z_3}$$
+
+away from the line of entry. This follows by writing elevation as a convex combination of the opposite corner and some point on the edge. Measure the water-weighted sum of these lower bounds. Compare $x/\Delta t$ with a reference speed $u_* = \sqrt{2g\,(z_{\rm high}-z_{\rm rock})}$ obtained by converting the entire relief from the highest initial bed or inlet ceiling to the lowest rock in the domain into kinetic energy at one point. This is an intentionally generous reference for water moving under gravity. Pressure work among cells and waves can differ from a single falling parcel. The test diagnoses relocation in a storage discretization. It is not a general speed limit.
+
+The quantity $qD$ measures the missing potential drop to even the highest point of receiving water. In a pair transfer to a disconnected region, gravity loss in [the energy identity](METHOD.md) is at least this large in exact arithmetic. The receiving pressure at the edge vanishes. For positive normal advection, $q\ge\Delta t A_d U$ and $P_d/g\le A_d (H_d-\min(z_1,z_2))$. Negative normal velocity increases the loss. Sum the observed lower bound and compare with the actual gravity loss. At direct inlets retain a separate account and compare with inlet slack. Do not charge these diagnostic losses a second time.
+
+In every state refresh also retain the largest water volume, momentum magnitude and kinetic energy in any cell moving faster than $u_*$. Give the instantaneous inventory and kinetic energy at the greatest speed separately. This tests whether the extremely large maximum velocities first seen in the original field results involve appreciable kinetic energy. Preserve every such condition without changing the state.

@@ -1,0 +1,7 @@
+# Is the apparent response bigger than the disagreement between builds?
+
+Protocol, 1 January 2027. Use the six completed stage-one histories per island already frozen for [the replay](README.md). Individual compiler results and some model shifts are known. This is an exploratory comparison of geographic overlap on these same runs. It cannot validate a new island or a new platform.
+
+Compare F1 to C2 and C2 to C2 with C7. At each time and vertex retain the lower and upper elevations observed across both builds for each material model. Label B higher if its lower elevation exceeds A's upper elevation by more than 1 m, and similarly for B lower. Also compute the results at zero and 10 m. Hold the original one-metre diagnostic fixed. Separate matched reversals, where one build raises the point by over 1 m and the other lowers it by over 1 m. A direction that survives either pairing is evidence about two builds only.
+
+Count elapsed dates independently. Weight space by the native control areas. Report both the whole frame and all cells above the contemporaneous sea level in at least one of the four arms. Show the terminal spatial pattern in original coordinates. A cell above sea level need not be dry or connected to the main island. Test synthetic conflicting signals, matching and exchanged builds, exact boundaries and submerged cells. Preserve all rows, including null denominators. Do not change the simulated terrain.

@@ -1,0 +1,9 @@
+{
+ "original": "d60de419a26d8f0f38884aa7b0ce048684beac42e9f40ba634feba7b5e85804e",
+ "diagnostic": "86115925b1cbe8b620b225ab02b09d48a8ec1d58bc46e41a6943d71fbdb45ff4",
+ "shortened": 100,
+ "source": {
+  "BREAK.md": "7eb1d420e0f51de5150036f3eef1916e333b882a6f299d90c3df9da598317587",
+  "single.py": "3d77796871f521b96bff95cc277dc098f9e5b90d836ceae00079fbdc7d1a75bf"
+ }
+}

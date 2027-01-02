@@ -1,0 +1,862 @@
+{
+  "roster": [
+    67522974,
+    987628098,
+    479094126,
+    443250569,
+    926909753,
+    339434402
+  ],
+  "tests": 30,
+  "labels": {
+    "4": "Prominent peaks of different heights",
+    "167": "Gentle and steep patches",
+    "5": "Gentle patch",
+    "19": "Steep patch",
+    "10": "Distinct catchments",
+    "11": "Denser streams in wetter terrain",
+    "16": "Col reaching two streams",
+    "25": "Recent and earlier failure areas",
+    "166": "Hectare of modeled grass",
+    "166+167": "Modeled grass and mixed terrain"
+  },
+  "calls": {
+    "67522974": {
+      "4": [
+        2
+      ],
+      "167": [
+        2
+      ],
+      "5": [
+        2
+      ],
+      "19": [
+        2
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        2
+      ],
+      "16": [
+        2
+      ],
+      "25": [
+        2
+      ],
+      "166": [
+        2
+      ],
+      "166+167": [
+        2
+      ]
+    },
+    "987628098": {
+      "4": [
+        2
+      ],
+      "167": [
+        2
+      ],
+      "5": [
+        2
+      ],
+      "19": [
+        2
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        2
+      ],
+      "16": [
+        2
+      ],
+      "25": [
+        2
+      ],
+      "166": [
+        2
+      ],
+      "166+167": [
+        2
+      ]
+    },
+    "479094126": {
+      "4": [
+        2
+      ],
+      "167": [
+        2
+      ],
+      "5": [
+        2
+      ],
+      "19": [
+        2
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        2
+      ],
+      "16": [
+        2
+      ],
+      "25": [
+        2
+      ],
+      "166": [
+        2
+      ],
+      "166+167": [
+        2
+      ]
+    },
+    "443250569": {
+      "4": [
+        2
+      ],
+      "167": [
+        2
+      ],
+      "5": [
+        2
+      ],
+      "19": [
+        2
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        2
+      ],
+      "16": [
+        2
+      ],
+      "25": [
+        2
+      ],
+      "166": [
+        2
+      ],
+      "166+167": [
+        2
+      ]
+    },
+    "926909753": {
+      "4": [
+        2
+      ],
+      "167": [
+        2
+      ],
+      "5": [
+        2
+      ],
+      "19": [
+        2
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        0,
+        1,
+        2
+      ],
+      "16": [
+        0,
+        1,
+        2
+      ],
+      "25": [
+        2
+      ],
+      "166": [
+        0,
+        1,
+        2
+      ],
+      "166+167": [
+        1,
+        2
+      ]
+    },
+    "339434402": {
+      "4": [
+        2
+      ],
+      "167": [
+        2
+      ],
+      "5": [
+        2
+      ],
+      "19": [
+        2
+      ],
+      "10": [
+        2
+      ],
+      "11": [
+        0,
+        1,
+        2
+      ],
+      "16": [
+        0,
+        1,
+        2
+      ],
+      "25": [
+        2
+      ],
+      "166": [
+        0,
+        1,
+        2
+      ],
+      "166+167": [
+        1,
+        2
+      ]
+    }
+  },
+  "results": {
+    "4": {
+      "whole": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "given_setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      }
+    },
+    "167": {
+      "whole": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "given_setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      }
+    },
+    "5": {
+      "whole": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "given_setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      }
+    },
+    "19": {
+      "whole": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "given_setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      }
+    },
+    "10": {
+      "whole": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "given_setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      }
+    },
+    "11": {
+      "whole": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      },
+      "setting": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      },
+      "given_setting": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      }
+    },
+    "16": {
+      "whole": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      },
+      "setting": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      },
+      "given_setting": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      }
+    },
+    "25": {
+      "whole": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "given_setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      }
+    },
+    "166": {
+      "whole": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      },
+      "setting": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      },
+      "given_setting": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      }
+    },
+    "166+167": {
+      "whole": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      },
+      "setting": {
+        "positive": 6,
+        "observed": 6,
+        "unknown": 0,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          1.0,
+          1.0
+        ],
+        "marginal95": [
+          0.5407418735600995,
+          1.0
+        ],
+        "simultaneous95": [
+          0.30676310548712155,
+          1.0
+        ]
+      },
+      "given_setting": {
+        "positive": 4,
+        "observed": 4,
+        "unknown": 2,
+        "excluded": 0,
+        "empty_possible": false,
+        "known_rate": 1.0,
+        "bounds": [
+          0.6666666666666666,
+          1.0
+        ],
+        "marginal95": [
+          0.22277809550351213,
+          1.0
+        ],
+        "simultaneous95": [
+          0.08959957984042624,
+          1.0
+        ]
+      }
+    }
+  },
+  "files": {
+    "67522974": "581409dc2279b480479aad791066c2530a2e5f7b6dfcd849840481ebc354f12d",
+    "987628098": "3fe38863c279a6561ce42d62c809c26c77a60a146da9f1b5595964f5024448bb",
+    "479094126": "d9cf678e39e7c3cf9945c4411d2ab61c769d653ac68f14f62cd1ff8895487d72",
+    "443250569": "929688ffd934b3a6d555358dea750c68ded1812d224de8860bbe94e1943f8ff8",
+    "926909753": "fde509b2f234121dec1c5bb9f2e70cadfd1095a06ae1af6cfb8910b51d559b98",
+    "339434402": "bf93b307e7343f9a4390bb95c5623ae22078c340aa3765bad6ed9f42534d657b"
+  },
+  "code": "e2426407aeff7516304c2d54ab9776e3b6043c15b72c8d35a94a05c205f5977e"
+}

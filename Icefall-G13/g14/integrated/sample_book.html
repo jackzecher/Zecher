@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Island Skeleton · Island survey</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f2ec;color:#183938;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1420px;margin:auto;padding:35px clamp(16px,4vw,56px) 76px}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(2.2rem,4vw,4rem)/1.1 Georgia,serif;letter-spacing:-.04em}h2{font-size:clamp(1.8rem,3.1vw,2.6rem)}header{padding-bottom:16px;border-bottom:1px solid #b1bfaf}.k{font-size:.71rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#46756a}.top,.r{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{margin-bottom:22px}.r{align-items:end}.note{max-width:65ch;color:#526761;font-size:14px}.controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:15px 0 12px}button,select{appearance:none;border:1px solid #a5b7aa;border-radius:7px;font:inherit;font-weight:550;font-size:14px;line-height:1.2;color:inherit;background:transparent;padding:12px 16px;cursor:pointer}button:hover,select:hover{border-color:#20594c}button[aria-pressed=true]{background:#16463e;color:#fff;border-color:#16463e}select{background:#fff;padding-right:15px}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #bb6814;outline-offset:3px}#light{margin-left:auto}#legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;min-height:30px;color:#425e53;font-size:13px;margin-bottom:12px}i{width:12px;height:12px;border:1px solid #163a3740;display:inline-block;vertical-align:-1px;margin-right:7px;border-radius:2px}#maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}article{min-width:0}article header{padding:0 0 7px;border:none;font-size:13px;display:flex;align-items:center;justify-content:space-between}h3{font-weight:600;font-size:15px}article header span{font-size:12px;letter-spacing:.01em}.plane{position:relative;overflow:hidden;border-radius:8px;background:#163844;aspect-ratio:1;color:#f1f8ea}.plane canvas{display:block;width:100%;height:100%;cursor:crosshair;outline-offset:-4px;touch-action:manipulation}.plane canvas:focus-visible{outline-offset:-4px}.scale,.north{position:absolute;font-size:11px;pointer-events:none;color:white;text-align:center;line-height:1.3;text-shadow:0 1px 3px #092431}.scale{left:4%;bottom:5%;border-bottom:2px solid white;width:21.7013889%;padding-bottom:2px}.north{top:4%;right:5%}.north b{display:block;font-size:18px;font-weight:normal}.stat{margin-top:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#4f675f;display:block}.stat b{font-size:16px;font-weight:570}.read{font-size:12px;line-height:1.4;margin-top:9px;min-height:34px;color:#456157}.warn{margin:7px 0 2px;color:#943c18;font-weight:600}.band{margin-top:34px;border-top:1px solid #a9b6ab;padding-top:24px}.band p{margin:.6em 0 1em;max-width:92ch}.pane{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}td,th{padding:11px 13px 11px 0;border-bottom:1px solid #c8d0c5}th{font-weight:600;color:#375c51}td:first-child,th:first-child{text-align:left}td:nth-child(2),th:nth-child(2){text-align:left}.meter{height:15px;width:100%;min-width:115px;position:relative;background:linear-gradient(#becbc2,#becbc2) center/100% 1px no-repeat}.meter b,.meter em{position:absolute;height:6px;top:4px;background:#5b8675;border-radius:3px}.meter em{top:0;width:3px;height:14px;background:#152f2f}.foot{font-size:13px;color:#456157;line-height:1.6}summary{cursor:pointer;font-weight:650;padding:11px 0}details{border-bottom:1px solid #b8c3b7}details p{margin:0 0 14px}#error{font-weight:600;color:#8c3414}small{font-size:12px}
+@media(max-width:1020px){#maps{grid-template-columns:repeat(2,minmax(0,1fr))}.note{max-width:80ch}}
+@media(max-width:650px){main{padding-top:20px}.top{margin-bottom:14px}#maps{grid-template-columns:1fr}.controls{gap:5px}button,select{padding:11px 10px;font-size:13px}#light{margin-left:0}#legend{font-size:12px}.stat b{font-size:15px}.read{min-height:25px}.band{margin-top:24px}.top .k:last-child{display:none}td,th{padding:10px 10px 10px 0}table{font-size:13px}}
+#byMap{margin-top:18px}#inspect{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:18px 0}#inspect h3{margin:0 0 8px;font-size:15px}#inspect p{margin:4px 0;font-size:13px;color:#456157}#inspect .field{border-top:2px solid #769783;padding-top:10px}#inspect strong{font-size:17px}#inspect small{font-size:13px;font-weight:650;display:block;margin-top:4px}.yes{color:#215d4a}.no{color:#983a11}.unknown{color:#645c48}#byMap select{max-width:100%;width:auto}#byMap label{display:block;margin-top:10px;font-weight:650;margin-bottom:6px}#rule{font-size:14px}
+@media(max-width:960px){#inspect{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){#inspect{grid-template-columns:1fr}#byMap select{width:100%}}
+#context .r{align-items:center}#metric{max-width:100%}#chart{max-width:1040px;font-size:14px;margin:22px 0 16px;--row:11px}
+.track{display:grid;grid-template-columns:140px minmax(0,1fr) 124px;gap:18px;align-items:center;margin-bottom:5px;min-height:28px}
+.track .rail{height:2px;background:#c7d3c8;position:relative}.track .reading{text-align:right}
+.track b{position:absolute;width:10px;height:10px;background:#235a50;transform:translate(-50%,-50%);border-radius:50%;top:50%}
+.track .group{background:transparent}.group b{background:#36877b;opacity:.92}
+.track .unit{position:absolute;border:0;border-left:1px dashed #8b8275;top:-12px;height:26px;width:0;margin:0;border-radius:0}
+.track b.test{background:#ca632d;border:1px solid #963d12;width:12px;height:12px}
+.track b.outside{background:#f1f2ec;border:2px solid #6f7978}.bound{display:flex;justify-content:space-between;color:#47615a;font-size:12px}
+@media(max-width:650px){.track{grid-template-columns:68px minmax(0,1fr) 86px;gap:10px}#chart{font-size:12px}.track .reading{font-size:11px}#context .r{display:block}#metric{margin-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><span class="k">Island Skeleton &nbsp; / &nbsp; I5 field survey</span><span class="k">11 million years &nbsp; · &nbsp; 865 steps per island</span></div>
+<div class="r"><h1 id="title">Island survey</h1><p class="note" id="intro">Opening the saved terrain…</p></div>
+</header>
+<div class="controls" role="group" aria-label="Map layer">
+<button data-view="relief" aria-pressed="true">Relief</button><button data-view="mix" aria-pressed="false">Gentle &amp; steep</button><button data-view="grass" aria-pressed="false">Grass</button><button data-view="peaks" aria-pressed="false">Peaks</button><button id="light" aria-pressed="false">Reverse light</button>
+</div>
+<div id="legend"></div>
+<div id="error" role="alert"></div>
+<div id="maps"></div>
+<section class="band" id="rates" hidden>
+<div class="r"><h2>How often did features appear?</h2><select id="which" aria-label="Choose denominator"><option value="whole">All islands ▾</option><option value="setting">Setting present ▾</option><option value="given_setting">Within setting ▾</option></select></div>
+<p class="note">Each island counts once. The line spans a 95% exact interval and the dark mark shows the observed proportion. For unresolved cases the lines span every allowed completion. The last column protects all 30 comparisons together.</p>
+<div class="pane"><table><thead><tr><th>ID</th><th id="subject">Observation</th><th>Seen</th><th>Unknown</th><th>Rate</th><th>0 to 100%</th><th>95% limits</th><th>Joint 95%</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note" id="detail"></p>
+<details id="byMap"><summary>See the measurements and failed checks for each island</summary>
+<label for="fieldChoice">Compare an observation across the six islands</label>
+<select id="fieldChoice"></select>
+<p id="rule"></p><div id="inspect" aria-live="polite"></div>
+<p class="note">Fine relief compares the ranked and random sites with the original reference. Each line gives the 2 m result first and the 10 m result second, with the ratio in parentheses. Missing checks stay open. A positive finding on this page describes one run and may be a proxy for only part of an inventory item.</p>
+</details>
+</section>
+<section class="band" id="context" hidden>
+<div class="r"><h2>How the terrain compares</h2><select id="metric" aria-label="Choose a terrain measurement">
+<option value="gentle_share">Gentle share of dry land</option>
+<option value="gentle_patch">Largest gentle patch</option>
+<option value="peak_density">Peaks per 100 km²</option>
+<option value="height">Highest point</option>
+<option value="land">Largest land area</option></select></div>
+<p class="note">The green dots show 21 real islands with mapped heights of 1,000–2,000 m and listed areas of 75–250 km². Orange dots mark simulations in the same broad ranges. Hollow dots fall outside. A dashed tick marks the real median. All measurements here use 60 m surveys.</p>
+<div id="chart" aria-live="polite"></div>
+<p id="compareNote" class="note"></p>
+<details><summary>Limits of this comparison</summary>
+<p>21 of 220 resolved islands in the external survey fall in these ranges. The roster spans four coastal regions in this subset, and just two of the 21 rise above 1,300 m. Selection uses published outline area for real islands and the largest simulated grid component for the model. The chart displays grid areas for both. A large height difference can remain within the ranges.</p>
+<p>Lake masks differ. The simulated gentle measurements include the full survey window, while peak counts and density use its largest land component. The measurements are related and describe one terrain comparison. They cannot establish that the simulated rates match nature. Satellite grass classifications and modeled habitat are too different for this chart.</p></details>
+</section>
+<section class="band foot">
+<h2>Reading the maps</h2>
+<p>Every view covers the same 23.04 km square, with north up. Tap a cell or use the arrow keys on a map to inspect its elevation. The maps average the saved triangle surface on a 60 m grid. They contain no added landforms. A 60 m cell covers 0.36 hectares. The native mesh has a nominal 20 m spacing.</p>
+<details><summary>Why a peak count can change between views</summary><p>Peak markers show peaks of at least 150 m prominence on the largest connected portion of the 60 m map. The frequency test uses the native mesh and asks whether two such peaks differ in height by at least 50 m. Smoothing and changes in the land mask can affect both summit heights and the intervening saddles.</p></details>
+<details><summary>What gentle, steep and grass mean</summary><p>The terrain layer highlights connected dry patches of at least 1 km² from sea level to 200 m and under 8° slope, and groups of at least three dry cells over 50°. A steep cell does not demonstrate a continuous cliff. The habitat layer uses its own lowland and water masks and includes only connected patches of at least 1 ha with at least half potential grass cover in every cell. It shows a projection from the annual water and wind treatment. Persistence is unknown.</p></details>
+<details><summary>What the sample can establish</summary><p>The two development islands are excluded from the six evaluation draws. The ten questions include direct measurements, partial indicators and one combined outcome. These results describe a single simulator configuration. They cannot establish equivalence with real islands. They also leave waterfall persistence, delta formation, centimetre-scale geometry and many other requirements open.</p></details>
+</section>
+</main>
+<script>
+'use strict';
+const data=%%DATA%%;
+
+const $=id=>document.getElementById(id), n=384, cells=n*n;
+const legend={
+ relief:[['#5f9878','Low elevations'],['#b9aa80','Uplands'],['#eee9de','High elevations'],['#4596a0','Standing water']],
+ mix:[['#d5eb82','Gentle patches ≥1 km²'],['#ff9660','Steep patches ≥3 cells']],
+ grass:[['#aebf93','Habitat lowlands'],['#f8d04a','Majority grass in patches ≥1 ha']],
+ peaks:[['#ffdc85','At least 150 m prominence on the 60 m grid']]
+};
+const setting={'4':'Highest point reaches 150 m','167':'Qualifying steep patch','5':'Some gentle cells','19':'Some steep cells','10':'At least one 1 km² basin','11':'Measurable quarters with streams','16':'Exposed major col and ring','25':'At least one scar age class','166':'One hectare of habitat lowland','166+167':'Both terrain patches'};
+let layer='relief',reverse=false;
+const num=(x,d=0)=>x==null?'—':x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=x=>x==null?'—':num(100*x,1)+'%';
+const bounded=x=>x?num(x[0]*100,1)+'–'+num(x[1]*100,1)+'%':'—';
+const clamp=(a,b,c)=>Math.max(a,Math.min(b,c));
+const definitions={
+ '4':['Two or more native peaks with at least 150 m of prominence and an elevation spread of at least 50 m. The largest land component is measured on the original mesh.',v=>num(v[0])+' peaks · '+num(v[1],1)+' m spread'],
+ '167':['The same island contains a gentle patch of at least 1 km² and a steep patch of at least three cells. This test does not require the patches to touch.',v=>num(v[0],2)+' km² · '+num(v[1])+' steep cells'],
+ '5':['Largest connected gentle patch on the 60 m survey. The cutoff is 1 km².',v=>num(v[0],3)+' km²'],
+ '19':['Largest connected steep patch. The cutoff is three cells. A steep cell does not by itself establish a cliff.',v=>num(v[0])+' cells'],
+ '10':['At least two terminal catchments with at least 1 km² each at the last land vertex.',v=>num(v[0])+' catchments'],
+ '11':['The wetter quarter has more stream length per unit area than the drier quarter at 8 litres per second of annual supply. Values are km of channel per km².',v=>'Wet '+num(v[0],3)+' · dry '+num(v[1],3)],
+ '16':['A major pass connects two streams after the paths descend at least 50 m. The numbers give qualifying and eligible passes.',v=>num(v[0])+' of '+num(v[1])+' passes'],
+ '25':['Exposed areas of deep slope failure in the last step and earlier in the last 2,000 years. The areas do not measure visible, separate scars.',v=>num(v[0],2)+' ha · '+num(v[1],2)+' ha'],
+ '166':['At least 1 ha of contiguous lowland with modeled grass cover of at least 50%. At 60 m the smallest qualifying patch is three cells, or 1.08 ha.',v=>num(v[0],2)+' ha'],
+ '166+167':['The largest majority-grass patch in hectares, the largest gentle patch in km² and the number of cells in the largest steep patch. All three cutoffs must be met.',v=>num(v[0],2)+' ha · '+num(v[1],2)+' km² · '+num(v[2])+' cells']
+};
+function compare(){
+ const id=$('fieldChoice').value, [text,display]=definitions[id];
+ $('rule').textContent=text;
+ $('inspect').replaceChildren();
+ for(const [index,a] of data.maps.entries()){
+  const block=document.createElement('div');block.className='field';
+  const x=a.calls[id],known=x.length===1;
+  const mark=x.length===1&&x[0]===2?'yes':!x.includes(2)?'no':'unknown';
+  const label=mark==='yes'?'Observed':mark==='unknown'?'Unresolved':known&&x[0]===0?'Absent · setting missing':'Absent';
+  const pretty=([verdict,ratio])=>verdict?verdict.toLowerCase()+' ('+num(ratio,2)+')':'open';
+  const v=a.field.items[id], tests=a.field.fine.map(pretty);
+  block.innerHTML='<h3>Island '+String(index+1).padStart(2,'0')+' · '+a.seed+'</h3>'+
+   '<strong>'+(v?display(v):'—')+'</strong><small class="'+mark+'">'+label+'</small>'+
+   '<p>Regional checks passed '+num(a.screens)+' / 5</p>'+
+   '<p>Ranked · '+tests[0]+' / '+tests[1]+'</p><p>Random · '+tests[2]+' / '+tests[3]+'</p>'+
+   '<p>Steps with sediment clipping · '+num(a.field.steps)+'</p>'+
+   (a.field.water.length?'<p class="no">Groundwater trial failed · '+a.field.water.join(', ')+'</p>':'')+
+   (a.field.missing?.length?'<p>Missing · '+a.field.missing.join(', ')+'</p>':'');
+  $('inspect').append(block);
+ }
+}
+function rates(){
+ if(data.control)return;
+ $('rates').hidden=false;
+ const mode=$('which').value, results=data.results;
+ let lines='';
+ const missing=[];
+ for(const id of ['4','167','5','19','10','11','16','25','166','166+167']){
+   const r=results.results[id][mode], interval=r.marginal95;
+   const title=mode==='setting'?setting[id]:results.labels[id]+(mode==='given_setting'?' · '+setting[id].toLowerCase():'');
+   const tick=r.known_rate===null?'':'<em style="left:calc('+r.known_rate*100+'% - 1px)"></em>';
+   const bar=interval?'<div class="meter"><b style="left:'+interval[0]*100+'%;width:'+(interval[1]-interval[0])*100+'%"></b>'+tick+'</div>':'—';
+   if(r.empty_possible)missing.push(id);
+   lines+='<tr><td>'+id+'</td><td>'+title+'</td><td>'+r.positive+' / '+r.observed+'</td><td>'+r.unknown+'</td><td>'+pct(r.known_rate)+'</td><td>'+bar+'</td><td>'+bounded(interval)+'</td><td>'+bounded(r.simultaneous95)+'</td></tr>';
+ }
+ $('subject').textContent=mode==='setting'?'Setting':mode==='whole'?'Observation':'Observation · required setting';
+ $('rows').innerHTML=lines;
+ $('detail').textContent=(mode==='given_setting'?'The denominator includes islands with the required setting and a resolved outcome. ':'The denominator counts resolved observations. ')+(missing.length?'An empty denominator remains possible for '+missing.join(', ')+'. ':'')+'Six attempts cannot validate a natural probability. Annual flow cannot establish year-round flow.';
+}
+async function decode(item){
+ if(!item.grid)return;
+ let bytes=Uint8Array.from(atob(item.grid),a=>a.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+ const buf=await new Response(stream).arrayBuffer();
+ if(buf.byteLength!==5*cells)throw Error('Incomplete map');
+ item.z=new Float32Array(buf,0,cells);
+ item.t=new Uint8Array(buf,cells*4,cells);
+ item.grid=null;
+ item.b=new Float32Array(cells); item.dx=new Float32Array(cells);item.dy=new Float32Array(cells);
+ for(let i=0;i<cells;i++){
+  const y=i/n|0,x=i%n,z=item.z;
+  let dx=(z[x+1<n?i+1:i]-z[x?i-1:i])/(x&&x+1<n?120:60);
+  let dy=(z[y+1<n?i+n:i]-z[y?i-n:i])/(y&&y+1<n?120:60);
+  item.b[i]=1/Math.hypot(1,dx,dy);
+  item.dx[i]=dx;item.dy[i]=dy;
+ }
+}
+const ramp=[[0,86,139,103],[225,106,153,113],[515,145,161,111],[810,186,169,125],[1070,180,158,133],[1340,203,187,171],[1750,240,236,226],[2400,249,248,241]];
+function paint(a){
+ if(!a.z)return;
+ const {z,t,dx,dy,b}=a, c=a.canvas, ctx=c.getContext('2d'), source=new ImageData(n,n), v=source.data;
+ const tag=layer==='grass'&&!a.grassMap?'relief':layer;
+ for(let i=0,j=0;i<cells;i++,j+=4){
+   const m=t[i],h=z[i],sun=((reverse?-1:1)*(.62*dx[i]+.45*dy[i])+.64)*b[i];
+   const k=.55+.69*Math.max(-.42,sun);
+   let r=0,g=0,l=0;
+   if(m&1){
+    const w=.10+.90*Math.exp(Math.min(0,h)/55);
+    r=12+19*w;g=42+60*w;l=52+58*w;
+   }else if(m&2){
+    r=59;g=139;l=153;
+   }else{
+    let hi=1;
+    while(hi<ramp.length-1&&h>ramp[hi][0])hi++;
+    const A=ramp[hi-1],B=ramp[hi],f=clamp(0,1,(h-A[0])/(B[0]-A[0]));
+    r=(A[1]+f*(B[1]-A[1]))*k;g=(A[2]+f*(B[2]-A[2]))*k;l=(A[3]+f*(B[3]-A[3]))*k;
+    if(tag==='mix'||tag==='grass'){r=64*k;g=94*k;l=92*k}
+   }
+   if(tag==='mix'&&(m&4)){r=213;g=235;l=130}
+   if(tag==='mix'&&(m&8)){r=255;g=150;l=96}
+   if(tag==='grass'&&(m&16)){r=174;g=191;l=147}
+   if(tag==='grass'&&(m&32)){r=248;g=208;l=74}
+   v[j]=r;v[j+1]=g;v[j+2]=l;v[j+3]=255;
+ }
+ ctx.putImageData(source,0,0);
+ if(tag==='peaks'&&a.peaks)for(const [x,y] of a.peaks){
+   ctx.beginPath();ctx.moveTo(x+.5,y-5);ctx.lineTo(x+5,y+3);ctx.lineTo(x-4,y+3);ctx.closePath();
+   ctx.fillStyle='#ffdc85';ctx.fill();ctx.strokeStyle='#1d3836';ctx.lineWidth=1.3;ctx.stroke();
+ }
+ if(a.cell!==undefined){
+   const x=a.cell%n+.5,y=(a.cell/n|0)+.5;
+   for(const [width,hue] of [[3,'#102e2d'],[1.3,'#fff']]){
+    ctx.beginPath();ctx.arc(x,y,5.6,0,2*Math.PI);ctx.strokeStyle=hue;ctx.lineWidth=width;ctx.stroke();
+   }
+ }
+ const stat=(s,x)=>'<div><span>'+s+'</span><b>'+x+'</b></div>';
+ a.stat.innerHTML=tag==='mix'?stat('Gentle',num(a.mixed,2)+' km²')+stat('Steep',num(a.steep,2)+' km²')+stat('Mixed',a.clipped?'Unknown':a.calls['167'][0]===2?'Yes':'No'):
+ tag==='peaks'?stat('Native peaks',num(a.native))+stat('60 m peaks',num(a.peaks?.length))+stat('Peak pair',a.calls['4'].length>1?'Unknown':a.calls['4'][0]===2?'Yes':'No'):
+ stat('Land',num(a.area,1)+' km²')+stat('Summit',num(a.peak)+' m')+stat('Grass',num(a.grass,2)+' ha');
+ a.read.textContent=layer==='grass'&&!a.grassMap?'Grass map unavailable. Relief shown.':a.clipped?'Survey window clipped. Patch sizes cover this window only.':
+ tag==='mix'?'Largest patches of each type. The map highlights only those that meet the size cutoffs.':tag==='peaks'?'The pair test uses the native mesh.':tag==='grass'?'Grass area is the largest connected patch.':'Regional terrain checks passed '+a.screens+' of 5. Grass area is the largest patch.';
+ if(a.cell!==undefined){
+  const i=a.cell,m=t[i];
+  const where=(m&1)?'Seafloor':(m&2)?'Inland water bed':'Ground';
+  const kinds=tag==='mix'?((m&4)?' · gentle patch':(m&8)?' · steep patch':''):tag==='grass'?((m&32)?' · grass patch':(m&16)?' · habitat lowland':''):'';
+  a.read.textContent=where+' '+num(z[i],1)+' m'+kinds+' · '+num(7710+(i%n)*60)+' E, '+num(30690-(i/n|0)*60)+' N (m)';
+ }
+}
+
+function addMap(a,index){
+ const item=document.createElement('article');
+ item.innerHTML='<header><h3>Island '+String(index+1).padStart(2,'0')+'</h3><span>Seed '+a.seed+'</span></header>'+
+ '<div class="plane"><canvas width="384" height="384" tabindex="0" aria-label="Survey of island '+(index+1)+'"></canvas><div class="scale">5 km</div><div class="north"><b>↑</b>N</div></div><div class="stat"></div><p class="read" aria-live="polite"></p>';
+ $('maps').append(item);
+ a.canvas=item.querySelector('canvas');a.stat=item.querySelector('.stat');a.read=item.querySelector('.read');
+ if(!a.z){item.querySelector('.plane').textContent='No complete map';a.read.textContent='Retained in the survey as unresolved.';return}
+ const point=(x,y)=>{a.cell=clamp(0,n-1,Math.floor(x))+n*clamp(0,n-1,Math.floor(y));paint(a)};
+ a.canvas.addEventListener('pointerdown',e=>{const b=a.canvas.getBoundingClientRect();point((e.clientX-b.left)*n/b.width,(e.clientY-b.top)*n/b.height)});
+ a.canvas.addEventListener('keydown',e=>{
+  const k=a.cell??(192*n+192),x=k%n,y=k/n|0;
+  if(e.key==='Escape'){delete a.cell;paint(a);return}
+  if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();
+  point(x+(e.key==='ArrowRight')-(e.key==='ArrowLeft'),y+(e.key==='ArrowDown')-(e.key==='ArrowUp'));
+ });
+}
+function show(){
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===layer)));
+ $('light').setAttribute('aria-pressed',String(reverse));
+ $('legend').innerHTML=legend[layer].map(([col,v])=>'<span><i style="background:'+col+'"></i>'+v+'</span>').join('');
+ data.maps.forEach(paint);
+}
+function context(){
+ const m=$('metric').value, real=data.background[m], median=real[10];
+ const units={height:'m',land:'km²',peak_density:'',gentle_share:'%',gentle_patch:'km²'};
+ const format=v=>num(v,m==='height'?0:m==='gentle_patch'||m==='peak_density'?2:1)+' '+units[m];
+ const values=data.maps.map(a=>a.contrast?.[m]).filter(Number.isFinite);
+ const max=Math.max(...real,...values);
+ const size=10**Math.floor(Math.log10(max)-.55);
+ const domain=Math.ceil(max/size)*size, left=v=>v*100/domain;
+ const html=(name,rail,detail,cls='',style='')=>'<div class="track"><span>'+name+'</span><div class="rail '+cls+'" style="'+style+'">'+rail+'</div><span class="reading">'+detail+'</span></div>';
+ const axis='<div class="bound"><span>0</span><span>'+format(domain)+'</span></div>';
+ const grid=$('chart');
+ grid.innerHTML=html('Scale',axis,'','group','height:20px');
+ const w=grid.querySelector('.rail').clientWidth;
+ const level=[];
+ let pts='';
+ for(const val of real){
+    let j=0;while(j<level.length&&w*(val-level[j])/domain<12)j++;
+    level[j]=val;
+    pts+='<b title="'+format(val)+'" style="left:'+left(val)+'%;top:'+(9+12*j)+'px"></b>';
+ }
+ let str=html('Real · 21',pts,'Median '+format(median),'group','height:'+(12*level.length+10)+'px');
+ const tick='<i class="unit" style="left:'+left(median)+'%"></i>';
+ for(const [i,item] of data.maps.entries()){
+   const a=item.contrast, value=a?.[m];
+   const dot=a?'<b class="'+(a.overlap?'test':'outside')+'" style="left:'+left(value)+'%"></b>':'';
+   str+=html('Island 0'+(i+1),tick+dot,a?format(value):'—');
+ }
+ grid.insertAdjacentHTML('beforeend',str);
+ $('compareNote').textContent='Within both ranges · '+data.maps.filter(a=>a.contrast?.overlap).length+' of '+values.length+' measured. All six attempts stay in the frequency survey. The axis changes with the selected measure.';
+}
+async function main(){
+ $('title').textContent=data.control?'Development controls':'Six island histories';
+ $('intro').textContent=data.control?'Inspection controls only. These two islands are excluded from the frequency survey.':'One formation model, six preassigned islands. Every view shares the same scale. Switch layers to compare the terrain, peak counts and largest connected grass patches.';
+ if(typeof DecompressionStream!=='function')throw Error('Open this file in a browser that supports compressed streams.');
+ await Promise.all(data.maps.map(decode));
+ data.maps.forEach(addMap);
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{layer=b.dataset.view;show()});
+ $('light').onclick=()=>{reverse=!reverse;show()};
+ $('which').onchange=rates;
+ if(!data.control){
+   for(const id of ['4','167','5','19','10','11','16','25','166','166+167']){
+     const option=document.createElement('option');
+     option.textContent=id+' · '+data.results.labels[id];option.value=id;
+     $('fieldChoice').append(option);
+   }
+   $('fieldChoice').onchange=compare;compare();
+ }
+ if(data.background){
+   $('context').hidden=false;$('metric').onchange=context;context();
+   let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(context,100)});
+ }
+ rates();show();document.body.dataset.ready='yes';
+}
+main().catch(e=>{$('error').textContent=e.message;console.error(e)});
+</script></body></html>

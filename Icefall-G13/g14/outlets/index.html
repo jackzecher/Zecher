@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icefall · The waterline</title>
+<style>@@CSS@@</style>
+<header><div><svg viewBox="0 0 54 40" width="46" height="38" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 31L21 5 30 17 36 9 52 31 M10 31L21 16 32 31 M29 26L36 18 45 31 M2 36H52"/></svg><b>Icefall</b><span>Formation lab</span></div><div class="small">G14 &nbsp; / &nbsp; Hydrology &nbsp; <i></i> &nbsp; 01 Jan 2027</div></header>
+<main>
+<div id="load" role="status">Reading the two island surveys…</div>
+<div id="all" hidden>
+<section id="top"><div><h1>The waterline</h1><p>Can a pond release that much water at the level the model reports?</p></div>
+<div class="seg" id="seeds"><button data-seed="281115">281115</button><button data-seed="321492">321492</button></div></section>
+<div id="grid">
+<aside class="panel">
+<div class="island"><canvas id="map" aria-label="Island relief and all pond locations. Choose any basin below."></canvas><span class="badge" id="listing"></span></div>
+<div id="select">
+<label for="basin">Basin</label>
+<div class="row"><button class="btn" id="prev" aria-label="Previous basin">←</button><select id="basin"></select><button class="btn" id="next" aria-label="Next basin">→</button></div>
+<div id="info"></div>
+<button id="down" class="btn link"></button>
+</div>
+</aside>
+<section class="panel hero">
+<div class="row head"><div class="eyebrow" id="code"></div><div class="seg" id="switch"><button data-mode="0">Reported</button><button data-mode="3">Minimum</button><button data-mode="4">Trial</button></div></div>
+<div class="water"><canvas id="water" aria-label="Native height contours and extent of a horizontal plane within the section" role="img"></canvas>
+<div id="alt"></div><div class="key"><span><i></i>Below plane</span><span><i></i>Open rim</span><span><i></i>Saddle</span></div></div>
+<div class="row footer"><span id="foot"></span><label><input id="mesh" type="checkbox"> Mesh</label></div>
+</section>
+<section class="panel data">
+<div class="row"><span class="eyebrow">Outflow test</span><span id="verdict"></span></div>
+<div id="amt"></div>
+<div id="ratio"></div>
+<div class="rule"></div>
+<div class="eyebrow">Across the lowest exit</div>
+<canvas id="profile" aria-label="Ground and selected height along the outside edges at the assigned saddle"></canvas>
+<div id="detail"></div>
+</section>
+</div>
+<section class="panel timeline"><div class="row tools"><div class="row days"><button id="play" class="btn" aria-label="Animate year">▶</button><b id="date">Day 054</b></div><div class="legend"><span><i></i>S1 rated</span><span><i></i>Ideal limit at S1</span><span><i></i>S5 trial</span></div><div class="seg" id="quick"><button data-date="54">Day 54</button><button data-date="268">Day 268</button></div></div>
+<canvas id="series" aria-label="Outflow and rating bound by day on a logarithmic scale"></canvas><input type="range" min="0" max="364" step="1" value="54" id="day" aria-label="Day of year">
+<div class="row"><span id="annual"></span><span>Year 3 · Daily index 0–364</span></div>
+</section>
+<details><summary>How to read this survey</summary>
+<div class="reading">
+<div><h3>753 depressions</h3>These are two development landscapes from G13. Select a marker, a basin ID or one of the examples below. Every outline uses the native ground triangles touching the flooded vertices at spill. Local views point north. The island locator shows the assigned exit. Nearest-point selection can miss coincident exits. The menu contains them all.</div>
+<div><h3>A deliberately generous test</h3>The S1 model converts its end-of-day reservoir stock to an outflow using a fixed width. For a single group, compare it with the largest steady, hydrostatic discharge possible across every metre of the enclosing rim at once, with no losses and no other energy. A shortfall rejects that interpretation. A sufficient limit cannot prove the flow exists. Kinetic energy or changing levels can alter the result.</div>
+<div><h3>Three planes</h3>Reported uses S1 excess head. Minimum inverts the ideal limit at the S1 discharge. Trial uses the S5 daily whole-rim rating with clipped storage, constant spill area and the original receiver. Blue shows the region below that horizontal plane inside the patch. It is neither a mapped shoreline nor a moving-water solution. Zero excess displays the sill plane even if the pond is partially empty.</div>
+<div><h3>Reading the traces</h3>The cross-section unfolds two adjacent rim edges at the assigned saddle. The limit integrates all edges, including alternative exits. Grey dates are the initial 30 days excluded from counts. The chart uses a logarithmic scale and a separate baseline for zero. Where S1 has zero or several reservoir groups there is no unique original level. Only the trial is shown. The controls use unrounded values.</div>
+</div>
+</details>
+<footer><span>FIELD EXAMPLES</span><button data-find="281115/93173">93173 · River mouth</button><button data-find="321492/193556">193556 · Narrow exit</button><button data-find="321492/594006">594006 · Small supply</button><a href="https://github.com/jackzecher/Zecher/blob/aff6945103ff1407dd3b25073c0ae1149b31b9b1/Icefall-G13/g14/lakes/ENERGY.md">Methods ↗</a></footer>
+</div></main>
+<script type="application/octet-stream" id="bundle">@@DATA@@</script>
+<script>@@JS@@</script></html>

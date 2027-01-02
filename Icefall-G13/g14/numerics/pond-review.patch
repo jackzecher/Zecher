@@ -1,0 +1,43 @@
+--- a/engine/form.py
++++ b/engine/form.py
+@@ -73,4 +73,21 @@
+         i,j=src[e],M.nb[e]; w=(q[i]/(q[i]-q[j]))[:,None]; x=cKDTree(M.xy[i]+(M.xy[j]-M.xy[i])*w).query(M.xy[k])[0]; pot[k]=np.where(q[k]<0,.11*np.minimum(x,1500.)**(2/3),-.05*np.minimum(x,60.))
+     return pot
++
++def shore_width(ground, src, nb, width):
++    """Block both directions, even where the uncovered cell is uphill."""
++    return np.where(ground[src] | ground[nb], 0., width)
++
++def pond_head(lib,v,d,M,bed,H,sea):
++    """Re-evaluate present standing water after erosion, deposition and marine attack."""
++    ocean=np.empty(M.N,np.uint8)
++    water=np.empty(M.N)
++    result=lib.route(M.N,v(M.p),v(M.nb),v(M.L),v(bed),v(H),v(M.rim),d(sea),
++                     v(ocean),v(water),v(np.empty(M.N,np.int32)),v(np.empty(M.N)),
++                     v(np.empty(M.N,np.int32)))
++    if result!=M.N:
++        raise ArithmeticError(('shore routing',result,M.N))
++    lake=(ocean==0)&(H==0)&(water-bed>.05)
++    return lake,water
++
+ class Island:
+     def __init__(s,seed,out,par=None,level=1.,log=True):
+@@ -200,5 +217,6 @@
+         mb=np.zeros(8);lib.mouths13(N,v(M.p),v(M.nb),v(M.xy),v(M.L),v(M.fw),v(A),v(oc2),v(M.rim),v(H),v(rec),v(Q),v(ex2),v(load),d(q['coarse']),d(sea),v(f['bed']),v(f['sed']),v(mb))
+         vexp=mb[0];depth=np.maximum(sea-f['bed'],0)
+-        lake=(mode==2)|(ocean==0)&(w-f['bed']>.08); mob=np.where(ocean==1,q['Kw']*s.expo*np.exp(-depth/q['zw'])+.6*np.exp(-depth/30.),np.where(lake,6.*np.clip((w-f['bed'])/3.,0,1),0.))
++        grounded=(ocean==0)&(H>0)
++        lake,head=pond_head(lib,v,d,M,f['bed'],H,sea); mob=np.where(ocean==1,q['Kw']*s.expo*np.exp(-depth/q['zw'])+.6*np.exp(-depth/30.),np.where(lake,6.*np.clip((head-f['bed'])/3.,0,1),0.))
+         # swash: loose ground at the waterline keeps moving
+         nbo=np.zeros(N,bool); src=getattr(M,'src_',None); src=np.repeat(np.arange(N),np.diff(M.p)) if src is None else src; M.src_=src; nbo[src[ocean[M.nb]==1]]=True; mob=np.where((ocean==0)&nbo&(f['bed']<sea+2.2)&(f['sed']>.8),.5*q['Kw']*s.expo+4.,mob)
+@@ -216,5 +234,9 @@
+         if both:
+             metrics=np.zeros(8)
+-            iters=lib.spread_pc(N,v(M.p),v(M.nb),v(M.L),v(M.fw),v(A),v(mob),v(shoreface(M,src,f['bed'],sea,((depth<25)&(oc2==1)|nbo)&(f['bed']<sea+4),s.pitch)),d(dts),900,v(f['bed']),v(f['sed']),d(1.),v(metrics))
++            width=M.fw
++            if grounded.any():
++                mob[grounded]=0.
++                width=shore_width(grounded,src,M.nb,width)
++            iters=lib.spread_pc(N,v(M.p),v(M.nb),v(M.L),v(width),v(A),v(mob),v(shoreface(M,src,f['bed'],sea,((depth<25)&(oc2==1)|nbo)&(f['bed']<sea+4),s.pitch)),d(dts),900,v(f['bed']),v(f['sed']),d(1.),v(metrics))
+             if not hasattr(s,'diffusion'):s.diffusion=[]
+             s.diffusion.append([t1,*metrics])

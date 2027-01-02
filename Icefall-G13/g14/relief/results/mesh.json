@@ -1,0 +1,66 @@
+{
+  "281115": {
+    "archive_sha256": "4433f34a9df091a92f51c837d7130e9115701ecde11c07acba9964cf317e87a0",
+    "fields": {
+      "bed": {
+        "max_abs_error": 0.0,
+        "n_different": 0,
+        "recomputed_f64_sha256": "471dc4201a2c7738ca38015223c52f48257fbbdc6fe0fb1cf4fbfbe8735b98e3",
+        "stored_f64_sha256": "471dc4201a2c7738ca38015223c52f48257fbbdc6fe0fb1cf4fbfbe8735b98e3"
+      },
+      "sea": {
+        "max_abs_error": 0.0,
+        "n_different": 0,
+        "recomputed_f64_sha256": "7d94ea57c334d94889ae27ef222b539b230784bf4e9af3fe5525eccc51fc95d3",
+        "stored_f64_sha256": "7d94ea57c334d94889ae27ef222b539b230784bf4e9af3fe5525eccc51fc95d3"
+      },
+      "water": {
+        "max_abs_error": 0.0,
+        "n_different": 0,
+        "recomputed_f64_sha256": "90a92999571619695bc59698843b3b3b6b136c513848aef0a0a7c5b4005991d3",
+        "stored_f64_sha256": "90a92999571619695bc59698843b3b3b6b136c513848aef0a0a7c5b4005991d3"
+      },
+      "z": {
+        "max_abs_error": 0.0,
+        "n_different": 0,
+        "recomputed_f64_sha256": "b69b4fd563c6a7b602135ef13c8636567b2866bc100bc5f201b97700ec387789",
+        "stored_f64_sha256": "b69b4fd563c6a7b602135ef13c8636567b2866bc100bc5f201b97700ec387789"
+      }
+    },
+    "mesh_sha256": "67edb4ab1f6096f1ea3e6e88ff60c40cf0087136e9775d78902705217f2e2f6d",
+    "process_peak_kib": 325784,
+    "seconds": 24.26
+  },
+  "321492": {
+    "archive_sha256": "195a857a9e03a0974a995e934f28f59cf52c468f08c13572e17d9eaeeec5e8d0",
+    "fields": {
+      "bed": {
+        "max_abs_error": 0.0,
+        "n_different": 0,
+        "recomputed_f64_sha256": "dd0ca4ac405564c52fc8a4f1ced789c1992911525e967a4021bb0dc958e953b1",
+        "stored_f64_sha256": "dd0ca4ac405564c52fc8a4f1ced789c1992911525e967a4021bb0dc958e953b1"
+      },
+      "sea": {
+        "max_abs_error": 0.0,
+        "n_different": 0,
+        "recomputed_f64_sha256": "4f91313f45adb405f57665ba22921ded1b0c4643b9e52411a6e334a4db88c778",
+        "stored_f64_sha256": "4f91313f45adb405f57665ba22921ded1b0c4643b9e52411a6e334a4db88c778"
+      },
+      "water": {
+        "max_abs_error": 0.0,
+        "n_different": 0,
+        "recomputed_f64_sha256": "2d48a4e1fc537d2508a2b7e971c5f380ff07334143e8168b7af0d5793df815c2",
+        "stored_f64_sha256": "2d48a4e1fc537d2508a2b7e971c5f380ff07334143e8168b7af0d5793df815c2"
+      },
+      "z": {
+        "max_abs_error": 0.0,
+        "n_different": 0,
+        "recomputed_f64_sha256": "5c1a7cbfb14dd27cba2e708f9aeb07cccdf327591b3c99aac853aab829874f3c",
+        "stored_f64_sha256": "5c1a7cbfb14dd27cba2e708f9aeb07cccdf327591b3c99aac853aab829874f3c"
+      }
+    },
+    "mesh_sha256": "a2c58b2dc65f1bb9b0e48d4eb160f6f8be3843c4d606a2e86cf4b283204b07d0",
+    "process_peak_kib": 420184,
+    "seconds": 12.72
+  }
+}

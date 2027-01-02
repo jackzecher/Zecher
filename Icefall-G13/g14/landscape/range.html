@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Icefall • Fault study {{SEED}}</title>
+<style>{{STYLE}}</style></head>
+<body>
+<canvas id="view" aria-label="Three-dimensional relief. Drag to orbit. Shift and drag to pan. Scroll to zoom. Double tap to center." tabindex="0"></canvas>
+<header>
+<div class="brand"><svg width="39" height="34" viewBox="0 0 40 35" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 29 13 9l5 7 7-14 14 27Z M8 29 25 2l-4 15 11 12 M14 29l7-12 4 12"/></svg><div><h1>Icefall</h1><span>FAULT STUDY &nbsp; / &nbsp; {{SEED}}</span></div></div>
+<div id="toggle" class="buttons" aria-label="Formation run"><button id="stock" aria-pressed="true">G13 <small>Original</small></button><button id="test" aria-pressed="false">F1 <small>Fractures</small></button></div>
+<button id="guide" aria-label="Field guide" title="Field guide">?</button>
+</header>
+<nav id="presets" aria-label="Locations"></nav>
+<div id="key"><label for="mode">Surface</label><select id="mode"><option>Elevation</option><option>Loose cover</option><option>Erodibility</option><option>Plain relief</option></select>
+<div id="legend"><div id="scale"></div><div id="ends"></div></div></div>
+<div id="cross"><b></b></div>
+<section id="readout" aria-label="Sampled terrain">
+<div id="spot">Preparing native mesh</div><div id="height"></div><div id="compare"></div><div id="flow"></div>
+</section>
+<aside><button id="north" title="Face north" aria-label="Face north"><span>N</span>▲</button>
+<button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button>
+<button id="light" aria-label="Change light direction" title="Sun direction">NW</button>
+<button id="faces" aria-pressed="false" title="Toggle facet shading">TIN</button></aside>
+<footer><span id="dist"></span><span id="hint">Drag to orbit · Shift-drag or use two fingers to pan · Double-click to center</span></footer>
+<div id="loading" role="status">Reading the island…</div>
+<dialog id="help"><form method="dialog"><button aria-label="Close">×</button></form>
+<p class="kicker">ICEFall &nbsp;/&nbsp; {{SEED}} &nbsp;/&nbsp; 11 MILLION YEARS</p>
+<h2>One island, two histories</h2>
+<p><strong>G13</strong> uses the original fracture lengths. <strong>F1</strong> changes how the exponent of a measured length distribution is interpreted, leaving fewer long fractures. Both runs start from the beginning. Later differences include the effects of changed drainage, glaciation and slope failures.</p>
+<p>Switch between the histories to compare the same coordinates. The camera follows changes in ground height. The steep reach is the largest single descent between ordinary G13 nodes carrying at least 30 L/s. A steep link alone cannot establish a waterfall.</p>
+<p>Colors show elevation, metres of loose cover or the model’s relative erodibility K at the last erosion step. Blue marks the sea at zero elevation. The camera can rise over an intervening ridge in either run to maintain a common viewing angle. Elevation tints do not indicate vegetation, snow or ice. Measurements at the crosshair use the bed triangle. Annual flow is sampled at the closest of its three vertices, with no added river geometry.</p>
+<p><b>TIN</b> switches from interpolated light to actual face shading. Both use the same triangular surface and vertical scale. The model’s finest nominal spacing is 20 metres. Small stones, cliffs within a triangle and stream widths are unresolved.</p>
+<p>Drag to orbit. Pinch to zoom. Slide two fingers, shift-drag or use arrow keys to move. Double tap to center. Choose a place to reset. The sun control swaps northwest and northeast.</p>
+<div id="credits"></div>
+</dialog>
+<script id="payload" type="application/json">{{DATA}}</script>
+<script>const META={{INFO}}, SEED={{SEED}};
+{{JS}}</script></body></html>

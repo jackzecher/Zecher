@@ -1,0 +1,233 @@
+{
+  "date_utc": "2027-01-01",
+  "viewer": "Offline G13 demo",
+  "crosscheck": {
+    "281115": {
+      "sha256": "ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6fe678bb3ad03c",
+      "browser": "158.0.8127.0",
+      "screen": {
+        "seed": "281115",
+        "segments": 31660,
+        "zeroLength": 0,
+        "profiles": 94980,
+        "centerDry": 4373,
+        "profiles17Dry": 65,
+        "profiles129Dry": 49,
+        "disconnectedSamples": 3306,
+        "highestFlowDry": 0.14342935383319855
+      },
+      "fixed": {
+        "0.05m_4way": {
+          "any_path": 18,
+          "bank_to_bank_along_flow": 15,
+          "both_ends_have_water": 49,
+          "both_inner_ends_have_water": 45
+        },
+        "0.05m_8way": {
+          "any_path": 21,
+          "bank_to_bank_along_flow": 18,
+          "both_ends_have_water": 49,
+          "both_inner_ends_have_water": 45
+        },
+        "0.025m_4way": {
+          "any_path": 20,
+          "bank_to_bank_along_flow": 17,
+          "both_ends_have_water": 49,
+          "both_inner_ends_have_water": 46
+        },
+        "0.025m_8way": {
+          "any_path": 21,
+          "bank_to_bank_along_flow": 18,
+          "both_ends_have_water": 49,
+          "both_inner_ends_have_water": 46
+        },
+        "all_4_screens_any": 18,
+        "all_4_screens_inner": 15,
+        "none_of_4_screens": 28
+      },
+      "matched_original_cases": 49,
+      "fine": {
+        "step_m": 0.05,
+        "rng": 20270101,
+        "census": {
+          "sites": 6498469,
+          "center": 308158,
+          "n17": 3930,
+          "dry129": 3196,
+          "breaks": 583,
+          "segments": 31660,
+          "segments_with_a_break": 465,
+          "network_km": 324.13,
+          "breaks_per_km": 1.798650143469925,
+          "dry_rate": 0.0004918081474267246,
+          "breaks_at_mean_flow_over_30_Ls": 91,
+          "km_over_30_Ls": 159.34,
+          "largest_flow_with_a_break_m3s": 0.18189895153045654,
+          "break_length_m": [
+            0.2,
+            0.6,
+            0.9
+          ],
+          "dry_sections_by_tenth_of_control_interval": [
+            37,
+            208,
+            379,
+            491,
+            530,
+            537,
+            464,
+            346,
+            161,
+            43
+          ]
+        },
+        "plan_at_breaks_2.4m": {
+          "sites": 583,
+          "path_in_all_four": 213,
+          "mixed": 13,
+          "no_path_in_any": 357,
+          "no_path_though_every_inner_row_is_wet": 0,
+          "no_path_with_a_dry_window_end": 8
+        },
+        "plan_at_breaks_4.8m": {
+          "sites": 583,
+          "path_in_all_four": 191,
+          "mixed": 19,
+          "no_path_in_any": 373,
+          "no_path_though_every_inner_row_is_wet": 0,
+          "no_path_with_a_dry_window_end": 33
+        },
+        "plan_at_random_2.4m": {
+          "sites": 1500,
+          "path_in_all_four": 1491,
+          "mixed": 3,
+          "no_path_in_any": 6,
+          "no_path_though_every_inner_row_is_wet": 0,
+          "no_path_with_a_dry_window_end": 3
+        },
+        "plan_at_random_4.8m": {
+          "sites": 1500,
+          "path_in_all_four": 1465,
+          "mixed": 5,
+          "no_path_in_any": 30,
+          "no_path_though_every_inner_row_is_wet": 0,
+          "no_path_with_a_dry_window_end": 24
+        }
+      }
+    },
+    "321492": {
+      "sha256": "ce5dc05f331cb191971d7ff89624b453d827e5f0299006f1cf6fe678bb3ad03c",
+      "browser": "158.0.8127.0",
+      "screen": {
+        "seed": "321492",
+        "segments": 21460,
+        "zeroLength": 0,
+        "profiles": 64380,
+        "centerDry": 3415,
+        "profiles17Dry": 36,
+        "profiles129Dry": 31,
+        "disconnectedSamples": 2642,
+        "highestFlowDry": 0.0901246890425682
+      },
+      "fixed": {
+        "0.05m_4way": {
+          "any_path": 12,
+          "bank_to_bank_along_flow": 11,
+          "both_ends_have_water": 31,
+          "both_inner_ends_have_water": 30
+        },
+        "0.05m_8way": {
+          "any_path": 15,
+          "bank_to_bank_along_flow": 14,
+          "both_ends_have_water": 31,
+          "both_inner_ends_have_water": 30
+        },
+        "0.025m_4way": {
+          "any_path": 15,
+          "bank_to_bank_along_flow": 13,
+          "both_ends_have_water": 31,
+          "both_inner_ends_have_water": 30
+        },
+        "0.025m_8way": {
+          "any_path": 16,
+          "bank_to_bank_along_flow": 14,
+          "both_ends_have_water": 31,
+          "both_inner_ends_have_water": 30
+        },
+        "all_4_screens_any": 12,
+        "all_4_screens_inner": 11,
+        "none_of_4_screens": 15
+      },
+      "matched_original_cases": 31,
+      "fine": {
+        "step_m": 0.05,
+        "rng": 20270101,
+        "census": {
+          "sites": 4408599,
+          "center": 236874,
+          "n17": 2816,
+          "dry129": 2302,
+          "breaks": 423,
+          "segments": 21460,
+          "segments_with_a_break": 328,
+          "network_km": 219.89,
+          "breaks_per_km": 1.923695489524534,
+          "dry_rate": 0.0005221613487640858,
+          "breaks_at_mean_flow_over_30_Ls": 56,
+          "km_over_30_Ls": 113.3,
+          "largest_flow_with_a_break_m3s": 0.24124538898468018,
+          "break_length_m": [
+            0.2,
+            0.6,
+            0.9
+          ],
+          "dry_sections_by_tenth_of_control_interval": [
+            35,
+            147,
+            281,
+            349,
+            354,
+            349,
+            326,
+            266,
+            163,
+            32
+          ]
+        },
+        "plan_at_breaks_2.4m": {
+          "sites": 423,
+          "path_in_all_four": 150,
+          "mixed": 15,
+          "no_path_in_any": 258,
+          "no_path_though_every_inner_row_is_wet": 0,
+          "no_path_with_a_dry_window_end": 6
+        },
+        "plan_at_breaks_4.8m": {
+          "sites": 423,
+          "path_in_all_four": 131,
+          "mixed": 19,
+          "no_path_in_any": 273,
+          "no_path_though_every_inner_row_is_wet": 0,
+          "no_path_with_a_dry_window_end": 17
+        },
+        "plan_at_random_2.4m": {
+          "sites": 1500,
+          "path_in_all_four": 1486,
+          "mixed": 5,
+          "no_path_in_any": 9,
+          "no_path_though_every_inner_row_is_wet": 0,
+          "no_path_with_a_dry_window_end": 5
+        },
+        "plan_at_random_4.8m": {
+          "sites": 1500,
+          "path_in_all_four": 1459,
+          "mixed": 8,
+          "no_path_in_any": 33,
+          "no_path_though_every_inner_row_is_wet": 2,
+          "no_path_with_a_dry_window_end": 25
+        }
+      }
+    }
+  },
+  "independent_probe_sha256": "cc62ab2ae88720200c19774defd8884392fa792d12c6d671148c682915ae8063"
+}

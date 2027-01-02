@@ -1,0 +1,23 @@
+{
+  "files_sha256": {
+    "fields.csv": "57562f8a21685de3ef2a886543feba3aa801966bb33c09d5cbf767177495bd5a",
+    "ratios.csv": "162451074258898bc38c4ddc264ab9f297d82417f7dfbcacb9152e922d8cac88"
+  },
+  "input_archives": {
+    "281115": [
+      "evidence/validation/281115-grid.npz",
+      "4433f34a9df091a92f51c837d7130e9115701ecde11c07acba9964cf317e87a0"
+    ],
+    "321492": [
+      "evidence/validation/321492-grid.npz",
+      "195a857a9e03a0974a995e934f28f59cf52c468f08c13572e17d9eaeeec5e8d0"
+    ],
+    "controls": [
+      "validation/reference/benchmark/controls.npz",
+      "2dffed26df4d07c43f81b528ef81203134f5ed0ebd52c9c561d1f9437d2056cf"
+    ]
+  },
+  "process_peak_kib": 77328,
+  "protocol_sha256": "56a19536b93e206ca86cfb6e24268855e75aa5bf1a426ad1cda5709d18f5401c",
+  "seconds": 10.59
+}

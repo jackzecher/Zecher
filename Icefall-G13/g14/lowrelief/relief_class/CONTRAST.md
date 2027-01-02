@@ -1,0 +1,11 @@
+# A follow-up on cancellation
+
+1 January 2027. Exploratory **after** the first results. F1 against Yakushima has a particularly small pooled seven-bin discrepancy, but the average discrepancy within settings is much larger. This happens on both seeds. Yakushima has the lowest lowland median of the seven high references. It also stands apart from the six with widespread former ice, according to the [review](https://github.com/jackzecher/Zecher/blob/bcea0c25d51a330115cd3f3b0620c78054cfded3/Icefall-G13/g14/review/HILLS.md). Selecting it now favours a small pooled discrepancy. Keep every other match visible.
+
+Keep the common weights of each previous estimate. Within that *same* match, regroup the settings four ways. Compare all together, separately by central elevation, by the surrounding fraction above 200 m, and by the surrounding fraction below 2 m. Within each group compare the two seven-bin slope profiles and average the resulting total variations with those same group masses. Finally compare with the average total variation at full resolution by setting. By the triangle inequality each of the three partial results must fall between the pooled and full results. They do not add. This describes a location of opposite discrepancies without establishing their causes.
+
+Use both seeds, F1 and the unscaled three repairs on their own controls, each of the eight new islands, minimum one and minimum fifty. Keep Yakushima's individual subgroup results including the fraction below 8°, the fraction at least 20°, overlap weights and counts on both sides. Distinguish gaps within shared settings from differing total landscape area. Any inference outside the shared settings is unsupported.
+
+## After the split
+
+Of those three splits, central elevation uncovers a particularly large discrepancy on Yakushima. There is a surplus of gentle slopes below 20 m and a shortage at 60–<120 m. Check the direction across all eight references, including Arnøya. Add the [4 m difference perturbation](../UNCERTAINTY.md) to the analogue slopes within each elevation slice, keeping all weights fixed. Retain missing support and minimum 50. This is a post hoc robustness check of an observed effect. It cannot bound canopy, registration, context, eligibility, or the model, and the reference bands can represent different land uses and lithologies.

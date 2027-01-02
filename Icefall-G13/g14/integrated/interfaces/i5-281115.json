@@ -1,0 +1,1365 @@
+{
+  "probe": {
+    "original": "1d8124c5d540a91e909b62bd70e651dc1de0ba0900e5b7162dc2408dca69237d",
+    "source": "74aee6332f2e87b9ccc3dc12e34e9e8798c0ba8f8076c6cd5f329966e0c526b1",
+    "binary": "2d6ba8b26b11d9ef7232fe775a58d98078ec7d80f582268e008f285c5dc847e1",
+    "python": "993bda43f49a2ceb0631b4a0810c7c81291d61dea360561ff3d8c64cc026b619",
+    "pivot": "87c94caabd3c3e74b039f990af3a4fdbb6f050566dc65591210c825a0d6df9e8",
+    "transform": "c5994cf42ccb44bf63c8282b29e89b357cb72d4d9d8dec8800678ca7fdac19d8"
+  },
+  "observer": "aab744756938219fa1b6124f5534f446c3ace5c1d8ccbffcf081b03343dabfd5",
+  "model": "I5",
+  "seed": 281115,
+  "steps": "e3e348c943452342653d6c6a5e60528f75e8625dcd3acb6e113c7cd8e92f105c",
+  "final": "f15740a1ac658afed26976a814ff1a7ecebb3eb416f6c44c4b916d6239bd663c",
+  "data": [
+    {
+      "seed": 281115,
+      "checkpoint": 1,
+      "step": 333,
+      "node_count": 37881,
+      "model": "I5",
+      "prior_bed": "792ce28649730135b9b6ce11c8a615fd64295ca0027db25b180e20fcf52e0dc7",
+      "dt": 10000.0,
+      "original_status": 3,
+      "inputs": {
+        "4": "3f5c344c72f556d73d97adc13caf486e0dd3bc841ff0e58eaf844ebcfbb903f8",
+        "7": "8305e10cde17fa687e05b26e3b8119319eee66d271626dc308b5243c34180953",
+        "8": "6d7c5acbe204ff9223e6aec330d0a63bcd574a0bcdf1963bf66543beb1b3b4fd",
+        "9": "af1504dbeb22c9765519e6f17ca481a8a89a22b6a592e38d2d25fea8d79522b6",
+        "10": "2786d0d1d880020bd85a5ddb78fbdfe12e9f21638ef5b7915769def8de24d8fc",
+        "12": "6f9c007eef0759cbb1e33a179d4a5728fc59a7a393020db7650e27e23ec3546d",
+        "15": "0ecbb3930938c44eb89cf419b46ee2ed254fac0573d0581782db81c2a3d88948",
+        "16": "64ae5113a7e8406312486a44e5eacb908faad63db79b36317a8d4dd402e72719",
+        "18": "c47dd1415acf3b87ee5f36e1e2c31dc5679450f9652c62b2fc45734fd7f293cc",
+        "19": "526a85194d0bb445aaee78bf01084c1d572c2024fd2c0f80cff3a2402bd1b84f"
+      },
+      "trials": {
+        "original": {
+          "budget": 12,
+          "reverse_until": 6,
+          "changed": [
+            6168,
+            362,
+            9,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "817c4dda6182a07d",
+            "c4c16c9f4842fcef",
+            "935f034ce887703d",
+            "5b42a809de9b102c"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 20275,
+            "xy_m": [
+              24288.421011607286,
+              19757.587889092498
+            ],
+            "sed_m": 50.0459121677428,
+            "cut_m": 51.652761949086,
+            "K_selected": 6.550471434497695e-07,
+            "K_loose": 1.5377861952482194e-05,
+            "K_rock": 6.550471434497695e-07,
+            "offset": 47.91411830016119,
+            "integrated_work": 5707442.107503045,
+            "equivalent_m": 4.884981308350689e-15
+          },
+          "clip_m3": 21602.769648118658,
+          "export_m3": 440631160.2865871,
+          "mass_error_m3": -0.0068371593952178955,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 6087.0,
+            "rock_m3": 65312932.834503844,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 4.775896972585203e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 1.289195365340044e-08
+          },
+          "bed_sha": "ef3926448a9f28dd4f62525b519f544583a7ac8cc652ff2a8b1d40b754331333",
+          "material_check": true
+        },
+        "free12": {
+          "budget": 12,
+          "reverse_until": 12,
+          "changed": [
+            6168,
+            362,
+            9,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "817c4dda6182a07d",
+            "c4c16c9f4842fcef",
+            "935f034ce887703d",
+            "5b42a809de9b102c"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 20275,
+            "xy_m": [
+              24288.421011607286,
+              19757.587889092498
+            ],
+            "sed_m": 50.0459121677428,
+            "cut_m": 51.652761949086,
+            "K_selected": 6.550471434497695e-07,
+            "K_loose": 1.5377861952482194e-05,
+            "K_rock": 6.550471434497695e-07,
+            "offset": 47.91411830016119,
+            "integrated_work": 5707442.107503045,
+            "equivalent_m": 4.884981308350689e-15
+          },
+          "clip_m3": 21602.769648118658,
+          "export_m3": 440631160.2865871,
+          "mass_error_m3": -0.0068371593952178955,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 6087.0,
+            "rock_m3": 65312932.834503844,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 4.775896972585203e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 1.289195365340044e-08
+          },
+          "bed_sha": "ef3926448a9f28dd4f62525b519f544583a7ac8cc652ff2a8b1d40b754331333",
+          "material_check": true
+        },
+        "free96": {
+          "budget": 96,
+          "reverse_until": 96,
+          "changed": [
+            6168,
+            362,
+            9,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "817c4dda6182a07d",
+            "c4c16c9f4842fcef",
+            "935f034ce887703d",
+            "5b42a809de9b102c"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 20275,
+            "xy_m": [
+              24288.421011607286,
+              19757.587889092498
+            ],
+            "sed_m": 50.0459121677428,
+            "cut_m": 51.652761949086,
+            "K_selected": 6.550471434497695e-07,
+            "K_loose": 1.5377861952482194e-05,
+            "K_rock": 6.550471434497695e-07,
+            "offset": 47.91411830016119,
+            "integrated_work": 5707442.107503045,
+            "equivalent_m": 4.884981308350689e-15
+          },
+          "clip_m3": 21602.769648118658,
+          "export_m3": 440631160.2865871,
+          "mass_error_m3": -0.0068371593952178955,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 6087.0,
+            "rock_m3": 65312932.834503844,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 4.775896972585203e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 1.289195365340044e-08
+          },
+          "bed_sha": "ef3926448a9f28dd4f62525b519f544583a7ac8cc652ff2a8b1d40b754331333",
+          "material_check": true
+        },
+        "pivot": {
+          "budget": 256,
+          "reverse_until": -1,
+          "changed": [
+            6168,
+            362,
+            9,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "817c4dda6182a07d",
+            "c4c16c9f4842fcef",
+            "935f034ce887703d",
+            "5b42a809de9b102c"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 20275,
+            "xy_m": [
+              24288.421011607286,
+              19757.587889092498
+            ],
+            "sed_m": 50.0459121677428,
+            "cut_m": 51.652761949086,
+            "K_selected": 6.550471434497695e-07,
+            "K_loose": 1.5377861952482194e-05,
+            "K_rock": 6.550471434497695e-07,
+            "offset": 47.91411830016119,
+            "integrated_work": 5707442.107503045,
+            "equivalent_m": 4.884981308350689e-15
+          },
+          "clip_m3": 21602.769648118658,
+          "export_m3": 440631160.2865871,
+          "mass_error_m3": -0.0068371593952178955,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 6087.0,
+            "rock_m3": 65312932.834503844,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 4.775896972585203e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 1.289195365340044e-08
+          },
+          "bed_sha": "ef3926448a9f28dd4f62525b519f544583a7ac8cc652ff2a8b1d40b754331333",
+          "material_check": true
+        }
+      }
+    },
+    {
+      "seed": 281115,
+      "checkpoint": 2,
+      "step": 483,
+      "node_count": 131738,
+      "model": "I5",
+      "prior_bed": "693e3c9f8f7d537fd64dfacef98b7fa297dd916d2876363fdbdbbba17d32b8f2",
+      "dt": 5000.0,
+      "original_status": 3,
+      "inputs": {
+        "4": "3d3e82e2b52b7e8d40970e93efd0e1b55c46649cbf8d5d20f4f6437ede7fd1c3",
+        "7": "d4c7105860660b14db1ccd95a1553101f3f4f2384cab97de039fcd605146e8b1",
+        "8": "3fae87d41d0c58abbd24456559da6ac7b5204764a3e076f2275dd1f68a119480",
+        "9": "51cf8dcc90e4950f12a1521bbcc93b95af14757a1d7c4a7022aa429393c0266f",
+        "10": "e8876be45affbc57c00d0a7f2bad4de079f3b86af52bf2c0c77c26618912c359",
+        "12": "9a65c51001f862dff7560fbffe59f1236365731201fc6671074b4f3d262eccf8",
+        "15": "423ce1b8f9225b510eb7f0e5a3a7f8eb78dcafc496d25b39b79f321a71d9ec89",
+        "16": "01dfc29ff9670448d3e93388e27086d2f13b4f41fe43f8113ca633d9ee6b21b8",
+        "18": "3a13471edfa12be462723faac87269e3c6ce5774d32c71be6fda1a3e03b2490a",
+        "19": "55dd8c290509033813faf246d7c4e46a06b7787619fcf407de838ae87e7658df"
+      },
+      "trials": {
+        "original": {
+          "budget": 12,
+          "reverse_until": 6,
+          "changed": [
+            10925,
+            322,
+            4,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "ad8849f60ca2ea5f",
+            "3e0ca06ece9ff5fa",
+            "bc80c9fe072a8fce",
+            "35247e815394266c"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 77303,
+            "xy_m": [
+              24206.442958595886,
+              18763.546723657328
+            ],
+            "sed_m": 26.00697911436892,
+            "cut_m": 25.62209443074356,
+            "K_selected": 9.609048405699703e-06,
+            "K_loose": 9.609048405699703e-06,
+            "K_rock": 6.169392246242796e-07,
+            "offset": 0.0,
+            "integrated_work": 2666454.923418385,
+            "equivalent_m": 3.552713678800501e-15
+          },
+          "clip_m3": 32.399044830734766,
+          "export_m3": 116528890.09272623,
+          "mass_error_m3": 0.015389367938041687,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 10905.0,
+            "rock_m3": 8519536.616262887,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 2.14678464894095e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 2.6737918318462558e-09
+          },
+          "bed_sha": "794f489374e7ae32c90dab2544e1be5c855385b2fe0e5a80774cc0063ad367f4",
+          "material_check": true
+        },
+        "free12": {
+          "budget": 12,
+          "reverse_until": 12,
+          "changed": [
+            10925,
+            322,
+            4,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "ad8849f60ca2ea5f",
+            "3e0ca06ece9ff5fa",
+            "bc80c9fe072a8fce",
+            "35247e815394266c"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 77303,
+            "xy_m": [
+              24206.442958595886,
+              18763.546723657328
+            ],
+            "sed_m": 26.00697911436892,
+            "cut_m": 25.62209443074356,
+            "K_selected": 9.609048405699703e-06,
+            "K_loose": 9.609048405699703e-06,
+            "K_rock": 6.169392246242796e-07,
+            "offset": 0.0,
+            "integrated_work": 2666454.923418385,
+            "equivalent_m": 3.552713678800501e-15
+          },
+          "clip_m3": 32.399044830734766,
+          "export_m3": 116528890.09272623,
+          "mass_error_m3": 0.015389367938041687,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 10905.0,
+            "rock_m3": 8519536.616262887,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 2.14678464894095e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 2.6737918318462558e-09
+          },
+          "bed_sha": "794f489374e7ae32c90dab2544e1be5c855385b2fe0e5a80774cc0063ad367f4",
+          "material_check": true
+        },
+        "free96": {
+          "budget": 96,
+          "reverse_until": 96,
+          "changed": [
+            10925,
+            322,
+            4,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "ad8849f60ca2ea5f",
+            "3e0ca06ece9ff5fa",
+            "bc80c9fe072a8fce",
+            "35247e815394266c"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 77303,
+            "xy_m": [
+              24206.442958595886,
+              18763.546723657328
+            ],
+            "sed_m": 26.00697911436892,
+            "cut_m": 25.62209443074356,
+            "K_selected": 9.609048405699703e-06,
+            "K_loose": 9.609048405699703e-06,
+            "K_rock": 6.169392246242796e-07,
+            "offset": 0.0,
+            "integrated_work": 2666454.923418385,
+            "equivalent_m": 3.552713678800501e-15
+          },
+          "clip_m3": 32.399044830734766,
+          "export_m3": 116528890.09272623,
+          "mass_error_m3": 0.015389367938041687,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 10905.0,
+            "rock_m3": 8519536.616262887,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 2.14678464894095e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 2.6737918318462558e-09
+          },
+          "bed_sha": "794f489374e7ae32c90dab2544e1be5c855385b2fe0e5a80774cc0063ad367f4",
+          "material_check": true
+        },
+        "pivot": {
+          "budget": 256,
+          "reverse_until": -1,
+          "changed": [
+            10925,
+            322,
+            4,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "ad8849f60ca2ea5f",
+            "3e0ca06ece9ff5fa",
+            "bc80c9fe072a8fce",
+            "35247e815394266c"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 77303,
+            "xy_m": [
+              24206.442958595886,
+              18763.546723657328
+            ],
+            "sed_m": 26.00697911436892,
+            "cut_m": 25.62209443074356,
+            "K_selected": 9.609048405699703e-06,
+            "K_loose": 9.609048405699703e-06,
+            "K_rock": 6.169392246242796e-07,
+            "offset": 0.0,
+            "integrated_work": 2666454.923418385,
+            "equivalent_m": 3.552713678800501e-15
+          },
+          "clip_m3": 32.399044830734766,
+          "export_m3": 116528890.09272623,
+          "mass_error_m3": 0.015389367938041687,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 10905.0,
+            "rock_m3": 8519536.616262887,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 2.14678464894095e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 2.6737918318462558e-09
+          },
+          "bed_sha": "794f489374e7ae32c90dab2544e1be5c855385b2fe0e5a80774cc0063ad367f4",
+          "material_check": true
+        }
+      }
+    },
+    {
+      "seed": 281115,
+      "checkpoint": 3,
+      "step": 683,
+      "node_count": 379056,
+      "model": "I5",
+      "prior_bed": "95c414f3762451b9d787898a0f707d1f53c6c38a7202d5068bc8398341ba13f2",
+      "dt": 1750.0,
+      "original_status": 3,
+      "inputs": {
+        "4": "8327f3f971de0210887a65db4b868fe62160026003a4de8cf5121d1869c9a1d6",
+        "7": "9e8727d179149fa97360609eb5196c1d4fb8e5977059b7457a30f8e5667bd23c",
+        "8": "c3b01458949cd4e272b40f589bf9302c8e408a058335ddf4a0eab11246a57007",
+        "9": "6c6a8b3a6bce8574bcac6ac55d87377a7b2eefa9e2fc750b741ca3efc03446c1",
+        "10": "bb8ea29bbf8fc796bb5a68774dcec314edd349b2391c2beeae2208f62b87c531",
+        "12": "977479684238ac3414152d58dc93d8aa94365ff0681a8c45277c778e480f8d4a",
+        "15": "8d0a9193919c702683dd0f3a6d2b25dde6f40775a6300ea19d806d297d21162f",
+        "16": "70df7963f24ed431892236c9505490e7771435a7f93b8bf408313db232d22608",
+        "18": "89d911aa0e94eec968acfa1e73a6c3297e520ba5f53bc64e8bbdfff5b121e48e",
+        "19": "36eda5723a241b93449283128019e8be127f692c9371980fe6a5dac775fc2140"
+      },
+      "trials": {
+        "original": {
+          "budget": 12,
+          "reverse_until": 6,
+          "changed": [
+            37341,
+            691,
+            14,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "095a640a8ec755ef",
+            "2337ce6c49c6f06e",
+            "cd191b438758e913",
+            "d4f00a8643773df1"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 131963,
+            "xy_m": [
+              19963.057231800303,
+              15029.4577930945
+            ],
+            "sed_m": 67.9963060553651,
+            "cut_m": 10.915136057855051,
+            "K_selected": 9.755363009924042e-06,
+            "K_loose": 9.755363009924042e-06,
+            "K_rock": 1.0480203868856435e-06,
+            "offset": 0.0,
+            "integrated_work": 1118885.688492697,
+            "equivalent_m": 1.7763568394002505e-15
+          },
+          "clip_m3": 6.881357416049712,
+          "export_m3": 52352925.3649764,
+          "mass_error_m3": 0.034156300127506256,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 37370.0,
+            "rock_m3": 856027.2739472385,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 1.3284105239337842e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 8.528504413222763e-10
+          },
+          "bed_sha": "07b708e78faa9ed38dee2bed55a730605487cce002fc38e4f10d71186811ed00",
+          "material_check": true
+        },
+        "free12": {
+          "budget": 12,
+          "reverse_until": 12,
+          "changed": [
+            37341,
+            691,
+            14,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "095a640a8ec755ef",
+            "2337ce6c49c6f06e",
+            "cd191b438758e913",
+            "d4f00a8643773df1"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 131963,
+            "xy_m": [
+              19963.057231800303,
+              15029.4577930945
+            ],
+            "sed_m": 67.9963060553651,
+            "cut_m": 10.915136057855051,
+            "K_selected": 9.755363009924042e-06,
+            "K_loose": 9.755363009924042e-06,
+            "K_rock": 1.0480203868856435e-06,
+            "offset": 0.0,
+            "integrated_work": 1118885.688492697,
+            "equivalent_m": 1.7763568394002505e-15
+          },
+          "clip_m3": 6.881357416049712,
+          "export_m3": 52352925.3649764,
+          "mass_error_m3": 0.034156300127506256,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 37370.0,
+            "rock_m3": 856027.2739472385,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 1.3284105239337842e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 8.528504413222763e-10
+          },
+          "bed_sha": "07b708e78faa9ed38dee2bed55a730605487cce002fc38e4f10d71186811ed00",
+          "material_check": true
+        },
+        "free96": {
+          "budget": 96,
+          "reverse_until": 96,
+          "changed": [
+            37341,
+            691,
+            14,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "095a640a8ec755ef",
+            "2337ce6c49c6f06e",
+            "cd191b438758e913",
+            "d4f00a8643773df1"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 131963,
+            "xy_m": [
+              19963.057231800303,
+              15029.4577930945
+            ],
+            "sed_m": 67.9963060553651,
+            "cut_m": 10.915136057855051,
+            "K_selected": 9.755363009924042e-06,
+            "K_loose": 9.755363009924042e-06,
+            "K_rock": 1.0480203868856435e-06,
+            "offset": 0.0,
+            "integrated_work": 1118885.688492697,
+            "equivalent_m": 1.7763568394002505e-15
+          },
+          "clip_m3": 6.881357416049712,
+          "export_m3": 52352925.3649764,
+          "mass_error_m3": 0.034156300127506256,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 37370.0,
+            "rock_m3": 856027.2739472385,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 1.3284105239337842e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 8.528504413222763e-10
+          },
+          "bed_sha": "07b708e78faa9ed38dee2bed55a730605487cce002fc38e4f10d71186811ed00",
+          "material_check": true
+        },
+        "pivot": {
+          "budget": 256,
+          "reverse_until": -1,
+          "changed": [
+            37341,
+            691,
+            14,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "095a640a8ec755ef",
+            "2337ce6c49c6f06e",
+            "cd191b438758e913",
+            "d4f00a8643773df1"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 131963,
+            "xy_m": [
+              19963.057231800303,
+              15029.4577930945
+            ],
+            "sed_m": 67.9963060553651,
+            "cut_m": 10.915136057855051,
+            "K_selected": 9.755363009924042e-06,
+            "K_loose": 9.755363009924042e-06,
+            "K_rock": 1.0480203868856435e-06,
+            "offset": 0.0,
+            "integrated_work": 1118885.688492697,
+            "equivalent_m": 1.7763568394002505e-15
+          },
+          "clip_m3": 6.881357416049712,
+          "export_m3": 52352925.3649764,
+          "mass_error_m3": 0.034156300127506256,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 37370.0,
+            "rock_m3": 856027.2739472385,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 1.3284105239337842e-15,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 8.528504413222763e-10
+          },
+          "bed_sha": "07b708e78faa9ed38dee2bed55a730605487cce002fc38e4f10d71186811ed00",
+          "material_check": true
+        }
+      }
+    },
+    {
+      "seed": 281115,
+      "checkpoint": 4,
+      "step": 763,
+      "node_count": 379056,
+      "model": "I5",
+      "prior_bed": "f542c8462b019e759e1e57da90cd19d5de863e2f859bc39b7dfeb2f38b1356b4",
+      "dt": 750.0,
+      "original_status": 4,
+      "inputs": {
+        "4": "8327f3f971de0210887a65db4b868fe62160026003a4de8cf5121d1869c9a1d6",
+        "7": "bfc8482d6bb5691a2e9071f576c50422925cfccfce4f06ff60ded50756ffaf89",
+        "8": "1448aef62084eacc0b841689adc21ce5e1fd81ba1e0fb4d860cf92604fbe6d61",
+        "9": "6077aa52a69225664aba8bdcb27c2c8396c538a4ddff46f0d9b5b1236ecad46a",
+        "10": "aa71cc5cec415d2a32a1ffeca899671b9874e7b08a8e09b4590d31e2af12a9fb",
+        "12": "242fd2746266d870b216e65819a0671e1e91b014252754924e65b9bf4efcef2d",
+        "15": "ad6e6698fcc444e4949f3c5428c8e7c8f8f07631fd7bda1daae3b84eba030f7c",
+        "16": "5eef8bdf45bf5cbe1df922c3a690df81e008f129fd41e9fc4c982cc9f11b1e5e",
+        "18": "a0327762dec6fa093c2070c015c079bddee0a2a97936a07c879b154c2f4ab80e",
+        "19": "b0206bc3a7aa6758300025a78ca4440fe73d4a0c239322fcff6ba08f7fc5bbb2"
+      },
+      "trials": {
+        "original": {
+          "budget": 12,
+          "reverse_until": 6,
+          "changed": [
+            39621,
+            351,
+            11,
+            1,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "629d26c4fae337c7",
+            "08214c87f13979ec",
+            "db15f3d39c48a055",
+            "8e7c7653b0528eb2",
+            "672141b098139e41"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 291266,
+            "xy_m": [
+              21662.366816234575,
+              22114.219528224752
+            ],
+            "sed_m": 6.655566572888574,
+            "cut_m": 5.0539984952820305,
+            "K_selected": 1.693186955842845e-05,
+            "K_loose": 1.693186955842845e-05,
+            "K_rock": 1.5543597692484108e-07,
+            "offset": 0.0,
+            "integrated_work": 298490.2805825255,
+            "equivalent_m": 8.881784197001252e-16
+          },
+          "clip_m3": 17.451278737116056,
+          "export_m3": 31246214.34715816,
+          "mass_error_m3": 0.02317865565419197,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 39596.0,
+            "rock_m3": 269315.81932057574,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 8.619081363959921e-16,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 4.942120025972429e-10
+          },
+          "bed_sha": "e7a5f1a93e0aa17a034db51e8e0eef1e3f1a86706a372bd02b9c547a9e7bbdd4",
+          "material_check": true
+        },
+        "free12": {
+          "budget": 12,
+          "reverse_until": 12,
+          "changed": [
+            39621,
+            351,
+            11,
+            1,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "629d26c4fae337c7",
+            "08214c87f13979ec",
+            "db15f3d39c48a055",
+            "8e7c7653b0528eb2",
+            "672141b098139e41"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 291266,
+            "xy_m": [
+              21662.366816234575,
+              22114.219528224752
+            ],
+            "sed_m": 6.655566572888574,
+            "cut_m": 5.0539984952820305,
+            "K_selected": 1.693186955842845e-05,
+            "K_loose": 1.693186955842845e-05,
+            "K_rock": 1.5543597692484108e-07,
+            "offset": 0.0,
+            "integrated_work": 298490.2805825255,
+            "equivalent_m": 8.881784197001252e-16
+          },
+          "clip_m3": 17.451278737116056,
+          "export_m3": 31246214.34715816,
+          "mass_error_m3": 0.02317865565419197,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 39596.0,
+            "rock_m3": 269315.81932057574,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 8.619081363959921e-16,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 4.942120025972429e-10
+          },
+          "bed_sha": "e7a5f1a93e0aa17a034db51e8e0eef1e3f1a86706a372bd02b9c547a9e7bbdd4",
+          "material_check": true
+        },
+        "free96": {
+          "budget": 96,
+          "reverse_until": 96,
+          "changed": [
+            39621,
+            351,
+            11,
+            1,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "629d26c4fae337c7",
+            "08214c87f13979ec",
+            "db15f3d39c48a055",
+            "8e7c7653b0528eb2",
+            "672141b098139e41"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 291266,
+            "xy_m": [
+              21662.366816234575,
+              22114.219528224752
+            ],
+            "sed_m": 6.655566572888574,
+            "cut_m": 5.0539984952820305,
+            "K_selected": 1.693186955842845e-05,
+            "K_loose": 1.693186955842845e-05,
+            "K_rock": 1.5543597692484108e-07,
+            "offset": 0.0,
+            "integrated_work": 298490.2805825255,
+            "equivalent_m": 8.881784197001252e-16
+          },
+          "clip_m3": 17.451278737116056,
+          "export_m3": 31246214.34715816,
+          "mass_error_m3": 0.02317865565419197,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 39596.0,
+            "rock_m3": 269315.81932057574,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 8.619081363959921e-16,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 4.942120025972429e-10
+          },
+          "bed_sha": "e7a5f1a93e0aa17a034db51e8e0eef1e3f1a86706a372bd02b9c547a9e7bbdd4",
+          "material_check": true
+        },
+        "pivot": {
+          "budget": 256,
+          "reverse_until": -1,
+          "changed": [
+            39621,
+            351,
+            11,
+            1,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "629d26c4fae337c7",
+            "08214c87f13979ec",
+            "db15f3d39c48a055",
+            "8e7c7653b0528eb2",
+            "672141b098139e41"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 291266,
+            "xy_m": [
+              21662.366816234575,
+              22114.219528224752
+            ],
+            "sed_m": 6.655566572888574,
+            "cut_m": 5.0539984952820305,
+            "K_selected": 1.693186955842845e-05,
+            "K_loose": 1.693186955842845e-05,
+            "K_rock": 1.5543597692484108e-07,
+            "offset": 0.0,
+            "integrated_work": 298490.2805825255,
+            "equivalent_m": 8.881784197001252e-16
+          },
+          "clip_m3": 17.451278737116056,
+          "export_m3": 31246214.34715816,
+          "mass_error_m3": 0.02317865565419197,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 39596.0,
+            "rock_m3": 269315.81932057574,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 8.619081363959921e-16,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 4.942120025972429e-10
+          },
+          "bed_sha": "e7a5f1a93e0aa17a034db51e8e0eef1e3f1a86706a372bd02b9c547a9e7bbdd4",
+          "material_check": true
+        }
+      }
+    },
+    {
+      "seed": 281115,
+      "checkpoint": 5,
+      "step": 814,
+      "node_count": 862942,
+      "model": "I5",
+      "prior_bed": "81d86e3c02834d26901c47f67cda9c80412fab951a73fe2ab8e62a9009d0ebb8",
+      "dt": 500.0,
+      "original_status": 3,
+      "inputs": {
+        "4": "0c9b75c8dc7a9876c8b11f3a2e44d720b1c8380c830c6cb24595e68049cc6672",
+        "7": "389f12320ef2de7a38d18888f599ee09c168401718afb17c75594d63bcbe03f4",
+        "8": "c2d2e0189666dbef0f9c6d6991f744f426b1b1ecd65d67dd00c6a8acdf902a40",
+        "9": "bcc1bf8e6aa8724dc0e5dcf6cc64e018d4595413203f64fe4585d7c72412ff2f",
+        "10": "b60c7672acc035dd45e3b90754f613b355fef43f7c9c1a49e8c21da879f4ff03",
+        "12": "bb41d6d91d1738a7594a1b0064b803f3264dd64bda6966cb7d3b0a9eb386c5bf",
+        "15": "403ff65738bf455ad88fbdbd9584bd3e32d02a201e26e68702e23b44707b40fa",
+        "16": "b9380d53ccca1a85702abf1c13ca627b6ca903204bc80002a8209bffd1d00cdd",
+        "18": "b57a7c124c14a288c726abd5a3f7794376fa17e1aaca5184b690757aeb56dcf9",
+        "19": "b819d610f8591b2a3bbc8afa42ddff67139f8e62d0531a10d9f0f73a9b81318b"
+      },
+      "trials": {
+        "original": {
+          "budget": 12,
+          "reverse_until": 6,
+          "changed": [
+            39266,
+            876,
+            17,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "806ffe7ed8924627",
+            "2378a41cbfa3fa1d",
+            "716d76bccdb6c429",
+            "8ad5beff59beb1be"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 234688,
+            "xy_m": [
+              20666.090218956582,
+              13631.203429869716
+            ],
+            "sed_m": 19.823026342317515,
+            "cut_m": 2.390414075361619,
+            "K_selected": 1.619043983691428e-05,
+            "K_loose": 1.619043983691428e-05,
+            "K_rock": 1.679681925138046e-06,
+            "offset": 0.0,
+            "integrated_work": 147643.55381571926,
+            "equivalent_m": 4.440892098500626e-16
+          },
+          "clip_m3": 9.310632028622331,
+          "export_m3": 24999723.08294691,
+          "mass_error_m3": 0.003007384017109871,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 39377.0,
+            "rock_m3": 207097.22184883445,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 3.0470667014378615e-16,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 3.4334105113892777e-10
+          },
+          "bed_sha": "4b4d1ab21963d33ae8d2b6a03235d9b303a2f0b61178459e221d1717b8b692bc",
+          "material_check": true
+        },
+        "free12": {
+          "budget": 12,
+          "reverse_until": 12,
+          "changed": [
+            39266,
+            876,
+            17,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "806ffe7ed8924627",
+            "2378a41cbfa3fa1d",
+            "716d76bccdb6c429",
+            "8ad5beff59beb1be"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 234688,
+            "xy_m": [
+              20666.090218956582,
+              13631.203429869716
+            ],
+            "sed_m": 19.823026342317515,
+            "cut_m": 2.390414075361619,
+            "K_selected": 1.619043983691428e-05,
+            "K_loose": 1.619043983691428e-05,
+            "K_rock": 1.679681925138046e-06,
+            "offset": 0.0,
+            "integrated_work": 147643.55381571926,
+            "equivalent_m": 4.440892098500626e-16
+          },
+          "clip_m3": 9.310632028622331,
+          "export_m3": 24999723.08294691,
+          "mass_error_m3": 0.003007384017109871,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 39377.0,
+            "rock_m3": 207097.22184883445,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 3.0470667014378615e-16,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 3.4334105113892777e-10
+          },
+          "bed_sha": "4b4d1ab21963d33ae8d2b6a03235d9b303a2f0b61178459e221d1717b8b692bc",
+          "material_check": true
+        },
+        "free96": {
+          "budget": 96,
+          "reverse_until": 96,
+          "changed": [
+            39266,
+            876,
+            17,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "806ffe7ed8924627",
+            "2378a41cbfa3fa1d",
+            "716d76bccdb6c429",
+            "8ad5beff59beb1be"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 234688,
+            "xy_m": [
+              20666.090218956582,
+              13631.203429869716
+            ],
+            "sed_m": 19.823026342317515,
+            "cut_m": 2.390414075361619,
+            "K_selected": 1.619043983691428e-05,
+            "K_loose": 1.619043983691428e-05,
+            "K_rock": 1.679681925138046e-06,
+            "offset": 0.0,
+            "integrated_work": 147643.55381571926,
+            "equivalent_m": 4.440892098500626e-16
+          },
+          "clip_m3": 9.310632028622331,
+          "export_m3": 24999723.08294691,
+          "mass_error_m3": 0.003007384017109871,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 39377.0,
+            "rock_m3": 207097.22184883445,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 3.0470667014378615e-16,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 3.4334105113892777e-10
+          },
+          "bed_sha": "4b4d1ab21963d33ae8d2b6a03235d9b303a2f0b61178459e221d1717b8b692bc",
+          "material_check": true
+        },
+        "pivot": {
+          "budget": 256,
+          "reverse_until": -1,
+          "changed": [
+            39266,
+            876,
+            17,
+            0
+          ],
+          "converged": true,
+          "label_hash_tail": [
+            "806ffe7ed8924627",
+            "2378a41cbfa3fa1d",
+            "716d76bccdb6c429",
+            "8ad5beff59beb1be"
+          ],
+          "apparent_period": null,
+          "unchanged": true,
+          "wrong_rock": 0,
+          "wrong_loose": 0,
+          "wrong_sheet": 0,
+          "significant_wrong_rock": 0,
+          "significant_other": 0,
+          "worst": {
+            "id": 234688,
+            "xy_m": [
+              20666.090218956582,
+              13631.203429869716
+            ],
+            "sed_m": 19.823026342317515,
+            "cut_m": 2.390414075361619,
+            "K_selected": 1.619043983691428e-05,
+            "K_loose": 1.619043983691428e-05,
+            "K_rock": 1.679681925138046e-06,
+            "offset": 0.0,
+            "integrated_work": 147643.55381571926,
+            "equivalent_m": 4.440892098500626e-16
+          },
+          "clip_m3": 9.310632028622331,
+          "export_m3": 24999723.08294691,
+          "mass_error_m3": 0.003007384017109871,
+          "minimum_sed_m": 0.0,
+          "max_abs_surface_difference_m": 0.0,
+          "export_difference_m3": 0.0,
+          "work": {
+            "reassigned": 0.0,
+            "rock_vertices": 39377.0,
+            "rock_m3": 207097.22184883445,
+            "across": 0.0,
+            "across_m3": 0.0,
+            "past_first_m3": 0.0,
+            "max_transitions": 0.0,
+            "unresolved_basal_m3": 0.0,
+            "peak_defect_m": 3.0470667014378615e-16,
+            "defects_over_1e8th_m": 0.0,
+            "different_segment": 0.0,
+            "absolute_defect_m3": 3.4334105113892777e-10
+          },
+          "bed_sha": "4b4d1ab21963d33ae8d2b6a03235d9b303a2f0b61178459e221d1717b8b692bc",
+          "material_check": true
+        }
+      }
+    }
+  ]
+}

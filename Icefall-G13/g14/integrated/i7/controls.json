@@ -1,0 +1,207 @@
+{
+  "build": {
+    "original": "e0dc0de393e6d2b35e731c0e7f314d8766297b44d084e3f627d7f23a448da067",
+    "source": "dc6f99b6a29661eecaf363ea32142e4642b39ad09f7d5a3be2cf190396a821c0",
+    "binary": "039d3c1d1794b8a4bf5c301caafb83f60b60d5090bf656a356ccb912853d0898",
+    "python": "993bda43f49a2ceb0631b4a0810c7c81291d61dea360561ff3d8c64cc026b619",
+    "pivot": "87c94caabd3c3e74b039f990af3a4fdbb6f050566dc65591210c825a0d6df9e8",
+    "local_law": "bde04c330d151991290b5deabcc06fd630b7e4e0b56689f61edec27106417bd3",
+    "pivot_source": "fb5e1cb341ca431c9cd462edb34f5d2dc66711620cbe75476ddd9740609cc5a5",
+    "pivot_binary": "8a05e1b79fb5bf65051a226bac2cefa6d674ac38552cb569ce5c51808a654dec"
+  },
+  "curves": {
+    "cases": 800,
+    "most_boundaries": 38,
+    "max_abs_error": 1.8189894035458565e-12
+  },
+  "flow": {
+    "water_off": {
+      "reassigned": 0.0,
+      "rock_vertices": 0.0,
+      "rock_m3": 0.0,
+      "across": 0.0,
+      "across_m3": 0.0,
+      "past_first_m3": 0.0,
+      "max_transitions": 0.0,
+      "unresolved_basal_m3": 0.0,
+      "peak_defect_m": 2.454233927354259e-31,
+      "defects_over_1e8th_m": 0.0,
+      "different_segment": 0.0,
+      "absolute_defect_m3": 2.454233927354259e-30,
+      "cut_m": 3.552713678800501e-15,
+      "iterations": 0,
+      "expected_m": 0.0,
+      "export_m3": 3.552713678800501e-14,
+      "exact_no_export": false,
+      "exact_no_cut": false,
+      "spacing_m": 3.552713678800501e-15,
+      "cut_in_ulp": 1.0,
+      "same_as_C7": true,
+      "runoff_check": [
+        [
+          0.125,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ],
+        [
+          0.25,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ],
+        [
+          0.5,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ],
+        [
+          1.0,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ],
+        [
+          2.0,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ],
+        [
+          4.0,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ],
+        [
+          8.0,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ],
+        [
+          16.0,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ],
+        [
+          32.0,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ],
+        [
+          64.0,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ],
+        [
+          128.0,
+          3.552713678800501e-15,
+          3.552713678800501e-14
+        ]
+      ]
+    },
+    "stock": {
+      "reassigned": 0.0,
+      "rock_vertices": 1.0,
+      "rock_m3": 0.9972964250409078,
+      "across": 0.0,
+      "across_m3": 0.0,
+      "past_first_m3": 0.0,
+      "max_transitions": 0.0,
+      "unresolved_basal_m3": 0.0,
+      "peak_defect_m": 5.920522448852305e-17,
+      "defects_over_1e8th_m": 0.0,
+      "different_segment": 0.0,
+      "absolute_defect_m3": 5.920522448852305e-16,
+      "cut_m": 2.0997296425040908,
+      "iterations": 1,
+      "expected_m": 2.099729642504094,
+      "export_m3": 20.997296425040908
+    },
+    "two": {
+      "reassigned": 0.0,
+      "rock_vertices": 1.0,
+      "rock_m3": 44.54151926780007,
+      "across": 1.0,
+      "across_m3": 44.54151926780007,
+      "past_first_m3": 34.54151926780007,
+      "max_transitions": 2.0,
+      "unresolved_basal_m3": 0.0,
+      "peak_defect_m": 1.443382853118886e-16,
+      "defects_over_1e8th_m": 0.0,
+      "different_segment": 0.0,
+      "absolute_defect_m3": 1.443382853118886e-15,
+      "cut_m": 6.454151926780007,
+      "iterations": 1,
+      "expected_m": 6.4541519267800105,
+      "export_m3": 64.54151926780007
+    },
+    "loose_only": {
+      "reassigned": 0.0,
+      "rock_vertices": 0.0,
+      "rock_m3": 0.0,
+      "across": 0.0,
+      "across_m3": 0.0,
+      "past_first_m3": 0.0,
+      "max_transitions": 0.0,
+      "unresolved_basal_m3": 0.0,
+      "peak_defect_m": 1.618619109228069e-18,
+      "defects_over_1e8th_m": 0.0,
+      "different_segment": 0.0,
+      "absolute_defect_m3": 1.618619109228069e-17,
+      "cut_m": 0.9656065117545687,
+      "iterations": 0,
+      "expected_m": 0.9656065117545662,
+      "export_m3": 9.656065117545687
+    },
+    "single": {
+      "reassigned": 0.0,
+      "rock_vertices": 1.0,
+      "rock_m3": 19.712568581735255,
+      "across": 1.0,
+      "across_m3": 19.712568581735255,
+      "past_first_m3": 9.712568581735255,
+      "max_transitions": 1.0,
+      "unresolved_basal_m3": 0.0,
+      "peak_defect_m": 4.622785650034001e-16,
+      "defects_over_1e8th_m": 0.0,
+      "different_segment": 0.0,
+      "absolute_defect_m3": 4.622785650034002e-15,
+      "cut_m": 3.9712568581735255,
+      "iterations": 1,
+      "expected_m": 3.971256858173214,
+      "export_m3": 39.712568581735255
+    },
+    "many": {
+      "reassigned": 0.0,
+      "rock_vertices": 1.0,
+      "rock_m3": 244.44790381048875,
+      "across": 1.0,
+      "across_m3": 244.44790381048875,
+      "past_first_m3": 234.44790381048875,
+      "max_transitions": 12.0,
+      "unresolved_basal_m3": 0.0,
+      "peak_defect_m": 5.046509561973065e-16,
+      "defects_over_1e8th_m": 0.0,
+      "different_segment": 0.0,
+      "absolute_defect_m3": 5.046509561973065e-15,
+      "cut_m": 26.444790381048875,
+      "iterations": 1,
+      "expected_m": 26.444790381048875,
+      "export_m3": 264.44790381048875
+    },
+    "loaded": {
+      "reassigned": 0.0,
+      "rock_vertices": 1.0,
+      "rock_m3": 244.03415805614367,
+      "across": 1.0,
+      "across_m3": 244.03415805614367,
+      "past_first_m3": 234.03415805614367,
+      "max_transitions": 12.0,
+      "unresolved_basal_m3": 0.0,
+      "peak_defect_m": 1.504003662346227e-16,
+      "defects_over_1e8th_m": 0.0,
+      "different_segment": 0.0,
+      "absolute_defect_m3": 1.504003662346227e-15,
+      "cut_m": 26.403415805614365,
+      "iterations": 1,
+      "expected_m": 26.403415805614365,
+      "export_m3": 301.53415805614367
+    }
+  }
+}

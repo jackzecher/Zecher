@@ -1,0 +1,234 @@
+{
+  "all": {
+    "n": 69,
+    "pool_median_abs_fraction_H": 0.24817,
+    "pool_rmse_fraction_H": 0.26023,
+    "over_H": 1,
+    "pool_bounds": {
+      "base_upstream": {
+        "low": 25,
+        "high": 27,
+        "n": 69
+      },
+      "base_brink": {
+        "low": 25,
+        "high": 2,
+        "n": 69
+      },
+      "pivot_upstream": {
+        "low": 4,
+        "high": 44,
+        "n": 69
+      },
+      "pivot_brink": {
+        "low": 4,
+        "high": 2,
+        "n": 69
+      }
+    },
+    "measured_pool": {
+      "measured_top": 23,
+      "measured_full": 46,
+      "correct_top": 16,
+      "correct_full": 39,
+      "missed_ids": [
+        1,
+        2,
+        4,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        51,
+        53,
+        54,
+        55
+      ],
+      "fs_at_observed_failure_p10_p50_p90": [
+        0.7663,
+        1.5466,
+        3.1603
+      ],
+      "still_stable_at_measured_onset": 60
+    },
+    "modeled_pool": {
+      "measured_top": 23,
+      "measured_full": 46,
+      "correct_top": 10,
+      "correct_full": 46,
+      "missed_ids": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        34,
+        35,
+        36,
+        37,
+        39,
+        40,
+        43
+      ],
+      "fs_at_observed_failure_p10_p50_p90": [
+        0.6095,
+        1.6789,
+        2.8516
+      ],
+      "still_stable_at_measured_onset": 60
+    }
+  },
+  "narrow": {
+    "n": 56,
+    "pool_median_abs_fraction_H": 0.23746,
+    "pool_rmse_fraction_H": 0.24493,
+    "over_H": 0,
+    "pool_bounds": {
+      "base_upstream": {
+        "low": 21,
+        "high": 27,
+        "n": 56
+      },
+      "base_brink": {
+        "low": 21,
+        "high": 2,
+        "n": 56
+      },
+      "pivot_upstream": {
+        "low": 0,
+        "high": 44,
+        "n": 56
+      },
+      "pivot_brink": {
+        "low": 0,
+        "high": 2,
+        "n": 56
+      }
+    },
+    "measured_pool": {
+      "measured_top": 23,
+      "measured_full": 33,
+      "correct_top": 16,
+      "correct_full": 26,
+      "missed_ids": [
+        1,
+        2,
+        4,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        51,
+        53,
+        54,
+        55
+      ],
+      "fs_at_observed_failure_p10_p50_p90": [
+        1.2799,
+        1.6803,
+        3.3462
+      ],
+      "still_stable_at_measured_onset": 56
+    },
+    "modeled_pool": {
+      "measured_top": 23,
+      "measured_full": 33,
+      "correct_top": 10,
+      "correct_full": 33,
+      "missed_ids": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        34,
+        35,
+        36,
+        37,
+        39,
+        40,
+        43
+      ],
+      "fs_at_observed_failure_p10_p50_p90": [
+        1.479,
+        1.7287,
+        2.8819
+      ],
+      "still_stable_at_measured_onset": 56
+    }
+  },
+  "widest": {
+    "n": 13,
+    "pool_median_abs_fraction_H": 0.33394,
+    "pool_rmse_fraction_H": 0.31782,
+    "over_H": 1,
+    "pool_bounds": {
+      "base_upstream": {
+        "low": 4,
+        "high": 0,
+        "n": 13
+      },
+      "base_brink": {
+        "low": 4,
+        "high": 0,
+        "n": 13
+      },
+      "pivot_upstream": {
+        "low": 4,
+        "high": 0,
+        "n": 13
+      },
+      "pivot_brink": {
+        "low": 4,
+        "high": 0,
+        "n": 13
+      }
+    },
+    "measured_pool": {
+      "measured_top": 0,
+      "measured_full": 13,
+      "correct_top": 0,
+      "correct_full": 13,
+      "missed_ids": [],
+      "fs_at_observed_failure_p10_p50_p90": [
+        0.6653,
+        0.7598,
+        1.135
+      ],
+      "still_stable_at_measured_onset": 4
+    },
+    "modeled_pool": {
+      "measured_top": 0,
+      "measured_full": 13,
+      "correct_top": 0,
+      "correct_full": 13,
+      "missed_ids": [],
+      "fs_at_observed_failure_p10_p50_p90": [
+        0.4663,
+        0.5202,
+        1.3027
+      ],
+      "still_stable_at_measured_onset": 4
+    }
+  },
+  "box_canyon": [
+    {
+      "width_m": 0.5,
+      "depth_m": 1.6064,
+      "pool_m": 2.99882
+    },
+    {
+      "width_m": 1.0,
+      "depth_m": 5.59182,
+      "pool_m": 9.23955
+    }
+  ]
+}

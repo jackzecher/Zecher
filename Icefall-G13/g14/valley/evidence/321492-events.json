@@ -1,0 +1,358 @@
+{
+ "seed": 321492,
+ "code": "4e60b86a5417b4ce4e97db15de4f562e028c3aa04bfa70ec3e5b659e3ac19454",
+ "source": "55b79b5ec0e706866d412c463d9d37400f47f56600b95d5b9001d9987ddd4133",
+ "solver": "aa12f4592f8a69192c31355ff5e494e2be1def4b9e0069a2facc841e6201f4ac",
+ "protocol": "16cb1ed5c4f27857b08d9e595f8ea1dada86f980ef32012ee353a65912711278",
+ "records": [
+  {
+   "label": "draw1",
+   "division": 2,
+   "dt": 0.5,
+   "intervals": [
+    {
+     "at": 1.0,
+     "original_failure": true,
+     "events": 17,
+     "debit_credit_net": [
+      9.332884298555739e-17,
+      -2.248635305734936e-16
+     ],
+     "debit_credit_abs_sum": [
+      1.4330109754395358e-15,
+      7.387753603316227e-16
+     ],
+     "debit_credit_max": [
+      3.885780586188048e-16,
+      2.964208739575369e-16
+     ],
+     "unchanged_counts": [
+      0,
+      0,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      0.0
+     ],
+     "exact_residual": 1.3153468758793623e-16,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    }
+   ]
+  },
+  {
+   "label": "draw1",
+   "division": 2,
+   "dt": 0.25,
+   "intervals": [
+    {
+     "at": 1.0,
+     "original_failure": true,
+     "events": 64,
+     "debit_credit_net": [
+      -1.0193330527830849e-15,
+      1.5347837360094416e-15
+     ],
+     "debit_credit_abs_sum": [
+      2.887604772556159e-15,
+      2.498531437583674e-15
+     ],
+     "debit_credit_max": [
+      4.440892098500626e-16,
+      4.434386885465713e-16
+     ],
+     "unchanged_counts": [
+      0,
+      0,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      0.0
+     ],
+     "exact_residual": -5.154506832263567e-16,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    }
+   ]
+  },
+  {
+   "label": "draw1",
+   "division": 4,
+   "dt": 0.5,
+   "intervals": [
+    {
+     "at": 1.0,
+     "original_failure": false,
+     "events": 54,
+     "debit_credit_net": [
+      1.73472261570897e-16,
+      -5.762055973145257e-16
+     ],
+     "debit_credit_abs_sum": [
+      6.587816812894899e-16,
+      1.1115177144850347e-15
+     ],
+     "debit_credit_max": [
+      1.6653345369377348e-16,
+      2.220446049250313e-16
+     ],
+     "unchanged_counts": [
+      0,
+      0,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      0.0
+     ],
+     "exact_residual": 4.0273333574362873e-16,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    },
+    {
+     "at": 10.0,
+     "original_failure": true,
+     "events": 2049,
+     "debit_credit_net": [
+      -7.772284463838146e-16,
+      8.458704445430927e-16
+     ],
+     "debit_credit_abs_sum": [
+      1.325210794641357e-14,
+      1.4462272958877034e-14
+     ],
+     "debit_credit_max": [
+      2.220446049250313e-16,
+      1.942890293094024e-16
+     ],
+     "unchanged_counts": [
+      0,
+      19,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      5.79485547208624e-34
+     ],
+     "exact_residual": -6.86419981592781e-17,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    }
+   ]
+  },
+  {
+   "label": "lowSlope",
+   "division": 2,
+   "dt": 0.5,
+   "intervals": [
+    {
+     "at": 1.0,
+     "original_failure": true,
+     "events": 71,
+     "debit_credit_net": [
+      -3.922735641060018e-15,
+      1.5889895515775734e-15
+     ],
+     "debit_credit_abs_sum": [
+      1.2687466661014304e-14,
+      1.3313152468801188e-14
+     ],
+     "debit_credit_max": [
+      1.6653345369377348e-15,
+      1.7763568394002505e-15
+     ],
+     "unchanged_counts": [
+      0,
+      0,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      0.0
+     ],
+     "exact_residual": 2.3337460894824446e-15,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    }
+   ]
+  },
+  {
+   "label": "lowSlope",
+   "division": 2,
+   "dt": 0.25,
+   "intervals": [
+    {
+     "at": 1.0,
+     "original_failure": true,
+     "events": 211,
+     "debit_credit_net": [
+      -1.123225897280758e-14,
+      3.503485151577794e-15
+     ],
+     "debit_credit_abs_sum": [
+      3.2488912820048883e-14,
+      2.8835436905618556e-14
+     ],
+     "debit_credit_max": [
+      1.7763568394002505e-15,
+      1.7208456881689926e-15
+     ],
+     "unchanged_counts": [
+      0,
+      0,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      0.0
+     ],
+     "exact_residual": 7.728773821229786e-15,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    }
+   ]
+  },
+  {
+   "label": "lowSlope",
+   "division": 4,
+   "dt": 0.5,
+   "intervals": [
+    {
+     "at": 1.0,
+     "original_failure": true,
+     "events": 174,
+     "debit_credit_net": [
+      1.6127617407257555e-15,
+      -1.0698467242698876e-15
+     ],
+     "debit_credit_abs_sum": [
+      1.1337698342499805e-14,
+      1.0103922760036474e-14
+     ],
+     "debit_credit_max": [
+      4.440892098500626e-16,
+      4.440892098500626e-16
+     ],
+     "unchanged_counts": [
+      0,
+      0,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      0.0
+     ],
+     "exact_residual": -5.429150164558679e-16,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    },
+    {
+     "at": 10.0,
+     "original_failure": true,
+     "events": 5528,
+     "debit_credit_net": [
+      8.875695369916297e-15,
+      -1.0192987695224052e-14
+     ],
+     "debit_credit_abs_sum": [
+      1.419256023502521e-13,
+      1.4214292686949754e-13
+     ],
+     "debit_credit_max": [
+      4.440892098500626e-16,
+      4.440892098500626e-16
+     ],
+     "unchanged_counts": [
+      0,
+      20,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      5.018449864573356e-25
+     ],
+     "exact_residual": 1.3172923253077557e-15,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    }
+   ]
+  },
+  {
+   "label": "lowSlope",
+   "division": 4,
+   "dt": 0.25,
+   "intervals": [
+    {
+     "at": 1.0,
+     "original_failure": true,
+     "events": 480,
+     "debit_credit_net": [
+      2.0645416176481133e-15,
+      -3.2118255051154356e-15
+     ],
+     "debit_credit_abs_sum": [
+      2.8237613275598688e-14,
+      2.4642400501197484e-14
+     ],
+     "debit_credit_max": [
+      4.440892098500626e-16,
+      4.440892098500626e-16
+     ],
+     "unchanged_counts": [
+      0,
+      0,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      0.0
+     ],
+     "exact_residual": 1.1472838874673225e-15,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    },
+    {
+     "at": 10.0,
+     "original_failure": true,
+     "events": 12335,
+     "debit_credit_net": [
+      -5.019930517265627e-15,
+      -2.3464034424639327e-15
+     ],
+     "debit_credit_abs_sum": [
+      2.927115304791483e-13,
+      2.9529840081068143e-13
+     ],
+     "debit_credit_max": [
+      4.440892098500626e-16,
+      4.440892098500626e-16
+     ],
+     "unchanged_counts": [
+      0,
+      100,
+      0
+     ],
+     "unchanged_largest": [
+      0.0,
+      8.3201488023054e-22
+     ],
+     "exact_residual": 7.36633395972956e-15,
+     "unexplained_units": 0,
+     "shadow_negative_updates": 0,
+     "shadow_minimum_m3": 0.0
+    }
+   ]
+  }
+ ]
+}

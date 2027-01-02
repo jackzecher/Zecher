@@ -1,0 +1,9 @@
+# T1 · When does a downhill route cease to be downhill?
+
+Protocol fixed before running T1 on 1 January 2027. Parent is [d001865](https://github.com/jackzecher/Zecher/commit/d001865574c36e3cc76370fb464a95a2f78408f5). Stage one only. No changes to the simulator, acceptance criteria or development seeds. No use of held-out worlds.
+
+Replay C2+C7 at 120 m on 281115 and 321492, 332 dates at 25 kyr, native and portable builds. Require each completed bed to equal its previously saved array bit for bit and each original end-of-step warning to agree. Stop on the first discrepancy. Archive selected states on dates 73, 150, 237, 288, 320 and 332 for separate interventions. These dates sample the history and include known challenges. They are not a validation set.
+
+For each ordinary inland link retain the original receiver and original, unfloored discharge through all processes. Inspect both the strict downhill test (zero drop fails) and the original warning (rise over 8 cm). Record entries, exits, first loss and most recent entry among links still failing at the end. Report counts, edge discharge, means of date shares and pooled shares separately. Water passing through many edges counts many times. Partition final warnings using both ends of each link and a separate priority flood on the changed terrain. Distinguish connected sea, ice, spill depth above 5 cm, shallower depressions, changed receivers and retained receivers. A spill height is a geometric bound. It is not a lake observation. No reclassification can remove an original warning.
+
+Test the stage budgets separately from local geometry. Verify routing on selected independent counterexamples. Use the observations to choose a process coupling test. Require a control, time refinement, conservation and explicit negative outcomes. Do not tune a slope floor or mark a channel healthy solely by rerouting, smoothing or changing the denominator.

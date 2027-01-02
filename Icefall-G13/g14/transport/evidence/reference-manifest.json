@@ -1,0 +1,893 @@
+{
+ "matrix": "208bd511ee900ced2e31c5a75417ea692fc3f4588b43325e1e358811543d0376",
+ "cases": [
+  {
+   "key": "281115-draw1-day54-d2-50-primary",
+   "status": "integrated",
+   "report": "85d315344adf09b6496a089f4734cecb4b28c0dafa27457d621ea636cf238370",
+   "snapshots": "bd49dd2d5d5f8180c8a80c7ac2a5abe399ffc26ce2b78e5a1e361510964d3c93"
+  },
+  {
+   "key": "321492-draw1-day54-d2-50-primary",
+   "status": "integrated",
+   "report": "5aa6fcc0ac8ebf9475fc34746094dd6b5d5fff52ae57bec3fa655f63c7b68316",
+   "snapshots": "047b2c1e641b8d56a9354e0a46853a7b3287976d775ba28bae365100ed7772ef"
+  },
+  {
+   "key": "281115-draw2-day54-d2-50-primary",
+   "status": "failed",
+   "report": "0a2d187f5fb6f11b74e5193622960a7192dd95cd497746c123f81a3f2eebebaa",
+   "snapshots": null
+  },
+  {
+   "key": "321492-draw2-day54-d2-50-primary",
+   "status": "integrated",
+   "report": "eda3675a9dc953ed7d992d456b52d0007680915cfa41abdba0e5f9bb59639e18",
+   "snapshots": "bf50cf7f265f6e359bcdeee3cd6a749466583e4af1b3d712f9df3b19e6061ac3"
+  },
+  {
+   "key": "281115-draw3-day54-d2-50-primary",
+   "status": "integrated",
+   "report": "e5c681d5613dadf0f97fd6e714f11448cb7184f95868db60fe9f860cd413eb0a",
+   "snapshots": "4f2bf867d67dc77efa35b7d24c5a1267e92e8e102536eac2a00aac7c28db55ed"
+  },
+  {
+   "key": "321492-draw3-day54-d2-50-primary",
+   "status": "integrated",
+   "report": "9f50851de3ddd9c048374698439ed13b9667cc15bec83dab5c3d6763c09b89fd",
+   "snapshots": "4d34f0daaa8289db939755d32d49e7a02dae9caee25465303ed74430d9d7ff58"
+  },
+  {
+   "key": "281115-draw4-day54-d2-50-primary",
+   "status": "failed",
+   "report": "ae23d822e44de7652a458dd03625a0550a6089168a34162f7aecc8c8373ab273",
+   "snapshots": null
+  },
+  {
+   "key": "321492-draw4-day54-d2-50-primary",
+   "status": "failed",
+   "report": "0074542322f8155aa71610cb2493466371ec8a701e26611f628a5ac6f9721b0f",
+   "snapshots": null
+  },
+  {
+   "key": "281115-peakQ-day54-d2-50-primary",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "dbbf071c299d6fffdce9194019cf90042f577cb797af4158bfd5beef14ddb6c2",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day54-d2-50-primary",
+   "status": "integrated",
+   "report": "594ed5caa257e68827cc4d33fe88b1177339c4c1c64ac6afe86fade68210b53a",
+   "snapshots": "53c6cc0e7f4068390adf2cd62f1042943677a99be3745e686fadc399574cb3be"
+  },
+  {
+   "key": "281115-peakCross-day54-d2-50-primary",
+   "status": "failed",
+   "report": "460be346bd38c1d94ea8317e710d6eb8d08795571f31c4370662d8be46c09517",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakCross-day54-d2-50-primary",
+   "status": "integrated",
+   "report": "fe4dbe31e27fd9961e3cca0576ce4198bcefc562f3d3dc8d47757e3da689b0f8",
+   "snapshots": "b69bf0aa8a0a5209aa261f1175044ee31980fc8f8439915edfa99a1493cf7214"
+  },
+  {
+   "key": "281115-peakProduct-day54-d2-50-primary",
+   "status": "integrated",
+   "report": "015ceade3f7a709d6b8de3d18820aa73c8a3f7d7df66ec3409d05e863147c074",
+   "snapshots": "5ffbdc32287f32b5bcbb93266b9811854c68f845978bea2469e756dc79d67549"
+  },
+  {
+   "key": "321492-peakProduct-day54-d2-50-primary",
+   "status": "integrated",
+   "report": "38c4d6169af6272770a331147183683d2abd7f3a8540c04776a96314340d08be",
+   "snapshots": "2034ce886a4dbc053889dcacd00d50f7b40ef8a61d98589ee1adf7f3034c8935"
+  },
+  {
+   "key": "281115-lowSlope-day54-d2-50-primary",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "4a07ae864bd514196d83bba05d09363d20ff8f89585579d3e3f2a61b829c81e3",
+   "snapshots": null
+  },
+  {
+   "key": "321492-lowSlope-day54-d2-50-primary",
+   "status": "integrated",
+   "report": "0bfbc034886e39a2a3331bf796e6f44306cdf3e8c8d10971df5e61aee5e8188d",
+   "snapshots": "28c7843d309bc58c1252224ea2434dedf5bfbaf50e1b9de9c344df3f79234500"
+  },
+  {
+   "key": "281115-draw1-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "f8ffd59ebf3f503f00672795ac7b403da0f7fa3e9a0658f95abd54d6e33289a1",
+   "snapshots": "a6e9df3c167f477ac202798cc6e58bfb07cad975db1d089e2c9d0663db727f11"
+  },
+  {
+   "key": "321492-draw1-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "1fcb669d96446b1fbca068d378c23b7b25200e58346f357bb80061fa2d269801",
+   "snapshots": "05d47b3021219f800c7ccb0d8bb089dd4ee6ced2574ad975044b760d75f02c53"
+  },
+  {
+   "key": "281115-draw2-day268-d2-50-primary",
+   "status": "failed",
+   "report": "354486ba065aa3bf1ec4b36ff6e50efe2740e964b73d507e94b640a1e6fe4be3",
+   "snapshots": null
+  },
+  {
+   "key": "321492-draw2-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "6a25dba734c9250672d52dd73ad41e70e55a3aa0af2bc84432d74e03c61b39ed",
+   "snapshots": "2f080999a1dff4db80c20354e04e343080967cc89ba064ed88cfff8f1de69fc3"
+  },
+  {
+   "key": "281115-draw3-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "5b2058fbd5db4cbe630003b37b8c4640c5249ef8df841598b7047bec39e9770c",
+   "snapshots": "1d86a8e658b39cc7dee98f7a527f90d6483f3c63e3f99c3015db5ac17f7c8f89"
+  },
+  {
+   "key": "321492-draw3-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "498fc8e041b63ba22567cbdf1967a7eebbd1d77024a4bf1bdc64e03c873493b2",
+   "snapshots": "7c2e89a64eaa693dfbf3c2b30df0dd99fce277b4d760d935e69b0d15decc1819"
+  },
+  {
+   "key": "281115-draw4-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "24413787d31a5108beae5f067055e5f5fc0c3d32678e1000e0014d923c502c1f",
+   "snapshots": "867ae1d1ae64a1b408ed1ddc0c5ec89da570f2e074fc38217ab406c55d7b5dcd"
+  },
+  {
+   "key": "321492-draw4-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "dd1148eae1e2ef4472c3cecd4eef05eebdcc74f86e721cf57b8fb6807d74ba36",
+   "snapshots": "6dd02bcb6851d650930c9b2db559760c16dc38172f90a87435a9e3ff832efc17"
+  },
+  {
+   "key": "281115-peakQ-day268-d2-50-primary",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "da54afd19a72f99fdcc2dda4a467dc5777fc0cdeae5fb75e48e493d36e7cfb7b",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "caf22230f03f44ab831fcb800b1de8c47c7c1e279ae08a74679b34822348d322",
+   "snapshots": "d1f3fbefa25016605b238749dfe9aa0a57d397e8cdfda25ce1ab6a833c9dec35"
+  },
+  {
+   "key": "281115-peakCross-day268-d2-50-primary",
+   "status": "failed",
+   "report": "03a5ec510fd3d6a6a0e7ee5aab1b2c1820337cad7031cfca7f0f106e92455234",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakCross-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "b719f892c8c153c52dc5239b42139b5ae95999f909b72c745e5879888986dc63",
+   "snapshots": "c876fcc1e1c2d71c640d08daf5388e01b0162983ea4485b2edd56eab82639af3"
+  },
+  {
+   "key": "281115-peakProduct-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "9e0644148d8de79d3e7c4882a2b32127770ea9c362382668f7c649f4540a7a87",
+   "snapshots": "1d523ce9a51d9cb79d85188e6de8ada24eae156c15d706ef2d25642b240a74fa"
+  },
+  {
+   "key": "321492-peakProduct-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "a867172070e07fb75eda35fd292e7b33fa3214e5b3bb337fbc874013ae4a950f",
+   "snapshots": "67e7baa0f4b56ac555c5b2c364b6aab1baab4cd8469f0927d327e16061f75bc8"
+  },
+  {
+   "key": "281115-lowSlope-day268-d2-50-primary",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "49e8522b040e5da08bffabb9fcedb18d0a3b9295db879b22a57d3cc4ec3465f6",
+   "snapshots": null
+  },
+  {
+   "key": "321492-lowSlope-day268-d2-50-primary",
+   "status": "integrated",
+   "report": "fe2b7a2fdaf91f73df1ce203f17eb710105f630a21f1a9006bd23bf70a1baa82",
+   "snapshots": "ceb63725fa7f4267b710cb102fc130dd2f09bf80d8712cfa8300c0e0e585a566"
+  },
+  {
+   "key": "321492-peakQ-pool-d1-50-mobile",
+   "status": "integrated",
+   "report": "caabc81b14445876986e888d54c3f13673751372bf6c57c8530be82c11c98af4",
+   "snapshots": "f54ee715400942e202999840c3da678e67405ed6f2bd950e79b50c9877e2c2fd"
+  },
+  {
+   "key": "321492-lowSlope-pool-d1-50-mobile",
+   "status": "integrated",
+   "report": "5009c7c9eed19c38fd69760672ed2dfaf077e8fac226a0c41660f4dec6bb7cae",
+   "snapshots": "3e81dcb6c0d8dbffd6381e8211e8e41297e7a0cad37941ff8145190b37b301e0"
+  },
+  {
+   "key": "321492-peakQ-pool-d1-50-fixed",
+   "status": "integrated",
+   "report": "a01b9915f41e14b8021c875056c658b863477a34bfb10e9c5cc4fc70dba6d9d4",
+   "snapshots": "70adff8d988c903b68e648991211acf048117ad365ee378b3d9b8d747fb36ee7"
+  },
+  {
+   "key": "321492-lowSlope-pool-d1-50-fixed",
+   "status": "integrated",
+   "report": "3458ed3b62d12a7265918e96addaf542f420e90a5efb1dfb7423e84ba0713806",
+   "snapshots": "f7f33171237ac61abbde86c6fcb285947a1a1f897c45ab98bf224967dd22eeb0"
+  },
+  {
+   "key": "321492-peakQ-pool-d1-25-mobile",
+   "status": "integrated",
+   "report": "0aff5ff4f12f70cbe7858928517e11cdaf60ed792adb2fce30dd0c8edecb2015",
+   "snapshots": "c38ef11c5a02597403071a587d3714bec020715432866da466806f924c1e1a04"
+  },
+  {
+   "key": "321492-lowSlope-pool-d1-25-mobile",
+   "status": "integrated",
+   "report": "bb3703c40c9db72d71b06fa3c2830cf32c1e8fe3de2fb18361a4ed8c6318eaaa",
+   "snapshots": "86879ca19efac4368c4291426a048cb0f1f27071922f1695438510d81e6319e4"
+  },
+  {
+   "key": "321492-peakQ-pool-d1-25-fixed",
+   "status": "integrated",
+   "report": "015173cb5a38420fabe780f5ec0931b30079b9043ff3f9eb08a63371d5198624",
+   "snapshots": "aa2c146140def6ec79d22e9f52fadf3ce402d883c7c0eaf5d0a96f45cae20e5a"
+  },
+  {
+   "key": "321492-lowSlope-pool-d1-25-fixed",
+   "status": "integrated",
+   "report": "328a35c8653cba2f195f08e6dd378fa32b4a09d64dccb89ee7354b5a0d77be89",
+   "snapshots": "bcb761701817d8f5c0617ae5a0c9e96bb5cb1083d5ed9fb0664427053cf4b1a5"
+  },
+  {
+   "key": "321492-draw1-pool-d2-50-mobile",
+   "status": "integrated",
+   "report": "98d98fd95f3366e31211452f96e4cbe341d30dad1d415705f26c4ec65b975ccd",
+   "snapshots": "2bd256e6a1ab86a28fd48c2160a97f5f7a9490af14f76b3192ab40626394db17"
+  },
+  {
+   "key": "321492-peakQ-pool-d2-50-mobile",
+   "status": "integrated",
+   "report": "005a095cc03f67da70ded913e6cef6206fa7eee90c41a5a6117d40d38340608d",
+   "snapshots": "b76a178acc45a7ed04d6406a34261895062713680e614ba92b829bec4420c177"
+  },
+  {
+   "key": "321492-lowSlope-pool-d2-50-mobile",
+   "status": "integrated",
+   "report": "86233ef10a080b9cee06a0b48736a403144bb9c9706abb1a092e67957cd25ee0",
+   "snapshots": "0a318d4bb05c30a1b8d26f3e493cd0e97f6325f400fdbc8e1e0832eebc6c7c9c"
+  },
+  {
+   "key": "321492-draw1-pool-d2-50-fixed",
+   "status": "integrated",
+   "report": "53fee813347ab3e9c5a87bc034cbdf198764a48095d76aad834260daf9a89d69",
+   "snapshots": "76af444a144377e5689f4162e2c65a1daa0b7075331655de90685e53aa67cfc8"
+  },
+  {
+   "key": "321492-peakQ-pool-d2-50-fixed",
+   "status": "integrated",
+   "report": "c72743aca534007355554b6ed57420b846afd022917d347605259fd87ab18909",
+   "snapshots": "2ef15f3f07c66c14b937b0569eaec69cd053b1b8e9cb51e88f8cfa3deb0e3572"
+  },
+  {
+   "key": "321492-lowSlope-pool-d2-50-fixed",
+   "status": "failed",
+   "report": "1930733ebf508635783bac5ea57cc246e643c81d8da802ce026c2d5547f47b91",
+   "snapshots": null
+  },
+  {
+   "key": "321492-draw1-pool-d2-25-mobile",
+   "status": "integrated",
+   "report": "839319192af237c15e0981288fc23fdc590c15c3fcc07500dc9f43c1595d1ee4",
+   "snapshots": "9a31c12eef65514d88c53925cbc058c6a8a66cab40713e37a8ee73143b14e6ed"
+  },
+  {
+   "key": "321492-peakQ-pool-d2-25-mobile",
+   "status": "integrated",
+   "report": "851d97f8b18b7d6842ac1581cd15736af7f845b0f486ed39fbb346ea2aab650f",
+   "snapshots": "fd1e25b5f272edf3a27ef80bc9ba65eb88e6c42b3c98350683cd8fcfe8152d8d"
+  },
+  {
+   "key": "321492-lowSlope-pool-d2-25-mobile",
+   "status": "integrated",
+   "report": "dc54737c446ad1e134a73727be7e12260691edb33cdd3038a6e9bf4566bfebde",
+   "snapshots": "4d67449d6a81bfbb4981c06b275090c54e1da2a7ff527eaaac94b421f0905967"
+  },
+  {
+   "key": "321492-draw1-pool-d2-25-fixed",
+   "status": "integrated",
+   "report": "10e58709caea919b3cdb1ab40f57c8659f534490fa561b19754295693070da00",
+   "snapshots": "72f4a07efa101e7a631f22fc6529abd13e1f203e1a15e561632f932cb9eb3f9c"
+  },
+  {
+   "key": "321492-peakQ-pool-d2-25-fixed",
+   "status": "integrated",
+   "report": "156b69940072a1e84538d9f82e9489c9b0bbbacf56ba3b029c6e7b0f79a22719",
+   "snapshots": "ad51c9d79a9fe909a540155e19ce2ace6c47bcc40a6d467a0161e1bf9be32b75"
+  },
+  {
+   "key": "321492-lowSlope-pool-d2-25-fixed",
+   "status": "failed",
+   "report": "b82d69d75a65c18a661e292c6b0df1b4d46b6f9a5f5e2f03b61e96cebfc49e49",
+   "snapshots": null
+  },
+  {
+   "key": "281115-draw1-pool-d4-50-mobile",
+   "status": "failed",
+   "report": "0b2ae6fbc2f4bc3e0ce4461b4bded21c8d56ffdd87ca4c1e5928b7aa71b1241a",
+   "snapshots": null
+  },
+  {
+   "key": "321492-draw1-pool-d4-50-mobile",
+   "status": "integrated",
+   "report": "f178123ed6bdd638883bbdd67f1155a61a153846de8f2c52e4173032ed5bdaec",
+   "snapshots": "c098358f06446eec1adf9160f9b1c4eff5cdc3990b329a567773786c54d6cfd4"
+  },
+  {
+   "key": "321492-peakQ-pool-d4-50-mobile",
+   "status": "integrated",
+   "report": "35ffc756d5d6a65cd20747f887687bf7ee583a98f29d9a1aabf40c5de5d3b529",
+   "snapshots": "766a26f5a7eff1c7d2577c33137d004aed171281a2dbb1aa765cbdab3e6324b9"
+  },
+  {
+   "key": "321492-lowSlope-pool-d4-50-mobile",
+   "status": "integrated",
+   "report": "d6db55d0a4086902116fa2c40aa30d8967f008347bc4223d3711f21db2ab219f",
+   "snapshots": "b86ecefcb468015f4066a1c3803cd9a20a112f809985077bf028b87a57e155c6"
+  },
+  {
+   "key": "281115-draw1-pool-d4-50-fixed",
+   "status": "failed",
+   "report": "ad90eec9c5cba8033ce5e9bbdb193126b1c6fe31670b8a1f94d586f22bff7b19",
+   "snapshots": null
+  },
+  {
+   "key": "321492-draw1-pool-d4-50-fixed",
+   "status": "integrated",
+   "report": "c24cbbfd2104cc86032514aa3b913fcab2a792cd9499286f09a6e28006914d83",
+   "snapshots": "10ae679bc6147fc615496e1b2ab7655b6eb524712123ebe101b46fe48976bf39"
+  },
+  {
+   "key": "321492-peakQ-pool-d4-50-fixed",
+   "status": "integrated",
+   "report": "3298be8a7749a0887f10d1c630c55207db6c907d3705c24ada0f33ce4f290365",
+   "snapshots": "e9c09ba221e6a6b2a07f5ca5e74732a8c7f2ee914aa193cbb471e4a95546c878"
+  },
+  {
+   "key": "321492-lowSlope-pool-d4-50-fixed",
+   "status": "failed",
+   "report": "af38f0615700ea4281769d1e6f9ff8ddfa44c43ab717b5f3fe86605ece7b5bf5",
+   "snapshots": null
+  },
+  {
+   "key": "281115-draw1-pool-d4-25-mobile",
+   "status": "failed",
+   "report": "b3728dd65ff013860f8033ed64554d295fbea3ffa43932719d1c544617c5aa5a",
+   "snapshots": null
+  },
+  {
+   "key": "321492-draw1-pool-d4-25-mobile",
+   "status": "integrated",
+   "report": "a4a305c7a5c576ffb22590470996dfee2b2248fbc8f5c0c16d8cb416777e97c1",
+   "snapshots": "c64068c8b56776a9ed182744e3378fb318d1ab575982df3031a87d24e687d04c"
+  },
+  {
+   "key": "321492-peakQ-pool-d4-25-mobile",
+   "status": "integrated",
+   "report": "9c68c39f484c6768fd78ecadaef56397e10baf3be8c1b333a8e06415717337c4",
+   "snapshots": "908a6bd60e1a1d587b90ef75caaa5d843e91810984deed1a2f88a21c9a3d374a"
+  },
+  {
+   "key": "321492-lowSlope-pool-d4-25-mobile",
+   "status": "integrated",
+   "report": "5f609bf93e559b2fc80269f56e11007c122f534f05e5ae8db49930aef5bfbce5",
+   "snapshots": "a03ce5c7b1d16e678a65d3e1edd9c225a64ae1bab66f50e4bf3d1319eaebcd15"
+  },
+  {
+   "key": "281115-draw1-pool-d4-25-fixed",
+   "status": "failed",
+   "report": "119bf527c201d5d658373178754c2ede4526f0c3248f8e53309f652852403596",
+   "snapshots": null
+  },
+  {
+   "key": "321492-draw1-pool-d4-25-fixed",
+   "status": "integrated",
+   "report": "6ef7a6429092e9ffc5f2ac50f055563ad72928e359ef5412c234cb0869fcbbb6",
+   "snapshots": "505a3ae54cc7325164270618d132f89b4d83f3327cdae3a190b90a70d975512a"
+  },
+  {
+   "key": "321492-peakQ-pool-d4-25-fixed",
+   "status": "integrated",
+   "report": "422f06f8a44752b6ab12cc44bc5dc0f495a26f3d91673e0bde122c5734d967a9",
+   "snapshots": "eb433dad7412120496e56e9c291c2d6ee6f313802c4620c66b74e47747279ffc"
+  },
+  {
+   "key": "321492-lowSlope-pool-d4-25-fixed",
+   "status": "failed",
+   "report": "bc8389737888a2bceaa5a2705d13186391ebda03e6b559586ac33eda432d8a35",
+   "snapshots": null
+  },
+  {
+   "key": "281115-draw1-pool-d8-50-mobile",
+   "status": "failed",
+   "report": "2faa9baa4b958bb3a0746a66df1629f29364c365e58ec49bea05474d8ce079e6",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-pool-d8-50-mobile",
+   "status": "integrated",
+   "report": "344d99c830e723cd79ec4ad4d6fdc74199ac4d5a3db274e63acdf4c86782d7dc",
+   "snapshots": "8d281f2dfcbd62bed301e23410e9c32b4960bd0151d98b26964be4b951d8a3cf"
+  },
+  {
+   "key": "281115-draw1-pool-d8-50-fixed",
+   "status": "failed",
+   "report": "bc94815c43fb952802fed35e8262d93f64fdd1bc1b2b37e53126e84ea05ddb25",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-pool-d8-50-fixed",
+   "status": "failed",
+   "report": "f4511b959a3217aacbabf2998efd039a2cdaf3e857824d336f7c20bbadac047a",
+   "snapshots": null
+  },
+  {
+   "key": "281115-draw1-pool-d8-25-mobile",
+   "status": "failed",
+   "report": "074d16d3b3425b44fc531449e5f6fa007d4f69a82ca8b6e2d455310facd3d352",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-pool-d8-25-mobile",
+   "status": "integrated",
+   "report": "f040b6a4d6318f28baa256d39fdffd54d91dfb303b3ce701fe9b0d2897d550a1",
+   "snapshots": "4b00c78d67b8a0eba949aa9536984f5e1a842cb5a8677093ab11cd3bb46c7925"
+  },
+  {
+   "key": "281115-draw1-pool-d8-25-fixed",
+   "status": "failed",
+   "report": "5d9346b651a9cf84c2305a866300b2f1ae70b4cad3428fc007dc51b5a60f5175",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-pool-d8-25-fixed",
+   "status": "failed",
+   "report": "7ca70a62f3e31ffc91739f7d75105d39dad1aa118a92957a2827dca1b1a2d2d9",
+   "snapshots": null
+  },
+  {
+   "key": "281115-draw1-day268-d1-50-native",
+   "status": "integrated",
+   "report": "f10a8f9a94bf5223c7b0ff89e65d3a5ee7a93379c6163efc15579da123177f7a",
+   "snapshots": "a9839e1276a26ba1924c0c394451f4baaca1f66a9043ef6bded953b0dbb37927"
+  },
+  {
+   "key": "321492-draw1-day268-d1-50-native",
+   "status": "integrated",
+   "report": "ae9d5c5fd5d11eaaf0c736a6e4660500480ac304bd095274f5e2e9711404b586",
+   "snapshots": "1b9a656a621252af95062b823fe45802cac16f5eafc8ad75b2cbc0b6ce8a76dc"
+  },
+  {
+   "key": "281115-peakCross-day268-d1-50-native",
+   "status": "integrated",
+   "report": "65ddc3cb39610fab2c6566ccf5f24247133e219821861614f9b23f1e89f51133",
+   "snapshots": "7622d09956b7bbc6235108e2ae0ceb64d73c82c432529534160de4543a3a5c4e"
+  },
+  {
+   "key": "321492-peakCross-day268-d1-50-native",
+   "status": "integrated",
+   "report": "a948708530f9287531d675fee685b3a457a58b43e2d5dcc3fbac00cfff5f88fc",
+   "snapshots": "65ff5421e7cd13aaf4293e3992d0c05fbe6ba0452f5dccd6a78d078d7c10053a"
+  },
+  {
+   "key": "281115-peakProduct-day268-d1-50-native",
+   "status": "integrated",
+   "report": "73df5c438a30908ac2d0282a9119005d43dd5f940afd02c36f5afd92512a3702",
+   "snapshots": "64b7b2fd88584ae51a2bb6a076eefa01ff139f89753e7ad0a161f5b01379ebf6"
+  },
+  {
+   "key": "321492-peakProduct-day268-d1-50-native",
+   "status": "integrated",
+   "report": "295d9a0594d09518c851edf36f0f25a2dcae4fbb33a16614d2789a3d5ec8a73d",
+   "snapshots": "0fe9e988d70c0b5ec8c64b8d6aef21453c5c107db82a53dd16e52ec4b27d8295"
+  },
+  {
+   "key": "281115-peakQ-day268-d1-50-native",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "21c11d60c6296ae5a3bce36987fc23a32033aa6bf1de1fd0fb8048d4bb7cb237",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day268-d1-50-native",
+   "status": "integrated",
+   "report": "392d0ac25cb98f47600acc42865d2d41f1c419ba71693e565290b397c7cfbe33",
+   "snapshots": "ac4499f86fe57062be97f0074634358715c048121a259b9a0e74083713eb774f"
+  },
+  {
+   "key": "281115-draw1-day268-d4-50-refined",
+   "status": "integrated",
+   "report": "421da52e8b0f3e8c82af101c7744ae3bf2427eb8dc9baf01c168cbaa14bbea40",
+   "snapshots": "ae516c797e0b09f64a972aeb1c3eae79ec4f9f776c5a5fa8a7dc62d946eb2904"
+  },
+  {
+   "key": "321492-draw1-day268-d4-50-refined",
+   "status": "integrated",
+   "report": "6b818d6b751322971787570a4a525a528d1778e2fc229158753bec5e6fa0d5bb",
+   "snapshots": "06fb59a46200a41a4b64418ce94342e0540d03c6f3ac694e1ebd9716e420c556"
+  },
+  {
+   "key": "281115-peakCross-day268-d4-50-refined",
+   "status": "failed",
+   "report": "da3abab05ffac32e07e63391a914355ae6fafe6f637db3dcc9b943dc522528a9",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakCross-day268-d4-50-refined",
+   "status": "integrated",
+   "report": "d09bce47220d8874bdf61d8e06b9dc7fe17f4d3afd83839935d73582ce3b747c",
+   "snapshots": "ddaf48001fc6449a05a9e740ab0998822fec7bb877a5d7f3631fe8694d958bca"
+  },
+  {
+   "key": "281115-peakProduct-day268-d4-50-refined",
+   "status": "integrated",
+   "report": "88e1dc0207ded073595e2a32c532766946c4e145f30c54897214ed9359ca854b",
+   "snapshots": "41a55dd9606d413b766d8d5d22f78f340a968f10aabdae6f412a7c0fe8004a03"
+  },
+  {
+   "key": "321492-peakProduct-day268-d4-50-refined",
+   "status": "integrated",
+   "report": "210ab4b4fad2ab4c6087f0f58edd1fd342eb3eac89c4d3ad394dfcb7bc2bc818",
+   "snapshots": "d5548d902963d53e6e06183e99fb3dabf3e79b087b625b74488fda5483a2b11c"
+  },
+  {
+   "key": "281115-peakQ-day268-d4-50-refined",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "0d1a295745f7848d7b8e0d7c6d9e71ff8f29a72375c927bda38d585d2ca9ca6b",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day268-d4-50-refined",
+   "status": "integrated",
+   "report": "cb0d1039ed159f910b35a35d792a401289ddc76c72622189e6467138de109e1c",
+   "snapshots": "46c4d9bc55c88c0a28900df40f557f5377f1778a48a93f23a077b147a58b064d"
+  },
+  {
+   "key": "281115-draw1-day268-d2-25-clock",
+   "status": "integrated",
+   "report": "8736df00bc8cff13e19073a0b3280d27d91b125b304c006b759d00179f601492",
+   "snapshots": "6edc427310af386b3f5fc665cb20caceb021a07c17ec52777ef6966e9db73dfc"
+  },
+  {
+   "key": "321492-draw1-day268-d2-25-clock",
+   "status": "integrated",
+   "report": "7c1c4c3f1a2cb0cf6322612b149cb53e51995e9c1edf0557f474eb9b25885283",
+   "snapshots": "ead8bf02cf1aa4195719e78cd42d35440e6746ab8efc90ae0238c3353fcbba95"
+  },
+  {
+   "key": "281115-peakCross-day268-d2-25-clock",
+   "status": "failed",
+   "report": "c86dcfd20e10bfc287741f545a78e828149b2e22158056dbc2f3a189126e1cf1",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakCross-day268-d2-25-clock",
+   "status": "integrated",
+   "report": "20ed03acc2fac06b10b39b6bd883b66fa22a5d1b646e360b1b7658346878eb5c",
+   "snapshots": "917becee69e5b3f05f8ceb67c03f6e4492cc13102a9834e06c1d4a675b6dd4bd"
+  },
+  {
+   "key": "281115-peakProduct-day268-d2-25-clock",
+   "status": "integrated",
+   "report": "ce6e725005241982929f09c09285e6cb38e64dd19368e38e17fcd2875599859a",
+   "snapshots": "0bb3f3037e60669396717336ec963500dec1c73996274e6e6421730b6b2d4643"
+  },
+  {
+   "key": "321492-peakProduct-day268-d2-25-clock",
+   "status": "integrated",
+   "report": "7237d41ea00f0f20dfcf0d4ea0f903f9ea8abed9857377f6bd420d4ab42ab99e",
+   "snapshots": "f5e8d0eede9dcfa2d36f478dd7f49e8853a17002797688eed76a31517cbab1ba"
+  },
+  {
+   "key": "281115-peakQ-day268-d2-25-clock",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "365c1214f35055dc8c88ba91647e319d2b130aaf81eac5095c814ecba57ce4ae",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day268-d2-25-clock",
+   "status": "integrated",
+   "report": "64e918f4d8cfeef2ff84588ed2acd368b745fa0f27394d5f2266c271764d1614",
+   "snapshots": "d46a0c8d20f08bbda414dd8c2fb5744595c799e621ef85b9266fa2525a0d10ca"
+  },
+  {
+   "key": "281115-draw1-day268-d2-50-reverse",
+   "status": "integrated",
+   "report": "bec6db733e5be8c1bd395bd7edca78f5c675282d8cc401d0d90acbce6e8fc1fe",
+   "snapshots": "b0777209b1f20d77ca0fcd6556002807d78b366dfcae6de035d573559ec0a3bd"
+  },
+  {
+   "key": "321492-draw1-day268-d2-50-reverse",
+   "status": "integrated",
+   "report": "ea1bcc1b01c2c6b28a0af1554bfcc4b25f9cbe4ce87cd0f7806bfa7d79da791d",
+   "snapshots": "f271723c9294c2a60da0e326c91763cf6b920a16b25365b7005e4918abdbfed3"
+  },
+  {
+   "key": "281115-peakCross-day268-d2-50-reverse",
+   "status": "failed",
+   "report": "808f28dfe93cb148dff586c5525d160a370ffd019bf51611ac7bc9cec3a9c7d6",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakCross-day268-d2-50-reverse",
+   "status": "integrated",
+   "report": "8d5bd627248290d4ccfc30622ff9c61680584b7b7c5c4027d3f0c985c95641dc",
+   "snapshots": "729356e6dfa444b02815f37dc1b161e1d285273854fcc22a2729b869bfd9f0d9"
+  },
+  {
+   "key": "281115-peakProduct-day268-d2-50-reverse",
+   "status": "integrated",
+   "report": "0fb180a2dd13df78d4b75cc06a2bf801712c01cb89ab06d4c2ce566c65c5ae20",
+   "snapshots": "4b12434ea35c2bb3ca79cb289deee58c30a5795cd16b1008a2b42863260e3f21"
+  },
+  {
+   "key": "321492-peakProduct-day268-d2-50-reverse",
+   "status": "integrated",
+   "report": "d19883cb9ec7947c09ef1538255d27d2dde918bc24c7a9e9e43461dad399305b",
+   "snapshots": "9cf56fb52b93fac6ead43cbda5126221bc089217cc210ba154c0440777f5e9a4"
+  },
+  {
+   "key": "281115-peakQ-day268-d2-50-reverse",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "11012ec15270e533e69b36714ccdff847dc5e33f85070c9e96f7a0ee42780134",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day268-d2-50-reverse",
+   "status": "integrated",
+   "report": "358d58afaef9890ba7f0b8d3f0236d7cb4875f50123c15c711e55105231f81c6",
+   "snapshots": "92be70ab1dd97570150c7df4473d4b2e8fbd9a7d170b201a00df269e59a53e0b"
+  },
+  {
+   "key": "281115-draw1-day268-d2-50-fixed",
+   "status": "failed",
+   "report": "19371b2d4daa4edc4333261c8586f36ac767aa125f805b2db539c3bf2e244684",
+   "snapshots": null
+  },
+  {
+   "key": "321492-draw1-day268-d2-50-fixed",
+   "status": "integrated",
+   "report": "2bd1be7e51c0f1898b4f66e5ea2cf41e53d94d5c91dd72955d48b79fde7c7cfe",
+   "snapshots": "5ed9fd662e82c7838072f1d1c8c391b269d28e63dbcce191c098a3e9e05ba14c"
+  },
+  {
+   "key": "281115-peakCross-day268-d2-50-fixed",
+   "status": "failed",
+   "report": "421a59a5c934909ff9e56bb2b2db5f1352c1b613f3d37d00ebb1a88ba7841ba0",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakCross-day268-d2-50-fixed",
+   "status": "failed",
+   "report": "52aa3dcbad5c415411e2f20dd70c9152127ff1a1fc9dda68adbf6e68a1a8ad4c",
+   "snapshots": null
+  },
+  {
+   "key": "281115-peakProduct-day268-d2-50-fixed",
+   "status": "failed",
+   "report": "4cf9e576d8d9f6c10bb8040d603a686345ecb8ba1621abc7397d4b67f8125cd9",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakProduct-day268-d2-50-fixed",
+   "status": "failed",
+   "report": "4a6baeefe552de62edfc4e35fc7e0ea032df359bfaee2dd945c918b3be9cdd5f",
+   "snapshots": null
+  },
+  {
+   "key": "281115-peakQ-day268-d2-50-fixed",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "5fd4f0ac7a226c600d83a894d09e68d5866df65ebdd1f58637a6f7565a1ff097",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day268-d2-50-fixed",
+   "status": "failed",
+   "report": "90a2465278a9810648298efe04d3674610b550587c956508c5ba71f2137aa65c",
+   "snapshots": null
+  },
+  {
+   "key": "281115-draw1-day268-d2-50-quarter",
+   "status": "integrated",
+   "report": "ba37443e2f8f0ec592fe5f6f2df42c2f5322fdbb037482de2cb201e7a2994f1e",
+   "snapshots": "30b47095fd56348e9f68e1adc3fc9da16e6e1286f55a1a5c23a776efc5715995"
+  },
+  {
+   "key": "321492-draw1-day268-d2-50-quarter",
+   "status": "integrated",
+   "report": "82716252ad194c665e80fd9c66ba79469040ec6a0ee008a43aca2d60f5850381",
+   "snapshots": "a225621e2fb3b537f3912ca91af9d814aad1dd4a78d330c4a4bdc81795fc94f2"
+  },
+  {
+   "key": "281115-peakCross-day268-d2-50-quarter",
+   "status": "failed",
+   "report": "11771ad19ef41134cb3fc243d09b2cda130e98dbe17abbc33ead565320d5583b",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakCross-day268-d2-50-quarter",
+   "status": "integrated",
+   "report": "ff238f977cabc25449e3ae221d7eabcfbe18288f83eb5ff2401ea196892a15cf",
+   "snapshots": "bfe5e8e574ff6cf3fc125b3f069418da057031746af83ce057336d86e2b672c0"
+  },
+  {
+   "key": "281115-peakProduct-day268-d2-50-quarter",
+   "status": "integrated",
+   "report": "7142e17fee899dc9bd655243a72e2afc9b529c4f4c1d9ced6bb148684d480ff5",
+   "snapshots": "645fd499faed61c53222a6e481bd714c0e845c3220146db3b6d090890b993c6d"
+  },
+  {
+   "key": "321492-peakProduct-day268-d2-50-quarter",
+   "status": "integrated",
+   "report": "9338980494cc27e0f108022d584c4ce37be45b27c9e3c4992ab9aece81254be6",
+   "snapshots": "9d5e2739cfb3d6a840f0910e22e1154cf93d688532485f5606066e8fa7994f68"
+  },
+  {
+   "key": "281115-peakQ-day268-d2-50-quarter",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "72876cf5bde08ac359b8062a2fc42670ce5e969c0fc9f666ba910d5e045314ad",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day268-d2-50-quarter",
+   "status": "integrated",
+   "report": "14915353a0abb33a8d4d34b6a1414909a8f50df3c336be10495117d64cf4e9d9",
+   "snapshots": "cdf154251e921ae66fd689b63a2d33e437eb2cdf4468c30e54de80a55f9e5dd7"
+  },
+  {
+   "key": "281115-draw1-day268-d2-50-fourfold",
+   "status": "integrated",
+   "report": "88cfd5b17d61cbc4119d02e80627a5255dbd54521583cb44fd4e16c77b452625",
+   "snapshots": "32f3c721602d4eb553f759c8fde1611754994200d2d74671f042d2775eb9caff"
+  },
+  {
+   "key": "321492-draw1-day268-d2-50-fourfold",
+   "status": "integrated",
+   "report": "5553b07e1999b23f80fcaf7abf204485a7aa87afd36f82a0daa4bcf320eb96e6",
+   "snapshots": "4bfd21270c71554329d46fafb00c25ad5b14086e147fd3446c730cb78b70578d"
+  },
+  {
+   "key": "281115-peakCross-day268-d2-50-fourfold",
+   "status": "failed",
+   "report": "89a4f1a72bb050db750bbaff460da55f1181eca0a6584d1f98a2bb4c9fdba94a",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakCross-day268-d2-50-fourfold",
+   "status": "integrated",
+   "report": "c418fcbcb68a0cce718f21aff054365ff0dfdd9a2f2f36c144fc59610b35c873",
+   "snapshots": "654cf58a9191c490a999becd71cc2f37dbd4402204d546e0f23ed9e206fb9dab"
+  },
+  {
+   "key": "281115-peakProduct-day268-d2-50-fourfold",
+   "status": "integrated",
+   "report": "9f0d086f73b573f85516fee295da6a9abcfe1b8f4d51ef1c3763edaa3f936447",
+   "snapshots": "9122a527f5076932874d698a0633acfda3d6495b351bc5704ff1d0c676543bee"
+  },
+  {
+   "key": "321492-peakProduct-day268-d2-50-fourfold",
+   "status": "integrated",
+   "report": "96489a8ff78b1580501f9479ca675592fd2520314dd0280c62832d9e0875855c",
+   "snapshots": "54a86295358696d2e42d5f680a7db2a8cb0d6892e299f1f9a954bc3eb4c8f1ae"
+  },
+  {
+   "key": "281115-peakQ-day268-d2-50-fourfold",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "77d3b73c95d9020ae58d40dde160d2e924f9bb5c164270795852091084da840c",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day268-d2-50-fourfold",
+   "status": "integrated",
+   "report": "ce88b1005219ad3397579955c07852ce377c84e967b49f231d7ee18aee95f551",
+   "snapshots": "8025bbff2c8ccf0a352eabee93b18ae51057f56c3c73b5152025adcb516204c6"
+  },
+  {
+   "key": "281115-draw1-day268-d2-50-outer",
+   "status": "integrated",
+   "report": "e66d851737b63f96b95fc8fc4023ee744a250e3d405ebabba032f4e1a5822df4",
+   "snapshots": "9089bc5817792ff9a05ff87d22272034021b256fda9c365441d42564486524a4"
+  },
+  {
+   "key": "321492-draw1-day268-d2-50-outer",
+   "status": "integrated",
+   "report": "46488fe998b5a44e2e4eef9de35c533bda37d85b667cd72fc05487b103b7ccf4",
+   "snapshots": "b25fa7d9a373e436f8d3d47573bd0660f880906a5c75cfe098406289f7afca92"
+  },
+  {
+   "key": "281115-peakCross-day268-d2-50-outer",
+   "status": "failed",
+   "report": "94e0c156caeac2ecd61d9a4e8a2df346d6138d0a2abfa83d2d1af86559414e5e",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakCross-day268-d2-50-outer",
+   "status": "integrated",
+   "report": "4c6805036f0d3f9b453a8841fd18db9745a10fdf2065c7dbceb3393dd17562e6",
+   "snapshots": "51d1a0c55443d4059a602e4affc83fe378a59dc5735d0787ff16328f2cd800cc"
+  },
+  {
+   "key": "281115-peakProduct-day268-d2-50-outer",
+   "status": "integrated",
+   "report": "43c1eedd553ec35d16e3e8d8ef52f7f23811f4bb472a852655e72fcb370be2d3",
+   "snapshots": "54e178ec61b77f5239bcd5bdf3caebce0b1cdf578295e4ebef2c086f696953f7"
+  },
+  {
+   "key": "321492-peakProduct-day268-d2-50-outer",
+   "status": "failed",
+   "report": "fe4163535157418bdbce3095c5e99d28c0fbbd4c0f43a10a4db9ec8ceae4867c",
+   "snapshots": null
+  },
+  {
+   "key": "281115-peakQ-day268-d2-50-outer",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "3ae5e23e6f0d53374eb7cb3c51c13cc265742176a91c92f579c3b1e7a3d08c9b",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day268-d2-50-outer",
+   "status": "integrated",
+   "report": "06f9b136f30bed0696a61392b3912d3eaf5bec27deaa216957561975d6756d22",
+   "snapshots": "71d4b693002f2b7f66830d506c9ddec46c1585f7889c0700429b09e6b767ef4d"
+  },
+  {
+   "key": "281115-draw1-day268-d2-50-permeable",
+   "status": "integrated",
+   "report": "cdbd76eb1d4a5fe1986d7111086111f5b2f5cdeb3baed2e8d794c1b36bb507e8",
+   "snapshots": "a6e9df3c167f477ac202798cc6e58bfb07cad975db1d089e2c9d0663db727f11"
+  },
+  {
+   "key": "321492-draw1-day268-d2-50-permeable",
+   "status": "integrated",
+   "report": "11ab3884dced98943464eb71685612ac7470ed89a9cf99758144ab602c41ffc8",
+   "snapshots": "05d47b3021219f800c7ccb0d8bb089dd4ee6ced2574ad975044b760d75f02c53"
+  },
+  {
+   "key": "281115-peakCross-day268-d2-50-permeable",
+   "status": "failed",
+   "report": "27d698a7b7d31e0ef707f26ccc8e7f1bc5f77c7b7bb62b466e68cfa7fff1fcf4",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakCross-day268-d2-50-permeable",
+   "status": "integrated",
+   "report": "d145df33bc3627ed226648a4d765f4ec1ca05c2c16b2741318d64c65f7a7ca99",
+   "snapshots": "c876fcc1e1c2d71c640d08daf5388e01b0162983ea4485b2edd56eab82639af3"
+  },
+  {
+   "key": "281115-peakProduct-day268-d2-50-permeable",
+   "status": "integrated",
+   "report": "951ff2b2bd0056941ebec63080ede5e3fc32bae69b53a6b01d722b0a54fe6f84",
+   "snapshots": "1d523ce9a51d9cb79d85188e6de8ada24eae156c15d706ef2d25642b240a74fa"
+  },
+  {
+   "key": "321492-peakProduct-day268-d2-50-permeable",
+   "status": "integrated",
+   "report": "421dd8cf056e057533a048832ed47efa1362ba1bd8458c38a9596b609ad75e24",
+   "snapshots": "a2c2a2a10acec3cc6769ed571b5f2344f53d5c440284bbdb9fac607745881e3f"
+  },
+  {
+   "key": "281115-peakQ-day268-d2-50-permeable",
+   "status": "no gauged ordinary upstream crossing",
+   "report": "5ab213746a2442a072277c8cd294b5d13de2774c2cb08ef59b1f9b018d139794",
+   "snapshots": null
+  },
+  {
+   "key": "321492-peakQ-day268-d2-50-permeable",
+   "status": "integrated",
+   "report": "3e73555ff135739fc0fdcde59f6912b68286e0706d381b32a040443c9e117a9c",
+   "snapshots": "3f193d409e5c428126892c151c109aaf013b2f9e32e4a58258aaa46832dbcdec"
+  }
+ ]
+}
