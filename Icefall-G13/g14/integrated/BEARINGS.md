@@ -41,3 +41,14 @@ for s in 321492 281115; do
     cmp "$W/$s-bearings.json" "g14/integrated/i4/$s-bearings.json"
 done
 ```
+
+## Recheck without soil or calendar inputs
+
+[The native observer](bearings_native.py) uses the same measurements and independent assembly from the formation state and the potential forest estimate. The day 1,095 pressure is unrelated to original terrain gradients. It is unnecessary in this variant. Both I4 repeats recovered all 40 positions per island, exact counts for the opening slope and cover classes, and the pooled and within-cover statistics on both margins (relative tolerance 10⁻¹¹, absolute 10⁻¹⁴). The paired observer also requires post-movement directions to exist, a condition that removed no samples here.
+
+```bash
+d=g14/integrated
+for s in 281115 321492; do
+    python -Bu "$d/bearings_native.py" "$W/head" "$s" "$W/$s-opening.json" --reference "$d/i4/$s-bearings.json"
+done
+```
