@@ -134,18 +134,6 @@ In one step the engine first marks which points are sea. Slides and streams may 
 | Bare rock, share of land | 0.24 to 0.26 | 0.26 to 0.28 | 0.27 to 0.28 | 0.30 to 0.30 |
 | Falls of 3 m or more, steeper than 60 degrees | 5 to 5 | 8 to 9 | 9 to 13 | 17 to 20 |
 | of them straight into the sea | 2 to 3 | 5 to 6 | 2 to 8 | 6 to 8 |
-#FIX
-| Without the fix → with it | 20 m, today's rock | 5 m, today's rock | 5 m, finer rock | 2 m, finer rock |
-|---|---:|---:|---:|---:|
-| Runs | 3 → 2 | 4 → 1 | 2 → 4 | 2 → 4 |
-| Loads over 50,000 m³ left on one point in the square | 0 to 2 → 0 | 6 to 8 → 0 | 7 to 8 → 0 | 7 to 10 → 0 |
-| Largest fresh heap there, m³ | 8,300 to 35,000 → 5,500 to 6,700 | 28,200 to 85,200 → 6,500 | 16,800 to 67,900 → 4,600 to 9,300 | 51,300 to 54,300 → 4,100 to 13,000 |
-| Largest load left on one point on the island, m³ | 290,000 to 23,000,000 → 1,100 to 1,400 | 92,000 to 25,000,000 → 1,400 | 270,000 to 790,000 → 970 to 1,500 | 480,000 to 25,000,000 → 800 to 1,500 |
-| Inlets under 20 m wide, per km | 1.3 to 1.6 → 1.0 to 2.0 | 3.4 to 5.4 → 1.6 | 2.0 to 4.0 → 1.5 to 5.4 | 4.9 to 5.4 → 2.5 to 4.3 |
-| Islets of rock, per km | 0 → 0 | 0 → 0 | 1.0 to 2.0 → 0.52 to 2.0 | 2.5 to 4.0 → 2.9 to 5.9 |
-| Stacks of rock, per km | 0 → 0 | 0 → 0 | 0.50 to 1.5 → 0.52 to 2.0 | 0.98 to 3.0 → 2.9 to 5.2 |
-| Gullies through the 10 m contour, per km | 0 to 0.49 → 0 | 0 to 0.52 → 0 | 0.50 to 1.0 → 0.49 to 1.5 | 1.5 → 0.49 to 3.0 |
-| Hollows at tide level, per km | 3.4 to 9.3 → 4.5 to 6.0 | 24.4 to 41.9 → 26.4 | 27.6 to 32.5 → 22.2 to 34.3 | 43.0 to 43.8 → 31.3 to 52.5 |
 
 More streams fall steeply because a 3 m step can now be held. The mean height, the sand and the land stay the same.
 
