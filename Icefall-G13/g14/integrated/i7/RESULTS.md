@@ -4,6 +4,8 @@ The [closing material solve](README.md) changes which beds a river cuts through.
 
 [Full replay and viewer tests](REPLAY.md) · [cross-file verifier](../verify_checkpoint.py) · [previous solver](../i6/README.md) · [separate dry-input failure](../DRY.md)
 
+[Offline map checks and places to visit](DELIVERY.md)
+
 ## 321492
 
 The [11 million year history](321492.json) ended at step 865 on 707,495 nodes. It has 110.11 km² of nonmarine ground and [four peaks with at least 150 m of prominence](321492-summits.json). Their elevations are 1,555, 1,545, 937 and 565 m. The [main coastline](321492-shore.json) is 71.01 km long on the closing mesh. This length depends on resolution.
