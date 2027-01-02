@@ -1,0 +1,15 @@
+# Why are the fine sites too smooth?
+
+## Diagnostic plan before rerasterizing
+
+The existing I5 and I6 comparisons have already failed at 2 m. The 20 m triangular bed represents a plane inside each face. Increasing the display density leaves that bed alone. The [original 1 m comparison](../../SPEC.md#fine-relief) and the [evaluator](../../validation/reference/benchmark/evaluate.py) motivate three questions.
+
+1. Does measuring each 1 m square by its center instead of its area explain the failure? Compute the exact area average of the piecewise planar bed. Compare results with every original center sample. Require complete overlap on every square. Reject a gap or excess over 10⁻⁷ m². Repeat the existing score without changing sites, reference, slope bands, Gaussian scales, sample counts, exclusions or tolerances. Keep the two score sets separate.
+2. Which material contributes to the surface response? Integrate loose thickness on the same polygons. Rock elevation here is the top of intact rock, ground less loose stock. Linearity of Gaussian smoothing lets us partition the signed residual exactly between rock and thickness. Verify closure on all interior pixels. Keep the slope groups from the ground for all three fields. Report the 75th percentile of each absolute residual and cancellation as one minus the ratio of the sum of absolute ground responses to the sum of the absolute component responses. Cancellation is a geometric description. A drape that compensates rock relief could be physical. These numbers cannot identify a cause on their own.
+3. Is the 2 m signal concentrated at triangle edges? On the same support, compare pixels with centers less than 2 m from the closest face boundary with those at least 4 m away. Retain the middle group separately. Group by slope band. Include counts and omit percentiles below the original 500-pixel threshold. Report ratios by site only where both comparison groups qualify. Real rock structure might align with a mesh boundary, and edge proximity alone cannot prove a numerical defect.
+
+Keep the I5 and, if completed, I7 **development** islands only. Use all original ranked and random patches. Do not read the six pilot islands, select new sites or use this diagnostic to alter any generated terrain. The exact averages are a second diagnostic. Keep all existing results and the resolution failure even if a new sample passes. These six sites per island do not constitute a full-domain or convergence test.
+
+## Independent checks
+
+A constant or affine plane must retain its exact pixel average for arbitrary triangle crossings. A crease of known position must integrate the analytic wedge on both sides even when a pixel center completely misses a narrow strip. Test both winding orders, a removed face and a doubled face, as well as a known cover field that exactly cancels rock relief. Compare with an independent geometric intersection and integral on a fixed lattice of actual pixels. Reproduce each original center hash from the native mesh first. Do not count extra sampling of one mesh as a physically finer formation history.
