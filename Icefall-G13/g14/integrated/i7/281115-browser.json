@@ -1,0 +1,39 @@
+{
+  "seed": 281115,
+  "viewer": "1b584cea15d270e78313d744c65d69b92d856e6af0e809a7d37ce7ce66576000",
+  "code": {
+    "test_river_view.py": "101f314909ff511bfab28270b53f471daccce5df32f5fab056c1f1ef2d019adc"
+  },
+  "records": {
+    "desk": {
+      "seed": 281115,
+      "viewer": "1b584cea15d270e78313d744c65d69b92d856e6af0e809a7d37ce7ce66576000",
+      "size": {
+        "width": 1376,
+        "height": 860
+      },
+      "course": "ef9b22c24f1ecb53cc3d78bfb3b1729b314f37abf132e0ae3c322651ae90caf4",
+      "stations": 55,
+      "crossings": 202,
+      "worst_m": 0.00031864938566172896,
+      "errors": [],
+      "requests": []
+    },
+    "phone": {
+      "seed": 281115,
+      "viewer": "1b584cea15d270e78313d744c65d69b92d856e6af0e809a7d37ce7ce66576000",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "course": "ef9b22c24f1ecb53cc3d78bfb3b1729b314f37abf132e0ae3c322651ae90caf4",
+      "stations": 55,
+      "crossings": 202,
+      "worst_m": 0.00031864938566172896,
+      "errors": [],
+      "requests": []
+    }
+  },
+  "distinct_coast_check": 1,
+  "level_crossings": 202
+}
