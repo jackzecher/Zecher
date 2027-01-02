@@ -6,7 +6,7 @@ E=Path(sys.argv[1]);C=json.load(open(E/'real.json'))['coasts'];O=json.load(open(
 INK,SOFT,GRID='#22262b','#5d656e','#e4e7ea';BLUE,ORANGE,AQUA='#257de0','#f47230','#00b894'
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10.5,'text.color':INK,'axes.labelcolor':SOFT,'xtick.color':SOFT,'ytick.color':SOFT})
 f,ax=plt.subplots(1,4,figsize=(15,4.5),dpi=150);X=range(4)
-pick=lambda m,rock:[o for o in O.values() if o['spacing_m']==m and o['rock']==rock and o['rules']=='adapted' and o['step']==1 and not o['carried']]
+pick=lambda m,rock:[o for o in O.values() if o['spacing_m']==m and o['rock']==rock and o['rules']=='adapted' and o['step']==1 and (o['fix']=='none' or rock=='finer')]
 for a,(k,t,u,rockonly) in zip(ax,(('islets','Islets','per km of shore; ours: rock only',1),('gullies_10','Gullies through the 10 m contour','per km of shore',0),('rough2_30','Fine roughness of steep slopes','metres, 2 m scale',0),('inlets_20m','Narrow inlets','per km of shore; ours: nearly all loose ground',0))):
     v=[[r[k] for r in C if abs(r['cell']-CELL[m])<.01 and r[k] is not None] for m in P];a.fill_between(X,[np.percentile(x,10) for x in v],[np.percentile(x,90) for x in v],color=BLUE,alpha=.14,lw=0);a.plot(X,[np.mean(x) for x in v],color=BLUE,lw=2,marker='o',ms=6,mec='white',mew=1.5)
     for rock,col,mk,dx in(('today',ORANGE,'o',-.09),('finer',AQUA,'D',.11)):

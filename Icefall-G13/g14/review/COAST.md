@@ -6,21 +6,25 @@ Expected before the test: closer points bring out small features that 20 m canno
 
 ## Answer
 
-**Both are needed: points about 2 m apart along the coast, and rock detail down to the same size.** With both, rock islets, stacks and gullies formed by themselves in all three runs, with as many islets and gullies as on real coasts. At 5 m rock islets came in two runs of three. Closer points alone made no rock islet and no rock stack, in ten runs at 10, 5 and 2 m.
+**Both are needed: points about 2 m apart along the coast, and rock detail down to the same size.** With both, rock islets formed by themselves in all seven runs, with three different drawings of the cracks and layers. At 5 m they came in six runs of seven. Closer points alone made none, in 13 runs at 10, 5 and 2 m.
+
+**Their number is natural, their shape is not.** Ours are towers, in the middle 9 m tall and 1.7 times as tall as wide. Real ones are low rocks, 1.6 m tall and seven times as wide as tall.
 
 | Per km of shore, lowest to highest run | Today, 20 m | 2 m, rock as today | 5 m, finer rock | 2 m, finer rock | Real coasts at 2 m, average (8 in 10) |
 |---|---:|---:|---:|---:|---:|
-| Runs | 3 | 3 | 3 | 3 | 20 coasts |
-| Islets, ours of rock only | 0 | 0 | 0 to 2.0 | 2.5 to 4.0 | 2.0 (0 to 5.2) |
-| Stacks, ours of rock only | 0 | 0 | 0 to 1.5 | 0.98 to 3.0 | 0 (0 to 0) |
-| Gullies through the 10 m contour | 0 to 0.49 | 0 to 0.49 | 0.46 to 1.0 | 1.5 | 2.0 (0.30 to 3.9) |
-| Narrow inlets | 1.3 to 1.6 | 5.8 to 7.0 | 2.0 to 5.1 | 4.9 to 7.7 | 2.2 (0 to 4.7) |
-| 2 m roughness of steep slopes, m | 0.05 | 0.03 to 0.04 | 0.05 | 0.06 | 0.23 (0.15 to 0.34) |
+| Runs | 3 | 3 | 7 | 7 | 20 coasts |
+| Islets, ours of rock only | 0 | 0 | 0 to 2.0 | 2.5 to 5.9 | 2.0 (0 to 5.2) |
+| Stacks, ours of rock only | 0 | 0 | 0 to 2.0 | 0.98 to 5.2 | 0 (0 to 0) |
+| Gullies through the 10 m contour | 0 to 0.49 | 0 to 0.49 | 0.46 to 1.5 | 0.49 to 3.0 | 2.0 (0.30 to 3.9) |
+| Narrow inlets | 1.3 to 1.6 | 5.8 to 7.0 | 1.5 to 5.4 | 2.5 to 7.7 | 2.2 (0 to 4.7) |
+| 2 m roughness of steep slopes, m | 0.05 | 0.03 to 0.04 | 0.04 to 0.05 | 0.06 | 0.23 (0.15 to 0.34) |
+| Height of islets, middle value, m | none | none | 10.6 | 8.9 | 1.6 |
+| Their height over their width | none | none | 1.3 | 1.7 | 0.14 |
 
 - **20 m is far too coarse.** A real coast held at 20 m keeps 3% of its islets, 8% of its narrow inlets and 16% of its fine roughness. At 5 m it keeps 19 to 56%, at 2 m 43 to 81%.
 - **The slow steps are known.** At 2 m spreading sand offshore takes 42% of the time and soil creep 28%. A better solver makes the first about 7 times faster and the whole run a third shorter. Soil creep is next.
-- **Still wrong at every spacing:** steep slopes are far too smooth, the loose shore is far too ragged and has too many small hollows. With finer rock there are also too many stacks.
-- **A fault in the shared engine came to light.** Sediment that cannot reach the sea is dropped on one point, at 20 m as well. In 7 of 18 runs one river's load of 10 to 40 million m³ landed that way.
+- **Still wrong at every spacing:** steep slopes are far too smooth, the loose shore is far too ragged and has too many small hollows. With finer rock there are also far too many stacks.
+- **A fault in the shared engine came to light.** Sediment that cannot reach the sea is dropped on one point, at 20 m as well. In 7 of 18 runs one river's load of 10 to 40 million m³ landed that way. A fix in the private copy worked in all eleven runs.
 
 ![Three rows at 20, 10, 5 and 2 m points. Top: a real rocky coast gains islets and inlets as points get closer. Middle: our bay with the rock as it is today gains only lumps of loose ground. Bottom: with finer cracks and layers small rock islets stand off the shore at 5 and 2 m](evidence/coast/coast.jpg)
 
@@ -48,47 +52,50 @@ Twenty 1.92 km squares drawn at random from the 521 in the survey that meet the 
 
 Averages per run. Where two numbers stand, the first counts rock and the second loose ground: an islet counts as rock if its rock alone would still reach 1 m above the sea.
 
-Runs at 20, 10, 5 and 2 m: 3, 3, 4 and 3 with today's rock, and 0, 1, 2 and 2 with finer rock.
+Runs at 20, 10, 5 and 2 m: 3, 3, 4 and 3 with today's rock, and 0, 1, 7 and 7 with finer rock. Of the last 14, ten have the sediment fix described below.
 
 | | | 20 m | 10 m | 5 m | 2 m |
 |---|---|---:|---:|---:|---:|
 | **Islets per km** | Real | 0.16 | 0.32 | 0.92 | 2.0 |
 | | Ours, today's rock | 0 + 0.29 | 0 + 0.82 | 0 + 1.1 | 0 + 1.8 |
-| | Ours, finer rock | same | 0 + 1.4 | 1.5 + 0.25 | 3.2 + 1.2 |
+| | Ours, finer rock | same | 0 + 1.4 | 1.1 + 0.84 | 3.8 + 0.88 |
 | **Stacks per km** | Real | 0 | 0 | 0 | 0 |
 | | Ours, today's rock | 0 + 0 | 0 + 0 | 0 + 0 | 0 + 0 |
-| | Ours, finer rock | same | 0 + 0 | 1.0 + 0 | 2.0 + 0 |
+| | Ours, finer rock | same | 0 + 0 | 1.0 + 0 | 3.1 + 0 |
 | **Points under 20 m wide, per km** | Real | 0.22 | 0.77 | 1.8 | 2.9 |
 | | Ours, today's rock | 0 + 0.64 | 0.33 + 2.4 | 0.37 + 3.5 | 0.33 + 5.5 |
-| | Ours, finer rock | same | 1.4 + 1.8 | 1.0 + 2.5 | 0.49 + 5.2 |
+| | Ours, finer rock | same | 1.4 + 1.8 | 1.7 + 3.0 | 1.4 + 3.9 |
 | **Inlets under 20 m wide, per km** | Real | 0.23 | 0.65 | 1.2 | 2.2 |
 | | Ours, today's rock | 0 + 1.4 | 0 + 1.9 | 0 + 4.2 | 0 + 6.6 |
-| | Ours, finer rock | same | 0.46 + 2.8 | 0 + 3.0 | 0 + 5.2 |
+| | Ours, finer rock | same | 0.46 + 2.8 | 0.34 + 3.0 | 0.33 + 4.2 |
 | **Gullies through the 10 m contour, per km** | Real | 0.54 | 0.97 | 1.5 | 2.0 |
 | | Ours, today's rock | 0.31 | 0.31 | 0.25 | 0.16 |
-| | Ours, finer rock | same | 0.46 | 0.75 | 1.5 |
+| | Ours, finer rock | same | 0.46 | 0.71 | 1.5 |
 | **Hollows at tide level, per km** | Real | 2.1 | 3.7 | 5.7 | 9.8 |
 | | Ours, today's rock | 5.6 | 12.0 | 30.0 | 42.8 |
-| | Ours, finer rock | same | 21.5 | 30.0 | 43.4 |
+| | Ours, finer rock | same | 21.5 | 28.1 | 46.6 |
 | **2 m roughness, slopes of 30 to 40 degrees, m** | Real | 0.04 | 0.10 | 0.15 | 0.23 |
 | | Ours, today's rock | 0.05 | 0.05 | 0.03 | 0.04 |
 | | Ours, finer rock | same | 0.06 | 0.05 | 0.06 |
 | **10 m roughness, same slopes, m** | Real | 1.1 | 1.4 | 1.6 | 1.7 |
 | | Ours, today's rock | 0.79 | 0.82 | 0.69 | 0.67 |
-| | Ours, finer rock | same | 1.2 | 1.1 | 1.1 |
+| | Ours, finer rock | same | 1.2 | 1.0 | 1.1 |
 | **Share of shore rising 10 m within 20 m** | Real | 0.04 | 0.09 | 0.10 | 0.11 |
 | | Ours, today's rock | 0.41 | 0.38 | 0.43 | 0.47 |
-| | Ours, finer rock | same | 0.44 | 0.50 | 0.51 |
+| | Ours, finer rock | same | 0.44 | 0.50 | 0.52 |
 
 ![Islets, gullies and fine roughness rise on real coasts as points get closer. With today's rock ours stay flat. With finer rock islets and gullies reach natural numbers at 2 m. Narrow inlets in loose ground are too many at every spacing](evidence/coast/chart.png)
 
-- **Rock features need finer rock.** With today's rock none of the 13 runs in the table formed a rock islet or a rock stack, at any spacing. Rock strength is stored every 30 m, its smallest variation is 50 m, and no crack is shorter than 250 m, so closer points find nothing new in it. One exception turned up later: with the sediment fix below, both runs at 20 m have a rock islet off the same headland. It is one point wide, the smallest thing that spacing can hold, and no run at 10, 5 or 2 m with today's rock has one.
-- **Finer rock needs closer points.** At 20 m the added cracks and layers are too small to hold and change nothing, by construction. At 10 m there was still no rock islet, in one run. At 5 m there were 2, 4 and 0 on 2 km of shore, at 2 m 5, 8 and 5 (last number: with the sediment fix).
-- **The new rock features stand where the rock is hard, not where the mesh happens to help.** All three runs at 2 m and two of three at 5 m have rock islets on the same rib offshore (x 1,105 to 1,147 m, y 1,672 to 1,707 m from the square's corner). Three of these five also have stacks on the rib before the headland.
+- **Rock features need finer rock.** With today's rock none of the 13 runs in the table formed a rock islet or a rock stack, at any spacing, nor did three more at 5 m with the sediment fix below. Rock strength is stored every 30 m, its smallest variation is 50 m, and no crack is shorter than 250 m, so closer points find nothing new in it. One exception: two of four runs at 20 m with the fix have a rock islet off the same headland. It is one point wide, the smallest thing that spacing can hold.
+- **Finer rock needs closer points.** At 20 m the added cracks and layers are too small to hold and change nothing, by construction. At 10 m there was still no rock islet, in one run. At 5 m 16 formed on 14 km of shore, and one run of seven had none. At 2 m 59 formed on 15 km, 5 to 14 in every run.
+- **They stand where the rock is hard, not where the mesh happens to help.** Five runs at 2 m share one drawing of the cracks and layers. Each of two ribs carries islets in four of them. With two other drawings they stand elsewhere, 8 and 13 of them.
 - **Steep slopes stay much too smooth.** At 2 m real slopes are 6 times rougher than ours, and with finer rock still almost 4 times. Closer points make ours smoother, because soil covers them evenly.
 - **Our shore has far too many loose lumps, narrow inlets and small hollows**, more with every halving of the spacing. See the next section.
+- **Ours are towers, real ones are low rocks.** With finer rock the seven runs at 2 m have 48 stacks on 15 km of shore. By the same definition (at least 5 m tall and at least as tall as its half-width) none stands on the 52 km of real shore. Two rules are the likely cause (read in the code, not tested). When waves have cut through a point, it drops to 0.6 m below the sea at once, however hard it is, so a rock is either whole or gone. And no rule looks at how narrow a tower is: slides judge height and steepness, and waves cut a point from one side only.
+
+![Height against width of every islet. 110 real ones lie near the bottom, mostly 1 to 4 m high. Our 59 stand far above, most of them taller than they are wide](evidence/coast/shape.png)
+
 - **Our square is cliffier than most of the twenty.** That does not explain the excess: the six cliffiest real squares have 1.8 narrow inlets per km at 5 m, all twenty 1.2, ours 4.2.
-- **Ours now has too many stacks.** With finer rock the three runs at 2 m have 11 on 6 km of shore. By the same definition (at least 5 m tall and at least as tall as its half-width) none stands on the 52 km of real shore. No rule yet topples a narrow tower.
 
 ## Sediment that cannot reach the sea lands on one point
 
@@ -96,26 +103,25 @@ In one step the engine first marks which points are sea. Slides and streams may 
 
 - In the last five steps of nine runs 174,000 to 731,000 m³ per step were left this way over the whole island, on about 90 points at 20 m and about 1,000 at 2 m.
 - In our square a stream's whole load (79,000 to 116,000 m³, over 95% of it river sediment) repeatedly became one heap 31 to 41 m high. **This happens at 20 m too.** The last five steps of two of the three runs have such a load, for instance 103,646 m³ at year −400 in the ordinary one. There it is a blob of a dozen points. Closer points only make it visible.
-
 - **The largest cases lie outside our square.** In 7 of the 18 runs with ordinary rules and steps, one river's load of 10 to 40 million m³ landed on one point, 16,000 or 20,000 years ago. The heap stood 117 to 242 m high. It is a rare flood of sediment: random draw 0 never has it, draws 1 and 2 have it in 7 of 10 runs, at 20, 10, 5 and 2 m.
 
-**Fix tried, in the private copy only** ([`openwater.py`](coast/openwater.py)). Such a load goes on to the nearest open water along the mesh, if there is any within 500 m. Volume is kept and no place is singled out. In six runs 8 to 23 million m³ moved on, 15 to 29 m on average and at most 305 m.
+**Fix tried, in the private copy only** ([`openwater.py`](coast/openwater.py)). Such a load moves outward along the mesh. Water that is cut off from the sea takes what fits below the tide, the first open water takes the rest, up to 500 m away. Volume is kept and no place is singled out. In eleven runs 8 to 50 million m³ moved on, 15 to 36 m on average and at most 199 m.
 
 | Without the fix → with it | 20 m, today's rock | 5 m, today's rock | 5 m, finer rock | 2 m, finer rock |
 |---|---:|---:|---:|---:|
-| Runs | 3 → 2 | 4 → 2 | 2 → 1 | 2 → 1 |
+| Runs | 3 → 2 | 4 → 1 | 2 → 4 | 2 → 4 |
 | Loads over 50,000 m³ left on one point in the square | 0 to 2 → 0 | 6 to 8 → 0 | 7 to 8 → 0 | 7 to 10 → 0 |
-| Largest fresh heap there, m³ | 8,300 to 35,000 → 5,100 to 8,100 | 28,200 to 85,200 → 7,200 to 7,300 | 16,800 to 67,900 → 3,400 | 51,300 to 54,300 → 5,200 |
-| Largest load left on one point on the island, m³ | 290,000 to 23,000,000 → 24,000 to 22,000,000 | 92,000 to 25,000,000 → 22,000 to 27,000 | 270,000 to 790,000 → 24,000 | 480,000 to 25,000,000 → 34,000 |
-| Inlets under 20 m wide, per km | 1.3 to 1.6 → 1.0 to 2.4 | 3.4 to 5.4 → 3.0 to 3.6 | 2.0 to 4.0 → 5.1 | 4.9 to 5.4 → 7.7 |
-| Islets of rock, per km | 0 → 0.48 to 0.52 | 0 → 0 | 1.0 to 2.0 → 0 | 2.5 to 4.0 → 2.6 |
-| Stacks of rock, per km | 0 → 0 | 0 → 0 | 0.50 to 1.5 → 0 | 0.98 to 3.0 → 1.5 |
-| Gullies through the 10 m contour, per km | 0 to 0.49 → 0 to 0.52 | 0 to 0.52 → 0 | 0.50 to 1.0 → 0.46 | 1.5 → 1.5 |
-| Hollows at tide level, per km | 3.4 to 9.3 → 6.2 to 8.3 | 24.4 to 41.9 → 23.1 to 27.5 | 27.6 to 32.5 → 25.4 | 43.0 to 43.8 → 58.0 |
+| Largest fresh heap there, m³ | 8,300 to 35,000 → 5,500 to 6,700 | 28,200 to 85,200 → 6,500 | 16,800 to 67,900 → 4,600 to 9,300 | 51,300 to 54,300 → 4,100 to 13,000 |
+| Largest load left on one point on the island, m³ | 290,000 to 23,000,000 → 1,100 to 1,400 | 92,000 to 25,000,000 → 1,400 | 270,000 to 790,000 → 970 to 1,500 | 480,000 to 25,000,000 → 800 to 1,500 |
+| Inlets under 20 m wide, per km | 1.3 to 1.6 → 1.0 to 2.0 | 3.4 to 5.4 → 1.6 | 2.0 to 4.0 → 1.5 to 5.4 | 4.9 to 5.4 → 2.5 to 4.3 |
+| Islets of rock, per km | 0 → 0 | 0 → 0 | 1.0 to 2.0 → 0.52 to 2.0 | 2.5 to 4.0 → 2.9 to 5.9 |
+| Stacks of rock, per km | 0 → 0 | 0 → 0 | 0.50 to 1.5 → 0.52 to 2.0 | 0.98 to 3.0 → 2.9 to 5.2 |
+| Gullies through the 10 m contour, per km | 0 to 0.49 → 0 | 0 to 0.52 → 0 | 0.50 to 1.0 → 0.49 to 1.5 | 1.5 → 0.49 to 3.0 |
+| Hollows at tide level, per km | 3.4 to 9.3 → 4.5 to 6.0 | 24.4 to 41.9 → 26.4 | 27.6 to 32.5 → 22.2 to 34.3 | 43.0 to 43.8 → 31.3 to 52.5 |
 
-- **It cures the heaps in the square.** No load over 50,000 m³ is left on one point, and the largest fresh heap shrinks to 3,000 to 8,000 m³.
-- **The first version had a gap.** It left loads in cut-off water where they were. In one of the six runs, at 20 m, 22 million m³ landed on one lagoon point that way. Now cut-off water takes what fits below the tide and the rest goes on to open water. Runs with this version are under way.
-- **It does not cure the ragged shore.** Narrow inlets and small hollows are as many as before.
+- **It cures the heaps.** The largest load left on one point anywhere on the island is 800 to 1,500 m³.
+- **It does not cure the ragged shore.** At 2 m there are fewer narrow inlets, 2.5 to 4.3 per km against 4.9 to 5.4, but real coasts have 2.2. At 5 m the change is unclear. Small hollows stay about as many.
+- A first version left loads in cut-off water where they were. In one of its six runs 22 million m³ landed on one lagoon point that way, so cut-off water was added.
 
 ## The large picture does not depend on the spacing
 
@@ -131,15 +137,15 @@ In one step the engine first marks which points are sea. Slides and streams may 
 #FIX
 | Without the fix → with it | 20 m, today's rock | 5 m, today's rock | 5 m, finer rock | 2 m, finer rock |
 |---|---:|---:|---:|---:|
-| Runs | 3 → 2 | 4 → 2 | 2 → 1 | 2 → 1 |
+| Runs | 3 → 2 | 4 → 1 | 2 → 4 | 2 → 4 |
 | Loads over 50,000 m³ left on one point in the square | 0 to 2 → 0 | 6 to 8 → 0 | 7 to 8 → 0 | 7 to 10 → 0 |
-| Largest fresh heap there, m³ | 8,300 to 35,000 → 5,100 to 8,100 | 28,200 to 85,200 → 7,200 to 7,300 | 16,800 to 67,900 → 3,400 | 51,300 to 54,300 → 5,200 |
-| Largest load left on one point on the island, m³ | 290,000 to 23,000,000 → 24,000 to 22,000,000 | 92,000 to 25,000,000 → 22,000 to 27,000 | 270,000 to 790,000 → 24,000 | 480,000 to 25,000,000 → 34,000 |
-| Inlets under 20 m wide, per km | 1.3 to 1.6 → 1.0 to 2.4 | 3.4 to 5.4 → 3.0 to 3.6 | 2.0 to 4.0 → 5.1 | 4.9 to 5.4 → 7.7 |
-| Islets of rock, per km | 0 → 0.48 to 0.52 | 0 → 0 | 1.0 to 2.0 → 0 | 2.5 to 4.0 → 2.6 |
-| Stacks of rock, per km | 0 → 0 | 0 → 0 | 0.50 to 1.5 → 0 | 0.98 to 3.0 → 1.5 |
-| Gullies through the 10 m contour, per km | 0 to 0.49 → 0 to 0.52 | 0 to 0.52 → 0 | 0.50 to 1.0 → 0.46 | 1.5 → 1.5 |
-| Hollows at tide level, per km | 3.4 to 9.3 → 6.2 to 8.3 | 24.4 to 41.9 → 23.1 to 27.5 | 27.6 to 32.5 → 25.4 | 43.0 to 43.8 → 58.0 |
+| Largest fresh heap there, m³ | 8,300 to 35,000 → 5,500 to 6,700 | 28,200 to 85,200 → 6,500 | 16,800 to 67,900 → 4,600 to 9,300 | 51,300 to 54,300 → 4,100 to 13,000 |
+| Largest load left on one point on the island, m³ | 290,000 to 23,000,000 → 1,100 to 1,400 | 92,000 to 25,000,000 → 1,400 | 270,000 to 790,000 → 970 to 1,500 | 480,000 to 25,000,000 → 800 to 1,500 |
+| Inlets under 20 m wide, per km | 1.3 to 1.6 → 1.0 to 2.0 | 3.4 to 5.4 → 1.6 | 2.0 to 4.0 → 1.5 to 5.4 | 4.9 to 5.4 → 2.5 to 4.3 |
+| Islets of rock, per km | 0 → 0 | 0 → 0 | 1.0 to 2.0 → 0.52 to 2.0 | 2.5 to 4.0 → 2.9 to 5.9 |
+| Stacks of rock, per km | 0 → 0 | 0 → 0 | 0.50 to 1.5 → 0.52 to 2.0 | 0.98 to 3.0 → 2.9 to 5.2 |
+| Gullies through the 10 m contour, per km | 0 to 0.49 → 0 | 0 to 0.52 → 0 | 0.50 to 1.0 → 0.49 to 1.5 | 1.5 → 0.49 to 3.0 |
+| Hollows at tide level, per km | 3.4 to 9.3 → 4.5 to 6.0 | 24.4 to 41.9 → 26.4 | 27.6 to 32.5 → 22.2 to 34.3 | 43.0 to 43.8 → 31.3 to 52.5 |
 
 More streams fall steeply because a 3 m step can now be held. The mean height, the sand and the land stay the same.
 
@@ -202,6 +208,7 @@ An exploration, not a proposal for the engine yet. The same published crack law 
 ## What cannot form at any spacing with today's rules
 
 - **Caves, arches, overhangs, undercut faces.** The ground is one height per place.
+- **Low rocks, reefs, uneven shore platforms.** Every point that waves cut through drops to 0.6 m below the sea at once.
 - **Plunge pools, potholes.** No rule digs beneath falling water.
 - **Boulders, boulder and pebble beaches, blocks below cliffs.** Loose material has no grain size and no blocks.
 - **Tidal features.** There is one sea level at a time and no tide.
@@ -230,11 +237,19 @@ Two checks GPT asked for:
 ## Limits
 
 - One square of one development island, chosen by a rule written before any finer run (open to waves, land and sea, cliffs, sand, a stream; drawn at random from 152 that qualify). Two kilometres of shore per run, so one islet is 0.5 per km.
-- The finer rock was run seven times, three times at 2 m. **All these runs share one drawing of its cracks and layers.** So their agreement shows how steady the outcome is on this shore, not how common such features are elsewhere. Runs with other drawings are under way.
-- All real coasts come from one region. Their rocks cannot be told apart from loose ground, so real islets include boulders and bars.
+- The finer rock was run 15 times, seven of them at 2 m, with three drawings of its cracks and layers, always on the same 2 km of shore. That shows that the islets do not hang on one lucky drawing. It does not show how common they are along a whole coast.
+- All real coasts come from one region. Their rocks cannot be told apart from loose ground, so real islets include boulders and bars. The survey keeps only what its filter took for bare ground. Steep towers may be missing from it, so real stacks may be undercounted.
 - Only the last 22,000 years were run with finer points. Older relief is that of the 20 m island.
 - The rock detail is new only in this stage, so older cliffs and valleys do not know it.
 - Cliffs, mean heights and numbers of streams belong to the place and say nothing about the spacing.
+
+## What I would do next
+
+1. **Shared engine:** stop leaving blocked sediment on one point, with this rule or a better one.
+2. **Rock shore:** leave hard rock standing as a low ledge when waves undercut it, and let narrow towers fall. Both need numbers from measurements, not from the counts above.
+3. **Loose shore:** let swash smooth sand below 20 m.
+4. **Time:** soil creep, and debris flows that put their load on one point.
+5. **Then the whole coast of one island** at 2 m, to see how common each feature is.
 
 ## Commands
 
@@ -252,4 +267,4 @@ python feat.py $COAST_WORK/runs/m10-0/square.npz $COAST_WORK/runs/m10-0/feat.jso
 python collect.py ../evidence/coast; python table.py ../evidence/coast; python chart.py ../evidence/coast ../evidence/coast/chart.png
 ```
 
-`--m` is how many times closer the points are (1, 2, 4, 10). `--draw`, `--dt`, `--settle`, `--naive`, `--fast`, `--open`, `--still` and `--rockdraw` give the other runs. All 27 runs are in [`ours.json`](evidence/coast/ours.json), all 100 counts of real coasts in [`real.json`](evidence/coast/real.json), and the rule and counter checks in [`rule_checks.txt`](evidence/coast/rule_checks.txt) and [`feature_checks.txt`](evidence/coast/feature_checks.txt). Without finer points the private build gives the standard stage 6 to the last byte.
+`--m` is how many times closer the points are (1, 2, 4, 10). `--draw`, `--dt`, `--settle`, `--naive`, `--fast`, `--open`, `--still` and `--rockdraw` give the other runs. All 38 runs are in [`ours.json`](evidence/coast/ours.json), all 100 counts of real coasts in [`real.json`](evidence/coast/real.json), and the rule and counter checks in [`rule_checks.txt`](evidence/coast/rule_checks.txt) and [`feature_checks.txt`](evidence/coast/feature_checks.txt). Without finer points the private build gives the standard stage 6 to the last byte.
