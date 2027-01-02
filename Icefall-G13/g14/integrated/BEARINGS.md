@@ -15,3 +15,29 @@ The external reviewer supplied the following rounded LINZ CB08_10000_0104 compar
 | 8–20° | .084 / .119 | .071 / .096 | .043 / .049 |
 | 20–35° | .125 / .165 | .103 / .122 | .054 / .052 |
 | 35–50° | .177 / .221 | .147 / .190 | .068 / .103 |
+
+## Fixed-site results
+
+Neither process gives appreciable ordinary longitudinal relief. Among 13,729,493 and 13,418,538 included pixel samples, uprooting changes 442 and 283 by ≥1 mm. Movement under gravity changes 252,695 and 300,259. The small directional shifts are consistent with disturbing a small part of the area, including stretches where a deposit smooths local relief. No centre is clipped and no eligible direction is undefined. Samples can repeat due to overlap.
+
+| Terrain below 800 m | Across, median before → after | Along, median before → after | Along RMS before → after |
+|---|---|---|---|
+| 281115 · 8–20° | .02910 → .02908 | .02135 → .02134 | .04849 → .04841 |
+| 281115 · 20–35° | .04356 → .04345 | .03369 → .03375 | .07110 → .07113 |
+| 281115 · 35–50° | .06217 → .06246 | .04881 → .04908 | .10827 → .10828 |
+| 321492 · 8–20° | .02855 → .02853 | .02206 → .02202 | .05702 → .05686 |
+| 321492 · 20–35° | .04120 → .04111 | .03426 → .03432 | .08053 → .08043 |
+| 321492 · 35–50° | .05783 → .05788 | .05227 → .05235 | .10865 → .10869 |
+
+After refers to the pressure-triggered response using the initial axis. Wind changes no pooled median by more than 1.1 × 10⁻⁷. Extending the margin changes pooled medians by at most 0.00017 on these draws. The small differences can be comparable to the edge effect.
+
+On the 35–50° terrain the reference median along the slope is .103 on the resampled mesh. Our two opening values are 47% and 51% of it, compared with 91% and 85% across. Potential forest gives .03981 and .04047 down the slope, thin nonforest .06428 and .07505. Neither is a comparison with matching *observed* cover. Elevation, geology and local angle also vary by class. There is no demonstrated causal effect of trees in that contrast. The next question is what makes steps in the underlying slope, including outside of these disturbed sites.
+
+[Full 281115](i4/281115-bearings.json) and [full 321492](i4/321492-bearings.json) include both projection axes, post-event orientation, covers and every square. Empty classes have a count and no derived grade. Plane, wave, rotation, distance and flat controls run before sampling.
+
+```bash
+for s in 321492 281115; do
+    python -Bu g14/integrated/bearings.py "$W/head" "$s" "$W/$s-bearings.json" mesh2 slope1
+    cmp "$W/$s-bearings.json" "g14/integrated/i4/$s-bearings.json"
+done
+```
