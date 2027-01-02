@@ -10,6 +10,8 @@ January 2, 2027. Engine: I5 (`form.py e54575379399`) in a private copy. Developm
 - **Tall cliffs and falls also need time.** With the new rules for the last 22,000 years, the steep valley has one fall of 30 m or more where equally steep real ground has 6.7. With 200,000 years it has 7 where real ground has 9, and its share of ground over 55° goes from half the real one to slightly above the real one.
 - **Still wrong:** falls of 5 to 10 m and river islands are about three times too many, and gorges form far too often. See [Still wrong](#still-wrong).
 
+**What to merge, and in what order:** [MERGE.md](MERGE.md)
+
 **What I would try first in the shared engine:** soil creep at the measured rate (rule c) and the river solver that wipes out vertical steps (rule f). Both faults are there at 20 m too. The other rules only matter with closer points. Rule c has a price: in one whole history at 20 m it made the low ground rougher, closer to real islands, but left 0.3 km² of lakes where the control has 1.9.
 
 ## The 52 items at 2 m

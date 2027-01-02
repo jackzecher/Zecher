@@ -39,6 +39,7 @@ $PY collect.py ../evidence/rivers; $PY table.py ../evidence/rivers; $PY items.py
 | `island.py`, `mosaic.py`, `whole.py`, `gentle.py`, `wholetab.py` | counts over the whole island: rivers, falls and shore square by square, and mountains, valleys, lakes, lowlands and outline beside 199 real islands |
 | `scoreboard.py`, `fulllist.py`, `islpic.py` | every countable list item in one table, all 184 entries, and the picture |
 | `lone.py`, `volcanic.py`, `low.py`, `lowcmp.py`, `hyptab.py`, `hyps.py`, `keep.py`, `coasttab.py` | coasts of islands that stand alone in open sea; roughness and slope by height; the coast square with and without the shore rules |
+| `worth.py FOLDER [2]` | how many items come out natural as the rules are added one after another |
 | `faces.py`, `facetime.py`, `heights.py`, `byslope.py`, `rivergrade.py` | cliffs, falls and rivers by steepness, and how cliffs change during a run |
 | `budget.py`, `who.py`, `small.py`, `smear.py`, `same.py`, `shape.py` | which process raised or lowered the ground, what differs between two runs, roughness by scale |
 | `look.py`, `zoom.py`, `label.py`, `islands.py`, `pic_meander.py`, `report_pics.sh` | pictures |

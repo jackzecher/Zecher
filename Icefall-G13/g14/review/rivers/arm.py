@@ -102,6 +102,7 @@ if o.m>1:   # finer points need more passes before loose river sand comes to res
     src=inspect.getsource(coastal.relax);assert src.count('range(1,201)')==1;ns=coastal.__dict__;exec(src.replace('range(1,201)','range(1,20001)'),ns)
 trial.attach(isl);isl.advance=C.wrap('p:advance',isl.advance)
 if o.naive:form.Mesh.sq=property(lambda s:None,lambda s,x:None)
+TRIM=ct.CDLL(None).malloc_trim if sys.platform=='linux' else lambda n:None
 shots={};WHEN=[-130e3,-95e3,-60e3,-52.5e3,-45e3,-37.5e3,-30e3,-22e3,-16e3,-12e3,-10e3,-9e3,-8e3,-7e3,-6e3,-5e3,-4e3,-3e3,-2e3,-1e3,0.];real=isl.advance;n_=[0];hist=[]
 def keep():
     M=isl.mesh;b=o.box;k=np.flatnonzero((M.xy[:,0]>b[0]-60)&(M.xy[:,0]<b[2]+60)&(M.xy[:,1]>b[1]-60)&(M.xy[:,1]<b[3]+60));return k
@@ -111,6 +112,7 @@ def advance(dt):
         L=isl.last;k=keep();b=isl.f['bed'];S_=(b[k]-b[L['rec'][k]])/np.maximum(L['len'][k],1e-9);q_=L['Q'][k]/3.156e7;ok=(L['mode'][k]==0)&(L['ocean'][k]==0)&(S_>=1)
         lips['k']=k;lips['i']=[np.flatnonzero(ok&(q_>=lo)&(q_<hi)) for lo,hi in((.01,.1),(.1,1.),(1.,1e9))];who['track'].append([isl.t]+[[len(j),float((b[k[j]]-b[L['rec'][k[j]]]).sum())] for j in lips['i']])
     w=time.perf_counter();c=time.process_time();r=real(dt);n_[0]+=1
+    TRIM(0)                                            # hands unused memory back to the system after every step; no number changes
     hist.append([isl.t,time.process_time()-c,time.perf_counter()-w,getattr(isl,'subf',1),isl.diffusion[-1][-1]]+[float(x) for x in r[:20]])
     if o.box and any(abs(isl.t-x)<1 for x in WHEN):shots[isl.t]=[isl.f[x][keep()].astype('f4') for x in('bed','sed')]
     if o.steps and n_[0]>=o.steps:raise StopIteration
