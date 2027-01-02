@@ -43,3 +43,14 @@ for s in 321492 281115; do
     python -Bu "$d/test_field_browser.py" "$file" "$w/test/$s/ground"
 done
 ```
+
+## Layered development profiles
+
+The identical viewer and browser tests also ran on the [two I6 histories](i6/README.md). In the recipe above substitute the I6 folder and the label `i6` for the I5 folder and label. Each loaded the new folded sheet geometry. Keep the I6 work failure visible when interpreting these maps.
+
+| I6 seed | Samples in each viewport | Largest discrepancy, m | Offline file SHA-256 |
+|---|---:|---:|---|
+| 281115 | 505 | 0.000597 or less | `739a5335d96b3c69a7647c838bf8493e07bd99f677670102bd06828c833f0082` |
+| 321492 | 505 | 0.000617 or less | `c466e788722393f328c0c8a73c23450d58f75f37e97d4ed5cc7d6a8f6335bc17` |
+
+Desktop and phone each sampled four presets and a custom cut. Both general desktop navigation checks initially reached the 20-second timeout on the downstream button. An unchanged repeat completed on each file. The field checks found all 51 and 50 intersections respectively in the completed suites. These checks address traversal and interpolation of the stored fields. The agreement is internal to the sampled mesh. A 20 m support cannot supply sub-millimetre geological accuracy. The [opposite-bank evidence](BANKS.md) limits what these sections can establish about exposed units.
