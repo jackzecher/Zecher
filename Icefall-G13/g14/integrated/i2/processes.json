@@ -1,0 +1,124 @@
+[
+  {
+    "seed": 281115,
+    "model": "I2",
+    "through": 6,
+    "start": 1,
+    "end": 865,
+    "count": 865,
+    "steps_sha256": "e459762e25a69bc250b6f0a768862263ca3c81957504d54584fe47696d5fa99e",
+    "pressure": null,
+    "unrestricted_allowed_m3": 5182538961.827264,
+    "unrestricted_ice_rock_m3": 2698813826.9215403,
+    "unrestricted_disk_rock_m3": 803517341.9025435,
+    "unrestricted_disk_failed_rock_m3": 614260865.9817386,
+    "unrestricted_fresh_m3": 4664285065.644538,
+    "unrestricted_failed_work_or_pressure_m3": 2928031810.7805734,
+    "unrestricted_adverse_pressure_m3": 2927856323.714862,
+    "delivery": {
+      "n": 865,
+      "worst": {
+        "i": 3325,
+        "xy_m": [
+          19508.798305343953,
+          8707.883212695562
+        ],
+        "before_m": -15.397120258572432,
+        "after_m": 21479.731150243617,
+        "change_m": 21495.128270502188,
+        "area_m2": 5628.887275033134
+      },
+      "date": -4250000.0,
+      "step": 270,
+      "sea": -15.917283628555806,
+      "end": null,
+      "orphan": null,
+      "follow": null,
+      "rises_over_500m": 126
+    },
+    "net_marine": {
+      "n": 865,
+      "worst": {
+        "i": 14130,
+        "xy_m": [
+          19954.754958470716,
+          9296.63924135947
+        ],
+        "before_m": -31.969880671383695,
+        "after_m": 2553.75607585379,
+        "change_m": 2585.725956525174
+      },
+      "date": -103750.0,
+      "step": 737,
+      "sea": -32.5,
+      "end": null,
+      "orphan": null,
+      "follow": null,
+      "rises_over_500m": 5
+    },
+    "floor": -317.5620490638914,
+    "end_floor": 51.67270224773724,
+    "end_cover": 39.304326067695946
+  },
+  {
+    "seed": 321492,
+    "model": "I2",
+    "through": 6,
+    "start": 1,
+    "end": 865,
+    "count": 865,
+    "steps_sha256": "336b64c6b25a03f86b1ef206a97a73ca798cc1f8d37a18200f31c6838ec88930",
+    "pressure": null,
+    "unrestricted_allowed_m3": 4262925944.047915,
+    "unrestricted_ice_rock_m3": 2387176007.8244696,
+    "unrestricted_disk_rock_m3": 77383807.2984584,
+    "unrestricted_disk_failed_rock_m3": 45342923.88568501,
+    "unrestricted_fresh_m3": 3836633349.643123,
+    "unrestricted_failed_work_or_pressure_m3": 2059506468.418155,
+    "unrestricted_adverse_pressure_m3": 2058875483.245572,
+    "delivery": {
+      "n": 865,
+      "worst": {
+        "i": 74170,
+        "xy_m": [
+          22248.945988352625,
+          21324.285404766088
+        ],
+        "before_m": -20.88030368722258,
+        "after_m": 37522.836567623446,
+        "change_m": 37543.716871310666,
+        "area_m2": 2285.6916985667463
+      },
+      "date": -1125000.0,
+      "step": 497,
+      "sea": -21.482366753380877,
+      "end": null,
+      "orphan": null,
+      "follow": null,
+      "rises_over_500m": 155
+    },
+    "net_marine": {
+      "n": 865,
+      "worst": {
+        "i": 74170,
+        "xy_m": [
+          22248.945988352625,
+          21324.285404766088
+        ],
+        "before_m": -20.88030368722258,
+        "after_m": 2861.625189488688,
+        "change_m": 2882.505493175911
+      },
+      "date": -1125000.0,
+      "step": 497,
+      "sea": -21.482366753380877,
+      "end": null,
+      "orphan": null,
+      "follow": null,
+      "rises_over_500m": 9
+    },
+    "floor": -233.47322247528712,
+    "end_floor": -3.2493633452873194,
+    "end_cover": 7.185694052125749
+  }
+]
