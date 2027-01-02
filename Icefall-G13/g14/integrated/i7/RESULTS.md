@@ -65,3 +65,17 @@ The [original samples](281115-fine.json) include a new failure at 10 m on random
 The [work check](281115-work.json) covered 81,229,919 positive cuts and 20,129 contact crossings over 865 advances. The count of discrepancies above 10⁻⁸ m fell from 29,675 in I6 to zero. No final material mismatch occurred. The largest error was below 4.55 × 10⁻¹³ m. The solver used one to eight passes. The [minimum active supply](281115-dry.json) was 71.16 m³/yr. Neither island tested the synthetic dry edge case in formation.
 
 Below basal contact, 13.942 million m³ still used an effective material. The [process record](281115-processes.json) includes 1.513 million m³ of repeated corrections over 736 dates, even with zero dates above the proposed global solid limit. The final archive SHA-256 is `74942676543c446757322945d7743ac2bc2eeb84dc50c046e34ca5d0ba057226`.
+
+### Main river and coast
+
+The [drainage survey](281115-valleys.json) recorded 27 catchments of at least 1 km² reaching the sea. One of two major cols led to distinct streams and separate sea exits at 8 L/s after 50 m descent. The largest annual outlet receives 3.660 m³/s from 29.041 km². The largest potential majority-grass patch spans 2.88 ha on the 60 m grid and 3.68 ha at 20 m.
+
+Of 55 stations on the [14.04 km main route](281115-course.json), eight lie under shallow water, 24 supply a valley-width ratio and nine qualify for the stricter subset. The [independent geometry test](281115-course-test.json) confirmed 203 crossings and 237 absent crossings. Maximum difference was below 1.20 × 10⁻¹¹ m. Of nine eligible [opposite bank stations](281115-banks.json), two share one or more crystalline units and one shares at least two. No verified sustained 30 m free fall or verified newly formed delta is established.
+
+The [survey sites](281115-sites.json) and [directional sampling](281115-bearings.json) retain the same physical surface. The base offline river viewer SHA-256 is `1b584cea15d270e78313d744c65d69b92d856e6af0e809a7d37ce7ce66576000`.
+
+### Water and joint interpretation
+
+The [complete 281115 packet](281115.json) records convergence in 3,143, 3,041, 863 and 14,459 iterations respectively. All 74 channel links with bed rises above 8 cm were ponded, with zero dry adverse links and no rise in hydraulic head. The field `tenfold_rejected` records detection of a deliberately corrupted runoff and flow record. The separate tenfold transmissivity trial converged on both I7 islands. No result establishes year-round discharge.
+
+Together the histories have 145,237,990 positive cuts, including 32,908 crossing contacts. The new selection calculation removed the detected work errors. It did not produce a passing terrain. All four 2 m samples and both random 10 m samples fail, as does the 281115 regional range. Surface triangles still control much of the short-scale variation. The [fixed 281115 windows](281115-fixed.json) preserve the two observation frames. These histories provide no new independent population probabilities.

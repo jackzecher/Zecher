@@ -43,3 +43,19 @@ The original 720 m shoulder test above 60 m retained 211 profiles. The left and 
 [Offline Chromium records](321492-browser.json) cover the same file. Desktop and phone layouts agreed at 101 samples on each of five traverses. Maximum error relative to the native geometry was 0.828 mm or less. All 24 river sections ran at both sizes. The desktop controls reached all 50 site records by list and coordinate. All 50 distinct bookmarks including the bed-step visit survived reload. No external requests or browser errors were observed. Single desktop initialization took 14.24 seconds on the software renderer. A phone-sized viewport does not establish phone performance.
 
 Visual review of the summit at eye height shows a broad planar foreground. A second low camera faces a nearly featureless green slope. The bare map reveals the branched ridge network and the main outlet lies among extensive potential ponds. The steep river segment follows sloping terrain and passes between visible triangle facets. The view does not resolve banks, individual vegetation or the cross section of the moving water. This is an unblinded inspection.
+
+## 281115
+
+[Data and controls](281115-delivery.json) · [formation](RESULTS.md#281115)
+
+The delivered file matched 854,464 vertices, 1,708,606 oriented triangles and all 689 terrestrial vertices of the main flow path. Each horizontal coordinate differs by at most 0.977 mm and height by at most 0.123 mm. Independent source accumulation agreed within 4.00 × 10⁻¹⁵ m³/s on the original annual inputs and 1.20 × 10⁻⁷ m³/s on the delivered inputs. The first audit invocation stopped before comparing survey sites because the site manifest was still in the survey directory. After copying and comparing that unchanged file, the complete audit ran successfully.
+
+| Annual cut | Qualifying links | Starts, exposed / ice / pond | Highest start, L/s | Maximum exposed bed step, m | Flow there, L/s |
+|---|---:|---:|---:|---:|---:|
+| 8 L/s | 16,104 | 535 / 2 / 7 | 15.61 | 49.79 | 9.59 |
+| 30 L/s | 8,612 | 139 / 0 / 5 | 58.40 | 28.95 | 95.96 |
+| 300 L/s | 3,067 | 14 / 0 / 1 | 493.90 | 15.94 | 319.66 |
+
+All three graphs have zero breaks and zero changes of threshold classification after export. Use **Bookmarks → Go to a vertex** and enter **536110** for the largest new 30 L/s start. Two smaller donors supply 58.24 L/s of the 58.40 L/s there. Vertex **494970** is the upper end of the largest exposed bed step at this cutoff. It descends to **494962** over 22.22 horizontal metres. A bed change is insufficient to infer flight.
+
+The original 720 m profiles above 60 m have 209 eligible sections, with median left, right and paired-mean rises of 291.36, 235.71 and 226.55 m. At 400 m these measurements are 409.82, 429.34 and 430.19 m on 20 sections. Median differences in 300 m rises between tributaries at unequal 1–5 km² junctions are 53.83 m for 28 cases and 77.17 m for four elevated cases. The bench proxy covers 5.80 km².
