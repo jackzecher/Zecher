@@ -1,6 +1,6 @@
 """Run the released measurements directly, with no alteration to comparators."""
 from pathlib import Path
-import argparse, sys
+import argparse, sys, json
 import numpy as np
 from audit import HOME, SEEDS, digest, write
 sys.path.insert(0,str(HOME/'validation'))
@@ -13,7 +13,8 @@ def run(folder,out):
     ref,_=measure.B.load_reference()
     path=folder/'stage6.npz'
     data,grids,sections,junctions=measure.native(path,seed,ref)
-    data['source']='I1 raw triangle state before display. Original G13 evaluator.'
+    model=json.loads((folder/'start.json').read_text())['model']
+    data['source']=model+' raw triangle state before display. Original G13 evaluator.'
     data['reference_files']=files
     with np.load(path,allow_pickle=False) as f:
         led=f['led']

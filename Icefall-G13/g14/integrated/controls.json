@@ -1,0 +1,431 @@
+[
+  {
+    "seed": 281115,
+    "model": "I1-original",
+    "through": 5,
+    "start": 763,
+    "end": 813,
+    "count": 51,
+    "steps_sha256": "27deb0af63ab8121f6aa810e76338aac46b8ce3e4e6c3e22c4cf448c074f4047",
+    "pressure": {
+      "total": {
+        "extracted_m3": 645830347.8491507,
+        "fresh_m3": 581247313.0642356,
+        "rock_m3": 471045699.3319905,
+        "disk_rock_m3": 360451047.51559687
+      },
+      "unloaded": {
+        "pre_m3": 347669405.56693417,
+        "post_m3": 368260758.86386037,
+        "either_m3": 368412928.05662507,
+        "disk_rock_m3": 340503765.8767419
+      },
+      "hydraulic": {
+        "pre_m3": 347719358.47674316,
+        "post_m3": 368330417.44252175,
+        "either_m3": 368482586.63528645,
+        "disk_rock_m3": 340503765.8767419
+      },
+      "pure": {
+        "pre_m3": 389297825.431504,
+        "post_m3": 421696058.0006594,
+        "either_m3": 421855137.46967566,
+        "disk_rock_m3": 356177476.34241325
+      },
+      "air": {
+        "pre_m3": 400876978.5694254,
+        "post_m3": 450833056.83206034,
+        "either_m3": 450909455.5502823,
+        "disk_rock_m3": 357421047.6426235
+      }
+    },
+    "unrestricted_allowed_m3": 645830347.8491507,
+    "unrestricted_ice_rock_m3": 471045699.3319905,
+    "unrestricted_disk_rock_m3": 360451047.51559687,
+    "unrestricted_disk_failed_rock_m3": 359542585.88572633,
+    "unrestricted_fresh_m3": 581247313.0642356,
+    "unrestricted_failed_work_or_pressure_m3": 503181556.4998992,
+    "unrestricted_adverse_pressure_m3": 502774126.4025962,
+    "delivery": {
+      "n": 51,
+      "worst": {
+        "i": 3069,
+        "xy_m": [
+          21880.88998404223,
+          5833.1906001415455
+        ],
+        "before_m": -323.4732298341459,
+        "after_m": -83.50000000000003,
+        "change_m": 239.97322983414588,
+        "area_m2": 12634.821157562266
+      },
+      "date": -34500.0,
+      "step": 796,
+      "sea": -84.0,
+      "end": null,
+      "orphan": null,
+      "follow": null,
+      "rises_over_500m": 0
+    },
+    "net_marine": {
+      "n": 51,
+      "worst": {
+        "i": 2809,
+        "xy_m": [
+          21915.602799653414,
+          5730.55914944168
+        ],
+        "before_m": -349.9048330778489,
+        "after_m": -135.48668094654315,
+        "change_m": 214.41815213130573
+      },
+      "date": -34500.0,
+      "step": 796,
+      "sea": -84.0,
+      "end": null,
+      "orphan": null,
+      "follow": null,
+      "rises_over_500m": 0
+    },
+    "floor": -558.5062801660011,
+    "end_floor": -558.5062801660011,
+    "end_cover": 1.5047272191544487,
+    "pressure.json": {
+      "mode": "original",
+      "sha256": {
+        "trial.py": "85bc78fadaac47846c0bd700088bf4de72b9db104e2d6f3d986bb36f2136e8df",
+        "drain.py": "1256e9b1587d5f57117f15bd7030e827b5e513905de07a6af77e3fd4d6b1fc5d",
+        "head.py": "e39a1f802122abe2658e97b8452a5f198a137757f912360b000844cdfc3e4130",
+        "budget.py": "af7523283bc514b2bfebaffe13df9d1201cad32d3c7f57783b5bb24bd5acdaa4"
+      },
+      "steps_sha256": "27deb0af63ab8121f6aa810e76338aac46b8ce3e4e6c3e22c4cf448c074f4047",
+      "archives_identical": true
+    }
+  },
+  {
+    "seed": 321492,
+    "model": "I2",
+    "through": 2,
+    "start": 333,
+    "end": 482,
+    "count": 150,
+    "steps_sha256": "8ac42c15981c2588abb3ae5a5c9f1c78f3f4921c0fd4549d10e9cc5b6a3a6f72",
+    "pressure": {
+      "total": {
+        "extracted_m3": 1288585279.0525846,
+        "fresh_m3": 1159726751.1473262,
+        "rock_m3": 700757040.6777138,
+        "disk_rock_m3": 13849946.987291021
+      },
+      "unloaded": {
+        "pre_m3": 52645698.41988793,
+        "post_m3": 80423855.43526112,
+        "either_m3": 80494601.45951512,
+        "disk_rock_m3": 147162.3475362489
+      },
+      "hydraulic": {
+        "pre_m3": 52645698.41988793,
+        "post_m3": 80423855.43526112,
+        "either_m3": 80494601.45951512,
+        "disk_rock_m3": 147162.3475362489
+      },
+      "pure": {
+        "pre_m3": 67840108.2662515,
+        "post_m3": 103489532.10013561,
+        "either_m3": 103959154.73917876,
+        "disk_rock_m3": 147379.8631057136
+      },
+      "air": {
+        "pre_m3": 98860858.97049208,
+        "post_m3": 139075646.00472248,
+        "either_m3": 147125028.68775403,
+        "disk_rock_m3": 147379.8631057136
+      }
+    },
+    "unrestricted_allowed_m3": 1288585279.0525846,
+    "unrestricted_ice_rock_m3": 700757040.6777138,
+    "unrestricted_disk_rock_m3": 13849946.987291021,
+    "unrestricted_disk_failed_rock_m3": 3519970.5174553217,
+    "unrestricted_fresh_m3": 1159726751.1473262,
+    "unrestricted_failed_work_or_pressure_m3": 287640843.2854163,
+    "unrestricted_adverse_pressure_m3": 287640843.2854163,
+    "delivery": {
+      "n": 150,
+      "worst": {
+        "i": 25192,
+        "xy_m": [
+          22722.917764534614,
+          22777.973120885894
+        ],
+        "before_m": -44.767660934416874,
+        "after_m": 2833.9847502576417,
+        "change_m": 2878.7524111920584,
+        "area_m2": 15726.449055323641
+      },
+      "date": -2520000.0,
+      "step": 350,
+      "sea": -46.25298069729351,
+      "end": {
+        "i": 25192,
+        "bed_m": 74.05221768778483,
+        "loose_m": 159.02933748844907,
+        "summit_m": 1542.769847889913
+      },
+      "orphan": {
+        "input_m3": 602604856.8784047,
+        "exported_m3": 195553936.2771381,
+        "blocked_m3": 45916132.09952065,
+        "native_max_rise_m": 2878.7524111920584,
+        "mobilized": false,
+        "points": 2,
+        "river_m3": 44968765.36674547,
+        "grounded_m3": 0.0,
+        "largest_i": 25192,
+        "freeboard_m": 0.9853197628766353,
+        "river_at_i_m3": 44905157.427173756,
+        "stage0_m": -44.767660934416874,
+        "volume_m3": 45272553.137502,
+        "plume_m": 2833.9847502576417,
+        "settled_m": 2833.9847502576417,
+        "balance_m3": -3.5762786865234375e-07
+      },
+      "follow": {
+        "i": 25192,
+        "bed_m": -19.15545052301924,
+        "loose_m": 65.8058723076603
+      },
+      "rises_over_500m": 27
+    },
+    "net_marine": {
+      "n": 150,
+      "worst": {
+        "i": 17858,
+        "xy_m": [
+          13274.654463324274,
+          18871.622853414086
+        ],
+        "before_m": 189.81362837152315,
+        "after_m": 439.6148936900619,
+        "change_m": 249.80126531853873
+      },
+      "date": -1400000.0,
+      "step": 462,
+      "sea": -11.960042376704314,
+      "end": {
+        "i": 17858,
+        "bed_m": 439.6148936900619,
+        "loose_m": 455.00933943532044,
+        "summit_m": 1769.2661690315626
+      },
+      "orphan": {
+        "input_m3": 464334713.0109632,
+        "exported_m3": 116274829.60987972,
+        "blocked_m3": 123926510.84195061,
+        "native_max_rise_m": 2095.2529849728985,
+        "mobilized": false,
+        "points": 75,
+        "river_m3": 72284499.7955391,
+        "grounded_m3": 0.0,
+        "largest_i": 14771,
+        "freeboard_m": 0.012593034085940147,
+        "river_at_i_m3": 23531589.928008806,
+        "stage0_m": -11.447449342618373,
+        "volume_m3": 23669235.798661992,
+        "plume_m": 2083.8055356302802,
+        "settled_m": 2083.8055356302802,
+        "balance_m3": 5.960464477539063e-08
+      },
+      "follow": {
+        "i": 17858,
+        "bed_m": 145.45057736528452,
+        "loose_m": 158.26916686484628
+      },
+      "rises_over_500m": 0
+    },
+    "coast": {
+      "input_m3": 94958271127.08685,
+      "exported_m3": 33520209587.93394,
+      "blocked_m3": 1006188615.5487239,
+      "river_m3": 768976352.5402257,
+      "grounded_m3": 0.0,
+      "moved_m3": 0.0,
+      "max_balance_m3": 8.344650268554688e-07,
+      "max_stock_error_m3": 0,
+      "max_sweeps": 0,
+      "highest_end_m": 1844.5348903719557
+    },
+    "floor": -10.471582197077613,
+    "end_floor": -6.427167828850806,
+    "end_cover": 1.3874504616619856,
+    "match.json": [
+      {
+        "stage2-hist.npz": true,
+        "stage2-restart.npz": true,
+        "stage2.npz": true
+      }
+    ]
+  },
+  {
+    "seed": 321492,
+    "model": "I2",
+    "through": 3,
+    "start": 483,
+    "end": 682,
+    "count": 200,
+    "steps_sha256": "e6d81284b2597ca0e345b723f0be970a13abfb26d70d3732367f8c162395b790",
+    "pressure": {
+      "total": {
+        "extracted_m3": 2152885585.7954054,
+        "fresh_m3": 1937597027.215865,
+        "rock_m3": 1261389641.7298434,
+        "disk_rock_m3": 49187490.06513928
+      },
+      "unloaded": {
+        "pre_m3": 182320341.27212316,
+        "post_m3": 294356370.2735546,
+        "either_m3": 300393172.8798425,
+        "disk_rock_m3": 3521997.0729984166
+      },
+      "hydraulic": {
+        "pre_m3": 182320341.27212316,
+        "post_m3": 294644485.6858921,
+        "either_m3": 300681288.29218,
+        "disk_rock_m3": 3521997.0729984166
+      },
+      "pure": {
+        "pre_m3": 374455132.23759973,
+        "post_m3": 561083684.9065642,
+        "either_m3": 570047414.1904458,
+        "disk_rock_m3": 5835969.245765945
+      },
+      "air": {
+        "pre_m3": 420534461.4564368,
+        "post_m3": 682154042.6700842,
+        "either_m3": 690767418.5533286,
+        "disk_rock_m3": 6749548.374073978
+      }
+    },
+    "unrestricted_allowed_m3": 2152885585.7954054,
+    "unrestricted_ice_rock_m3": 1261389641.7298434,
+    "unrestricted_disk_rock_m3": 49187490.06513928,
+    "unrestricted_disk_failed_rock_m3": 29135975.986508843,
+    "unrestricted_fresh_m3": 1937597027.2158647,
+    "unrestricted_failed_work_or_pressure_m3": 1187790558.37266,
+    "unrestricted_adverse_pressure_m3": 1187555100.0635247,
+    "delivery": {
+      "n": 200,
+      "worst": {
+        "i": 74170,
+        "xy_m": [
+          22248.945988352625,
+          21324.285404766088
+        ],
+        "before_m": -20.88030368722258,
+        "after_m": 37522.836567623446,
+        "change_m": 37543.716871310666,
+        "area_m2": 2285.6916985667463
+      },
+      "date": -1125000.0,
+      "step": 497,
+      "sea": -21.482366753380877,
+      "end": {
+        "i": 74170,
+        "bed_m": 2861.625189488688,
+        "loose_m": 2885.6053309189447,
+        "summit_m": 2861.625189488688
+      },
+      "orphan": {
+        "input_m3": 243032789.0286807,
+        "exported_m3": 54102352.86843163,
+        "blocked_m3": 87842487.6820448,
+        "native_max_rise_m": 37543.716871310666,
+        "mobilized": false,
+        "points": 5,
+        "river_m3": 87687789.75430894,
+        "grounded_m3": 0.0,
+        "largest_i": 74170,
+        "freeboard_m": 0.10206306615829774,
+        "river_at_i_m3": 85802385.36951222,
+        "stage0_m": -20.88030368722258,
+        "volume_m3": 85813361.98609509,
+        "plume_m": 37522.836567623446,
+        "settled_m": 37522.836567623446,
+        "balance_m3": -1.1920928955078125e-07
+      },
+      "follow": {
+        "i": 74170,
+        "bed_m": 168.02936824745564,
+        "loose_m": 191.8513341459701
+      },
+      "rises_over_500m": 54
+    },
+    "net_marine": {
+      "n": 200,
+      "worst": {
+        "i": 74170,
+        "xy_m": [
+          22248.945988352625,
+          21324.285404766088
+        ],
+        "before_m": -20.88030368722258,
+        "after_m": 2861.625189488688,
+        "change_m": 2882.505493175911
+      },
+      "date": -1125000.0,
+      "step": 497,
+      "sea": -21.482366753380877,
+      "end": {
+        "i": 74170,
+        "bed_m": 2861.625189488688,
+        "loose_m": 2885.6053309189447,
+        "summit_m": 2861.625189488688
+      },
+      "orphan": {
+        "input_m3": 243032789.0286807,
+        "exported_m3": 54102352.86843163,
+        "blocked_m3": 87842487.6820448,
+        "native_max_rise_m": 37543.716871310666,
+        "mobilized": false,
+        "points": 5,
+        "river_m3": 87687789.75430894,
+        "grounded_m3": 0.0,
+        "largest_i": 74170,
+        "freeboard_m": 0.10206306615829774,
+        "river_at_i_m3": 85802385.36951222,
+        "stage0_m": -20.88030368722258,
+        "volume_m3": 85813361.98609509,
+        "plume_m": 37522.836567623446,
+        "settled_m": 37522.836567623446,
+        "balance_m3": -1.1920928955078125e-07
+      },
+      "follow": {
+        "i": 74170,
+        "bed_m": 168.02936824745564,
+        "loose_m": 191.8513341459701
+      },
+      "rises_over_500m": 5
+    },
+    "coast": {
+      "input_m3": 49152388095.6773,
+      "exported_m3": 16588072679.968428,
+      "blocked_m3": 1371005000.5251584,
+      "river_m3": 1160750757.1750987,
+      "grounded_m3": 0.0,
+      "moved_m3": 0.0,
+      "max_balance_m3": 5.960464477539062e-07,
+      "max_stock_error_m3": 0,
+      "max_sweeps": 0,
+      "highest_end_m": 2861.625189488688
+    },
+    "floor": -14.080031702094903,
+    "end_floor": -10.546149100529382,
+    "end_cover": 7.1479815096501556,
+    "match.json": [
+      {
+        "stage3-hist.npz": true,
+        "stage3-restart.npz": true,
+        "stage3.npz": true
+      }
+    ]
+  }
+]
