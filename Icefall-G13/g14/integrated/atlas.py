@@ -178,7 +178,7 @@ def encode(work,seed,folder):
             'Limestone','Mudstone','Upper sandstone'])
     archive.emit(folder,meta)
 
-def assemble(folder,out,season=None,ground=None,leak=None,twin=None):
+def assemble(folder,out,season=None,ground=None,leak=None,twin=None,slope=None):
     meta=json.loads((folder/'map.json').read_text())
     raw=(folder/'map.bin').read_bytes()
     assert hashlib.sha256(raw).hexdigest()==meta['compressed_sha256']
@@ -230,8 +230,21 @@ def assemble(folder,out,season=None,ground=None,leak=None,twin=None):
         meta['index']+=storm.pop('index')
         meta['storm']=storm
         meta['compressed_sha256']=hashlib.sha256(raw).hexdigest()
+    if slope:
+        if not ground:raise ValueError('the paired soil controls require the wind archive')
+        extra=json.loads((slope/'map.json').read_text())
+        packet=(slope/'map.bin').read_bytes()
+        if (any(extra[k]!=meta[k] for k in ('seed','id','n','faces')) or extra['sha']!=digest(folder/'map.bin')
+            or digest(slope/'map.bin')!=extra['compressed_sha256']):raise ValueError('slope identity')
+        fields=extra.pop('index')
+        names=[r[0] for r in fields]
+        if len(set(names))!=len(names) or set(names)&{r[0] for r in meta['index']}:raise ValueError('slope collision')
+        meta['index']+=fields
+        meta['slope']=extra
+        raw+=packet
+        meta['compressed_sha256']=hashlib.sha256(raw).hexdigest()
     text=(HERE/'island.html').read_text()
-    js='\n'.join((HERE/name).read_text() for name in ('field.js','season.js','storm.js','island.js'))
+    js='\n'.join((HERE/name).read_text() for name in ('field.js','season.js','storm.js','slope.js','island.js'))
     for tag,value in [('STYLE',(HERE/'island.css').read_text()),('SCRIPT',js),
                       ('META',json.dumps(meta,separators=(',',':'),ensure_ascii=True).replace('<','\\u003c')),
                       ('DATA',base64.b64encode(raw).decode())]:
@@ -250,9 +263,10 @@ if __name__=='__main__':
     p.add_argument('--ground',type=Path)
     p.add_argument('--leak',type=Path)
     p.add_argument('--twin',type=Path)
+    p.add_argument('--slope',type=Path)
     a=p.parse_args()
-    if (a.ground or a.leak or a.twin) and not a.out:p.error('extensions need an output file')
+    if (a.ground or a.leak or a.twin or a.slope) and not a.out:p.error('extensions need an output file')
     if a.season and not a.out:p.error('--season needs an output file')
     folder=a.work/'maps'/str(a.seed)
-    if a.out:assemble(folder,a.out,a.season,a.ground,a.leak,a.twin)
+    if a.out:assemble(folder,a.out,a.season,a.ground,a.leak,a.twin,a.slope)
     else:encode(a.work,a.seed,folder)

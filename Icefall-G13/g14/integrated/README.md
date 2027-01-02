@@ -2,14 +2,17 @@
 
 Start with the [feature list for both current islands](OBSERVATIONS.md) and [what was actually measured](FEATURES.md). All 176 geographic observations and eight inspection scales keep their original identifiers. No population rates are certified.
 
+Use the [interactive soil map guide](SOIL_MAP.md) to compare two physical responses on the same I4 island. The [five-year water check](CARRY.md), [summit sample](PROMINENCE.md), [distance between terrain types](PAIRING.md), [saddles and valley drainage](VALLEYS.md) and [directional terrain test](BEARINGS.md) separate the measurements from their limits.
+
 ## Follow the experiments
 
-Each experiment runs the same two development seeds from fresh geology through the present. The report below describes the original I1 checkpoint. The changes are cumulative. All four still fail the original 2 m terrain comparison.
+Each experiment runs the same two development seeds from fresh geology through the present. The report below describes the original I1 checkpoint. The changes are cumulative. The first four still fail the original 2 m terrain comparison.
 
 1. [I1 initial survey and replay](REPLAY.md) and [site corrections](REVIEW.md)
 2. [I2 recomputed water and protected grounded ice](i2/README.md)
 3. [I3 gravity settling at disconnected river mouths](i3/README.md)
 4. [I4 restricted ice wear](i4/README.md) and [the independent alternative route test](RIMS.md)
+5. [I5 material lookup at the buried rock surface](CONTACT.md)
 
 The [field camera](FIELD.md) visits the same ground at eye height. The [water year experiment](WATER_YEAR.md) compares daily flow after full and empty lake starts, with a separate [leakage check](LEAKAGE.md). The [wind survey](THROW.md) moves existing soil, retests the ordinary patches and routes water before and after on matching triangulations. [Repeatability](REPEAT.md) starts each island from fresh geology.
 

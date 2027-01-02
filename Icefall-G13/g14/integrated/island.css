@@ -98,6 +98,14 @@ body[data-mode=path] #station,body[data-mode=past] #station{display:none}
 .heading strong{font-size:13px}.foot{font-size:10px}
 }
 
+#soilTabs{border-bottom:1px solid var(--edge);gap:4px;padding-bottom:5px;margin-bottom:6px}
+#soilTabs small{margin-left:auto;color:var(--pale);font-size:11px}
+#soilTabs button{font-size:12px}
+body[data-mode=storm][data-soil=yes] #scale{bottom:239px}
+@media(max-width:580px){body[data-mode=storm][data-soil=yes] #tools{top:39%}}
+@media(max-height:700px){body[data-mode=storm][data-soil=yes] #scale{display:none}}
+@media(max-height:550px){body[data-mode=storm][data-soil=yes] #tools{grid-template-columns:repeat(2,34px);top:43%}}
+
 #twin{padding-top:4px;gap:5px;color:var(--quiet);font-size:12px}
 #twin button{font-size:11px;padding:6px 9px}
 #twin span{margin-right:auto}

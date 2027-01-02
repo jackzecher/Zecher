@@ -3,15 +3,15 @@
 // connectivity. Only the material displacements and the re-routed water differ.
 const trees={event:0,after:true,tint:true,save:null,mesh:null,pool:false};
 function groundData(){
-  const g=M.storm,n=g.total;
+  const g=soilInfo(),n=g.total,G=soilData();
   function extend(a,extra){
     const z=new a.constructor(n);z.set(a);
     if(extra)z.set(extra,M.n);
     return z;
   }
-  const x=extend(D.x,D.gX),y=extend(D.y,D.gY),z=extend(D.z,D.gZ),ice=extend(D.ice);
+  const x=extend(D.x,G.gX),y=extend(D.y,G.gY),z=extend(D.z,G.gZ),ice=extend(D.ice);
   const skipped=new Uint8Array(M.faces);
-  for(const i of D.gOmit){
+  for(const i of G.gOmit){
     if(i<0||i>=M.faces||skipped[i])throw Error('Invalid parent face');
     skipped[i]=1;
   }
@@ -20,24 +20,24 @@ function groundData(){
     const old=D['abc'[k]],list=new Int32Array(g.new_faces);
     let f=0;
     for(let i=0;i<M.faces;i++)if(!skipped[i])list[f++]=old[i];
-    for(let j=k;j<D.gExtra.length;j+=3)list[f++]=D.gExtra[j];
+    for(let j=k;j<G.gExtra.length;j+=3)list[f++]=G.gExtra[j];
     if(f!==g.new_faces)throw Error('Missing face');
     face.push(list);
   }
-  return {x,y,z,ice,sea:0,a:face[0],b:face[1],c:face[2],state:extend(D.state),delta:D.gDelta};
+  return {x,y,z,ice,sea:0,a:face[0],b:face[1],c:face[2],state:extend(D.state),delta:G.gDelta,parent:G.gParent};
 }
 function treeScene(after){
-  const t=trees;
+  const t=trees,G=soilData();
   if(t.mesh&&after===t.after)return;
   if(t.mesh)release(scene);
   else t.mesh=groundData();
   const a=t.mesh;
   t.after=after;
   const key=after?'gAfter':'gBefore';
-  a.flow=D[key+'Flow'];a.rec=D[key+'Rec'];a.pond=D[key+'Pond'];
-  for(let k=0;k<D.gNodes.length;k++){
-    const i=D.gNodes[k];
-    a.z[i]=after?D.gClosed[k]:i<M.n?D.z[i]:D.gZ[i-M.n];
+  a.flow=G[key+'Flow'];a.rec=G[key+'Rec'];a.pond=G[key+'Pond'];
+  for(let k=0;k<G.gNodes.length;k++){
+    const i=G.gNodes[k];
+    a.z[i]=after?G.gClosed[k]:i<M.n?D.z[i]:G.gZ[i-M.n];
   }
   for(let i=0;i<a.z.length;i++){
     if(a.state[i]!==3&&a.state[i]!==1)a.state[i]=a.pond[i]>0?2:0;
@@ -65,29 +65,36 @@ function leaveStorm(){
   trees.mesh=null;trees.save=null;
 }
 function visitTree(index,special=null){
-  const m=M.storm;
+  const m=soilInfo(),G=soilData();
+  trees.special=special;
   trees.event=(index+m.count)%m.count;
   $('tree').value=trees.event;
   trees.pool=Boolean(special&&special===m.link);
   if(trees.pool){
     network=true;$('flow').setAttribute('aria-pressed','true');
   }
-  const i=special?special.vertex:D.gAnchor[trees.event];
+  const i=special?special.vertex:G.gAnchor[trees.event];
   cam.elev=63;cam.yaw=-18;
-  focus(i,trees.pool?24:w<650?10:14);
+  if(trees.slope){
+    const v=scene.norms;
+    cam.yaw=Math.atan2(-v[3*i],-v[3*i+1])/rad+36;cam.elev=48;
+  }
+  focus(i,trees.slope?(special?365:clamp(165+Math.sqrt(eventStat('area'))*4,260,720)):trees.pool?24:w<650?10:14);
   layerKey();
 }
 function treeKey(){
   const key=$('key');
   key.hidden=false;
   key.innerHTML=(trees.after?(trees.tint?'<b class="cuts">Excavation</b> · <b class="fill">Deposit</b>':'After · bare relief'):'Before · same mesh')+
-     (network?'<br>Lines ≥ 30 L/s · pools at spill':'<br>One year of sampled uprooting');
+     (network?'<br>Lines ≥ 30 L/s · pools at spill':trees.slope?'<br>Day 1,095 pressure · 10 m contours':'<br>One year of sampled uprooting');
 }
 function eventStat(label){
-  return D.gStats[trees.event*M.storm.columns.length+M.storm.columns.indexOf(label)];
+  const m=soilInfo();
+  return soilData().gStats[trees.event*m.columns.length+m.columns.indexOf(label)];
 }
 function signedGround(y){return (y>0?'+':'')+number(y,3)+' m'}
 function treeReadout(){
+  if(trees.slope)return slopeReadout();
   const m=M.storm,t=trees,k=t.event,i=selected,a=scene.data;
   const lift=eventStat('lifted'),depth=i<0?0:a.pond[i];
   $('treeLabel').textContent='Tree '+(k+1)+' / '+m.count;
@@ -102,6 +109,7 @@ function treeReadout(){
   $('more').textContent='Inspect';
 }
 function treeNotes(){
+  if(trees.slope)return slopeNotes();
   const m=M.storm,t=trees,j=10*t.event,i=selected;
   const rows=[['Sample',number(t.event+1)+' of '+number(m.count)],['Original draw',D.gEvents[j]],
     ['Tree centre',number(D.gEvents[j+4],1)+' E · '+number(D.gEvents[j+5],1)+' N'],
@@ -144,11 +152,12 @@ function stormEvents(){
   $('tree').oninput=()=>visitTree(Number($('tree').value));
   $('treePrev').onclick=()=>visitTree(trees.event-1);
   $('treeNext').onclick=()=>visitTree(trees.event+1);
-  $('treeFirst').onclick=()=>visitTree(m.first);
-  $('treeMax').onclick=()=>visitTree(m.largest);
-  $('treeLong').onclick=()=>visitTree(m.farthest);
+  $('treeFirst').onclick=()=>visitTree(soilInfo().first);
+  $('treeMax').onclick=()=>visitTree(soilInfo().largest);
+  $('treeLong').onclick=()=>trees.slope?visitTree(M.slope.high.event,M.slope.high):visitTree(m.farthest);
   $('treeFlow').hidden=!m.link;
-  $('treeFlow').onclick=()=>visitTree(m.link.event,m.link);
+  $('treeFlow').onclick=()=>visitTree(soilInfo().link.event,soilInfo().link);
+  if(M.slope)slopeEvents();
   $('treeNotes').onclick=treeNotes;
   $('initial').onclick=()=>treeScene(false);
   $('final').onclick=()=>treeScene(true);

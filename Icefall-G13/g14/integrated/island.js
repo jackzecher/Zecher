@@ -137,6 +137,7 @@ in vec3 N,P;
 in vec4 rgba,occlusion,props;
 in float wet;
 uniform vec3 sun,forwardV,centerV;
+uniform float intervalM;
 uniform float focal;
 uniform float sea,lit,epoch;
 uniform int layer,pass;
@@ -178,6 +179,18 @@ void main(){
   vec3 pigment=rgba.rgb;
   vec3 col=pigment*(ambient*vec3(.84,.96,1.075)+diffuse*vec3(.94,.79,.59));
   col+=vec3(.038,.064,.083)*(1.-diffuse);
+  if(intervalM>0.){
+    // Shade the actual mesh without importing the coarser parent horizon.
+    float value=.23+.22*ao+.15*n.z+.68*dot(n,sun);
+    vec3 fill=mix(vec3(.78,.91,1.09),vec3(1.07,1.,.89),smoothstep(-.5,.94,hit));
+    col=pigment*clamp(value,.35,1.20)*fill+vec3(.01,.025,.032);
+    if(focal<=0.){
+      float px=max(fwidth(P.z),.000001);
+      float lineD=abs(fract(P.z/intervalM+.5)-.5)*intervalM/px;
+      float weight=(1.-smoothstep(.2,1.06,lineD))*(1.-smoothstep(.08,.20,px/intervalM));
+      col=mix(col,col*vec3(.40,.48,.52),weight*.58);
+    }
+  }
   float haze=smoothstep(-500.,15500.,dot(P-centerV,forwardV))*.17*(1.+forwardV.z);
   if(focal>0.){
     float range=length(P-centerV);
@@ -221,7 +234,7 @@ function makeScene(data,isPast){
     pos[3*i]=x[i];pos[3*i+1]=y[i];pos[3*i+2]=z[i];
     let k=i*16;
     if(data.delta){
-      const j=i<M.n?i:D.gParent[i-M.n];
+      const j=i<M.n?i:data.parent[i-M.n];
       att[k+4]=D.sky[j]/255;att[k+5]=D.nw[j]*PI/510;att[k+6]=D.ne[j]*PI/510;
       att[k+15]=data.delta[i];
     }else if(!isPast){
@@ -305,7 +318,7 @@ function makeScene(data,isPast){
   const elem=v=>{const b=buffer(gl.ELEMENT_ARRAY_BUFFER,v);buffers.push(b);return b};
   const stream=[];
   if(!isPast)for(let i=0;i<n;i++)if(state[i]!==3&&data.flow[i]>=.03)stream.push(i,data.rec[i]);
-  return {data,vao,buffers,ids,boxes,start,sizes,shore,waters,solid:elem(ids),water:elem(wet),wetCount,
+  return {data,vao,buffers,ids,norms:data.delta?normal:null,boxes,start,sizes,shore,waters,solid:elem(ids),water:elem(wet),wetCount,
           reservoir,waterFaces,conflicts,lines:elem(new Uint32Array(stream)),lineCount:stream.length,isPast};
 }
 function release(s){
@@ -395,6 +408,7 @@ function draw(){
   gl.uniform3f(loc('centerV'),cam.x,cam.y,cam.z);gl.uniform2f(loc('projection'),2/(sz*w),2/(sz*h));
   gl.uniform1i(loc('dailyMode'),mode==='water'?1:0);
   gl.uniform1f(loc('sea'),s.data.sea);
+  gl.uniform1f(loc('intervalM'),mode==='storm'&&trees.slope?10:0);
   gl.uniform3f(loc('sun'),(east?1:-1)*.5862,.5862,.5592);
   gl.uniform1f(loc('lit'),+east);gl.uniform1f(loc('epoch'),+s.isPast);
   gl.uniform1i(loc('layer'),s.isPast?0:mode==='storm'?(trees.tint&&trees.after?5:1):layer);gl.uniform1i(loc('pass'),0);
@@ -706,6 +720,17 @@ function details(){
 function sites(){
   let html='<p>Visit coordinates chosen before viewing the island. Each marker identifies the nearest survey vertex.</p>'+coordinates();
   const rows=[];
+  if(M.slope){
+    html+='<h3>Prominent summits</h3><p>These '+M.slope.summits.length+' summits on the main island have a drop of at least 150 m to the key pass or the sea. Select a summit or its pass on the original terrain.</p>';
+    function visit(title,id,z){
+      return '<button class="listing" data-summit="'+id+'"><span>'+title+'</span><small>'+mText(z)+'</small></button>';
+    }
+    M.slope.summits.forEach((p,k)=>{
+      html+=visit('Summit '+(k+1)+' · '+mText(p.drop_m)+' prominence',p.id,p.height_m);
+      if(p.col)html+=visit('Pass for summit '+(k+1),p.col.id,p.col.height_m);
+    });
+    html+='<p>Inspection sites below are the original sample. The summit inventory above is a separate whole-island measurement.</p>';
+  }
   for(const [key,title] of [['area','Area draws'],['stratified','Environments'],['worst','Largest diagnostic values'],['prior','Earlier investigations']]){
     html+='<h3>'+title+'</h3>';
     for(const item of M.sites[key]){
@@ -717,6 +742,9 @@ function sites(){
   }
   legend('Inspection sites',html);
   coordsListener();
+  for(const elem of all('[data-summit]'))elem.onclick=()=>{
+    $('info').close();setMode('land');focus(Number(elem.dataset.summit),1350);
+  };
   for(const elem of all('[data-row]'))elem.onclick=()=>{
     $('info').close();setMode('land');focus(rows[Number(elem.dataset.row)].node,1350);
   };
@@ -765,7 +793,7 @@ function help(){
   legend('Using the field atlas',
     '<h3>Move across the island</h3><p>Drag to orbit. Use Shift and drag, right-drag or the arrow keys to pan. Scroll or pinch to zoom. On a touch screen use two fingers to pan. Click a point to read the nearest vertex of its triangle. Double-click for a closer view. The north arrow resets the bearing. H fits the island, T switches to plan view, L switches the light and R toggles rivers.</p>'+
     '<h3>Ground view · F</h3><p>Enter at a selected vertex, or the summit if none is selected. Drag to look around, move with WASD or the arrow pad, hold Shift for speed and scroll to change height. Map returns to the current position from above. The eye follows the displayed survey triangles. Relief and bedrock remove ice. Water overlays are hidden in ground view. Vegetation colors are fractions. Individual plants and fine terrain are unresolved.</p>'+
-    (M.storm?'<h3>Wind and soil</h3><p>Wind opens a paired survey before and after one year of sampled uprooting. Change colors cuts blue and deposits amber. The slider visits locations across the complete sample. The history and daily calendar describe the parent island. Use the eye to stand on the selected surface.</p>':'')+
+    (M.slope?'<h3>Soil</h3><p>Compare two separate responses on the same island. Wind follows a year of uprooting. Slope failure follows loose material under the water table at the end of year three. Before and After share a mesh within each comparison. Change colors excavation blue and deposits amber. The daily water view stays on the original terrain. Inspection sites include the measured summits and their passes.</p>':M.storm?'<h3>Wind and soil</h3><p>Wind opens a paired survey before and after one year of sampled uprooting. Change colors cuts blue and deposits amber. The slider visits locations across the complete sample. The history and daily calendar describe the parent island. Use the eye to stand on the selected surface.</p>':'')+
     '<h3>Read the landscape</h3><p>Habitat colors represent modeled fractional cover with wind exposure, mobile groundwater and mean river supply. They do not show individual plants. Relief removes ice and exposes the ground under two lighting directions. Bedrock shows the geological unit beneath loose material. Ice history shows peak thickness, with different maxima occurring at different times.</p>'+
     '<h3>Follow a river</h3><p>River starts at the outlet with the highest mean supply, or at your selected site. Upstream, each junction follows the branch carrying more water. Downstream, the trace follows every surveyed receiver to the sea. Click the profile or use its slider. The gold line includes small trickles and possible ponding. Blue lines use a 30 L/s display threshold. The profile shows terrain with a separate vertical scale.</p>'+
     '<p>Colored lines indicate modeled routes. Teal planes show potential ponding at the spill level. '+number(modern.conflicts)+' faces with ice, marine or incompatible levels are excluded. The survey does not establish actual lake volume, continuous flow or free flight. Fixed ice and lake masks can conceal seasonal rerouting.</p>'+
