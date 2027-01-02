@@ -6,14 +6,14 @@ Expected before the test: closer points bring out small features that 20 m canno
 
 ## Answer
 
-**Both are needed: points about 2 m apart along the coast, and rock detail down to the same size.** With both, rock islets, stacks and the first gullies formed by themselves in both runs. Closer points alone never made a rock islet or a rock stack, in ten runs at 10, 5 and 2 m.
+**Both are needed: points a few metres apart along the coast, and rock detail down to the same size.** With finer rock, rock islets and stacks formed by themselves at 5 m points and, about twice as often, at 2 m, where islets and gullies reach natural numbers. Closer points alone never made a rock islet or a rock stack, in ten runs at 10, 5 and 2 m.
 
-| Per km of shore | Today, 20 m | 2 m, rock as today | 2 m, finer rock | Real coasts at 2 m (8 in 10) |
-|---|---:|---:|---:|---:|
-| Islets, ours of rock only | 0 | 0 | 2.5 and 4.0 | 2.0 (0 to 5.2) |
-| Gullies through the 10 m contour | 0.3 | 0.2 | 1.5 and 1.5 | 2.0 (0.3 to 3.9) |
-| Narrow inlets | 1.4 | 6.6 | 5.4 and 4.9 | 2.2 (0 to 4.7) |
-| 2 m roughness of steep slopes, m | 0.05 | 0.04 | 0.06 and 0.06 | 0.23 (0.15 to 0.34) |
+| Per km of shore | Today, 20 m | 2 m, rock as today | 5 m, finer rock | 2 m, finer rock | Real coasts at 2 m (8 in 10) |
+|---|---:|---:|---:|---:|---:|
+| Islets, ours of rock only | 0 | 0 | 1.0 and 2.0 | 2.5 and 4.0 | 2.0 (0 to 5.2) |
+| Gullies through the 10 m contour | 0.3 | 0.2 | 0.5 and 1.0 | 1.5 and 1.5 | 2.0 (0.3 to 3.9) |
+| Narrow inlets | 1.4 | 6.6 | 2.0 and 4.0 | 5.4 and 4.9 | 2.2 (0 to 4.7) |
+| 2 m roughness of steep slopes, m | 0.05 | 0.04 | 0.05 and 0.05 | 0.06 and 0.06 | 0.23 (0.15 to 0.34) |
 
 - **20 m is far too coarse.** A real coast held at 20 m keeps 3% of its islets, 8% of its narrow inlets and 16% of its fine roughness. At 5 m it keeps 19 to 56%, at 2 m 43 to 81%.
 - **The slow steps are known.** At 2 m spreading sand offshore takes 42% of the time and soil creep 28%. A better solver makes the first about 7 times faster and the whole run a third shorter. Soil creep is next.
@@ -81,7 +81,7 @@ Runs at 20, 10, 5 and 2 m: 3, 3, 4 and 3 with today's rock, and 0, 1, 2 and 2 wi
 ![Islets, gullies and fine roughness rise on real coasts as points get closer. With today's rock ours stay flat. With finer rock islets and gullies reach natural numbers at 2 m. Narrow inlets in loose ground are too many at every spacing](evidence/coast/chart.png)
 
 - **Rock features need finer rock.** With today's rock none of the 13 runs formed a rock islet or a rock stack, at any spacing. Rock strength is stored every 30 m, its smallest variation is 50 m, and no crack is shorter than 250 m, so closer points find nothing new in it.
-- **Finer rock needs closer points.** At 20 m the added cracks and layers are too small to hold and change nothing, by construction. At 10 m there was still no rock islet.
+- **Finer rock needs closer points.** At 20 m the added cracks and layers are too small to hold and change nothing, by construction. At 10 m there was still no rock islet, in one run. At 5 m there were 2 and 4 on 2 km of shore, at 2 m 5 and 8.
 - **The new rock features stand where the rock is hard, not where the mesh happens to help.** All four runs at 5 and 2 m have a rock islet or stack on the same rib offshore (x 1,105 to 1,147 m, y 1,672 to 1,707 m from the square's corner), and three of them on the rib before the headland.
 - **Steep slopes stay much too smooth.** At 2 m real slopes are 6 times rougher than ours, and with finer rock still almost 4 times. Closer points make ours smoother, because soil covers them evenly.
 - **Our shore has far too many loose lumps, narrow inlets and small hollows**, more with every halving of the spacing. See the next section.
