@@ -1,9 +1,9 @@
 """With 'mass', landslides see exactly the rock they saw before, and wear sees exactly the finer rock."""
 import sys,os,numpy as np
 from pathlib import Path
-S=Path(os.environ['COAST_WORK']);G=S/'gpt/Icefall-G13';sys.path.insert(0,str(S/'code'));sys.path.insert(0,str(G/'g14/integrated'))
+S=Path(os.environ['COAST_WORK']);G=S/'gpt/Icefall-G13';sys.path.insert(0,str(S/'code'));sys.path.insert(0,str(G/'g14/integrated'));sys.path.insert(0,str(Path(__file__).resolve().parent))
 import grow,types
-cls,plan=grow.engine((S/'XR5').resolve());import form,world,finerock
+cls,plan=grow.engine(Path(sys.argv[1]).resolve());import form,world,finerock
 g=np.random.default_rng(1);box=[18240.,15840.,20160.,17760.];xy=np.vstack([g.uniform([box[0],box[1]],[box[2],box[3]],(20000,2)),g.uniform([10000,10000],[30000,30000],(5000,2))]);m=np.r_[np.full(20000,4),np.ones(5000,int)].astype('i4');h=g.uniform(0,800,len(xy));cum=np.zeros(len(xy));form.FINE=dict(m=4,box=box,draw=0)
 def go(what):
     geo=world.Geology(281115);isl=types.SimpleNamespace(geo=geo,mesh=types.SimpleNamespace(xy=xy,m=m,N=len(xy)))

@@ -1,0 +1,110 @@
+== river
+Q 0.1 K 1 | ordinary: 11.5 m left in the steepest 10 m, moved 38 m | with faces kept: 30.5 m, moved 38 m | the rule itself says 39 m | volume error -4.7e-10 m3
+Q 0.5 K 3 | ordinary: 3.1 m left in the steepest 10 m, moved 256 m | with faces kept: 31.2 m, moved 262 m | the rule itself says 262 m | volume error -4.7e-10 m3
+Q 2.0 K 3 | ordinary: 1.8 m left in the steepest 10 m, moved 514 m | with faces kept: 32.0 m, moved 524 m | the rule itself says 524 m | volume error 0.0e+00 m3
+Q 5.0 K 3 | ordinary: 1.3 m left in the steepest 10 m, moved 812 m | with faces kept: 32.9 m, moved 828 m | the rule itself says 829 m | volume error 4.7e-10 m3
+bed of a 1 m3/s river: 30.0 m wide, the flood needs 28.3 m; points in it 3750
+after one flood the bed is level to 0.000 m (90% of sections), volume error -5.8e-11 m3, rock moved 4.4e-16 m
+river rules pass
+
+== river2
+Q 0.1 K 1 | ordinary: 11.5 m left in the steepest 10 m, moved 38 m | with faces kept: 30.5 m, moved 38 m | the rule itself says 39 m | volume error -4.7e-10 m3
+Q 0.5 K 3 | ordinary: 3.1 m left in the steepest 10 m, moved 256 m | with faces kept: 31.2 m, moved 262 m | the rule itself says 262 m | volume error -4.7e-10 m3
+Q 2.0 K 3 | ordinary: 1.8 m left in the steepest 10 m, moved 514 m | with faces kept: 32.0 m, moved 524 m | the rule itself says 524 m | volume error 0.0e+00 m3
+Q 5.0 K 3 | ordinary: 1.3 m left in the steepest 10 m, moved 812 m | with faces kept: 32.9 m, moved 828 m | the rule itself says 829 m | volume error 4.7e-10 m3
+bed of a 1 m3/s river: 30.0 m wide, the flood needs 28.3 m; points in it 3750
+after one flood the bed is level to 0.000 m (90% of sections), volume error -5.8e-11 m3, rock moved 4.4e-16 m
+slope a 0.2 m3/s stream needs to clear what creeps in | ordinary rule at 20/10/5/2 m: 0.0092 0.0181 0.0361 0.0900 | same volume per metre: 0.0092 0.0091 0.0091 0.0091
+river rules pass
+
+== loads
+volume error -5.8e-11 of 487290 m3 | largest load on one point 5160 -> 4638 m3
+published law reproduced to 2.9e-18 m/yr (rates up to 0.0041)
+load rules pass
+
+== hold
+5 m points, rules -  : the channel lies 0.94 m below ground 10 m away, 18.73 m of soil on its bed, 11737 m3 carried off, volume error 2.9e-11 m3
+5 m points, rules l  : the channel lies 2.45 m below ground 10 m away, 14.25 m of soil on its bed, 27249 m3 carried off, volume error 2.9e-11 m3
+5 m points, rules lh : the channel lies 2.53 m below ground 10 m away, 14.09 m of soil on its bed, 27592 m3 carried off, volume error 0.0e+00 m3
+2 m points, rules -  : the channel lies 0.45 m below ground 10 m away, 20.10 m of soil on its bed, 4464 m3 carried off, volume error 5.8e-11 m3
+2 m points, rules l  : the channel lies 2.60 m below ground 10 m away, 14.56 m of soil on its bed, 23978 m3 carried off, volume error 8.7e-11 m3
+2 m points, rules lh : the channel lies 2.70 m below ground 10 m away, 14.29 m of soil on its bed, 27634 m3 carried off, volume error 2.9e-11 m3
+debris flows: same to the last bit with a factor of one; 69712 m3 moved
+bed-holding rules pass
+
+== curve
+dome: on 20 m points 0.0161, finer points felt point to point 0.0161, felt over 20 m 0.0162 (spread 0.0021)
+ripple 0.3 m high, 16 m long: felt point to point, spread 0.021; over 20 m 0.000
+curvature rule passes
+
+== bends
+  18 m points, bends felt point to point   : 69% of the wear is on the outer banks (6455 m3 outer, 2870 inner)
+   5 m points, bends felt point to point   : 49% of the wear is on the outer banks (7273 m3 outer, 7436 inner)
+   5 m points, bends felt over 20 m or more: 89% of the wear is on the outer banks (7734 m3 outer, 928 inner)
+   2 m points, bends felt point to point   : 48% of the wear is on the outer banks (8313 m3 outer, 8855 inner)
+   2 m points, bends felt over 20 m or more: 95% of the wear is on the outer banks (7579 m3 outer, 439 inner)
+
+== tilt
+5 m points, level : rises towards the inside by -0.0011 (measured rivers 0.0327), stream line -0.1 m towards the inside, relief across the bed 0.08 m, bed 27.4 m wide (flood needs 28.3), volume kept to 4e-03 m, 3 ponded points of which 0 pools
+5 m points, tilted: rises towards the inside by 0.0341 (measured rivers 0.0327), stream line -11.4 m towards the inside, relief across the bed 0.90 m, bed 28.3 m wide (flood needs 28.3), volume kept to 6e-03 m, 124 ponded points of which 124 pools
+2 m points, level : rises towards the inside by -0.0009 (measured rivers 0.0328), stream line -0.5 m towards the inside, relief across the bed 0.07 m, bed 27.5 m wide (flood needs 28.3), volume kept to 1e-03 m, 118 ponded points of which 0 pools
+2 m points, tilted: rises towards the inside by 0.0355 (measured rivers 0.0328), stream line -13.1 m towards the inside, relief across the bed 0.93 m, bed 28.2 m wide (flood needs 28.3), volume kept to 3e-03 m, 314 ponded points of which 309 pools
+
+== slides
+20000 m3: real rock avalanches cover about 0.015 km2, 1.4 m thick on average
+  18.5 m | before: 0.005 km2, thickest  11.3 m, dropped early 0 times
+   9.2 m | before: 0.005 km2, thickest   7.5 m, dropped early 0 times | after: 0.005 km2, thickest 14.6 m, dropped early 0 times, volume kept to -2e-16, slopes across the edges of the 20 m cells 1.21 x those inside, 0.1 s
+   4.6 m | before: 0.006 km2, thickest   7.9 m, dropped early 0 times | after: 0.005 km2, thickest 17.0 m, dropped early 0 times, volume kept to 4e-16, slopes across the edges of the 20 m cells 1.13 x those inside, 0.0 s
+   1.8 m | before: 0.013 km2, thickest   5.3 m, dropped early 0 times | after: 0.005 km2, thickest 16.8 m, dropped early 0 times, volume kept to 0e+00, slopes across the edges of the 20 m cells 1.08 x those inside, 0.1 s
+1e+06 m3: real rock avalanches cover about 0.200 km2, 5.0 m thick on average
+  18.5 m | before: 0.093 km2, thickest  31.5 m, dropped early 0 times
+   9.2 m | before: 0.110 km2, thickest  22.3 m, dropped early 0 times | after: 0.099 km2, thickest 26.7 m, dropped early 0 times, volume kept to 2e-16, slopes across the edges of the 20 m cells 1.13 x those inside, 0.1 s
+   4.6 m | before: 0.175 km2, thickest  14.9 m, dropped early 0 times | after: 0.106 km2, thickest 33.8 m, dropped early 0 times, volume kept to -1e-16, slopes across the edges of the 20 m cells 1.08 x those inside, 0.1 s
+   2.3 m | before: 0.087 km2, thickest 71390.5 m, dropped early 90 times | after: 0.107 km2, thickest 32.0 m, dropped early 0 times, volume kept to 7e-16, slopes across the edges of the 20 m cells 1.07 x those inside, 0.4 s
+2e+07 m3: real rock avalanches cover about 1.474 km2, 13.6 m thick on average
+  18.5 m | before: 1.056 km2, thickest  44.0 m, dropped early 0 times
+   9.2 m | before: 1.104 km2, thickest 19030.1 m, dropped early 127 times | after: 1.187 km2, thickest 46.1 m, dropped early 0 times, volume kept to -3e-16, slopes across the edges of the 20 m cells 1.10 x those inside, 1.1 s
+   5.5 m | before: 0.364 km2, thickest 107047.0 m, dropped early 137 times | after: 1.409 km2, thickest 44.1 m, dropped early 0 times, volume kept to 0e+00, slopes across the edges of the 20 m cells 1.12 x those inside, 2.5 s
+slides spread alike at every spacing
+
+== mass
+wear: same as the finer rock True | landslide cohesion, friction inputs: same as the plain rock True True True
+cohesion in the square, kPa, 5/50%: plain 43/79, finer rock 34/82
+pass
+
+== settings
+one fall in a long cliff {'falls_n': 1, 'falls_at_lake': 0.0, 'falls_beside': 0.0, 'falls_with_shelf': 0.0, 'falls_in_cliff': 0.56, 'falls_set_back': 0.0, 'falls3_river': 0.56}
+two beside each other   {'falls_n': 2, 'falls_at_lake': 0.0, 'falls_beside': 0.56, 'falls_with_shelf': 0.0, 'falls_in_cliff': 0.56, 'falls_set_back': 0.0, 'falls3_river': 0.0}
+a shelf 16 m wide       {'falls_n': 1, 'falls_at_lake': 0.0, 'falls_beside': 0.0, 'falls_with_shelf': 0.56, 'falls_in_cliff': 0.56, 'falls_set_back': 0.0, 'falls3_river': 0.0}
+set back 30 m           {'falls_n': 1, 'falls_at_lake': 0.0, 'falls_beside': 0.0, 'falls_with_shelf': 0.0, 'falls_in_cliff': 0.56, 'falls_set_back': 0.56, 'falls3_river': 0.0}
+into a lake             {'falls_n': 1, 'falls_at_lake': 0.6, 'falls_beside': 0.0, 'falls_with_shelf': 0.0, 'falls_in_cliff': 0.6, 'falls_set_back': 0.0, 'falls3_river': 0.0, 'lakes_on_streams': 0.31}
+a river on a ridge      in_valley 0.00
+random hills: orders [131, 29, 4, 0, 0] branching 4.8 (random nets have 4)
+all places counted as built
+
+== boxes
+points in the two squares: 173056 173056 | one square alone: 173056
+several squares pass
+
+== riverfeat
+two falls {'falls5_stream': 0.56, 'falls10_stream': 0.56, 'steps3_river': 1.11, 'highest_fall': 12.06, 'winding': 1.0, 'floor_width_river': 24.0} river km 1.80
+winding {'winding': 1.27, 'winding_max': 1.3, 'bends': 10.01, 'falls5_stream': 0.0} true 1.32
+gorge {'gorge_share': 1.0, 'gorges_100m': 0.56, 'deep_gorges_100m': 0.56, 'width10_river': 28.0}
+island {'river_islands': 0.56, 'side_channels': 1.11, 'terraces': 0.0}
+hanging side stream {'side_streams': 1, 'hanging': 1.0, 'falls10_small': 0.0, 'highest_fall': 0.0}
+all shapes counted as built
+
+== meander
+5 m points, rules wlb   : bends 4.0 bed widths long by their spectrum, 3.6 by their crossings (theory for the fastest 10.8, real rivers 10 to 14), winding 1.11, swings over 20 m, bed -0.94 -2.27 -2.32 m down- to upstream
+5 m points, rules wglb  : bends 4.1 bed widths long by their spectrum, 4.5 by their crossings (theory for the fastest 10.8, real rivers 10 to 14), winding 1.40, swings over 67 m, bed +0.19 +0.21 +0.21 m down- to upstream
+5 m points, rules wglbt : bends 4.5 bed widths long by their spectrum, 5.2 by their crossings (theory for the fastest 10.8, real rivers 10 to 14), winding 1.66, swings over 291 m, bed +1.88 +1.98 +1.94 m down- to upstream
+5 m points, rules wglbtm: bends 5.2 bed widths long by their spectrum, 5.4 by their crossings (theory for the fastest 10.8, real rivers 10 to 14), winding 1.75, swings over 243 m, bed +2.14 +2.06 +2.00 m down- to upstream
+2 m points, rules wlb   : bends 4.4 bed widths long by their spectrum, 3.8 by their crossings (theory for the fastest 10.8, real rivers 10 to 14), winding 1.50, swings over 70 m, bed -0.78 -1.03 -1.04 m down- to upstream
+2 m points, rules wglb  : bends 4.5 bed widths long by their spectrum, 4.3 by their crossings (theory for the fastest 10.8, real rivers 10 to 14), winding 1.49, swings over 68 m, bed -0.29 -0.27 -0.51 m down- to upstream
+2 m points, rules wglbt : bends 4.3 bed widths long by their spectrum, 5.3 by their crossings (theory for the fastest 10.8, real rivers 10 to 14), winding 1.88, swings over 272 m, bed +1.98 +1.86 +1.82 m down- to upstream
+2 m points, rules wglbtm: bends 3.5 bed widths long by their spectrum, 3.3 by their crossings (theory for the fastest 10.8, real rivers 10 to 14), winding 1.05, swings over 10 m, bed +0.15 +0.36 +0.36 m down- to upstream
+
+== same_r
+44 arrays of 185826 points, different: [] | moved since the start, mean m: 0.7486552575537986
+19:49:47 ended
+

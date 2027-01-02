@@ -8,7 +8,10 @@ def one(a,b):
     global t
     if t.count(a)!=1:raise SystemExit(('anchor',t.count(a),a[:90]))
     t=t.replace(a,b)
-one("ps=lib.fluvial13(N,v(rec),v(ln),v(od),v(A),v(ocean),v(mode),v(w),v(np.maximum(Q,1e-3)),v(Kr),v(Ks),d(q['Kt']),v(qc),d(q['m']),d(dt),v(gl),","rv=river.before(s,M,rec,ln,ocean,mode,w,Q,qc,gl,Ks); ps=lib.fluvial13(N,v(rec),v(ln),v(od),v(A),v(ocean),v(rv['mode']),v(w),v(rv['q']),v(Kr),v(rv['Ks']),d(q['Kt']),v(np.ascontiguousarray(rv['qc'])),d(q['m']),d(dt),v(rv['gl']),")
+one("ps=lib.fluvial13(N,v(rec),v(ln),v(od),v(A),v(ocean),v(mode),v(w),v(np.maximum(Q,1e-3)),v(Kr),v(Ks),d(q['Kt']),v(qc),d(q['m']),d(dt),v(gl),","rv=river.before(s,M,rec,ln,ocean,mode,w,Q,qc,gl,Ks,od); ps=lib.fluvial13(N,v(rec),v(ln),v(od),v(A),v(ocean),v(rv['mode']),v(w),v(rv['q']),v(Kr),v(rv['Ks']),d(q['Kt']),v(np.ascontiguousarray(rv['qc'])),d(q['m']),d(dt),v(rv['gl']),")
+x="ps=lib.fluvial13(N,v(rec),v(ln),v(od),v(A),";assert t.count(x)==1;t=t.replace(x,"ps=lib.fluvial13(N,v(rec),v(ln),v(od),v(rv['A']),")
+x="d(1200.),v(f['bed']),v(f['sed']),v(load),v(bk),";assert t.count(x)==1;t=t.replace(x,"d(1200.),v(rv['bed']),v(rv['sed']),v(load),v(bk),")
+x="v(fbk)); fb=bk.copy()";assert t.count(x)==1;t=t.replace(x,"v(fbk)); river.back(s,M,rv); fb=bk.copy()")
 one("vol=np.zeros(N); fine=","vol=np.zeros(N); river.after(s,M,rec,ln,ocean,mode,w,rv,Kr,Ks,q['m'],dt,vol,od,b0,gs); fine=")
 one("        lib.chutes(N,","        was=vol.copy(); river.chutes(lib,rv,N,")
 one("v(q['Kd']*np.minimum(K,5.)*hold)","v(river.debris(M,q['Kd']*np.minimum(K,5.)*hold,ua,q['head'],q['dref'],q['dpw']))")
@@ -17,11 +20,40 @@ one("lib.creep_mix(N,v(M.p)","river.hold(s,M,rec,ln,ocean,mode,w,rv,q['m'],q['Kt
 one("v(f['bed']),v(f['sed']),v(q['root']*veg*(~iced)))\n","v(f['bed']),v(f['sed']),v(q['root']*veg*(~iced)))\n        river.sweep(s,M,dt)\n")
 one("lib.curvature13(N,v(M.p),v(M.nb),v(M.xy),v(f['bed']),v(conv))","lib.curvature13(N,v(M.p),v(M.nb),v(M.xy),v(f['bed']),v(conv)); river.curve(M,lib,f['bed'],conv)")
 one("FINE=None\n","FINE=None\nimport river\n")
-one("'lateral_mix','slips_mix'): getattr(lib,f).restype=d","'lateral_mix','slips_mix','level_bed','retreat','chutes_more','clear_beds'): getattr(lib,f).restype=d")
+one("mode[(w-f['bed']-H>.05)&(ocean==0)]=2; mode[iced]=1\n        gl=np.zeros(N)","mode[(w-f['bed']-H>.05)&(ocean==0)]=2; mode[iced]=1; river.pools(s,M,rec,ln,od,ocean,mode,w,Q)\n        gl=np.zeros(N)")
+one("Dc=q['Dc']*(.12+.88*veg+.6*frost)*np.minimum(K,10.)**.6;","Dc=river.soil(M,q['Dc']*(.12+.88*veg+.6*frost)*np.minimum(K,10.)**.6,veg);")
+one("'lateral_mix','slips_mix'): getattr(lib,f).restype=d","'lateral_mix','slips_mix','level_bed','bend_bed','retreat','chutes_more','clear_beds','lay_debris'): getattr(lib,f).restype=d\nfor f in ('slides_over','runout_old'): getattr(lib,f).restype=ct.c_long")
+one("        lib.slides(N,","        river.slides(lib,s,M,N,")
 f.write_text(t);compile(t,'form.py','exec');shutil.copy(HERE/'river.py',E/'river.py');
 L=(E/'land.cpp').read_text();i=L.index('X D chutes(');j=L.index('\n}\n',i)+3;c=L[i:j];assert c.count('15*c')==1 and c.count('D head,D ref,D pw)')==1
 more='// the debris-flow rule above, made from its own text; only the loose part changes\n'+c.replace('X D chutes(','X D chutes_more(').replace('D head,D ref,D pw)','D head,D ref,D pw,const D*more,const uint8_t*front)').replace('15*c','15*more[i]*c').replace('D s0=(h0-hb)/len[i];if(s0<.2)continue;','D s0=(h0-hb)/len[i];if(s0<.2||(front&&front[i]))continue;')
 assert 'front&&front[i]' in more
+# landslides: what breaks loose is worked out on the finer points, and where it runs to on the 20 m points the rule was made for. Made from the engine's own text
+import re
+i=L.index('X int slides(');j=L.index('return ev;\n}\n',i)+len('return ev;\n}\n');sl=L[i:j]
+def three(a,b,n=1):
+    global sl
+    assert sl.count(a)==n,(sl.count(a),a[:80]);sl=sl.replace(a,b)
+a=sl.index('typedef std::pair<D,I> P;std::priority_queue<P> pq;');b=sl.index('\n  }\n  book[0]=ev;');run=sl[a:b]
+run=run.replace('bed[c]+=v/A[c];e[c]+=v/A[c];sed[c]+=v/A[c];','put(c,v);').replace('bed[c]+=f/A[c];e[c]+=f/A[c];sed[c]+=f/A[c];','NAT.over++;put(c,f);');assert run.count('put(')==3
+x='flux[i]+=Vs;mark[i]=i;pq.push({bed[i],i});';assert run.count(x)==1;run=run.replace(x,'I i2=NAT.own[i];flux[i2]+=Vs;mark[i2]=i;pq.push({bed[i2],i2});')
+for q,z in(('onice','NAT.on'),('flux','flux2'),('mark','mark2'),('bed','NAT.bed'),('ice','NAT.ice'),('up','NAT.up'),('nb','NAT.nb'),('p','NAT.p'),('L','NAT.L'),('A','NAT.A')):run=re.sub(r'(?<![\w.])'+q+r'\[',z+'[',run)
+assert not re.search(r'(?<![\w.])(e|sed|bed|A|L|p|nb)\[',run),run
+sl=sl[:a]+run+sl[b:]
+three('X int slides(','X int slides_far(');three('Vs+=d*A[j];','Vs+=d*A[j];NAT.bed[NAT.own[j]]-=d*A[j]/NAT.A[NAT.own[j]];')
+three('vector<D> flux(N,0); ','vector<D> flux2(NAT.n,0);vector<I> mark2(NAT.n,-1);auto put=[&](I c,D v){D t=v/NAT.A[c];NAT.bed[c]+=t;NAT.dep[c]+=v;for(I k=NAT.mp[c];k<NAT.mp[c+1];k++)e[NAT.mb[k]]+=t;}; ')
+head='''struct Native{I n;const I*p,*nb;const D*L,*A,*ice,*up;D*bed,*dep,*on;const I*own,*mp,*mb;long over;};static Native NAT;
+X void slides_native(I n,const I*p,const I*nb,const D*L,const D*A,const D*ice,const D*up,D*bed,D*dep,D*on,const I*own,const I*mp,const I*mb){NAT={n,p,nb,L,A,ice,up,bed,dep,on,own,mp,mb,0};}
+X long slides_over(){return NAT.over;}
+'''
+# for the check only: the run-out by itself, before and after
+old=L[i:j];a=old.index('typedef std::pair<D,I> P;std::priority_queue<P> pq;');b=old.index('\n  }\n  book[0]=ev;');alone='''X long runout_old(I N,const I*p,const I*nb,const D*L,const D*A,const D*ice,const D*up,D Sdep,I i,D Vs,D*bed,D*sed,D*onice){vector<D> flux(N,0),e(bed,bed+N);vector<I> mark(N,-1);long over=0;
+    '''+old[a:b].replace('if(++guard>200000){','if(++guard>200000){over++;')+'''
+  return over;}
+X void runout_far(I N,D Sdep,I i,D Vs){vector<D> flux2(NAT.n,0),e(N,0.);vector<I> mark2(NAT.n,-1);auto put=[&](I c,D v){NAT.bed[c]+=v/NAT.A[c];NAT.dep[c]+=v;};
+    '''+run+'''}
+'''
+more+='// landslides\n'+head+sl+alone
 (E/'river.inc').write_text((HERE/'river.inc').read_text()+(HERE/'river2.inc').read_text());(E/'more.inc').write_text(more)
 # banks are looked for beyond the wider bed
 i=(E/'fine.inc').read_text();a="if(hypot(ox,oy)>=18.46)break;";assert i.count(a)==1;i=i.replace(a,"if(hypot(ox,oy)>=(WIDE?max(18.46,river::half(q[i])+1.5*18.4615/m[i]):18.46))break;");
@@ -31,8 +63,12 @@ i=i[:k_]+i[k_:].replace(o,"""D turn=1;
     if(BENDS&&m[i]>1){D ell=max(18.4615,WIDE?2*river::half(q[i]):0.),su=0,sd=0;I u=i,e_=i;while(su<ell&&don[u]>=0){I c=don[u];su+=hypot(xy[2*u]-xy[2*c],xy[2*u+1]-xy[2*c+1]);u=c;}while(sd<ell&&rec[e_]!=e_&&!ocean[e_]){I c=rec[e_];sd+=hypot(xy[2*e_]-xy[2*c],xy[2*e_+1]-xy[2*c+1]);e_=c;}
       if(su>=ell&&sd>=ell&&u!=e_){ax=xy[2*i]-xy[2*u];ay=xy[2*i+1]-xy[2*u+1];bx=xy[2*e_]-xy[2*i];by=xy[2*e_+1]-xy[2*i+1];turn=18.4615/ell;}}
     D la=max(1e-9,hypot(ax,ay)),lb=max(1e-9,hypot(bx,by));D cx=(ax/la-bx/lb)*turn,cy=(ay/la-by/lb)*turn;""")
+o='D tl=hypot(tx,ty)+1e-9;cx+=-ty/tl*rn*.35;';assert i[k_:].count(o)==1;i=i[:k_]+i[k_:].replace(o,'if(FEEL&&m[i]>1){const D*z=FEEL+6*i;rn=z[4];if(z[5]>0){cx=z[0];cy=z[1];tx=z[2];ty=z[3];}}'+o)
+o='river::half(q[i])+1.5*18.4615/m[i]):18.46))break;';assert i.count(o)==1;i=i.replace(o,'FEEL&&FEEL[6*i+5]>0?FEEL[6*i+5]:river::half(q[i])+1.5*18.4615/m[i]):18.46))break;')
+o='D bend=min(1.5,hypot(cx,cy)+.15);';assert i[k_:].count(o)==1;i=i[:k_]+i[k_:].replace(o,'D bend=min(1.5,hypot(cx,cy)+(FEEL&&m[i]>1&&FEEL[6*i+5]>0?0.:.15));')
 (E/'fine.inc').write_text(i)
-l=(E/'land.cpp').read_text();assert l.count('#include "fine.inc"')==1;(E/'land.cpp').write_text(l.replace('#include "fine.inc"','#include "river.inc"\nstatic const D*WIDE=nullptr;static int BENDS=0;X void wide_land(const I*,const D*w){WIDE=w;}X void long_bends(int on){BENDS=on;}\n#include "fine.inc"\n#include "more.inc"'))
+import shutil as sh_;sh_.copy(Path(__file__).with_name('fine_mesh.py'),E/'fine_mesh.py')          # several squares in one run
+l=(E/'land.cpp').read_text();assert l.count('#include "fine.inc"')==1;(E/'land.cpp').write_text(l.replace('#include "fine.inc"','#include "river.inc"\nstatic const D*WIDE=nullptr;static int BENDS=0;static const D*FEEL=nullptr;X void feel_bends(const D*f){FEEL=f;}X void wide_land(const I*,const D*w){WIDE=w;}X void long_bends(int on){BENDS=on;}\n#include "fine.inc"\n#include "more.inc"'))
 # the solver: floods leave a wide bed at its edge, and a bed point never floods on its own
 h=(E/'watershed.hpp').read_text()
 def two(a,b):

@@ -1,0 +1,5 @@
+"""Islands built by volcanoes of an arc or a hot spot in the last few million years. Their outline is that of a young cone or lava pile, so they are left out when coasts are compared with a block of old hard rock.
+By region, not by looking at the coasts: the volcanic arcs of the Aleutians (west of 161 W) with the Pribilof and Nunivak lava fields, Kamchatka and the Kurils with the lava islands off Hokkaido, South Sandwich;
+the hot spots of Marion and Prince Edward, Crozet, Kerguelen, Heard, Iceland with Jan Mayen, and the basalt shields of the Auckland and Campbell Islands."""
+REGIONS=dict(aleutians=(51,61,-180,-161),aleutians_west=(51,56,170,180),commander=(54,56,164,170),kurils=(43,51.5,145,157),hokkaido=(45,45.6,140.8,141.6),okhotsk_none=(0,0,0,0),south_sandwich=(-60,-56,-29,-26),marion=(-47.2,-46.4,37,39),crozet=(-47,-45.8,50,53),kerguelen=(-50.2,-48.3,68,71),heard=(-53.5,-52.8,73,74),iceland=(63,67,-25,-13),jan_mayen=(70.5,71.5,-10,-7),auckland_campbell=(-53,-50,165.5,170))
+def volcanic(lat,lon):return any(a<=lat<=b and c<=lon<=d for a,b,c,d in REGIONS.values())
