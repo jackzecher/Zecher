@@ -1,0 +1,137 @@
+"""Make a complete development index directly from the saved per-island accounts."""
+import json,argparse,hashlib
+from pathlib import Path
+D=Path(__file__).resolve().parent
+OLD=D.parent/'coverage'
+SEEDS=[281115,321492]
+SCALES=set(map(str,range(158,166)))
+
+def read(f):
+    return json.loads(f.read_text())
+
+def amount(count,base):
+    if count<0 or count>base:raise ArithmeticError('bad denominator')
+    if base==0:return 'unavailable'
+    return f'{count:,} / {base:,}'
+
+def view(s):
+    path=D/'i4'
+    a,y,t,g,c=[read(path/f'{s}{suffix}.json') for suffix in ['','-year','-tributaries','-spatial','-clearance']]
+    main=a['stages'][-1]['files']['stage6.npz']
+    year=y['annual']
+    if not main==year['start']['input']==t['bed']==g['terrain']==c['terrain']==a['cover']['input_sha256']:
+        raise ValueError('mixed terrain')
+    if not t['ledger']==g['ledger']==year['ledger'] or year['archive_days']!=[730,1094] or year['sample']['days']!=365:
+        raise ValueError('mixed water years')
+    if c['survey']!=hashlib.sha256((path/f'{s}-tributaries.json').read_bytes()).hexdigest():
+        raise ValueError('mixed opportunities')
+    links=t['flow']['8']
+    h=t['pools']['hectare']
+    water=t['pools']['all']
+    basins=water['counts']
+    p=h['counts']
+    v=a['cover']['experiments']['mobile_wind']
+    chance=c['full']
+    if not (links['reaches']==g['winding']['reaches'] and
+            abs(links['length_km']-g['winding']['length_km'])<1.e-7 and
+            basins['ever_empty']['n']==year['pools']['ever_empty'] and
+            basins['continuous_spill']['n']==year['pools']['always_overflowing'] and
+            t['year']['exposed']==year['exposed_gauges']['n'] and
+            chance['stations']==year['exposed_gauges']['all_days'][2] and
+            t['relief']['all_days_and_drop']==chance['drop60'] and
+            year['exposed_gauges']['all_days'][0]+t['year']['zero']==t['year']['exposed']):
+        raise ValueError('observers disagree')
+    w=g['winding']['150']
+    rows={}
+    def put(k,value,measure,limit,src=''):
+        if str(k) in rows:raise ValueError(k)
+        rows[str(k)]=[value,measure,limit,f'i4/{s}{src}.json']
+    def stream(k,value,measure,limit):put(k,value,measure,limit,'-tributaries')
+    def space(k,value,measure,limit):put(k,value,measure,limit,'-spatial')
+    put(5,f"{a['grid20']['lowland_largest_km2']:.2f} km²",'Largest 20 m lowland patch','Narrow shore strips unclassified')
+    space(8,f"{g['coast']['exposed']-1}",'Exposed nonmarine components beyond largest','Includes tiny fragments. No reef or peninsula identification')
+    space(12,f"{g['remote']['first'][0]['km2']:.2f} km²" if g['remote']['first'] else '0','Largest exposed patch over 1.5 km from a 500 L/s annual link','Lumped areas. Distance can cross water')
+    put(19,f"{a['mixed']['steep']['largest_km2']:.3f} km²",'Largest 60 m steep patch','No exposed face or break in grade inferred')
+    stream(41,f"{links['sources']:,}",'Starts in exposed annual stream network','A break at a pool restarts the count')
+    stream(42,f"{links['junctions']:,} · {max(map(int,links['by_order']),default=0)}",'Junctions and maximum Strahler order','Single-receiver paths force branching')
+    stream(43,amount(links['simultaneous_junctions'],links['junctions']),'Junctions simultaneously supplied at least once','Two inputs and one output at the cutoff')
+    stream(48,amount(p['simultaneous8']['n'],h['n']),'Large basins with co-occurring mapped inflow and spill','No in-lake parcel tracking')
+    stream(49,amount(links['annual_with_zero_day'],links['edges']),'Annual links with a zero day','A routed zero does not prove a dry bed')
+    put(65,amount(chance['enough_head'],chance['measured']),'Supplied sites with enough ideal low-flow head',f"{chance['stations']-chance['measured']} unresolved approaches. No verified flight",'-clearance')
+    def median(k):
+        return f"{w[k]['ratio']['median']:.3f}" if w[k]['n'] else 'unavailable'
+    space(68,median('thin')+' · '+median('other'),'Median path / chord, thin cover and other reaches ≥150 m','Thin cover is under 5 cm on over half the length')
+    stream(74,amount(links['year_round_junctions'],links['junctions']),'Junctions simultaneously supplied on every date','Repeated observations of the same network')
+    space(75,f"{g['winding']['marsh_km']:.2f} km",'Low-gradient stream length in potential wet cover','Potential habitat only')
+    stream(96,amount(h['active_pairs'],h['paired_destinations']),'Direct large-basin pairs with a positive transfer','Sill routing. Each source has one downstream route')
+    space(99,amount(g['pools']['rings']['basins'],water['n']),'Basins enclosing a peak above annual high water','Wet ring at annual low water. Native vertices only')
+    space(100,amount(g['pools']['varying'],g['pools']['any_rock']),'Thin-cover vertices crossing the waterline','Inside spill footprints. No resolved rock shape')
+    stream(101,amount(p['multi8']['n'],h['n']),'Large basins with multiple simultaneous incoming links','Adjacent inputs may enter the same physical mouth')
+    stream(102,amount(basins['any_spill']['n'],water['n']),'Basins with actual release at modeled sill','One sill per basin by model design')
+    stream(105,amount(basins['fills_and_empties']['n'],water['n']),'Basins with both dry and wet dates','No proof of a repeating seasonal cycle')
+    stream(140,amount(t['outlet30'],t['mouths']),'Terrestrial exits carrying ≥30 L/s annual mean','Edges are not independent river systems')
+    put(166,f"{100*v['grass20']['largest_km2']:.2f} ha",'Largest patch of lowland grass at 20 m','Potential grass ≥50%, eight neighbors')
+    put(167,f"{a['mixed']['gentle']['largest_km2']:.2f} km²",'Largest connected gentle patch in original mixed test','No cliff contact or walkability claim')
+    put('A03',f"{100*v['grass20']['largest_four_neighbor_km2']:.2f} ha",'Largest lowland grass patch with four neighbors','Stricter contact only. No access survey')
+    put('A04',f"{100*v['fractions']['forest']:.1f}% · {100*v['fractions']['shrub']:.1f}%",'Potential forest and shrub shares in gentle lowlands','No shadow validation')
+    put('A11',f"{a['mobile']['hydraulic']['exports_m3yr']['land_seepage']/1.e6:.2f} million m³",'Annual modeled land seepage','Does not locate distinct springs or losing reaches')
+    return rows
+
+def render():
+    records=read(OLD/'inventory.json')
+    history=read(OLD/'evidence.json')
+    keys=[v['id'] for v in records]
+    expected=list(map(str,range(1,169)))+[f'A{i:02}' for i in range(1,17)]
+    if keys!=expected or set(history)!=set(keys):raise ValueError('inventory')
+    a,b=map(view,SEEDS)
+    if set(a)!=set(b) or not set(a)<=set(keys)-SCALES:raise ValueError('row alignment')
+    new=[i for i in a if history[i]['kind']=='none']
+    blank=[i for i in keys if i not in SCALES and history[i]['kind']=='none']
+    result=['# Island Skeleton · Development observations',
+       '',
+       f'This [paired survey](FEATURES.md) adds observations for **{len(a)} of 176 geographic rows**, including {len(new)} of the {len(blank)} for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. These counts describe measurement coverage. They carry no acceptance grade.',
+       '',
+       '**Natural frequency remains unverified for all 176 rows.** The two development islands were reused across experiments. No matched independent population, detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.',
+       '',
+       'Read the first number of a fraction as cases meeting the stated observation and the second as eligible cases. The exposed stream map uses 8 L/s annual mean unless marked otherwise. A junction needs at least two incoming and one outgoing mapped links. Daily supply uses the same threshold for each arm. Large basins have at least one hectare of horizontal area at spill. Daily observations use the full-start third year, with 365 dates. See the [initial-state test](WATER_YEAR.md) before extrapolating.',
+       '',
+       '## Both islands by original ID',
+       '',
+       '| ID | Required feature | Observation | 281115 | 321492 | Scope and limits |',
+       '|---|---|---|---:|---:|---|']
+    def title(row):
+        return f"[{row['id']}](../../SPEC.md#L{row['spec_line']}) | {row['name']}"
+    for row in records:
+        k=row['id']
+        if k not in a:continue
+        x,y=a[k],b[k]
+        if x[1]!=y[1]:raise ValueError('measurement mismatch')
+        note=x[2] if x[2]==y[2] else f'{x[2]} · {y[2]}'
+        result.append(f'| {title(row)} | {x[1]} | [{x[0]}]({x[3]}) | [{y[0]}]({y[3]}) | {note} |')
+    result.extend(['','The earlier G14 inventory had no new evidence for IDs '+', '.join(new)+'.',
+       '',
+       '**Initial water matters.** The largest 281115 lake spills on all 365 dates when initialized full and on none when initialized empty. The number of exposed stations meeting 30 L/s on every date changes from 2,413 to 2,344. See the [paired full and empty series](i4/281115-year.json) and [opportunity checks](i4/281115-clearance.json) before interpreting any full-start value.',
+       '','## Remaining geographic rows','',
+       'This survey makes no new numerical observation for the rows below. The last column preserves the earlier evidence type for lookup. Earlier trials use different models or supports and are kept out of the paired counts.',
+       '','| ID | Required feature | Earlier evidence |','|---|---|---|'])
+    for row in records:
+        k=row['id']
+        if k not in a and k not in SCALES:
+            result.append(f"| {title(row)} | {history[k]['kind']} |")
+    result.extend(['','## Eight separate inspection tests','',
+         'Neither navigability nor magnification certifies a scale. See the [field tests](FIELD.md), [fine failures](i4/README.md) and [local disturbance geometry](THROW.md). Original criteria apply at every site.',
+         '','| ID | Required inspection |','|---|---|'])
+    for row in records:
+        if row['id'] in SCALES:result.append(f"| {title(row)} |")
+    if sum(line.startswith('| [') for line in result)!=184:raise ValueError('missing row')
+    return '\n'.join(result)+'\n'
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('out',type=Path)
+    target=parser.parse_args().out
+    text=render()
+    if target.exists():
+        if text.encode()!=target.read_bytes():raise ValueError('index changed')
+    else:
+        with target.open('x') as f:f.write(text)

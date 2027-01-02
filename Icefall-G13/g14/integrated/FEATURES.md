@@ -59,3 +59,13 @@ done
 ```
 
 The first tree control rejected the use of upstream-first indices for the existing downstream-first graph check. Correct that convention before the field census. Four branching and geometry controls, four contact tests and three spatial tests now pass. The nominal trajectory starts at **modeled** depth in the donor section, projected to the launch position. The depth, spill rule and channel bed remain approximations. No new natural frequency, acceptance decision or geological correction follows.
+
+## The second island and the complete inventory
+
+**281115.** The same [census](i4/281115-tributaries.json) measured 306.76 km over 15,074 exposed mapped links. At 8 L/s there are 386 annual junctions, of which 23 meet the simultaneous supply condition all year. Of 437 pools, 48 emptied and refilled or went dry after holding water. None of the fourteen hectare-scale basins is dry on a date in the full-start sample. All fourteen have multiple contributors at once on one or more dates. Three pairs have actual downstream transfers between such basins. The [initial stock experiment](WATER_YEAR.md) changes a major outlet and must accompany these measurements.
+
+No disk around a continuously supplied 30 L/s station contains a 30 m ground loss within 60 m. For a full start, 2,282 of 2,413 persistent stations had a measurable largest incoming branch. Even the closest of those lacked 10.514 m of head in the [conditional check](i4/281115-clearance.json). For an empty start the counts were 2,214 of 2,344 and a minimum shortfall of 15.018 m. Retain the other 131 and 130 approaches as unresolved. No verified fall or finished waterfall model.
+
+The [spatial study](i4/281115-spatial.json) shows 37.21 km² in the largest connected area away from large flows. The [substrate record](i4/281115-support.json) includes the actual exposed and mantled fractions at every originally measured slope band. The 20 m survey cannot adjudicate small offshore skerries or rock size. The ring and waterline tests refer only to vertices and the full-start year. A zero is specific to this observer.
+
+The [paired index](OBSERVATIONS.md) retains every original ID. Recompute with `python -B g14/integrated/feature_index.py g14/integrated/OBSERVATIONS.md`. The script verifies terrain identity, dates, digests and overlapping totals from separate calculations before comparing the table to the committed bytes. An initial attempt compared the stored day interval directly to its length. It now checks indices 730 through 1094 and the sample length separately. No state or sample changed.

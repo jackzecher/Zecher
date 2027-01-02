@@ -1,5 +1,7 @@
 # Island Skeleton · Integrated development
 
+Start with the [feature list for both current islands](OBSERVATIONS.md) and [what was actually measured](FEATURES.md). All 176 geographic observations and eight inspection scales keep their original identifiers. No population rates are certified.
+
 ## Follow the experiments
 
 Each experiment runs the same two development seeds from fresh geology through the present. The report below describes the original I1 checkpoint. The changes are cumulative. All four still fail the original 2 m terrain comparison.

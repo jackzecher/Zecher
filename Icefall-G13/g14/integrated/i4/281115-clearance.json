@@ -1,0 +1,35 @@
+{
+  "seed": 281115,
+  "terrain": "0ba1872d773cb50d43ae3f4ca2bdf15846d13e67db86c73bb469d6c3dd930964",
+  "survey": "655884afc40196d5cc7c1b4a0ff7939c4c643a03b68f09ceec39d8d14d983397",
+  "annual_balance_m3s": 9.443067930194966e-16,
+  "code": "2385a7f7d7b90e8ddc0ae41fff4f25d1afc8e569e214da922729a002b5d4aa01",
+  "full": {
+    "stations": 2413,
+    "measured": 2282,
+    "status": {
+      "pond_or_ice": 131,
+      "measured": 2282
+    },
+    "drop40": 0,
+    "drop60": 0,
+    "reach_groups": [],
+    "enough_head": 0,
+    "greatest_head_surplus_m": -10.514249240104094,
+    "measurements": []
+  },
+  "empty": {
+    "stations": 2344,
+    "measured": 2214,
+    "status": {
+      "pond_or_ice": 130,
+      "measured": 2214
+    },
+    "drop40": 0,
+    "drop60": 0,
+    "reach_groups": [],
+    "enough_head": 0,
+    "greatest_head_surplus_m": -15.017829883576745,
+    "measurements": []
+  }
+}

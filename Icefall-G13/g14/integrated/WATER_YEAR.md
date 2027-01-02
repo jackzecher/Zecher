@@ -99,3 +99,21 @@ python -Bu "$d/test_storm_browser.py" "$w" "$s" "$o" "$w/checks/$s/ground-small"
 ```
 
 Only run an encoder or leakage test once for a particular destination. Reuse an identical existing packet when assembling the map. Any seed, stage, network or compression identity conflict stops assembly. Browser checks require Playwright, Chromium with WebGL 2 and an offline file URL. The narrow viewport is an emulation and supplies no physical device performance evidence.
+
+## A large basin still remembers its starting stage
+
+[281115 on I4](i4/281115-year.json) completed the same 1,095 days. Full and empty refer only to initial lake storage. Both cases start with the same aquifer, snow and ice and receive identical synthetic weather. The difference in total lake volume decreases from 75.865 million m³ at the end of year one to 45.462 million at year two and 9.057 million at year three. Daily routing from different initial stages is **still different** throughout the third year.
+
+| Third-year quantity | Full start | Empty start |
+|---|---:|---:|
+| Main outlet daily minimum, m³/s | 0.382 | 0.326 |
+| Median | 1.710 | 1.078 |
+| Mean | 3.356 | 2.202 |
+| Maximum | 54.902 | 38.632 |
+| Exposed stations always at or above 30 L/s | 2,413 | 2,344 |
+| Largest basin, days with overflow | 365 | 0 |
+| Largest basin, final stored million m³ | 108.849 | 99.852 |
+
+The largest basin is number 240 on the map, zero-based index 239, spill vertex 402360. It has 108.770 million m³ of capacity to its sill. The wet storage can exceed that when discharge through the sill is finite. The dry trajectory is still below capacity. The maximum instantaneous difference in mean daily discharge is 19.873 m³/s at a monitored exposed site and 16.271 m³/s at the principal outlet. Of 29,506 exposed gauges, 351 differ by over 1 L/s on at least one day. The count meeting the threshold differs at 69 stations across 14,472 station-days at 30 L/s, and at 308 across 24,448 station-days at 300 L/s. First-flow vertex 514874 meets the 8, 30 and 300 L/s thresholds on 273, 158 and 19 full-start dates.
+
+The daily rating reaches 8.07 m of surcharge at its most extreme basin. The storage relation has vertical sides above the sill. The map clips the water footprint to the surveyed spill extent. Neither the floodplain extent nor potential extra outlets are resolved by this approximation. The two starts are sensitivity cases. No natural lake level or long-term persistence estimate is inferred.
