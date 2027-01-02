@@ -48,6 +48,10 @@ def view(s):
         rows[str(k)]=[value,measure,limit,f'i4/{s}{src}.json']
     def stream(k,value,measure,limit):put(k,value,measure,limit,'-tributaries')
     def space(k,value,measure,limit):put(k,value,measure,limit,'-spatial')
+    peaks=read(path/f'{s}-summits.json')
+    if main!=peaks['terrain']:raise ValueError('mixed summit survey')
+    result=peaks['results']['central']
+    put(4,f"{result['n']} peaks · {result['range_m']:.1f} m span",'Summits with ≥150 m prominence','[Comparison on eleven Scottish islands](PROMINENCE.md). No matched elevation sample','-summits')
     put(5,f"{a['grid20']['lowland_largest_km2']:.2f} km²",'Largest 20 m lowland patch','Narrow shore strips unclassified')
     space(8,f"{g['coast']['exposed']-1}",'Exposed nonmarine components beyond largest','Includes tiny fragments. No reef or peninsula identification')
     space(12,f"{g['remote']['first'][0]['km2']:.2f} km²" if g['remote']['first'] else '0','Largest exposed patch over 1.5 km from a 500 L/s annual link','Lumped areas. Distance can cross water')
@@ -91,7 +95,7 @@ def render():
        '',
        f'This [paired survey](FEATURES.md) adds observations for **{len(a)} of 176 geographic rows**, including {len(new)} of the {len(blank)} for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. These counts describe measurement coverage. They carry no acceptance grade.',
        '',
-       '**Natural frequency remains unverified for all 176 rows.** The two development islands were reused across experiments. No matched independent population, detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.',
+       '**One external island count. No verified generator probabilities for the 176 rows.** [Summits at different heights](PROMINENCE.md) occur on 5/11 Scottish islands in the fixed size band, 5/7 if the highest point reaches 150 m. Both development islands are much taller than the comparison group. The two development islands were reused across experiments. No matched independent population, detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.',
        '',
        'Read the first number of a fraction as cases meeting the stated observation and the second as eligible cases. The exposed stream map uses 8 L/s annual mean unless marked otherwise. A junction needs at least two incoming and one outgoing mapped links. Daily supply uses the same threshold for each arm. Large basins have at least one hectare of horizontal area at spill. Daily observations use the full-start third year, with 365 dates. See the [initial-state test](WATER_YEAR.md) before extrapolating.',
        '',

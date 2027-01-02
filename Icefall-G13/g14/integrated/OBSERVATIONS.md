@@ -1,8 +1,8 @@
 # Island Skeleton · Development observations
 
-This [paired survey](FEATURES.md) adds observations for **25 of 176 geographic rows**, including 9 of the 95 for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. These counts describe measurement coverage. They carry no acceptance grade.
+This [paired survey](FEATURES.md) adds observations for **26 of 176 geographic rows**, including 9 of the 95 for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. These counts describe measurement coverage. They carry no acceptance grade.
 
-**Natural frequency remains unverified for all 176 rows.** The two development islands were reused across experiments. No matched independent population, detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.
+**One external island count. No verified generator probabilities for the 176 rows.** [Summits at different heights](PROMINENCE.md) occur on 5/11 Scottish islands in the fixed size band, 5/7 if the highest point reaches 150 m. Both development islands are much taller than the comparison group. The two development islands were reused across experiments. No matched independent population, detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.
 
 Read the first number of a fraction as cases meeting the stated observation and the second as eligible cases. The exposed stream map uses 8 L/s annual mean unless marked otherwise. A junction needs at least two incoming and one outgoing mapped links. Daily supply uses the same threshold for each arm. Large basins have at least one hectare of horizontal area at spill. Daily observations use the full-start third year, with 365 dates. See the [initial-state test](WATER_YEAR.md) before extrapolating.
 
@@ -10,6 +10,7 @@ Read the first number of a fraction as cases meeting the stated observation and 
 
 | ID | Required feature | Observation | 281115 | 321492 | Scope and limits |
 |---|---|---|---:|---:|---|
+| [4](../../SPEC.md#L235) | Prominent peaks at different heights | Summits with ≥150 m prominence | [6 peaks · 1309.8 m span](i4/281115-summits.json) | [3 peaks · 1146.2 m span](i4/321492-summits.json) | [Comparison on eleven Scottish islands](PROMINENCE.md). No matched elevation sample |
 | [5](../../SPEC.md#L236) | Broad lowlands and narrow coastal plains | Largest 20 m lowland patch | [33.94 km²](i4/281115.json) | [18.51 km²](i4/321492.json) | Narrow shore strips unclassified |
 | [8](../../SPEC.md#L239) | Peninsulas, offshore islands and exposed reefs | Exposed nonmarine components beyond largest | [55](i4/281115-spatial.json) | [52](i4/321492-spatial.json) | Includes tiny fragments. No reef or peninsula identification |
 | [12](../../SPEC.md#L243) | Large areas without significant rivers | Largest exposed patch over 1.5 km from a 500 L/s annual link | [37.21 km²](i4/281115-spatial.json) | [31.19 km²](i4/321492-spatial.json) | Lumped areas. Distance can cross water |
@@ -49,7 +50,6 @@ This survey makes no new numerical observation for the rows below. The last colu
 | [1](../../SPEC.md#L232) | Irregular, asymmetric outline | inspection |
 | [2](../../SPEC.md#L233) | Dominant range and secondary branches | inspection |
 | [3](../../SPEC.md#L234) | Mountain groups separated by valleys | proxy |
-| [4](../../SPEC.md#L235) | Prominent peaks at different heights | measurement |
 | [6](../../SPEC.md#L237) | Regional terrain contrasts | proxy |
 | [7](../../SPEC.md#L238) | Ranges reaching the ocean | none |
 | [9](../../SPEC.md#L240) | Deep inlets and sheltered bays | none |
