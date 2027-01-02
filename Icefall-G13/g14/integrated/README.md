@@ -1,4 +1,17 @@
-# Island Skeleton · Two complete formation histories
+# Island Skeleton · Integrated development
+
+## Follow the experiments
+
+Each experiment runs the same two development seeds from fresh geology through the present. The report below describes the original I1 checkpoint. The changes are cumulative. All four still fail the original 2 m terrain comparison.
+
+1. [I1 initial survey and replay](REPLAY.md) and [site corrections](REVIEW.md)
+2. [I2 recomputed water and protected grounded ice](i2/README.md)
+3. [I3 gravity settling at disconnected river mouths](i3/README.md)
+4. [I4 restricted ice wear](i4/README.md) and [the independent alternative route test](RIMS.md)
+
+The [field camera](FIELD.md) visits the same ground at eye height. The [water year experiment](WATER_YEAR.md) tests the difference between annual paths and daily discharge.
+
+## Two complete formation histories
 
 **I1 is an inspectable development checkpoint.** The two runs grew islands from 11 million years before present, continued through 865 coupled updates and built the watershed and habitat survey on the actual final triangles. One island fails two regional comparisons. A glacial depression, ponded routes, and large changes of grade during formation still require investigation. Release remains blocked.
 
