@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>Island Skeleton · Field atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<main id="world" aria-label="Interactive island survey">
+<canvas id="view" tabindex="0" aria-label="Island terrain. Drag to turn, scroll to zoom, click a point to inspect."></canvas>
+<canvas id="marks" aria-hidden="true"></canvas>
+<div id="load" role="status"><div class="logo">Island Skeleton</div><span id="progress">Unpacking the survey…</span><progress id="meter" value="0" max="1"></progress></div>
+<div id="ui" hidden>
+<header class="glass">
+<div class="title"><span class="logo">Island Skeleton</span><span class="eyebrow" id="edition"></span></div>
+<div id="modes" role="group" aria-label="Workspace"><button data-mode="land" class="active">Explore</button><button data-mode="path">River</button><button data-mode="past">Formation</button></div>
+<button id="help" aria-label="Navigation and model notes" title="Navigation and model notes">?</button>
+</header>
+<nav class="glass" id="layers" aria-label="Terrain layers">
+<button data-layer="0" class="active">Habitat</button><button data-layer="1">Relief</button><button data-layer="2">Bedrock</button><button data-layer="3">Basins</button><button data-layer="4">Ice history</button>
+</nav>
+<div class="glass" id="key" hidden></div>
+<aside id="tools" class="glass">
+<button id="home" title="Whole island (H)" aria-label="Whole island"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<button id="top" title="Plan and oblique views (T)" aria-label="Plan or oblique view"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5zM3 14l9 5 9-5"/></svg></button>
+<button id="light" title="Light from northwest or northeast (L)" aria-label="Switch sun direction"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="flow" title="Show annual drainage lines (R)" aria-label="Annual drainage"><svg viewBox="0 0 24 24"><path d="M8 3q0 6 5 9t3 9M21 4q-1 7-9 7M3 10q1 6 13 6"/></svg></button>
+<button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+<button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+</aside>
+<div class="glass" id="station">
+<div class="eyebrow" id="caption">WHOLE ISLAND</div>
+<div id="stats"></div>
+<p id="hint">Click the terrain to inspect a site.</p>
+<div id="stationTools" class="row"><button id="review">Survey sites</button><button id="pin">Bookmarks</button><button id="more">Details</button></div>
+</div>
+<div id="context" class="glass" hidden>
+<div id="journey" hidden>
+<div class="row heading"><strong id="reach">River profile</strong><button id="primary">Main outlet</button><button id="source">Head</button><button id="mouth">Mouth</button></div>
+<canvas id="profile" aria-label="Distance along the connected channel. Pick a position to visit it."></canvas>
+<div class="row"><button id="back" aria-label="Upstream">‹</button><input id="distance" type="range" min="0" step="1" value="0" aria-label="Follow actual route"><button id="next" aria-label="Downstream">›</button></div>
+<div class="row foot"><span id="along"></span><span id="riverQ"></span></div>
+</div>
+<div id="timeline" hidden>
+<div class="row heading"><strong id="age"></strong><span id="level"></span><button id="play">Play</button></div>
+<input id="time" type="range" min="0" step="1" value="0" aria-label="Formation snapshot">
+<div class="row foot"><span>10.5 Ma</span><span>80 m snapshots · irregular dates</span><span>Present</span></div>
+</div>
+</div>
+<div id="scale"><span id="scaleText"></span><i></i></div>
+<button id="north" title="Face north" aria-label="Face north"><span>N</span><svg viewBox="0 0 30 30"><path d="M15 2 24 26 15 21 6 26z"/><path d="M15 2v19L6 26z" fill="currentColor"/></svg></button>
+<div id="notice" hidden role="status"></div>
+</div>
+</main>
+<dialog id="info"><form method="dialog"><button aria-label="Close" id="close">×</button></form><div id="inside"></div></dialog>
+<script id="index" type="application/json">@@META@@</script>
+<script id="pack" type="application/octet-stream">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

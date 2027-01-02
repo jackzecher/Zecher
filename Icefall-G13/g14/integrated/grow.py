@@ -78,7 +78,7 @@ def engine(work):
 
     return History,run.PLAN
 
-def grow(work,seed,series,restart=None,through=6):
+def grow(work,seed,series,restart=None,through=6,*,model='I1',observer=None):
     work=work.resolve()
     cls,plan=engine(work)
     if seed not in SEEDS or not 1<=through<=len(plan):raise ValueError('development plan only')
@@ -88,7 +88,7 @@ def grow(work,seed,series,restart=None,through=6):
     sources=[work/'build/run.py',work/'c7/column0.so',work/'c7/modified.cpp']
     sources+=sorted(work/'build/engine'/k for k in
                     ('form.py','land.so','project.so','world.py','conservative.py'))
-    info=dict(seed=seed,series=series,model='I1',restart=restart,plan=plan,through=through,
+    info=dict(seed=seed,series=series,model=model,restart=restart,plan=plan,through=through,
               python=sys.version,platform=platform.platform(),numpy=np.__version__,scipy=scipy.__version__,
               compiler=subprocess.getoutput('g++ --version').splitlines()[0],
               sources={str(x.relative_to(work)):sha(x) for x in sources},driver=sha(Path(__file__)))
@@ -104,6 +104,7 @@ def grow(work,seed,series,restart=None,through=6):
         island=cls.restart(source,start,out)
     else:
         island=cls(seed,out)
+    if observer is not None:observer(island)
     for n in range(start+1,through+1):
         t=time.monotonic()
         island.run(plan[n-1])

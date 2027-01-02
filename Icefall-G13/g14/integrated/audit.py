@@ -94,7 +94,8 @@ def equations(x):
                 basin_max_abs_m3yr=np.abs(residual).max(initial=0.),
                 negative_Q=(q<0).sum(),negative_inputs=(src<0).sum(),
                 basin_count=mouth.sum(),positive_basin_count=(q[mouth]>0).sum(),
-                missing_receiver=0,interior_terminations=0),net,basin
+                missing_receiver=np.sum((r<0)|(r>=len(r))),
+                interior_terminations=np.sum(land&(r==np.arange(len(r))))),net,basin
 
 def maximum_source_path(x,basin):
     q,r,sea=x['l_Q'],x['l_rec'],x['l_ocean']!=0
@@ -200,26 +201,58 @@ def chosen(x,meta,worst,folder):
     anchors=[]
     with np.load(folder/'stage1.npz',allow_pickle=False) as past:
         for i in OLD_LINKS[seed]:anchors.append(('T19 edge '+str(i),past['xy'][i]))
+        for i in ({281115:[19980,21705],321492:[14979,21372]}[seed]):
+            anchors.append(('Early mesh '+str(i),past['xy'][i]))
     prior=HOME/'evidence/validation'/f'{seed}-sites.json'
+    origin=json.loads((HOME/f'evidence/hydrograph/{seed}-stage6/audit.json').read_text())['origin_m']
     for a in json.loads(prior.read_text()):
-        if a.get('x') is not None:anchors.append(('Earlier '+a['n'],(a['x'],a['y'])))
+        if a.get('x') is not None:
+            anchors.append(('Earlier '+a['n'],np.array([a['x'],a['y']])+origin))
     with (HOME/'g14/terraincheck/evidence/sites.csv').open() as f:
         for row in csv.DictReader(f):
-            if row['seed']==str(seed):anchors.append((row['case'],(float(row['x_m']),float(row['y_m']))))
+            if row['seed']==str(seed) and row['column'] in ('G13','F1'):
+                anchors.append((row['case']+' '+row['column'],(float(row['x_m']),float(row['y_m']))))
+    # The 30 m control mesh differs from the closing mesh. Use the surveyed
+    # coordinates from the actual published inventory, never equal node numbers.
+    import gzip
+    with gzip.open(HOME/'g14/till/evidence/inventory.json.gz','rt') as f:
+        inventory=json.load(f)
+    need={281115:{280493,232999},321492:{237598,241412,170718}}[seed]
+    points={}
+    def extract(v):
+        if isinstance(v,list):
+            for a in v:extract(a)
+        elif isinstance(v,dict):
+            if {'node','x','y'}<=v.keys() and v['node'] in need:
+                value=v['x'],v['y']
+                if points.setdefault(v['node'],value)!=value:raise ValueError('ambiguous inventory')
+            for a in v.values():extract(a)
+    extract(inventory)
+    if need!=points.keys():raise ValueError('missing archived control')
+    for k in sorted(points):anchors.append(('Ice load '+str(k),points[k]))
+    if seed==281115:
+        # Prior watershed field kit, float32 mesh positions, and review site.
+        anchors.extend([('Earlier ice source 510681',(19211.515625,19079.359375)),
+                        ('Glacial depression',(21500.,17300.))])
     known=[]; used=set()
     for label,coord in anchors:
         if tuple(coord) in used:continue
         used.add(tuple(coord))
         d=np.hypot(*(xy-coord).T)
         i=d.argmin()
+        if d[i]>60:raise ValueError(('prior outside two 30 m samples',label,d[i]))
         known.append(site(i,label,requested_xy_m=coord,offset_m=d[i]))
     return dict(seed=seed,bed_sha256=meta['bed_sha256'],area=random,stratified=layers,missing=missing,
                 worst=bad,prior=known)
 
 def main(folder,out,n):
-    x,meta=at_stage(folder,n)
-    report,basin,worst=audit(x,meta)
     out.mkdir(exist_ok=True,parents=True)
+    try:
+        x,meta=at_stage(folder,n)
+        report,basin,worst=audit(x,meta)
+    except Exception as e:
+        write(out/f'audit{n}-failed.json',dict(stage=n,error=repr(e)))
+        raise
     if n==6:
         write(out/'sites.json',chosen(x,meta,worst,folder))
     write(out/f'audit{n}.json',report)

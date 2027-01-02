@@ -43,6 +43,29 @@ class Controls(TestCase):
         self.assertEqual(grade()['flow_weighted'],.5)
         mode[2]=2
         self.assertEqual(grade()['over_8cm'],0)
+    def test_pond_can_hide_a_grade(self):
+        from check_water import bed_rises
+        z=np.array([-3.,2.,1.,2.2,1.,1.1])
+        mode=np.array([0,0,2,0,0,0])
+        x=dict(self.x,f_bed=z,l_w=np.array([0.,2.,2.,2.2,1.,1.1]),
+               xy=np.zeros((6,2)),l_H=np.zeros(6))
+        land=x['l_ocean']==0
+        q=x['l_Q']*obs.YEAR
+        dry=obs.grades(z,~land,mode,x['l_rec'],q)[0]
+        self.assertEqual(dry['over_8cm'],0)
+        all_modes=bed_rises(x,q,x['l_rec'],mode,~land,closing=True)
+        self.assertEqual(all_modes['adverse_links'],1)
+        self.assertEqual(all_modes['pond_only'],1)
+        self.assertEqual(all_modes['largest_rise']['rise_m'],1.)
+    def test_impossible_supply(self):
+        from check_water import supply
+        x=dict(self.x,f_bed=np.zeros(6),f_gw=np.zeros(6),f_sed=np.zeros(6),
+               l_H=np.zeros(6),xy=np.zeros((6,2)),R=np.zeros((160,160)))
+        # This mesh is exactly conserved, but dry soil and zero rain cannot feed it.
+        self.assertEqual(obs.equations(x)[0]['local_max_abs_m3yr'],0.)
+        with self.assertRaises(ArithmeticError):supply(x,0.)
+        x['l_run']=np.zeros(6)
+        self.assertEqual(supply(x,0.)['annual_run_m3'],0.)
     def test_ice_blocks_ocean(self):
         x=dict(f_bed=np.array([-10.,-8.,-8.,-5.]),l_H=np.array([0.,10.,0.,0.]),
                rim=np.array([1,0,0,0]),p=np.array([0,1,3,5,6]),nb=np.array([1,0,2,1,3,2]))
