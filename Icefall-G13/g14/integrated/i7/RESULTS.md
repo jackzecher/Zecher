@@ -38,3 +38,30 @@ All four groundwater trials converged in 2,392, 2,085, 1,380 and 11,218 iteratio
 The [6.27 km route](321492-course.json) has 24 sections, five under shallow standing water. Eight support the strict valley-shape comparison. An [independent geometric check](321492-course-test.json) confirmed 104 crossings and 88 absent crossings to within 6 × 10⁻¹² m on the original surface. Valley widths above the bed are not water widths. Under the [adjacent bank rule](321492-banks.json), three of six eligible stations share at least one crystalline unit. None shares two. No sustained 30 m free fall or delta was established. [Inspection sites](321492-sites.json) are available on the map.
 
 The final archive SHA-256 is `b82221275cafda4c984b369cd7385c3c1f1c83559d930c2a80068959662a4923`. The standalone river viewer SHA-256 is `2d052c921051a7866772e913de5ab583b50e2612deb6a5f2134f55db11f55fca`.
+
+## 281115
+
+The second 11 million year history also reached step 865. It has 854,464 vertices and 158.85 km² of nonmarine ground. The [three prominent peaks](281115-summits.json) reach 1,525, 1,000 and 826 m. The [main coast](281115-shore.json) is 79.30 km on this mesh.
+
+| Original regional measure | Measured | Accepted interval | Verdict |
+|---|---:|---:|---|
+| Median slope, degrees | 31.46 | 26.45–44.09 | Pass |
+| 90th percentile slope, degrees | 45.05 | 41.90–62.86 | Pass |
+| Median elevation range over 33 × 33 cells, m | 750.92 | 759.60–1,410.69 | **Fail** |
+| 90th percentile absolute G120, m | 43.37 | 30.65–63.65 | Pass |
+| Median D8 grade | 0.219 | 0.163–0.381 | Pass |
+
+Both [mixed terrain criteria](281115-pair.json) pass. The largest gentle patch has 37.3428 km² and the largest steep patch 117 cells. The median range is higher than the 740.93 m in I6 and remains too low.
+
+| LINZ roughness ratio | 2 m | 10 m |
+|---|---:|---:|
+| Ranked sites | 0.2635 fail | 0.6190 pass |
+| Random sites | 0.0960 fail | 0.2340 fail |
+
+The [original samples](281115-fine.json) include a new failure at 10 m on random sites compared with I6. Compare the [same locations](281115-fine-locations.json) across both histories before assigning a cause. The [square-metre integration](281115-area.json) leaves all four decisions unchanged. All 21 comparable groups have a larger 2 m signal near a triangle edge, with a median ratio of 50.01.
+
+### River work and limitations
+
+The [work check](281115-work.json) covered 81,229,919 positive cuts and 20,129 contact crossings over 865 advances. The count of discrepancies above 10⁻⁸ m fell from 29,675 in I6 to zero. No final material mismatch occurred. The largest error was below 4.55 × 10⁻¹³ m. The solver used one to eight passes. The [minimum active supply](281115-dry.json) was 71.16 m³/yr. Neither island tested the synthetic dry edge case in formation.
+
+Below basal contact, 13.942 million m³ still used an effective material. The [process record](281115-processes.json) includes 1.513 million m³ of repeated corrections over 736 dates, even with zero dates above the proposed global solid limit. The final archive SHA-256 is `74942676543c446757322945d7743ac2bc2eeb84dc50c046e34ca5d0ba057226`.
