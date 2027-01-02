@@ -1,6 +1,8 @@
 # Island Skeleton · Integrated development
 
-Start with the [feature list for both current islands](OBSERVATIONS.md) and [what was actually measured](FEATURES.md). All 176 geographic observations and eight inspection scales keep their original identifiers. No population rates are certified.
+For the latest development builds, start with [I7 results](i7/RESULTS.md) and [replay](i7/REPLAY.md). The [six-island pilot](p1/RESULTS.md) and its [30 estimates](p1/TABLES.md) use frozen I5 physics, separate from development.
+
+See the [earlier feature list for both development islands](OBSERVATIONS.md) and [what was actually measured](FEATURES.md). All 176 geographic observations and eight inspection scales keep their original identifiers. No population rates are certified.
 
 Use the [interactive soil map guide](SOIL_MAP.md) to compare two physical responses on the same I4 island. The [five-year water check](CARRY.md), [summit sample](PROMINENCE.md), [distance between terrain types](PAIRING.md), [saddles and valley drainage](VALLEYS.md) and [directional terrain test](BEARINGS.md) separate the measurements from their limits.
 
@@ -13,6 +15,8 @@ Each experiment runs the same two development seeds from fresh geology through t
 3. [I3 gravity settling at disconnected river mouths](i3/README.md)
 4. [I4 restricted ice wear](i4/README.md) and [the independent alternative route test](RIMS.md)
 5. [I5 material lookup at the buried rock surface](CONTACT.md)
+6. [I6 incision through multiple layers](i6/README.md)
+7. [I7 closing material from cumulative work](i7/README.md) and [the dry limit](DRY.md)
 
 The [field camera](FIELD.md) visits the same ground at eye height. The [water year experiment](WATER_YEAR.md) compares daily flow after full and empty lake starts, with a separate [leakage check](LEAKAGE.md). The [wind survey](THROW.md) moves existing soil, retests the ordinary patches and routes water before and after on matching triangulations. [Repeatability](REPEAT.md) starts each island from fresh geology.
 

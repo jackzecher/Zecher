@@ -1,0 +1,321 @@
+{
+  "seed": 321492,
+  "model": "I7",
+  "driver": "b3a633b9f2a6144fcf9cf802d7c94b09a57695df2fe3d1193cddc81b38588e29",
+  "observer": "75213312e389f105319f121f3969000ac14086be8ffc8a661c948100397d9171",
+  "build": "a9c62cdc40e38575c1fa3a97f9bbc8f6869222b9be12d5e4a03676b293199e31",
+  "steps": "c58ed8083b6f3ce198910dad4936d8d71d2a8c6196ada4041795f45f6d34bc07",
+  "final": "b82221275cafda4c984b369cd7385c3c1f1c83559d930c2a80068959662a4923",
+  "total": {
+    "first": 1,
+    "last": 865,
+    "totals": {
+      "positive": 64008071,
+      "rock": 10531920,
+      "crossing": 12779,
+      "wrong": 0,
+      "over": 0,
+      "after_ten": 0,
+      "over_original_budget": 0
+    },
+    "volumes": {
+      "rock_m3": 13854713504.696114,
+      "across_m3": 535423112.0733396,
+      "past_first_m3": 268066054.58917952,
+      "unresolved_basal_m3": 4677063.679087162,
+      "absolute_defect_m3": 3.0310207904127576e-06,
+      "different_segment": 0.0
+    },
+    "histogram": {
+      "1": 85,
+      "2": 6,
+      "3": 75,
+      "4": 415,
+      "5": 249,
+      "6": 35
+    },
+    "affected_dates": 0,
+    "worst_step": 627,
+    "worst": {
+      "positive": 46331,
+      "rock": 13523,
+      "crossing": 25,
+      "wrong": 0,
+      "over": 0,
+      "peak_m": 4.551914400963142e-13,
+      "worst": 68102,
+      "passes": 5,
+      "first_changes": 13733,
+      "final_label": "5846745fb75c330c",
+      "budget": 256,
+      "after_ten": false,
+      "over_original_budget": false
+    }
+  },
+  "stages": [
+    {
+      "first": 1,
+      "last": 332,
+      "totals": {
+        "positive": 1811354,
+        "rock": 296189,
+        "crossing": 4581,
+        "wrong": 0,
+        "over": 0,
+        "after_ten": 0,
+        "over_original_budget": 0
+      },
+      "volumes": {
+        "rock_m3": 7097212215.082417,
+        "across_m3": 400939236.5117705,
+        "past_first_m3": 199888425.25918898,
+        "unresolved_basal_m3": 4389140.6487783175,
+        "absolute_defect_m3": 1.3607289772333249e-06,
+        "different_segment": 0.0
+      },
+      "histogram": {
+        "1": 85,
+        "2": 6,
+        "3": 69,
+        "4": 150,
+        "5": 19,
+        "6": 3
+      },
+      "affected_dates": 0,
+      "worst_step": 299,
+      "worst": {
+        "positive": 9933,
+        "rock": 2374,
+        "crossing": 32,
+        "wrong": 0,
+        "over": 0,
+        "peak_m": 4.2232883856740955e-13,
+        "worst": 17976,
+        "passes": 4,
+        "first_changes": 2523,
+        "final_label": "5f2de72809b8c16f",
+        "budget": 256,
+        "after_ten": false,
+        "over_original_budget": false
+      }
+    },
+    {
+      "first": 333,
+      "last": 482,
+      "totals": {
+        "positive": 1664912,
+        "rock": 651979,
+        "crossing": 3231,
+        "wrong": 0,
+        "over": 0,
+        "after_ten": 0,
+        "over_original_budget": 0
+      },
+      "volumes": {
+        "rock_m3": 5220939696.427245,
+        "across_m3": 115344708.25559,
+        "past_first_m3": 58503175.77144174,
+        "unresolved_basal_m3": 244438.16041185212,
+        "absolute_defect_m3": 1.0323028852241796e-06,
+        "different_segment": 0.0
+      },
+      "histogram": {
+        "3": 1,
+        "4": 96,
+        "5": 52,
+        "6": 1
+      },
+      "affected_dates": 0,
+      "worst_step": 371,
+      "worst": {
+        "positive": 8845,
+        "rock": 5054,
+        "crossing": 27,
+        "wrong": 0,
+        "over": 0,
+        "peak_m": 4.545253062815391e-13,
+        "worst": 21440,
+        "passes": 4,
+        "first_changes": 5076,
+        "final_label": "d1cab745ac8f737e",
+        "budget": 256,
+        "after_ten": false,
+        "over_original_budget": false
+      }
+    },
+    {
+      "first": 483,
+      "last": 682,
+      "totals": {
+        "positive": 9305929,
+        "rock": 2567490,
+        "crossing": 3796,
+        "wrong": 0,
+        "over": 0,
+        "after_ten": 0,
+        "over_original_budget": 0
+      },
+      "volumes": {
+        "rock_m3": 1443464373.4341328,
+        "across_m3": 18836181.24035853,
+        "past_first_m3": 9521988.35298966,
+        "unresolved_basal_m3": 43212.635402214466,
+        "absolute_defect_m3": 5.524476737771655e-07,
+        "different_segment": 0.0
+      },
+      "histogram": {
+        "3": 1,
+        "4": 79,
+        "5": 105,
+        "6": 15
+      },
+      "affected_dates": 0,
+      "worst_step": 627,
+      "worst": {
+        "positive": 46331,
+        "rock": 13523,
+        "crossing": 25,
+        "wrong": 0,
+        "over": 0,
+        "peak_m": 4.551914400963142e-13,
+        "worst": 68102,
+        "passes": 5,
+        "first_changes": 13733,
+        "final_label": "5846745fb75c330c",
+        "budget": 256,
+        "after_ten": false,
+        "over_original_budget": false
+      }
+    },
+    {
+      "first": 683,
+      "last": 762,
+      "totals": {
+        "positive": 16882532,
+        "rock": 2838115,
+        "crossing": 815,
+        "wrong": 0,
+        "over": 0,
+        "after_ten": 0,
+        "over_original_budget": 0
+      },
+      "volumes": {
+        "rock_m3": 67838807.38167298,
+        "across_m3": 263676.6484019039,
+        "past_first_m3": 131385.69945006116,
+        "unresolved_basal_m3": 177.54816874876596,
+        "absolute_defect_m3": 5.809866705459637e-08,
+        "different_segment": 0.0
+      },
+      "histogram": {
+        "4": 22,
+        "5": 46,
+        "6": 12
+      },
+      "affected_dates": 0,
+      "worst_step": 723,
+      "worst": {
+        "positive": 144635,
+        "rock": 38227,
+        "crossing": 10,
+        "wrong": 0,
+        "over": 0,
+        "peak_m": 4.547612286742719e-13,
+        "worst": 195128,
+        "passes": 4,
+        "first_changes": 38412,
+        "final_label": "b02cd095a2dcaef7",
+        "budget": 256,
+        "after_ten": false,
+        "over_original_budget": false
+      }
+    },
+    {
+      "first": 763,
+      "last": 813,
+      "totals": {
+        "positive": 12027933,
+        "rock": 1520591,
+        "crossing": 197,
+        "wrong": 0,
+        "over": 0,
+        "after_ten": 0,
+        "over_original_budget": 0
+      },
+      "volumes": {
+        "rock_m3": 18427955.114471246,
+        "across_m3": 29903.489282965325,
+        "past_first_m3": 16723.332567198355,
+        "unresolved_basal_m3": 0.0,
+        "absolute_defect_m3": 1.9572154750066132e-08,
+        "different_segment": 0.0
+      },
+      "histogram": {
+        "4": 29,
+        "5": 19,
+        "6": 3
+      },
+      "affected_dates": 0,
+      "worst_step": 798,
+      "worst": {
+        "positive": 239388,
+        "rock": 30467,
+        "crossing": 4,
+        "wrong": 0,
+        "over": 0,
+        "peak_m": 4.547751064620797e-13,
+        "worst": 228776,
+        "passes": 6,
+        "first_changes": 30943,
+        "final_label": "78c1f72e1e64d5ef",
+        "budget": 256,
+        "after_ten": false,
+        "over_original_budget": false
+      }
+    },
+    {
+      "first": 814,
+      "last": 865,
+      "totals": {
+        "positive": 22315411,
+        "rock": 2657556,
+        "crossing": 159,
+        "wrong": 0,
+        "over": 0,
+        "after_ten": 0,
+        "over_original_budget": 0
+      },
+      "volumes": {
+        "rock_m3": 6830457.256174135,
+        "across_m3": 9405.927935685853,
+        "past_first_m3": 4356.173541879744,
+        "unresolved_basal_m3": 94.68632602859877,
+        "absolute_defect_m3": 7.870432373425214e-09,
+        "different_segment": 0.0
+      },
+      "histogram": {
+        "3": 4,
+        "4": 39,
+        "5": 8,
+        "6": 1
+      },
+      "affected_dates": 0,
+      "worst_step": 843,
+      "worst": {
+        "positive": 391530,
+        "rock": 58593,
+        "crossing": 3,
+        "wrong": 0,
+        "over": 0,
+        "peak_m": 4.547473508864641e-13,
+        "worst": 521949,
+        "passes": 4,
+        "first_changes": 58631,
+        "final_label": "15f41a90c510066b",
+        "budget": 256,
+        "after_ten": false,
+        "over_original_budget": false
+      }
+    }
+  ]
+}
