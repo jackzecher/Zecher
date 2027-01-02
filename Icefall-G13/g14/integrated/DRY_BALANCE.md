@@ -24,3 +24,16 @@ for w in "$W/pond" "$W/head"; do
     done
 done
 ```
+
+## Through the first flagged day
+
+All 179 original daily entries matched byte for byte, including every initial flag. The [four checks](firstflag.json) recompute the actual cross-divide transfers on a separate ordered face list. The residuals at assembly remain below the 0.1% ratio on those dates even with no absolute term. Using end storage reproduced the counts. The largest throughput on a flagged aquifer account was 1.112 × 10⁻⁷ m³, about 0.11 mL. This explains the first warnings. It does not establish year-long closure.
+
+| History | Days replayed | Aquifer flags at end storage | Combined flags at end storage | Aquifer and combined flags at assembly |
+|---|---:|---:|---:|---:|
+| I2 281115 | 24 | 3 | 2 | 0 |
+| I2 321492 | 52 | 5 | 4 | 0 |
+| I4 281115 | 51 | 19 | 15 | 0 |
+| I4 321492 | 52 | 5 | 3 | 0 |
+
+The aquifer and combined columns can flag the same basin. Never add them to count distinct sites. End storage still differs slightly from the head estimate. Replacing one by the other for transport would change the equations. The independent check leaves every physical update alone.
