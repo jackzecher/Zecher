@@ -50,3 +50,17 @@ do
 done
 python -B "$d/feature_index.py" "$d/OBSERVATIONS.md"
 ```
+
+## Inspect the individual stations
+
+Use **Section → River** in a map built with the station browser. Choose a distance in the menu. The plus button moves upstream, minus downstream. The original opening profile is still available in the menu. Stations start 250 m upstream. The A end is to the left looking downstream. The dashed line on the graph marks the first two crossings 40 m above the central ground point. The line is omitted if either crossing is missing. Click **Key** for stored water, past ice, measurements at all three heights and limits. Drag on the graph to inspect material, or press **Visit** to locate the section cursor on the terrain. Moving the cursor never changes the reference elevation for the widths.
+
+The builder checks the route, survey and independent geometry hashes, then adds controls to an unmodified input map. No bed, unit or flow field is changed. Reproduce on each seed in a new destination using the section scene from [the section guide](SECTIONS.md). Set `scene` to its path.
+
+```sh
+python -B "$d/river_view.py" "$scene" "$p/$s.html" i5 "$s"
+python -B "$d/test_river_view.py" "$p/$s.html" "$p/$s-desktop" i5 "$s"
+python -B "$d/test_river_view.py" "$p/$s.html" "$p/$s-phone" i5 "$s" --mobile
+```
+
+Both I5 browsers passed at 1376 × 860 and 390 × 844 in software Chromium. All 44 and 27 stations were selected. At both sizes the largest error in center elevation, loose thickness or the 183 and 102 nonmarine height crossings was below 0.00066 m and 0.00013 m respectively. These comparisons test precision of map display against the survey. They exclude the six marine mask crossings. They are unrelated to the physical uncertainty of the underlying 20 m mesh.
