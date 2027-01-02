@@ -9,3 +9,23 @@ Use the chord between the path vertices nearest to 100 m upstream and downstream
 Report stations with any candidate on each side, with any identical marker across the valley, and with two distinct shared markers. Also require two distinct consecutive sampled vertices of a unit on each side as a stricter support check. Keep station IDs, sampled nodes, counts of missing settings and all marker combinations. As a spatial control, pair each left bank with every eligible right bank at least 1 km away **along the river**. Use the same left stations for the direct and shifted comparison, average the shifted indicator within each station before averaging across stations and report the denominator. Do not turn overlapping samples into independent replicates.
 
 These checks can identify common material in the model. A sampled rock surface under less than 5 cm of sediment need not be visible, an index does not establish contrast, and a channel-normal line can reach a spur or another basin. A shared parent unit alone cannot prove a visible band, observed continuity, or a plausible rate across real islands. The analysis tests a consequence of an imposed regional stack without a matched field sample.
+
+## What the stations showed
+
+| Observations | [281115](i6/281115-banks.json) | [321492](i6/321492-banks.json) |
+|---|---:|---:|
+| Prescribed stations | 57 | 27 |
+| Inundated or icy / low flow | 11 / 4 | 6 / 3 |
+| Retained | 42 | 18 |
+| Rock sampled on both sides | 4 | 4 |
+| At least one shared marker | 4/4 | 3/4 |
+| At least two shared markers | 2/4 | 0/4 |
+| Shifted comparison for at least one marker | 0% | 12.5% |
+| Stricter adjacent support on both sides | 3 | 3 |
+| Stricter shared marker | 1/3 | 1/3 |
+| Stricter two distinct markers | 0/3 | 0/3 |
+| Stricter shifted comparison, at least one | 0% | 22.2% |
+
+Only eight of the 60 retained stations contributed to the first contrast. At stricter support, only two out of six had even one marker in common and none had two. A single exposed sample can materially change this result. The broad match is consistent with spatially coherent material. We cannot establish visible continuity across either valley. The [river calculation failed](interfaces/README.md) in both complete I6 histories. These observations characterize those runs only.
+
+Run `python -B g14/integrated/test_banks.py` for the four controls. For each seed, after the annual mobile solution and map are available, run `python -B g14/integrated/banks.py "$W/sheetsa" 281115 /path/to/new.json` using the appropriate seed and a new output path. The [observer](banks.py) records the input hashes. The [interactive section](SECTIONS.md) lets a reader follow the modeled stack. It does not change the bank classifications.
