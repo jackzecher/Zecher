@@ -23,3 +23,12 @@ The [read-only check](../stage_audit.py) recomputes this input in two ways from 
 ```sh
 python -B g14/integrated/stage_audit.py "$w" "$w/results" "$w/stages.json" --seeds 926909753
 ```
+
+## The same guard on island 6
+
+The last draw, [339434402](339434402.json), stopped at the same annual guard. Two of 58 inland vertices below sea level had depths below 5 cm. Neither was under ice, and both had positive water elevation. Their mesh areas sum to 672.75 m². Keep the same four omissions. In the [input audit across all six draws](stages.json) no rejected point occurred on the first four islands. Reproduce the entire audit by omitting the seed option from the command above.
+
+| Vertex | Ground relative to datum, mm | Water elevation, mm | Depth, mm |
+|---|---:|---:|---:|
+| 348254 | −24.90 | 4.37 | 29.27 |
+| 348258 | −15.25 | 4.37 | 19.62 |

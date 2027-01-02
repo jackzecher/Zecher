@@ -11,3 +11,31 @@ The first four I5 pilot outcomes and relief previews have been seen. This second
 * Check an asymmetric analytic basin, rigid rotation, translation, rescaling, reversed orientation, a changed tributary or interior profile and equal donors. Check the overlap count independently from raster sets. Preserve per-pair results even if some ranks change with resolution.
 
 This asks whether the biggest drainage regions share the same plan shape or profile after specified normalizations. It cannot assess every channel, explain the source of a similarity, establish a natural range, or pass the repeated-template requirement without an independently matched distribution and an approved decision rule.
+
+## Six basins and all 15 pairs
+
+![Aligned catchment outlines, main routes and ground profiles](p1/basins.svg)
+
+The clearest shared pattern is at the upstream end. As an exploratory reading of these profiles, the rise over the final tenth of each path was 55.93%, 74.25%, 75.11%, 78.41%, 74.47% and 64.74% of the respective elevation ranges. The vertex paths include submerged and exposed links. The blue lines describe basin geometry and do not assert visible flowing channels throughout.
+
+| Aligned comparison | Minimum | Median | Maximum |
+|---|---:|---:|---:|
+| Intersection / union, primary | .4303 | .5786 | .6996 |
+| Intersection / union, reflected | .3944 | .5826 | .7238 |
+| Normalized profile RMS difference | .0163 | .0390 | .0801 |
+| After removing the endpoint line | .0163 | .0390 | .0801 |
+
+The closest plan shapes are islands 2 and 5. The closest normalized profiles are 2 and 3. On five paths the two ends give the full vertical range. On island 5 the outlet is just above the minimum. This explains why removing the endpoint line has little effect on the pair differences. Across all spacings the largest relative mask area discrepancy was 0.49% or less. A pair's primary overlap changed by at most 0.0086 between any two spacings. The [pair records](p1/basins.json) contain all resolutions and unrounded profile samples.
+
+Neither identical profiles nor identical silhouettes occur among these six examples at the measured support. The concentration of rise near the heads warrants a comparison with matched real profiles. This survey cannot resolve whether the pattern is excessive.
+
+## Check the alignment
+
+All six synthetic tests passed. For the graphic, the observer recomputes all six memberships and all 15 comparisons, requires the stored results and renders each occupied row of the unreflected 64-cell sampling directly. The blue traces use native vertices. From Icefall-G13 after the [pilot recipe](p1/README.md), let `p` point to the six observation packets and `w` to the six histories. Use fresh paths.
+
+```sh
+d=g14/integrated
+python -B "$d/test_align_basins.py"
+python -B "$d/align_basins.py" "$w" "$p" "$p/basins.json"
+python -B "$d/basin_plate.py" "$w" "$p" "$p/basins.json" "$p/basins.svg"
+```
