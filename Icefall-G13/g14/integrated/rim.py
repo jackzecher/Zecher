@@ -77,6 +77,8 @@ def examine(p,nb,order,rec,active,b,h,w,gl,area,sed,fm,disk,water):
     src=wear*(1.-fm)
     rock=area*np.maximum(gl-sed,0.)*active
     result={'volumes':counts(active,src,rock,disk,wear)}
+    lost_any=np.zeros(len(b),bool)
+    lost_sea=np.zeros(len(b),bool)
     for label,z in [('open',b),('close',b-gl)]:
         free,_,_=least(p,nb,active,any_exit,z,h,w)
         sea,via,seq=least(p,nb,active,clean,z,h,w)
@@ -94,6 +96,10 @@ def examine(p,nb,order,rec,active,b,h,w,gl,area,sed,fm,disk,water):
             fixed_live=order[active[order]]
             original=paths(fixed_live,rec,active,src)
             result['original_reentry_m3']=float(original[returned].sum())
+        lost_any|=active&~np.isfinite(free)
+        lost_sea|=active&~np.isfinite(sea)
+    result['either_any']=counts(lost_any,src,rock,disk,wear)
+    result['either_sea']=counts(lost_sea,src,rock,disk,wear)
     # Build a compact forest including terminals but no unreachable source.
     mask=available
     exits=np.unique(parent[series][~mask[parent[series]]])
@@ -120,11 +126,15 @@ def examine(p,nb,order,rec,active,b,h,w,gl,area,sed,fm,disk,water):
     zero=np.zeros(len(key))
     for name,alpha in [('unloaded',1.),('hydraulic',1.),('pure',K['pure']/RHO),('air',K['air']/RHO)]:
         flux=solidflux if name!='unloaded' else zero
+        either=np.zeros(len(b),bool)
         for label,y in [('open',zero),('close',gl[key])]:
             bad=active&~mask
             fail=~np.isfinite(minimum(*base,flux,y,alpha))
             bad[key[:n]]=fail[:n]
             result['chosen_'+name+'_'+label]=counts(bad,src,rock,disk,wear)
+            either|=bad
+        result['chosen_'+name+'_either']=counts(either,src,rock,disk,wear)
+        if (lost_sea&~either).any():raise ArithmeticError('infeasible path approved')
     cut=permit(*base,solidflux,gl[key],1.)
     realized=paths(seq,adj,live,cut*area[key]*(1.-fm))
     for y in (zero,cut):

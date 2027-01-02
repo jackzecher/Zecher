@@ -1,0 +1,116 @@
+{
+  "seed": 281115,
+  "n": 51,
+  "archives": {
+    "stage5-hist.npz": "a929400df48e2b8f803c2fbb93e56c04cf6bc16e04fcf5d81b7091136d4529f9",
+    "stage5-restart.npz": "20b185fb485b74af9d6dfb8b872cf36b75596831442835284a0fba7f60a4ba80",
+    "stage5.npz": "06675ada24307a092e744d4310d18c1dacd5ae3f50cdda63f35f843d7e616f9e"
+  },
+  "trace": "7671040257bb4b9d24ee917e0466e23960c6a59154f37176fd30a5fa5b9cc05f",
+  "active_steps": 51,
+  "sums": {
+    "changed_source_m3": 239861592.87581158,
+    "chosen_air_close": {
+      "disk_rock": 355589783.741096,
+      "fresh": 405396163.7135831,
+      "total": 450440181.9039812
+    },
+    "chosen_air_either": {
+      "disk_rock": 355589783.741096,
+      "fresh": 405586305.6805948,
+      "total": 450651450.7562164
+    },
+    "chosen_air_open": {
+      "disk_rock": 354132969.00907016,
+      "fresh": 372364394.639957,
+      "total": 413738216.2666189
+    },
+    "chosen_hydraulic_close": {
+      "disk_rock": 273334675.87021613,
+      "fresh": 281308219.0109944,
+      "total": 312564687.78999376
+    },
+    "chosen_hydraulic_either": {
+      "disk_rock": 273334675.87021613,
+      "fresh": 281308219.0109944,
+      "total": 312564687.78999376
+    },
+    "chosen_hydraulic_open": {
+      "disk_rock": 166118240.48681924,
+      "fresh": 161665833.13895068,
+      "total": 179628703.48772296
+    },
+    "chosen_pure_close": {
+      "disk_rock": 352584149.27151746,
+      "fresh": 381232000.5408555,
+      "total": 423591111.71206164
+    },
+    "chosen_pure_either": {
+      "disk_rock": 352584149.27151746,
+      "fresh": 381333384.8342738,
+      "total": 423703760.9269709
+    },
+    "chosen_pure_open": {
+      "disk_rock": 348941312.5520201,
+      "fresh": 359198791.3495966,
+      "total": 399109768.16621846
+    },
+    "chosen_unloaded_close": {
+      "disk_rock": 272444823.24730736,
+      "fresh": 280507187.32718253,
+      "total": 311674652.5857584
+    },
+    "chosen_unloaded_either": {
+      "disk_rock": 272444823.24730736,
+      "fresh": 280507187.32718253,
+      "total": 311674652.5857584
+    },
+    "chosen_unloaded_open": {
+      "disk_rock": 164013020.83357173,
+      "fresh": 159736137.13204592,
+      "total": 177484596.81338435
+    },
+    "close_any": {
+      "disk_rock": 108958753.53818496,
+      "fresh": 108479930.3997873,
+      "total": 120533255.99976368
+    },
+    "close_sea": {
+      "disk_rock": 188131947.81029853,
+      "fresh": 186524320.3501457,
+      "total": 207249244.83349523
+    },
+    "either_any": {
+      "disk_rock": 108958753.53818496,
+      "fresh": 108483033.95968041,
+      "total": 120536704.3996449
+    },
+    "either_sea": {
+      "disk_rock": 188144795.57267594,
+      "fresh": 186536166.30279088,
+      "total": 207262407.00310096
+    },
+    "first_m3": 9105652217387.916,
+    "input_m3": 32698004503212.145,
+    "loaded_limit_m3": 460894573.61641926,
+    "open_any": {
+      "disk_rock": 92395707.4842806,
+      "fresh": 88462996.35499777,
+      "total": 98292218.17221974
+    },
+    "open_sea": {
+      "disk_rock": 164013020.83357173,
+      "fresh": 159736137.13204592,
+      "total": 177484596.81338438
+    },
+    "original_reentry_m3": 38770051.54232619,
+    "outgoing_m3": 8345282706541.099,
+    "unallocated_m3": 760369510846.8173,
+    "unloaded_limit_m3": 462123179.10719043,
+    "volumes": {
+      "disk_rock": 360451047.51559687,
+      "fresh": 581247313.0642356,
+      "total": 645830347.8491507
+    }
+  }
+}
