@@ -100,3 +100,23 @@ body[data-mode=path] #station,body[data-mode=past] #station{display:none}
 @media(max-width:480px){header{right:var(--pad);justify-content:space-between;gap:3px}.logo{font-size:17px}#help{width:23px;height:23px}#modes button{padding:8px 6px;font-size:11px}#layers{top:64px}#north{top:102px}#key{top:110px;font-size:10px}#layers button{padding:8px 7px}}
 @media(max-height:550px){#north{display:none}#station{padding:9px 12px}#tools button{min-height:33px}#context{left:var(--pad);right:75px}#scale,body[data-mode] #scale{bottom:var(--pad)}#key{display:none}#profile{height:40px}}
 @media(max-width:355px){header{padding-left:7px}.logo{font-size:15px}#edition{font-size:7px}#modes button{padding:7px 4px}#layers button{font-size:10px}.heading button{padding:6px 4px}}
+
+body[data-field=yes] #scale,body[data-field=yes] #context,body[data-field=yes] #key,body[data-field=yes] #flow{display:none}
+#walker,#move{bottom:var(--pad);padding:12px 14px}
+#walker{left:50%;transform:translateX(-50%);min-width:252px;text-align:center}
+#walker strong{font-weight:610}
+#walker small{display:block;color:var(--pale);font-size:11px;margin:3px 0 9px}
+#move{right:var(--pad);display:grid;grid-template-columns:repeat(3,39px);gap:3px;padding:7px;touch-action:none}
+#move button{font-size:19px;margin:0;height:38px;padding:0}
+#move button:first-child{grid-column:2}
+#move button:nth-child(2){grid-column:1}
+button#field[aria-pressed=true],#move button:active{background:var(--brass);color:#1c3131}
+@media(max-width:1150px){body[data-field=yes] #station{display:none}#walker{left:var(--pad);transform:none}}
+@media(max-width:490px){
+ #walker{bottom:10px;min-width:0;width:calc(100% - 146px);padding:9px 5px;font-size:12px}
+ #move{right:9px;grid-template-columns:repeat(3,34px);gap:0;padding:5px;bottom:10px}
+ #walker .row{gap:3px;justify-content:center}
+ #walker button{font-size:11px;padding:6px 5px}
+ #walker small{line-height:1.2}
+}
+@media(max-height:550px){body[data-field=yes] #tools{grid-template-columns:repeat(2,34px);top:40%}#tools{gap:0}}

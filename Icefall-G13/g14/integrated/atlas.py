@@ -183,7 +183,8 @@ def assemble(folder,out):
     raw=(folder/'map.bin').read_bytes()
     assert hashlib.sha256(raw).hexdigest()==meta['compressed_sha256']
     text=(HERE/'island.html').read_text()
-    for tag,value in [('STYLE',(HERE/'island.css').read_text()),('SCRIPT',(HERE/'island.js').read_text()),
+    js='\n'.join((HERE/name).read_text() for name in ('field.js','island.js'))
+    for tag,value in [('STYLE',(HERE/'island.css').read_text()),('SCRIPT',js),
                       ('META',json.dumps(meta,separators=(',',':'),ensure_ascii=True).replace('<','\\u003c')),
                       ('DATA',base64.b64encode(raw).decode())]:
         assert text.count('@@'+tag+'@@')==1

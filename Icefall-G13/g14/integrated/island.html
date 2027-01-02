@@ -28,6 +28,7 @@
 <button id="top" title="Plan and oblique views (T)" aria-label="Plan or oblique view"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5zM3 14l9 5 9-5"/></svg></button>
 <button id="light" title="Light from northwest or northeast (L)" aria-label="Switch sun direction"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
 <button id="flow" title="Show annual drainage lines (R)" aria-label="Annual drainage"><svg viewBox="0 0 24 24"><path d="M8 3q0 6 5 9t3 9M21 4q-1 7-9 7M3 10q1 6 13 6"/></svg></button>
+<button id="field" title="Ground view (F)" aria-label="Ground view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12C6 3 18 3 22 12C18 21 6 21 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
 <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
 <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
 </aside>
@@ -49,6 +50,16 @@
 <input id="time" type="range" min="0" step="1" value="0" aria-label="Formation snapshot">
 <div class="row foot"><span>10.5 Ma</span><span>80 m snapshots · irregular dates</span><span>Present</span></div>
 </div>
+</div>
+<div id="walker" class="glass" hidden>
+  <div><strong id="eyeLevel"></strong><small id="groundAt"></small></div>
+  <div class="row"><button id="stand" title="Eye height 1.7 m">Stand</button><button id="lift">Rise</button><button id="lower">Lower</button><button id="backMap" class="go">Map</button></div>
+</div>
+<div id="move" class="glass" hidden>
+  <button data-step="W" aria-label="Move forward">↑</button>
+  <button data-step="A" aria-label="Move left">←</button>
+  <button data-step="S" aria-label="Move back">↓</button>
+  <button data-step="D" aria-label="Move right">→</button>
 </div>
 <div id="scale"><span id="scaleText"></span><i></i></div>
 <button id="north" title="Face north" aria-label="Face north"><span>N</span><svg viewBox="0 0 30 30"><path d="M15 2 24 26 15 21 6 26z"/><path d="M15 2v19L6 26z" fill="currentColor"/></svg></button>

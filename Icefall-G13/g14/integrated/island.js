@@ -75,6 +75,7 @@ layout(location=5) in vec4 basin;
 layout(location=6) in float spill;
 uniform vec3 rightV,upV,forwardV,centerV;
 uniform vec2 projection;
+uniform float focal;
 uniform float sea,lit,epoch;
 uniform int layer,pass;
 out vec3 N,P;
@@ -111,6 +112,13 @@ void main(){
   if(pass==4){p.z=spill;props.x=spill;}
   if(pass==2||pass==3)p.z=state>2.5?sea:p.z+spill;
   vec3 delta=p-centerV;
+  if(focal>0.){
+    float dist=dot(delta,forwardV);
+    float nearPlane=.24,farPlane=65000.;
+    float clipZ=((farPlane+nearPlane)*dist-2.*farPlane*nearPlane)/(farPlane-nearPlane);
+    gl_Position=vec4(dot(delta,rightV)*projection.x*focal,dot(delta,upV)*projection.y*focal,clipZ,dist);
+    return;
+  }
   float z=dot(delta,forwardV)/65000.;
   if(pass==2||pass==3)z-=pass==2?.0000005:.000001;
   gl_Position=vec4(dot(delta,rightV)*projection.x,dot(delta,upV)*projection.y,z,1.);
@@ -122,18 +130,25 @@ in vec3 N,P;
 in vec4 rgba,occlusion,props;
 in float wet;
 uniform vec3 sun,forwardV,centerV;
+uniform float focal;
 uniform float sea,lit,epoch;
 uniform int layer,pass;
 out vec4 result;
 void main(){
   if(pass==2){result=vec4(.33,.84,.93,1.);return;}
   if(pass==3){result=vec4(1.,.78,.32,1.);return;}
+  vec3 sky=vec3(.748,.835,.86);
   vec3 deep=vec3(.050,.198,.257);
   if(pass==1){
     if(wet<.00001||P.z>sea+.001)discard;
     float d=max(.0,sea-P.z);
     vec3 col=mix(vec3(.49,.762,.699),vec3(.115,.437,.482),1.-exp(-d*.14));
     col=mix(col,deep,1.-exp(-d*.015));
+    if(focal>0.){
+      float level=abs(normalize(P-centerV).z);
+      col=mix(col,sky,.04+.65*pow(1.-level,5.));
+      col=mix(col,sky,smoothstep(3500.,16500.,length(P.xy-centerV.xy)));
+    }
     result=vec4(col,1.);
     return;
   }
@@ -157,7 +172,11 @@ void main(){
   vec3 col=pigment*(ambient*vec3(.84,.96,1.075)+diffuse*vec3(.94,.79,.59));
   col+=vec3(.038,.064,.083)*(1.-diffuse);
   float haze=smoothstep(-500.,15500.,dot(P-centerV,forwardV))*.17*(1.+forwardV.z);
-  col=mix(col,vec3(.69,.8,.84),haze);
+  if(focal>0.){
+    float range=length(P-centerV);
+    haze=1.-exp(-range/8400.);
+    col=mix(col,sky,haze);
+  }else col=mix(col,vec3(.69,.8,.84),haze);
   result=vec4(col,1.);
 }`;
 function initGL(){
@@ -296,6 +315,7 @@ function boxVisible(b,B,xmin,xmax,ymin,ymax){
   return rx+ex>=xmin&&rx-ex<=xmax&&ry+ey>=ymin&&ry-ey<=ymax;
 }
 function pick(cx,cy){
+  if(field.on)return fieldPick(cx,cy);
   const b=basis(),s=scene,{x,y,z}=s.data,idx=s.ids;
   const rx=(cx-w*.5)*sz,ry=(h*.5-cy)*sz;
   let nearest=Infinity,hit=null;
@@ -339,6 +359,7 @@ function computeHome(){
   if(w<740)homeSpan=dx*1.19;
 }
 function home(){
+  stopField(false);
   cam.x=M.center[0];cam.y=M.center[1];cam.z=230;cam.span=homeSpan;cam.yaw=-12;cam.elev=53;
   if(mode==='past'){cam.span=Math.max(cam.span,25000);cam.x=cam.y=0;cam.elev=82}
   selected=-1;sitePin=false;
@@ -350,7 +371,10 @@ function draw(){
   if(!scene)return;
   const b=basis(),s=scene;
   sz=cam.span/w;
+  if(field.on)gl.clearColor(.748,.835,.86,1.);
+  else gl.clearColor(.050,.198,.257,1.);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.bindVertexArray(s.vao);
+  gl.uniform1f(loc('focal'),field.on?lens()*sz:0);
   gl.uniform3fv(loc('rightV'),b.right);gl.uniform3fv(loc('upV'),b.up);gl.uniform3fv(loc('forwardV'),b.fwd);
   gl.uniform3f(loc('centerV'),cam.x,cam.y,cam.z);gl.uniform2f(loc('projection'),2/(sz*w),2/(sz*h));
   gl.uniform1f(loc('sea'),s.data.sea);
@@ -358,7 +382,7 @@ function draw(){
   gl.uniform1f(loc('lit'),+east);gl.uniform1f(loc('epoch'),+s.isPast);
   gl.uniform1i(loc('layer'),s.isPast?0:layer);gl.uniform1i(loc('pass'),0);
   const maxx=cam.span/2,maxy=h*sz/2;
-  const visible=s.boxes.map((box,k)=>s.sizes[k]&&boxVisible(box,b,-maxx,maxx,-maxy,maxy));
+  const visible=s.boxes.map((box,k)=>s.sizes[k]&&(field.on?inView(box,b):boxVisible(box,b,-maxx,maxx,-maxy,maxy)));
   function terrain(pass,buf,starts,sizes){
     gl.uniform1i(loc('pass'),pass);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf);
     // Coalesce adjacent visible tiles without decimating triangles.
@@ -376,7 +400,7 @@ function draw(){
     gl.drawElements(type,n,gl.UNSIGNED_INT,0);
   }
   terrain(1,s.water,s.shore,s.waters);
-  if(!s.isPast){
+  if(!s.isPast&&!field.on){
     if(network||layer===3||mode==='path'){
       gl.uniform1i(loc('pass'),4);gl.bindVertexArray(s.reservoir);
       gl.drawArrays(gl.TRIANGLES,0,s.waterFaces);gl.bindVertexArray(s.vao);
@@ -385,7 +409,7 @@ function draw(){
     if(mode==='path'&&route)special(3,route,path.length,gl.LINE_STRIP);
   }
   ctx.clearRect(0,0,w,h);
-  if(selected>=0&&sitePin){
+  if(selected>=0&&sitePin&&!field.on){
     const p=project(s.data.x[selected],s.data.y[selected],shown(s.data,selected),b);
     ctx.beginPath();ctx.arc(p[0],p[1],7,0,PI*2);
     ctx.strokeStyle='#071d27';ctx.lineWidth=5;ctx.stroke();
@@ -402,6 +426,7 @@ function draw(){
   $('north').title='Face north · current bearing '+number((cam.yaw%360+360)%360)+'°';
 }
 function focus(i,span){
+  stopField(false);
   if(!(i>=0&&i<scene.data.x.length))return;
   const a=scene.data;
   selected=i;sitePin=true;
@@ -410,6 +435,7 @@ function focus(i,span){
   readout();schedule();
 }
 function zoom(f,x=w/2,y=h/2){
+  if(field.on){resite(cam.x,cam.y,field.above/f);return}
   const newSpan=clamp(cam.span*f,80,Math.max(36500,homeSpan*1.2));
   const anchor=pick(x,y),b=basis();
   if(anchor){
@@ -421,6 +447,7 @@ function zoom(f,x=w/2,y=h/2){
   cam.span=newSpan;schedule();
 }
 function pan(dx,dy){
+  if(field.on){fieldMove(-dx*field.above/lens(),dy*field.above/lens());return}
   const b=basis(),k=sz/Math.max(.25,Math.sin(cam.elev*rad));
   cam.x=clamp(cam.x-dx*b.right[0]*sz+dy*k*Math.sin(cam.yaw*rad),-19200,19200);
   cam.y=clamp(cam.y-dx*b.right[1]*sz+dy*k*Math.cos(cam.yaw*rad),-19200,19200);
@@ -506,6 +533,8 @@ function profile(){
   p.fillText(label,sx+(sx>width*.5?-6:6),12);
 }
 function setMode(value,node){
+  stopField(false);
+  $('field').disabled=value==='past';
   stopClock();
   const old=mode;mode=value;document.body.dataset.mode=value;
   for(let b of all('[data-mode]'))b.classList.toggle('active',b.dataset.mode===mode);
@@ -530,7 +559,8 @@ function setLayer(j){
   if(mode==='past')setMode('land');
   layer=j;
   for(const button of all('[data-layer]'))button.classList.toggle('active',Number(button.dataset.layer)===layer);
-  if(selected>=0&&sitePin)cam.z=shown(D,selected);
+  if(field.on)resite(cam.x,cam.y,field.above);
+  else if(selected>=0&&sitePin)cam.z=shown(D,selected);
   layerKey();schedule();
 }
 function layerKey(){
@@ -651,7 +681,8 @@ const bookKey='island-field-'+M.bed;
 let bookmarks=[];
 function saveBookmark(){
   if(selected<0||mode==='past'){note('Select a modern site first.');return}
-  const entry={id:selected,x:cam.x,y:cam.y,z:cam.z,yaw:cam.yaw,elev:cam.elev,span:cam.span,layer,east};
+  const entry={id:selected,x:cam.x,y:cam.y,z:cam.z,yaw:cam.yaw,elev:cam.elev,span:cam.span,layer,east,
+               view:field.on?field.above:0};
   bookmarks=bookmarks.filter(b=>b.id!==selected);bookmarks.unshift(entry);
   let stored=false;
   try{localStorage.setItem(bookKey,JSON.stringify(bookmarks));stored=true}catch{}
@@ -675,12 +706,17 @@ function pins(){
   for(const button of all('[data-pin]'))button.onclick=()=>{
     const b=bookmarks[Number(button.dataset.pin)];
     $('info').close();setMode('land');setLayer(b.layer);
-    focus(b.id,b.span);for(let k of Object.keys(cam))cam[k]=b[k];east=b.east;schedule();
+    focus(b.id,b.span);
+    if(b.view&&Number.isFinite(b.view)){
+      startField();cam.elev=b.elev;cam.yaw=b.yaw;resite(b.x,b.y,b.view);
+    }else for(let k of Object.keys(cam))cam[k]=b[k];
+    east=b.east;schedule();
   };
 }
 function help(){
   legend('Using the field atlas',
     '<h3>Move across the island</h3><p>Drag to orbit. Use Shift and drag, right-drag or the arrow keys to pan. Scroll or pinch to zoom. On a touch screen use two fingers to pan. Click a point to read the nearest vertex of its triangle. Double-click for a closer view. The north arrow resets the bearing. H fits the island, T switches to plan view, L switches the light and R toggles rivers.</p>'+
+    '<h3>Ground view · F</h3><p>Enter at a selected vertex, or the summit if none is selected. Drag to look around, move with WASD or the arrow pad, hold Shift for speed and scroll to change height. Map returns to the current position from above. The eye follows the same 20 m triangles. Relief and bedrock remove ice. Water overlays are hidden in ground view. Vegetation colors are fractions. Individual plants and fine terrain are unresolved.</p>'+
     '<h3>Read the landscape</h3><p>Habitat colors represent modeled fractional cover with wind exposure, mobile groundwater and mean river supply. They do not show individual plants. Relief removes ice and exposes the ground under two lighting directions. Bedrock shows the geological unit beneath loose material. Ice history shows peak thickness, with different maxima occurring at different times.</p>'+
     '<h3>Follow a river</h3><p>River starts at the outlet with the highest mean supply, or at your selected site. Upstream, each junction follows the branch carrying more water. Downstream, the trace follows every surveyed receiver to the sea. Click the profile or use its slider. The gold line includes small trickles and possible ponding. Blue lines use a 30 L/s display threshold. The profile shows terrain with a separate vertical scale.</p>'+
     '<p>Colored lines indicate modeled routes. Teal planes show potential ponding at the spill level. '+number(modern.conflicts)+' faces with ice, marine or incompatible levels are excluded. The survey does not establish actual lake volume, continuous flow or free flight. Fixed ice and lake masks can conceal seasonal rerouting.</p>'+
@@ -688,12 +724,13 @@ function help(){
     '<p>Terrain and water come from one development run. This is a research map. Formation snapshots are coarser than the present-day survey. Historical colors show elevation and ice. The scale bar measures the horizontal direction at screen centre.</p>');
 }
 function events(){
+  fieldEvents();
   $('home').onclick=home;$('review').onclick=sites;$('more').onclick=details;
   $('help').onclick=help;$('pin').onclick=pins;
   $('plus').onclick=()=>zoom(.62);$('minus').onclick=()=>zoom(1.6);
   $('light').onclick=()=>{east=!east;note(east?'Northeast light':'Northwest light');schedule()};
   $('north').onclick=()=>{cam.yaw=0;schedule()};
-  $('top').onclick=()=>{cam.elev=cam.elev>89?46:90;schedule()};
+  $('top').onclick=()=>{stopField();cam.elev=cam.elev>89?46:90;schedule()};
   $('flow').onclick=()=>{network=!network;$('flow').setAttribute('aria-pressed',String(network));layerKey();schedule()};
   for(const elem of all('[data-mode]'))elem.onclick=()=>setMode(elem.dataset.mode);
   for(const elem of all('[data-layer]'))elem.onclick=()=>setLayer(Number(elem.dataset.layer));
@@ -732,10 +769,17 @@ function events(){
     if(pointers.size>1){
       const second=Array.from(pointers.values()).find(q=>q!==p);
       const dist=Math.hypot(p.x-second.x,p.y-second.y),d=Math.hypot(e.clientX-second.x,e.clientY-second.y);
-      if(d>8&&dist>8){cam.span=clamp(cam.span*dist/d,80,Math.max(36500,homeSpan*1.2));pan(dx*.5,dy*.5)}
+      if(d>8&&dist>8){
+        if(field.on)resite(cam.x,cam.y,field.above*dist/d);
+        else cam.span=clamp(cam.span*dist/d,80,Math.max(36500,homeSpan*1.2));
+        pan(dx*.5,dy*.5)
+      }
     }else if(moved){
       if(e.shiftKey||e.buttons!==1)pan(dx,dy);
-      else{cam.yaw=(cam.yaw-dx*.31)%360;cam.elev=clamp(cam.elev+dy*.22,8,90);schedule()}
+      else if(field.on){
+        cam.yaw=(cam.yaw-dx*57.296/lens())%360;
+        cam.elev=clamp(cam.elev-dy*57.296/lens(),-75,86);schedule()
+      }else{cam.yaw=(cam.yaw-dx*.31)%360;cam.elev=clamp(cam.elev+dy*.22,8,90);schedule()}
     }
     p.x=e.clientX;p.y=e.clientY;
   };
@@ -745,6 +789,12 @@ function events(){
     if(moved||e.button!==0)return;
     const hit=pick(e.clientX,e.clientY);
     if(!hit){note('Outside the surveyed surface.');return}
+    if(field.on){
+      selected=hit.i;sitePin=true;readout();
+      const planar=Math.hypot(hit.x-cam.x,hit.y-cam.y);
+      note(lengthText(planar)+' across · '+mText(hit.z-(cam.z-field.above))+' rise · vertex '+hit.i);
+      return;
+    }
     if(mode==='path'){
       if(D.state[hit.i]===3){note('Choose a river or land vertex.');return}
       makePath(hit.i);visit(station);
@@ -752,7 +802,8 @@ function events(){
   };
   V.ondblclick=e=>{
     const hit=pick(e.clientX,e.clientY);
-    if(hit)focus(hit.i,cam.span*.28);
+    if(hit&&field.on)resite(hit.x,hit.y,field.above);
+    else if(hit)focus(hit.i,cam.span*.28);
   };
   V.addEventListener('wheel',e=>{
     e.preventDefault();zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?.04:.0017),-.58,.58)),e.clientX,e.clientY)
