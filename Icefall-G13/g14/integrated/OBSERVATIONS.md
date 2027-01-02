@@ -1,6 +1,6 @@
 # Island Skeleton · Development observations
 
-The [original 39 paired observations](FEATURES.md) and [opposite-bank survey](BANKS.md) together cover **40 of 176 geographic rows**, including 14 of the 95 for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. Only ID 21 uses I6. The other 39 entries use I4. Each new observation is counted once, regardless of repeat histories or the number of sites. No acceptance grade follows.
+The [original 39 paired observations](FEATURES.md), [opposite-bank survey](BANKS.md) and [river cross sections](COURSE.md) together cover **44 of 176 geographic rows**, including 15 of the 95 for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. ID 21 uses I6 and IDs 29, 30, 34 and 40 use I5. The other 39 entries use I4. Each new observation is counted once, regardless of repeat histories or the number of sites. No acceptance grade follows.
 
 **No verified generator probabilities for the 176 rows.** [Real-island reference](REFERENCE.md) at 60 m found peaks at different heights on 189/220, the mixed terrain proxy on 129/220, and both on 124/220. Another 29 outlines remain unresolved. The separate [Scottish catalogue](PROMINENCE.md) overlaps this sample. Both development islands were reused across experiments. The [six-draw pilot](PILOT.md) excludes them and separately estimates ten outcomes across nine inventory IDs, including a joint proxy. Its [maps and measurement rules](p1/MAPS.md) distinguish occurrence from validation. No fully matched population, complete detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.
 
@@ -24,6 +24,10 @@ Read the first number of a fraction as cases meeting the stated observation and 
 | [19](../../SPEC.md#L257) | Steep escarpments | Largest 60 m steep patch | [0.407 km²](i4/281115.json) | [1.404 km²](i4/321492.json) | No exposed face or break in grade inferred |
 | [21](../../SPEC.md#L259) | Exposed bands of different rock | I6 bank stations sharing a crystalline unit with adjacent support on each side | [1 / 3](i6/281115-banks.json) | [1 / 3](i6/321492-banks.json) | [Station rules](BANKS.md). Shared material does not establish visible bands. Both I6 histories failed river work |
 | [25](../../SPEC.md#L263) | Landslide scars | Deep failures in last step and earlier within 2,000 years | [7.01 · 36.44 ha](i4/281115-valleys.json) | [7.83 · 13.86 ha](i4/321492-valleys.json) | Last failure clock. No scarp visibility test |
+| [29](../../SPEC.md#L274) | Broad U-shaped glacial valleys | Median width at +20 m / width at +80 m, peak ice >5 m | [0.426 (10 stations)](i5/281115-course.json) | [0.428 (9 stations)](i5/321492-course.json) | [Cross sections](COURSE.md). Shape proxy only. Ice exposure cannot identify the agent |
+| [30](../../SPEC.md#L275) | Narrow V-shaped river valleys | Median width at +20 m / width at +80 m, peak ice ≤5 m | [0.312 (2 stations)](i5/281115-course.json) | [No eligible station](i5/321492-course.json) | [Cross sections](COURSE.md). Shape proxy only. Ice exposure cannot identify the agent |
+| [34](../../SPEC.md#L279) | Floors narrowing and widening irregularly | Consecutive sections wider · narrower · within 1 m upstream | [9 · 11 · 0](i5/281115-course.json) | [4 · 8 · 0](i5/321492-course.json) | [Cross sections](COURSE.md). Width 40 m above the route. Does not measure a flat floor directly |
+| [40](../../SPEC.md#L285) | Partially flooded valleys | Route stations with ≥5 cm standing water | [0 / 44](i5/281115-course.json) | [7 / 27](i5/321492-course.json) | [Cross sections](COURSE.md). Current inland storage only. No history of drowning inferred |
 | [41](../../SPEC.md#L293) | Hundreds of tiny drainage channels | Starts in exposed annual stream network | [744](i4/281115-tributaries.json) | [547](i4/321492-tributaries.json) | A break at a pool restarts the count |
 | [42](../../SPEC.md#L294) | Tree-like branching | Junctions and maximum Strahler order | [386 · 4](i4/281115-tributaries.json) | [275 · 4](i4/321492-tributaries.json) | Single-receiver paths force branching |
 | [43](../../SPEC.md#L295) | Small streams merging into rivers | Junctions simultaneously supplied at least once | [386 / 386](i4/281115-tributaries.json) | [275 / 275](i4/321492-tributaries.json) | Two inputs and one output at the cutoff |
@@ -51,7 +55,7 @@ Read the first number of a fraction as cases meeting the stated observation and 
 | [A07](../../SPEC.md#L488) | Ordinary open shoreline | Open, moderate shoreline sites | [183 / 4,200](i4/281115-shore.json) | [357 / 3,495](i4/321492-shore.json) | [Geometric filter](SHORELINES.md) cannot exclude every landmark |
 | [A11](../../SPEC.md#L492) | Groundwater seeps and losing reaches | Annual modeled land seepage | [114.59 million m³](i4/281115.json) | [77.17 million m³](i4/321492.json) | Does not locate distinct springs or losing reaches |
 
-The earlier G14 inventory had no new evidence for IDs 16, 9, 127, 128, 8, 12, 42, 68, 75, 96, 99, 100, 101, 21.
+The earlier G14 inventory had no new evidence for IDs 16, 9, 127, 128, 8, 12, 42, 68, 75, 96, 99, 100, 101, 21, 34.
 
 **Initial water matters.** In year three the largest 281115 lake spills on all 365 dates when initialized full and on none when initialized empty. [Years four and five](CARRY.md) test how long this difference lasts. The number of exposed stations meeting 30 L/s on every date changes from 2,413 to 2,344. See the [paired full and empty series](i4/281115-year.json) and [opportunity checks](i4/281115-clearance.json) before interpreting any full-start value.
 
@@ -75,18 +79,14 @@ This survey makes no new numerical observation for the rows below. The last colu
 | [26](../../SPEC.md#L264) | Debris fields below cliffs | experiment |
 | [27](../../SPEC.md#L265) | Seasonal and permanent snowfields | experiment |
 | [28](../../SPEC.md#L266) | Glaciers extending down selected valleys | proxy |
-| [29](../../SPEC.md#L274) | Broad U-shaped glacial valleys | proxy |
-| [30](../../SPEC.md#L275) | Narrow V-shaped river valleys | proxy |
 | [31](../../SPEC.md#L276) | Deep winding gorges | proxy |
 | [32](../../SPEC.md#L277) | Hanging tributary valleys | proxy |
 | [33](../../SPEC.md#L278) | Tributary valleys joining larger ones | proxy |
-| [34](../../SPEC.md#L279) | Floors narrowing and widening irregularly | none |
 | [35](../../SPEC.md#L280) | Interlocking spurs | none |
 | [36](../../SPEC.md#L281) | Flat-bottomed basins enclosed by mountains | proxy |
 | [37](../../SPEC.md#L282) | Large natural amphitheaters | none |
 | [38](../../SPEC.md#L283) | Rock walls hundreds of meters high | proxy |
 | [39](../../SPEC.md#L284) | Dry abandoned valleys | none |
-| [40](../../SPEC.md#L285) | Partially flooded valleys | inspection |
 | [44](../../SPEC.md#L296) | Rivers following valley lows | measurement |
 | [45](../../SPEC.md#L297) | Bends around resistant rock | none |
 | [46](../../SPEC.md#L298) | Snowfield and glacier sources | experiment |

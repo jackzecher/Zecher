@@ -1,0 +1,12 @@
+{
+  "terrain": "f15740a1ac658afed26976a814ff1a7ecebb3eb416f6c44c4b916d6239bd663c",
+  "survey": "2be2e02686edad1c9e5d749b0164df9bd4e3a7c886f2a18c69a1ae63bb6b4410",
+  "verification": "606e16959622210a31debebb31432e1c35b05d1108e8fd511f7d905bc028205e",
+  "seed": 281115,
+  "stations": 44,
+  "hits": 185,
+  "no_crossing": 167,
+  "worst_distance_m": 1.9554136088117957e-11,
+  "water": 0,
+  "icy": 0
+}

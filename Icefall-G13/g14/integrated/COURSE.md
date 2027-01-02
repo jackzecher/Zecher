@@ -11,3 +11,42 @@ Use the two **development** islands for I5 and, if completed, I7. These are desc
 5. For width changes, use the 40 m width on consecutive exposed ≥30 L/s stations. Keep every pair with both crossings measured and report narrower, wider and equal to within 1 m going **upstream**. Do not bridge an empty station. Repeat using only the primary subset. Count separately the number and ground depths of locations under standing inland water with at least 5 cm of stored depth, excluding ice and sea. This records current inundation of a route. It cannot prove drowning of a former valley by rising sea level.
 
 The route, stations and all thresholds are fixed before the new sections are read. Do not infer prevalence, independent sample size, historic causation, perennial discharge, bankfull channel width, or sub-mesh valley form. The method is deliberately demanding of a 20 m mesh. Sparse support is an outcome.
+
+## I5 results
+
+Out of 71 stations, only **21** have usable support for the strict shape comparison. Nineteen of those have more than 5 m of retained maximum ice. Both of the remaining stations are on the same island. A comparison of agents based on these groups would be unreliable. A missing crossing means that the survey stopped before finding it. A width ratio is missing when one of its four required crossings is absent.
+
+| Main route | Length | All stations | Ratio available | Strict subset | Under ≥5 cm water |
+|---|---:|---:|---:|---:|---:|
+| [281115](i5/281115-course.json) | 11.192 km | 44 | 18 | 12 | 0 |
+| [321492](i5/321492-course.json) | 6.988 km | 27 | 15 | 9 | 7 |
+
+The deepest inundated station on 321492 has 0.277 m standing water. Peak ice >5 m gives median ratios of 0.426 (10 stations, median cumulative ice cut 149 m) and 0.428 (9 stations, 850 m) respectively. The two low-ice stations on 281115 have median ratio 0.312 and median cumulative ice cut 0 m. There is no corresponding measurement on 321492.
+
+| Main route | Stations with usable width at +40 m | Adjacent pairs | Wider upstream | Narrower upstream | Within 1 m |
+|---|---:|---:|---:|---:|---:|
+| 281115 | 22 | 20 | 9 | 11 | 0 |
+| 281115 strict | 12 | 7 | 3 | 4 | 0 |
+| 321492 | 13 | 12 | 4 | 8 | 0 |
+| 321492 strict | 9 | 5 | 1 | 4 | 0 |
+
+A second implementation reconstructed the route and clipped a ray against each triangle using barycentric coordinates. For three heights and the shoreline on each side it matched [185 crossings and 167 absences](i5/281115-course-test.json) and [106 crossings and 110 absences](i5/321492-course-test.json), with maximum distance discrepancy below 2 × 10⁻¹¹ m. This verifies the computation on these triangles. Field validity and sensitivity to mesh spacing remain open.
+
+## Reproduction
+
+Use the original I5 histories, annual mobile supply and atlas described in [the section guide](SECTIONS.md). Start from Icefall-G13 and write to a fresh directory. Stage 6 can be read from its original archive or a lossless Zstandard copy. The observer checks its hash. Keep Python assertions enabled.
+
+```sh
+set -eu
+d=g14/integrated
+p=$(mktemp -d)
+python -B "$d/test_course.py"
+for s in 281115 321492
+do
+  python -B "$d/course.py" "$WORK/contact" "$s" "$p/$s-course.json"
+  python -B "$d/verify_course.py" "$WORK/contact" "$s" "$p/$s-course.json" "$p/$s-course-test.json"
+  cmp "$p/$s-course.json" "$d/i5/$s-course.json"
+  cmp "$p/$s-course-test.json" "$d/i5/$s-course-test.json"
+done
+python -B "$d/feature_index.py" "$d/OBSERVATIONS.md"
+```

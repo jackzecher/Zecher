@@ -131,6 +131,34 @@ def view(s):
         'I6 bank stations sharing a crystalline unit with adjacent support on each side',
         '[Station rules](BANKS.md). Shared material does not establish visible bands. Both I6 histories failed river work',
         f'i6/{s}-banks.json']
+    src=D/'i5'/f'{s}-course.json'
+    course=read(src)
+    check=read(src.with_name(f'{s}-course-test.json'))
+    sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
+    root=read(D/'i5'/f'{s}.json')
+    result=course['summary']
+    if (not s==course['seed']==check['seed'] or course['model']!='I5'
+        or not course['terrain']==check['terrain']==root['stages'][-1]['files']['stage6.npz']
+        or sha(src)!=check['survey'] or course['observer']!=sha(D/'course.py')
+        or check['verification']!=sha(D/'verify_course.py')
+        or not check['stations']==result['n']==len(course['stations'])
+        or check['hits']+check['no_crossing']!=8*check['stations']
+        or check['water']!=result['water'] or check['worst_distance_m']>1.e-6):
+        raise ValueError('course or independent check mismatch')
+    def river(k,value,what,note):
+        if str(k) in rows:raise ValueError('duplicate river measurement')
+        rows[str(k)]=[value,what,'[Cross sections](COURSE.md). '+note,f'i5/{s}-course.json']
+    for k,group,level in [(29,'over5','>5'),(30,'at_most5','≤5')]:
+        shape=result['shape'][group]
+        value=f"{shape['median_ratio']:.3f} ({shape['n']} stations)" if shape['n'] else 'No eligible station'
+        river(k,value,f'Median width at +20 m / width at +80 m, peak ice {level} m',
+              'Shape proxy only. Ice exposure cannot identify the agent')
+    z=result['all_widths']
+    if len(z['pairs'])!=z['wider']+z['narrower']+z['same']:raise ValueError('unpaired widths')
+    river(34,f"{z['wider']} · {z['narrower']} · {z['same']}",'Consecutive sections wider · narrower · within 1 m upstream',
+          'Width 40 m above the route. Does not measure a flat floor directly')
+    river(40,amount(result['water'],result['n']),'Route stations with ≥5 cm standing water',
+          'Current inland storage only. No history of drowning inferred')
     return rows
 
 def render():
@@ -145,7 +173,7 @@ def render():
     blank=[i for i in keys if i not in SCALES and history[i]['kind']=='none']
     result=['# Island Skeleton · Development observations',
        '',
-       f'The [original 39 paired observations](FEATURES.md) and [opposite-bank survey](BANKS.md) together cover **{len(a)} of 176 geographic rows**, including {len(new)} of the {len(blank)} for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. Only ID 21 uses I6. The other 39 entries use I4. Each new observation is counted once, regardless of repeat histories or the number of sites. No acceptance grade follows.',
+       f'The [original 39 paired observations](FEATURES.md), [opposite-bank survey](BANKS.md) and [river cross sections](COURSE.md) together cover **{len(a)} of 176 geographic rows**, including {len(new)} of the {len(blank)} for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. ID 21 uses I6 and IDs 29, 30, 34 and 40 use I5. The other 39 entries use I4. Each new observation is counted once, regardless of repeat histories or the number of sites. No acceptance grade follows.',
        '',
        '**No verified generator probabilities for the 176 rows.** [Real-island reference](REFERENCE.md) at 60 m found peaks at different heights on 189/220, the mixed terrain proxy on 129/220, and both on 124/220. Another 29 outlines remain unresolved. The separate [Scottish catalogue](PROMINENCE.md) overlaps this sample. Both development islands were reused across experiments. The [six-draw pilot](PILOT.md) excludes them and separately estimates ten outcomes across nine inventory IDs, including a joint proxy. Its [maps and measurement rules](p1/MAPS.md) distinguish occurrence from validation. No fully matched population, complete detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.',
        '',
