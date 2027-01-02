@@ -42,6 +42,27 @@ for s in 321492 281115; do
 done
 ```
 
+## I4 to I5 at the same locations
+
+Restrict the following comparison to terrain below 800 m with slope 35–50°. Report median longitudinal residual grades on the 120 m interior. "Common" uses only pixels still in the band on both terrains, each measured along its own downhill direction. The fixed-direction comparison in the raw numbers projects both onto I4's axis. These are ratios of distances, not angles.
+
+| Island | Centers | I4 | I5 | I4 common | I5 common | Shared pixels |
+|---|---|---:|---:|---:|---:|---:|
+| [281115](i5/281115-fixed.json) | I4 | .04881 | .04469 | .04146 | .04190 | 1,289,472 |
+| 281115 | I5 | .05089 | .04556 | .04622 | .04164 | 1,218,124 |
+| [321492](i5/321492-fixed.json) | I4 | .05227 | .04593 | .03972 | .03865 | 1,409,948 |
+| 321492 | I5 | .03755 | .03374 | .02957 | .02874 | 1,691,278 |
+
+On 321492 the decrease of 35% between the two original draws shrinks to 10–12% at identical window centers, and to about 3% on common ground. Projecting the common pixels onto the I4 axis instead raises their I5 medians to .04146 and .03171. The rotation of the downhill direction matters. On 281115 the sign on common ground even depends on the set of centers. Changes in the distribution of ground elevations and slope directions remain substantial. The different test on the [original three-site groups](i5/README.md#ordinary-sites-and-site-selection) can improve even while this statistic falls. The geometry of the two histories differs too much for an unmatched contrast to isolate a change in texture.
+
+Opening values for [281115](i5/281115-bearings.json) and [321492](i5/321492-bearings.json) use the same native observer. See the [full commands](i5/README.md#rebuild-the-evidence).
+
+## Same-coordinate audit planned after seeing the first I5 result
+
+On 321492 the median longitudinal grade below 800 m at 35–50° is 0.03374 in I5 compared with 0.05227 in I4. The two 40-square draws repeat a random sequence over different meshes. This is not a fixed-location effect. Repeat all archived I4 centres on the raw I5 terrain and all I5 centres on I4. Use both seeds. When I6 is ready, repeat I5 to I6 and I6 to I5. Do not move the squares to stay on a particular hillside. Keep overlaps, fails and empty squares.
+
+Within each set compute three contrasts at the original 120 m margin, using the same 600 m windows. First compare medians over each map's own eligible pixels in a given band at the common sites. Then use only pixels in that same band on both maps and project on each map's own downhill axis. Also project both onto the earlier map's axis on the common support. Record overlap, area, spread of changes by square, and separate marginal ground-height changes. Validate each original draw against its own archived counts and median. The intersection can favor places that have changed less. A site can differ in elevation, slope, aspect, hydrology and substrate between histories, even with identical horizontal coordinates. No pixel-level significance test.
+
 ## Recheck without soil or calendar inputs
 
 [The native observer](bearings_native.py) uses the same measurements and independent assembly from the formation state and the potential forest estimate. The day 1,095 pressure is unrelated to original terrain gradients. It is unnecessary in this variant. Both I4 repeats recovered all 40 positions per island, exact counts for the opening slope and cover classes, and the pooled and within-cover statistics on both margins (relative tolerance 10⁻¹¹, absolute 10⁻¹⁴). The paired observer also requires post-movement directions to exist, a condition that removed no samples here.
