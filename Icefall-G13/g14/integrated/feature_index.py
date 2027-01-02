@@ -119,6 +119,18 @@ def view(s):
     put('A03',f"{100*v['grass20']['largest_four_neighbor_km2']:.2f} ha",'Largest lowland grass patch with four neighbors','Stricter contact only. No access survey')
     put('A04',f"{100*v['fractions']['forest']:.1f}% · {100*v['fractions']['shrub']:.1f}%",'Potential forest and shrub shares in gentle lowlands','No shadow validation')
     put('A11',f"{a['mobile']['hydraulic']['exports_m3yr']['land_seepage']/1.e6:.2f} million m³",'Annual modeled land seepage','Does not locate distinct springs or losing reaches')
+    banks=read(D/'i6'/f'{s}-banks.json')
+    mesh=read(D/'i6'/f'{s}.json')
+    if banks['seed']!=s or banks['terrain']!=mesh['stages'][-1]['files']['stage6.npz']:
+        raise ValueError('wrong layered history')
+    if banks['observer']!=hashlib.sha256((D/'banks.py').read_bytes()).hexdigest():
+        raise ValueError('wrong opposite-bank rule')
+    q=banks['adjacent']
+    if '21' in rows:raise ValueError('duplicate bank measurement')
+    rows['21']=[amount(q['at_least_one'],q['both']),
+        'I6 bank stations sharing a crystalline unit with adjacent support on each side',
+        '[Station rules](BANKS.md). Shared material does not establish visible bands. Both I6 histories failed river work',
+        f'i6/{s}-banks.json']
     return rows
 
 def render():
@@ -133,9 +145,9 @@ def render():
     blank=[i for i in keys if i not in SCALES and history[i]['kind']=='none']
     result=['# Island Skeleton · Development observations',
        '',
-       f'This [paired survey](FEATURES.md) adds observations for **{len(a)} of 176 geographic rows**, including {len(new)} of the {len(blank)} for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. These counts describe measurement coverage. They carry no acceptance grade.',
+       f'The [original 39 paired observations](FEATURES.md) and [opposite-bank survey](BANKS.md) together cover **{len(a)} of 176 geographic rows**, including {len(new)} of the {len(blank)} for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. Only ID 21 uses I6. The other 39 entries use I4. Each new observation is counted once, regardless of repeat histories or the number of sites. No acceptance grade follows.',
        '',
-       '**No verified generator probabilities for the 176 rows.** [Real-island reference](REFERENCE.md) at 60 m found peaks at different heights on 189/220, the mixed terrain proxy on 129/220, and both on 124/220. Another 29 outlines remain unresolved. The separate [Scottish catalogue](PROMINENCE.md) overlaps this sample. Both development islands were reused across experiments. The [six-draw pilot](PILOT.md) excludes them. No fully matched population, complete detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.',
+       '**No verified generator probabilities for the 176 rows.** [Real-island reference](REFERENCE.md) at 60 m found peaks at different heights on 189/220, the mixed terrain proxy on 129/220, and both on 124/220. Another 29 outlines remain unresolved. The separate [Scottish catalogue](PROMINENCE.md) overlaps this sample. Both development islands were reused across experiments. The [six-draw pilot](PILOT.md) excludes them and separately estimates ten outcomes across nine inventory IDs, including a joint proxy. Its [maps and measurement rules](p1/MAPS.md) distinguish occurrence from validation. No fully matched population, complete detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.',
        '',
        'Read the first number of a fraction as cases meeting the stated observation and the second as eligible cases. The exposed stream map uses 8 L/s annual mean unless marked otherwise. A junction needs at least two incoming and one outgoing mapped links. Daily supply uses the same threshold for each arm. Large basins have at least one hectare of horizontal area at spill. Daily observations use the full-start third year, with 365 dates, except the explicit three-year repeat for seasonal ponds. See the [initial-state test](WATER_YEAR.md) before extrapolating.',
        '',

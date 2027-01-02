@@ -1,8 +1,8 @@
 # Island Skeleton · Development observations
 
-This [paired survey](FEATURES.md) adds observations for **39 of 176 geographic rows**, including 13 of the 95 for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. These counts describe measurement coverage. They carry no acceptance grade.
+The [original 39 paired observations](FEATURES.md) and [opposite-bank survey](BANKS.md) together cover **40 of 176 geographic rows**, including 14 of the 95 for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. Only ID 21 uses I6. The other 39 entries use I4. Each new observation is counted once, regardless of repeat histories or the number of sites. No acceptance grade follows.
 
-**No verified generator probabilities for the 176 rows.** [Real-island reference](REFERENCE.md) at 60 m found peaks at different heights on 189/220, the mixed terrain proxy on 129/220, and both on 124/220. Another 29 outlines remain unresolved. The separate [Scottish catalogue](PROMINENCE.md) overlaps this sample. Both development islands were reused across experiments. The [six-draw pilot](PILOT.md) excludes them. No fully matched population, complete detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.
+**No verified generator probabilities for the 176 rows.** [Real-island reference](REFERENCE.md) at 60 m found peaks at different heights on 189/220, the mixed terrain proxy on 129/220, and both on 124/220. Another 29 outlines remain unresolved. The separate [Scottish catalogue](PROMINENCE.md) overlaps this sample. Both development islands were reused across experiments. The [six-draw pilot](PILOT.md) excludes them and separately estimates ten outcomes across nine inventory IDs, including a joint proxy. Its [maps and measurement rules](p1/MAPS.md) distinguish occurrence from validation. No fully matched population, complete detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.
 
 Read the first number of a fraction as cases meeting the stated observation and the second as eligible cases. The exposed stream map uses 8 L/s annual mean unless marked otherwise. A junction needs at least two incoming and one outgoing mapped links. Daily supply uses the same threshold for each arm. Large basins have at least one hectare of horizontal area at spill. Daily observations use the full-start third year, with 365 dates, except the explicit three-year repeat for seasonal ponds. See the [initial-state test](WATER_YEAR.md) before extrapolating.
 
@@ -22,6 +22,7 @@ Read the first number of a fraction as cases meeting the stated observation and 
 | [12](../../SPEC.md#L243) | Large areas without significant rivers | Largest exposed patch over 1.5 km from a 500 L/s annual link | [37.21 km²](i4/281115-spatial.json) | [31.19 km²](i4/321492-spatial.json) | Lumped areas. Distance can cross water |
 | [16](../../SPEC.md#L254) | Passes and saddles | Exposed major cols descending 50 m to two separate streams | [3 / 5](i4/281115-valleys.json) | [2 / 2](i4/321492-valleys.json) | [Paired descent](VALLEYS.md) before any interruption |
 | [19](../../SPEC.md#L257) | Steep escarpments | Largest 60 m steep patch | [0.407 km²](i4/281115.json) | [1.404 km²](i4/321492.json) | No exposed face or break in grade inferred |
+| [21](../../SPEC.md#L259) | Exposed bands of different rock | I6 bank stations sharing a crystalline unit with adjacent support on each side | [1 / 3](i6/281115-banks.json) | [1 / 3](i6/321492-banks.json) | [Station rules](BANKS.md). Shared material does not establish visible bands. Both I6 histories failed river work |
 | [25](../../SPEC.md#L263) | Landslide scars | Deep failures in last step and earlier within 2,000 years | [7.01 · 36.44 ha](i4/281115-valleys.json) | [7.83 · 13.86 ha](i4/321492-valleys.json) | Last failure clock. No scarp visibility test |
 | [41](../../SPEC.md#L293) | Hundreds of tiny drainage channels | Starts in exposed annual stream network | [744](i4/281115-tributaries.json) | [547](i4/321492-tributaries.json) | A break at a pool restarts the count |
 | [42](../../SPEC.md#L294) | Tree-like branching | Junctions and maximum Strahler order | [386 · 4](i4/281115-tributaries.json) | [275 · 4](i4/321492-tributaries.json) | Single-receiver paths force branching |
@@ -50,7 +51,7 @@ Read the first number of a fraction as cases meeting the stated observation and 
 | [A07](../../SPEC.md#L488) | Ordinary open shoreline | Open, moderate shoreline sites | [183 / 4,200](i4/281115-shore.json) | [357 / 3,495](i4/321492-shore.json) | [Geometric filter](SHORELINES.md) cannot exclude every landmark |
 | [A11](../../SPEC.md#L492) | Groundwater seeps and losing reaches | Annual modeled land seepage | [114.59 million m³](i4/281115.json) | [77.17 million m³](i4/321492.json) | Does not locate distinct springs or losing reaches |
 
-The earlier G14 inventory had no new evidence for IDs 16, 9, 127, 128, 8, 12, 42, 68, 75, 96, 99, 100, 101.
+The earlier G14 inventory had no new evidence for IDs 16, 9, 127, 128, 8, 12, 42, 68, 75, 96, 99, 100, 101, 21.
 
 **Initial water matters.** In year three the largest 281115 lake spills on all 365 dates when initialized full and on none when initialized empty. [Years four and five](CARRY.md) test how long this difference lasts. The number of exposed stations meeting 30 L/s on every date changes from 2,413 to 2,344. See the [paired full and empty series](i4/281115-year.json) and [opportunity checks](i4/281115-clearance.json) before interpreting any full-start value.
 
@@ -68,7 +69,6 @@ This survey makes no new numerical observation for the rows below. The last colu
 | [17](../../SPEC.md#L255) | Broad mountain shoulders | inspection |
 | [18](../../SPEC.md#L256) | Bowl-shaped depressions | proxy |
 | [20](../../SPEC.md#L258) | Massive uninterrupted cliff faces | proxy |
-| [21](../../SPEC.md#L259) | Exposed bands of different rock | none |
 | [22](../../SPEC.md#L260) | Isolated pinnacles | none |
 | [23](../../SPEC.md#L261) | Sloping plateaus with abrupt margins | none |
 | [24](../../SPEC.md#L262) | Avalanche chutes | experiment |

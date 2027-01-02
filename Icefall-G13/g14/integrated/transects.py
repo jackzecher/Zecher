@@ -20,6 +20,13 @@ def build(w,s,label,out):
         raise ValueError('survey and model disagree')
     if header['model'].lower()!=label or header['sources']['build/engine/world.py']!=digest(w/'build/engine/world.py'):
         raise ValueError('model')
+    if label=='i7':
+        # An I7 island uses the same geology but a separate river library.
+        # Require the final mesh and the independently checked history.
+        work=read(records/f'{s}-work.json')
+        if work['model']!='I7' or work['seed']!=s or work['final']!=terrain or (
+                work['build']!=digest(w/'local.json') or work['steps']!=digest(series/'steps.jsonl')):
+            raise ValueError('unverified I7 surface identity')
     sys.path.insert(0,str(w/'build/engine'))
     import world
     if Path(world.__file__).resolve()!=w.resolve()/'build/engine/world.py':raise ValueError('material module')
@@ -39,7 +46,7 @@ def build(w,s,label,out):
     add('basementTop',interface)
     add('rockHead',rock)
     settings=None
-    if label=='i6':
+    if label in ('i6','i7'):
         import sheetrock
         edges,factors=geo.strata
         zero=b.f_cum+g['warp']+geo.TAN*sheetrock.across(b.xy,geo.strike)
@@ -96,6 +103,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('w',type=Path)
     p.add_argument('s',type=int,choices=SEEDS)
-    p.add_argument('label',choices=['i4','i5','i6'])
+    p.add_argument('label',choices=['i4','i5','i6','i7'])
     p.add_argument('out',type=Path)
     build(**vars(p.parse_args()))
