@@ -1,0 +1,37 @@
+m  1:   47448 points,   1036 inside, ground per point 341.41 m2 (wanted 340.83), link length 20.24 m (shortest 9.75), area total 1.000000000000, 3.2 s
+m  2:   53244 points,   4221 inside, ground per point 85.20 m2 (wanted 85.21), link length 10.11 m (shortest 4.74), area total 1.000000000000, 4.5 s
+m  4:   75748 points,  16900 inside, ground per point 21.30 m2 (wanted 21.30), link length 5.06 m (shortest 1.88), area total 1.000000000000, 5.2 s
+m 10:  222196 points, 105619 inside, ground per point 3.41 m2 (wanted 3.41), link length 2.02 m (shortest 0.70), area total 1.000000000000, 11.6 s
+points beyond the square keep their number: True  and their place to within 2.9e-11 m
+
+Creep: how much of a 1 m high, 60 m long wave is left after 20 steps of 250 years (theory 0.334)
+  m  1: 0.436 left, volume error 3.0e-07 m3, 1 substeps, 0.2 s
+  m  2: 0.354 left, volume error 3.2e-07 m3, 1 substeps, 0.3 s
+  m  4: 0.350 left, volume error 2.9e-07 m3, 3 substeps, 0.6 s
+  m 10: 0.348 left, volume error 3.0e-07 m3, 18 substeps, 12.0 s
+
+Soil slips on a 35 degree slope with 1 m of soil, 2,000 years: share of ground that slips, and the size of one slip
+  m  1: 0.014 of the ground, median patch 355 m2
+  m  2: 0.016 of the ground, median patch 385 m2
+  m  4: 0.013 of the ground, median patch 351 m2
+  m 10: 0.017 of the ground, median patch 342 m2
+
+Bank wear: a 1 m3/s river with 3 m loose banks: how much wider the floor is after 20 steps of 250 years
+  m  1, 20 m floor     : floor 29.3 m wide at first, wider by 0.0, 11.9, 19.1, 20.2 m after 1, 4, 10 and 20 steps
+  m  1, one-point floor: floor 42.6 m wide at first, wider by 0.0, 4.7, 8.6, 10.4 m after 1, 4, 10 and 20 steps
+  m  2, 20 m floor     : floor 21.0 m wide at first, wider by 1.9, 12.5, 18.9, 22.5 m after 1, 4, 10 and 20 steps
+  m  2, one-point floor: floor 21.0 m wide at first, wider by 1.9, 12.5, 18.9, 22.5 m after 1, 4, 10 and 20 steps
+  m  4, 20 m floor     : floor 24.6 m wide at first, wider by 3.4, 10.5, 13.5, 14.7 m after 1, 4, 10 and 20 steps
+  m  4, one-point floor: floor 10.8 m wide at first, wider by 3.8, 15.0, 20.5, 22.9 m after 1, 4, 10 and 20 steps
+  m 10, 20 m floor     : floor 24.0 m wide at first, wider by 5.1, 10.4, 12.0, 12.5 m after 1, 4, 10 and 20 steps
+  m 10, one-point floor: floor  4.5 m wide at first, wider by 5.6, 18.7, 23.5, 25.7 m after 1, 4, 10 and 20 steps
+
+Sand grid: volume kept when sand is added and taken at 20 m and handed back
+  m  2: 47448 native points, wanted 76532541.211309 m3, got 76532541.211309 m3, thinnest sand 0.0e+00 m, rock moved 1.1e-13 m
+  m  4: 47448 native points, wanted 70646935.262649 m3, got 70646935.262649 m3, thinnest sand 0.0e+00 m, rock moved 1.1e-13 m
+  m 10: 47448 native points, wanted 72763101.778888 m3, got 72763101.778889 m3, thinnest sand 0.0e+00 m, rock moved 1.1e-13 m
+
+creep      same rule, no finer points: largest difference 0.0e+00 m (it moves ground by up to 11.9 m)  IDENTICAL
+banks      same rule, no finer points: largest difference 0.0e+00 m (it moves ground by up to 38.2 m)  IDENTICAL
+soil slips same rule, no finer points: largest difference 0.0e+00 m (it moves ground by up to 13 m)  IDENTICAL
+beach line same rule, no finer points: True

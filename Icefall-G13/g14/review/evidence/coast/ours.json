@@ -1,0 +1,4510 @@
+{
+ "c02-0": {
+  "spacing_m": 10,
+  "draw": 0,
+  "rock": "finer",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 893585,
+  "steps": 52,
+  "cpu_s": 305.7,
+  "wall_s": 343.9,
+  "peak_mib": 2253.0,
+  "seconds": {
+   "sand spreading": 31.93,
+   "sand drift": 54.61,
+   "soil creep": 9.579,
+   "landslides": 26.94,
+   "rivers": 53.1,
+   "beach line": 5.972,
+   "mesh, once": 48.12,
+   "everything else": 75.41
+  },
+  "passes": [
+   33.0,
+   31.0,
+   29.0,
+   43.0,
+   85.0,
+   134.0,
+   92.0
+  ],
+  "creep_steps": 5,
+  "blocked_m3": 8771000.0,
+  "delivered_m3": 1166000000.0,
+  "shore": {
+   "coast_km": 2.182,
+   "land_ha": 144.9,
+   "shore_3m": 1.947,
+   "shore_10m": 1.774,
+   "shore_20m": 1.572,
+   "shore_40m": 1.362,
+   "shore_80m": 1.187,
+   "islets": 1.375,
+   "stacks": 0.0,
+   "inlets_20m": 3.209,
+   "points_20m": 3.209,
+   "inlets_40m": 0.9168,
+   "points_40m": 2.75,
+   "inlets_80m": 0.4584,
+   "points_80m": 1.834,
+   "cliff_5_in_10": 0.4994,
+   "cliff_10_in_20": 0.4441,
+   "cliff_10_in_45": 0.6677,
+   "cliff_20_in_20": 0.16,
+   "steep_30": 0.1564,
+   "steep_45": 0.1111,
+   "steep_60": 0.06345,
+   "steep_70": 0.02297,
+   "flat_rim": 11.23,
+   "gullies_10": 0.4584,
+   "gullies_30": 0.4584,
+   "pools": 21.54,
+   "rough2_0": 0.01826,
+   "rough2_10": 0.03277,
+   "rough2_20": 0.04403,
+   "rough2_30": 0.06155,
+   "rough2_40": 0.1462,
+   "rough10_0": 0.299,
+   "rough10_10": 0.5118,
+   "rough10_20": 0.7592,
+   "rough10_30": 1.169,
+   "rough10_40": 2.31
+  },
+  "split": {
+   "ended": {
+    "km": 2.182,
+    "islets": [
+     0.0,
+     1.375
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.4584,
+     3.208
+    ],
+    "points_20m": [
+     1.375,
+     1.833
+    ],
+    "inlets_40m": [
+     0.0,
+     0.9167
+    ],
+    "points_40m": [
+     0.9167,
+     1.375
+    ],
+    "shore_rock": 0.3281,
+    "shore_loose_m": 0.954,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.182,
+    "islets": [
+     0.0,
+     1.375
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.4584,
+     2.75
+    ],
+    "points_20m": [
+     1.375,
+     1.834
+    ],
+    "inlets_40m": [
+     0.0,
+     0.9168
+    ],
+    "points_40m": [
+     0.9168,
+     1.834
+    ],
+    "shore_rock": 0.309,
+    "shore_loose_m": 0.9529,
+    "moved_m3": 18680.0
+   },
+   "no_roots": {
+    "km": 2.182,
+    "islets": [
+     0.0,
+     1.375
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.4584,
+     2.75
+    ],
+    "points_20m": [
+     1.375,
+     1.834
+    ],
+    "inlets_40m": [
+     0.0,
+     0.9168
+    ],
+    "points_40m": [
+     0.9168,
+     1.834
+    ],
+    "shore_rock": 0.3073,
+    "shore_loose_m": 0.9541,
+    "moved_m3": 341500.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.434,
+   "stream_1": 6.201,
+   "stream_8": 2.463,
+   "stream_30": 2.074,
+   "falls45_3m": 22,
+   "falls45_10m": 17,
+   "falls45_30m": 5,
+   "falls45_sea": 2,
+   "falls45_top": 148.3,
+   "falls45_8Ls": 3,
+   "falls45_small": 5,
+   "falls60_3m": 7,
+   "falls60_10m": 7,
+   "falls60_30m": 2,
+   "falls60_sea": 2,
+   "falls60_top": 148.3,
+   "falls60_8Ls": 3,
+   "falls60_small": 0,
+   "ponds": 46.73,
+   "pond_ha": 2.521,
+   "beach_share": 0.694,
+   "beaches": 19,
+   "beach_len": 56.0,
+   "rock_platform_m": 45.23,
+   "sand_flat_m": 40.91,
+   "bare_rock": 0.2834,
+   "bare_steep": 0.2346,
+   "soil_m": 0.8609,
+   "sand_Mm3": 15.69,
+   "rock_mean_m": 47.9,
+   "rock_start_m": 47.31,
+   "land_mean_m": 134.7,
+   "land_p90_m": 366.1,
+   "land_p10_m": 4.505
+  }
+ },
+ "c04-0": {
+  "spacing_m": 5,
+  "draw": 0,
+  "rock": "finer",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 1034565,
+  "steps": 52,
+  "cpu_s": 421.6,
+  "wall_s": 484.3,
+  "peak_mib": 2443.0,
+  "seconds": {
+   "sand spreading": 98.48,
+   "sand drift": 55.84,
+   "soil creep": 24.27,
+   "landslides": 33.25,
+   "rivers": 63.81,
+   "beach line": 8.549,
+   "mesh, once": 48.4,
+   "everything else": 89.03
+  },
+  "passes": [
+   33.0,
+   38.0,
+   34.0,
+   40.0,
+   211.0,
+   354.0,
+   280.0
+  ],
+  "creep_steps": 20,
+  "blocked_m3": 8746000.0,
+  "delivered_m3": 1151000000.0,
+  "shore": {
+   "coast_km": 1.995,
+   "land_ha": 144.8,
+   "shore_3m": 1.977,
+   "shore_10m": 1.677,
+   "shore_20m": 1.517,
+   "shore_40m": 1.417,
+   "shore_80m": 1.208,
+   "islets": 1.002,
+   "stacks": 0.5012,
+   "inlets_20m": 2.005,
+   "points_20m": 4.01,
+   "inlets_40m": 1.002,
+   "points_40m": 3.007,
+   "inlets_80m": 1.002,
+   "points_80m": 1.002,
+   "cliff_5_in_10": 0.5072,
+   "cliff_10_in_20": 0.5131,
+   "cliff_10_in_45": 0.8088,
+   "cliff_20_in_20": 0.1233,
+   "steep_30": 0.1244,
+   "steep_45": 0.08481,
+   "steep_60": 0.05882,
+   "steep_70": 0.0248,
+   "flat_rim": 9.972,
+   "gullies_10": 0.5012,
+   "gullies_30": 0.0,
+   "pools": 27.57,
+   "rough2_0": 0.01246,
+   "rough2_10": 0.03004,
+   "rough2_20": 0.04086,
+   "rough2_30": 0.04745,
+   "rough2_40": 0.1271,
+   "rough10_0": 0.1867,
+   "rough10_10": 0.4552,
+   "rough10_20": 0.8288,
+   "rough10_30": 1.015,
+   "rough10_40": 2.384
+  },
+  "split": {
+   "ended": {
+    "km": 1.997,
+    "islets": [
+     1.002,
+     0.5008
+    ],
+    "stacks": [
+     0.5008,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     2.003
+    ],
+    "points_20m": [
+     1.502,
+     3.005
+    ],
+    "inlets_40m": [
+     0.0,
+     1.002
+    ],
+    "points_40m": [
+     1.002,
+     1.502
+    ],
+    "shore_rock": 0.2622,
+    "shore_loose_m": 1.019,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 1.995,
+    "islets": [
+     1.002,
+     0.0
+    ],
+    "stacks": [
+     0.5012,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     2.005
+    ],
+    "points_20m": [
+     1.504,
+     2.506
+    ],
+    "inlets_40m": [
+     0.0,
+     1.002
+    ],
+    "points_40m": [
+     1.002,
+     2.005
+    ],
+    "shore_rock": 0.2435,
+    "shore_loose_m": 0.9984,
+    "moved_m3": 44830.0
+   },
+   "no_roots": {
+    "km": 1.995,
+    "islets": [
+     1.002,
+     0.0
+    ],
+    "stacks": [
+     0.5012,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     2.005
+    ],
+    "points_20m": [
+     1.504,
+     2.506
+    ],
+    "inlets_40m": [
+     0.0,
+     1.002
+    ],
+    "points_40m": [
+     1.002,
+     2.005
+    ],
+    "shore_rock": 0.2421,
+    "shore_loose_m": 0.9978,
+    "moved_m3": 599700.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.437,
+   "stream_1": 5.816,
+   "stream_8": 1.934,
+   "stream_30": 1.642,
+   "falls45_3m": 16,
+   "falls45_10m": 11,
+   "falls45_30m": 3,
+   "falls45_sea": 3,
+   "falls45_top": 35.06,
+   "falls45_8Ls": 2,
+   "falls45_small": 5,
+   "falls60_3m": 10,
+   "falls60_10m": 9,
+   "falls60_30m": 2,
+   "falls60_sea": 2,
+   "falls60_top": 31.53,
+   "falls60_8Ls": 1,
+   "falls60_small": 1,
+   "ponds": 71.65,
+   "pond_ha": 3.423,
+   "beach_share": 0.7467,
+   "beaches": 19,
+   "beach_len": 43.0,
+   "rock_platform_m": 41.43,
+   "sand_flat_m": 35.86,
+   "bare_rock": 0.3194,
+   "bare_steep": 0.2209,
+   "soil_m": 0.8394,
+   "sand_Mm3": 14.63,
+   "rock_mean_m": 48.34,
+   "rock_start_m": 47.28,
+   "land_mean_m": 134.9,
+   "land_p90_m": 366.8,
+   "land_p10_m": 6.169
+  }
+ },
+ "c04-2": {
+  "spacing_m": 5,
+  "draw": 2,
+  "rock": "finer",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 1034614,
+  "steps": 52,
+  "cpu_s": 408.1,
+  "wall_s": 434.3,
+  "peak_mib": 2419.0,
+  "seconds": {
+   "sand spreading": 92.14,
+   "sand drift": 54.32,
+   "soil creep": 23.34,
+   "landslides": 32.94,
+   "rivers": 61.81,
+   "beach line": 8.205,
+   "mesh, once": 48.94,
+   "everything else": 86.37
+  },
+  "passes": [
+   28.0,
+   36.0,
+   34.0,
+   43.0,
+   203.0,
+   349.0,
+   284.0
+  ],
+  "creep_steps": 20,
+  "blocked_m3": 12600000.0,
+  "delivered_m3": 1122000000.0,
+  "shore": {
+   "coast_km": 1.999,
+   "land_ha": 146.3,
+   "shore_3m": 1.872,
+   "shore_10m": 1.653,
+   "shore_20m": 1.511,
+   "shore_40m": 1.333,
+   "shore_80m": 1.181,
+   "islets": 2.502,
+   "stacks": 1.501,
+   "inlets_20m": 4.003,
+   "points_20m": 3.002,
+   "inlets_40m": 1.501,
+   "points_40m": 2.001,
+   "inlets_80m": 1.001,
+   "points_80m": 0.5004,
+   "cliff_5_in_10": 0.4841,
+   "cliff_10_in_20": 0.4918,
+   "cliff_10_in_45": 0.8052,
+   "cliff_20_in_20": 0.1724,
+   "steep_30": 0.1371,
+   "steep_45": 0.08485,
+   "steep_60": 0.05566,
+   "steep_70": 0.02305,
+   "flat_rim": 10.79,
+   "gullies_10": 1.001,
+   "gullies_30": 0.0,
+   "pools": 32.52,
+   "rough2_0": 0.01264,
+   "rough2_10": 0.03287,
+   "rough2_20": 0.04312,
+   "rough2_30": 0.04825,
+   "rough2_40": 0.1183,
+   "rough10_0": 0.1888,
+   "rough10_10": 0.5182,
+   "rough10_20": 0.8551,
+   "rough10_30": 1.101,
+   "rough10_40": 2.364
+  },
+  "split": {
+   "ended": {
+    "km": 1.999,
+    "islets": [
+     2.001,
+     0.5003
+    ],
+    "stacks": [
+     1.501,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.003
+    ],
+    "points_20m": [
+     1.001,
+     2.502
+    ],
+    "inlets_40m": [
+     0.0,
+     2.502
+    ],
+    "points_40m": [
+     1.001,
+     1.501
+    ],
+    "shore_rock": 0.2333,
+    "shore_loose_m": 1.287,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 1.999,
+    "islets": [
+     2.001,
+     0.5004
+    ],
+    "stacks": [
+     1.501,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     4.003
+    ],
+    "points_20m": [
+     0.5004,
+     2.502
+    ],
+    "inlets_40m": [
+     0.0,
+     1.501
+    ],
+    "points_40m": [
+     1.001,
+     1.001
+    ],
+    "shore_rock": 0.2026,
+    "shore_loose_m": 1.148,
+    "moved_m3": 72170.0
+   },
+   "no_roots": {
+    "km": 1.999,
+    "islets": [
+     2.001,
+     0.5004
+    ],
+    "stacks": [
+     1.501,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     3.503
+    ],
+    "points_20m": [
+     0.5004,
+     2.502
+    ],
+    "inlets_40m": [
+     0.0,
+     1.501
+    ],
+    "points_40m": [
+     1.001,
+     1.001
+    ],
+    "shore_rock": 0.2026,
+    "shore_loose_m": 1.148,
+    "moved_m3": 959400.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.453,
+   "stream_1": 5.286,
+   "stream_8": 2.137,
+   "stream_30": 2.007,
+   "falls45_3m": 12,
+   "falls45_10m": 10,
+   "falls45_30m": 2,
+   "falls45_sea": 8,
+   "falls45_top": 126.6,
+   "falls45_8Ls": 2,
+   "falls45_small": 2,
+   "falls60_3m": 11,
+   "falls60_10m": 11,
+   "falls60_30m": 1,
+   "falls60_sea": 7,
+   "falls60_top": 81.7,
+   "falls60_8Ls": 1,
+   "falls60_small": 0,
+   "ponds": 56.45,
+   "pond_ha": 5.285,
+   "beach_share": 0.7727,
+   "beaches": 16,
+   "beach_len": 73.0,
+   "rock_platform_m": 39.91,
+   "sand_flat_m": 39.9,
+   "bare_rock": 0.3082,
+   "bare_steep": 0.2109,
+   "soil_m": 0.8832,
+   "sand_Mm3": 15.67,
+   "rock_mean_m": 48.03,
+   "rock_start_m": 47.28,
+   "land_mean_m": 133.1,
+   "land_p90_m": 363.7,
+   "land_p10_m": 6.498
+  }
+ },
+ "c10-0": {
+  "spacing_m": 2,
+  "draw": 0,
+  "rock": "finer",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 1999709,
+  "steps": 52,
+  "cpu_s": 2036.0,
+  "wall_s": 2196.0,
+  "peak_mib": 4033.0,
+  "seconds": {
+   "sand spreading": 833.0,
+   "sand drift": 63.98,
+   "soil creep": 568.3,
+   "landslides": 126.1,
+   "rivers": 127.2,
+   "beach line": 64.44,
+   "mesh, once": 75.99,
+   "everything else": 176.5
+  },
+  "passes": [
+   39.0,
+   42.0,
+   78.0,
+   59.0,
+   792.0,
+   1115.0,
+   922.0
+  ],
+  "creep_steps": 120,
+  "blocked_m3": 8255000.0,
+  "delivered_m3": 1162000000.0,
+  "shore": {
+   "coast_km": 2.034,
+   "land_ha": 143.4,
+   "shore_3m": 2.078,
+   "shore_10m": 1.755,
+   "shore_20m": 1.504,
+   "shore_40m": 1.256,
+   "shore_80m": 1.118,
+   "islets": 3.442,
+   "stacks": 0.9834,
+   "inlets_20m": 5.409,
+   "points_20m": 5.9,
+   "inlets_40m": 1.967,
+   "points_40m": 1.967,
+   "inlets_80m": 0.9834,
+   "points_80m": 0.9834,
+   "cliff_5_in_10": 0.5372,
+   "cliff_10_in_20": 0.5195,
+   "cliff_10_in_45": 0.7638,
+   "cliff_20_in_20": 0.1722,
+   "steep_30": 0.1546,
+   "steep_45": 0.08549,
+   "steep_60": 0.05719,
+   "steep_70": 0.0249,
+   "flat_rim": 9.032,
+   "gullies_10": 1.475,
+   "gullies_30": 0.4917,
+   "pools": 43.76,
+   "rough2_0": 0.01531,
+   "rough2_10": 0.03607,
+   "rough2_20": 0.0527,
+   "rough2_30": 0.06342,
+   "rough2_40": 0.1549,
+   "rough10_0": 0.221,
+   "rough10_10": 0.4531,
+   "rough10_20": 0.8052,
+   "rough10_30": 1.119,
+   "rough10_40": 2.546
+  },
+  "split": {
+   "ended": {
+    "km": 2.033,
+    "islets": [
+     2.46,
+     2.46
+    ],
+    "stacks": [
+     0.9839,
+     0.9839
+    ],
+    "inlets_20m": [
+     0.0,
+     7.379
+    ],
+    "points_20m": [
+     0.4919,
+     8.363
+    ],
+    "inlets_40m": [
+     0.0,
+     3.444
+    ],
+    "points_40m": [
+     0.0,
+     2.952
+    ],
+    "shore_rock": 0.1301,
+    "shore_loose_m": 1.384,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.034,
+    "islets": [
+     2.458,
+     0.9834
+    ],
+    "stacks": [
+     0.9834,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.409
+    ],
+    "points_20m": [
+     0.4917,
+     5.409
+    ],
+    "inlets_40m": [
+     0.0,
+     1.967
+    ],
+    "points_40m": [
+     0.0,
+     1.967
+    ],
+    "shore_rock": 0.1111,
+    "shore_loose_m": 1.106,
+    "moved_m3": 201900.0
+   },
+   "no_roots": {
+    "km": 2.034,
+    "islets": [
+     2.458,
+     0.9833
+    ],
+    "stacks": [
+     0.9833,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.408
+    ],
+    "points_20m": [
+     0.4917,
+     5.408
+    ],
+    "inlets_40m": [
+     0.0,
+     1.967
+    ],
+    "points_40m": [
+     0.0,
+     1.967
+    ],
+    "shore_rock": 0.1107,
+    "shore_loose_m": 1.09,
+    "moved_m3": 1680000.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.427,
+   "stream_1": 5.447,
+   "stream_8": 1.879,
+   "stream_30": 1.599,
+   "falls45_3m": 21,
+   "falls45_10m": 10,
+   "falls45_30m": 4,
+   "falls45_sea": 12,
+   "falls45_top": 33.93,
+   "falls45_8Ls": 3,
+   "falls45_small": 11,
+   "falls60_3m": 17,
+   "falls60_10m": 9,
+   "falls60_30m": 2,
+   "falls60_sea": 12,
+   "falls60_top": 31.49,
+   "falls60_8Ls": 3,
+   "falls60_small": 8,
+   "ponds": 187.8,
+   "pond_ha": 3.626,
+   "beach_share": 0.862,
+   "beaches": 29,
+   "beach_len": 37.0,
+   "rock_platform_m": 32.71,
+   "sand_flat_m": 33.92,
+   "bare_rock": 0.342,
+   "bare_steep": 0.2106,
+   "soil_m": 0.8993,
+   "sand_Mm3": 15.43,
+   "rock_mean_m": 48.34,
+   "rock_start_m": 47.28,
+   "land_mean_m": 136.5,
+   "land_p90_m": 365.6,
+   "land_p10_m": 7.576
+  }
+ },
+ "c10-2": {
+  "spacing_m": 2,
+  "draw": 2,
+  "rock": "finer",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "grouped",
+  "points": 1999758,
+  "steps": 52,
+  "cpu_s": 1259.0,
+  "wall_s": 1398.0,
+  "peak_mib": 4220.0,
+  "seconds": {
+   "sand spreading": 113.7,
+   "sand drift": 60.13,
+   "soil creep": 514.8,
+   "landslides": 126.5,
+   "rivers": 123.1,
+   "beach line": 61.24,
+   "mesh, once": 88.69,
+   "everything else": 170.4
+  },
+  "passes": [
+   12.0,
+   10.0,
+   16.0,
+   16.0,
+   49.0,
+   46.0,
+   48.0
+  ],
+  "creep_steps": 120,
+  "blocked_m3": 40150000.0,
+  "delivered_m3": 1153000000.0,
+  "shore": {
+   "coast_km": 2.023,
+   "land_ha": 145.2,
+   "shore_3m": 2.273,
+   "shore_10m": 1.833,
+   "shore_20m": 1.645,
+   "shore_40m": 1.422,
+   "shore_80m": 1.196,
+   "islets": 5.438,
+   "stacks": 2.966,
+   "inlets_20m": 4.943,
+   "points_20m": 5.438,
+   "inlets_40m": 1.483,
+   "points_40m": 3.46,
+   "inlets_80m": 1.977,
+   "points_80m": 0.9887,
+   "cliff_5_in_10": 0.5295,
+   "cliff_10_in_20": 0.5011,
+   "cliff_10_in_45": 0.7732,
+   "cliff_20_in_20": 0.1344,
+   "steep_30": 0.1499,
+   "steep_45": 0.08033,
+   "steep_60": 0.05126,
+   "steep_70": 0.02212,
+   "flat_rim": 10.18,
+   "gullies_10": 1.483,
+   "gullies_30": 0.4943,
+   "pools": 43.01,
+   "rough2_0": 0.01483,
+   "rough2_10": 0.03892,
+   "rough2_20": 0.05093,
+   "rough2_30": 0.06088,
+   "rough2_40": 0.1635,
+   "rough10_0": 0.2059,
+   "rough10_10": 0.486,
+   "rough10_20": 0.8464,
+   "rough10_30": 1.096,
+   "rough10_40": 2.624
+  },
+  "split": {
+   "ended": {
+    "km": 2.013,
+    "islets": [
+     3.974,
+     9.439
+    ],
+    "stacks": [
+     2.981,
+     3.478
+    ],
+    "inlets_20m": [
+     0.0,
+     7.452
+    ],
+    "points_20m": [
+     0.9936,
+     8.446
+    ],
+    "inlets_40m": [
+     0.0,
+     3.974
+    ],
+    "points_40m": [
+     0.4968,
+     3.974
+    ],
+    "shore_rock": 0.1613,
+    "shore_loose_m": 1.349,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.023,
+    "islets": [
+     3.955,
+     1.483
+    ],
+    "stacks": [
+     2.966,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     4.943
+    ],
+    "points_20m": [
+     0.4943,
+     4.943
+    ],
+    "inlets_40m": [
+     0.0,
+     1.483
+    ],
+    "points_40m": [
+     0.4943,
+     2.966
+    ],
+    "shore_rock": 0.1502,
+    "shore_loose_m": 1.138,
+    "moved_m3": 390000.0
+   },
+   "no_roots": {
+    "km": 2.023,
+    "islets": [
+     3.46,
+     0.9887
+    ],
+    "stacks": [
+     2.472,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     4.943
+    ],
+    "points_20m": [
+     0.4943,
+     5.438
+    ],
+    "inlets_40m": [
+     0.0,
+     1.483
+    ],
+    "points_40m": [
+     0.4943,
+     2.966
+    ],
+    "shore_rock": 0.1522,
+    "shore_loose_m": 1.116,
+    "moved_m3": 2204000.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.442,
+   "stream_1": 5.177,
+   "stream_8": 2.023,
+   "stream_30": 1.922,
+   "falls45_3m": 11,
+   "falls45_10m": 8,
+   "falls45_30m": 3,
+   "falls45_sea": 7,
+   "falls45_top": 70.95,
+   "falls45_8Ls": 2,
+   "falls45_small": 3,
+   "falls60_3m": 9,
+   "falls60_10m": 8,
+   "falls60_30m": 3,
+   "falls60_sea": 7,
+   "falls60_top": 69.49,
+   "falls60_8Ls": 2,
+   "falls60_small": 1,
+   "ponds": 180.9,
+   "pond_ha": 2.855,
+   "beach_share": 0.8424,
+   "beaches": 33,
+   "beach_len": 46.0,
+   "rock_platform_m": 31.22,
+   "sand_flat_m": 38.39,
+   "bare_rock": 0.3327,
+   "bare_steep": 0.2131,
+   "soil_m": 1.023,
+   "sand_Mm3": 15.92,
+   "rock_mean_m": 48.09,
+   "rock_start_m": 47.29,
+   "land_mean_m": 134.5,
+   "land_p90_m": 363.9,
+   "land_p10_m": 9.157
+  }
+ },
+ "f04-0": {
+  "spacing_m": 5,
+  "draw": 0,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "grouped",
+  "points": 1034565,
+  "steps": 52,
+  "cpu_s": 467.0,
+  "wall_s": 508.0,
+  "peak_mib": 2369.0,
+  "seconds": {
+   "sand spreading": 55.69,
+   "sand drift": 69.23,
+   "soil creep": 29.57,
+   "landslides": 43.15,
+   "rivers": 86.99,
+   "beach line": 10.58,
+   "mesh, once": 60.71,
+   "everything else": 111.1
+  },
+  "passes": [
+   14.0,
+   9.0,
+   12.0,
+   18.0,
+   25.0,
+   34.0,
+   32.0
+  ],
+  "creep_steps": 20,
+  "blocked_m3": 8736000.0,
+  "delivered_m3": 1149000000.0,
+  "shore": {
+   "coast_km": 2.046,
+   "land_ha": 141.0,
+   "shore_3m": 2.318,
+   "shore_10m": 1.98,
+   "shore_20m": 1.622,
+   "shore_40m": 1.338,
+   "shore_80m": 1.131,
+   "islets": 2.444,
+   "stacks": 0.0,
+   "inlets_20m": 5.377,
+   "points_20m": 4.888,
+   "inlets_40m": 2.444,
+   "points_40m": 2.933,
+   "inlets_80m": 1.466,
+   "points_80m": 0.9776,
+   "cliff_5_in_10": 0.3235,
+   "cliff_10_in_20": 0.3379,
+   "cliff_10_in_45": 0.5402,
+   "cliff_20_in_20": 0.1347,
+   "steep_30": 0.1543,
+   "steep_45": 0.0981,
+   "steep_60": 0.06968,
+   "steep_70": 0.02606,
+   "flat_rim": 12.47,
+   "gullies_10": 0.0,
+   "gullies_30": 0.0,
+   "pools": 28.35,
+   "rough2_0": 0.007082,
+   "rough2_10": 0.01657,
+   "rough2_20": 0.02587,
+   "rough2_30": 0.03265,
+   "rough2_40": 0.114,
+   "rough10_0": 0.1575,
+   "rough10_10": 0.4207,
+   "rough10_20": 0.6158,
+   "rough10_30": 0.6874,
+   "rough10_40": 2.669
+  },
+  "split": {
+   "ended": {
+    "km": 2.046,
+    "islets": [
+     0.0,
+     2.444
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.865
+    ],
+    "points_20m": [
+     0.0,
+     6.843
+    ],
+    "inlets_40m": [
+     0.0,
+     2.444
+    ],
+    "points_40m": [
+     0.4888,
+     3.421
+    ],
+    "shore_rock": 0.1301,
+    "shore_loose_m": 1.352,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.046,
+    "islets": [
+     0.0,
+     2.444
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.377
+    ],
+    "points_20m": [
+     0.0,
+     4.888
+    ],
+    "inlets_40m": [
+     0.0,
+     2.444
+    ],
+    "points_40m": [
+     0.4888,
+     2.444
+    ],
+    "shore_rock": 0.1074,
+    "shore_loose_m": 1.148,
+    "moved_m3": 50580.0
+   },
+   "no_roots": {
+    "km": 2.046,
+    "islets": [
+     0.0,
+     2.444
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.377
+    ],
+    "points_20m": [
+     0.0,
+     4.888
+    ],
+    "inlets_40m": [
+     0.0,
+     2.444
+    ],
+    "points_40m": [
+     0.4888,
+     2.444
+    ],
+    "shore_rock": 0.1075,
+    "shore_loose_m": 1.149,
+    "moved_m3": 580600.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.395,
+   "stream_1": 4.727,
+   "stream_8": 1.933,
+   "stream_30": 1.579,
+   "falls45_3m": 19,
+   "falls45_10m": 15,
+   "falls45_30m": 10,
+   "falls45_sea": 5,
+   "falls45_top": 123.7,
+   "falls45_8Ls": 0,
+   "falls45_small": 4,
+   "falls60_3m": 9,
+   "falls60_10m": 9,
+   "falls60_30m": 4,
+   "falls60_sea": 2,
+   "falls60_top": 63.83,
+   "falls60_8Ls": 0,
+   "falls60_small": 0,
+   "ponds": 53.05,
+   "pond_ha": 3.234,
+   "beach_share": 0.8958,
+   "beaches": 24,
+   "beach_len": 56.0,
+   "rock_platform_m": 55.49,
+   "sand_flat_m": 44.51,
+   "bare_rock": 0.271,
+   "bare_steep": 0.217,
+   "soil_m": 0.9017,
+   "sand_Mm3": 14.6,
+   "rock_mean_m": 48.48,
+   "rock_start_m": 47.28,
+   "land_mean_m": 139.4,
+   "land_p90_m": 372.7,
+   "land_p10_m": 5.878
+  }
+ },
+ "h04-0": {
+  "spacing_m": 5,
+  "draw": 0,
+  "rock": "today",
+  "step": 0.5,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 1034565,
+  "steps": 104,
+  "cpu_s": 612.7,
+  "wall_s": 655.8,
+  "peak_mib": 2454.0,
+  "seconds": {
+   "sand spreading": 106.5,
+   "sand drift": 107.2,
+   "soil creep": 25.58,
+   "landslides": 55.56,
+   "rivers": 120.4,
+   "beach line": 8.502,
+   "mesh, once": 49.04,
+   "everything else": 139.8
+  },
+  "passes": [
+   31.0,
+   30.0,
+   25.0,
+   30.0,
+   27.0,
+   33.0,
+   40.0,
+   53.0,
+   238.0,
+   396.0,
+   357.0,
+   309.0,
+   267.0
+  ],
+  "creep_steps": 10,
+  "blocked_m3": 7038000.0,
+  "delivered_m3": 1088000000.0,
+  "shore": {
+   "coast_km": 1.98,
+   "land_ha": 143.1,
+   "shore_3m": 3.229,
+   "shore_10m": 2.545,
+   "shore_20m": 2.095,
+   "shore_40m": 1.611,
+   "shore_80m": 1.198,
+   "islets": 2.525,
+   "stacks": 0.0,
+   "inlets_20m": 11.62,
+   "points_20m": 11.62,
+   "inlets_40m": 3.535,
+   "points_40m": 5.05,
+   "inlets_80m": 1.515,
+   "points_80m": 3.03,
+   "cliff_5_in_10": 0.3638,
+   "cliff_10_in_20": 0.3897,
+   "cliff_10_in_45": 0.701,
+   "cliff_20_in_20": 0.1434,
+   "steep_30": 0.1572,
+   "steep_45": 0.09911,
+   "steep_60": 0.07086,
+   "steep_70": 0.02845,
+   "flat_rim": 6.81,
+   "gullies_10": 0.0,
+   "gullies_30": 0.0,
+   "pools": 38.89,
+   "rough2_0": 0.007081,
+   "rough2_10": 0.01558,
+   "rough2_20": 0.02401,
+   "rough2_30": 0.03149,
+   "rough2_40": 0.1178,
+   "rough10_0": 0.1484,
+   "rough10_10": 0.3839,
+   "rough10_20": 0.561,
+   "rough10_30": 0.6912,
+   "rough10_40": 2.677
+  },
+  "split": {
+   "ended": {
+    "km": 1.979,
+    "islets": [
+     0.0,
+     4.042
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.5053,
+     12.63
+    ],
+    "points_20m": [
+     1.011,
+     14.15
+    ],
+    "inlets_40m": [
+     0.0,
+     4.042
+    ],
+    "points_40m": [
+     0.0,
+     6.569
+    ],
+    "shore_rock": 0.1358,
+    "shore_loose_m": 1.141,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 1.98,
+    "islets": [
+     0.0,
+     2.525
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.505,
+     11.11
+    ],
+    "points_20m": [
+     1.01,
+     10.61
+    ],
+    "inlets_40m": [
+     0.0,
+     3.535
+    ],
+    "points_40m": [
+     0.0,
+     5.05
+    ],
+    "shore_rock": 0.1253,
+    "shore_loose_m": 1.061,
+    "moved_m3": 380600.0
+   },
+   "no_roots": {
+    "km": 1.98,
+    "islets": [
+     0.0,
+     2.526
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.5051,
+     11.11
+    ],
+    "points_20m": [
+     1.01,
+     10.61
+    ],
+    "inlets_40m": [
+     0.0,
+     3.536
+    ],
+    "points_40m": [
+     0.0,
+     5.051
+    ],
+    "shore_rock": 0.1254,
+    "shore_loose_m": 1.061,
+    "moved_m3": 977900.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.426,
+   "stream_1": 4.39,
+   "stream_8": 1.757,
+   "stream_30": 1.57,
+   "falls45_3m": 15,
+   "falls45_10m": 11,
+   "falls45_30m": 5,
+   "falls45_sea": 3,
+   "falls45_top": 123.6,
+   "falls45_8Ls": 0,
+   "falls45_small": 4,
+   "falls60_3m": 8,
+   "falls60_10m": 8,
+   "falls60_30m": 3,
+   "falls60_sea": 2,
+   "falls60_top": 63.86,
+   "falls60_8Ls": 0,
+   "falls60_small": 0,
+   "ponds": 85.56,
+   "pond_ha": 5.647,
+   "beach_share": 0.8916,
+   "beaches": 52,
+   "beach_len": 40.5,
+   "rock_platform_m": 53.16,
+   "sand_flat_m": 19.61,
+   "bare_rock": 0.2493,
+   "bare_steep": 0.2084,
+   "soil_m": 0.8874,
+   "sand_Mm3": 13.2,
+   "rock_mean_m": 48.72,
+   "rock_start_m": 47.28,
+   "land_mean_m": 136.4,
+   "land_p90_m": 371.7,
+   "land_p10_m": 3.635,
+   "lost_land_7ka_ha": 22.85,
+   "new_land_7ka_ha": 14.39,
+   "lost_land_3ka_ha": 6.236,
+   "new_land_3ka_ha": 1.514
+  }
+ },
+ "h04s-0": {
+  "spacing_m": 5,
+  "draw": 0,
+  "rock": "today",
+  "step": 0.5,
+  "settle_every_step": true,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 1034565,
+  "steps": 104,
+  "cpu_s": 644.5,
+  "wall_s": 714.6,
+  "peak_mib": 2478.0,
+  "seconds": {
+   "sand spreading": 128.5,
+   "sand drift": 104.1,
+   "soil creep": 24.43,
+   "landslides": 60.01,
+   "rivers": 118.1,
+   "beach line": 16.56,
+   "mesh, once": 50.84,
+   "everything else": 141.9
+  },
+  "passes": [
+   22.0,
+   22.0,
+   17.0,
+   24.0,
+   25.0,
+   24.0,
+   25.0,
+   39.0,
+   137.0,
+   264.0,
+   241.0,
+   223.0,
+   198.0
+  ],
+  "creep_steps": 10,
+  "blocked_m3": 5422000.0,
+  "delivered_m3": 1116000000.0,
+  "shore": {
+   "coast_km": 1.975,
+   "land_ha": 141.4,
+   "shore_3m": 1.963,
+   "shore_10m": 1.721,
+   "shore_20m": 1.499,
+   "shore_40m": 1.371,
+   "shore_80m": 1.246,
+   "islets": 0.5064,
+   "stacks": 0.0,
+   "inlets_20m": 4.051,
+   "points_20m": 4.558,
+   "inlets_40m": 1.519,
+   "points_40m": 2.026,
+   "inlets_80m": 0.0,
+   "points_80m": 1.013,
+   "cliff_5_in_10": 0.4438,
+   "cliff_10_in_20": 0.4647,
+   "cliff_10_in_45": 0.6241,
+   "cliff_20_in_20": 0.1608,
+   "steep_30": 0.1505,
+   "steep_45": 0.1028,
+   "steep_60": 0.07314,
+   "steep_70": 0.03105,
+   "flat_rim": 7.299,
+   "gullies_10": 0.0,
+   "gullies_30": 0.0,
+   "pools": 20.26,
+   "rough2_0": 0.00737,
+   "rough2_10": 0.01504,
+   "rough2_20": 0.02515,
+   "rough2_30": 0.03165,
+   "rough2_40": 0.1141,
+   "rough10_0": 0.1535,
+   "rough10_10": 0.3899,
+   "rough10_20": 0.6104,
+   "rough10_30": 0.648,
+   "rough10_40": 2.647
+  },
+  "split": {
+   "ended": {
+    "km": 1.975,
+    "islets": [
+     0.0,
+     1.013
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     4.05
+    ],
+    "points_20m": [
+     0.0,
+     5.063
+    ],
+    "inlets_40m": [
+     0.0,
+     2.532
+    ],
+    "points_40m": [
+     1.013,
+     2.025
+    ],
+    "shore_rock": 0.2074,
+    "shore_loose_m": 1.047,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 1.975,
+    "islets": [
+     0.0,
+     0.5064
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     4.051
+    ],
+    "points_20m": [
+     0.0,
+     4.558
+    ],
+    "inlets_40m": [
+     0.0,
+     1.519
+    ],
+    "points_40m": [
+     0.5064,
+     1.519
+    ],
+    "shore_rock": 0.1839,
+    "shore_loose_m": 1.012,
+    "moved_m3": 23810.0
+   },
+   "no_roots": {
+    "km": 1.975,
+    "islets": [
+     0.0,
+     0.5064
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     4.051
+    ],
+    "points_20m": [
+     0.0,
+     4.558
+    ],
+    "inlets_40m": [
+     0.0,
+     1.519
+    ],
+    "points_40m": [
+     0.5064,
+     1.519
+    ],
+    "shore_rock": 0.1834,
+    "shore_loose_m": 1.01,
+    "moved_m3": 637700.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.404,
+   "stream_1": 5.675,
+   "stream_8": 1.954,
+   "stream_30": 1.608,
+   "falls45_3m": 16,
+   "falls45_10m": 14,
+   "falls45_30m": 9,
+   "falls45_sea": 8,
+   "falls45_top": 114.9,
+   "falls45_8Ls": 0,
+   "falls45_small": 2,
+   "falls60_3m": 12,
+   "falls60_10m": 11,
+   "falls60_30m": 6,
+   "falls60_sea": 8,
+   "falls60_top": 63.85,
+   "falls60_8Ls": 0,
+   "falls60_small": 1,
+   "ponds": 50.57,
+   "pond_ha": 3.256,
+   "beach_share": 0.8094,
+   "beaches": 23,
+   "beach_len": 35.0,
+   "rock_platform_m": 55.89,
+   "sand_flat_m": 40.59,
+   "bare_rock": 0.2718,
+   "bare_steep": 0.2251,
+   "soil_m": 0.8876,
+   "sand_Mm3": 14.19,
+   "rock_mean_m": 48.78,
+   "rock_start_m": 47.28,
+   "land_mean_m": 139.1,
+   "land_p90_m": 372.5,
+   "land_p10_m": 6.646,
+   "lost_land_7ka_ha": 23.32,
+   "new_land_7ka_ha": 9.904,
+   "lost_land_3ka_ha": 7.304,
+   "new_land_3ka_ha": 0.5224
+  }
+ },
+ "m01-0": {
+  "spacing_m": 20,
+  "draw": 0,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 857321,
+  "steps": 52,
+  "cpu_s": 281.2,
+  "wall_s": 281.7,
+  "peak_mib": 1713.0,
+  "seconds": {
+   "sand spreading": 18.59,
+   "sand drift": 53.29,
+   "soil creep": 8.309,
+   "landslides": 28.19,
+   "rivers": 55.36,
+   "beach line": 5.71,
+   "mesh, once": 36.82,
+   "everything else": 74.97
+  },
+  "passes": [
+   34.0,
+   31.0,
+   29.0,
+   40.0,
+   54.0,
+   60.0,
+   48.0
+  ],
+  "creep_steps": 1,
+  "blocked_m3": 7524000.0,
+  "delivered_m3": 1181000000.0,
+  "shore": {
+   "coast_km": 2.338,
+   "land_ha": 136.5,
+   "shore_3m": 1.685,
+   "shore_10m": 1.608,
+   "shore_20m": 1.527,
+   "shore_40m": 1.289,
+   "shore_80m": 1.157,
+   "islets": 0.8554,
+   "stacks": 0.0,
+   "inlets_20m": 1.283,
+   "points_20m": 0.4277,
+   "inlets_40m": 0.8554,
+   "points_40m": 2.566,
+   "inlets_80m": 0.0,
+   "points_80m": 0.8554,
+   "cliff_5_in_10": 0.3788,
+   "cliff_10_in_20": 0.3851,
+   "cliff_10_in_45": 0.6326,
+   "cliff_20_in_20": 0.1269,
+   "steep_30": 0.1765,
+   "steep_45": 0.1091,
+   "steep_60": 0.06474,
+   "steep_70": 0.01918,
+   "flat_rim": 9.442,
+   "gullies_10": 0.4277,
+   "gullies_30": 0.0,
+   "pools": 3.421,
+   "rough2_0": 0.01085,
+   "rough2_10": 0.02187,
+   "rough2_20": 0.03598,
+   "rough2_30": 0.05102,
+   "rough2_40": 0.1455,
+   "rough10_0": 0.1899,
+   "rough10_10": 0.3878,
+   "rough10_20": 0.6078,
+   "rough10_30": 0.7877,
+   "rough10_40": 2.443
+  },
+  "split": {
+   "ended": {
+    "km": 2.338,
+    "islets": [
+     0.0,
+     0.8554
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     0.8554
+    ],
+    "points_20m": [
+     0.0,
+     0.0
+    ],
+    "inlets_40m": [
+     0.0,
+     0.8554
+    ],
+    "points_40m": [
+     0.8554,
+     1.711
+    ],
+    "shore_rock": 0.3349,
+    "shore_loose_m": 0.6491,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.338,
+    "islets": [
+     0.0,
+     0.8554
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.283
+    ],
+    "points_20m": [
+     0.0,
+     0.4277
+    ],
+    "inlets_40m": [
+     0.0,
+     0.8554
+    ],
+    "points_40m": [
+     0.8554,
+     1.711
+    ],
+    "shore_rock": 0.294,
+    "shore_loose_m": 0.7053,
+    "moved_m3": 7176.0
+   },
+   "no_roots": {
+    "km": 2.338,
+    "islets": [
+     0.0,
+     0.8554
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.283
+    ],
+    "points_20m": [
+     0.0,
+     0.4277
+    ],
+    "inlets_40m": [
+     0.0,
+     0.8554
+    ],
+    "points_40m": [
+     0.8554,
+     1.711
+    ],
+    "shore_rock": 0.2762,
+    "shore_loose_m": 0.7083,
+    "moved_m3": 208500.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.355,
+   "stream_1": 6.704,
+   "stream_8": 2.323,
+   "stream_30": 2.154,
+   "falls45_3m": 22,
+   "falls45_10m": 22,
+   "falls45_30m": 16,
+   "falls45_sea": 7,
+   "falls45_top": 216.6,
+   "falls45_8Ls": 2,
+   "falls45_small": 0,
+   "falls60_3m": 5,
+   "falls60_10m": 5,
+   "falls60_30m": 3,
+   "falls60_sea": 2,
+   "falls60_top": 41.03,
+   "falls60_8Ls": 0,
+   "falls60_small": 0,
+   "ponds": 8.853,
+   "pond_ha": 1.414,
+   "beach_share": 0.6116,
+   "beaches": 17,
+   "beach_len": 77.0,
+   "rock_platform_m": 60.83,
+   "sand_flat_m": 47.81,
+   "bare_rock": 0.2484,
+   "bare_steep": 0.2035,
+   "soil_m": 0.7298,
+   "sand_Mm3": 14.39,
+   "rock_mean_m": 48.56,
+   "rock_start_m": 47.66,
+   "land_mean_m": 144.7,
+   "land_p90_m": 374.9,
+   "land_p10_m": 5.435
+  }
+ },
+ "m01-1": {
+  "spacing_m": 20,
+  "draw": 1,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 857378,
+  "steps": 52,
+  "cpu_s": 258.2,
+  "wall_s": 415.7,
+  "peak_mib": 1781.0,
+  "seconds": {
+   "sand spreading": 18.2,
+   "sand drift": 52.29,
+   "soil creep": 7.566,
+   "landslides": 26.35,
+   "rivers": 50.6,
+   "beach line": 5.562,
+   "mesh, once": 28.85,
+   "everything else": 68.81
+  },
+  "passes": [
+   32.0,
+   34.0,
+   27.0,
+   41.0,
+   49.0,
+   60.0,
+   59.0
+  ],
+  "creep_steps": 1,
+  "blocked_m3": 53240000.0,
+  "delivered_m3": 1142000000.0,
+  "shore": {
+   "coast_km": 1.927,
+   "land_ha": 138.9,
+   "shore_3m": 1.978,
+   "shore_10m": 1.894,
+   "shore_20m": 1.692,
+   "shore_40m": 1.546,
+   "shore_80m": 1.289,
+   "islets": 0.0,
+   "stacks": 0.0,
+   "inlets_20m": 1.557,
+   "points_20m": 0.0,
+   "inlets_40m": 1.038,
+   "points_40m": 2.595,
+   "inlets_80m": 0.519,
+   "points_80m": 0.519,
+   "cliff_5_in_10": 0.3634,
+   "cliff_10_in_20": 0.3729,
+   "cliff_10_in_45": 0.5977,
+   "cliff_20_in_20": 0.1609,
+   "steep_30": 0.21,
+   "steep_45": 0.1277,
+   "steep_60": 0.07644,
+   "steep_70": 0.02438,
+   "flat_rim": 15.38,
+   "gullies_10": 0.0,
+   "gullies_30": 0.0,
+   "pools": 9.343,
+   "rough2_0": 0.01135,
+   "rough2_10": 0.02653,
+   "rough2_20": 0.03784,
+   "rough2_30": 0.04816,
+   "rough2_40": 0.1499,
+   "rough10_0": 0.2136,
+   "rough10_10": 0.4806,
+   "rough10_20": 0.659,
+   "rough10_30": 0.7702,
+   "rough10_40": 2.481
+  },
+  "split": {
+   "ended": {
+    "km": 1.923,
+    "islets": [
+     0.0,
+     0.0
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.56
+    ],
+    "points_20m": [
+     0.0,
+     0.0
+    ],
+    "inlets_40m": [
+     0.0,
+     1.04
+    ],
+    "points_40m": [
+     0.52,
+     2.08
+    ],
+    "shore_rock": 0.3124,
+    "shore_loose_m": 0.906,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 1.927,
+    "islets": [
+     0.0,
+     0.0
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.557
+    ],
+    "points_20m": [
+     0.0,
+     0.0
+    ],
+    "inlets_40m": [
+     0.0,
+     1.038
+    ],
+    "points_40m": [
+     0.519,
+     2.076
+    ],
+    "shore_rock": 0.2645,
+    "shore_loose_m": 0.9255,
+    "moved_m3": 7127.0
+   },
+   "no_roots": {
+    "km": 1.927,
+    "islets": [
+     0.0,
+     0.0
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.557
+    ],
+    "points_20m": [
+     0.0,
+     0.0
+    ],
+    "inlets_40m": [
+     0.0,
+     1.038
+    ],
+    "points_40m": [
+     0.519,
+     2.076
+    ],
+    "shore_rock": 0.2529,
+    "shore_loose_m": 0.9254,
+    "moved_m3": 231200.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.37,
+   "stream_1": 6.7,
+   "stream_8": 1.935,
+   "stream_30": 1.776,
+   "falls45_3m": 20,
+   "falls45_10m": 20,
+   "falls45_30m": 16,
+   "falls45_sea": 6,
+   "falls45_top": 195.8,
+   "falls45_8Ls": 2,
+   "falls45_small": 0,
+   "falls60_3m": 5,
+   "falls60_10m": 5,
+   "falls60_30m": 5,
+   "falls60_sea": 3,
+   "falls60_top": 38.97,
+   "falls60_8Ls": 0,
+   "falls60_small": 0,
+   "ponds": 18.97,
+   "pond_ha": 3.332,
+   "beach_share": 0.6716,
+   "beaches": 18,
+   "beach_len": 42.5,
+   "rock_platform_m": 64.54,
+   "sand_flat_m": 60.65,
+   "bare_rock": 0.2434,
+   "bare_steep": 0.1986,
+   "soil_m": 0.7481,
+   "sand_Mm3": 14.1,
+   "rock_mean_m": 48.36,
+   "rock_start_m": 47.52,
+   "land_mean_m": 142.6,
+   "land_p90_m": 373.6,
+   "land_p10_m": 3.862
+  }
+ },
+ "m01-2": {
+  "spacing_m": 20,
+  "draw": 2,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 857370,
+  "steps": 52,
+  "cpu_s": 272.9,
+  "wall_s": 294.4,
+  "peak_mib": 1781.0,
+  "seconds": {
+   "sand spreading": 17.3,
+   "sand drift": 51.64,
+   "soil creep": 8.164,
+   "landslides": 26.81,
+   "rivers": 53.25,
+   "beach line": 5.429,
+   "mesh, once": 37.43,
+   "everything else": 72.91
+  },
+  "passes": [
+   29.0,
+   36.0,
+   27.0,
+   43.0,
+   54.0,
+   59.0,
+   52.0
+  ],
+  "creep_steps": 1,
+  "blocked_m3": 8668000.0,
+  "delivered_m3": 1110000000.0,
+  "shore": {
+   "coast_km": 2.023,
+   "land_ha": 134.4,
+   "shore_3m": 1.761,
+   "shore_10m": 1.69,
+   "shore_20m": 1.593,
+   "shore_40m": 1.455,
+   "shore_80m": 1.281,
+   "islets": 0.0,
+   "stacks": 0.0,
+   "inlets_20m": 1.483,
+   "points_20m": 1.483,
+   "inlets_40m": 0.4944,
+   "points_40m": 1.483,
+   "inlets_80m": 0.4944,
+   "points_80m": 0.4944,
+   "cliff_5_in_10": 0.5177,
+   "cliff_10_in_20": 0.4723,
+   "cliff_10_in_45": 0.6857,
+   "cliff_20_in_20": 0.144,
+   "steep_30": 0.2167,
+   "steep_45": 0.1322,
+   "steep_60": 0.07807,
+   "steep_70": 0.02267,
+   "flat_rim": 14.8,
+   "gullies_10": 0.4944,
+   "gullies_30": 0.0,
+   "pools": 3.955,
+   "rough2_0": 0.01062,
+   "rough2_10": 0.02301,
+   "rough2_20": 0.03598,
+   "rough2_30": 0.05078,
+   "rough2_40": 0.1456,
+   "rough10_0": 0.2003,
+   "rough10_10": 0.4279,
+   "rough10_20": 0.6381,
+   "rough10_30": 0.8131,
+   "rough10_40": 2.409
+  },
+  "split": {
+   "ended": {
+    "km": 2.023,
+    "islets": [
+     0.0,
+     0.0
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     0.9889
+    ],
+    "points_20m": [
+     0.0,
+     1.483
+    ],
+    "inlets_40m": [
+     0.0,
+     0.4944
+    ],
+    "points_40m": [
+     0.0,
+     1.483
+    ],
+    "shore_rock": 0.3533,
+    "shore_loose_m": 0.8279,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.023,
+    "islets": [
+     0.0,
+     0.0
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.483
+    ],
+    "points_20m": [
+     0.0,
+     1.483
+    ],
+    "inlets_40m": [
+     0.0,
+     0.4944
+    ],
+    "points_40m": [
+     0.0,
+     1.483
+    ],
+    "shore_rock": 0.3346,
+    "shore_loose_m": 0.8279,
+    "moved_m3": 4651.0
+   },
+   "no_roots": {
+    "km": 2.023,
+    "islets": [
+     0.0,
+     0.0
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.483
+    ],
+    "points_20m": [
+     0.0,
+     1.483
+    ],
+    "inlets_40m": [
+     0.0,
+     0.4944
+    ],
+    "points_40m": [
+     0.0,
+     1.483
+    ],
+    "shore_rock": 0.2984,
+    "shore_loose_m": 0.8388,
+    "moved_m3": 239800.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.317,
+   "stream_1": 6.694,
+   "stream_8": 2.228,
+   "stream_30": 1.834,
+   "falls45_3m": 21,
+   "falls45_10m": 21,
+   "falls45_30m": 13,
+   "falls45_sea": 3,
+   "falls45_top": 258.5,
+   "falls45_8Ls": 2,
+   "falls45_small": 0,
+   "falls60_3m": 5,
+   "falls60_10m": 5,
+   "falls60_30m": 5,
+   "falls60_sea": 2,
+   "falls60_top": 191.7,
+   "falls60_8Ls": 0,
+   "falls60_small": 0,
+   "ponds": 8.353,
+   "pond_ha": 1.345,
+   "beach_share": 0.5799,
+   "beaches": 10,
+   "beach_len": 52.0,
+   "rock_platform_m": 75.58,
+   "sand_flat_m": 68.78,
+   "bare_rock": 0.2601,
+   "bare_steep": 0.2093,
+   "soil_m": 0.5844,
+   "sand_Mm3": 14.3,
+   "rock_mean_m": 48.46,
+   "rock_start_m": 47.64,
+   "land_mean_m": 148.8,
+   "land_p90_m": 376.3,
+   "land_p10_m": 5.437
+  }
+ },
+ "m02-0": {
+  "spacing_m": 10,
+  "draw": 0,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 893585,
+  "steps": 52,
+  "cpu_s": 311.5,
+  "wall_s": 331.7,
+  "peak_mib": 2053.0,
+  "seconds": {
+   "sand spreading": 34.69,
+   "sand drift": 56.37,
+   "soil creep": 9.847,
+   "landslides": 28.01,
+   "rivers": 54.88,
+   "beach line": 6.425,
+   "mesh, once": 47.13,
+   "everything else": 74.15
+  },
+  "passes": [
+   33.0,
+   35.0,
+   28.0,
+   42.0,
+   81.0,
+   130.0,
+   108.0
+  ],
+  "creep_steps": 5,
+  "blocked_m3": 8540000.0,
+  "delivered_m3": 1169000000.0,
+  "shore": {
+   "coast_km": 2.261,
+   "land_ha": 139.3,
+   "shore_3m": 1.706,
+   "shore_10m": 1.55,
+   "shore_20m": 1.391,
+   "shore_40m": 1.25,
+   "shore_80m": 1.151,
+   "islets": 0.0,
+   "stacks": 0.0,
+   "inlets_20m": 2.211,
+   "points_20m": 2.211,
+   "inlets_40m": 1.327,
+   "points_40m": 2.211,
+   "inlets_80m": 0.4423,
+   "points_80m": 0.8846,
+   "cliff_5_in_10": 0.4452,
+   "cliff_10_in_20": 0.4058,
+   "cliff_10_in_45": 0.6729,
+   "cliff_20_in_20": 0.1228,
+   "steep_30": 0.1728,
+   "steep_45": 0.1268,
+   "steep_60": 0.07302,
+   "steep_70": 0.0279,
+   "flat_rim": 8.796,
+   "gullies_10": 0.4423,
+   "gullies_30": 0.0,
+   "pools": 9.288,
+   "rough2_0": 0.009027,
+   "rough2_10": 0.01866,
+   "rough2_20": 0.03271,
+   "rough2_30": 0.04795,
+   "rough2_40": 0.1432,
+   "rough10_0": 0.167,
+   "rough10_10": 0.3717,
+   "rough10_20": 0.6678,
+   "rough10_30": 0.8442,
+   "rough10_40": 2.47
+  },
+  "split": {
+   "ended": {
+    "km": 2.261,
+    "islets": [
+     0.0,
+     0.0
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     3.096
+    ],
+    "points_20m": [
+     0.0,
+     3.538
+    ],
+    "inlets_40m": [
+     0.0,
+     1.327
+    ],
+    "points_40m": [
+     0.4423,
+     2.211
+    ],
+    "shore_rock": 0.2482,
+    "shore_loose_m": 0.9379,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.261,
+    "islets": [
+     0.0,
+     0.0
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     2.211
+    ],
+    "points_20m": [
+     0.0,
+     2.211
+    ],
+    "inlets_40m": [
+     0.0,
+     1.327
+    ],
+    "points_40m": [
+     0.0,
+     2.211
+    ],
+    "shore_rock": 0.2065,
+    "shore_loose_m": 0.9582,
+    "moved_m3": 20340.0
+   },
+   "no_roots": {
+    "km": 2.261,
+    "islets": [
+     0.0,
+     0.0
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     2.211
+    ],
+    "points_20m": [
+     0.0,
+     2.211
+    ],
+    "inlets_40m": [
+     0.0,
+     1.327
+    ],
+    "points_40m": [
+     0.0,
+     2.211
+    ],
+    "shore_rock": 0.2073,
+    "shore_loose_m": 0.9581,
+    "moved_m3": 426900.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.371,
+   "stream_1": 6.308,
+   "stream_8": 2.261,
+   "stream_30": 2.122,
+   "falls45_3m": 18,
+   "falls45_10m": 16,
+   "falls45_30m": 5,
+   "falls45_sea": 6,
+   "falls45_top": 147.3,
+   "falls45_8Ls": 0,
+   "falls45_small": 2,
+   "falls60_3m": 9,
+   "falls60_10m": 9,
+   "falls60_30m": 4,
+   "falls60_sea": 6,
+   "falls60_top": 147.3,
+   "falls60_8Ls": 0,
+   "falls60_small": 0,
+   "ponds": 24.06,
+   "pond_ha": 1.208,
+   "beach_share": 0.7391,
+   "beaches": 19,
+   "beach_len": 65.0,
+   "rock_platform_m": 61.51,
+   "sand_flat_m": 56.83,
+   "bare_rock": 0.2759,
+   "bare_steep": 0.2348,
+   "soil_m": 0.733,
+   "sand_Mm3": 14.86,
+   "rock_mean_m": 48.17,
+   "rock_start_m": 47.31,
+   "land_mean_m": 140.8,
+   "land_p90_m": 373.0,
+   "land_p10_m": 5.403
+  }
+ },
+ "m02-1": {
+  "spacing_m": 10,
+  "draw": 1,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 893642,
+  "steps": 52,
+  "cpu_s": 334.9,
+  "wall_s": 737.8,
+  "peak_mib": 2042.0,
+  "seconds": {
+   "sand spreading": 36.26,
+   "sand drift": 57.06,
+   "soil creep": 9.758,
+   "landslides": 28.2,
+   "rivers": 58.7,
+   "beach line": 6.595,
+   "mesh, once": 56.9,
+   "everything else": 81.46
+  },
+  "passes": [
+   32.0,
+   33.0,
+   27.0,
+   42.0,
+   89.0,
+   142.0,
+   119.0
+  ],
+  "creep_steps": 5,
+  "blocked_m3": 9136000.0,
+  "delivered_m3": 1093000000.0,
+  "shore": {
+   "coast_km": 2.058,
+   "land_ha": 139.4,
+   "shore_3m": 1.795,
+   "shore_10m": 1.67,
+   "shore_20m": 1.517,
+   "shore_40m": 1.347,
+   "shore_80m": 1.231,
+   "islets": 0.9717,
+   "stacks": 0.0,
+   "inlets_20m": 1.458,
+   "points_20m": 2.915,
+   "inlets_40m": 1.458,
+   "points_40m": 2.915,
+   "inlets_80m": 0.9717,
+   "points_80m": 0.9717,
+   "cliff_5_in_10": 0.4359,
+   "cliff_10_in_20": 0.4158,
+   "cliff_10_in_45": 0.721,
+   "cliff_20_in_20": 0.08707,
+   "steep_30": 0.178,
+   "steep_45": 0.1144,
+   "steep_60": 0.0716,
+   "steep_70": 0.02685,
+   "flat_rim": 27.77,
+   "gullies_10": 0.4858,
+   "gullies_30": 0.0,
+   "pools": 13.12,
+   "rough2_0": 0.007636,
+   "rough2_10": 0.02215,
+   "rough2_20": 0.03503,
+   "rough2_30": 0.04593,
+   "rough2_40": 0.1459,
+   "rough10_0": 0.1542,
+   "rough10_10": 0.4955,
+   "rough10_20": 0.6866,
+   "rough10_30": 0.7775,
+   "rough10_40": 2.585
+  },
+  "split": {
+   "ended": {
+    "km": 2.053,
+    "islets": [
+     0.0,
+     1.461
+    ],
+    "stacks": [
+     0.0,
+     0.9742
+    ],
+    "inlets_20m": [
+     0.0,
+     2.435
+    ],
+    "points_20m": [
+     0.4871,
+     2.923
+    ],
+    "inlets_40m": [
+     0.0,
+     0.9742
+    ],
+    "points_40m": [
+     0.9742,
+     1.948
+    ],
+    "shore_rock": 0.2296,
+    "shore_loose_m": 1.032,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.058,
+    "islets": [
+     0.0,
+     0.9717
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.458
+    ],
+    "points_20m": [
+     0.4858,
+     2.429
+    ],
+    "inlets_40m": [
+     0.0,
+     1.458
+    ],
+    "points_40m": [
+     0.9717,
+     1.943
+    ],
+    "shore_rock": 0.1979,
+    "shore_loose_m": 1.036,
+    "moved_m3": 35110.0
+   },
+   "no_roots": {
+    "km": 2.058,
+    "islets": [
+     0.0,
+     0.9717
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.458
+    ],
+    "points_20m": [
+     0.4858,
+     2.429
+    ],
+    "inlets_40m": [
+     0.0,
+     1.458
+    ],
+    "points_40m": [
+     0.9717,
+     1.943
+    ],
+    "shore_rock": 0.1975,
+    "shore_loose_m": 1.038,
+    "moved_m3": 399900.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.375,
+   "stream_1": 5.857,
+   "stream_8": 2.021,
+   "stream_30": 1.744,
+   "falls45_3m": 19,
+   "falls45_10m": 17,
+   "falls45_30m": 14,
+   "falls45_sea": 6,
+   "falls45_top": 195.7,
+   "falls45_8Ls": 1,
+   "falls45_small": 2,
+   "falls60_3m": 9,
+   "falls60_10m": 9,
+   "falls60_30m": 7,
+   "falls60_sea": 6,
+   "falls60_top": 185.1,
+   "falls60_8Ls": 1,
+   "falls60_small": 0,
+   "ponds": 26.9,
+   "pond_ha": 5.874,
+   "beach_share": 0.7878,
+   "beaches": 19,
+   "beach_len": 42.0,
+   "rock_platform_m": 62.06,
+   "sand_flat_m": 62.85,
+   "bare_rock": 0.2628,
+   "bare_steep": 0.2216,
+   "soil_m": 0.7796,
+   "sand_Mm3": 13.77,
+   "rock_mean_m": 48.17,
+   "rock_start_m": 47.2,
+   "land_mean_m": 140.4,
+   "land_p90_m": 373.7,
+   "land_p10_m": 3.215
+  }
+ },
+ "m02-2": {
+  "spacing_m": 10,
+  "draw": 2,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 893634,
+  "steps": 52,
+  "cpu_s": 325.6,
+  "wall_s": 348.1,
+  "peak_mib": 2143.0,
+  "seconds": {
+   "sand spreading": 32.92,
+   "sand drift": 57.79,
+   "soil creep": 10.13,
+   "landslides": 28.79,
+   "rivers": 55.66,
+   "beach line": 6.5,
+   "mesh, once": 53.83,
+   "everything else": 79.97
+  },
+  "passes": [
+   27.0,
+   34.0,
+   29.0,
+   41.0,
+   76.0,
+   133.0,
+   108.0
+  ],
+  "creep_steps": 5,
+  "blocked_m3": 78490000.0,
+  "delivered_m3": 1122000000.0,
+  "shore": {
+   "coast_km": 2.004,
+   "land_ha": 141.0,
+   "shore_3m": 2.099,
+   "shore_10m": 1.911,
+   "shore_20m": 1.744,
+   "shore_40m": 1.487,
+   "shore_80m": 1.285,
+   "islets": 1.497,
+   "stacks": 0.0,
+   "inlets_20m": 1.996,
+   "points_20m": 2.994,
+   "inlets_40m": 0.4991,
+   "points_40m": 0.9981,
+   "inlets_80m": 0.9981,
+   "points_80m": 0.9981,
+   "cliff_5_in_10": 0.27,
+   "cliff_10_in_20": 0.3083,
+   "cliff_10_in_45": 0.6648,
+   "cliff_20_in_20": 0.09096,
+   "steep_30": 0.1707,
+   "steep_45": 0.1187,
+   "steep_60": 0.07685,
+   "steep_70": 0.02991,
+   "flat_rim": 21.89,
+   "gullies_10": 0.0,
+   "gullies_30": 0.0,
+   "pools": 13.47,
+   "rough2_0": 0.00849,
+   "rough2_10": 0.02078,
+   "rough2_20": 0.03253,
+   "rough2_30": 0.04868,
+   "rough2_40": 0.143,
+   "rough10_0": 0.1711,
+   "rough10_10": 0.4369,
+   "rough10_20": 0.6358,
+   "rough10_30": 0.8408,
+   "rough10_40": 2.538
+  },
+  "split": {
+   "ended": {
+    "km": 1.972,
+    "islets": [
+     0.0,
+     1.521
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     2.028
+    ],
+    "points_20m": [
+     0.507,
+     2.535
+    ],
+    "inlets_40m": [
+     0.0,
+     0.507
+    ],
+    "points_40m": [
+     0.507,
+     1.014
+    ],
+    "shore_rock": 0.1728,
+    "shore_loose_m": 1.068,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.004,
+    "islets": [
+     0.0,
+     1.497
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.996
+    ],
+    "points_20m": [
+     0.4991,
+     2.495
+    ],
+    "inlets_40m": [
+     0.0,
+     0.4991
+    ],
+    "points_40m": [
+     0.4991,
+     0.4991
+    ],
+    "shore_rock": 0.1548,
+    "shore_loose_m": 1.074,
+    "moved_m3": 23420.0
+   },
+   "no_roots": {
+    "km": 2.004,
+    "islets": [
+     0.0,
+     1.497
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     1.996
+    ],
+    "points_20m": [
+     0.4991,
+     2.495
+    ],
+    "inlets_40m": [
+     0.0,
+     0.4991
+    ],
+    "points_40m": [
+     0.4991,
+     0.4991
+    ],
+    "shore_rock": 0.1548,
+    "shore_loose_m": 1.075,
+    "moved_m3": 584100.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.387,
+   "stream_1": 5.979,
+   "stream_8": 2.166,
+   "stream_30": 1.558,
+   "falls45_3m": 19,
+   "falls45_10m": 17,
+   "falls45_30m": 10,
+   "falls45_sea": 5,
+   "falls45_top": 175.2,
+   "falls45_8Ls": 0,
+   "falls45_small": 2,
+   "falls60_3m": 8,
+   "falls60_10m": 8,
+   "falls60_30m": 5,
+   "falls60_sea": 5,
+   "falls60_top": 82.32,
+   "falls60_8Ls": 0,
+   "falls60_small": 0,
+   "ponds": 28.84,
+   "pond_ha": 3.47,
+   "beach_share": 0.7799,
+   "beaches": 20,
+   "beach_len": 52.0,
+   "rock_platform_m": 53.73,
+   "sand_flat_m": 71.76,
+   "bare_rock": 0.2594,
+   "bare_steep": 0.2185,
+   "soil_m": 0.7749,
+   "sand_Mm3": 14.42,
+   "rock_mean_m": 48.39,
+   "rock_start_m": 47.22,
+   "land_mean_m": 139.8,
+   "land_p90_m": 372.7,
+   "land_p10_m": 3.528
+  }
+ },
+ "m04-0": {
+  "spacing_m": 5,
+  "draw": 0,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 1034565,
+  "steps": 52,
+  "cpu_s": 417.8,
+  "wall_s": 549.6,
+  "peak_mib": 2276.0,
+  "seconds": {
+   "sand spreading": 99.18,
+   "sand drift": 57.0,
+   "soil creep": 23.69,
+   "landslides": 32.76,
+   "rivers": 64.39,
+   "beach line": 8.487,
+   "mesh, once": 49.25,
+   "everything else": 83.03
+  },
+  "passes": [
+   33.0,
+   31.0,
+   32.0,
+   47.0,
+   189.0,
+   339.0,
+   283.0
+  ],
+  "creep_steps": 20,
+  "blocked_m3": 8238000.0,
+  "delivered_m3": 1153000000.0,
+  "shore": {
+   "coast_km": 2.03,
+   "land_ha": 142.1,
+   "shore_3m": 1.794,
+   "shore_10m": 1.569,
+   "shore_20m": 1.411,
+   "shore_40m": 1.279,
+   "shore_80m": 1.177,
+   "islets": 0.4926,
+   "stacks": 0.0,
+   "inlets_20m": 3.448,
+   "points_20m": 4.433,
+   "inlets_40m": 1.97,
+   "points_40m": 1.478,
+   "inlets_80m": 0.4926,
+   "points_80m": 0.9852,
+   "cliff_5_in_10": 0.3675,
+   "cliff_10_in_20": 0.4141,
+   "cliff_10_in_45": 0.667,
+   "cliff_20_in_20": 0.1534,
+   "steep_30": 0.1666,
+   "steep_45": 0.1008,
+   "steep_60": 0.07123,
+   "steep_70": 0.02832,
+   "flat_rim": 17.35,
+   "gullies_10": 0.4926,
+   "gullies_30": 0.0,
+   "pools": 41.87,
+   "rough2_0": 0.006948,
+   "rough2_10": 0.01634,
+   "rough2_20": 0.02714,
+   "rough2_30": 0.03358,
+   "rough2_40": 0.1171,
+   "rough10_0": 0.149,
+   "rough10_10": 0.4195,
+   "rough10_20": 0.6513,
+   "rough10_30": 0.7155,
+   "rough10_40": 2.697
+  },
+  "split": {
+   "ended": {
+    "km": 2.022,
+    "islets": [
+     0.0,
+     0.4946
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     4.451
+    ],
+    "points_20m": [
+     0.9891,
+     4.451
+    ],
+    "inlets_40m": [
+     0.0,
+     1.978
+    ],
+    "points_40m": [
+     0.9891,
+     1.484
+    ],
+    "shore_rock": 0.1602,
+    "shore_loose_m": 1.119,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.03,
+    "islets": [
+     0.0,
+     0.4926
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     3.448
+    ],
+    "points_20m": [
+     0.9852,
+     3.448
+    ],
+    "inlets_40m": [
+     0.0,
+     1.97
+    ],
+    "points_40m": [
+     0.4926,
+     0.9852
+    ],
+    "shore_rock": 0.1416,
+    "shore_loose_m": 1.082,
+    "moved_m3": 67360.0
+   },
+   "no_roots": {
+    "km": 2.03,
+    "islets": [
+     0.0,
+     0.4926
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     3.448
+    ],
+    "points_20m": [
+     0.9852,
+     3.448
+    ],
+    "inlets_40m": [
+     0.0,
+     1.97
+    ],
+    "points_40m": [
+     0.4926,
+     0.9852
+    ],
+    "shore_rock": 0.1411,
+    "shore_loose_m": 1.085,
+    "moved_m3": 586500.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.409,
+   "stream_1": 4.957,
+   "stream_8": 1.967,
+   "stream_30": 1.684,
+   "falls45_3m": 19,
+   "falls45_10m": 16,
+   "falls45_30m": 11,
+   "falls45_sea": 7,
+   "falls45_top": 123.7,
+   "falls45_8Ls": 1,
+   "falls45_small": 3,
+   "falls60_3m": 10,
+   "falls60_10m": 10,
+   "falls60_30m": 5,
+   "falls60_sea": 5,
+   "falls60_top": 63.83,
+   "falls60_8Ls": 0,
+   "falls60_small": 0,
+   "ponds": 70.26,
+   "pond_ha": 5.126,
+   "beach_share": 0.8508,
+   "beaches": 15,
+   "beach_len": 82.0,
+   "rock_platform_m": 52.81,
+   "sand_flat_m": 53.55,
+   "bare_rock": 0.27,
+   "bare_steep": 0.2161,
+   "soil_m": 0.9092,
+   "sand_Mm3": 14.43,
+   "rock_mean_m": 48.49,
+   "rock_start_m": 47.28,
+   "land_mean_m": 137.7,
+   "land_p90_m": 372.2,
+   "land_p10_m": 3.761
+  }
+ },
+ "m04-1": {
+  "spacing_m": 5,
+  "draw": 1,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 1034622,
+  "steps": 52,
+  "cpu_s": 455.6,
+  "wall_s": 683.1,
+  "peak_mib": 2264.0,
+  "seconds": {
+   "sand spreading": 108.7,
+   "sand drift": 60.33,
+   "soil creep": 25.49,
+   "landslides": 36.79,
+   "rivers": 71.98,
+   "beach line": 8.79,
+   "mesh, once": 50.76,
+   "everything else": 92.8
+  },
+  "passes": [
+   32.0,
+   33.0,
+   34.0,
+   41.0,
+   203.0,
+   365.0,
+   269.0
+  ],
+  "creep_steps": 20,
+  "blocked_m3": 41120000.0,
+  "delivered_m3": 1168000000.0,
+  "shore": {
+   "coast_km": 2.019,
+   "land_ha": 142.1,
+   "shore_3m": 1.922,
+   "shore_10m": 1.69,
+   "shore_20m": 1.456,
+   "shore_40m": 1.266,
+   "shore_80m": 1.171,
+   "islets": 0.9905,
+   "stacks": 0.0,
+   "inlets_20m": 4.457,
+   "points_20m": 3.467,
+   "inlets_40m": 2.476,
+   "points_40m": 3.467,
+   "inlets_80m": 0.4952,
+   "points_80m": 1.486,
+   "cliff_5_in_10": 0.4644,
+   "cliff_10_in_20": 0.4528,
+   "cliff_10_in_45": 0.7273,
+   "cliff_20_in_20": 0.175,
+   "steep_30": 0.1532,
+   "steep_45": 0.09062,
+   "steep_60": 0.06625,
+   "steep_70": 0.02488,
+   "flat_rim": 9.418,
+   "gullies_10": 0.0,
+   "gullies_30": 0.0,
+   "pools": 25.26,
+   "rough2_0": 0.008595,
+   "rough2_10": 0.01676,
+   "rough2_20": 0.02725,
+   "rough2_30": 0.03217,
+   "rough2_40": 0.1146,
+   "rough10_0": 0.1878,
+   "rough10_10": 0.4428,
+   "rough10_20": 0.6452,
+   "rough10_30": 0.6841,
+   "rough10_40": 2.643
+  },
+  "split": {
+   "ended": {
+    "km": 2.016,
+    "islets": [
+     0.0,
+     0.9922
+    ],
+    "stacks": [
+     0.0,
+     0.4961
+    ],
+    "inlets_20m": [
+     0.0,
+     4.465
+    ],
+    "points_20m": [
+     0.4961,
+     5.953
+    ],
+    "inlets_40m": [
+     0.0,
+     2.48
+    ],
+    "points_40m": [
+     0.9922,
+     3.473
+    ],
+    "shore_rock": 0.1936,
+    "shore_loose_m": 1.235,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.019,
+    "islets": [
+     0.0,
+     0.9905
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     4.457
+    ],
+    "points_20m": [
+     0.4952,
+     2.971
+    ],
+    "inlets_40m": [
+     0.0,
+     2.476
+    ],
+    "points_40m": [
+     0.9905,
+     2.476
+    ],
+    "shore_rock": 0.1669,
+    "shore_loose_m": 1.109,
+    "moved_m3": 96130.0
+   },
+   "no_roots": {
+    "km": 2.019,
+    "islets": [
+     0.0,
+     0.9905
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     4.457
+    ],
+    "points_20m": [
+     0.4952,
+     2.971
+    ],
+    "inlets_40m": [
+     0.0,
+     2.476
+    ],
+    "points_40m": [
+     0.9905,
+     2.476
+    ],
+    "shore_rock": 0.167,
+    "shore_loose_m": 1.108,
+    "moved_m3": 633100.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.405,
+   "stream_1": 5.018,
+   "stream_8": 2.069,
+   "stream_30": 1.649,
+   "falls45_3m": 14,
+   "falls45_10m": 13,
+   "falls45_30m": 8,
+   "falls45_sea": 6,
+   "falls45_top": 83.93,
+   "falls45_8Ls": 0,
+   "falls45_small": 1,
+   "falls60_3m": 10,
+   "falls60_10m": 10,
+   "falls60_30m": 6,
+   "falls60_sea": 6,
+   "falls60_top": 37.27,
+   "falls60_8Ls": 0,
+   "falls60_small": 0,
+   "ponds": 54.81,
+   "pond_ha": 3.302,
+   "beach_share": 0.819,
+   "beaches": 19,
+   "beach_len": 43.0,
+   "rock_platform_m": 61.31,
+   "sand_flat_m": 40.82,
+   "bare_rock": 0.2711,
+   "bare_steep": 0.2245,
+   "soil_m": 0.9358,
+   "sand_Mm3": 14.82,
+   "rock_mean_m": 48.5,
+   "rock_start_m": 47.27,
+   "land_mean_m": 138.7,
+   "land_p90_m": 372.0,
+   "land_p10_m": 6.417
+  }
+ },
+ "m04-2": {
+  "spacing_m": 5,
+  "draw": 2,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 1034614,
+  "steps": 52,
+  "cpu_s": 414.0,
+  "wall_s": 484.8,
+  "peak_mib": 2316.0,
+  "seconds": {
+   "sand spreading": 97.08,
+   "sand drift": 56.1,
+   "soil creep": 22.98,
+   "landslides": 32.32,
+   "rivers": 62.33,
+   "beach line": 8.388,
+   "mesh, once": 54.2,
+   "everything else": 80.65
+  },
+  "passes": [
+   29.0,
+   34.0,
+   35.0,
+   44.0,
+   244.0,
+   343.0,
+   287.0
+  ],
+  "creep_steps": 20,
+  "blocked_m3": 24310000.0,
+  "delivered_m3": 1128000000.0,
+  "shore": {
+   "coast_km": 1.926,
+   "land_ha": 140.4,
+   "shore_3m": 2.043,
+   "shore_10m": 1.785,
+   "shore_20m": 1.61,
+   "shore_40m": 1.381,
+   "shore_80m": 1.249,
+   "islets": 0.5192,
+   "stacks": 0.0,
+   "inlets_20m": 3.635,
+   "points_20m": 2.596,
+   "inlets_40m": 1.038,
+   "points_40m": 2.596,
+   "inlets_80m": 0.5192,
+   "points_80m": 0.0,
+   "cliff_5_in_10": 0.45,
+   "cliff_10_in_20": 0.5081,
+   "cliff_10_in_45": 0.7419,
+   "cliff_20_in_20": 0.2097,
+   "steep_30": 0.1735,
+   "steep_45": 0.1092,
+   "steep_60": 0.07755,
+   "steep_70": 0.03236,
+   "flat_rim": 8.395,
+   "gullies_10": 0.5192,
+   "gullies_30": 0.0,
+   "pools": 24.4,
+   "rough2_0": 0.007584,
+   "rough2_10": 0.01689,
+   "rough2_20": 0.02719,
+   "rough2_30": 0.03253,
+   "rough2_40": 0.1167,
+   "rough10_0": 0.1616,
+   "rough10_10": 0.4346,
+   "rough10_20": 0.6614,
+   "rough10_30": 0.6844,
+   "rough10_40": 2.597
+  },
+  "split": {
+   "ended": {
+    "km": 1.927,
+    "islets": [
+     0.0,
+     0.5188
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.188
+    ],
+    "points_20m": [
+     0.0,
+     4.67
+    ],
+    "inlets_40m": [
+     0.0,
+     1.038
+    ],
+    "points_40m": [
+     0.5188,
+     3.113
+    ],
+    "shore_rock": 0.1836,
+    "shore_loose_m": 1.075,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 1.926,
+    "islets": [
+     0.0,
+     0.5192
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     3.635
+    ],
+    "points_20m": [
+     0.0,
+     2.596
+    ],
+    "inlets_40m": [
+     0.0,
+     1.038
+    ],
+    "points_40m": [
+     0.0,
+     2.596
+    ],
+    "shore_rock": 0.1213,
+    "shore_loose_m": 1.099,
+    "moved_m3": 57230.0
+   },
+   "no_roots": {
+    "km": 1.926,
+    "islets": [
+     0.0,
+     0.5192
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     3.635
+    ],
+    "points_20m": [
+     0.0,
+     2.596
+    ],
+    "inlets_40m": [
+     0.0,
+     1.038
+    ],
+    "points_40m": [
+     0.0,
+     2.596
+    ],
+    "shore_rock": 0.1212,
+    "shore_loose_m": 1.094,
+    "moved_m3": 644200.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.385,
+   "stream_1": 5.508,
+   "stream_8": 2.033,
+   "stream_30": 1.923,
+   "falls45_3m": 16,
+   "falls45_10m": 14,
+   "falls45_30m": 7,
+   "falls45_sea": 8,
+   "falls45_top": 104.1,
+   "falls45_8Ls": 1,
+   "falls45_small": 2,
+   "falls60_3m": 13,
+   "falls60_10m": 13,
+   "falls60_30m": 6,
+   "falls60_sea": 8,
+   "falls60_top": 48.82,
+   "falls60_8Ls": 1,
+   "falls60_small": 0,
+   "ponds": 62.81,
+   "pond_ha": 2.339,
+   "beach_share": 0.8316,
+   "beaches": 26,
+   "beach_len": 54.0,
+   "rock_platform_m": 63.56,
+   "sand_flat_m": 49.05,
+   "bare_rock": 0.2823,
+   "bare_steep": 0.2341,
+   "soil_m": 0.8457,
+   "sand_Mm3": 14.8,
+   "rock_mean_m": 48.41,
+   "rock_start_m": 47.28,
+   "land_mean_m": 140.2,
+   "land_p90_m": 371.8,
+   "land_p10_m": 6.276
+  }
+ },
+ "m10-0": {
+  "spacing_m": 2,
+  "draw": 0,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "engine",
+  "points": 1999709,
+  "steps": 52,
+  "cpu_s": 1936.0,
+  "wall_s": 2082.0,
+  "peak_mib": 3901.0,
+  "seconds": {
+   "sand spreading": 804.0,
+   "sand drift": 63.08,
+   "soil creep": 547.7,
+   "landslides": 118.0,
+   "rivers": 123.8,
+   "beach line": 65.07,
+   "mesh, once": 76.63,
+   "everything else": 138.1
+  },
+  "passes": [
+   36.0,
+   39.0,
+   67.0,
+   57.0,
+   714.0,
+   1277.0,
+   946.0
+  ],
+  "creep_steps": 120,
+  "blocked_m3": 9227000.0,
+  "delivered_m3": 1156000000.0,
+  "shore": {
+   "coast_km": 1.989,
+   "land_ha": 140.2,
+   "shore_3m": 2.24,
+   "shore_10m": 1.858,
+   "shore_20m": 1.571,
+   "shore_40m": 1.323,
+   "shore_80m": 1.215,
+   "islets": 1.508,
+   "stacks": 0.0,
+   "inlets_20m": 7.039,
+   "points_20m": 7.542,
+   "inlets_40m": 4.525,
+   "points_40m": 4.022,
+   "inlets_80m": 1.006,
+   "points_80m": 1.006,
+   "cliff_5_in_10": 0.4505,
+   "cliff_10_in_20": 0.4615,
+   "cliff_10_in_45": 0.7146,
+   "cliff_20_in_20": 0.1453,
+   "steep_30": 0.1716,
+   "steep_45": 0.09458,
+   "steep_60": 0.06954,
+   "steep_70": 0.02741,
+   "flat_rim": 8.643,
+   "gullies_10": 0.0,
+   "gullies_30": 0.0,
+   "pools": 36.2,
+   "rough2_0": 0.007706,
+   "rough2_10": 0.01566,
+   "rough2_20": 0.02606,
+   "rough2_30": 0.03595,
+   "rough2_40": 0.1277,
+   "rough10_0": 0.1695,
+   "rough10_10": 0.3908,
+   "rough10_20": 0.6429,
+   "rough10_30": 0.6588,
+   "rough10_40": 2.913
+  },
+  "split": {
+   "ended": {
+    "km": 1.963,
+    "islets": [
+     0.0,
+     5.604
+    ],
+    "stacks": [
+     0.0,
+     1.019
+    ],
+    "inlets_20m": [
+     0.5095,
+     10.19
+    ],
+    "points_20m": [
+     0.5095,
+     9.68
+    ],
+    "inlets_40m": [
+     0.5095,
+     6.114
+    ],
+    "points_40m": [
+     0.5095,
+     5.095
+    ],
+    "shore_rock": 0.1184,
+    "shore_loose_m": 1.454,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 1.989,
+    "islets": [
+     0.0,
+     1.508
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     7.039
+    ],
+    "points_20m": [
+     0.5028,
+     7.039
+    ],
+    "inlets_40m": [
+     0.0,
+     4.525
+    ],
+    "points_40m": [
+     0.5028,
+     3.52
+    ],
+    "shore_rock": 0.1114,
+    "shore_loose_m": 1.17,
+    "moved_m3": 201400.0
+   },
+   "no_roots": {
+    "km": 1.989,
+    "islets": [
+     0.0,
+     1.508
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     7.039
+    ],
+    "points_20m": [
+     0.5028,
+     7.039
+    ],
+    "inlets_40m": [
+     0.0,
+     4.525
+    ],
+    "points_40m": [
+     0.5028,
+     3.52
+    ],
+    "shore_rock": 0.1117,
+    "shore_loose_m": 1.158,
+    "moved_m3": 948600.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.393,
+   "stream_1": 5.146,
+   "stream_8": 2.043,
+   "stream_30": 1.913,
+   "falls45_3m": 22,
+   "falls45_10m": 14,
+   "falls45_30m": 4,
+   "falls45_sea": 8,
+   "falls45_top": 36.46,
+   "falls45_8Ls": 3,
+   "falls45_small": 8,
+   "falls60_3m": 20,
+   "falls60_10m": 9,
+   "falls60_30m": 2,
+   "falls60_sea": 8,
+   "falls60_top": 30.77,
+   "falls60_8Ls": 3,
+   "falls60_small": 11,
+   "ponds": 175.8,
+   "pond_ha": 1.823,
+   "beach_share": 0.8967,
+   "beaches": 27,
+   "beach_len": 43.0,
+   "rock_platform_m": 60.33,
+   "sand_flat_m": 39.34,
+   "bare_rock": 0.2952,
+   "bare_steep": 0.2242,
+   "soil_m": 1.048,
+   "sand_Mm3": 15.16,
+   "rock_mean_m": 48.84,
+   "rock_start_m": 47.28,
+   "land_mean_m": 140.7,
+   "land_p90_m": 373.3,
+   "land_p10_m": 7.902
+  }
+ },
+ "m10-1": {
+  "spacing_m": 2,
+  "draw": 1,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "grouped",
+  "points": 1999766,
+  "steps": 52,
+  "cpu_s": 1337.0,
+  "wall_s": 1615.0,
+  "peak_mib": 4210.0,
+  "seconds": {
+   "sand spreading": 111.9,
+   "sand drift": 64.86,
+   "soil creep": 572.0,
+   "landslides": 128.9,
+   "rivers": 141.2,
+   "beach line": 68.71,
+   "mesh, once": 93.15,
+   "everything else": 156.7
+  },
+  "passes": [
+   16.0,
+   10.0,
+   17.0,
+   22.0,
+   31.0,
+   40.0,
+   43.0
+  ],
+  "creep_steps": 120,
+  "blocked_m3": 40980000.0,
+  "delivered_m3": 1135000000.0,
+  "shore": {
+   "coast_km": 2.016,
+   "land_ha": 138.2,
+   "shore_3m": 1.907,
+   "shore_10m": 1.605,
+   "shore_20m": 1.45,
+   "shore_40m": 1.239,
+   "shore_80m": 1.142,
+   "islets": 0.9923,
+   "stacks": 0.0,
+   "inlets_20m": 6.946,
+   "points_20m": 4.465,
+   "inlets_40m": 0.9923,
+   "points_40m": 1.488,
+   "inlets_80m": 0.4961,
+   "points_80m": 1.985,
+   "cliff_5_in_10": 0.4949,
+   "cliff_10_in_20": 0.5268,
+   "cliff_10_in_45": 0.758,
+   "cliff_20_in_20": 0.1919,
+   "steep_30": 0.1795,
+   "steep_45": 0.1013,
+   "steep_60": 0.07339,
+   "steep_70": 0.02868,
+   "flat_rim": 9.749,
+   "gullies_10": 0.0,
+   "gullies_30": 0.0,
+   "pools": 44.65,
+   "rough2_0": 0.00633,
+   "rough2_10": 0.01436,
+   "rough2_20": 0.02771,
+   "rough2_30": 0.03493,
+   "rough2_40": 0.1226,
+   "rough10_0": 0.1443,
+   "rough10_10": 0.3575,
+   "rough10_20": 0.6729,
+   "rough10_30": 0.6508,
+   "rough10_40": 2.91
+  },
+  "split": {
+   "ended": {
+    "km": 1.999,
+    "islets": [
+     0.0,
+     6.003
+    ],
+    "stacks": [
+     0.0,
+     1.501
+    ],
+    "inlets_20m": [
+     0.0,
+     8.504
+    ],
+    "points_20m": [
+     0.0,
+     8.004
+    ],
+    "inlets_40m": [
+     0.0,
+     2.001
+    ],
+    "points_40m": [
+     0.5002,
+     2.001
+    ],
+    "shore_rock": 0.1139,
+    "shore_loose_m": 1.312,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.016,
+    "islets": [
+     0.0,
+     0.9923
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     6.946
+    ],
+    "points_20m": [
+     0.0,
+     4.465
+    ],
+    "inlets_40m": [
+     0.0,
+     0.9923
+    ],
+    "points_40m": [
+     0.4961,
+     0.9923
+    ],
+    "shore_rock": 0.08798,
+    "shore_loose_m": 1.097,
+    "moved_m3": 201300.0
+   },
+   "no_roots": {
+    "km": 2.016,
+    "islets": [
+     0.0,
+     0.9923
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     6.946
+    ],
+    "points_20m": [
+     0.0,
+     4.465
+    ],
+    "inlets_40m": [
+     0.0,
+     0.9923
+    ],
+    "points_40m": [
+     0.4961,
+     0.9923
+    ],
+    "shore_rock": 0.08804,
+    "shore_loose_m": 1.086,
+    "moved_m3": 991600.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.373,
+   "stream_1": 5.008,
+   "stream_8": 1.808,
+   "stream_30": 1.589,
+   "falls45_3m": 17,
+   "falls45_10m": 13,
+   "falls45_30m": 5,
+   "falls45_sea": 6,
+   "falls45_top": 98.66,
+   "falls45_8Ls": 3,
+   "falls45_small": 4,
+   "falls60_3m": 17,
+   "falls60_10m": 9,
+   "falls60_30m": 3,
+   "falls60_sea": 6,
+   "falls60_top": 36.85,
+   "falls60_8Ls": 3,
+   "falls60_small": 8,
+   "ponds": 170.4,
+   "pond_ha": 4.567,
+   "beach_share": 0.8986,
+   "beaches": 22,
+   "beach_len": 67.0,
+   "rock_platform_m": 62.38,
+   "sand_flat_m": 46.26,
+   "bare_rock": 0.3027,
+   "bare_steep": 0.2251,
+   "soil_m": 0.9351,
+   "sand_Mm3": 13.76,
+   "rock_mean_m": 48.8,
+   "rock_start_m": 47.27,
+   "land_mean_m": 142.0,
+   "land_p90_m": 374.3,
+   "land_p10_m": 3.852
+  }
+ },
+ "m10-2": {
+  "spacing_m": 2,
+  "draw": 2,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "adapted",
+  "solver": "grouped",
+  "points": 1999758,
+  "steps": 52,
+  "cpu_s": 1258.0,
+  "wall_s": 1343.0,
+  "peak_mib": 4130.0,
+  "seconds": {
+   "sand spreading": 123.4,
+   "sand drift": 68.11,
+   "soil creep": 521.8,
+   "landslides": 120.8,
+   "rivers": 134.3,
+   "beach line": 72.94,
+   "mesh, once": 72.46,
+   "everything else": 144.6
+  },
+  "passes": [
+   12.0,
+   9.0,
+   15.0,
+   17.0,
+   37.0,
+   53.0,
+   45.0
+  ],
+  "creep_steps": 120,
+  "blocked_m3": 28300000.0,
+  "delivered_m3": 1138000000.0,
+  "shore": {
+   "coast_km": 2.059,
+   "land_ha": 139.6,
+   "shore_3m": 2.114,
+   "shore_10m": 1.794,
+   "shore_20m": 1.527,
+   "shore_40m": 1.291,
+   "shore_80m": 1.124,
+   "islets": 2.914,
+   "stacks": 0.0,
+   "inlets_20m": 5.827,
+   "points_20m": 5.342,
+   "inlets_40m": 1.457,
+   "points_40m": 2.914,
+   "inlets_80m": 0.9712,
+   "points_80m": 1.457,
+   "cliff_5_in_10": 0.4253,
+   "cliff_10_in_20": 0.4186,
+   "cliff_10_in_45": 0.6189,
+   "cliff_20_in_20": 0.2073,
+   "steep_30": 0.1675,
+   "steep_45": 0.0956,
+   "steep_60": 0.05778,
+   "steep_70": 0.02156,
+   "flat_rim": 11.62,
+   "gullies_10": 0.4856,
+   "gullies_30": 0.0,
+   "pools": 47.59,
+   "rough2_0": 0.007896,
+   "rough2_10": 0.0173,
+   "rough2_20": 0.02646,
+   "rough2_30": 0.03648,
+   "rough2_40": 0.131,
+   "rough10_0": 0.184,
+   "rough10_10": 0.4263,
+   "rough10_20": 0.6329,
+   "rough10_30": 0.6905,
+   "rough10_40": 2.896
+  },
+  "split": {
+   "ended": {
+    "km": 2.053,
+    "islets": [
+     0.0,
+     5.359
+    ],
+    "stacks": [
+     0.0,
+     0.9743
+    ],
+    "inlets_20m": [
+     0.0,
+     5.359
+    ],
+    "points_20m": [
+     0.4872,
+     7.307
+    ],
+    "inlets_40m": [
+     0.0,
+     2.923
+    ],
+    "points_40m": [
+     0.4872,
+     3.897
+    ],
+    "shore_rock": 0.08761,
+    "shore_loose_m": 1.622,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.059,
+    "islets": [
+     0.0,
+     2.914
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.827
+    ],
+    "points_20m": [
+     0.4856,
+     4.856
+    ],
+    "inlets_40m": [
+     0.0,
+     1.457
+    ],
+    "points_40m": [
+     0.0,
+     2.914
+    ],
+    "shore_rock": 0.0602,
+    "shore_loose_m": 1.275,
+    "moved_m3": 232700.0
+   },
+   "no_roots": {
+    "km": 2.059,
+    "islets": [
+     0.0,
+     2.913
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.827
+    ],
+    "points_20m": [
+     0.4856,
+     4.37
+    ],
+    "inlets_40m": [
+     0.0,
+     1.457
+    ],
+    "points_40m": [
+     0.0,
+     2.913
+    ],
+    "shore_rock": 0.06008,
+    "shore_loose_m": 1.259,
+    "moved_m3": 1015000.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.388,
+   "stream_1": 5.063,
+   "stream_8": 2.028,
+   "stream_30": 1.796,
+   "falls45_3m": 18,
+   "falls45_10m": 12,
+   "falls45_30m": 6,
+   "falls45_sea": 9,
+   "falls45_top": 74.05,
+   "falls45_8Ls": 1,
+   "falls45_small": 6,
+   "falls60_3m": 17,
+   "falls60_10m": 9,
+   "falls60_30m": 4,
+   "falls60_sea": 7,
+   "falls60_top": 35.76,
+   "falls60_8Ls": 1,
+   "falls60_small": 8,
+   "ponds": 211.1,
+   "pond_ha": 2.719,
+   "beach_share": 0.9343,
+   "beaches": 29,
+   "beach_len": 42.0,
+   "rock_platform_m": 57.7,
+   "sand_flat_m": 42.05,
+   "bare_rock": 0.2974,
+   "bare_steep": 0.2276,
+   "soil_m": 1.022,
+   "sand_Mm3": 15.23,
+   "rock_mean_m": 48.67,
+   "rock_start_m": 47.29,
+   "land_mean_m": 140.9,
+   "land_p90_m": 373.6,
+   "land_p10_m": 6.933
+  }
+ },
+ "n04-0": {
+  "spacing_m": 5,
+  "draw": 0,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": false,
+  "rules": "unchanged",
+  "solver": "engine",
+  "points": 1034565,
+  "steps": 52,
+  "cpu_s": 412.0,
+  "wall_s": 438.5,
+  "peak_mib": 2118.0,
+  "seconds": {
+   "sand spreading": 82.79,
+   "sand drift": 83.41,
+   "soil creep": 9.166,
+   "landslides": 33.71,
+   "rivers": 64.57,
+   "beach line": 7.298,
+   "mesh, once": 50.07,
+   "everything else": 80.97
+  },
+  "passes": [
+   33.0,
+   36.0,
+   43.0,
+   44.0,
+   186.0,
+   299.0,
+   202.0
+  ],
+  "creep_steps": 1,
+  "blocked_m3": 9848000.0,
+  "delivered_m3": 1159000000.0,
+  "shore": {
+   "coast_km": 2.345,
+   "land_ha": 128.2,
+   "shore_3m": 1.872,
+   "shore_10m": 1.633,
+   "shore_20m": 1.453,
+   "shore_40m": 1.284,
+   "shore_80m": 1.098,
+   "islets": 1.706,
+   "stacks": 0.0,
+   "inlets_20m": 5.97,
+   "points_20m": 3.838,
+   "inlets_40m": 0.4264,
+   "points_40m": 2.558,
+   "inlets_80m": 0.0,
+   "points_80m": 1.279,
+   "cliff_5_in_10": 0.5299,
+   "cliff_10_in_20": 0.5566,
+   "cliff_10_in_45": 0.864,
+   "cliff_20_in_20": 0.1341,
+   "steep_30": 0.3092,
+   "steep_45": 0.1221,
+   "steep_60": 0.07669,
+   "steep_70": 0.03092,
+   "flat_rim": 2.873,
+   "gullies_10": 1.279,
+   "gullies_30": 0.0,
+   "pools": 18.34,
+   "rough2_0": 0.2353,
+   "rough2_10": 0.2963,
+   "rough2_20": 0.1577,
+   "rough2_30": 0.05359,
+   "rough2_40": 0.1094,
+   "rough10_0": 0.6098,
+   "rough10_10": 1.106,
+   "rough10_20": 1.255,
+   "rough10_30": 1.159,
+   "rough10_40": 2.592
+  },
+  "split": {
+   "ended": {
+    "km": 2.437,
+    "islets": [
+     0.0,
+     3.693
+    ],
+    "stacks": [
+     0.0,
+     3.283
+    ],
+    "inlets_20m": [
+     0.0,
+     6.976
+    ],
+    "points_20m": [
+     1.231,
+     4.924
+    ],
+    "inlets_40m": [
+     0.0,
+     2.052
+    ],
+    "points_40m": [
+     1.231,
+     3.283
+    ],
+    "shore_rock": 0.234,
+    "shore_loose_m": 1.004,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.345,
+    "islets": [
+     0.0,
+     1.706
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.97
+    ],
+    "points_20m": [
+     0.8528,
+     2.985
+    ],
+    "inlets_40m": [
+     0.4264,
+     0.0
+    ],
+    "points_40m": [
+     1.279,
+     1.279
+    ],
+    "shore_rock": 0.2007,
+    "shore_loose_m": 0.9212,
+    "moved_m3": 91570.0
+   },
+   "no_roots": {
+    "km": 2.345,
+    "islets": [
+     0.0,
+     1.706
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     5.543
+    ],
+    "points_20m": [
+     0.8528,
+     2.985
+    ],
+    "inlets_40m": [
+     0.4264,
+     0.0
+    ],
+    "points_40m": [
+     1.279,
+     1.279
+    ],
+    "shore_rock": 0.195,
+    "shore_loose_m": 0.9186,
+    "moved_m3": 2118000.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.255,
+   "stream_1": 5.256,
+   "stream_8": 1.815,
+   "stream_30": 1.691,
+   "falls45_3m": 20,
+   "falls45_10m": 14,
+   "falls45_30m": 5,
+   "falls45_sea": 6,
+   "falls45_top": 169.1,
+   "falls45_8Ls": 1,
+   "falls45_small": 6,
+   "falls60_3m": 15,
+   "falls60_10m": 13,
+   "falls60_30m": 3,
+   "falls60_sea": 6,
+   "falls60_top": 63.84,
+   "falls60_8Ls": 1,
+   "falls60_small": 2,
+   "ponds": 895.7,
+   "pond_ha": 5.866,
+   "beach_share": 0.7805,
+   "beaches": 40,
+   "beach_len": 35.0,
+   "rock_platform_m": 71.6,
+   "sand_flat_m": 44.5,
+   "bare_rock": 0.2706,
+   "bare_steep": 0.2477,
+   "soil_m": 0.7806,
+   "sand_Mm3": 14.92,
+   "rock_mean_m": 48.48,
+   "rock_start_m": 47.28,
+   "land_mean_m": 155.3,
+   "land_p90_m": 381.0,
+   "land_p10_m": 12.27
+  }
+ },
+ "o04-0": {
+  "spacing_m": 5,
+  "draw": 0,
+  "rock": "today",
+  "step": 1.0,
+  "settle_every_step": false,
+  "carried": true,
+  "rules": "adapted",
+  "solver": "grouped",
+  "points": 1034565,
+  "steps": 52,
+  "cpu_s": 349.2,
+  "wall_s": 351.4,
+  "peak_mib": 2463.0,
+  "seconds": {
+   "sand spreading": 41.35,
+   "sand drift": 55.29,
+   "soil creep": 22.47,
+   "landslides": 31.72,
+   "rivers": 61.67,
+   "beach line": 8.188,
+   "mesh, once": 47.29,
+   "everything else": 81.2
+  },
+  "passes": [
+   14.0,
+   10.0,
+   13.0,
+   21.0,
+   21.0,
+   39.0,
+   29.0
+  ],
+  "creep_steps": 20,
+  "blocked_m3": 214000.0,
+  "delivered_m3": 1147000000.0,
+  "shore": {
+   "coast_km": 2.3,
+   "land_ha": 137.8,
+   "shore_3m": 1.829,
+   "shore_10m": 1.639,
+   "shore_20m": 1.465,
+   "shore_40m": 1.29,
+   "shore_80m": 1.114,
+   "islets": 0.4349,
+   "stacks": 0.0,
+   "inlets_20m": 3.044,
+   "points_20m": 3.479,
+   "inlets_40m": 2.609,
+   "points_40m": 3.914,
+   "inlets_80m": 0.4349,
+   "points_80m": 1.739,
+   "cliff_5_in_10": 0.4829,
+   "cliff_10_in_20": 0.3871,
+   "cliff_10_in_45": 0.6326,
+   "cliff_20_in_20": 0.1551,
+   "steep_30": 0.1915,
+   "steep_45": 0.1237,
+   "steep_60": 0.08541,
+   "steep_70": 0.03334,
+   "flat_rim": 12.12,
+   "gullies_10": 0.0,
+   "gullies_30": 0.0,
+   "pools": 23.05,
+   "rough2_0": 0.007251,
+   "rough2_10": 0.01527,
+   "rough2_20": 0.02597,
+   "rough2_30": 0.03225,
+   "rough2_40": 0.1135,
+   "rough10_0": 0.1556,
+   "rough10_10": 0.3979,
+   "rough10_20": 0.6078,
+   "rough10_30": 0.6546,
+   "rough10_40": 2.671
+  },
+  "split": {
+   "ended": {
+    "km": 2.298,
+    "islets": [
+     0.0,
+     0.4352
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     3.046
+    ],
+    "points_20m": [
+     0.8703,
+     2.611
+    ],
+    "inlets_40m": [
+     0.0,
+     3.481
+    ],
+    "points_40m": [
+     1.305,
+     2.611
+    ],
+    "shore_rock": 0.241,
+    "shore_loose_m": 1.104,
+    "moved_m3": 0.0
+   },
+   "settled": {
+    "km": 2.3,
+    "islets": [
+     0.0,
+     0.4349
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     3.044
+    ],
+    "points_20m": [
+     0.8697,
+     2.609
+    ],
+    "inlets_40m": [
+     0.0,
+     2.609
+    ],
+    "points_40m": [
+     1.305,
+     2.609
+    ],
+    "shore_rock": 0.1839,
+    "shore_loose_m": 1.078,
+    "moved_m3": 47140.0
+   },
+   "no_roots": {
+    "km": 2.3,
+    "islets": [
+     0.0,
+     0.4349
+    ],
+    "stacks": [
+     0.0,
+     0.0
+    ],
+    "inlets_20m": [
+     0.0,
+     3.044
+    ],
+    "points_20m": [
+     0.8697,
+     2.609
+    ],
+    "inlets_40m": [
+     0.0,
+     2.609
+    ],
+    "points_40m": [
+     1.305,
+     2.609
+    ],
+    "shore_rock": 0.1837,
+    "shore_loose_m": 1.077,
+    "moved_m3": 564200.0
+   }
+  },
+  "ground": {
+   "land_km2": 1.362,
+   "stream_1": 4.979,
+   "stream_8": 2.198,
+   "stream_30": 1.677,
+   "falls45_3m": 18,
+   "falls45_10m": 14,
+   "falls45_30m": 10,
+   "falls45_sea": 6,
+   "falls45_top": 123.7,
+   "falls45_8Ls": 1,
+   "falls45_small": 4,
+   "falls60_3m": 9,
+   "falls60_10m": 9,
+   "falls60_30m": 6,
+   "falls60_sea": 5,
+   "falls60_top": 63.83,
+   "falls60_8Ls": 0,
+   "falls60_small": 0,
+   "ponds": 58.0,
+   "pond_ha": 1.62,
+   "beach_share": 0.7815,
+   "beaches": 13,
+   "beach_len": 56.0,
+   "rock_platform_m": 58.23,
+   "sand_flat_m": 40.37,
+   "bare_rock": 0.2794,
+   "bare_steep": 0.2228,
+   "soil_m": 0.7903,
+   "sand_Mm3": 14.14,
+   "rock_mean_m": 48.4,
+   "rock_start_m": 47.28,
+   "land_mean_m": 142.3,
+   "land_p90_m": 374.3,
+   "land_p10_m": 5.051
+  }
+ }
+}

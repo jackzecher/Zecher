@@ -1,0 +1,27 @@
+coast km                               found    1.799  true    1.800  ok
+crooked 3 m                            found    1.000  true    1.000  ok
+crooked 40 m                           found    1.000  true    1.000  ok
+10 m rise within 20 m                  found    0.511  true    0.500  ok
+5 m in 10 m                            found    0.506  true    0.500  ok
+20 m in 20 m                           found    0.000  true    0.000  ok
+islets                                 found    0.000  true    0.000  ok
+stacks                                 found    0.000  true    0.000  ok
+inlets_20m                             found    0.000  true    0.000  ok
+inlets_80m                             found    0.000  true    0.000  ok
+points_20m                             found    0.000  true    0.000  ok
+points_80m                             found    0.000  true    0.000  ok
+gullies_10                             found    0.000  true    0.000  ok
+pools                                  found    0.000  true    0.000  ok
+islets                                 found    5.000  true    5.000  ok
+stacks                                 found    3.000  true    3.000  ok
+inlets under 20 m                      found    2.000  true    2.000  ok
+points under 20 m                      found    1.000  true    1.000  ok
+gullies, the flooded cut is an inlet   found    3.000  true    3.000  ok
+pools                                  found    4.000  true    4.000  ok
+wrong: 0
+held at 1 m: largest change 1.9e-09 m
+held at  1.85 m: average height off by 0.0000 m, rock volume 1366 of 1360 m3, its top 10.0 of 10 m
+held at  4.62 m: average height off by 0.0001 m, rock volume 1356 of 1360 m3, its top 9.4 of 10 m
+held at  9.23 m: average height off by 0.0002 m, rock volume 1358 of 1360 m3, its top -0.1 of 10 m
+held at 18.46 m: average height off by 0.0008 m, rock volume 1361 of 1360 m3, its top -4.2 of 10 m
+coarser points: ok
