@@ -51,6 +51,29 @@ def view(s):
     peaks=read(path/f'{s}-summits.json')
     if main!=peaks['terrain']:raise ValueError('mixed summit survey')
     result=peaks['results']['central']
+    vly=read(path/f'{s}-valleys.json')
+    carry=read(path/f'{s}-carry.json')
+    pair=read(path/f'{s}-pair.json')
+    if (not main==vly['terrain']==carry['terrain'] or carry['source_ledger']!=t['ledger']
+       or vly['peaks']!=hashlib.sha256((path/f'{s}-summits.json').read_bytes()).hexdigest()
+       or pair['survey']['original']!=a['mixed']):
+        raise ValueError('valley or water inputs')
+    cols=vly['saddles']
+    catch=vly['basins']['marine_exits']
+    rain=vly['climate']
+    drier,wetter=(rain[key]['all'] for key in ('drier','wetter'))
+    if (catch['0.0']['n']!=t['mouths'] or cols['peaks']!=result['n'] or
+        vly['basins']['nested']['8']['0.0']['n']!=links['junctions'] or
+        rain['all']['all']['channels']['8']['edges']!=links['edges'] or
+        carry['years']['3']['full']['mixed']!=basins['fills_and_empties']['n']):
+        raise ValueError('cross-check')
+    def valley(k,value,measure,limit):put(k,value,measure,limit,'-valleys')
+    valley(3,amount(cols['ordinary'],cols['cols']),'Key cols with two lower and two upper arcs','[Summit group joins](VALLEYS.md). No range classification')
+    valley(6,f"{drier['loose_m']:.2f} · {wetter['loose_m']:.2f} m",'Mean loose depth, drier and wetter quarters','Unequal elevations and slopes')
+    valley(10,f"{catch['1.0']['n']} · {vly['basins']['nested']['8']['1.0']['n']}",'Outlet and nested catchments ≥1 km²','Nested at exposed 8 L/s junctions. Areas overlap')
+    valley(11,f"{drier['channels']['8']['km_per_km2']:.2f} · {wetter['channels']['8']['km_per_km2']:.2f}",'Channel density in drier and wetter quarters, km/km²','Annual, area-weighted rainfall quarters, including ties')
+    valley(16,amount(cols['counts']['8_50']['distinct'],cols['eligible']),'Exposed major cols descending 50 m to two separate streams','[Paired descent](VALLEYS.md) before any interruption')
+    valley(25,f"{vly['scars']['zero']['m2']/1.e4:.2f} · {vly['scars']['older']['2000']['m2']/1.e4:.2f} ha",'Deep failures in last step and earlier within 2,000 years','Last failure clock. No scarp visibility test')
     put(4,f"{result['n']} peaks · {result['range_m']:.1f} m span",'Summits with ≥150 m prominence','[Comparison on eleven Scottish islands](PROMINENCE.md). No matched elevation sample','-summits')
     put(5,f"{a['grid20']['lowland_largest_km2']:.2f} km²",'Largest 20 m lowland patch','Narrow shore strips unclassified')
     space(8,f"{g['coast']['exposed']-1}",'Exposed nonmarine components beyond largest','Includes tiny fragments. No reef or peninsula identification')
@@ -72,10 +95,11 @@ def view(s):
     space(100,amount(g['pools']['varying'],g['pools']['any_rock']),'Thin-cover vertices crossing the waterline','Inside spill footprints. No resolved rock shape')
     stream(101,amount(p['multi8']['n'],h['n']),'Large basins with multiple simultaneous incoming links','Adjacent inputs may enter the same physical mouth')
     stream(102,amount(basins['any_spill']['n'],water['n']),'Basins with actual release at modeled sill','One sill per basin by model design')
-    stream(105,amount(basins['fills_and_empties']['n'],water['n']),'Basins with both dry and wet dates','No proof of a repeating seasonal cycle')
+    put(105,amount(carry['across_three_years']['full']['mixed_each_year'],water['n']),'Basins with both dry and wet dates in each of years 3–5','[Repeated changes](CARRY.md) on the same map. Seasonality unverified','-carry')
     stream(140,amount(t['outlet30'],t['mouths']),'Terrestrial exits carrying ≥30 L/s annual mean','Edges are not independent river systems')
     put(166,f"{100*v['grass20']['largest_km2']:.2f} ha",'Largest patch of lowland grass at 20 m','Potential grass ≥50%, eight neighbors')
-    put(167,f"{a['mixed']['gentle']['largest_km2']:.2f} km²",'Largest connected gentle patch in original mixed test','No cliff contact or walkability claim')
+    close=pair['survey']['any_pair']
+    put(167,f"{close['plan_m']:.0f} m · {close['dry_route']['length_m']:.0f} m",'Nearest qualifying gentle and steep ground, plan and terrain path','[60 m survey](PAIRING.md). No cliff contact or access proof','-pair')
     put('A03',f"{100*v['grass20']['largest_four_neighbor_km2']:.2f} ha",'Largest lowland grass patch with four neighbors','Stricter contact only. No access survey')
     put('A04',f"{100*v['fractions']['forest']:.1f}% · {100*v['fractions']['shrub']:.1f}%",'Potential forest and shrub shares in gentle lowlands','No shadow validation')
     put('A11',f"{a['mobile']['hydraulic']['exports_m3yr']['land_seepage']/1.e6:.2f} million m³",'Annual modeled land seepage','Does not locate distinct springs or losing reaches')
@@ -97,7 +121,7 @@ def render():
        '',
        '**One external island count. No verified generator probabilities for the 176 rows.** [Summits at different heights](PROMINENCE.md) occur on 5/11 Scottish islands in the fixed size band, 5/7 if the highest point reaches 150 m. Both development islands are much taller than the comparison group. The two development islands were reused across experiments. No matched independent population, detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.',
        '',
-       'Read the first number of a fraction as cases meeting the stated observation and the second as eligible cases. The exposed stream map uses 8 L/s annual mean unless marked otherwise. A junction needs at least two incoming and one outgoing mapped links. Daily supply uses the same threshold for each arm. Large basins have at least one hectare of horizontal area at spill. Daily observations use the full-start third year, with 365 dates. See the [initial-state test](WATER_YEAR.md) before extrapolating.',
+       'Read the first number of a fraction as cases meeting the stated observation and the second as eligible cases. The exposed stream map uses 8 L/s annual mean unless marked otherwise. A junction needs at least two incoming and one outgoing mapped links. Daily supply uses the same threshold for each arm. Large basins have at least one hectare of horizontal area at spill. Daily observations use the full-start third year, with 365 dates, except the explicit three-year repeat for seasonal ponds. See the [initial-state test](WATER_YEAR.md) before extrapolating.',
        '',
        '## Both islands by original ID',
        '',
@@ -114,7 +138,7 @@ def render():
         result.append(f'| {title(row)} | {x[1]} | [{x[0]}]({x[3]}) | [{y[0]}]({y[3]}) | {note} |')
     result.extend(['','The earlier G14 inventory had no new evidence for IDs '+', '.join(new)+'.',
        '',
-       '**Initial water matters.** The largest 281115 lake spills on all 365 dates when initialized full and on none when initialized empty. The number of exposed stations meeting 30 L/s on every date changes from 2,413 to 2,344. See the [paired full and empty series](i4/281115-year.json) and [opportunity checks](i4/281115-clearance.json) before interpreting any full-start value.',
+       '**Initial water matters.** In year three the largest 281115 lake spills on all 365 dates when initialized full and on none when initialized empty. [Years four and five](CARRY.md) test how long this difference lasts. The number of exposed stations meeting 30 L/s on every date changes from 2,413 to 2,344. See the [paired full and empty series](i4/281115-year.json) and [opportunity checks](i4/281115-clearance.json) before interpreting any full-start value.',
        '','## Remaining geographic rows','',
        'This survey makes no new numerical observation for the rows below. The last column preserves the earlier evidence type for lookup. Earlier trials use different models or supports and are kept out of the paired counts.',
        '','| ID | Required feature | Earlier evidence |','|---|---|---|'])

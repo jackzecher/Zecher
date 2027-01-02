@@ -1,20 +1,26 @@
 # Island Skeleton · Development observations
 
-This [paired survey](FEATURES.md) adds observations for **26 of 176 geographic rows**, including 9 of the 95 for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. These counts describe measurement coverage. They carry no acceptance grade.
+This [paired survey](FEATURES.md) adds observations for **32 of 176 geographic rows**, including 10 of the 95 for which the [earlier G14 inventory](../coverage/README.md) recorded no new evidence. Each value below links to its raw report. These counts describe measurement coverage. They carry no acceptance grade.
 
 **One external island count. No verified generator probabilities for the 176 rows.** [Summits at different heights](PROMINENCE.md) occur on 5/11 Scottish islands in the fixed size band, 5/7 if the highest point reaches 150 m. Both development islands are much taller than the comparison group. The two development islands were reused across experiments. No matched independent population, detection audit or simultaneous equivalence test has been completed. A fraction below describes specific settings on one map. A missing test has no numerical value. Neither a positive proxy nor a measured zero establishes how often the requested feature occurs in nature.
 
-Read the first number of a fraction as cases meeting the stated observation and the second as eligible cases. The exposed stream map uses 8 L/s annual mean unless marked otherwise. A junction needs at least two incoming and one outgoing mapped links. Daily supply uses the same threshold for each arm. Large basins have at least one hectare of horizontal area at spill. Daily observations use the full-start third year, with 365 dates. See the [initial-state test](WATER_YEAR.md) before extrapolating.
+Read the first number of a fraction as cases meeting the stated observation and the second as eligible cases. The exposed stream map uses 8 L/s annual mean unless marked otherwise. A junction needs at least two incoming and one outgoing mapped links. Daily supply uses the same threshold for each arm. Large basins have at least one hectare of horizontal area at spill. Daily observations use the full-start third year, with 365 dates, except the explicit three-year repeat for seasonal ponds. See the [initial-state test](WATER_YEAR.md) before extrapolating.
 
 ## Both islands by original ID
 
 | ID | Required feature | Observation | 281115 | 321492 | Scope and limits |
 |---|---|---|---:|---:|---|
+| [3](../../SPEC.md#L234) | Mountain groups separated by valleys | Key cols with two lower and two upper arcs | [5 / 5](i4/281115-valleys.json) | [2 / 2](i4/321492-valleys.json) | [Summit group joins](VALLEYS.md). No range classification |
 | [4](../../SPEC.md#L235) | Prominent peaks at different heights | Summits with ≥150 m prominence | [6 peaks · 1309.8 m span](i4/281115-summits.json) | [3 peaks · 1146.2 m span](i4/321492-summits.json) | [Comparison on eleven Scottish islands](PROMINENCE.md). No matched elevation sample |
 | [5](../../SPEC.md#L236) | Broad lowlands and narrow coastal plains | Largest 20 m lowland patch | [33.94 km²](i4/281115.json) | [18.51 km²](i4/321492.json) | Narrow shore strips unclassified |
+| [6](../../SPEC.md#L237) | Regional terrain contrasts | Mean loose depth, drier and wetter quarters | [2.21 · 0.74 m](i4/281115-valleys.json) | [1.68 · 0.99 m](i4/321492-valleys.json) | Unequal elevations and slopes |
 | [8](../../SPEC.md#L239) | Peninsulas, offshore islands and exposed reefs | Exposed nonmarine components beyond largest | [55](i4/281115-spatial.json) | [52](i4/321492-spatial.json) | Includes tiny fragments. No reef or peninsula identification |
+| [10](../../SPEC.md#L241) | Distinct drainage basins | Outlet and nested catchments ≥1 km² | [24 · 166](i4/281115-valleys.json) | [23 · 95](i4/321492-valleys.json) | Nested at exposed 8 L/s junctions. Areas overlap |
+| [11](../../SPEC.md#L242) | Wet and dry regions with different drainage density | Channel density in drier and wetter quarters, km/km² | [1.41 · 2.33](i4/281115-valleys.json) | [1.43 · 2.89](i4/321492-valleys.json) | Annual, area-weighted rainfall quarters, including ties |
 | [12](../../SPEC.md#L243) | Large areas without significant rivers | Largest exposed patch over 1.5 km from a 500 L/s annual link | [37.21 km²](i4/281115-spatial.json) | [31.19 km²](i4/321492-spatial.json) | Lumped areas. Distance can cross water |
+| [16](../../SPEC.md#L254) | Passes and saddles | Exposed major cols descending 50 m to two separate streams | [3 / 5](i4/281115-valleys.json) | [2 / 2](i4/321492-valleys.json) | [Paired descent](VALLEYS.md) before any interruption |
 | [19](../../SPEC.md#L257) | Steep escarpments | Largest 60 m steep patch | [0.407 km²](i4/281115.json) | [1.404 km²](i4/321492.json) | No exposed face or break in grade inferred |
+| [25](../../SPEC.md#L263) | Landslide scars | Deep failures in last step and earlier within 2,000 years | [7.01 · 36.44 ha](i4/281115-valleys.json) | [7.83 · 13.86 ha](i4/321492-valleys.json) | Last failure clock. No scarp visibility test |
 | [41](../../SPEC.md#L293) | Hundreds of tiny drainage channels | Starts in exposed annual stream network | [744](i4/281115-tributaries.json) | [547](i4/321492-tributaries.json) | A break at a pool restarts the count |
 | [42](../../SPEC.md#L294) | Tree-like branching | Junctions and maximum Strahler order | [386 · 4](i4/281115-tributaries.json) | [275 · 4](i4/321492-tributaries.json) | Single-receiver paths force branching |
 | [43](../../SPEC.md#L295) | Small streams merging into rivers | Junctions simultaneously supplied at least once | [386 / 386](i4/281115-tributaries.json) | [275 / 275](i4/321492-tributaries.json) | Two inputs and one output at the cutoff |
@@ -29,17 +35,17 @@ Read the first number of a fraction as cases meeting the stated observation and 
 | [100](../../SPEC.md#L373) | Partially submerged rock | Thin-cover vertices crossing the waterline | [0 / 1,144](i4/281115-spatial.json) | [0 / 3](i4/321492-spatial.json) | Inside spill footprints. No resolved rock shape |
 | [101](../../SPEC.md#L374) | Multiple tributaries | Large basins with multiple simultaneous incoming links | [14 / 14](i4/281115-tributaries.json) | [13 / 16](i4/321492-tributaries.json) | Adjacent inputs may enter the same physical mouth |
 | [102](../../SPEC.md#L375) | Single overflow outlet | Basins with actual release at modeled sill | [437 / 437](i4/281115-tributaries.json) | [332 / 332](i4/321492-tributaries.json) | One sill per basin by model design |
-| [105](../../SPEC.md#L378) | Seasonal ponds | Basins with both dry and wet dates | [48 / 437](i4/281115-tributaries.json) | [41 / 332](i4/321492-tributaries.json) | No proof of a repeating seasonal cycle |
+| [105](../../SPEC.md#L378) | Seasonal ponds | Basins with both dry and wet dates in each of years 3–5 | [44 / 437](i4/281115-carry.json) | [34 / 332](i4/321492-carry.json) | [Repeated changes](CARRY.md) on the same map. Seasonality unverified |
 | [140](../../SPEC.md#L427) | River mouths | Terrestrial exits carrying ≥30 L/s annual mean | [40 / 4,151](i4/281115-tributaries.json) | [40 / 3,519](i4/321492-tributaries.json) | Edges are not independent river systems |
 | [166](../../SPEC.md#L474) | Grassland | Largest patch of lowland grass at 20 m | [5.88 ha](i4/281115.json) | [4.04 ha](i4/321492.json) | Potential grass ≥50%, eight neighbors |
-| [167](../../SPEC.md#L475) | Connected gentle land alongside steep cliffs | Largest connected gentle patch in original mixed test | [36.80 km²](i4/281115.json) | [19.93 km²](i4/321492.json) | No cliff contact or walkability claim |
+| [167](../../SPEC.md#L475) | Connected gentle land alongside steep cliffs | Nearest qualifying gentle and steep ground, plan and terrain path | [300 m · 333 m](i4/281115-pair.json) | [134 m · 168 m](i4/321492-pair.json) | [60 m survey](PAIRING.md). No cliff contact or access proof |
 | [A03](../../SPEC.md#L484) | Unconfined lowland meadows | Largest lowland grass patch with four neighbors | [4.92 ha](i4/281115.json) | [3.84 ha](i4/321492.json) | Stricter contact only. No access survey |
 | [A04](../../SPEC.md#L485) | Forest, shrubland and open woodland | Potential forest and shrub shares in gentle lowlands | [43.3% · 23.7%](i4/281115.json) | [34.3% · 28.6%](i4/321492.json) | No shadow validation |
 | [A11](../../SPEC.md#L492) | Groundwater seeps and losing reaches | Annual modeled land seepage | [114.59 million m³](i4/281115.json) | [77.17 million m³](i4/321492.json) | Does not locate distinct springs or losing reaches |
 
-The earlier G14 inventory had no new evidence for IDs 8, 12, 42, 68, 75, 96, 99, 100, 101.
+The earlier G14 inventory had no new evidence for IDs 16, 8, 12, 42, 68, 75, 96, 99, 100, 101.
 
-**Initial water matters.** The largest 281115 lake spills on all 365 dates when initialized full and on none when initialized empty. The number of exposed stations meeting 30 L/s on every date changes from 2,413 to 2,344. See the [paired full and empty series](i4/281115-year.json) and [opportunity checks](i4/281115-clearance.json) before interpreting any full-start value.
+**Initial water matters.** In year three the largest 281115 lake spills on all 365 dates when initialized full and on none when initialized empty. [Years four and five](CARRY.md) test how long this difference lasts. The number of exposed stations meeting 30 L/s on every date changes from 2,413 to 2,344. See the [paired full and empty series](i4/281115-year.json) and [opportunity checks](i4/281115-clearance.json) before interpreting any full-start value.
 
 ## Remaining geographic rows
 
@@ -49,16 +55,11 @@ This survey makes no new numerical observation for the rows below. The last colu
 |---|---|---|
 | [1](../../SPEC.md#L232) | Irregular, asymmetric outline | inspection |
 | [2](../../SPEC.md#L233) | Dominant range and secondary branches | inspection |
-| [3](../../SPEC.md#L234) | Mountain groups separated by valleys | proxy |
-| [6](../../SPEC.md#L237) | Regional terrain contrasts | proxy |
 | [7](../../SPEC.md#L238) | Ranges reaching the ocean | none |
 | [9](../../SPEC.md#L240) | Deep inlets and sheltered bays | none |
-| [10](../../SPEC.md#L241) | Distinct drainage basins | proxy |
-| [11](../../SPEC.md#L242) | Wet and dry regions with different drainage density | proxy |
 | [13](../../SPEC.md#L251) | Jagged peaks | inspection |
 | [14](../../SPEC.md#L252) | Long continuous ridgelines | none |
 | [15](../../SPEC.md#L253) | Knife-edge ridges | proxy |
-| [16](../../SPEC.md#L254) | Passes and saddles | none |
 | [17](../../SPEC.md#L255) | Broad mountain shoulders | inspection |
 | [18](../../SPEC.md#L256) | Bowl-shaped depressions | proxy |
 | [20](../../SPEC.md#L258) | Massive uninterrupted cliff faces | proxy |
@@ -66,7 +67,6 @@ This survey makes no new numerical observation for the rows below. The last colu
 | [22](../../SPEC.md#L260) | Isolated pinnacles | none |
 | [23](../../SPEC.md#L261) | Sloping plateaus with abrupt margins | none |
 | [24](../../SPEC.md#L262) | Avalanche chutes | experiment |
-| [25](../../SPEC.md#L263) | Landslide scars | proxy |
 | [26](../../SPEC.md#L264) | Debris fields below cliffs | experiment |
 | [27](../../SPEC.md#L265) | Seasonal and permanent snowfields | experiment |
 | [28](../../SPEC.md#L266) | Glaciers extending down selected valleys | proxy |

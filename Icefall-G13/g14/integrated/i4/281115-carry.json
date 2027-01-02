@@ -1,0 +1,321 @@
+{
+  "seed": 281115,
+  "terrain": "0ba1872d773cb50d43ae3f4ca2bdf15846d13e67db86c73bb469d6c3dd930964",
+  "network": "64164a87fb7d7b5ae4c03e7c0a375a7c5300c8c36a0a6e1c7dcac8a7ada6b65a",
+  "source_ledger": "1b8e91f705de802286f4709d50a2866bba506f7c1f695c33ca7b6e2942e91e76",
+  "restart": "ca0bd0d0cb981555c8373ed89195a468c80bcc680555022170dbe9f514dd8dbe",
+  "script": "56ecb6695b3d983e7107d24388aad02fada3dbed412746b27ab1f409a2f6c3ed",
+  "thresholds_Ls": [
+    0,
+    8,
+    30,
+    300
+  ],
+  "largest_basin": 239,
+  "observers": {},
+  "years": {
+    "3": {
+      "full": {
+        "minimum_m3": 109125473.16511399,
+        "maximum_m3": 110799920.98328792,
+        "mixed": 48,
+        "ever_empty": 48,
+        "mixed_hectare": 0,
+        "first": 10,
+        "end_m3": 109349164.97418419,
+        "all_days": [
+          16954,
+          5417,
+          2413,
+          213
+        ],
+        "any_day": [
+          29506,
+          23198,
+          22607,
+          11799
+        ],
+        "mouth_m3s": {
+          "minimum": 0.38203860808151596,
+          "p05": 0.49984000617026697,
+          "median": 1.7098540263802384,
+          "mean": 3.3559807704931015,
+          "p95": 11.75147151452924,
+          "maximum": 54.90221208371498
+        }
+      },
+      "empty": {
+        "minimum_m3": 63848288.87034251,
+        "maximum_m3": 100292195.03393747,
+        "mixed": 48,
+        "ever_empty": 48,
+        "mixed_hectare": 0,
+        "first": 10,
+        "end_m3": 100292195.03393747,
+        "all_days": [
+          16951,
+          5390,
+          2344,
+          157
+        ],
+        "any_day": [
+          29506,
+          23196,
+          22604,
+          11786
+        ],
+        "mouth_m3s": {
+          "minimum": 0.32580195490570263,
+          "p05": 0.37843631406001194,
+          "median": 1.077939841336866,
+          "mean": 2.2015946121375247,
+          "p95": 7.57573300798627,
+          "maximum": 38.63155480136242
+        }
+      },
+      "maximum_stock_gap_m3": 45399615.86446868,
+      "gauge_count": 29506
+    },
+    "4": {
+      "full": {
+        "minimum_m3": 109134328.4228756,
+        "maximum_m3": 110645248.99994403,
+        "mixed": 44,
+        "ever_empty": 44,
+        "mixed_hectare": 0,
+        "first": 10,
+        "end_m3": 109237537.86607753,
+        "all_days": [
+          17057,
+          5579,
+          2473,
+          273
+        ],
+        "any_day": [
+          29506,
+          23108,
+          22565,
+          11117
+        ],
+        "mouth_m3s": {
+          "minimum": 0.4226764747529629,
+          "p05": 0.571320911353701,
+          "median": 1.8192813599571935,
+          "mean": 3.9210911519428215,
+          "p95": 13.634931735386095,
+          "maximum": 45.1577834590223
+        },
+        "ever_spilled": 437,
+        "always_spilled": 315,
+        "largest_spill_days": 365,
+        "largest_first_spill": 1096
+      },
+      "empty": {
+        "minimum_m3": 100232405.73226936,
+        "maximum_m3": 110645248.99994403,
+        "mixed": 44,
+        "ever_empty": 44,
+        "mixed_hectare": 0,
+        "first": 10,
+        "end_m3": 109237537.86607753,
+        "all_days": [
+          17055,
+          5553,
+          2404,
+          157
+        ],
+        "any_day": [
+          29506,
+          23108,
+          22565,
+          11117
+        ],
+        "mouth_m3s": {
+          "minimum": 0.3627970734023396,
+          "p05": 0.5348741473625322,
+          "median": 1.6802964605585688,
+          "mean": 3.6338965191343884,
+          "p95": 12.83607692850106,
+          "maximum": 45.1577834590223
+        },
+        "ever_spilled": 437,
+        "always_spilled": 314,
+        "largest_spill_days": 314,
+        "largest_first_spill": 1147
+      },
+      "maximum_stock_gap_m3": 9000479.52616407,
+      "gauge_count": 29506,
+      "discharge_sha256": [
+        "597bf29097e2400b931c8e0870f564c4b6c672a7f6c7eb83136ed531f648c848",
+        "21bfa793baf224ed568ac7e19fa5d5f9a725b1bc52ed5fca4e85d46a8e995e03"
+      ],
+      "different_sites": 351,
+      "changed_gauge_days": [
+        30,
+        603,
+        1749,
+        2976
+      ],
+      "end_storage_gap_m3": 0.0,
+      "integrated_out_and_evap_gap_m3": 9056969.940246755
+    },
+    "5": {
+      "full": {
+        "minimum_m3": 109138687.51166125,
+        "maximum_m3": 110520919.86963268,
+        "mixed": 50,
+        "ever_empty": 50,
+        "mixed_hectare": 0,
+        "first": 10,
+        "end_m3": 109145855.47891812,
+        "all_days": [
+          16568,
+          5135,
+          2172,
+          332
+        ],
+        "any_day": [
+          29506,
+          22998,
+          22526,
+          10276
+        ],
+        "mouth_m3s": {
+          "minimum": 0.41214326910035554,
+          "p05": 0.5446506464452285,
+          "median": 1.7496766145404912,
+          "mean": 3.5554126760582583,
+          "p95": 12.361827015449498,
+          "maximum": 36.05691719840302
+        },
+        "ever_spilled": 437,
+        "always_spilled": 307,
+        "largest_spill_days": 365,
+        "largest_first_spill": 1461
+      },
+      "empty": {
+        "minimum_m3": 109138687.51166125,
+        "maximum_m3": 110520919.86963268,
+        "mixed": 50,
+        "ever_empty": 50,
+        "mixed_hectare": 0,
+        "first": 10,
+        "end_m3": 109145855.47891812,
+        "all_days": [
+          16568,
+          5135,
+          2172,
+          332
+        ],
+        "any_day": [
+          29506,
+          22998,
+          22526,
+          10276
+        ],
+        "mouth_m3s": {
+          "minimum": 0.41214326910035554,
+          "p05": 0.5446506464452285,
+          "median": 1.7496766145404912,
+          "mean": 3.5554126760582583,
+          "p95": 12.361827015449498,
+          "maximum": 36.05691719840302
+        },
+        "ever_spilled": 437,
+        "always_spilled": 307,
+        "largest_spill_days": 365,
+        "largest_first_spill": 1461
+      },
+      "maximum_stock_gap_m3": 0.0,
+      "gauge_count": 29506,
+      "discharge_sha256": [
+        "9647daf016c486b35a1fc39505c0468fdfc63cd13e4c0457e4c2084cd1cb82ab",
+        "9647daf016c486b35a1fc39505c0468fdfc63cd13e4c0457e4c2084cd1cb82ab"
+      ],
+      "different_sites": 0,
+      "changed_gauge_days": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "end_storage_gap_m3": 0.0,
+      "integrated_out_and_evap_gap_m3": 0.0
+    }
+  },
+  "across_three_years": {
+    "full": {
+      "mixed_each_year": 44,
+      "ever_mixed": 50,
+      "always_persistent": [
+        16473,
+        5059,
+        2162,
+        213
+      ],
+      "ever_persistent": [
+        17230,
+        5627,
+        2497,
+        332
+      ],
+      "lost_since_year3": [
+        421,
+        356,
+        251,
+        0
+      ],
+      "gained_since_year3": [
+        35,
+        74,
+        10,
+        119
+      ]
+    },
+    "empty": {
+      "mixed_each_year": 44,
+      "ever_mixed": 50,
+      "always_persistent": [
+        16470,
+        5032,
+        2093,
+        157
+      ],
+      "ever_persistent": [
+        17230,
+        5627,
+        2497,
+        332
+      ],
+      "lost_since_year3": [
+        421,
+        356,
+        251,
+        0
+      ],
+      "gained_since_year3": [
+        38,
+        101,
+        79,
+        175
+      ]
+    }
+  },
+  "equal_largest_since": 1189,
+  "equal_island_since": 1202,
+  "errors_m3": {
+    "full": 2.1242442471702816e-08,
+    "empty": 2.1242442471702816e-08,
+    "negative_storage_difference": 1.4551915228366852e-11,
+    "negative_flow_difference": 0.0,
+    "one_day_excess": 1.5366822481155396e-08,
+    "year_excess": 5.4016709327697754e-08
+  },
+  "ledger": "ed351f97ce656157131e01ef5e809a741674c4f55f76dabbd02929e4de8fab7a",
+  "files": {
+    "day1460.npz": "c16b79ad28b583700d3c3c776f930c1ff03cbd1d5523cbdb6b5e7626145e2d9a",
+    "day1825.npz": "91dd514dc625076a8a11e2f901440422810d83868a6929e8f20580a6dc6ec075",
+    "year4.npz": "e1870be6fa40f03977e277866cae1142afee3f53e97031942507b9715cd0143c",
+    "year5.npz": "ddb4b54c11f6327d699980a73a1ba05cf149f88b103b64dba0093048946e5e6f"
+  }
+}
