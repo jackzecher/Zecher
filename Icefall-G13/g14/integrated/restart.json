@@ -1,0 +1,412 @@
+[
+  {
+    "model": "I2",
+    "seed": 281115,
+    "input": "f703902566d091b0fb00fc30493338d980b7abbc418049c5806dd4bb99f570f0",
+    "control": "230d7efc2b649e66eb17c8b11b202369817a26503cec3bbd210624607878eba8",
+    "start": 730,
+    "stop_exclusive": 1095,
+    "days": 365,
+    "reproduced_ledger_sha256": "f1d4bc9014175e2566deaa8548b7ac98fe464062a4feeeb7066cfe4f4a4e11b9",
+    "restart_match": true,
+    "floor_m3": 5.666380721840863e-13,
+    "reverse_max_m3": 6.366462912410498e-12,
+    "original_raw_flags": [
+      0,
+      1436,
+      0,
+      966
+    ],
+    "assembled_aquifer": {
+      "raw": 18,
+      "after_control": 0,
+      "largest_m3": 1.885928213596344e-08,
+      "max_flagged_throughput_m3": 3.6294940933697092e-12,
+      "worst_flag_day": 797,
+      "worst_flags": {
+        "max_abs": 2.764863893389702e-10,
+        "count": 6,
+        "above_control": 0,
+        "flagged_largest_throughput": 3.5450872539890173e-12,
+        "flagged_largest_m3": 6.584429903718409e-15,
+        "worst_excess": [
+          79791,
+          -3.552713678800501e-15,
+          3.552713678800501e-15
+        ],
+        "terminal": 80495,
+        "account": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.552713678800501e-15
+        ]
+      },
+      "last_day": null
+    },
+    "assembled_whole": {
+      "raw": 0,
+      "after_control": 0,
+      "largest_m3": 9.546056389808655e-08,
+      "max_flagged_throughput_m3": 0.0,
+      "worst_flag_day": null,
+      "worst_flags": null,
+      "last_day": null
+    },
+    "end_aquifer": {
+      "raw": 1436,
+      "after_control": 928,
+      "largest_m3": 1.909211277961731e-08,
+      "max_flagged_throughput_m3": 1.728241834346512e-07,
+      "worst_flag_day": 879,
+      "worst_flags": {
+        "max_abs": 5.529727786779404e-10,
+        "count": 12,
+        "above_control": 12,
+        "flagged_largest_throughput": 1.6479825024697423e-08,
+        "flagged_largest_m3": 4.261329028433899e-10,
+        "worst_excess": [
+          79651,
+          4.261329028433899e-10,
+          2.9032805992608055e-09
+        ],
+        "terminal": 80332,
+        "account": [
+          0.0,
+          1.0956794155167487e-09,
+          1.1276398146976168e-09,
+          1.7756407845631888e-09,
+          -2.2337340865874467e-09
+        ]
+      },
+      "last_day": null
+    },
+    "end_whole": {
+      "raw": 966,
+      "after_control": 530,
+      "largest_m3": 9.546056389808655e-08,
+      "max_flagged_throughput_m3": 5.873471325287739e-08,
+      "worst_flag_day": 879,
+      "worst_flags": {
+        "max_abs": 1.1641532182693481e-09,
+        "count": 9,
+        "above_control": 9,
+        "flagged_largest_throughput": 1.6479825024697423e-08,
+        "flagged_largest_m3": 1.1773770760749628e-10,
+        "worst_excess": [
+          84519,
+          -1.1773770760749628e-10,
+          9.489006243440707e-10
+        ],
+        "terminal": 86209,
+        "account": [
+          0.0,
+          8.311629167365744e-10,
+          9.489006243440707e-10,
+          0.0,
+          0.0
+        ]
+      },
+      "last_day": null
+    }
+  },
+  {
+    "model": "I2",
+    "seed": 321492,
+    "input": "85e502253dad658918dc29591cd8dc6309e3956d38e58cee6ff34ba6a3d5221c",
+    "control": "230d7efc2b649e66eb17c8b11b202369817a26503cec3bbd210624607878eba8",
+    "start": 730,
+    "stop_exclusive": 1095,
+    "days": 365,
+    "reproduced_ledger_sha256": "42c1008b133441cbe1b770492ce8834a5527b5f27a85d3643e83a8f282de2140",
+    "restart_match": true,
+    "floor_m3": 5.666380721840863e-13,
+    "reverse_max_m3": 4.547473508864641e-12,
+    "original_raw_flags": [
+      0,
+      145,
+      0,
+      122
+    ],
+    "assembled_aquifer": {
+      "raw": 0,
+      "after_control": 0,
+      "largest_m3": 2.6193447411060333e-09,
+      "max_flagged_throughput_m3": 0.0,
+      "worst_flag_day": null,
+      "worst_flags": null,
+      "last_day": null
+    },
+    "assembled_whole": {
+      "raw": 0,
+      "after_control": 0,
+      "largest_m3": 4.842877388000488e-08,
+      "max_flagged_throughput_m3": 0.0,
+      "worst_flag_day": null,
+      "worst_flags": null,
+      "last_day": null
+    },
+    "end_aquifer": {
+      "raw": 145,
+      "after_control": 62,
+      "largest_m3": 2.7939677238464355e-09,
+      "max_flagged_throughput_m3": 3.0816854147272266e-08,
+      "worst_flag_day": 797,
+      "worst_flags": {
+        "max_abs": 4.227445060678292e-10,
+        "count": 9,
+        "above_control": 9,
+        "flagged_largest_throughput": 3.0816854147272266e-08,
+        "flagged_largest_m3": 7.50712902893763e-11,
+        "worst_excess": [
+          89018,
+          7.50712902893763e-11,
+          3.0816854147272266e-08
+        ],
+        "terminal": 99108,
+        "account": [
+          0.0,
+          1.9044643171230948e-08,
+          1.0934657522269083e-08,
+          1.9882196625003184e-08,
+          -1.1847282266330694e-08
+        ]
+      },
+      "last_day": null
+    },
+    "end_whole": {
+      "raw": 122,
+      "after_control": 50,
+      "largest_m3": 4.842877388000488e-08,
+      "max_flagged_throughput_m3": 1.0135806605537872e-08,
+      "worst_flag_day": 797,
+      "worst_flags": {
+        "max_abs": 4.2280134948669e-10,
+        "count": 8,
+        "above_control": 8,
+        "flagged_largest_throughput": 1.0135806605537872e-08,
+        "flagged_largest_m3": 1.9948408566098402e-11,
+        "worst_excess": [
+          89006,
+          -1.9948408566098402e-11,
+          9.906000133116083e-09
+        ],
+        "terminal": 99095,
+        "account": [
+          0.0,
+          9.886051724549984e-09,
+          9.906000133116083e-09,
+          0.0,
+          0.0
+        ]
+      },
+      "last_day": null
+    }
+  },
+  {
+    "model": "I4",
+    "seed": 281115,
+    "input": "0ba1872d773cb50d43ae3f4ca2bdf15846d13e67db86c73bb469d6c3dd930964",
+    "control": "230d7efc2b649e66eb17c8b11b202369817a26503cec3bbd210624607878eba8",
+    "start": 730,
+    "stop_exclusive": 1095,
+    "days": 365,
+    "reproduced_ledger_sha256": "1711cda82a6842f8294f71f7674112806f4671ef7a1e704f534c39021a60653c",
+    "restart_match": true,
+    "floor_m3": 5.666380721840863e-13,
+    "reverse_max_m3": 1.7280399333685637e-11,
+    "original_raw_flags": [
+      0,
+      1154,
+      0,
+      791
+    ],
+    "assembled_aquifer": {
+      "raw": 8,
+      "after_control": 0,
+      "largest_m3": 1.0826624929904938e-08,
+      "max_flagged_throughput_m3": 2.4158453015843406e-12,
+      "worst_flag_day": 796,
+      "worst_flags": {
+        "max_abs": 1.8917489796876907e-10,
+        "count": 3,
+        "above_control": 0,
+        "flagged_largest_throughput": 2.089646539396288e-12,
+        "flagged_largest_m3": 3.552713678800501e-15,
+        "worst_excess": [
+          115244,
+          3.552713678800501e-15,
+          3.552713678800501e-15
+        ],
+        "terminal": 128133,
+        "account": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -3.552713678800501e-15
+        ]
+      },
+      "last_day": null
+    },
+    "assembled_whole": {
+      "raw": 0,
+      "after_control": 0,
+      "largest_m3": 5.774199962615967e-08,
+      "max_flagged_throughput_m3": 0.0,
+      "worst_flag_day": null,
+      "worst_flags": null,
+      "last_day": null
+    },
+    "end_aquifer": {
+      "raw": 1154,
+      "after_control": 848,
+      "largest_m3": 1.1059455573558807e-08,
+      "max_flagged_throughput_m3": 1.3011460646395295e-07,
+      "worst_flag_day": 1041,
+      "worst_flags": {
+        "max_abs": 6.320988177321851e-10,
+        "count": 45,
+        "above_control": 25,
+        "flagged_largest_throughput": 5.116041539292004e-08,
+        "flagged_largest_m3": 1.7818453340182785e-10,
+        "worst_excess": [
+          102355,
+          1.7818453340182785e-10,
+          4.1523147698008245e-09
+        ],
+        "terminal": 108462,
+        "account": [
+          0.0,
+          0.0,
+          8.342296323739805e-10,
+          3.139900604025016e-09,
+          -4.1523147698008245e-09
+        ]
+      },
+      "last_day": null
+    },
+    "end_whole": {
+      "raw": 791,
+      "after_control": 531,
+      "largest_m3": 5.774199962615967e-08,
+      "max_flagged_throughput_m3": 3.95958780013192e-08,
+      "worst_flag_day": 781,
+      "worst_flags": {
+        "max_abs": 8.694769348949194e-09,
+        "count": 39,
+        "above_control": 28,
+        "flagged_largest_throughput": 1.211205236236575e-08,
+        "flagged_largest_m3": 8.76519687871825e-11,
+        "worst_excess": [
+          97856,
+          -8.76519687871825e-11,
+          9.80314082489589e-10
+        ],
+        "terminal": 102338,
+        "account": [
+          0.0,
+          8.926621137024064e-10,
+          9.80314082489589e-10,
+          0.0,
+          0.0
+        ]
+      },
+      "last_day": null
+    }
+  },
+  {
+    "model": "I4",
+    "seed": 321492,
+    "input": "fbb5265e8502f0f12e896f56fe40d771c70c2047824a733bc3e071c2cb53bfdf",
+    "control": "230d7efc2b649e66eb17c8b11b202369817a26503cec3bbd210624607878eba8",
+    "start": 730,
+    "stop_exclusive": 1095,
+    "days": 365,
+    "reproduced_ledger_sha256": "a5c006a34508966a4c060fa141de10576d1f7c495697d54388889c6149d74fe8",
+    "restart_match": true,
+    "floor_m3": 5.666380721840863e-13,
+    "reverse_max_m3": 5.6843418860808015e-12,
+    "original_raw_flags": [
+      0,
+      313,
+      0,
+      209
+    ],
+    "assembled_aquifer": {
+      "raw": 0,
+      "after_control": 0,
+      "largest_m3": 4.773028194904327e-09,
+      "max_flagged_throughput_m3": 0.0,
+      "worst_flag_day": null,
+      "worst_flags": null,
+      "last_day": null
+    },
+    "assembled_whole": {
+      "raw": 0,
+      "after_control": 0,
+      "largest_m3": 3.306195139884949e-08,
+      "max_flagged_throughput_m3": 0.0,
+      "worst_flag_day": null,
+      "worst_flags": null,
+      "last_day": null
+    },
+    "end_aquifer": {
+      "raw": 313,
+      "after_control": 236,
+      "largest_m3": 4.773028194904327e-09,
+      "max_flagged_throughput_m3": 5.513777878718429e-08,
+      "worst_flag_day": 825,
+      "worst_flags": {
+        "max_abs": 3.410605131648481e-10,
+        "count": 12,
+        "above_control": 12,
+        "flagged_largest_throughput": 3.702093565038922e-08,
+        "flagged_largest_m3": 6.895428437056044e-11,
+        "worst_excess": [
+          253115,
+          6.164072181706714e-11,
+          8.838512144393462e-10
+        ],
+        "terminal": 498040,
+        "account": [
+          0.0,
+          5.5823516441644884e-12,
+          4.2424074142218896e-10,
+          4.035521028442546e-10,
+          -8.838512144393462e-10
+        ]
+      },
+      "last_day": null
+    },
+    "end_whole": {
+      "raw": 209,
+      "after_control": 139,
+      "largest_m3": 3.329478204250336e-08,
+      "max_flagged_throughput_m3": 1.1311326265593437e-08,
+      "worst_flag_day": 896,
+      "worst_flags": {
+        "max_abs": 2.879687599488534e-10,
+        "count": 3,
+        "above_control": 3,
+        "flagged_largest_throughput": 1.1311326265593437e-08,
+        "flagged_largest_m3": 3.7052103753046485e-11,
+        "worst_excess": [
+          249996,
+          -3.7052103753046485e-11,
+          1.1311326265593437e-08
+        ],
+        "terminal": 491278,
+        "account": [
+          0.0,
+          1.127427416184039e-08,
+          1.1311326265593437e-08,
+          0.0,
+          0.0
+        ]
+      },
+      "last_day": null
+    }
+  }
+]

@@ -37,3 +37,16 @@ All 179 original daily entries matched byte for byte, including every initial fl
 | I4 321492 | 52 | 5 | 3 | 0 |
 
 The aquifer and combined columns can flag the same basin. Never add them to count distinct sites. End storage still differs slightly from the head estimate. Replacing one by the other for transport would change the equations. The independent check leaves every physical update alone.
+
+## Replaying the full third year
+
+All four [replays](restart.json) returned the original daily accounts on all 1,460 dates and matched their day 1095 restart arrays. The table counts basin-days above 0.1% without an absolute allowance. An account may appear in more than one column. No dates or original residuals were removed.
+
+| History | End aquifer | Assembly aquifer | End whole | Assembly whole |
+|---|---:|---:|---:|---:|
+| I2 281115 | 1,436 | 18 | 966 | 0 |
+| I2 321492 | 145 | 0 | 122 | 0 |
+| I4 281115 | 1,154 | 8 | 791 | 0 |
+| I4 321492 | 313 | 0 | 209 | 0 |
+
+All 26 residual aquifer flags occurred at exceptionally small throughputs, at most 3.63 × 10⁻¹² m³. None exceeded the extra absolute amount measured on the closed control. The maximum absolute error among **all** whole accounts at assembly was 9.55 × 10⁻⁸ m³. Changing the order of the independent face sum shifted results by up to 1.73 × 10⁻¹¹ m³. That is larger than the closed-grid diagnostic amount. Do not promote it to a universal precision guarantee. The current checks cover one held weather interval and these four histories. Daily rainfall and groundwater remain prescribed independently of slope changes. These are no substitute for validating all sediment, glacier, water and per-basin accounts.
