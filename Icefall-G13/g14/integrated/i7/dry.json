@@ -1,0 +1,229 @@
+{
+  "method": "9be387a865d0872a491452dbde3ad88d37d20e154ecf9920df1337ebe17c2f2b",
+  "results": {
+    "I7": {
+      "binary": "039d3c1d1794b8a4bf5c301caafb83f60b60d5090bf656a356ccb912853d0898",
+      "tests": {
+        "bare": {
+          "counts": {
+            "deviation": 83,
+            "ok": 169,
+            "budget": 4
+          },
+          "maximum": {
+            "passes": 2,
+            "bed_m": 2.2737367544323206e-13,
+            "stock_m": 0.0,
+            "export_m3": 1.740489641507943e-10,
+            "clipped_m3": 2.884941891617098e-10
+          },
+          "examples": {
+            "deviation": {
+              "index": 0,
+              "state": "deviation",
+              "passes": 2,
+              "bed_m": 2.2737367544323206e-13,
+              "stock_m": 0.0,
+              "export_m3": 1.740489641507943e-10,
+              "clipped_m3": 0.0
+            },
+            "budget": {
+              "index": 55,
+              "state": "budget"
+            }
+          }
+        },
+        "covered": {
+          "counts": {
+            "deviation": 115,
+            "ok": 141
+          },
+          "maximum": {
+            "passes": 1,
+            "bed_m": 4.547473508864641e-13,
+            "stock_m": 4.547473508864641e-13,
+            "export_m3": 4.244293919921949e-10,
+            "clipped_m3": 2.884941891617098e-10
+          },
+          "examples": {
+            "deviation": {
+              "index": 0,
+              "state": "deviation",
+              "passes": 1,
+              "bed_m": 2.2737367544323206e-13,
+              "stock_m": 2.2737367544323206e-13,
+              "export_m3": 1.740489641507943e-10,
+              "clipped_m3": 0.0
+            }
+          }
+        },
+        "dry_tree": {
+          "counts": {
+            "deviation": 242,
+            "budget": 14
+          },
+          "maximum": {
+            "passes": 4,
+            "bed_m": 3.808509063674137e-12,
+            "stock_m": 9.094947017729282e-13,
+            "export_m3": 2.6227437048154245e-11,
+            "clipped_m3": 1.4962043625632582e-11
+          },
+          "examples": {
+            "deviation": {
+              "index": 0,
+              "state": "deviation",
+              "passes": 3,
+              "bed_m": 0.0,
+              "stock_m": 0.0,
+              "export_m3": 0.0,
+              "clipped_m3": 1.8302694030678334e-13
+            },
+            "budget": {
+              "index": 1,
+              "state": "budget"
+            }
+          }
+        },
+        "dry_fork": {
+          "counts": {
+            "budget": 7,
+            "deviation": 47,
+            "ok": 202
+          },
+          "maximum": {
+            "passes": 5,
+            "bed_m": 3.637978807091713e-12,
+            "stock_m": 1.020739048840369e-12,
+            "export_m3": 1.9696244635269977e-11,
+            "clipped_m3": 3.640714970682666e-12
+          },
+          "examples": {
+            "budget": {
+              "index": 0,
+              "state": "budget"
+            },
+            "deviation": {
+              "index": 1,
+              "state": "deviation",
+              "passes": 3,
+              "bed_m": 9.094947017729282e-13,
+              "stock_m": 2.2426505097428162e-14,
+              "export_m3": 7.673861546209082e-12,
+              "clipped_m3": 0.0
+            }
+          }
+        },
+        "supply": {
+          "counts": {
+            "ok": 256
+          },
+          "maximum": {
+            "passes": 1,
+            "bed_m": 6.821210263296962e-13,
+            "stock_m": 6.096364732477433e-13,
+            "export_m3": 5.689923532337104e-10,
+            "clipped_m3": 0.0
+          },
+          "examples": {}
+        },
+        "live": {
+          "counts": {
+            "ok": 256
+          },
+          "maximum": {
+            "passes": 2,
+            "bed_m": 2.2737367544323206e-13,
+            "stock_m": 0.0,
+            "export_m3": 3.0233465463451426e-10,
+            "clipped_m3": 0.0
+          },
+          "examples": {}
+        }
+      }
+    },
+    "identity": {
+      "binary": "e0a184e8b2f3434469c86404a437f6009f410656e1aeecfb639f2ac66b83aa74",
+      "tests": {
+        "bare": {
+          "counts": {
+            "ok": 256
+          },
+          "maximum": {
+            "passes": 1,
+            "bed_m": 0.0,
+            "stock_m": 0.0,
+            "export_m3": 0.0,
+            "clipped_m3": 0.0
+          },
+          "examples": {}
+        },
+        "covered": {
+          "counts": {
+            "ok": 256
+          },
+          "maximum": {
+            "passes": 1,
+            "bed_m": 0.0,
+            "stock_m": 0.0,
+            "export_m3": 0.0,
+            "clipped_m3": 0.0
+          },
+          "examples": {}
+        },
+        "dry_tree": {
+          "counts": {
+            "ok": 256
+          },
+          "maximum": {
+            "passes": 1,
+            "bed_m": 0.0,
+            "stock_m": 0.0,
+            "export_m3": 0.0,
+            "clipped_m3": 0.0
+          },
+          "examples": {}
+        },
+        "dry_fork": {
+          "counts": {
+            "ok": 256
+          },
+          "maximum": {
+            "passes": 5,
+            "bed_m": 3.637978807091713e-12,
+            "stock_m": 1.020739048840369e-12,
+            "export_m3": 1.9696244635269977e-11,
+            "clipped_m3": 0.0
+          },
+          "examples": {}
+        },
+        "supply": {
+          "counts": {
+            "ok": 256
+          },
+          "maximum": {
+            "passes": 1,
+            "bed_m": 6.821210263296962e-13,
+            "stock_m": 6.096364732477433e-13,
+            "export_m3": 5.689923532337104e-10,
+            "clipped_m3": 0.0
+          },
+          "examples": {}
+        },
+        "live": {
+          "counts": {
+            "ok": 256
+          },
+          "maximum": {
+            "passes": 2,
+            "bed_m": 2.2737367544323206e-13,
+            "stock_m": 0.0,
+            "export_m3": 3.0233465463451426e-10,
+            "clipped_m3": 0.0
+          },
+          "examples": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "code": "7d3bbd435c8ec287303f4e61bb9e202ea225f393e535779ce506775c8e80d1bd",
+  "build": {
+    "original": "e0dc0de393e6d2b35e731c0e7f314d8766297b44d084e3f627d7f23a448da067",
+    "source": "6375c8aa6041a58b2ceb1c25fde5323aa13bc9a34e904e272c7991a10f033834",
+    "binary": "e0a184e8b2f3434469c86404a437f6009f410656e1aeecfb639f2ac66b83aa74",
+    "python": "993bda43f49a2ceb0631b4a0810c7c81291d61dea360561ff3d8c64cc026b619",
+    "pivot": "87c94caabd3c3e74b039f990af3a4fdbb6f050566dc65591210c825a0d6df9e8",
+    "local_law": "bde04c330d151991290b5deabcc06fd630b7e4e0b56689f61edec27106417bd3",
+    "pivot_source": "fb5e1cb341ca431c9cd462edb34f5d2dc66711620cbe75476ddd9740609cc5a5",
+    "pivot_binary": "8a05e1b79fb5bf65051a226bac2cefa6d674ac38552cb569ce5c51808a654dec",
+    "unmodified": "039d3c1d1794b8a4bf5c301caafb83f60b60d5090bf656a356ccb912853d0898",
+    "dry_identity": "9be387a865d0872a491452dbde3ad88d37d20e154ecf9920df1337ebe17c2f2b"
+  },
+  "tests": {
+    "I6": {
+      "tested": 96,
+      "passed": 27,
+      "failures": [
+        {
+          "nodes": 1,
+          "index": 10,
+          "passes": 8,
+          "work_m": 3.09809536714566,
+          "bed_m": 2.6046512348790145,
+          "stock_m": 1.4317915031128323,
+          "export_m3": 15.366639257812185,
+          "closure_m3": 8.171241461241152e-14,
+          "clipped_m3": 0.0,
+          "crossed": 0.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 1,
+          "passes": 10,
+          "work_m": 0.46554697007569357,
+          "bed_m": 13.121767324444988,
+          "stock_m": 4.6148985055503395,
+          "export_m3": 196.50050141562724,
+          "closure_m3": 5.137223979545524e-12,
+          "clipped_m3": 80.84130842558378,
+          "crossed": 4.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 2,
+          "passes": 10,
+          "work_m": 4.881913652196897e-15,
+          "bed_m": 7.537098026407222,
+          "stock_m": 0.8176450471925418,
+          "export_m3": 8.732874813609158,
+          "closure_m3": 1.900701818158268e-13,
+          "clipped_m3": 1236.883878066352,
+          "crossed": 7.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 4,
+          "passes": 9,
+          "work_m": 1.1145568369271424,
+          "bed_m": 2.1488366553890046,
+          "stock_m": 0.7367004008083402,
+          "export_m3": 8.540530316931296,
+          "closure_m3": 1.595168441781425e-12,
+          "clipped_m3": 0.0,
+          "crossed": 6.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 5,
+          "passes": 10,
+          "work_m": 3.99687062783217e-15,
+          "bed_m": 1.2386820358281057,
+          "stock_m": 1.0067341790095576,
+          "export_m3": 3.2587479676105318,
+          "closure_m3": 6.039613253960852e-14,
+          "clipped_m3": 5.9019985801440376,
+          "crossed": 6.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 6,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 7,
+          "index": 7,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 7,
+          "index": 8,
+          "passes": 13,
+          "work_m": 15.468762569150478,
+          "bed_m": 10.593580720017599,
+          "stock_m": 2.2031008910264736,
+          "export_m3": 34.526430984776795,
+          "closure_m3": 6.350475700855895e-13,
+          "clipped_m3": 271.27648997970107,
+          "crossed": 3.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 9,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 7,
+          "index": 10,
+          "passes": 11,
+          "work_m": 3.625489980443908e-15,
+          "bed_m": 9.067745287148341,
+          "stock_m": 0.8553985945403068,
+          "export_m3": 41.9088247895113,
+          "closure_m3": 7.348788244598836e-12,
+          "clipped_m3": 8.564055635943527,
+          "crossed": 5.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 11,
+          "passes": 11,
+          "work_m": 6.300575326638409e-15,
+          "bed_m": 11.730738811408287,
+          "stock_m": 1.8413439646456635,
+          "export_m3": 93.38268494997772,
+          "closure_m3": 1.3287149158713873e-11,
+          "clipped_m3": 148.47933487462987,
+          "crossed": 6.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 12,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 7,
+          "index": 13,
+          "passes": 10,
+          "work_m": 2.8682613021784756e-16,
+          "bed_m": 10.078274516589545,
+          "stock_m": 1.5351774147266752,
+          "export_m3": 86.54519436643398,
+          "closure_m3": 5.240252676230739e-13,
+          "clipped_m3": 19.821124987013405,
+          "crossed": 1.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 14,
+          "passes": 10,
+          "work_m": 2.853653946638017e-15,
+          "bed_m": 10.744909786825701,
+          "stock_m": 1.0234896936155125,
+          "export_m3": 26.104238591026558,
+          "closure_m3": 2.0268231537556858e-12,
+          "clipped_m3": 74.07528053465127,
+          "crossed": 6.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 15,
+          "passes": 9,
+          "work_m": 1.0089966907226812e-15,
+          "bed_m": 8.811477290903895,
+          "stock_m": 1.037541529613798,
+          "export_m3": 49.16972571142723,
+          "closure_m3": 3.1796787425264483e-12,
+          "clipped_m3": 88.18560456707323,
+          "crossed": 5.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 16,
+          "passes": 11,
+          "work_m": 13.518905390886756,
+          "bed_m": 20.45279121355088,
+          "stock_m": 9.375658447411517,
+          "export_m3": 129.26189369862203,
+          "closure_m3": 1.1993961379630491e-11,
+          "clipped_m3": 56.42131139384021,
+          "crossed": 6.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 17,
+          "passes": 10,
+          "work_m": 6.589072783274066e-16,
+          "bed_m": 11.315807470730334,
+          "stock_m": 9.882519272319389,
+          "export_m3": 138.5796079962492,
+          "closure_m3": 2.462030579408747e-12,
+          "clipped_m3": 302.90121868986745,
+          "crossed": 4.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 18,
+          "passes": 9,
+          "work_m": 31.274704186784884,
+          "bed_m": 9.576696847792618,
+          "stock_m": 0.5881442193064822,
+          "export_m3": 83.57654992209805,
+          "closure_m3": 2.184918912462308e-12,
+          "clipped_m3": 824.6961615942216,
+          "crossed": 2.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 19,
+          "passes": 9,
+          "work_m": 4.3906955307928274e-15,
+          "bed_m": 2.8259295315558575,
+          "stock_m": 1.4010531768027628,
+          "export_m3": 12.51624853865053,
+          "closure_m3": 3.8902214782865485e-13,
+          "clipped_m3": 79.45714609371387,
+          "crossed": 5.0,
+          "passed": false
+        },
+        {
+          "nodes": 7,
+          "index": 20,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 7,
+          "index": 22,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 0,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 1,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 2,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 3,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 4,
+          "passes": 10,
+          "work_m": 0.11606922535269064,
+          "bed_m": 25.44381229901944,
+          "stock_m": 17.02890457269461,
+          "export_m3": 421.1058316330786,
+          "closure_m3": 7.503331289626658e-12,
+          "clipped_m3": 150.05029893573266,
+          "crossed": 6.0,
+          "passed": false
+        },
+        {
+          "nodes": 31,
+          "index": 5,
+          "passes": 13,
+          "work_m": 24.23063993256477,
+          "bed_m": 17.01664196595135,
+          "stock_m": 13.357770794619508,
+          "export_m3": 555.517538586747,
+          "closure_m3": 4.8480330860911636e-11,
+          "clipped_m3": 5020.487249178519,
+          "crossed": 14.0,
+          "passed": false
+        },
+        {
+          "nodes": 31,
+          "index": 6,
+          "passes": 9,
+          "work_m": 0.16329978001125228,
+          "bed_m": 3.023712022080396,
+          "stock_m": 1.9889293335868965,
+          "export_m3": 4.185691981744753,
+          "closure_m3": 3.275602011854062e-12,
+          "clipped_m3": 0.0,
+          "crossed": 6.0,
+          "passed": false
+        },
+        {
+          "nodes": 31,
+          "index": 7,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 8,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 9,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 10,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 11,
+          "passes": 11,
+          "work_m": 2.009668273117194e-15,
+          "bed_m": 13.130160605925767,
+          "stock_m": 7.335234135425718,
+          "export_m3": 401.75632484253686,
+          "closure_m3": 2.5977442419389263e-11,
+          "clipped_m3": 1062.3935793541305,
+          "crossed": 5.0,
+          "passed": false
+        },
+        {
+          "nodes": 31,
+          "index": 12,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 13,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 14,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 15,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 16,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 17,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 18,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 19,
+          "passes": 9,
+          "work_m": 4.816798680946929,
+          "bed_m": 22.491406502830614,
+          "stock_m": 10.620920733684663,
+          "export_m3": 278.71348424965174,
+          "closure_m3": 1.3962164757685969e-11,
+          "clipped_m3": 843.2721882416957,
+          "crossed": 7.0,
+          "passed": false
+        },
+        {
+          "nodes": 31,
+          "index": 20,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 21,
+          "passes": 11,
+          "work_m": 0.20326912370747227,
+          "bed_m": 17.17135692306016,
+          "stock_m": 6.786150071303621,
+          "export_m3": 442.2782318685153,
+          "closure_m3": 1.7195134205394424e-12,
+          "clipped_m3": 745.2202612565425,
+          "crossed": 6.0,
+          "passed": false
+        },
+        {
+          "nodes": 31,
+          "index": 22,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 31,
+          "index": 23,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 0,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 1,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 2,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 3,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 4,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 5,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 6,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 7,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 8,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 9,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 10,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 11,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 12,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 13,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 14,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 15,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 16,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 17,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 18,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 19,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 20,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 21,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 22,
+          "passed": false,
+          "error": "('column', -11)"
+        },
+        {
+          "nodes": 127,
+          "index": 23,
+          "passed": false,
+          "error": "('column', -11)"
+        }
+      ],
+      "maxima": {
+        "passes": 13,
+        "work_m": 31.274704186784884,
+        "bed_m": 25.44381229901944,
+        "stock_m": 17.02890457269461,
+        "export_m3": 555.517538586747,
+        "closure_m3": 4.8480330860911636e-11,
+        "clipped_m3": 5020.487249178519,
+        "crossed": 14.0
+      }
+    },
+    "candidate": {
+      "tested": 96,
+      "passed": 96,
+      "failures": [],
+      "maxima": {
+        "passes": 5,
+        "work_m": 1.776723679390303e-14,
+        "bed_m": 3.637978807091713e-12,
+        "stock_m": 7.140954494389007e-13,
+        "export_m3": 2.8194335754960775e-11,
+        "closure_m3": 6.06974026595708e-10,
+        "clipped_m3": 0.0,
+        "crossed": 7.0
+      }
+    }
+  }
+}
