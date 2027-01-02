@@ -1,0 +1,13 @@
+#supplyTrace{padding:5px 9px;color:var(--brass);font-size:12px;font-weight:650}
+#riverQ{white-space:nowrap}
+#sourceTotal{font-size:13px;color:var(--quiet);margin:12px 0 9px}
+#sourceTotal b{font:28px Georgia,serif;color:#f5f4df;margin-right:5px}
+#flowShares{border-radius:4px;height:8px;background:#f2c475;overflow:hidden}
+#flowShares i{display:block;background:#75d9d5;height:100%}
+#waterKeys{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#75d9d5;font-size:12px;margin:7px 0 17px}
+#waterKeys span+span{color:#f2c475}
+#inside [data-branch]{background:rgba(237,251,248,.054)}
+#inside [data-branch]:hover{background:rgba(237,251,248,.12)}
+#inside [data-branch] small{display:block;margin-top:4px}
+#inside [data-branch] b{color:#9cede5;white-space:nowrap;font-size:13px}
+@media(max-width:540px){#journey .foot{flex-wrap:wrap;gap:4px}#supplyTrace{font-size:11px;padding:5px 7px}}

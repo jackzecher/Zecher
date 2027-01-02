@@ -4,7 +4,7 @@ The [closing material solve](README.md) changes which beds a river cuts through.
 
 [Full replay and viewer tests](REPLAY.md) · [cross-file verifier](../verify_checkpoint.py) · [previous solver](../i6/README.md) · [separate dry-input failure](../DRY.md)
 
-[Offline map checks and places to visit](DELIVERY.md)
+[Offline map checks and places to visit](DELIVERY.md) · [tributary navigation](SOURCES.md) · [acceptance and missing tests](ACCEPTANCE.md)
 
 ## 321492
 

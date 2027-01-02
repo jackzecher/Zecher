@@ -74,3 +74,5 @@ python -B "$d/test_field_browser.py" "$p/river.html" "$p/field"
 ```
 
 Use **Explore** for the surface, survey sites and bedrock, **River** for the connected flow path, **Section → River** for the transverse surveys and **Formation** for the stored earlier surfaces. The flow layer describes annual supply. These I7 maps have no daily water calendar, calibrated free jet, or individually resolved sub-meter rocks.
+
+Optional [source tracing and tributary navigation](SOURCES.md) uses the same data. See the [independent delivery check](DELIVERY.md) for terrain, annual reconstruction and observation controls. Keep the [original acceptance decisions](ACCEPTANCE.md) separate from browser checks.
