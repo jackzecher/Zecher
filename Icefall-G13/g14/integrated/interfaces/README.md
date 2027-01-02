@@ -79,3 +79,19 @@ All five [I5 inputs](i5-321492.json) settled in four passes with the released la
 | 814 | 15 | .361126 | 17 | 1.271 | +2,085 | 127.9 |
 
 The largest independently calculated candidate work discrepancy was 4.22 × 10⁻¹³ m or less. At step 814 another 15.63 m³ of the cut went below the basal contact without integrating the change into basement. All five calls still clipped proposed deposition. Even a precise solution of this material subproblem can redistribute sediment, affecting tributaries and downstream cells. The unchanged I6 history still contains 18,573 positive cuts above the work diagnostic in 712 of its 865 advances. Its largest discrepancy was 36.94 m. A new history would be necessary to show that this procedure works throughout formation.
+
+## 281115
+
+The [I5 comparison](i5-281115.json) reproduced every mutable array from the uninstrumented single-call control. Every policy met the material check in four passes except at step 763, where all took five. No heights or exports changed between the policies. On all five [I6 inputs](i6-281115.json) only the boundary procedure met the material check. Both free trials failed, and label fingerprints still alternated in the 96-pass trial.
+
+| Step | Original wrong rock count | Largest original defect, m | Candidate passes | Largest absolute height change, m | Export change, m³ | Remaining clipped deposition, m³ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 333 | 12 | 6.894060 | 21 | 5.588 | +923,017 | 3,294.8 |
+| 483 | 30 | 4.735035 | 22 | 12.271 | +475,547 | 4.1 |
+| 683 | 41 | 1.689849 | 26 | 11.287 | +76,748 | 14.3 |
+| 763 | 14 | .609046 | 19 | 5.262 | +31,946 | 7.2 |
+| 814 | 19 | .217789 | 14 | 1.519 | +1,985 | 19.4 |
+
+The largest independent work discrepancy with the candidate was below 4.51 × 10⁻¹³ m. None of those five calls recorded unresolved basal volume. The complete, unaltered I6 formation still had 29,675 positive cuts over the diagnostic on 734 dates, up to 38.94 m. In both histories the explicit count of actual hard cuts ending in a different hard unit was zero. Checking only that counter misses cuts that wrongly used a rock equation while still in sediment.
+
+The captures cover ten I6 inputs and ten I5 inputs from two repeatedly studied islands. They show a failure of the original I6 material law and a candidate that solves the sampled cases. They do not measure the prevalence of that failure in new worlds or establish a remedy for every step. The evidence for finite supplies, the solid and water budgets of a new history and the final topography have to come from their own checks.
